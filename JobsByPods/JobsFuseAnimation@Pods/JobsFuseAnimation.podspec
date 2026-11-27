@@ -27,6 +27,7 @@ JobsFuseAnimation provides chainable Objective-C UIView animations and a protoco
   spec.dependency 'JobsOCDSL'
   spec.dependency 'JobsMakes'
   spec.dependency 'JobsOCTimer'
+  # 兼容旧 Objective-C LOTAnimationView API。
   spec.dependency 'lottie-ios', '~> 2.5.3'
 
   JobsPodspecKitForJobsFuseAnimation.add_support_subspec(spec, support_context) if Dir.exist?(File.join(__dir__, 'Support'))

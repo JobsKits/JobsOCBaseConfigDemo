@@ -16,345 +16,132 @@
 - [七、外部依赖引用关系](#jobs-toc-heading-9)
 - [八、明细](#jobs-toc-heading-10)
   - [1、AFSecurityPolicyExtra](#jobs-toc-heading-11)
-  - [2、AFSecurityPolicyExtra](#jobs-toc-heading-12)
-  - [3、AFSecurityPolicyExtra](#jobs-toc-heading-13)
-  - [4、BEMCheckBox](#jobs-toc-heading-14)
-  - [5、BRPickerView](#jobs-toc-heading-15)
-  - [6、BRPickerViewExtra](#jobs-toc-heading-16)
-  - [7、BRPickerViewExtra](#jobs-toc-heading-17)
-  - [8、BRPickerViewExtra](#jobs-toc-heading-18)
-  - [9、DeviceKit](#jobs-toc-heading-19)
-  - [10、FDFullscreenPopGesture](#jobs-toc-heading-20)
-  - [11、FMDatabaseExtra](#jobs-toc-heading-21)
-  - [12、FMDatabaseExtra](#jobs-toc-heading-22)
-  - [13、FMDatabaseExtra](#jobs-toc-heading-23)
-  - [14、FSCalendar](#jobs-toc-heading-24)
-  - [15、FSCalendarExtra](#jobs-toc-heading-25)
-  - [16、FSCalendarExtra](#jobs-toc-heading-26)
-  - [17、FSCalendarExtra](#jobs-toc-heading-27)
-  - [18、FileFolderHandleTool](#jobs-toc-heading-28)
-  - [19、FileFolderHandleTool](#jobs-toc-heading-29)
-  - [20、FileFolderHandleTool](#jobs-toc-heading-30)
-  - [21、GKCustomNavigationBarExtra](#jobs-toc-heading-31)
-  - [22、GKCustomNavigationBarExtra](#jobs-toc-heading-32)
-  - [23、GKCustomNavigationBarExtra](#jobs-toc-heading-33)
-  - [24、GTCaptcha4](#jobs-toc-heading-34)
-  - [25、HTMLDocumentExtra](#jobs-toc-heading-35)
-  - [26、HTMLDocumentExtra](#jobs-toc-heading-36)
-  - [27、HTMLDocumentExtra](#jobs-toc-heading-37)
-  - [28、HXPhotoManagerExtra](#jobs-toc-heading-38)
-  - [29、HXPhotoManagerExtra](#jobs-toc-heading-39)
-  - [30、HXPhotoManagerExtra](#jobs-toc-heading-40)
-  - [31、HXPhotoViewExtra](#jobs-toc-heading-41)
-  - [32、HXPhotoViewExtra](#jobs-toc-heading-42)
-  - [33、HXPhotoViewExtra](#jobs-toc-heading-43)
-  - [34、IQKeyboardManagerExtra](#jobs-toc-heading-44)
-  - [35、IQKeyboardManagerExtra](#jobs-toc-heading-45)
-  - [36、IQKeyboardManagerExtra](#jobs-toc-heading-46)
-  - [37、JXCategoryViewExtra](#jobs-toc-heading-47)
-  - [38、JXCategoryViewExtra](#jobs-toc-heading-48)
-  - [39、JXCategoryViewExtra](#jobs-toc-heading-49)
-  - [40、JobsAPIs](#jobs-toc-heading-50)
-  - [41、JobsAPIs](#jobs-toc-heading-51)
-  - [42、JobsAPIs](#jobs-toc-heading-52)
-  - [43、JobsAppDoor](#jobs-toc-heading-53)
-  - [44、JobsAppDoor](#jobs-toc-heading-54)
-  - [45、JobsAppDoor](#jobs-toc-heading-55)
-  - [46、JobsAppIconRibbon](#jobs-toc-heading-56)
-  - [47、JobsAppIconRibbon](#jobs-toc-heading-57)
-  - [48、JobsAppIconRibbon](#jobs-toc-heading-58)
-  - [49、JobsAppTools](#jobs-toc-heading-59)
-  - [50、JobsAppTools](#jobs-toc-heading-60)
-  - [51、JobsAppTools](#jobs-toc-heading-61)
-  - [52、JobsBasePopupView](#jobs-toc-heading-62)
-  - [53、JobsBasePopupView](#jobs-toc-heading-63)
-  - [54、JobsBasePopupView](#jobs-toc-heading-64)
-  - [55、JobsBaseUI](#jobs-toc-heading-65)
-  - [56、JobsBaseUI](#jobs-toc-heading-66)
-  - [57、JobsBaseUI](#jobs-toc-heading-67)
-  - [58、JobsBioKit](#jobs-toc-heading-68)
-  - [59、JobsBioKit](#jobs-toc-heading-69)
-  - [60、JobsBioKit](#jobs-toc-heading-70)
-  - [61、JobsBitsMonitor](#jobs-toc-heading-71)
-  - [62、JobsBitsMonitor](#jobs-toc-heading-72)
-  - [63、JobsBitsMonitor](#jobs-toc-heading-73)
-  - [64、JobsBlock](#jobs-toc-heading-74)
-  - [65、JobsBlock](#jobs-toc-heading-75)
-  - [66、JobsBlock](#jobs-toc-heading-76)
-  - [67、JobsBluetooth](#jobs-toc-heading-77)
-  - [68、JobsBluetooth](#jobs-toc-heading-78)
-  - [69、JobsBluetooth](#jobs-toc-heading-79)
-  - [70、JobsByOCPods](#jobs-toc-heading-80)
-  - [71、JobsByOCPods](#jobs-toc-heading-81)
-  - [72、JobsByOCPods](#jobs-toc-heading-82)
-  - [73、JobsCallBackBlockDSL](#jobs-toc-heading-83)
-  - [74、JobsCallBackBlockDSL](#jobs-toc-heading-84)
-  - [75、JobsCallBackBlockDSL](#jobs-toc-heading-85)
-  - [76、JobsClass](#jobs-toc-heading-86)
-  - [77、JobsClass](#jobs-toc-heading-87)
-  - [78、JobsClass](#jobs-toc-heading-88)
-  - [79、JobsClockView](#jobs-toc-heading-89)
-  - [80、JobsClockView](#jobs-toc-heading-90)
-  - [81、JobsClockView](#jobs-toc-heading-91)
-  - [82、JobsCountdownBtn](#jobs-toc-heading-92)
-  - [83、JobsCountdownBtn](#jobs-toc-heading-93)
-  - [84、JobsCountdownBtn](#jobs-toc-heading-94)
-  - [85、JobsCryptography](#jobs-toc-heading-95)
-  - [86、JobsCryptography](#jobs-toc-heading-96)
-  - [87、JobsCryptography](#jobs-toc-heading-97)
-  - [88、JobsCustomView](#jobs-toc-heading-98)
-  - [89、JobsCustomView](#jobs-toc-heading-99)
-  - [90、JobsCustomView](#jobs-toc-heading-100)
-  - [91、JobsDebug](#jobs-toc-heading-101)
-  - [92、JobsDebug](#jobs-toc-heading-102)
-  - [93、JobsDebug](#jobs-toc-heading-103)
-  - [94、JobsDebugPanel](#jobs-toc-heading-104)
-  - [95、JobsDebugPanel](#jobs-toc-heading-105)
-  - [96、JobsDebugPanel](#jobs-toc-heading-106)
-  - [97、JobsDeviceInfo](#jobs-toc-heading-107)
-  - [98、JobsDeviceInfo](#jobs-toc-heading-108)
-  - [99、JobsDeviceInfo](#jobs-toc-heading-109)
-  - [100、JobsDropDownListView](#jobs-toc-heading-110)
-  - [101、JobsDropDownListView](#jobs-toc-heading-111)
-  - [102、JobsDropDownListView](#jobs-toc-heading-112)
-  - [103、JobsFiltrationView](#jobs-toc-heading-113)
-  - [104、JobsFiltrationView](#jobs-toc-heading-114)
-  - [105、JobsFiltrationView](#jobs-toc-heading-115)
-  - [106、JobsFuseAnimation](#jobs-toc-heading-116)
-  - [107、JobsFuseAnimation](#jobs-toc-heading-117)
-  - [108、JobsFuseAnimation](#jobs-toc-heading-118)
-  - [109、JobsGestureLock](#jobs-toc-heading-119)
-  - [110、JobsGestureLock](#jobs-toc-heading-120)
-  - [111、JobsGestureLock](#jobs-toc-heading-121)
-  - [112、JobsGetWindow](#jobs-toc-heading-122)
-  - [113、JobsGetWindow](#jobs-toc-heading-123)
-  - [114、JobsGetWindow](#jobs-toc-heading-124)
-  - [115、JobsHotLabel](#jobs-toc-heading-125)
-  - [116、JobsHotLabel](#jobs-toc-heading-126)
-  - [117、JobsHotLabel](#jobs-toc-heading-127)
-  - [118、JobsIconfont](#jobs-toc-heading-128)
-  - [119、JobsIconfont](#jobs-toc-heading-129)
-  - [120、JobsIconfont](#jobs-toc-heading-130)
-  - [121、JobsImageNumberView](#jobs-toc-heading-131)
-  - [122、JobsImageNumberView](#jobs-toc-heading-132)
-  - [123、JobsImageNumberView](#jobs-toc-heading-133)
-  - [124、JobsImageRotation](#jobs-toc-heading-134)
-  - [125、JobsImageRotation](#jobs-toc-heading-135)
-  - [126、JobsImageRotation](#jobs-toc-heading-136)
-  - [127、JobsLanMgr](#jobs-toc-heading-137)
-  - [128、JobsLanMgr](#jobs-toc-heading-138)
-  - [129、JobsLanMgr](#jobs-toc-heading-139)
-  - [130、JobsLinkageMenuView](#jobs-toc-heading-140)
-  - [131、JobsLinkageMenuView](#jobs-toc-heading-141)
-  - [132、JobsLinkageMenuView](#jobs-toc-heading-142)
-  - [133、JobsLoadingImage](#jobs-toc-heading-143)
-  - [134、JobsLoadingImage](#jobs-toc-heading-144)
-  - [135、JobsLoadingImage](#jobs-toc-heading-145)
-  - [136、JobsLocker](#jobs-toc-heading-146)
-  - [137、JobsLocker](#jobs-toc-heading-147)
-  - [138、JobsLocker](#jobs-toc-heading-148)
-  - [139、JobsLuckyEnvelopeRain](#jobs-toc-heading-149)
-  - [140、JobsLuckyEnvelopeRain](#jobs-toc-heading-150)
-  - [141、JobsLuckyEnvelopeRain](#jobs-toc-heading-151)
-  - [142、JobsMakes](#jobs-toc-heading-152)
-  - [143、JobsMakes](#jobs-toc-heading-153)
-  - [144、JobsMakes](#jobs-toc-heading-154)
-  - [145、JobsMarqueeView](#jobs-toc-heading-155)
-  - [146、JobsMarqueeView](#jobs-toc-heading-156)
-  - [147、JobsMarqueeView](#jobs-toc-heading-157)
-  - [148、JobsMenuView](#jobs-toc-heading-158)
-  - [149、JobsMenuView](#jobs-toc-heading-159)
-  - [150、JobsMenuView](#jobs-toc-heading-160)
-  - [151、JobsModel](#jobs-toc-heading-161)
-  - [152、JobsModel](#jobs-toc-heading-162)
-  - [153、JobsModel](#jobs-toc-heading-163)
-  - [154、JobsModelDSL](#jobs-toc-heading-164)
-  - [155、JobsModelDSL](#jobs-toc-heading-165)
-  - [156、JobsModelDSL](#jobs-toc-heading-166)
-  - [157、JobsMonitorNetwoking](#jobs-toc-heading-167)
-  - [158、JobsMonitorNetwoking](#jobs-toc-heading-168)
-  - [159、JobsMonitorNetwoking](#jobs-toc-heading-169)
-  - [160、JobsNavBar](#jobs-toc-heading-170)
-  - [161、JobsNavBar](#jobs-toc-heading-171)
-  - [162、JobsNavBar](#jobs-toc-heading-172)
-  - [163、JobsNavigationTransitionMgr](#jobs-toc-heading-173)
-  - [164、JobsNavigationTransitionMgr](#jobs-toc-heading-174)
-  - [165、JobsNavigationTransitionMgr](#jobs-toc-heading-175)
-  - [166、JobsNetWorkTools](#jobs-toc-heading-176)
-  - [167、JobsNetWorkTools](#jobs-toc-heading-177)
-  - [168、JobsNetWorkTools](#jobs-toc-heading-178)
-  - [169、JobsOCAudioRecorder](#jobs-toc-heading-179)
-  - [170、JobsOCAudioRecorder](#jobs-toc-heading-180)
-  - [171、JobsOCAudioRecorder](#jobs-toc-heading-181)
-  - [172、JobsOCCalendar](#jobs-toc-heading-182)
-  - [173、JobsOCCalendar](#jobs-toc-heading-183)
-  - [174、JobsOCCalendar](#jobs-toc-heading-184)
-  - [175、JobsOCComment](#jobs-toc-heading-185)
-  - [176、JobsOCComment](#jobs-toc-heading-186)
-  - [177、JobsOCComment](#jobs-toc-heading-187)
-  - [178、JobsOCCountryCodeCtrl](#jobs-toc-heading-188)
-  - [179、JobsOCCountryCodeCtrl](#jobs-toc-heading-189)
-  - [180、JobsOCCountryCodeCtrl](#jobs-toc-heading-190)
-  - [181、JobsOCDSL](#jobs-toc-heading-191)
-  - [182、JobsOCDSL](#jobs-toc-heading-192)
-  - [183、JobsOCDSL](#jobs-toc-heading-193)
-  - [184、JobsOCDefs](#jobs-toc-heading-194)
-  - [185、JobsOCDefs](#jobs-toc-heading-195)
-  - [186、JobsOCDefs](#jobs-toc-heading-196)
-  - [187、JobsOCDeviceGuard](#jobs-toc-heading-197)
-  - [188、JobsOCExcel](#jobs-toc-heading-198)
-  - [189、JobsOCExcel](#jobs-toc-heading-199)
-  - [190、JobsOCExcel](#jobs-toc-heading-200)
-  - [191、JobsOCGraphicCaptcha](#jobs-toc-heading-201)
-  - [192、JobsOCGraphicCaptcha](#jobs-toc-heading-202)
-  - [193、JobsOCGraphicCaptcha](#jobs-toc-heading-203)
-  - [194、JobsOCKeyboardMgr](#jobs-toc-heading-204)
-  - [195、JobsOCKeyboardMgr](#jobs-toc-heading-205)
-  - [196、JobsOCKeyboardMgr](#jobs-toc-heading-206)
-  - [197、JobsOCMarkdown](#jobs-toc-heading-207)
-  - [198、JobsOCMarkdown](#jobs-toc-heading-208)
-  - [199、JobsOCMarkdown](#jobs-toc-heading-209)
-  - [200、JobsOCNumberStepper](#jobs-toc-heading-210)
-  - [201、JobsOCNumberStepper](#jobs-toc-heading-211)
-  - [202、JobsOCNumberStepper](#jobs-toc-heading-212)
-  - [203、JobsOCOpen](#jobs-toc-heading-213)
-  - [204、JobsOCOpen](#jobs-toc-heading-214)
-  - [205、JobsOCOpen](#jobs-toc-heading-215)
-  - [206、JobsOCPatch](#jobs-toc-heading-216)
-  - [207、JobsOCPatch](#jobs-toc-heading-217)
-  - [208、JobsOCPatch](#jobs-toc-heading-218)
-  - [209、JobsOCProtocols](#jobs-toc-heading-219)
-  - [210、JobsOCProtocols](#jobs-toc-heading-220)
-  - [211、JobsOCProtocols](#jobs-toc-heading-221)
-  - [212、JobsOCRefresher](#jobs-toc-heading-222)
-  - [213、JobsOCRefresher](#jobs-toc-heading-223)
-  - [214、JobsOCRefresher](#jobs-toc-heading-224)
-  - [215、JobsOCRuntimeKits](#jobs-toc-heading-225)
-  - [216、JobsOCRuntimeKits](#jobs-toc-heading-226)
-  - [217、JobsOCRuntimeKits](#jobs-toc-heading-227)
-  - [218、JobsOCSearcher](#jobs-toc-heading-228)
-  - [219、JobsOCSearcher](#jobs-toc-heading-229)
-  - [220、JobsOCSearcher](#jobs-toc-heading-230)
-  - [221、JobsOCSkeletonView](#jobs-toc-heading-231)
-  - [222、JobsOCSkeletonView](#jobs-toc-heading-232)
-  - [223、JobsOCSkeletonView](#jobs-toc-heading-233)
-  - [224、JobsOCSnowflake](#jobs-toc-heading-234)
-  - [225、JobsOCSnowflake](#jobs-toc-heading-235)
-  - [226、JobsOCSnowflake](#jobs-toc-heading-236)
-  - [227、JobsOCSplash](#jobs-toc-heading-237)
-  - [228、JobsOCSplash](#jobs-toc-heading-238)
-  - [229、JobsOCSplash](#jobs-toc-heading-239)
-  - [230、JobsOCStabilitySupport](#jobs-toc-heading-240)
-  - [231、JobsOCTimer](#jobs-toc-heading-241)
-  - [232、JobsOCTimer](#jobs-toc-heading-242)
-  - [233、JobsOCTimer](#jobs-toc-heading-243)
-  - [234、JobsOCTimerMgr](#jobs-toc-heading-244)
-  - [235、JobsOCTimerMgr](#jobs-toc-heading-245)
-  - [236、JobsOCTimerMgr](#jobs-toc-heading-246)
-  - [237、JobsOCTools](#jobs-toc-heading-247)
-  - [238、JobsOCTools](#jobs-toc-heading-248)
-  - [239、JobsOCTools](#jobs-toc-heading-249)
-  - [240、JobsOCUILabelScrolling](#jobs-toc-heading-250)
-  - [241、JobsOCUILabelScrolling](#jobs-toc-heading-251)
-  - [242、JobsOCUILabelScrolling](#jobs-toc-heading-252)
-  - [243、JobsOCVideoRecorder](#jobs-toc-heading-253)
-  - [244、JobsOCVideoRecorder](#jobs-toc-heading-254)
-  - [245、JobsOCVideoRecorder](#jobs-toc-heading-255)
-  - [246、JobsOCWebSocket](#jobs-toc-heading-256)
-  - [247、JobsOCWebSocket](#jobs-toc-heading-257)
-  - [248、JobsOCWebSocket](#jobs-toc-heading-258)
-  - [249、JobsPresentTransitionMgr](#jobs-toc-heading-259)
-  - [250、JobsPresentTransitionMgr](#jobs-toc-heading-260)
-  - [251、JobsPresentTransitionMgr](#jobs-toc-heading-261)
-  - [252、JobsProgressBar](#jobs-toc-heading-262)
-  - [253、JobsProgressBar](#jobs-toc-heading-263)
-  - [254、JobsProgressBar](#jobs-toc-heading-264)
-  - [255、JobsRandomUtils](#jobs-toc-heading-265)
-  - [256、JobsRandomUtils](#jobs-toc-heading-266)
-  - [257、JobsRandomUtils](#jobs-toc-heading-267)
-  - [258、JobsRichTextUtils](#jobs-toc-heading-268)
-  - [259、JobsRichTextUtils](#jobs-toc-heading-269)
-  - [260、JobsRichTextUtils](#jobs-toc-heading-270)
-  - [261、JobsScreenCapture](#jobs-toc-heading-271)
-  - [262、JobsScreenCapture](#jobs-toc-heading-272)
-  - [263、JobsScreenCapture](#jobs-toc-heading-273)
-  - [264、JobsStringUtils](#jobs-toc-heading-274)
-  - [265、JobsStringUtils](#jobs-toc-heading-275)
-  - [266、JobsStringUtils](#jobs-toc-heading-276)
-  - [267、JobsSuspend](#jobs-toc-heading-277)
-  - [268、JobsSuspend](#jobs-toc-heading-278)
-  - [269、JobsSuspend](#jobs-toc-heading-279)
-  - [270、JobsTabBarCtrl](#jobs-toc-heading-280)
-  - [271、JobsTabBarCtrl](#jobs-toc-heading-281)
-  - [272、JobsTabBarCtrl](#jobs-toc-heading-282)
-  - [273、JobsTimeUtils](#jobs-toc-heading-283)
-  - [274、JobsTimeUtils](#jobs-toc-heading-284)
-  - [275、JobsTimeUtils](#jobs-toc-heading-285)
-  - [276、JobsUploadingProgressView](#jobs-toc-heading-286)
-  - [277、JobsUploadingProgressView](#jobs-toc-heading-287)
-  - [278、JobsUploadingProgressView](#jobs-toc-heading-288)
-  - [279、JobsViewNavigator](#jobs-toc-heading-289)
-  - [280、JobsViewNavigator](#jobs-toc-heading-290)
-  - [281、JobsViewNavigator](#jobs-toc-heading-291)
-  - [282、JobsViewPush](#jobs-toc-heading-292)
-  - [283、JobsViewPush](#jobs-toc-heading-293)
-  - [284、JobsViewPush](#jobs-toc-heading-294)
-  - [285、JobsWallet](#jobs-toc-heading-295)
-  - [286、JobsWallet](#jobs-toc-heading-296)
-  - [287、JobsWallet](#jobs-toc-heading-297)
-  - [288、LMJDropdownMenuExtra](#jobs-toc-heading-298)
-  - [289、LMJDropdownMenuExtra](#jobs-toc-heading-299)
-  - [290、LMJDropdownMenuExtra](#jobs-toc-heading-300)
-  - [291、MGSwipeTableCellExtra](#jobs-toc-heading-301)
-  - [292、MGSwipeTableCellExtra](#jobs-toc-heading-302)
-  - [293、MGSwipeTableCellExtra](#jobs-toc-heading-303)
-  - [294、MJRefreshExtra](#jobs-toc-heading-304)
-  - [295、MJRefreshExtra](#jobs-toc-heading-305)
-  - [296、MJRefreshExtra](#jobs-toc-heading-306)
-  - [297、RACExtra](#jobs-toc-heading-307)
-  - [298、ReachabilityExtra](#jobs-toc-heading-308)
-  - [299、ReachabilityExtra](#jobs-toc-heading-309)
-  - [300、ReachabilityExtra](#jobs-toc-heading-310)
-  - [301、SRWebSocketExtra](#jobs-toc-heading-311)
-  - [302、SRWebSocketExtra](#jobs-toc-heading-312)
-  - [303、SRWebSocketExtra](#jobs-toc-heading-313)
-  - [304、SYSAlertControllerExtra](#jobs-toc-heading-314)
-  - [305、SYSAlertControllerExtra](#jobs-toc-heading-315)
-  - [306、SYSAlertControllerExtra](#jobs-toc-heading-316)
-  - [307、SZTextViewExtra](#jobs-toc-heading-317)
-  - [308、SZTextViewExtra](#jobs-toc-heading-318)
-  - [309、SZTextViewExtra](#jobs-toc-heading-319)
-  - [310、TABAnimated](#jobs-toc-heading-320)
-  - [311、TFPopup](#jobs-toc-heading-321)
-  - [312、TFPopupExtra](#jobs-toc-heading-322)
-  - [313、TFPopupExtra](#jobs-toc-heading-323)
-  - [314、TFPopupExtra](#jobs-toc-heading-324)
-  - [315、TKPermissionKit](#jobs-toc-heading-325)
-  - [316、Texture](#jobs-toc-heading-326)
-  - [317、This](#jobs-toc-heading-327)
-  - [318、This](#jobs-toc-heading-328)
-  - [319、This](#jobs-toc-heading-329)
-  - [320、UIBaseTextFieldDSL](#jobs-toc-heading-330)
-  - [321、UIBaseTextFieldDSL](#jobs-toc-heading-331)
-  - [322、UIBaseTextFieldDSL](#jobs-toc-heading-332)
-  - [323、WHToastExtra](#jobs-toc-heading-333)
-  - [324、WHToastExtra](#jobs-toc-heading-334)
-  - [325、WHToastExtra](#jobs-toc-heading-335)
-  - [326、WMZCode](#jobs-toc-heading-336)
-  - [327、XYColorOC](#jobs-toc-heading-337)
-  - [328、YTKNetworkExtra](#jobs-toc-heading-338)
-  - [329、YTKNetworkExtra](#jobs-toc-heading-339)
-  - [330、YTKNetworkExtra](#jobs-toc-heading-340)
-  - [331、YYKits](#jobs-toc-heading-341)
-  - [332、ZBNetworking](#jobs-toc-heading-342)
-  - [333、ZFPlayerExtra](#jobs-toc-heading-343)
-  - [334、ZFPlayerExtra](#jobs-toc-heading-344)
-  - [335、ZFPlayerExtra](#jobs-toc-heading-345)
-  - [336、ZMJCellExtra](#jobs-toc-heading-346)
-  - [337、ZMJCellExtra](#jobs-toc-heading-347)
-  - [338、ZMJCellExtra](#jobs-toc-heading-348)
-  - [339、ZWPullMenuView](#jobs-toc-heading-349)
-- [九、生成的文件](#jobs-toc-heading-350)
+  - [2、BEMCheckBox](#jobs-toc-heading-12)
+  - [3、BRPickerView](#jobs-toc-heading-13)
+  - [4、BRPickerViewExtra](#jobs-toc-heading-14)
+  - [5、DeviceKit](#jobs-toc-heading-15)
+  - [6、FDFullscreenPopGesture](#jobs-toc-heading-16)
+  - [7、FMDatabaseExtra](#jobs-toc-heading-17)
+  - [8、FSCalendar](#jobs-toc-heading-18)
+  - [9、FSCalendarExtra](#jobs-toc-heading-19)
+  - [10、FileFolderHandleTool](#jobs-toc-heading-20)
+  - [11、GKCustomNavigationBarExtra](#jobs-toc-heading-21)
+  - [12、GTCaptcha4](#jobs-toc-heading-22)
+  - [13、HTMLDocumentExtra](#jobs-toc-heading-23)
+  - [14、HXPhotoManagerExtra](#jobs-toc-heading-24)
+  - [15、HXPhotoViewExtra](#jobs-toc-heading-25)
+  - [16、IQKeyboardManagerExtra](#jobs-toc-heading-26)
+  - [17、JXCategoryViewExtra](#jobs-toc-heading-27)
+  - [18、JobsAPIs](#jobs-toc-heading-28)
+  - [19、JobsAppDoor](#jobs-toc-heading-29)
+  - [20、JobsAppIconRibbon](#jobs-toc-heading-30)
+  - [21、JobsAppTools](#jobs-toc-heading-31)
+  - [22、JobsBasePopupView](#jobs-toc-heading-32)
+  - [23、JobsBaseUI](#jobs-toc-heading-33)
+  - [24、JobsBioKit](#jobs-toc-heading-34)
+  - [25、JobsBitsMonitor](#jobs-toc-heading-35)
+  - [26、JobsBlock](#jobs-toc-heading-36)
+  - [27、JobsBluetooth](#jobs-toc-heading-37)
+  - [28、JobsByOCPods](#jobs-toc-heading-38)
+  - [29、JobsCallBackBlockDSL](#jobs-toc-heading-39)
+  - [30、JobsClass](#jobs-toc-heading-40)
+  - [31、JobsClockView](#jobs-toc-heading-41)
+  - [32、JobsCountdownBtn](#jobs-toc-heading-42)
+  - [33、JobsCryptography](#jobs-toc-heading-43)
+  - [34、JobsCustomView](#jobs-toc-heading-44)
+  - [35、JobsDebug](#jobs-toc-heading-45)
+  - [36、JobsDebugPanel](#jobs-toc-heading-46)
+  - [37、JobsDeviceInfo](#jobs-toc-heading-47)
+  - [38、JobsDropDownListView](#jobs-toc-heading-48)
+  - [39、JobsFiltrationView](#jobs-toc-heading-49)
+  - [40、JobsFuseAnimation](#jobs-toc-heading-50)
+  - [41、JobsGestureLock](#jobs-toc-heading-51)
+  - [42、JobsGetWindow](#jobs-toc-heading-52)
+  - [43、JobsHotLabel](#jobs-toc-heading-53)
+  - [44、JobsIconfont](#jobs-toc-heading-54)
+  - [45、JobsImageNumberView](#jobs-toc-heading-55)
+  - [46、JobsImageRotation](#jobs-toc-heading-56)
+  - [47、JobsLanMgr](#jobs-toc-heading-57)
+  - [48、JobsLinkageMenuView](#jobs-toc-heading-58)
+  - [49、JobsLoadingImage](#jobs-toc-heading-59)
+  - [50、JobsLocker](#jobs-toc-heading-60)
+  - [51、JobsLuckyEnvelopeRain](#jobs-toc-heading-61)
+  - [52、JobsMakes](#jobs-toc-heading-62)
+  - [53、JobsMarqueeView](#jobs-toc-heading-63)
+  - [54、JobsMenuView](#jobs-toc-heading-64)
+  - [55、JobsModel](#jobs-toc-heading-65)
+  - [56、JobsModelDSL](#jobs-toc-heading-66)
+  - [57、JobsMonitorNetwoking](#jobs-toc-heading-67)
+  - [58、JobsNavBar](#jobs-toc-heading-68)
+  - [59、JobsNavigationTransitionMgr](#jobs-toc-heading-69)
+  - [60、JobsNetWorkTools](#jobs-toc-heading-70)
+  - [61、JobsOCAudioRecorder](#jobs-toc-heading-71)
+  - [62、JobsOCCalendar](#jobs-toc-heading-72)
+  - [63、JobsOCComment](#jobs-toc-heading-73)
+  - [64、JobsOCCountryCodeCtrl](#jobs-toc-heading-74)
+  - [65、JobsOCDSL](#jobs-toc-heading-75)
+  - [66、JobsOCDefs](#jobs-toc-heading-76)
+  - [67、JobsOCDeviceGuard](#jobs-toc-heading-77)
+  - [68、JobsOCExcel](#jobs-toc-heading-78)
+  - [69、JobsOCGraphicCaptcha](#jobs-toc-heading-79)
+  - [70、JobsOCKeyboardMgr](#jobs-toc-heading-80)
+  - [71、JobsOCMarkdown](#jobs-toc-heading-81)
+  - [72、JobsOCNumberStepper](#jobs-toc-heading-82)
+  - [73、JobsOCOpen](#jobs-toc-heading-83)
+  - [74、JobsOCPatch](#jobs-toc-heading-84)
+  - [75、JobsOCProtocols](#jobs-toc-heading-85)
+  - [76、JobsOCRefresher](#jobs-toc-heading-86)
+  - [77、JobsOCRuntimeKits](#jobs-toc-heading-87)
+  - [78、JobsOCSearcher](#jobs-toc-heading-88)
+  - [79、JobsOCSkeletonView](#jobs-toc-heading-89)
+  - [80、JobsOCSnowflake](#jobs-toc-heading-90)
+  - [81、JobsOCSplash](#jobs-toc-heading-91)
+  - [82、JobsOCStabilitySupport](#jobs-toc-heading-92)
+  - [83、JobsOCTimer](#jobs-toc-heading-93)
+  - [84、JobsOCTimerMgr](#jobs-toc-heading-94)
+  - [85、JobsOCTools](#jobs-toc-heading-95)
+  - [86、JobsOCUILabelScrolling](#jobs-toc-heading-96)
+  - [87、JobsOCVideoRecorder](#jobs-toc-heading-97)
+  - [88、JobsOCWebSocket](#jobs-toc-heading-98)
+  - [89、JobsPresentTransitionMgr](#jobs-toc-heading-99)
+  - [90、JobsProgressBar](#jobs-toc-heading-100)
+  - [91、JobsRandomUtils](#jobs-toc-heading-101)
+  - [92、JobsRichTextUtils](#jobs-toc-heading-102)
+  - [93、JobsRustOCR](#jobs-toc-heading-103)
+  - [94、JobsScreenCapture](#jobs-toc-heading-104)
+  - [95、JobsStringUtils](#jobs-toc-heading-105)
+  - [96、JobsSuspend](#jobs-toc-heading-106)
+  - [97、JobsTabBarCtrl](#jobs-toc-heading-107)
+  - [98、JobsTimeUtils](#jobs-toc-heading-108)
+  - [99、JobsUploadingProgressView](#jobs-toc-heading-109)
+  - [100、JobsViewNavigator](#jobs-toc-heading-110)
+  - [101、JobsViewPush](#jobs-toc-heading-111)
+  - [102、JobsWallet](#jobs-toc-heading-112)
+  - [103、LMJDropdownMenuExtra](#jobs-toc-heading-113)
+  - [104、MGSwipeTableCellExtra](#jobs-toc-heading-114)
+  - [105、MJRefreshExtra](#jobs-toc-heading-115)
+  - [106、RACExtra](#jobs-toc-heading-116)
+  - [107、ReachabilityExtra](#jobs-toc-heading-117)
+  - [108、SRWebSocketExtra](#jobs-toc-heading-118)
+  - [109、SYSAlertControllerExtra](#jobs-toc-heading-119)
+  - [110、SZTextViewExtra](#jobs-toc-heading-120)
+  - [111、TABAnimated](#jobs-toc-heading-121)
+  - [112、TFPopup](#jobs-toc-heading-122)
+  - [113、TFPopupExtra](#jobs-toc-heading-123)
+  - [114、TKPermissionKit](#jobs-toc-heading-124)
+  - [115、Texture](#jobs-toc-heading-125)
+  - [116、This](#jobs-toc-heading-126)
+  - [117、UIBaseTextFieldDSL](#jobs-toc-heading-127)
+  - [118、WHToastExtra](#jobs-toc-heading-128)
+  - [119、WMZCode](#jobs-toc-heading-129)
+  - [120、XYColorOC](#jobs-toc-heading-130)
+  - [121、YTKNetworkExtra](#jobs-toc-heading-131)
+  - [122、YYKits](#jobs-toc-heading-132)
+  - [123、ZBNetworking](#jobs-toc-heading-133)
+  - [124、ZFPlayerExtra](#jobs-toc-heading-134)
+  - [125、ZMJCellExtra](#jobs-toc-heading-135)
+  - [126、ZWPullMenuView](#jobs-toc-heading-136)
+- [九、生成的文件](#jobs-toc-heading-137)
 
 </details>
 <!-- jobs-toc:end -->
@@ -362,18 +149,18 @@
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 此文件由脚本自动运行分析得出
-- 分析目录：`/Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods`
-- 生成时间：`2026-11-03 14:30:34`
-- Podspec 数量：`339`
-- 0 下游依赖 Pod 数量：`28`
-- 全部依赖边数量：`819`
-- 仓库内 Pod 依赖边数量：`683`
+- 分析目录：`/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods`
+- 生成时间：`2026-11-26 21:29:56`
+- Podspec 数量：`126`
+- 0 下游依赖 Pod 数量：`15`
+- 全部依赖边数量：`820`
+- 仓库内 Pod 依赖边数量：`684`
 - Pod 间循环依赖数量：`0`
 - 已过滤同 Pod 内部 subspec 依赖数量：`22`
-- 外部依赖来源注释文件数量：`69`
-- 已识别外部依赖来源链接数量：`78`
-- DSL 执行式解析 Podspec 数量：`76`
-- 静态兜底解析 Podspec 数量：`263`
+- 外部依赖来源注释文件数量：`65`
+- 已识别外部依赖来源链接数量：`79`
+- DSL 执行式解析 Podspec 数量：`77`
+- 静态兜底解析 Podspec 数量：`49`
 
 > 更易读的动态关系图见：`PodspecDependencies_interactive.html`，其中默认保留 2D 关系图，并新增可拖动旋转的 3D 空间图。
 
@@ -383,612 +170,185 @@
 
 | Pod | Podspec | DSL 解析失败原因 |
 |---|---|---|
-| [**AFSecurityPolicyExtra**](#AFSecurityPolicyExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/AFSecurityPolicyExtra@Pods/AFSecurityPolicyExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/AFSecurityPolicyExtra@Pods/JobsPodspecKit |
-| [**AFSecurityPolicyExtra**](#AFSecurityPolicyExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/AFSecurityPolicyExtra@Pods/AFSecurityPolicyExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/AFSecurityPolicyExtra@Pods/JobsPodspecKit |
-| [**BRPickerViewExtra**](#BRPickerViewExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/BRPickerViewExtra@Pods/BRPickerViewExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/BRPickerViewExtra@Pods/JobsPodspecKit |
-| [**BRPickerViewExtra**](#BRPickerViewExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/BRPickerViewExtra@Pods/BRPickerViewExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/BRPickerViewExtra@Pods/JobsPodspecKit |
-| [**FMDatabaseExtra**](#FMDatabaseExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FMDatabaseExtra@Pods/FMDatabaseExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FMDatabaseExtra@Pods/JobsPodspecKit |
-| [**FMDatabaseExtra**](#FMDatabaseExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FMDatabaseExtra@Pods/FMDatabaseExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FMDatabaseExtra@Pods/JobsPodspecKit |
 | [**FMDatabaseExtra**](#FMDatabaseExtra) | `JobsByPods/FMDatabaseExtra@Pods/FMDatabaseExtra.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**FSCalendarExtra**](#FSCalendarExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FSCalendarExtra@Pods/FSCalendarExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FSCalendarExtra@Pods/JobsPodspecKit |
-| [**FSCalendarExtra**](#FSCalendarExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FSCalendarExtra@Pods/FSCalendarExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FSCalendarExtra@Pods/JobsPodspecKit |
-| [**FileFolderHandleTool**](#FileFolderHandleTool) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FileFolderHandleTool@Pods/FileFolderHandleTool.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FileFolderHandleTool@Pods/JobsPodspecKit |
 | [**FileFolderHandleTool**](#FileFolderHandleTool) | `JobsByPods/FileFolderHandleTool@Pods/FileFolderHandleTool.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**FileFolderHandleTool**](#FileFolderHandleTool) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FileFolderHandleTool@Pods/FileFolderHandleTool.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FileFolderHandleTool@Pods/JobsPodspecKit |
-| [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/GKCustomNavigationBarExtra@Pods/GKCustomNavigationBarExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/GKCustomNavigationBarExtra@Pods/JobsPodspecKit |
-| [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/GKCustomNavigationBarExtra@Pods/GKCustomNavigationBarExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/GKCustomNavigationBarExtra@Pods/JobsPodspecKit |
-| [**HTMLDocumentExtra**](#HTMLDocumentExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HTMLDocumentExtra@Pods/HTMLDocumentExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HTMLDocumentExtra@Pods/JobsPodspecKit |
-| [**HTMLDocumentExtra**](#HTMLDocumentExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HTMLDocumentExtra@Pods/HTMLDocumentExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HTMLDocumentExtra@Pods/JobsPodspecKit |
-| [**HXPhotoManagerExtra**](#HXPhotoManagerExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HXPhotoManagerExtra@Pods/HXPhotoManagerExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HXPhotoManagerExtra@Pods/JobsPodspecKit |
-| [**HXPhotoManagerExtra**](#HXPhotoManagerExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HXPhotoManagerExtra@Pods/HXPhotoManagerExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HXPhotoManagerExtra@Pods/JobsPodspecKit |
-| [**HXPhotoViewExtra**](#HXPhotoViewExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HXPhotoViewExtra@Pods/HXPhotoViewExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HXPhotoViewExtra@Pods/JobsPodspecKit |
-| [**HXPhotoViewExtra**](#HXPhotoViewExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HXPhotoViewExtra@Pods/HXPhotoViewExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HXPhotoViewExtra@Pods/JobsPodspecKit |
-| [**IQKeyboardManagerExtra**](#IQKeyboardManagerExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/IQKeyboardManagerExtra@Pods/IQKeyboardManagerExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/IQKeyboardManagerExtra@Pods/JobsPodspecKit |
-| [**IQKeyboardManagerExtra**](#IQKeyboardManagerExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/IQKeyboardManagerExtra@Pods/IQKeyboardManagerExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/IQKeyboardManagerExtra@Pods/JobsPodspecKit |
-| [**JXCategoryViewExtra**](#JXCategoryViewExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JXCategoryViewExtra@Pods/JXCategoryViewExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JXCategoryViewExtra@Pods/JobsPodspecKit |
-| [**JXCategoryViewExtra**](#JXCategoryViewExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JXCategoryViewExtra@Pods/JXCategoryViewExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JXCategoryViewExtra@Pods/JobsPodspecKit |
 | [**JobsAPIs**](#JobsAPIs) | `JobsByPods/JobsAPIs@Pods/JobsAPIs.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsAPIs**](#JobsAPIs) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAPIs@Pods/JobsAPIs.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAPIs@Pods/JobsPodspecKit |
-| [**JobsAPIs**](#JobsAPIs) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAPIs@Pods/JobsAPIs.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAPIs@Pods/JobsPodspecKit |
-| [**JobsAppDoor**](#JobsAppDoor) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppDoor@Pods/JobsAppDoor.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppDoor@Pods/JobsPodspecKit |
-| [**JobsAppDoor**](#JobsAppDoor) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppDoor@Pods/JobsAppDoor.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppDoor@Pods/JobsPodspecKit |
-| [**JobsAppIconRibbon**](#JobsAppIconRibbon) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppIconRibbon@Pods/JobsAppIconRibbon.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppIconRibbon@Pods/JobsPodspecKit |
-| [**JobsAppIconRibbon**](#JobsAppIconRibbon) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppIconRibbon@Pods/JobsAppIconRibbon.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppIconRibbon@Pods/JobsPodspecKit |
-| [**JobsAppTools**](#JobsAppTools) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppTools@Pods/JobsAppTools.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppTools@Pods/JobsPodspecKit |
 | [**JobsAppTools**](#JobsAppTools) | `JobsByPods/JobsAppTools@Pods/JobsAppTools.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsAppTools**](#JobsAppTools) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppTools@Pods/JobsAppTools.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppTools@Pods/JobsPodspecKit |
-| [**JobsBasePopupView**](#JobsBasePopupView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBasePopupView@Pods/JobsBasePopupView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBasePopupView@Pods/JobsPodspecKit |
-| [**JobsBasePopupView**](#JobsBasePopupView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBasePopupView@Pods/JobsBasePopupView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBasePopupView@Pods/JobsPodspecKit |
-| [**JobsBaseUI**](#JobsBaseUI) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBaseUI@Pods/JobsBaseUI.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBaseUI@Pods/JobsPodspecKit |
-| [**JobsBaseUI**](#JobsBaseUI) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBaseUI@Pods/JobsBaseUI.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBaseUI@Pods/JobsPodspecKit |
 | [**JobsBaseUI**](#JobsBaseUI) | `JobsByPods/JobsBaseUI@Pods/JobsBaseUI.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsBioKit**](#JobsBioKit) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBioKit@Pods/JobsBioKit.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBioKit@Pods/JobsPodspecKit |
 | [**JobsBioKit**](#JobsBioKit) | `JobsByPods/JobsBioKit@Pods/JobsBioKit.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsBioKit**](#JobsBioKit) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBioKit@Pods/JobsBioKit.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBioKit@Pods/JobsPodspecKit |
-| [**JobsBitsMonitor**](#JobsBitsMonitor) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBitsMonitor@Pods/JobsBitsMonitor.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBitsMonitor@Pods/JobsPodspecKit |
 | [**JobsBitsMonitor**](#JobsBitsMonitor) | `JobsByPods/JobsBitsMonitor@Pods/JobsBitsMonitor.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsBitsMonitor**](#JobsBitsMonitor) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBitsMonitor@Pods/JobsBitsMonitor.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBitsMonitor@Pods/JobsPodspecKit |
 | [**JobsBlock**](#JobsBlock) | `JobsByPods/JobsBlock@Pods/JobsBlock.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsBlock**](#JobsBlock) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBlock@Pods/JobsBlock.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBlock@Pods/JobsPodspecKit |
-| [**JobsBlock**](#JobsBlock) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBlock@Pods/JobsBlock.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBlock@Pods/JobsPodspecKit |
-| [**JobsBluetooth**](#JobsBluetooth) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBluetooth@Pods/JobsBluetooth.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBluetooth@Pods/JobsPodspecKit |
 | [**JobsBluetooth**](#JobsBluetooth) | `JobsByPods/JobsBluetooth@Pods/JobsBluetooth.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsBluetooth**](#JobsBluetooth) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBluetooth@Pods/JobsBluetooth.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBluetooth@Pods/JobsPodspecKit |
-| [**JobsByOCPods**](#JobsByOCPods) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsByOCPods@Pods/JobsByOCPods.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsByOCPods@Pods/JobsPodspecKit |
-| [**JobsByOCPods**](#JobsByOCPods) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsByOCPods@Pods/JobsByOCPods.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsByOCPods@Pods/JobsPodspecKit |
 | [**JobsByOCPods**](#JobsByOCPods) | `JobsByPods/JobsByOCPods@Pods/JobsByOCPods.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsCallBackBlockDSL**](#JobsCallBackBlockDSL) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCallBackBlockDSL@Pods/JobsCallBackBlockDSL.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCallBackBlockDSL@Pods/JobsPodspecKit |
-| [**JobsCallBackBlockDSL**](#JobsCallBackBlockDSL) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCallBackBlockDSL@Pods/JobsCallBackBlockDSL.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCallBackBlockDSL@Pods/JobsPodspecKit |
 | [**JobsCallBackBlockDSL**](#JobsCallBackBlockDSL) | `JobsByPods/JobsCallBackBlockDSL@Pods/JobsCallBackBlockDSL.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsClass**](#JobsClass) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsClass@Pods/JobsClass.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsClass@Pods/JobsPodspecKit |
 | [**JobsClass**](#JobsClass) | `JobsByPods/JobsClass@Pods/JobsClass.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsClass**](#JobsClass) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsClass@Pods/JobsClass.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsClass@Pods/JobsPodspecKit |
 | [**JobsClockView**](#JobsClockView) | `JobsByPods/JobsClockView@Pods/JobsClockView.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsClockView**](#JobsClockView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsClockView@Pods/JobsClockView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsClockView@Pods/JobsPodspecKit |
-| [**JobsClockView**](#JobsClockView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsClockView@Pods/JobsClockView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsClockView@Pods/JobsPodspecKit |
-| [**JobsCountdownBtn**](#JobsCountdownBtn) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCountdownBtn@Pods/JobsCountdownBtn.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCountdownBtn@Pods/JobsPodspecKit |
-| [**JobsCountdownBtn**](#JobsCountdownBtn) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCountdownBtn@Pods/JobsCountdownBtn.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCountdownBtn@Pods/JobsPodspecKit |
 | [**JobsCryptography**](#JobsCryptography) | `JobsByPods/JobsCryptography@Pods/JobsCryptography.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsCryptography**](#JobsCryptography) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCryptography@Pods/JobsCryptography.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCryptography@Pods/JobsPodspecKit |
-| [**JobsCryptography**](#JobsCryptography) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCryptography@Pods/JobsCryptography.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCryptography@Pods/JobsPodspecKit |
-| [**JobsCustomView**](#JobsCustomView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCustomView@Pods/JobsCustomView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCustomView@Pods/JobsPodspecKit |
-| [**JobsCustomView**](#JobsCustomView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCustomView@Pods/JobsCustomView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCustomView@Pods/JobsPodspecKit |
 | [**JobsDebug**](#JobsDebug) | `JobsByPods/JobsDebug@Pods/JobsDebug.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsDebug**](#JobsDebug) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDebug@Pods/JobsDebug.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDebug@Pods/JobsPodspecKit |
-| [**JobsDebug**](#JobsDebug) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDebug@Pods/JobsDebug.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDebug@Pods/JobsPodspecKit |
-| [**JobsDebugPanel**](#JobsDebugPanel) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDebugPanel@Pods/JobsDebugPanel.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDebugPanel@Pods/JobsPodspecKit |
-| [**JobsDebugPanel**](#JobsDebugPanel) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDebugPanel@Pods/JobsDebugPanel.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDebugPanel@Pods/JobsPodspecKit |
-| [**JobsDeviceInfo**](#JobsDeviceInfo) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDeviceInfo@Pods/JobsDeviceInfo.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDeviceInfo@Pods/JobsPodspecKit |
-| [**JobsDeviceInfo**](#JobsDeviceInfo) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDeviceInfo@Pods/JobsDeviceInfo.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDeviceInfo@Pods/JobsPodspecKit |
-| [**JobsDropDownListView**](#JobsDropDownListView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDropDownListView@Pods/JobsDropDownListView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDropDownListView@Pods/JobsPodspecKit |
-| [**JobsDropDownListView**](#JobsDropDownListView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDropDownListView@Pods/JobsDropDownListView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDropDownListView@Pods/JobsPodspecKit |
-| [**JobsFiltrationView**](#JobsFiltrationView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsFiltrationView@Pods/JobsFiltrationView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsFiltrationView@Pods/JobsPodspecKit |
-| [**JobsFiltrationView**](#JobsFiltrationView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsFiltrationView@Pods/JobsFiltrationView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsFiltrationView@Pods/JobsPodspecKit |
-| [**JobsFuseAnimation**](#JobsFuseAnimation) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsFuseAnimation@Pods/JobsPodspecKit |
-| [**JobsFuseAnimation**](#JobsFuseAnimation) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsFuseAnimation@Pods/JobsPodspecKit |
-| [**JobsGestureLock**](#JobsGestureLock) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsGestureLock@Pods/JobsGestureLock.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsGestureLock@Pods/JobsPodspecKit |
-| [**JobsGestureLock**](#JobsGestureLock) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsGestureLock@Pods/JobsGestureLock.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsGestureLock@Pods/JobsPodspecKit |
 | [**JobsGetWindow**](#JobsGetWindow) | `JobsByPods/JobsGetWindow@Pods/JobsGetWindow.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsGetWindow**](#JobsGetWindow) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsGetWindow@Pods/JobsGetWindow.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsGetWindow@Pods/JobsPodspecKit |
-| [**JobsGetWindow**](#JobsGetWindow) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsGetWindow@Pods/JobsGetWindow.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsGetWindow@Pods/JobsPodspecKit |
-| [**JobsHotLabel**](#JobsHotLabel) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsHotLabel@Pods/JobsHotLabel.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsHotLabel@Pods/JobsPodspecKit |
-| [**JobsHotLabel**](#JobsHotLabel) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsHotLabel@Pods/JobsHotLabel.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsHotLabel@Pods/JobsPodspecKit |
-| [**JobsIconfont**](#JobsIconfont) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsIconfont@Pods/JobsIconfont.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsIconfont**](#JobsIconfont) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsIconfont@Pods/JobsIconfont.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
 | [**JobsIconfont**](#JobsIconfont) | `JobsByPods/JobsIconfont@Pods/JobsIconfont.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsImageNumberView**](#JobsImageNumberView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsImageNumberView@Pods/JobsImageNumberView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsImageNumberView@Pods/JobsPodspecKit |
-| [**JobsImageNumberView**](#JobsImageNumberView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsImageNumberView@Pods/JobsImageNumberView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsImageNumberView@Pods/JobsPodspecKit |
 | [**JobsImageNumberView**](#JobsImageNumberView) | `JobsByPods/JobsImageNumberView@Pods/JobsImageNumberView.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
 | [**JobsImageRotation**](#JobsImageRotation) | `JobsByPods/JobsImageRotation@Pods/JobsImageRotation.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsImageRotation**](#JobsImageRotation) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsImageRotation@Pods/JobsImageRotation.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsImageRotation@Pods/JobsPodspecKit |
-| [**JobsImageRotation**](#JobsImageRotation) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsImageRotation@Pods/JobsImageRotation.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsImageRotation@Pods/JobsPodspecKit |
-| [**JobsLanMgr**](#JobsLanMgr) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLanMgr@Pods/JobsLanMgr.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLanMgr@Pods/JobsPodspecKit |
-| [**JobsLanMgr**](#JobsLanMgr) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLanMgr@Pods/JobsLanMgr.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLanMgr@Pods/JobsPodspecKit |
-| [**JobsLinkageMenuView**](#JobsLinkageMenuView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLinkageMenuView@Pods/JobsLinkageMenuView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLinkageMenuView@Pods/JobsPodspecKit |
-| [**JobsLinkageMenuView**](#JobsLinkageMenuView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLinkageMenuView@Pods/JobsLinkageMenuView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLinkageMenuView@Pods/JobsPodspecKit |
-| [**JobsLoadingImage**](#JobsLoadingImage) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLoadingImage@Pods/JobsLoadingImage.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLoadingImage@Pods/JobsPodspecKit |
-| [**JobsLoadingImage**](#JobsLoadingImage) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLoadingImage@Pods/JobsLoadingImage.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLoadingImage@Pods/JobsPodspecKit |
-| [**JobsLocker**](#JobsLocker) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLocker@Pods/JobsLocker.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLocker@Pods/JobsPodspecKit |
-| [**JobsLocker**](#JobsLocker) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLocker@Pods/JobsLocker.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLocker@Pods/JobsPodspecKit |
-| [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLuckyEnvelopeRain@Pods/JobsLuckyEnvelopeRain.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLuckyEnvelopeRain@Pods/JobsPodspecKit |
-| [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLuckyEnvelopeRain@Pods/JobsLuckyEnvelopeRain.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLuckyEnvelopeRain@Pods/JobsPodspecKit |
-| [**JobsMakes**](#JobsMakes) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMakes@Pods/JobsMakes.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMakes@Pods/JobsPodspecKit |
-| [**JobsMakes**](#JobsMakes) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMakes@Pods/JobsMakes.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMakes@Pods/JobsPodspecKit |
-| [**JobsMarqueeView**](#JobsMarqueeView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMarqueeView@Pods/JobsMarqueeView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMarqueeView@Pods/JobsPodspecKit |
 | [**JobsMarqueeView**](#JobsMarqueeView) | `JobsByPods/JobsMarqueeView@Pods/JobsMarqueeView.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsMarqueeView**](#JobsMarqueeView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMarqueeView@Pods/JobsMarqueeView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMarqueeView@Pods/JobsPodspecKit |
-| [**JobsMenuView**](#JobsMenuView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMenuView@Pods/JobsMenuView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMenuView@Pods/JobsPodspecKit |
-| [**JobsMenuView**](#JobsMenuView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMenuView@Pods/JobsMenuView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMenuView@Pods/JobsPodspecKit |
-| [**JobsModel**](#JobsModel) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsModel@Pods/JobsModel.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsModel@Pods/JobsPodspecKit |
 | [**JobsModel**](#JobsModel) | `JobsByPods/JobsModel@Pods/JobsModel.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsModel**](#JobsModel) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsModel@Pods/JobsModel.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsModel@Pods/JobsPodspecKit |
-| [**JobsModelDSL**](#JobsModelDSL) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsModelDSL@Pods/JobsModelDSL.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsModelDSL@Pods/JobsPodspecKit |
-| [**JobsModelDSL**](#JobsModelDSL) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsModelDSL@Pods/JobsModelDSL.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsModelDSL@Pods/JobsPodspecKit |
-| [**JobsMonitorNetwoking**](#JobsMonitorNetwoking) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMonitorNetwoking@Pods/JobsMonitorNetwoking.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMonitorNetwoking@Pods/JobsPodspecKit |
-| [**JobsMonitorNetwoking**](#JobsMonitorNetwoking) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMonitorNetwoking@Pods/JobsMonitorNetwoking.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMonitorNetwoking@Pods/JobsPodspecKit |
-| [**JobsNavBar**](#JobsNavBar) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNavBar@Pods/JobsNavBar.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNavBar@Pods/JobsPodspecKit |
-| [**JobsNavBar**](#JobsNavBar) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNavBar@Pods/JobsNavBar.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNavBar@Pods/JobsPodspecKit |
-| [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNavigationTransitionMgr@Pods/JobsNavigationTransitionMgr.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNavigationTransitionMgr@Pods/JobsPodspecKit |
-| [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNavigationTransitionMgr@Pods/JobsNavigationTransitionMgr.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNavigationTransitionMgr@Pods/JobsPodspecKit |
 | [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr) | `JobsByPods/JobsNavigationTransitionMgr@Pods/JobsNavigationTransitionMgr.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsNetWorkTools**](#JobsNetWorkTools) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNetWorkTools@Pods/JobsNetWorkTools.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNetWorkTools@Pods/JobsPodspecKit |
 | [**JobsNetWorkTools**](#JobsNetWorkTools) | `JobsByPods/JobsNetWorkTools@Pods/JobsNetWorkTools.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsNetWorkTools**](#JobsNetWorkTools) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNetWorkTools@Pods/JobsNetWorkTools.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNetWorkTools@Pods/JobsPodspecKit |
-| [**JobsOCAudioRecorder**](#JobsOCAudioRecorder) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCAudioRecorder@Pods/JobsOCAudioRecorder.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCAudioRecorder@Pods/JobsPodspecKit |
-| [**JobsOCAudioRecorder**](#JobsOCAudioRecorder) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCAudioRecorder@Pods/JobsOCAudioRecorder.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCAudioRecorder@Pods/JobsPodspecKit |
 | [**JobsOCAudioRecorder**](#JobsOCAudioRecorder) | `JobsByPods/JobsOCAudioRecorder@Pods/JobsOCAudioRecorder.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsOCCalendar**](#JobsOCCalendar) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCCalendar@Pods/JobsOCCalendar.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCCalendar@Pods/JobsPodspecKit |
-| [**JobsOCCalendar**](#JobsOCCalendar) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCCalendar@Pods/JobsOCCalendar.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCCalendar@Pods/JobsPodspecKit |
-| [**JobsOCComment**](#JobsOCComment) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCComment@Pods/JobsOCComment.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCComment@Pods/JobsPodspecKit |
-| [**JobsOCComment**](#JobsOCComment) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCComment@Pods/JobsOCComment.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCComment@Pods/JobsPodspecKit |
-| [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCCountryCodeCtrl@Pods/JobsOCCountryCodeCtrl.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCCountryCodeCtrl@Pods/JobsPodspecKit |
-| [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCCountryCodeCtrl@Pods/JobsOCCountryCodeCtrl.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCCountryCodeCtrl@Pods/JobsPodspecKit |
-| [**JobsOCDSL**](#JobsOCDSL) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCDSL@Pods/JobsOCDSL.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCDSL@Pods/JobsPodspecKit |
-| [**JobsOCDSL**](#JobsOCDSL) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCDSL@Pods/JobsOCDSL.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCDSL@Pods/JobsPodspecKit |
 | [**JobsOCDSL**](#JobsOCDSL) | `JobsByPods/JobsOCDSL@Pods/JobsOCDSL.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsOCDefs**](#JobsOCDefs) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCDefs@Pods/JobsOCDefs.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCDefs@Pods/JobsPodspecKit |
-| [**JobsOCDefs**](#JobsOCDefs) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCDefs@Pods/JobsOCDefs.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCDefs@Pods/JobsPodspecKit |
-| [**JobsOCExcel**](#JobsOCExcel) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCExcel@Pods/JobsOCExcel.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCExcel@Pods/JobsPodspecKit |
-| [**JobsOCExcel**](#JobsOCExcel) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCExcel@Pods/JobsOCExcel.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCExcel@Pods/JobsPodspecKit |
 | [**JobsOCExcel**](#JobsOCExcel) | `JobsByPods/JobsOCExcel@Pods/JobsOCExcel.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCGraphicCaptcha@Pods/JobsOCGraphicCaptcha.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCGraphicCaptcha@Pods/JobsPodspecKit |
-| [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCGraphicCaptcha@Pods/JobsOCGraphicCaptcha.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCGraphicCaptcha@Pods/JobsPodspecKit |
-| [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCKeyboardMgr@Pods/JobsOCKeyboardMgr.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCKeyboardMgr@Pods/JobsPodspecKit |
 | [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr) | `JobsByPods/JobsOCKeyboardMgr@Pods/JobsOCKeyboardMgr.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCKeyboardMgr@Pods/JobsOCKeyboardMgr.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCKeyboardMgr@Pods/JobsPodspecKit |
-| [**JobsOCMarkdown**](#JobsOCMarkdown) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCMarkdown@Pods/JobsOCMarkdown.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCMarkdown@Pods/JobsPodspecKit |
-| [**JobsOCMarkdown**](#JobsOCMarkdown) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCMarkdown@Pods/JobsOCMarkdown.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCMarkdown@Pods/JobsPodspecKit |
 | [**JobsOCMarkdown**](#JobsOCMarkdown) | `JobsByPods/JobsOCMarkdown@Pods/JobsOCMarkdown.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsOCNumberStepper**](#JobsOCNumberStepper) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCNumberStepper@Pods/JobsOCNumberStepper.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCNumberStepper@Pods/JobsPodspecKit |
-| [**JobsOCNumberStepper**](#JobsOCNumberStepper) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCNumberStepper@Pods/JobsOCNumberStepper.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCNumberStepper@Pods/JobsPodspecKit |
 | [**JobsOCNumberStepper**](#JobsOCNumberStepper) | `JobsByPods/JobsOCNumberStepper@Pods/JobsOCNumberStepper.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsOCOpen**](#JobsOCOpen) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCOpen@Pods/JobsOCOpen.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCOpen@Pods/JobsPodspecKit |
-| [**JobsOCOpen**](#JobsOCOpen) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCOpen@Pods/JobsOCOpen.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCOpen@Pods/JobsPodspecKit |
-| [**JobsOCPatch**](#JobsOCPatch) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCPatch@Pods/JobsOCPatch.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCPatch@Pods/JobsPodspecKit |
-| [**JobsOCPatch**](#JobsOCPatch) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCPatch@Pods/JobsOCPatch.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCPatch@Pods/JobsPodspecKit |
 | [**JobsOCPatch**](#JobsOCPatch) | `JobsByPods/JobsOCPatch@Pods/JobsOCPatch.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsOCProtocols**](#JobsOCProtocols) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCProtocols@Pods/JobsOCProtocols.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCProtocols@Pods/JobsPodspecKit |
-| [**JobsOCProtocols**](#JobsOCProtocols) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCProtocols@Pods/JobsOCProtocols.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCProtocols@Pods/JobsPodspecKit |
-| [**JobsOCRefresher**](#JobsOCRefresher) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCRefresher@Pods/JobsOCRefresher.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCRefresher@Pods/JobsPodspecKit |
 | [**JobsOCRefresher**](#JobsOCRefresher) | `JobsByPods/JobsOCRefresher@Pods/JobsOCRefresher.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsOCRefresher**](#JobsOCRefresher) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCRefresher@Pods/JobsOCRefresher.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCRefresher@Pods/JobsPodspecKit |
 | [**JobsOCRuntimeKits**](#JobsOCRuntimeKits) | `JobsByPods/JobsOCRuntimeKits@Pods/JobsOCRuntimeKits.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsOCRuntimeKits**](#JobsOCRuntimeKits) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCRuntimeKits@Pods/JobsOCRuntimeKits.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCRuntimeKits@Pods/JobsPodspecKit |
-| [**JobsOCRuntimeKits**](#JobsOCRuntimeKits) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCRuntimeKits@Pods/JobsOCRuntimeKits.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCRuntimeKits@Pods/JobsPodspecKit |
-| [**JobsOCSearcher**](#JobsOCSearcher) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSearcher@Pods/JobsOCSearcher.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSearcher@Pods/JobsPodspecKit |
-| [**JobsOCSearcher**](#JobsOCSearcher) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSearcher@Pods/JobsOCSearcher.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSearcher@Pods/JobsPodspecKit |
 | [**JobsOCSkeletonView**](#JobsOCSkeletonView) | `JobsByPods/JobsOCSkeletonView@Pods/JobsOCSkeletonView.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsOCSkeletonView**](#JobsOCSkeletonView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSkeletonView@Pods/JobsOCSkeletonView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSkeletonView@Pods/JobsPodspecKit |
-| [**JobsOCSkeletonView**](#JobsOCSkeletonView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSkeletonView@Pods/JobsOCSkeletonView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSkeletonView@Pods/JobsPodspecKit |
-| [**JobsOCSnowflake**](#JobsOCSnowflake) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSnowflake@Pods/JobsOCSnowflake.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSnowflake@Pods/JobsPodspecKit |
 | [**JobsOCSnowflake**](#JobsOCSnowflake) | `JobsByPods/JobsOCSnowflake@Pods/JobsOCSnowflake.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsOCSnowflake**](#JobsOCSnowflake) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSnowflake@Pods/JobsOCSnowflake.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSnowflake@Pods/JobsPodspecKit |
-| [**JobsOCSplash**](#JobsOCSplash) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSplash@Pods/JobsOCSplash.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSplash@Pods/JobsPodspecKit |
 | [**JobsOCSplash**](#JobsOCSplash) | `JobsByPods/JobsOCSplash@Pods/JobsOCSplash.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsOCSplash**](#JobsOCSplash) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSplash@Pods/JobsOCSplash.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSplash@Pods/JobsPodspecKit |
-| [**JobsOCTimer**](#JobsOCTimer) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTimer@Pods/JobsOCTimer.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTimer@Pods/JobsPodspecKit |
-| [**JobsOCTimer**](#JobsOCTimer) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTimer@Pods/JobsOCTimer.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTimer@Pods/JobsPodspecKit |
-| [**JobsOCTimerMgr**](#JobsOCTimerMgr) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTimerMgr@Pods/JobsOCTimerMgr.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTimerMgr@Pods/JobsPodspecKit |
-| [**JobsOCTimerMgr**](#JobsOCTimerMgr) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTimerMgr@Pods/JobsOCTimerMgr.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTimerMgr@Pods/JobsPodspecKit |
 | [**JobsOCTimerMgr**](#JobsOCTimerMgr) | `JobsByPods/JobsOCTimerMgr@Pods/JobsOCTimerMgr.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
 | [**JobsOCTools**](#JobsOCTools) | `JobsByPods/JobsOCTools@Pods/JobsOCTools.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsOCTools**](#JobsOCTools) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTools@Pods/JobsOCTools.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTools@Pods/JobsPodspecKit |
-| [**JobsOCTools**](#JobsOCTools) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTools@Pods/JobsOCTools.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTools@Pods/JobsPodspecKit |
-| [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCUILabelScrolling@Pods/JobsOCUILabelScrolling.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCUILabelScrolling@Pods/JobsPodspecKit |
 | [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling) | `JobsByPods/JobsOCUILabelScrolling@Pods/JobsOCUILabelScrolling.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCUILabelScrolling@Pods/JobsOCUILabelScrolling.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCUILabelScrolling@Pods/JobsPodspecKit |
-| [**JobsOCVideoRecorder**](#JobsOCVideoRecorder) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCVideoRecorder@Pods/JobsOCVideoRecorder.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCVideoRecorder@Pods/JobsPodspecKit |
-| [**JobsOCVideoRecorder**](#JobsOCVideoRecorder) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCVideoRecorder@Pods/JobsOCVideoRecorder.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCVideoRecorder@Pods/JobsPodspecKit |
 | [**JobsOCVideoRecorder**](#JobsOCVideoRecorder) | `JobsByPods/JobsOCVideoRecorder@Pods/JobsOCVideoRecorder.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
 | [**JobsOCWebSocket**](#JobsOCWebSocket) | `JobsByPods/JobsOCWebSocket@Pods/JobsOCWebSocket.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsOCWebSocket**](#JobsOCWebSocket) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCWebSocket@Pods/JobsOCWebSocket.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCWebSocket@Pods/JobsPodspecKit |
-| [**JobsOCWebSocket**](#JobsOCWebSocket) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCWebSocket@Pods/JobsOCWebSocket.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCWebSocket@Pods/JobsPodspecKit |
-| [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsPresentTransitionMgr@Pods/JobsPresentTransitionMgr.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsPresentTransitionMgr@Pods/JobsPodspecKit |
-| [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsPresentTransitionMgr@Pods/JobsPresentTransitionMgr.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsPresentTransitionMgr@Pods/JobsPodspecKit |
-| [**JobsProgressBar**](#JobsProgressBar) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsProgressBar@Pods/JobsProgressBar.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsProgressBar@Pods/JobsPodspecKit |
 | [**JobsProgressBar**](#JobsProgressBar) | `JobsByPods/JobsProgressBar@Pods/JobsProgressBar.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsProgressBar**](#JobsProgressBar) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsProgressBar@Pods/JobsProgressBar.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsProgressBar@Pods/JobsPodspecKit |
-| [**JobsRandomUtils**](#JobsRandomUtils) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsRandomUtils@Pods/JobsRandomUtils.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsRandomUtils@Pods/JobsPodspecKit |
 | [**JobsRandomUtils**](#JobsRandomUtils) | `JobsByPods/JobsRandomUtils@Pods/JobsRandomUtils.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsRandomUtils**](#JobsRandomUtils) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsRandomUtils@Pods/JobsRandomUtils.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsRandomUtils@Pods/JobsPodspecKit |
 | [**JobsRichTextUtils**](#JobsRichTextUtils) | `JobsByPods/JobsRichTextUtils@Pods/JobsRichTextUtils.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsRichTextUtils**](#JobsRichTextUtils) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsRichTextUtils@Pods/JobsRichTextUtils.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsRichTextUtils@Pods/JobsPodspecKit |
-| [**JobsRichTextUtils**](#JobsRichTextUtils) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsRichTextUtils@Pods/JobsRichTextUtils.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsRichTextUtils@Pods/JobsPodspecKit |
-| [**JobsScreenCapture**](#JobsScreenCapture) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsScreenCapture@Pods/JobsScreenCapture.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsScreenCapture@Pods/JobsPodspecKit |
-| [**JobsScreenCapture**](#JobsScreenCapture) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsScreenCapture@Pods/JobsScreenCapture.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsScreenCapture@Pods/JobsPodspecKit |
-| [**JobsStringUtils**](#JobsStringUtils) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsStringUtils@Pods/JobsStringUtils.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsStringUtils@Pods/JobsPodspecKit |
 | [**JobsStringUtils**](#JobsStringUtils) | `JobsByPods/JobsStringUtils@Pods/JobsStringUtils.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsStringUtils**](#JobsStringUtils) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsStringUtils@Pods/JobsStringUtils.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsStringUtils@Pods/JobsPodspecKit |
-| [**JobsSuspend**](#JobsSuspend) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsSuspend@Pods/JobsSuspend.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsSuspend@Pods/JobsPodspecKit |
-| [**JobsSuspend**](#JobsSuspend) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsSuspend@Pods/JobsSuspend.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsSuspend@Pods/JobsPodspecKit |
 | [**JobsSuspend**](#JobsSuspend) | `JobsByPods/JobsSuspend@Pods/JobsSuspend.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsTabBarCtrl**](#JobsTabBarCtrl) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsTabBarCtrl@Pods/JobsTabBarCtrl.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsTabBarCtrl@Pods/JobsPodspecKit |
-| [**JobsTabBarCtrl**](#JobsTabBarCtrl) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsTabBarCtrl@Pods/JobsTabBarCtrl.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsTabBarCtrl@Pods/JobsPodspecKit |
 | [**JobsTimeUtils**](#JobsTimeUtils) | `JobsByPods/JobsTimeUtils@Pods/JobsTimeUtils.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsTimeUtils**](#JobsTimeUtils) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsTimeUtils@Pods/JobsTimeUtils.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsTimeUtils@Pods/JobsPodspecKit |
-| [**JobsTimeUtils**](#JobsTimeUtils) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsTimeUtils@Pods/JobsTimeUtils.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsTimeUtils@Pods/JobsPodspecKit |
 | [**JobsUploadingProgressView**](#JobsUploadingProgressView) | `JobsByPods/JobsUploadingProgressView@Pods/JobsUploadingProgressView.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**JobsUploadingProgressView**](#JobsUploadingProgressView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsUploadingProgressView@Pods/JobsUploadingProgressView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsUploadingProgressView@Pods/JobsPodspecKit |
-| [**JobsUploadingProgressView**](#JobsUploadingProgressView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsUploadingProgressView@Pods/JobsUploadingProgressView.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsUploadingProgressView@Pods/JobsPodspecKit |
-| [**JobsViewNavigator**](#JobsViewNavigator) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsViewNavigator@Pods/JobsViewNavigator.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsViewNavigator@Pods/JobsPodspecKit |
-| [**JobsViewNavigator**](#JobsViewNavigator) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsViewNavigator@Pods/JobsViewNavigator.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsViewNavigator@Pods/JobsPodspecKit |
-| [**JobsViewPush**](#JobsViewPush) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsViewPush@Pods/JobsViewPush.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsViewPush@Pods/JobsPodspecKit |
-| [**JobsViewPush**](#JobsViewPush) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsViewPush@Pods/JobsViewPush.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsViewPush@Pods/JobsPodspecKit |
-| [**JobsWallet**](#JobsWallet) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsWallet@Pods/JobsWallet.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsWallet@Pods/JobsPodspecKit |
-| [**JobsWallet**](#JobsWallet) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsWallet@Pods/JobsWallet.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsWallet@Pods/JobsPodspecKit |
-| [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/LMJDropdownMenuExtra@Pods/LMJDropdownMenuExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/LMJDropdownMenuExtra@Pods/JobsPodspecKit |
-| [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/LMJDropdownMenuExtra@Pods/LMJDropdownMenuExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/LMJDropdownMenuExtra@Pods/JobsPodspecKit |
-| [**MGSwipeTableCellExtra**](#MGSwipeTableCellExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/MGSwipeTableCellExtra@Pods/MGSwipeTableCellExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/MGSwipeTableCellExtra@Pods/JobsPodspecKit |
-| [**MGSwipeTableCellExtra**](#MGSwipeTableCellExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/MGSwipeTableCellExtra@Pods/MGSwipeTableCellExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/MGSwipeTableCellExtra@Pods/JobsPodspecKit |
 | [**MJRefreshExtra**](#MJRefreshExtra) | `JobsByPods/MJRefreshExtra@Pods/MJRefreshExtra.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**MJRefreshExtra**](#MJRefreshExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/MJRefreshExtra@Pods/MJRefreshExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/MJRefreshExtra@Pods/JobsPodspecKit |
-| [**MJRefreshExtra**](#MJRefreshExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/MJRefreshExtra@Pods/MJRefreshExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/MJRefreshExtra@Pods/JobsPodspecKit |
-| [**ReachabilityExtra**](#ReachabilityExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ReachabilityExtra@Pods/ReachabilityExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ReachabilityExtra@Pods/JobsPodspecKit |
-| [**ReachabilityExtra**](#ReachabilityExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ReachabilityExtra@Pods/ReachabilityExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ReachabilityExtra@Pods/JobsPodspecKit |
-| [**SRWebSocketExtra**](#SRWebSocketExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SRWebSocketExtra@Pods/SRWebSocketExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SRWebSocketExtra@Pods/JobsPodspecKit |
-| [**SRWebSocketExtra**](#SRWebSocketExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SRWebSocketExtra@Pods/SRWebSocketExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SRWebSocketExtra@Pods/JobsPodspecKit |
-| [**SYSAlertControllerExtra**](#SYSAlertControllerExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SYSAlertControllerExtra@Pods/SYSAlertControllerExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SYSAlertControllerExtra@Pods/JobsPodspecKit |
-| [**SYSAlertControllerExtra**](#SYSAlertControllerExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SYSAlertControllerExtra@Pods/SYSAlertControllerExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SYSAlertControllerExtra@Pods/JobsPodspecKit |
-| [**SZTextViewExtra**](#SZTextViewExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SZTextViewExtra@Pods/SZTextViewExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SZTextViewExtra@Pods/JobsPodspecKit |
-| [**SZTextViewExtra**](#SZTextViewExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SZTextViewExtra@Pods/SZTextViewExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SZTextViewExtra@Pods/JobsPodspecKit |
-| [**TFPopupExtra**](#TFPopupExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/TFPopupExtra@Pods/TFPopupExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/TFPopupExtra@Pods/JobsPodspecKit |
-| [**TFPopupExtra**](#TFPopupExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/TFPopupExtra@Pods/TFPopupExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/TFPopupExtra@Pods/JobsPodspecKit |
-| [**This**](#This) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/This@Pods/This.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/This@Pods/JobsPodspecKit |
-| [**This**](#This) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/This@Pods/This.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/This@Pods/JobsPodspecKit |
-| [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/UIBaseTextFieldDSL@Pods/UIBaseTextFieldDSL.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/UIBaseTextFieldDSL@Pods/JobsPodspecKit |
 | [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL) | `JobsByPods/UIBaseTextFieldDSL@Pods/UIBaseTextFieldDSL.podspec` | can't convert PodspecDependencyFakeValue to Array (PodspecDependencyFakeValue#to_ary gives PodspecDependencyFakeValue) |
-| [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/UIBaseTextFieldDSL@Pods/UIBaseTextFieldDSL.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/UIBaseTextFieldDSL@Pods/JobsPodspecKit |
-| [**WHToastExtra**](#WHToastExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/WHToastExtra@Pods/WHToastExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/WHToastExtra@Pods/JobsPodspecKit |
-| [**WHToastExtra**](#WHToastExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/WHToastExtra@Pods/WHToastExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/WHToastExtra@Pods/JobsPodspecKit |
-| [**YTKNetworkExtra**](#YTKNetworkExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/YTKNetworkExtra@Pods/YTKNetworkExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/YTKNetworkExtra@Pods/JobsPodspecKit |
-| [**YTKNetworkExtra**](#YTKNetworkExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/YTKNetworkExtra@Pods/YTKNetworkExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/YTKNetworkExtra@Pods/JobsPodspecKit |
-| [**ZFPlayerExtra**](#ZFPlayerExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ZFPlayerExtra@Pods/ZFPlayerExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ZFPlayerExtra@Pods/JobsPodspecKit |
-| [**ZFPlayerExtra**](#ZFPlayerExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ZFPlayerExtra@Pods/ZFPlayerExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ZFPlayerExtra@Pods/JobsPodspecKit |
-| [**ZMJCellExtra**](#ZMJCellExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ZMJCellExtra@Pods/ZMJCellExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ZMJCellExtra@Pods/JobsPodspecKit |
-| [**ZMJCellExtra**](#ZMJCellExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ZMJCellExtra@Pods/ZMJCellExtra.podspec` | cannot load such file -- /Users/jobs/Documents/Github/JobsOCBaseConfigDemo@ByPods/work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ZMJCellExtra@Pods/JobsPodspecKit |
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">一、总览 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | Pod | Podspec | 下游依赖数量 | 下游依赖 | 上游依赖数量 | 上游依赖方 |
 |---|---|---:|---|---:|---|
-| [**AFSecurityPolicyExtra**](#AFSecurityPolicyExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/AFSecurityPolicyExtra@Pods/AFSecurityPolicyExtra.podspec` | 3 | [AFNetworking](https://github.com/AFNetworking/AFNetworking), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**AFSecurityPolicyExtra**](#AFSecurityPolicyExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/AFSecurityPolicyExtra@Pods/AFSecurityPolicyExtra.podspec` | 3 | [AFNetworking](https://github.com/AFNetworking/AFNetworking), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
 | [**AFSecurityPolicyExtra**](#AFSecurityPolicyExtra) | `JobsByPods/AFSecurityPolicyExtra@Pods/AFSecurityPolicyExtra.podspec` | 3 | [AFNetworking](https://github.com/AFNetworking/AFNetworking), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
 | [**BEMCheckBox**](#BEMCheckBox) | `JobsByPods/ManualByOCPods@Pods/BEMCheckBox/BEMCheckBox.podspec` | 0 |  | 0 |  |
 | [**BRPickerView**](#BRPickerView) | `JobsByPods/ManualByOCPods@Pods/BRPickerView/BRPickerView.podspec` | 1 | [JobsModelDSL](#JobsModelDSL) | 2 | [**BRPickerViewExtra**](#BRPickerViewExtra), [**JobsCustomView**](#JobsCustomView) |
-| [**BRPickerViewExtra**](#BRPickerViewExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/BRPickerViewExtra@Pods/BRPickerViewExtra.podspec` | 7 | [BRPickerView](#BRPickerView), [JobsBlock](#JobsBlock), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs), [XYColorOC](#XYColorOC) | 1 | [**JobsCustomView**](#JobsCustomView) |
 | [**BRPickerViewExtra**](#BRPickerViewExtra) | `JobsByPods/BRPickerViewExtra@Pods/BRPickerViewExtra.podspec` | 7 | [BRPickerView](#BRPickerView), [JobsBlock](#JobsBlock), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs), [XYColorOC](#XYColorOC) | 1 | [**JobsCustomView**](#JobsCustomView) |
-| [**BRPickerViewExtra**](#BRPickerViewExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/BRPickerViewExtra@Pods/BRPickerViewExtra.podspec` | 7 | [BRPickerView](#BRPickerView), [JobsBlock](#JobsBlock), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs), [XYColorOC](#XYColorOC) | 1 | [**JobsCustomView**](#JobsCustomView) |
 | [**DeviceKit**](#DeviceKit) | `JobsByPods/ManualByOCPods@Pods/DeviceKit/DeviceKit.podspec` | 0 |  | 0 |  |
 | [**FDFullscreenPopGesture**](#FDFullscreenPopGesture) | `JobsByPods/FDFullscreenPopGesture@Pods/FDFullscreenPopGesture.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 2 | [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCTools**](#JobsOCTools) |
-| [**FMDatabaseExtra**](#FMDatabaseExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FMDatabaseExtra@Pods/FMDatabaseExtra.podspec` | 4 | [FMDB](https://github.com/ccgus/fmdb), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [JobsOCRuntimeKits](#JobsOCRuntimeKits) | 1 | [**JobsOCTools**](#JobsOCTools) |
 | [**FMDatabaseExtra**](#FMDatabaseExtra) | `JobsByPods/FMDatabaseExtra@Pods/FMDatabaseExtra.podspec` | 4 | [FMDB](https://github.com/ccgus/fmdb), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [JobsOCRuntimeKits](#JobsOCRuntimeKits) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**FMDatabaseExtra**](#FMDatabaseExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FMDatabaseExtra@Pods/FMDatabaseExtra.podspec` | 4 | [FMDB](https://github.com/ccgus/fmdb), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [JobsOCRuntimeKits](#JobsOCRuntimeKits) | 1 | [**JobsOCTools**](#JobsOCTools) |
 | [**FSCalendar**](#FSCalendar) | `JobsByPods/ManualByOCPods@Pods/FSCalendar/FSCalendar.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDefs](#JobsOCDefs) | 3 | [**FSCalendarExtra**](#FSCalendarExtra), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCTools**](#JobsOCTools) |
-| [**FSCalendarExtra**](#FSCalendarExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FSCalendarExtra@Pods/FSCalendarExtra.podspec` | 3 | [FSCalendar](#FSCalendar), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
 | [**FSCalendarExtra**](#FSCalendarExtra) | `JobsByPods/FSCalendarExtra@Pods/FSCalendarExtra.podspec` | 3 | [FSCalendar](#FSCalendar), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**FSCalendarExtra**](#FSCalendarExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FSCalendarExtra@Pods/FSCalendarExtra.podspec` | 3 | [FSCalendar](#FSCalendar), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
 | [**FileFolderHandleTool**](#FileFolderHandleTool) | `JobsByPods/FileFolderHandleTool@Pods/FileFolderHandleTool.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs), [TXFileOperation](https://github.com/xtzPioneer/TXFileOperation) | 0 |  |
-| [**FileFolderHandleTool**](#FileFolderHandleTool) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FileFolderHandleTool@Pods/FileFolderHandleTool.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs), [TXFileOperation](https://github.com/xtzPioneer/TXFileOperation) | 0 |  |
-| [**FileFolderHandleTool**](#FileFolderHandleTool) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FileFolderHandleTool@Pods/FileFolderHandleTool.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs), [TXFileOperation](https://github.com/xtzPioneer/TXFileOperation) | 0 |  |
-| [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/GKCustomNavigationBarExtra@Pods/GKCustomNavigationBarExtra.podspec` | 21 | [GKNavigationBar](https://github.com/QuintGao/GKNavigationBar), [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [MJRefreshExtra](#MJRefreshExtra), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [TABAnimated](#TABAnimated), [XYColorOC](#XYColorOC), [XZMRefresh](https://github.com/xiezhongmin/XZMRefresh) | 1 | [**JobsOCTools**](#JobsOCTools) |
 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra) | `JobsByPods/GKCustomNavigationBarExtra@Pods/GKCustomNavigationBarExtra.podspec` | 21 | [GKNavigationBar](https://github.com/QuintGao/GKNavigationBar), [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [MJRefreshExtra](#MJRefreshExtra), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [TABAnimated](#TABAnimated), [XYColorOC](#XYColorOC), [XZMRefresh](https://github.com/xiezhongmin/XZMRefresh) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/GKCustomNavigationBarExtra@Pods/GKCustomNavigationBarExtra.podspec` | 21 | [GKNavigationBar](https://github.com/QuintGao/GKNavigationBar), [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [MJRefreshExtra](#MJRefreshExtra), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [TABAnimated](#TABAnimated), [XYColorOC](#XYColorOC), [XZMRefresh](https://github.com/xiezhongmin/XZMRefresh) | 1 | [**JobsOCTools**](#JobsOCTools) |
 | [**GTCaptcha4**](#GTCaptcha4) | `JobsByPods/ManualByOCPods@Pods/GTCaptcha4/GTCaptcha4.podspec` | 0 |  | 1 | [**JobsModel**](#JobsModel) |
 | [**HTMLDocumentExtra**](#HTMLDocumentExtra) | `JobsByPods/HTMLDocumentExtra@Pods/HTMLDocumentExtra.podspec` | 3 | [HTMLReader](https://github.com/nolanw/HTMLReader), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**HTMLDocumentExtra**](#HTMLDocumentExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HTMLDocumentExtra@Pods/HTMLDocumentExtra.podspec` | 3 | [HTMLReader](https://github.com/nolanw/HTMLReader), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**HTMLDocumentExtra**](#HTMLDocumentExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HTMLDocumentExtra@Pods/HTMLDocumentExtra.podspec` | 3 | [HTMLReader](https://github.com/nolanw/HTMLReader), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**HXPhotoManagerExtra**](#HXPhotoManagerExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HXPhotoManagerExtra@Pods/HXPhotoManagerExtra.podspec` | 3 | [HXPhotoPickerObjC](https://github.com/SilenceLove/HXPhotoPickerObjC), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**HXPhotoManagerExtra**](#HXPhotoManagerExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HXPhotoManagerExtra@Pods/HXPhotoManagerExtra.podspec` | 3 | [HXPhotoPickerObjC](https://github.com/SilenceLove/HXPhotoPickerObjC), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
 | [**HXPhotoManagerExtra**](#HXPhotoManagerExtra) | `JobsByPods/HXPhotoManagerExtra@Pods/HXPhotoManagerExtra.podspec` | 3 | [HXPhotoPickerObjC](https://github.com/SilenceLove/HXPhotoPickerObjC), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**HXPhotoViewExtra**](#HXPhotoViewExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HXPhotoViewExtra@Pods/HXPhotoViewExtra.podspec` | 3 | [HXPhotoPickerObjC](https://github.com/SilenceLove/HXPhotoPickerObjC), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
 | [**HXPhotoViewExtra**](#HXPhotoViewExtra) | `JobsByPods/HXPhotoViewExtra@Pods/HXPhotoViewExtra.podspec` | 3 | [HXPhotoPickerObjC](https://github.com/SilenceLove/HXPhotoPickerObjC), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**HXPhotoViewExtra**](#HXPhotoViewExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HXPhotoViewExtra@Pods/HXPhotoViewExtra.podspec` | 3 | [HXPhotoPickerObjC](https://github.com/SilenceLove/HXPhotoPickerObjC), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**IQKeyboardManagerExtra**](#IQKeyboardManagerExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/IQKeyboardManagerExtra@Pods/IQKeyboardManagerExtra.podspec` | 3 | [IQKeyboardManager](https://github.com/hackiftekhar/IQKeyboardManager), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**IQKeyboardManagerExtra**](#IQKeyboardManagerExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/IQKeyboardManagerExtra@Pods/IQKeyboardManagerExtra.podspec` | 3 | [IQKeyboardManager](https://github.com/hackiftekhar/IQKeyboardManager), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
 | [**IQKeyboardManagerExtra**](#IQKeyboardManagerExtra) | `JobsByPods/IQKeyboardManagerExtra@Pods/IQKeyboardManagerExtra.podspec` | 3 | [IQKeyboardManager](https://github.com/hackiftekhar/IQKeyboardManager), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**JXCategoryViewExtra**](#JXCategoryViewExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JXCategoryViewExtra@Pods/JXCategoryViewExtra.podspec` | 6 | [JXCategoryView](https://github.com/pujiaxin33/JXCategoryView), [JXPagingView](https://github.com/pujiaxin33/JXPagingView), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**JXCategoryViewExtra**](#JXCategoryViewExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JXCategoryViewExtra@Pods/JXCategoryViewExtra.podspec` | 6 | [JXCategoryView](https://github.com/pujiaxin33/JXCategoryView), [JXPagingView](https://github.com/pujiaxin33/JXPagingView), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
 | [**JXCategoryViewExtra**](#JXCategoryViewExtra) | `JobsByPods/JXCategoryViewExtra@Pods/JXCategoryViewExtra.podspec` | 6 | [JXCategoryView](https://github.com/pujiaxin33/JXCategoryView), [JXPagingView](https://github.com/pujiaxin33/JXPagingView), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**JobsAPIs**](#JobsAPIs) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAPIs@Pods/JobsAPIs.podspec` | 15 | [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsStringUtils](#JobsStringUtils), [JobsTimeUtils](#JobsTimeUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [TXFileOperation](https://github.com/xtzPioneer/TXFileOperation), [This](#This), [WHToastExtra](#WHToastExtra), [YTKNetwork](https://github.com/yuantiku/YTKNetwork), [YTKNetworkExtra](#YTKNetworkExtra) | 0 |  |
 | [**JobsAPIs**](#JobsAPIs) | `JobsByPods/JobsAPIs@Pods/JobsAPIs.podspec` | 15 | [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsStringUtils](#JobsStringUtils), [JobsTimeUtils](#JobsTimeUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [TXFileOperation](https://github.com/xtzPioneer/TXFileOperation), [This](#This), [WHToastExtra](#WHToastExtra), [YTKNetwork](https://github.com/yuantiku/YTKNetwork), [YTKNetworkExtra](#YTKNetworkExtra) | 0 |  |
-| [**JobsAPIs**](#JobsAPIs) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAPIs@Pods/JobsAPIs.podspec` | 15 | [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsStringUtils](#JobsStringUtils), [JobsTimeUtils](#JobsTimeUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [TXFileOperation](https://github.com/xtzPioneer/TXFileOperation), [This](#This), [WHToastExtra](#WHToastExtra), [YTKNetwork](https://github.com/yuantiku/YTKNetwork), [YTKNetworkExtra](#YTKNetworkExtra) | 0 |  |
 | [**JobsAppDoor**](#JobsAppDoor) | `JobsByPods/JobsAppDoor@Pods/JobsAppDoor.podspec` | 24 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsCountdownBtn](#JobsCountdownBtn), [JobsDeviceInfo](#JobsDeviceInfo), [JobsFuseAnimation](#JobsFuseAnimation), [JobsHotLabel](#JobsHotLabel), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModel](#JobsModel), [JobsModelDSL](#JobsModelDSL), [JobsOCCountryCodeCtrl](#JobsOCCountryCodeCtrl), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCGraphicCaptcha](#JobsOCGraphicCaptcha), [JobsOCKeyboardMgr](#JobsOCKeyboardMgr), [JobsOCProtocols](#JobsOCProtocols), [JobsOCTools](#JobsOCTools), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [UIBaseTextFieldDSL](#UIBaseTextFieldDSL), [XYColorOC](#XYColorOC), [ZFPlayer](https://github.com/renzifeng/ZFPlayer), [ZFPlayerExtra](#ZFPlayerExtra) | 0 |  |
-| [**JobsAppDoor**](#JobsAppDoor) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppDoor@Pods/JobsAppDoor.podspec` | 24 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsCountdownBtn](#JobsCountdownBtn), [JobsDeviceInfo](#JobsDeviceInfo), [JobsFuseAnimation](#JobsFuseAnimation), [JobsHotLabel](#JobsHotLabel), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModel](#JobsModel), [JobsModelDSL](#JobsModelDSL), [JobsOCCountryCodeCtrl](#JobsOCCountryCodeCtrl), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCGraphicCaptcha](#JobsOCGraphicCaptcha), [JobsOCKeyboardMgr](#JobsOCKeyboardMgr), [JobsOCProtocols](#JobsOCProtocols), [JobsOCTools](#JobsOCTools), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [UIBaseTextFieldDSL](#UIBaseTextFieldDSL), [XYColorOC](#XYColorOC), [ZFPlayer](https://github.com/renzifeng/ZFPlayer), [ZFPlayerExtra](#ZFPlayerExtra) | 0 |  |
-| [**JobsAppDoor**](#JobsAppDoor) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppDoor@Pods/JobsAppDoor.podspec` | 24 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsCountdownBtn](#JobsCountdownBtn), [JobsDeviceInfo](#JobsDeviceInfo), [JobsFuseAnimation](#JobsFuseAnimation), [JobsHotLabel](#JobsHotLabel), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModel](#JobsModel), [JobsModelDSL](#JobsModelDSL), [JobsOCCountryCodeCtrl](#JobsOCCountryCodeCtrl), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCGraphicCaptcha](#JobsOCGraphicCaptcha), [JobsOCKeyboardMgr](#JobsOCKeyboardMgr), [JobsOCProtocols](#JobsOCProtocols), [JobsOCTools](#JobsOCTools), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [UIBaseTextFieldDSL](#UIBaseTextFieldDSL), [XYColorOC](#XYColorOC), [ZFPlayer](https://github.com/renzifeng/ZFPlayer), [ZFPlayerExtra](#ZFPlayerExtra) | 0 |  |
-| [**JobsAppIconRibbon**](#JobsAppIconRibbon) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppIconRibbon@Pods/JobsAppIconRibbon.podspec` | 0 |  | 0 |  |
-| [**JobsAppIconRibbon**](#JobsAppIconRibbon) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppIconRibbon@Pods/JobsAppIconRibbon.podspec` | 0 |  | 0 |  |
 | [**JobsAppIconRibbon**](#JobsAppIconRibbon) | `JobsByPods/JobsAppIconRibbon@Pods/JobsAppIconRibbon.podspec` | 0 |  | 0 |  |
-| [**JobsAppTools**](#JobsAppTools) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppTools@Pods/JobsAppTools.podspec` | 7 | [JobsBlock](#JobsBlock), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols) | 7 | [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCTools**](#JobsOCTools) |
 | [**JobsAppTools**](#JobsAppTools) | `JobsByPods/JobsAppTools@Pods/JobsAppTools.podspec` | 7 | [JobsBlock](#JobsBlock), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols) | 7 | [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCTools**](#JobsOCTools) |
-| [**JobsAppTools**](#JobsAppTools) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppTools@Pods/JobsAppTools.podspec` | 7 | [JobsBlock](#JobsBlock), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols) | 7 | [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCTools**](#JobsOCTools) |
-| [**JobsBasePopupView**](#JobsBasePopupView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBasePopupView@Pods/JobsBasePopupView.podspec` | 14 | [JobsAppTools](#JobsAppTools), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [Masonry](https://github.com/SnapKit/Masonry), [WHToastExtra](#WHToastExtra) | 1 | [**JobsBaseUI**](#JobsBaseUI) |
 | [**JobsBasePopupView**](#JobsBasePopupView) | `JobsByPods/JobsBasePopupView@Pods/JobsBasePopupView.podspec` | 14 | [JobsAppTools](#JobsAppTools), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [Masonry](https://github.com/SnapKit/Masonry), [WHToastExtra](#WHToastExtra) | 1 | [**JobsBaseUI**](#JobsBaseUI) |
-| [**JobsBasePopupView**](#JobsBasePopupView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBasePopupView@Pods/JobsBasePopupView.podspec` | 14 | [JobsAppTools](#JobsAppTools), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [Masonry](https://github.com/SnapKit/Masonry), [WHToastExtra](#WHToastExtra) | 1 | [**JobsBaseUI**](#JobsBaseUI) |
 | [**JobsBaseUI**](#JobsBaseUI) | `JobsByPods/JobsBaseUI@Pods/JobsBaseUI.podspec` | 31 | [GKNavigationBar](https://github.com/QuintGao/GKNavigationBar), [JobsAppTools](#JobsAppTools), [JobsBasePopupView](#JobsBasePopupView), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsLoadingImage](#JobsLoadingImage), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsNavBar](#JobsNavBar), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsRandomUtils](#JobsRandomUtils), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [JobsTimeUtils](#JobsTimeUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [MJRefreshExtra](#MJRefreshExtra), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [SZTextViewExtra](#SZTextViewExtra), [TABAnimated](#TABAnimated), [This](#This), [WHToastExtra](#WHToastExtra), [XYColorOC](#XYColorOC), [XZMRefresh](https://github.com/xiezhongmin/XZMRefresh), [lottie-ios](https://github.com/airbnb/lottie-ios) | 25 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsAppDoor**](#JobsAppDoor), [**JobsCustomView**](#JobsCustomView), [**JobsDebugPanel**](#JobsDebugPanel), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsGestureLock**](#JobsGestureLock), [**JobsHotLabel**](#JobsHotLabel), [**JobsImageNumberView**](#JobsImageNumberView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCComment**](#JobsOCComment), [**JobsOCExcel**](#JobsOCExcel), [**JobsOCNumberStepper**](#JobsOCNumberStepper), [**JobsOCOpen**](#JobsOCOpen), [**JobsOCSearcher**](#JobsOCSearcher), [**JobsOCTools**](#JobsOCTools), [**JobsSuspend**](#JobsSuspend), [**JobsTabBarCtrl**](#JobsTabBarCtrl), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**JobsWallet**](#JobsWallet), [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL), [**ZFPlayerExtra**](#ZFPlayerExtra), [**ZMJCellExtra**](#ZMJCellExtra) |
-| [**JobsBaseUI**](#JobsBaseUI) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBaseUI@Pods/JobsBaseUI.podspec` | 31 | [GKNavigationBar](https://github.com/QuintGao/GKNavigationBar), [JobsAppTools](#JobsAppTools), [JobsBasePopupView](#JobsBasePopupView), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsLoadingImage](#JobsLoadingImage), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsNavBar](#JobsNavBar), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsRandomUtils](#JobsRandomUtils), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [JobsTimeUtils](#JobsTimeUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [MJRefreshExtra](#MJRefreshExtra), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [SZTextViewExtra](#SZTextViewExtra), [TABAnimated](#TABAnimated), [This](#This), [WHToastExtra](#WHToastExtra), [XYColorOC](#XYColorOC), [XZMRefresh](https://github.com/xiezhongmin/XZMRefresh), [lottie-ios](https://github.com/airbnb/lottie-ios) | 25 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsAppDoor**](#JobsAppDoor), [**JobsCustomView**](#JobsCustomView), [**JobsDebugPanel**](#JobsDebugPanel), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsGestureLock**](#JobsGestureLock), [**JobsHotLabel**](#JobsHotLabel), [**JobsImageNumberView**](#JobsImageNumberView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCComment**](#JobsOCComment), [**JobsOCExcel**](#JobsOCExcel), [**JobsOCNumberStepper**](#JobsOCNumberStepper), [**JobsOCOpen**](#JobsOCOpen), [**JobsOCSearcher**](#JobsOCSearcher), [**JobsOCTools**](#JobsOCTools), [**JobsSuspend**](#JobsSuspend), [**JobsTabBarCtrl**](#JobsTabBarCtrl), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**JobsWallet**](#JobsWallet), [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL), [**ZFPlayerExtra**](#ZFPlayerExtra), [**ZMJCellExtra**](#ZMJCellExtra) |
-| [**JobsBaseUI**](#JobsBaseUI) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBaseUI@Pods/JobsBaseUI.podspec` | 31 | [GKNavigationBar](https://github.com/QuintGao/GKNavigationBar), [JobsAppTools](#JobsAppTools), [JobsBasePopupView](#JobsBasePopupView), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsLoadingImage](#JobsLoadingImage), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsNavBar](#JobsNavBar), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsRandomUtils](#JobsRandomUtils), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [JobsTimeUtils](#JobsTimeUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [MJRefreshExtra](#MJRefreshExtra), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [SZTextViewExtra](#SZTextViewExtra), [TABAnimated](#TABAnimated), [This](#This), [WHToastExtra](#WHToastExtra), [XYColorOC](#XYColorOC), [XZMRefresh](https://github.com/xiezhongmin/XZMRefresh), [lottie-ios](https://github.com/airbnb/lottie-ios) | 25 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsAppDoor**](#JobsAppDoor), [**JobsCustomView**](#JobsCustomView), [**JobsDebugPanel**](#JobsDebugPanel), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsGestureLock**](#JobsGestureLock), [**JobsHotLabel**](#JobsHotLabel), [**JobsImageNumberView**](#JobsImageNumberView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCComment**](#JobsOCComment), [**JobsOCExcel**](#JobsOCExcel), [**JobsOCNumberStepper**](#JobsOCNumberStepper), [**JobsOCOpen**](#JobsOCOpen), [**JobsOCSearcher**](#JobsOCSearcher), [**JobsOCTools**](#JobsOCTools), [**JobsSuspend**](#JobsSuspend), [**JobsTabBarCtrl**](#JobsTabBarCtrl), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**JobsWallet**](#JobsWallet), [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL), [**ZFPlayerExtra**](#ZFPlayerExtra), [**ZMJCellExtra**](#ZMJCellExtra) |
-| [**JobsBioKit**](#JobsBioKit) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBioKit@Pods/JobsBioKit.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 0 |  |
 | [**JobsBioKit**](#JobsBioKit) | `JobsByPods/JobsBioKit@Pods/JobsBioKit.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsBioKit**](#JobsBioKit) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBioKit@Pods/JobsBioKit.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsBitsMonitor**](#JobsBitsMonitor) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBitsMonitor@Pods/JobsBitsMonitor.podspec` | 9 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsLanMgr](#JobsLanMgr), [JobsModelDSL](#JobsModelDSL), [JobsNetWorkTools](#JobsNetWorkTools), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsSuspend](#JobsSuspend), [ZWPullMenuView](#ZWPullMenuView) | 0 |  |
-| [**JobsBitsMonitor**](#JobsBitsMonitor) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBitsMonitor@Pods/JobsBitsMonitor.podspec` | 9 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsLanMgr](#JobsLanMgr), [JobsModelDSL](#JobsModelDSL), [JobsNetWorkTools](#JobsNetWorkTools), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsSuspend](#JobsSuspend), [ZWPullMenuView](#ZWPullMenuView) | 0 |  |
 | [**JobsBitsMonitor**](#JobsBitsMonitor) | `JobsByPods/JobsBitsMonitor@Pods/JobsBitsMonitor.podspec` | 9 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsLanMgr](#JobsLanMgr), [JobsModelDSL](#JobsModelDSL), [JobsNetWorkTools](#JobsNetWorkTools), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsSuspend](#JobsSuspend), [ZWPullMenuView](#ZWPullMenuView) | 0 |  |
-| [**JobsBlock**](#JobsBlock) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBlock@Pods/JobsBlock.podspec` | 1 | [SDWebImage](https://github.com/SDWebImage/SDWebImage) | 106 | [**AFSecurityPolicyExtra**](#AFSecurityPolicyExtra), [**BRPickerViewExtra**](#BRPickerViewExtra), [**FDFullscreenPopGesture**](#FDFullscreenPopGesture), [**FMDatabaseExtra**](#FMDatabaseExtra), [**FSCalendar**](#FSCalendar), [**FSCalendarExtra**](#FSCalendarExtra), [**FileFolderHandleTool**](#FileFolderHandleTool), [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**HTMLDocumentExtra**](#HTMLDocumentExtra), [**HXPhotoManagerExtra**](#HXPhotoManagerExtra), [**HXPhotoViewExtra**](#HXPhotoViewExtra), [**IQKeyboardManagerExtra**](#IQKeyboardManagerExtra), [**JXCategoryViewExtra**](#JXCategoryViewExtra), [**JobsAPIs**](#JobsAPIs), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsBioKit**](#JobsBioKit), [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsBluetooth**](#JobsBluetooth), [**JobsCallBackBlockDSL**](#JobsCallBackBlockDSL), [**JobsClass**](#JobsClass), [**JobsClockView**](#JobsClockView), [**JobsCountdownBtn**](#JobsCountdownBtn), [**JobsCryptography**](#JobsCryptography), [**JobsCustomView**](#JobsCustomView), [**JobsDebug**](#JobsDebug), [**JobsDebugPanel**](#JobsDebugPanel), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsFuseAnimation**](#JobsFuseAnimation), [**JobsGestureLock**](#JobsGestureLock), [**JobsHotLabel**](#JobsHotLabel), [**JobsIconfont**](#JobsIconfont), [**JobsImageNumberView**](#JobsImageNumberView), [**JobsImageRotation**](#JobsImageRotation), [**JobsLanMgr**](#JobsLanMgr), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsLoadingImage**](#JobsLoadingImage), [**JobsLocker**](#JobsLocker), [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain), [**JobsMakes**](#JobsMakes), [**JobsMarqueeView**](#JobsMarqueeView), [**JobsMenuView**](#JobsMenuView), [**JobsModel**](#JobsModel), [**JobsModelDSL**](#JobsModelDSL), [**JobsMonitorNetwoking**](#JobsMonitorNetwoking), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsNetWorkTools**](#JobsNetWorkTools), [**JobsOCAudioRecorder**](#JobsOCAudioRecorder), [**JobsOCCalendar**](#JobsOCCalendar), [**JobsOCComment**](#JobsOCComment), [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCDefs**](#JobsOCDefs), [**JobsOCDeviceGuard**](#JobsOCDeviceGuard), [**JobsOCExcel**](#JobsOCExcel), [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha), [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr), [**JobsOCMarkdown**](#JobsOCMarkdown), [**JobsOCNumberStepper**](#JobsOCNumberStepper), [**JobsOCOpen**](#JobsOCOpen), [**JobsOCPatch**](#JobsOCPatch), [**JobsOCProtocols**](#JobsOCProtocols), [**JobsOCRefresher**](#JobsOCRefresher), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCSearcher**](#JobsOCSearcher), [**JobsOCSkeletonView**](#JobsOCSkeletonView), [**JobsOCSnowflake**](#JobsOCSnowflake), [**JobsOCSplash**](#JobsOCSplash), [**JobsOCTimer**](#JobsOCTimer), [**JobsOCTimerMgr**](#JobsOCTimerMgr), [**JobsOCTools**](#JobsOCTools), [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling), [**JobsOCVideoRecorder**](#JobsOCVideoRecorder), [**JobsOCWebSocket**](#JobsOCWebSocket), [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr), [**JobsProgressBar**](#JobsProgressBar), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsScreenCapture**](#JobsScreenCapture), [**JobsSuspend**](#JobsSuspend), [**JobsTabBarCtrl**](#JobsTabBarCtrl), [**JobsTimeUtils**](#JobsTimeUtils), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**JobsViewNavigator**](#JobsViewNavigator), [**JobsViewPush**](#JobsViewPush), [**JobsWallet**](#JobsWallet), [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra), [**MGSwipeTableCellExtra**](#MGSwipeTableCellExtra), [**MJRefreshExtra**](#MJRefreshExtra), [**ReachabilityExtra**](#ReachabilityExtra), [**SRWebSocketExtra**](#SRWebSocketExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra), [**SZTextViewExtra**](#SZTextViewExtra), [**TFPopup**](#TFPopup), [**TFPopupExtra**](#TFPopupExtra), [**TKPermissionKit**](#TKPermissionKit), [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL), [**WHToastExtra**](#WHToastExtra), [**WMZCode**](#WMZCode), [**YTKNetworkExtra**](#YTKNetworkExtra), [**ZFPlayerExtra**](#ZFPlayerExtra), [**ZMJCellExtra**](#ZMJCellExtra) |
-| [**JobsBlock**](#JobsBlock) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBlock@Pods/JobsBlock.podspec` | 1 | [SDWebImage](https://github.com/SDWebImage/SDWebImage) | 106 | [**AFSecurityPolicyExtra**](#AFSecurityPolicyExtra), [**BRPickerViewExtra**](#BRPickerViewExtra), [**FDFullscreenPopGesture**](#FDFullscreenPopGesture), [**FMDatabaseExtra**](#FMDatabaseExtra), [**FSCalendar**](#FSCalendar), [**FSCalendarExtra**](#FSCalendarExtra), [**FileFolderHandleTool**](#FileFolderHandleTool), [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**HTMLDocumentExtra**](#HTMLDocumentExtra), [**HXPhotoManagerExtra**](#HXPhotoManagerExtra), [**HXPhotoViewExtra**](#HXPhotoViewExtra), [**IQKeyboardManagerExtra**](#IQKeyboardManagerExtra), [**JXCategoryViewExtra**](#JXCategoryViewExtra), [**JobsAPIs**](#JobsAPIs), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsBioKit**](#JobsBioKit), [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsBluetooth**](#JobsBluetooth), [**JobsCallBackBlockDSL**](#JobsCallBackBlockDSL), [**JobsClass**](#JobsClass), [**JobsClockView**](#JobsClockView), [**JobsCountdownBtn**](#JobsCountdownBtn), [**JobsCryptography**](#JobsCryptography), [**JobsCustomView**](#JobsCustomView), [**JobsDebug**](#JobsDebug), [**JobsDebugPanel**](#JobsDebugPanel), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsFuseAnimation**](#JobsFuseAnimation), [**JobsGestureLock**](#JobsGestureLock), [**JobsHotLabel**](#JobsHotLabel), [**JobsIconfont**](#JobsIconfont), [**JobsImageNumberView**](#JobsImageNumberView), [**JobsImageRotation**](#JobsImageRotation), [**JobsLanMgr**](#JobsLanMgr), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsLoadingImage**](#JobsLoadingImage), [**JobsLocker**](#JobsLocker), [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain), [**JobsMakes**](#JobsMakes), [**JobsMarqueeView**](#JobsMarqueeView), [**JobsMenuView**](#JobsMenuView), [**JobsModel**](#JobsModel), [**JobsModelDSL**](#JobsModelDSL), [**JobsMonitorNetwoking**](#JobsMonitorNetwoking), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsNetWorkTools**](#JobsNetWorkTools), [**JobsOCAudioRecorder**](#JobsOCAudioRecorder), [**JobsOCCalendar**](#JobsOCCalendar), [**JobsOCComment**](#JobsOCComment), [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCDefs**](#JobsOCDefs), [**JobsOCDeviceGuard**](#JobsOCDeviceGuard), [**JobsOCExcel**](#JobsOCExcel), [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha), [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr), [**JobsOCMarkdown**](#JobsOCMarkdown), [**JobsOCNumberStepper**](#JobsOCNumberStepper), [**JobsOCOpen**](#JobsOCOpen), [**JobsOCPatch**](#JobsOCPatch), [**JobsOCProtocols**](#JobsOCProtocols), [**JobsOCRefresher**](#JobsOCRefresher), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCSearcher**](#JobsOCSearcher), [**JobsOCSkeletonView**](#JobsOCSkeletonView), [**JobsOCSnowflake**](#JobsOCSnowflake), [**JobsOCSplash**](#JobsOCSplash), [**JobsOCTimer**](#JobsOCTimer), [**JobsOCTimerMgr**](#JobsOCTimerMgr), [**JobsOCTools**](#JobsOCTools), [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling), [**JobsOCVideoRecorder**](#JobsOCVideoRecorder), [**JobsOCWebSocket**](#JobsOCWebSocket), [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr), [**JobsProgressBar**](#JobsProgressBar), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsScreenCapture**](#JobsScreenCapture), [**JobsSuspend**](#JobsSuspend), [**JobsTabBarCtrl**](#JobsTabBarCtrl), [**JobsTimeUtils**](#JobsTimeUtils), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**JobsViewNavigator**](#JobsViewNavigator), [**JobsViewPush**](#JobsViewPush), [**JobsWallet**](#JobsWallet), [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra), [**MGSwipeTableCellExtra**](#MGSwipeTableCellExtra), [**MJRefreshExtra**](#MJRefreshExtra), [**ReachabilityExtra**](#ReachabilityExtra), [**SRWebSocketExtra**](#SRWebSocketExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra), [**SZTextViewExtra**](#SZTextViewExtra), [**TFPopup**](#TFPopup), [**TFPopupExtra**](#TFPopupExtra), [**TKPermissionKit**](#TKPermissionKit), [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL), [**WHToastExtra**](#WHToastExtra), [**WMZCode**](#WMZCode), [**YTKNetworkExtra**](#YTKNetworkExtra), [**ZFPlayerExtra**](#ZFPlayerExtra), [**ZMJCellExtra**](#ZMJCellExtra) |
 | [**JobsBlock**](#JobsBlock) | `JobsByPods/JobsBlock@Pods/JobsBlock.podspec` | 1 | [SDWebImage](https://github.com/SDWebImage/SDWebImage) | 106 | [**AFSecurityPolicyExtra**](#AFSecurityPolicyExtra), [**BRPickerViewExtra**](#BRPickerViewExtra), [**FDFullscreenPopGesture**](#FDFullscreenPopGesture), [**FMDatabaseExtra**](#FMDatabaseExtra), [**FSCalendar**](#FSCalendar), [**FSCalendarExtra**](#FSCalendarExtra), [**FileFolderHandleTool**](#FileFolderHandleTool), [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**HTMLDocumentExtra**](#HTMLDocumentExtra), [**HXPhotoManagerExtra**](#HXPhotoManagerExtra), [**HXPhotoViewExtra**](#HXPhotoViewExtra), [**IQKeyboardManagerExtra**](#IQKeyboardManagerExtra), [**JXCategoryViewExtra**](#JXCategoryViewExtra), [**JobsAPIs**](#JobsAPIs), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsBioKit**](#JobsBioKit), [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsBluetooth**](#JobsBluetooth), [**JobsCallBackBlockDSL**](#JobsCallBackBlockDSL), [**JobsClass**](#JobsClass), [**JobsClockView**](#JobsClockView), [**JobsCountdownBtn**](#JobsCountdownBtn), [**JobsCryptography**](#JobsCryptography), [**JobsCustomView**](#JobsCustomView), [**JobsDebug**](#JobsDebug), [**JobsDebugPanel**](#JobsDebugPanel), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsFuseAnimation**](#JobsFuseAnimation), [**JobsGestureLock**](#JobsGestureLock), [**JobsHotLabel**](#JobsHotLabel), [**JobsIconfont**](#JobsIconfont), [**JobsImageNumberView**](#JobsImageNumberView), [**JobsImageRotation**](#JobsImageRotation), [**JobsLanMgr**](#JobsLanMgr), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsLoadingImage**](#JobsLoadingImage), [**JobsLocker**](#JobsLocker), [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain), [**JobsMakes**](#JobsMakes), [**JobsMarqueeView**](#JobsMarqueeView), [**JobsMenuView**](#JobsMenuView), [**JobsModel**](#JobsModel), [**JobsModelDSL**](#JobsModelDSL), [**JobsMonitorNetwoking**](#JobsMonitorNetwoking), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsNetWorkTools**](#JobsNetWorkTools), [**JobsOCAudioRecorder**](#JobsOCAudioRecorder), [**JobsOCCalendar**](#JobsOCCalendar), [**JobsOCComment**](#JobsOCComment), [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCDefs**](#JobsOCDefs), [**JobsOCDeviceGuard**](#JobsOCDeviceGuard), [**JobsOCExcel**](#JobsOCExcel), [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha), [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr), [**JobsOCMarkdown**](#JobsOCMarkdown), [**JobsOCNumberStepper**](#JobsOCNumberStepper), [**JobsOCOpen**](#JobsOCOpen), [**JobsOCPatch**](#JobsOCPatch), [**JobsOCProtocols**](#JobsOCProtocols), [**JobsOCRefresher**](#JobsOCRefresher), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCSearcher**](#JobsOCSearcher), [**JobsOCSkeletonView**](#JobsOCSkeletonView), [**JobsOCSnowflake**](#JobsOCSnowflake), [**JobsOCSplash**](#JobsOCSplash), [**JobsOCTimer**](#JobsOCTimer), [**JobsOCTimerMgr**](#JobsOCTimerMgr), [**JobsOCTools**](#JobsOCTools), [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling), [**JobsOCVideoRecorder**](#JobsOCVideoRecorder), [**JobsOCWebSocket**](#JobsOCWebSocket), [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr), [**JobsProgressBar**](#JobsProgressBar), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsScreenCapture**](#JobsScreenCapture), [**JobsSuspend**](#JobsSuspend), [**JobsTabBarCtrl**](#JobsTabBarCtrl), [**JobsTimeUtils**](#JobsTimeUtils), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**JobsViewNavigator**](#JobsViewNavigator), [**JobsViewPush**](#JobsViewPush), [**JobsWallet**](#JobsWallet), [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra), [**MGSwipeTableCellExtra**](#MGSwipeTableCellExtra), [**MJRefreshExtra**](#MJRefreshExtra), [**ReachabilityExtra**](#ReachabilityExtra), [**SRWebSocketExtra**](#SRWebSocketExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra), [**SZTextViewExtra**](#SZTextViewExtra), [**TFPopup**](#TFPopup), [**TFPopupExtra**](#TFPopupExtra), [**TKPermissionKit**](#TKPermissionKit), [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL), [**WHToastExtra**](#WHToastExtra), [**WMZCode**](#WMZCode), [**YTKNetworkExtra**](#YTKNetworkExtra), [**ZFPlayerExtra**](#ZFPlayerExtra), [**ZMJCellExtra**](#ZMJCellExtra) |
 | [**JobsBluetooth**](#JobsBluetooth) | `JobsByPods/JobsBluetooth@Pods/JobsBluetooth.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsBluetooth**](#JobsBluetooth) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBluetooth@Pods/JobsBluetooth.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsBluetooth**](#JobsBluetooth) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBluetooth@Pods/JobsBluetooth.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsByOCPods**](#JobsByOCPods) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsByOCPods@Pods/JobsByOCPods.podspec` | 0 |  | 20 | [**FileFolderHandleTool**](#FileFolderHandleTool), [**JobsAppDoor**](#JobsAppDoor), [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsCountdownBtn**](#JobsCountdownBtn), [**JobsCryptography**](#JobsCryptography), [**JobsDebugPanel**](#JobsDebugPanel), [**JobsHotLabel**](#JobsHotLabel), [**JobsImageNumberView**](#JobsImageNumberView), [**JobsMarqueeView**](#JobsMarqueeView), [**JobsMenuView**](#JobsMenuView), [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl), [**JobsOCSplash**](#JobsOCSplash), [**JobsOCTools**](#JobsOCTools), [**JobsOCVideoRecorder**](#JobsOCVideoRecorder), [**JobsTabBarCtrl**](#JobsTabBarCtrl), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**TFPopupExtra**](#TFPopupExtra), [**TKPermissionKit**](#TKPermissionKit), [**WMZCode**](#WMZCode), [**ZWPullMenuView**](#ZWPullMenuView) |
 | [**JobsByOCPods**](#JobsByOCPods) | `JobsByPods/JobsByOCPods@Pods/JobsByOCPods.podspec` | 0 |  | 20 | [**FileFolderHandleTool**](#FileFolderHandleTool), [**JobsAppDoor**](#JobsAppDoor), [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsCountdownBtn**](#JobsCountdownBtn), [**JobsCryptography**](#JobsCryptography), [**JobsDebugPanel**](#JobsDebugPanel), [**JobsHotLabel**](#JobsHotLabel), [**JobsImageNumberView**](#JobsImageNumberView), [**JobsMarqueeView**](#JobsMarqueeView), [**JobsMenuView**](#JobsMenuView), [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl), [**JobsOCSplash**](#JobsOCSplash), [**JobsOCTools**](#JobsOCTools), [**JobsOCVideoRecorder**](#JobsOCVideoRecorder), [**JobsTabBarCtrl**](#JobsTabBarCtrl), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**TFPopupExtra**](#TFPopupExtra), [**TKPermissionKit**](#TKPermissionKit), [**WMZCode**](#WMZCode), [**ZWPullMenuView**](#ZWPullMenuView) |
-| [**JobsByOCPods**](#JobsByOCPods) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsByOCPods@Pods/JobsByOCPods.podspec` | 0 |  | 20 | [**FileFolderHandleTool**](#FileFolderHandleTool), [**JobsAppDoor**](#JobsAppDoor), [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsCountdownBtn**](#JobsCountdownBtn), [**JobsCryptography**](#JobsCryptography), [**JobsDebugPanel**](#JobsDebugPanel), [**JobsHotLabel**](#JobsHotLabel), [**JobsImageNumberView**](#JobsImageNumberView), [**JobsMarqueeView**](#JobsMarqueeView), [**JobsMenuView**](#JobsMenuView), [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl), [**JobsOCSplash**](#JobsOCSplash), [**JobsOCTools**](#JobsOCTools), [**JobsOCVideoRecorder**](#JobsOCVideoRecorder), [**JobsTabBarCtrl**](#JobsTabBarCtrl), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**TFPopupExtra**](#TFPopupExtra), [**TKPermissionKit**](#TKPermissionKit), [**WMZCode**](#WMZCode), [**ZWPullMenuView**](#ZWPullMenuView) |
-| [**JobsCallBackBlockDSL**](#JobsCallBackBlockDSL) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCallBackBlockDSL@Pods/JobsCallBackBlockDSL.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsCallBackBlockDSL**](#JobsCallBackBlockDSL) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCallBackBlockDSL@Pods/JobsCallBackBlockDSL.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 0 |  |
 | [**JobsCallBackBlockDSL**](#JobsCallBackBlockDSL) | `JobsByPods/JobsCallBackBlockDSL@Pods/JobsCallBackBlockDSL.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsClass**](#JobsClass) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsClass@Pods/JobsClass.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [MJExtension](https://github.com/CoderMJLee/MJExtension) | 13 | [**JobsAPIs**](#JobsAPIs), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsCustomView**](#JobsCustomView), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsModel**](#JobsModel), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsTimeUtils**](#JobsTimeUtils), [**WHToastExtra**](#WHToastExtra) |
-| [**JobsClass**](#JobsClass) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsClass@Pods/JobsClass.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [MJExtension](https://github.com/CoderMJLee/MJExtension) | 13 | [**JobsAPIs**](#JobsAPIs), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsCustomView**](#JobsCustomView), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsModel**](#JobsModel), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsTimeUtils**](#JobsTimeUtils), [**WHToastExtra**](#WHToastExtra) |
 | [**JobsClass**](#JobsClass) | `JobsByPods/JobsClass@Pods/JobsClass.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [MJExtension](https://github.com/CoderMJLee/MJExtension) | 13 | [**JobsAPIs**](#JobsAPIs), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsCustomView**](#JobsCustomView), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsModel**](#JobsModel), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsTimeUtils**](#JobsTimeUtils), [**WHToastExtra**](#WHToastExtra) |
-| [**JobsClockView**](#JobsClockView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsClockView@Pods/JobsClockView.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCTimer](#JobsOCTimer) | 0 |  |
 | [**JobsClockView**](#JobsClockView) | `JobsByPods/JobsClockView@Pods/JobsClockView.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCTimer](#JobsOCTimer) | 0 |  |
-| [**JobsClockView**](#JobsClockView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsClockView@Pods/JobsClockView.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCTimer](#JobsOCTimer) | 0 |  |
 | [**JobsCountdownBtn**](#JobsCountdownBtn) | `JobsByPods/JobsCountdownBtn@Pods/JobsCountdownBtn.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsLanMgr](#JobsLanMgr), [JobsOCDefs](#JobsOCDefs), [JobsOCTimer](#JobsOCTimer) | 2 | [**JobsAppDoor**](#JobsAppDoor), [**JobsOCTools**](#JobsOCTools) |
-| [**JobsCountdownBtn**](#JobsCountdownBtn) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCountdownBtn@Pods/JobsCountdownBtn.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsLanMgr](#JobsLanMgr), [JobsOCDefs](#JobsOCDefs), [JobsOCTimer](#JobsOCTimer) | 2 | [**JobsAppDoor**](#JobsAppDoor), [**JobsOCTools**](#JobsOCTools) |
-| [**JobsCountdownBtn**](#JobsCountdownBtn) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCountdownBtn@Pods/JobsCountdownBtn.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsLanMgr](#JobsLanMgr), [JobsOCDefs](#JobsOCDefs), [JobsOCTimer](#JobsOCTimer) | 2 | [**JobsAppDoor**](#JobsAppDoor), [**JobsOCTools**](#JobsOCTools) |
-| [**JobsCryptography**](#JobsCryptography) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCryptography@Pods/JobsCryptography.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**JobsCryptography**](#JobsCryptography) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCryptography@Pods/JobsCryptography.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
 | [**JobsCryptography**](#JobsCryptography) | `JobsByPods/JobsCryptography@Pods/JobsCryptography.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCTools**](#JobsOCTools) |
 | [**JobsCustomView**](#JobsCustomView) | `JobsByPods/JobsCustomView@Pods/JobsCustomView.podspec` | 25 | [BRPickerView](#BRPickerView), [BRPickerViewExtra](#BRPickerViewExtra), [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsStringUtils](#JobsStringUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [MJRefreshExtra](#MJRefreshExtra), [Masonry](https://github.com/SnapKit/Masonry), [Reachability](https://github.com/tonymillion/Reachability), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [TABAnimated](#TABAnimated), [TXFileOperation](https://github.com/xtzPioneer/TXFileOperation), [This](#This), [XYColorOC](#XYColorOC), [XZMRefresh](https://github.com/xiezhongmin/XZMRefresh), [YTKNetworkExtra](#YTKNetworkExtra) | 1 | [**TFPopupExtra**](#TFPopupExtra) |
-| [**JobsCustomView**](#JobsCustomView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCustomView@Pods/JobsCustomView.podspec` | 25 | [BRPickerView](#BRPickerView), [BRPickerViewExtra](#BRPickerViewExtra), [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsStringUtils](#JobsStringUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [MJRefreshExtra](#MJRefreshExtra), [Masonry](https://github.com/SnapKit/Masonry), [Reachability](https://github.com/tonymillion/Reachability), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [TABAnimated](#TABAnimated), [TXFileOperation](https://github.com/xtzPioneer/TXFileOperation), [This](#This), [XYColorOC](#XYColorOC), [XZMRefresh](https://github.com/xiezhongmin/XZMRefresh), [YTKNetworkExtra](#YTKNetworkExtra) | 1 | [**TFPopupExtra**](#TFPopupExtra) |
-| [**JobsCustomView**](#JobsCustomView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCustomView@Pods/JobsCustomView.podspec` | 25 | [BRPickerView](#BRPickerView), [BRPickerViewExtra](#BRPickerViewExtra), [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsStringUtils](#JobsStringUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [MJRefreshExtra](#MJRefreshExtra), [Masonry](https://github.com/SnapKit/Masonry), [Reachability](https://github.com/tonymillion/Reachability), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [TABAnimated](#TABAnimated), [TXFileOperation](https://github.com/xtzPioneer/TXFileOperation), [This](#This), [XYColorOC](#XYColorOC), [XZMRefresh](https://github.com/xiezhongmin/XZMRefresh), [YTKNetworkExtra](#YTKNetworkExtra) | 1 | [**TFPopupExtra**](#TFPopupExtra) |
-| [**JobsDebug**](#JobsDebug) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDebug@Pods/JobsDebug.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsStringUtils](#JobsStringUtils) | 1 | [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr) |
 | [**JobsDebug**](#JobsDebug) | `JobsByPods/JobsDebug@Pods/JobsDebug.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsStringUtils](#JobsStringUtils) | 1 | [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr) |
-| [**JobsDebug**](#JobsDebug) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDebug@Pods/JobsDebug.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsStringUtils](#JobsStringUtils) | 1 | [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr) |
-| [**JobsDebugPanel**](#JobsDebugPanel) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDebugPanel@Pods/JobsDebugPanel.podspec` | 8 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry), [XYColorOC](#XYColorOC) | 0 |  |
 | [**JobsDebugPanel**](#JobsDebugPanel) | `JobsByPods/JobsDebugPanel@Pods/JobsDebugPanel.podspec` | 8 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry), [XYColorOC](#XYColorOC) | 0 |  |
-| [**JobsDebugPanel**](#JobsDebugPanel) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDebugPanel@Pods/JobsDebugPanel.podspec` | 8 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry), [XYColorOC](#XYColorOC) | 0 |  |
 | [**JobsDeviceInfo**](#JobsDeviceInfo) | `JobsByPods/JobsDeviceInfo@Pods/JobsDeviceInfo.podspec` | 16 | [AFNetworking](https://github.com/AFNetworking/AFNetworking), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [TXFileOperation](https://github.com/xtzPioneer/TXFileOperation), [YTKNetwork](https://github.com/yuantiku/YTKNetwork) | 11 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsAPIs**](#JobsAPIs), [**JobsAppDoor**](#JobsAppDoor), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCTools**](#JobsOCTools), [**JobsSuspend**](#JobsSuspend), [**MJRefreshExtra**](#MJRefreshExtra) |
-| [**JobsDeviceInfo**](#JobsDeviceInfo) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDeviceInfo@Pods/JobsDeviceInfo.podspec` | 16 | [AFNetworking](https://github.com/AFNetworking/AFNetworking), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [TXFileOperation](https://github.com/xtzPioneer/TXFileOperation), [YTKNetwork](https://github.com/yuantiku/YTKNetwork) | 11 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsAPIs**](#JobsAPIs), [**JobsAppDoor**](#JobsAppDoor), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCTools**](#JobsOCTools), [**JobsSuspend**](#JobsSuspend), [**MJRefreshExtra**](#MJRefreshExtra) |
-| [**JobsDeviceInfo**](#JobsDeviceInfo) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDeviceInfo@Pods/JobsDeviceInfo.podspec` | 16 | [AFNetworking](https://github.com/AFNetworking/AFNetworking), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [TXFileOperation](https://github.com/xtzPioneer/TXFileOperation), [YTKNetwork](https://github.com/yuantiku/YTKNetwork) | 11 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsAPIs**](#JobsAPIs), [**JobsAppDoor**](#JobsAppDoor), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCTools**](#JobsOCTools), [**JobsSuspend**](#JobsSuspend), [**MJRefreshExtra**](#MJRefreshExtra) |
 | [**JobsDropDownListView**](#JobsDropDownListView) | `JobsByPods/JobsDropDownListView@Pods/JobsDropDownListView.podspec` | 12 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModel](#JobsModel), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [MJRefresh](https://github.com/CoderMJLee/MJRefresh) | 0 |  |
-| [**JobsDropDownListView**](#JobsDropDownListView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDropDownListView@Pods/JobsDropDownListView.podspec` | 12 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModel](#JobsModel), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [MJRefresh](https://github.com/CoderMJLee/MJRefresh) | 0 |  |
-| [**JobsDropDownListView**](#JobsDropDownListView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDropDownListView@Pods/JobsDropDownListView.podspec` | 12 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModel](#JobsModel), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [MJRefresh](https://github.com/CoderMJLee/MJRefresh) | 0 |  |
-| [**JobsFiltrationView**](#JobsFiltrationView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsFiltrationView@Pods/JobsFiltrationView.podspec` | 12 | [JobsAppTools](#JobsAppTools), [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsHotLabel](#JobsHotLabel), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [Masonry](https://github.com/SnapKit/Masonry), [XYColorOC](#XYColorOC) | 1 | [**TFPopupExtra**](#TFPopupExtra) |
 | [**JobsFiltrationView**](#JobsFiltrationView) | `JobsByPods/JobsFiltrationView@Pods/JobsFiltrationView.podspec` | 12 | [JobsAppTools](#JobsAppTools), [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsHotLabel](#JobsHotLabel), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [Masonry](https://github.com/SnapKit/Masonry), [XYColorOC](#XYColorOC) | 1 | [**TFPopupExtra**](#TFPopupExtra) |
-| [**JobsFiltrationView**](#JobsFiltrationView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsFiltrationView@Pods/JobsFiltrationView.podspec` | 12 | [JobsAppTools](#JobsAppTools), [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsHotLabel](#JobsHotLabel), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [Masonry](https://github.com/SnapKit/Masonry), [XYColorOC](#XYColorOC) | 1 | [**TFPopupExtra**](#TFPopupExtra) |
-| [**JobsFuseAnimation**](#JobsFuseAnimation) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCTimer](#JobsOCTimer), [lottie-ios](https://github.com/airbnb/lottie-ios) | 3 | [**JobsAppDoor**](#JobsAppDoor), [**JobsOCRefresher**](#JobsOCRefresher), [**JobsOCTools**](#JobsOCTools) |
 | [**JobsFuseAnimation**](#JobsFuseAnimation) | `JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCTimer](#JobsOCTimer), [lottie-ios](https://github.com/airbnb/lottie-ios) | 3 | [**JobsAppDoor**](#JobsAppDoor), [**JobsOCRefresher**](#JobsOCRefresher), [**JobsOCTools**](#JobsOCTools) |
-| [**JobsFuseAnimation**](#JobsFuseAnimation) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCTimer](#JobsOCTimer), [lottie-ios](https://github.com/airbnb/lottie-ios) | 3 | [**JobsAppDoor**](#JobsAppDoor), [**JobsOCRefresher**](#JobsOCRefresher), [**JobsOCTools**](#JobsOCTools) |
-| [**JobsGestureLock**](#JobsGestureLock) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsGestureLock@Pods/JobsGestureLock.podspec` | 5 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsGestureLock**](#JobsGestureLock) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsGestureLock@Pods/JobsGestureLock.podspec` | 5 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
 | [**JobsGestureLock**](#JobsGestureLock) | `JobsByPods/JobsGestureLock@Pods/JobsGestureLock.podspec` | 5 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsGetWindow**](#JobsGetWindow) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsGetWindow@Pods/JobsGetWindow.podspec` | 0 |  | 2 | [**JobsOCDefs**](#JobsOCDefs), [**JobsOCOpen**](#JobsOCOpen) |
 | [**JobsGetWindow**](#JobsGetWindow) | `JobsByPods/JobsGetWindow@Pods/JobsGetWindow.podspec` | 0 |  | 2 | [**JobsOCDefs**](#JobsOCDefs), [**JobsOCOpen**](#JobsOCOpen) |
-| [**JobsGetWindow**](#JobsGetWindow) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsGetWindow@Pods/JobsGetWindow.podspec` | 0 |  | 2 | [**JobsOCDefs**](#JobsOCDefs), [**JobsOCOpen**](#JobsOCOpen) |
-| [**JobsHotLabel**](#JobsHotLabel) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsHotLabel@Pods/JobsHotLabel.podspec` | 8 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols) | 3 | [**JobsAppDoor**](#JobsAppDoor), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsOCTools**](#JobsOCTools) |
-| [**JobsHotLabel**](#JobsHotLabel) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsHotLabel@Pods/JobsHotLabel.podspec` | 8 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols) | 3 | [**JobsAppDoor**](#JobsAppDoor), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsOCTools**](#JobsOCTools) |
 | [**JobsHotLabel**](#JobsHotLabel) | `JobsByPods/JobsHotLabel@Pods/JobsHotLabel.podspec` | 8 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols) | 3 | [**JobsAppDoor**](#JobsAppDoor), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsOCTools**](#JobsOCTools) |
-| [**JobsIconfont**](#JobsIconfont) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsIconfont@Pods/JobsIconfont.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [SDWebImage](https://github.com/SDWebImage/SDWebImage) | 0 |  |
-| [**JobsIconfont**](#JobsIconfont) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsIconfont@Pods/JobsIconfont.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [SDWebImage](https://github.com/SDWebImage/SDWebImage) | 0 |  |
 | [**JobsIconfont**](#JobsIconfont) | `JobsByPods/JobsIconfont@Pods/JobsIconfont.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [SDWebImage](https://github.com/SDWebImage/SDWebImage) | 0 |  |
-| [**JobsImageNumberView**](#JobsImageNumberView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsImageNumberView@Pods/JobsImageNumberView.podspec` | 7 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols) | 0 |  |
 | [**JobsImageNumberView**](#JobsImageNumberView) | `JobsByPods/JobsImageNumberView@Pods/JobsImageNumberView.podspec` | 7 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols) | 0 |  |
-| [**JobsImageNumberView**](#JobsImageNumberView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsImageNumberView@Pods/JobsImageNumberView.podspec` | 7 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols) | 0 |  |
-| [**JobsImageRotation**](#JobsImageRotation) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsImageRotation@Pods/JobsImageRotation.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCTimer](#JobsOCTimer) | 0 |  |
 | [**JobsImageRotation**](#JobsImageRotation) | `JobsByPods/JobsImageRotation@Pods/JobsImageRotation.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCTimer](#JobsOCTimer) | 0 |  |
-| [**JobsImageRotation**](#JobsImageRotation) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsImageRotation@Pods/JobsImageRotation.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCTimer](#JobsOCTimer) | 0 |  |
-| [**JobsLanMgr**](#JobsLanMgr) | `JobsByPods/JobsLanMgr@Pods/JobsLanMgr.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [JobsStringUtils](#JobsStringUtils), [SDWebImage](https://github.com/SDWebImage/SDWebImage) | 31 | [**BRPickerViewExtra**](#BRPickerViewExtra), [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsAPIs**](#JobsAPIs), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsCountdownBtn**](#JobsCountdownBtn), [**JobsCustomView**](#JobsCustomView), [**JobsDebug**](#JobsDebug), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsModel**](#JobsModel), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl), [**JobsOCRefresher**](#JobsOCRefresher), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCTimer**](#JobsOCTimer), [**JobsOCTools**](#JobsOCTools), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsSuspend**](#JobsSuspend), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**MJRefreshExtra**](#MJRefreshExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra), [**TKPermissionKit**](#TKPermissionKit), [**WHToastExtra**](#WHToastExtra), [**YTKNetworkExtra**](#YTKNetworkExtra) |
-| [**JobsLanMgr**](#JobsLanMgr) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLanMgr@Pods/JobsLanMgr.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [JobsStringUtils](#JobsStringUtils), [SDWebImage](https://github.com/SDWebImage/SDWebImage) | 31 | [**BRPickerViewExtra**](#BRPickerViewExtra), [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsAPIs**](#JobsAPIs), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsCountdownBtn**](#JobsCountdownBtn), [**JobsCustomView**](#JobsCustomView), [**JobsDebug**](#JobsDebug), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsModel**](#JobsModel), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl), [**JobsOCRefresher**](#JobsOCRefresher), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCTimer**](#JobsOCTimer), [**JobsOCTools**](#JobsOCTools), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsSuspend**](#JobsSuspend), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**MJRefreshExtra**](#MJRefreshExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra), [**TKPermissionKit**](#TKPermissionKit), [**WHToastExtra**](#WHToastExtra), [**YTKNetworkExtra**](#YTKNetworkExtra) |
-| [**JobsLanMgr**](#JobsLanMgr) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLanMgr@Pods/JobsLanMgr.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [JobsStringUtils](#JobsStringUtils), [SDWebImage](https://github.com/SDWebImage/SDWebImage) | 31 | [**BRPickerViewExtra**](#BRPickerViewExtra), [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsAPIs**](#JobsAPIs), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsCountdownBtn**](#JobsCountdownBtn), [**JobsCustomView**](#JobsCustomView), [**JobsDebug**](#JobsDebug), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsModel**](#JobsModel), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl), [**JobsOCRefresher**](#JobsOCRefresher), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCTimer**](#JobsOCTimer), [**JobsOCTools**](#JobsOCTools), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsSuspend**](#JobsSuspend), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**MJRefreshExtra**](#MJRefreshExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra), [**TKPermissionKit**](#TKPermissionKit), [**WHToastExtra**](#WHToastExtra), [**YTKNetworkExtra**](#YTKNetworkExtra) |
+| [**JobsLanMgr**](#JobsLanMgr) | `JobsByPods/JobsLanMgr@Pods/JobsLanMgr.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [JobsStringUtils](#JobsStringUtils), [SDWebImage](https://github.com/SDWebImage/SDWebImage) | 32 | [**BRPickerViewExtra**](#BRPickerViewExtra), [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsAPIs**](#JobsAPIs), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsCountdownBtn**](#JobsCountdownBtn), [**JobsCustomView**](#JobsCustomView), [**JobsDebug**](#JobsDebug), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsModel**](#JobsModel), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl), [**JobsOCRefresher**](#JobsOCRefresher), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCSearcher**](#JobsOCSearcher), [**JobsOCTimer**](#JobsOCTimer), [**JobsOCTools**](#JobsOCTools), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsSuspend**](#JobsSuspend), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**MJRefreshExtra**](#MJRefreshExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra), [**TKPermissionKit**](#TKPermissionKit), [**WHToastExtra**](#WHToastExtra), [**YTKNetworkExtra**](#YTKNetworkExtra) |
 | [**JobsLinkageMenuView**](#JobsLinkageMenuView) | `JobsByPods/JobsLinkageMenuView@Pods/JobsLinkageMenuView.podspec` | 25 | [JobsAppTools](#JobsAppTools), [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [JobsTimeUtils](#JobsTimeUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [MJRefreshExtra](#MJRefreshExtra), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [TABAnimated](#TABAnimated), [TXFileOperation](https://github.com/xtzPioneer/TXFileOperation), [XYColorOC](#XYColorOC), [XZMRefresh](https://github.com/xiezhongmin/XZMRefresh), [YTKNetworkExtra](#YTKNetworkExtra) | 1 | [**JobsMenuView**](#JobsMenuView) |
-| [**JobsLinkageMenuView**](#JobsLinkageMenuView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLinkageMenuView@Pods/JobsLinkageMenuView.podspec` | 25 | [JobsAppTools](#JobsAppTools), [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [JobsTimeUtils](#JobsTimeUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [MJRefreshExtra](#MJRefreshExtra), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [TABAnimated](#TABAnimated), [TXFileOperation](https://github.com/xtzPioneer/TXFileOperation), [XYColorOC](#XYColorOC), [XZMRefresh](https://github.com/xiezhongmin/XZMRefresh), [YTKNetworkExtra](#YTKNetworkExtra) | 1 | [**JobsMenuView**](#JobsMenuView) |
-| [**JobsLinkageMenuView**](#JobsLinkageMenuView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLinkageMenuView@Pods/JobsLinkageMenuView.podspec` | 25 | [JobsAppTools](#JobsAppTools), [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [JobsTimeUtils](#JobsTimeUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [MJRefreshExtra](#MJRefreshExtra), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [TABAnimated](#TABAnimated), [TXFileOperation](https://github.com/xtzPioneer/TXFileOperation), [XYColorOC](#XYColorOC), [XZMRefresh](https://github.com/xiezhongmin/XZMRefresh), [YTKNetworkExtra](#YTKNetworkExtra) | 1 | [**JobsMenuView**](#JobsMenuView) |
 | [**JobsLoadingImage**](#JobsLoadingImage) | `JobsByPods/JobsLoadingImage@Pods/JobsLoadingImage.podspec` | 1 | [JobsBlock](#JobsBlock) | 6 | [**JobsBaseUI**](#JobsBaseUI), [**JobsModel**](#JobsModel), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCTools**](#JobsOCTools), [**JobsSuspend**](#JobsSuspend), [**MJRefreshExtra**](#MJRefreshExtra) |
-| [**JobsLoadingImage**](#JobsLoadingImage) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLoadingImage@Pods/JobsLoadingImage.podspec` | 0 |  | 6 | [**JobsBaseUI**](#JobsBaseUI), [**JobsModel**](#JobsModel), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCTools**](#JobsOCTools), [**JobsSuspend**](#JobsSuspend), [**MJRefreshExtra**](#MJRefreshExtra) |
-| [**JobsLoadingImage**](#JobsLoadingImage) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLoadingImage@Pods/JobsLoadingImage.podspec` | 0 |  | 6 | [**JobsBaseUI**](#JobsBaseUI), [**JobsModel**](#JobsModel), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCTools**](#JobsOCTools), [**JobsSuspend**](#JobsSuspend), [**MJRefreshExtra**](#MJRefreshExtra) |
 | [**JobsLocker**](#JobsLocker) | `JobsByPods/JobsLocker@Pods/JobsLocker.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsLocker**](#JobsLocker) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLocker@Pods/JobsLocker.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsLocker**](#JobsLocker) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLocker@Pods/JobsLocker.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLuckyEnvelopeRain@Pods/JobsLuckyEnvelopeRain.podspec` | 5 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCTimer](#JobsOCTimer) | 0 |  |
 | [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain) | `JobsByPods/JobsLuckyEnvelopeRain@Pods/JobsLuckyEnvelopeRain.podspec` | 5 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCTimer](#JobsOCTimer) | 0 |  |
-| [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLuckyEnvelopeRain@Pods/JobsLuckyEnvelopeRain.podspec` | 5 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCTimer](#JobsOCTimer) | 0 |  |
-| [**JobsMakes**](#JobsMakes) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMakes@Pods/JobsMakes.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 54 | [**BRPickerViewExtra**](#BRPickerViewExtra), [**FSCalendar**](#FSCalendar), [**FileFolderHandleTool**](#FileFolderHandleTool), [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JXCategoryViewExtra**](#JXCategoryViewExtra), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsClockView**](#JobsClockView), [**JobsCryptography**](#JobsCryptography), [**JobsCustomView**](#JobsCustomView), [**JobsDebug**](#JobsDebug), [**JobsDebugPanel**](#JobsDebugPanel), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsFuseAnimation**](#JobsFuseAnimation), [**JobsGestureLock**](#JobsGestureLock), [**JobsHotLabel**](#JobsHotLabel), [**JobsImageNumberView**](#JobsImageNumberView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsMenuView**](#JobsMenuView), [**JobsModel**](#JobsModel), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCCalendar**](#JobsOCCalendar), [**JobsOCComment**](#JobsOCComment), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCExcel**](#JobsOCExcel), [**JobsOCMarkdown**](#JobsOCMarkdown), [**JobsOCNumberStepper**](#JobsOCNumberStepper), [**JobsOCRefresher**](#JobsOCRefresher), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCSearcher**](#JobsOCSearcher), [**JobsOCSplash**](#JobsOCSplash), [**JobsOCTimer**](#JobsOCTimer), [**JobsOCTimerMgr**](#JobsOCTimerMgr), [**JobsOCTools**](#JobsOCTools), [**JobsOCVideoRecorder**](#JobsOCVideoRecorder), [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr), [**JobsProgressBar**](#JobsProgressBar), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsScreenCapture**](#JobsScreenCapture), [**JobsTabBarCtrl**](#JobsTabBarCtrl), [**JobsTimeUtils**](#JobsTimeUtils), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**JobsViewNavigator**](#JobsViewNavigator), [**JobsWallet**](#JobsWallet), [**MJRefreshExtra**](#MJRefreshExtra), [**WHToastExtra**](#WHToastExtra), [**WMZCode**](#WMZCode), [**YTKNetworkExtra**](#YTKNetworkExtra), [**ZMJCellExtra**](#ZMJCellExtra) |
 | [**JobsMakes**](#JobsMakes) | `JobsByPods/JobsMakes@Pods/JobsMakes.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 54 | [**BRPickerViewExtra**](#BRPickerViewExtra), [**FSCalendar**](#FSCalendar), [**FileFolderHandleTool**](#FileFolderHandleTool), [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JXCategoryViewExtra**](#JXCategoryViewExtra), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsClockView**](#JobsClockView), [**JobsCryptography**](#JobsCryptography), [**JobsCustomView**](#JobsCustomView), [**JobsDebug**](#JobsDebug), [**JobsDebugPanel**](#JobsDebugPanel), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsFuseAnimation**](#JobsFuseAnimation), [**JobsGestureLock**](#JobsGestureLock), [**JobsHotLabel**](#JobsHotLabel), [**JobsImageNumberView**](#JobsImageNumberView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsMenuView**](#JobsMenuView), [**JobsModel**](#JobsModel), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCCalendar**](#JobsOCCalendar), [**JobsOCComment**](#JobsOCComment), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCExcel**](#JobsOCExcel), [**JobsOCMarkdown**](#JobsOCMarkdown), [**JobsOCNumberStepper**](#JobsOCNumberStepper), [**JobsOCRefresher**](#JobsOCRefresher), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCSearcher**](#JobsOCSearcher), [**JobsOCSplash**](#JobsOCSplash), [**JobsOCTimer**](#JobsOCTimer), [**JobsOCTimerMgr**](#JobsOCTimerMgr), [**JobsOCTools**](#JobsOCTools), [**JobsOCVideoRecorder**](#JobsOCVideoRecorder), [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr), [**JobsProgressBar**](#JobsProgressBar), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsScreenCapture**](#JobsScreenCapture), [**JobsTabBarCtrl**](#JobsTabBarCtrl), [**JobsTimeUtils**](#JobsTimeUtils), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**JobsViewNavigator**](#JobsViewNavigator), [**JobsWallet**](#JobsWallet), [**MJRefreshExtra**](#MJRefreshExtra), [**WHToastExtra**](#WHToastExtra), [**WMZCode**](#WMZCode), [**YTKNetworkExtra**](#YTKNetworkExtra), [**ZMJCellExtra**](#ZMJCellExtra) |
-| [**JobsMakes**](#JobsMakes) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMakes@Pods/JobsMakes.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 54 | [**BRPickerViewExtra**](#BRPickerViewExtra), [**FSCalendar**](#FSCalendar), [**FileFolderHandleTool**](#FileFolderHandleTool), [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JXCategoryViewExtra**](#JXCategoryViewExtra), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsClockView**](#JobsClockView), [**JobsCryptography**](#JobsCryptography), [**JobsCustomView**](#JobsCustomView), [**JobsDebug**](#JobsDebug), [**JobsDebugPanel**](#JobsDebugPanel), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsFuseAnimation**](#JobsFuseAnimation), [**JobsGestureLock**](#JobsGestureLock), [**JobsHotLabel**](#JobsHotLabel), [**JobsImageNumberView**](#JobsImageNumberView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsMenuView**](#JobsMenuView), [**JobsModel**](#JobsModel), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCCalendar**](#JobsOCCalendar), [**JobsOCComment**](#JobsOCComment), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCExcel**](#JobsOCExcel), [**JobsOCMarkdown**](#JobsOCMarkdown), [**JobsOCNumberStepper**](#JobsOCNumberStepper), [**JobsOCRefresher**](#JobsOCRefresher), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCSearcher**](#JobsOCSearcher), [**JobsOCSplash**](#JobsOCSplash), [**JobsOCTimer**](#JobsOCTimer), [**JobsOCTimerMgr**](#JobsOCTimerMgr), [**JobsOCTools**](#JobsOCTools), [**JobsOCVideoRecorder**](#JobsOCVideoRecorder), [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr), [**JobsProgressBar**](#JobsProgressBar), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsScreenCapture**](#JobsScreenCapture), [**JobsTabBarCtrl**](#JobsTabBarCtrl), [**JobsTimeUtils**](#JobsTimeUtils), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**JobsViewNavigator**](#JobsViewNavigator), [**JobsWallet**](#JobsWallet), [**MJRefreshExtra**](#MJRefreshExtra), [**WHToastExtra**](#WHToastExtra), [**WMZCode**](#WMZCode), [**YTKNetworkExtra**](#YTKNetworkExtra), [**ZMJCellExtra**](#ZMJCellExtra) |
-| [**JobsMarqueeView**](#JobsMarqueeView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMarqueeView@Pods/JobsMarqueeView.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsOCDefs](#JobsOCDefs), [JobsOCTimerMgr](#JobsOCTimerMgr), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
-| [**JobsMarqueeView**](#JobsMarqueeView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMarqueeView@Pods/JobsMarqueeView.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsOCDefs](#JobsOCDefs), [JobsOCTimerMgr](#JobsOCTimerMgr), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
 | [**JobsMarqueeView**](#JobsMarqueeView) | `JobsByPods/JobsMarqueeView@Pods/JobsMarqueeView.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsOCDefs](#JobsOCDefs), [JobsOCTimerMgr](#JobsOCTimerMgr), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
-| [**JobsMenuView**](#JobsMenuView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMenuView@Pods/JobsMenuView.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsLinkageMenuView](#JobsLinkageMenuView), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsMenuView**](#JobsMenuView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMenuView@Pods/JobsMenuView.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsLinkageMenuView](#JobsLinkageMenuView), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
 | [**JobsMenuView**](#JobsMenuView) | `JobsByPods/JobsMenuView@Pods/JobsMenuView.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsLinkageMenuView](#JobsLinkageMenuView), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsModel**](#JobsModel) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsModel@Pods/JobsModel.podspec` | 16 | [GTCaptcha4](#GTCaptcha4), [HXPhotoPickerObjC](https://github.com/SilenceLove/HXPhotoPickerObjC), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsLanMgr](#JobsLanMgr), [JobsLoadingImage](#JobsLoadingImage), [JobsMakes](#JobsMakes), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsStringUtils](#JobsStringUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [SDWebImage](https://github.com/SDWebImage/SDWebImage), [SPAlertController](https://github.com/SPStore/SPAlertController), [XYColorOC](#XYColorOC) | 6 | [**JobsAppDoor**](#JobsAppDoor), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsModelDSL**](#JobsModelDSL), [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha), [**JobsTimeUtils**](#JobsTimeUtils), [**JobsWallet**](#JobsWallet) |
-| [**JobsModel**](#JobsModel) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsModel@Pods/JobsModel.podspec` | 16 | [GTCaptcha4](#GTCaptcha4), [HXPhotoPickerObjC](https://github.com/SilenceLove/HXPhotoPickerObjC), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsLanMgr](#JobsLanMgr), [JobsLoadingImage](#JobsLoadingImage), [JobsMakes](#JobsMakes), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsStringUtils](#JobsStringUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [SDWebImage](https://github.com/SDWebImage/SDWebImage), [SPAlertController](https://github.com/SPStore/SPAlertController), [XYColorOC](#XYColorOC) | 6 | [**JobsAppDoor**](#JobsAppDoor), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsModelDSL**](#JobsModelDSL), [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha), [**JobsTimeUtils**](#JobsTimeUtils), [**JobsWallet**](#JobsWallet) |
 | [**JobsModel**](#JobsModel) | `JobsByPods/JobsModel@Pods/JobsModel.podspec` | 16 | [GTCaptcha4](#GTCaptcha4), [HXPhotoPickerObjC](https://github.com/SilenceLove/HXPhotoPickerObjC), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsLanMgr](#JobsLanMgr), [JobsLoadingImage](#JobsLoadingImage), [JobsMakes](#JobsMakes), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsStringUtils](#JobsStringUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [SDWebImage](https://github.com/SDWebImage/SDWebImage), [SPAlertController](https://github.com/SPStore/SPAlertController), [XYColorOC](#XYColorOC) | 6 | [**JobsAppDoor**](#JobsAppDoor), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsModelDSL**](#JobsModelDSL), [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha), [**JobsTimeUtils**](#JobsTimeUtils), [**JobsWallet**](#JobsWallet) |
-| [**JobsModelDSL**](#JobsModelDSL) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsModelDSL@Pods/JobsModelDSL.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsModel](#JobsModel), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols) | 31 | [**BRPickerView**](#BRPickerView), [**BRPickerViewExtra**](#BRPickerViewExtra), [**FileFolderHandleTool**](#FileFolderHandleTool), [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsAPIs**](#JobsAPIs), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsCustomView**](#JobsCustomView), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsHotLabel**](#JobsHotLabel), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsNetWorkTools**](#JobsNetWorkTools), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCTools**](#JobsOCTools), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsSuspend**](#JobsSuspend), [**JobsTimeUtils**](#JobsTimeUtils), [**MJRefreshExtra**](#MJRefreshExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra), [**TFPopupExtra**](#TFPopupExtra), [**WHToastExtra**](#WHToastExtra), [**YTKNetworkExtra**](#YTKNetworkExtra) |
 | [**JobsModelDSL**](#JobsModelDSL) | `JobsByPods/JobsModelDSL@Pods/JobsModelDSL.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsModel](#JobsModel), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols) | 31 | [**BRPickerView**](#BRPickerView), [**BRPickerViewExtra**](#BRPickerViewExtra), [**FileFolderHandleTool**](#FileFolderHandleTool), [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsAPIs**](#JobsAPIs), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsCustomView**](#JobsCustomView), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsHotLabel**](#JobsHotLabel), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsNetWorkTools**](#JobsNetWorkTools), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCTools**](#JobsOCTools), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsSuspend**](#JobsSuspend), [**JobsTimeUtils**](#JobsTimeUtils), [**MJRefreshExtra**](#MJRefreshExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra), [**TFPopupExtra**](#TFPopupExtra), [**WHToastExtra**](#WHToastExtra), [**YTKNetworkExtra**](#YTKNetworkExtra) |
-| [**JobsModelDSL**](#JobsModelDSL) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsModelDSL@Pods/JobsModelDSL.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsModel](#JobsModel), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols) | 31 | [**BRPickerView**](#BRPickerView), [**BRPickerViewExtra**](#BRPickerViewExtra), [**FileFolderHandleTool**](#FileFolderHandleTool), [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsAPIs**](#JobsAPIs), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsCustomView**](#JobsCustomView), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsHotLabel**](#JobsHotLabel), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsNetWorkTools**](#JobsNetWorkTools), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCTools**](#JobsOCTools), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsSuspend**](#JobsSuspend), [**JobsTimeUtils**](#JobsTimeUtils), [**MJRefreshExtra**](#MJRefreshExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra), [**TFPopupExtra**](#TFPopupExtra), [**WHToastExtra**](#WHToastExtra), [**YTKNetworkExtra**](#YTKNetworkExtra) |
 | [**JobsMonitorNetwoking**](#JobsMonitorNetwoking) | `JobsByPods/JobsMonitorNetwoking@Pods/JobsMonitorNetwoking.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsSuspend](#JobsSuspend) | 0 |  |
-| [**JobsMonitorNetwoking**](#JobsMonitorNetwoking) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMonitorNetwoking@Pods/JobsMonitorNetwoking.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsSuspend](#JobsSuspend) | 0 |  |
-| [**JobsMonitorNetwoking**](#JobsMonitorNetwoking) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMonitorNetwoking@Pods/JobsMonitorNetwoking.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsSuspend](#JobsSuspend) | 0 |  |
 | [**JobsNavBar**](#JobsNavBar) | `JobsByPods/JobsNavBar@Pods/JobsNavBar.podspec` | 22 | [JobsAppTools](#JobsAppTools), [JobsBlock](#JobsBlock), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [MJRefreshExtra](#MJRefreshExtra), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [TABAnimated](#TABAnimated), [WHToastExtra](#WHToastExtra), [XYColorOC](#XYColorOC), [XZMRefresh](https://github.com/xiezhongmin/XZMRefresh), [lottie-ios](https://github.com/airbnb/lottie-ios) | 2 | [**JobsBaseUI**](#JobsBaseUI), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr) |
-| [**JobsNavBar**](#JobsNavBar) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNavBar@Pods/JobsNavBar.podspec` | 22 | [JobsAppTools](#JobsAppTools), [JobsBlock](#JobsBlock), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [MJRefreshExtra](#MJRefreshExtra), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [TABAnimated](#TABAnimated), [WHToastExtra](#WHToastExtra), [XYColorOC](#XYColorOC), [XZMRefresh](https://github.com/xiezhongmin/XZMRefresh), [lottie-ios](https://github.com/airbnb/lottie-ios) | 2 | [**JobsBaseUI**](#JobsBaseUI), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr) |
-| [**JobsNavBar**](#JobsNavBar) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNavBar@Pods/JobsNavBar.podspec` | 22 | [JobsAppTools](#JobsAppTools), [JobsBlock](#JobsBlock), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [MJRefreshExtra](#MJRefreshExtra), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [TABAnimated](#TABAnimated), [WHToastExtra](#WHToastExtra), [XYColorOC](#XYColorOC), [XZMRefresh](https://github.com/xiezhongmin/XZMRefresh), [lottie-ios](https://github.com/airbnb/lottie-ios) | 2 | [**JobsBaseUI**](#JobsBaseUI), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr) |
 | [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr) | `JobsByPods/JobsNavigationTransitionMgr@Pods/JobsNavigationTransitionMgr.podspec` | 35 | [FDFullscreenPopGesture](#FDFullscreenPopGesture), [GKNavigationBar](https://github.com/QuintGao/GKNavigationBar), [GKPhotoBrowser](https://github.com/QuintGao/GKPhotoBrowser), [JobsAppTools](#JobsAppTools), [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsDebug](#JobsDebug), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsLoadingImage](#JobsLoadingImage), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsNavBar](#JobsNavBar), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsOCSnowflake](#JobsOCSnowflake), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [JobsTimeUtils](#JobsTimeUtils), [JobsViewNavigator](#JobsViewNavigator), [MJExtension](https://github.com/CoderMJLee/MJExtension), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [MJRefreshExtra](#MJRefreshExtra), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [SDWebImage](https://github.com/SDWebImage/SDWebImage), [TABAnimated](#TABAnimated), [TFPopup](#TFPopup), [WHToast](https://github.com/remember17/WHToast), [WHToastExtra](#WHToastExtra), [XZMRefresh](https://github.com/xiezhongmin/XZMRefresh), YYImage | 0 |  |
-| [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNavigationTransitionMgr@Pods/JobsNavigationTransitionMgr.podspec` | 35 | [FDFullscreenPopGesture](#FDFullscreenPopGesture), [GKNavigationBar](https://github.com/QuintGao/GKNavigationBar), [GKPhotoBrowser](https://github.com/QuintGao/GKPhotoBrowser), [JobsAppTools](#JobsAppTools), [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsDebug](#JobsDebug), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsLoadingImage](#JobsLoadingImage), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsNavBar](#JobsNavBar), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsOCSnowflake](#JobsOCSnowflake), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [JobsTimeUtils](#JobsTimeUtils), [JobsViewNavigator](#JobsViewNavigator), [MJExtension](https://github.com/CoderMJLee/MJExtension), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [MJRefreshExtra](#MJRefreshExtra), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [SDWebImage](https://github.com/SDWebImage/SDWebImage), [TABAnimated](#TABAnimated), [TFPopup](#TFPopup), [WHToast](https://github.com/remember17/WHToast), [WHToastExtra](#WHToastExtra), [XZMRefresh](https://github.com/xiezhongmin/XZMRefresh), YYImage | 0 |  |
-| [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNavigationTransitionMgr@Pods/JobsNavigationTransitionMgr.podspec` | 35 | [FDFullscreenPopGesture](#FDFullscreenPopGesture), [GKNavigationBar](https://github.com/QuintGao/GKNavigationBar), [GKPhotoBrowser](https://github.com/QuintGao/GKPhotoBrowser), [JobsAppTools](#JobsAppTools), [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsDebug](#JobsDebug), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsLoadingImage](#JobsLoadingImage), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsNavBar](#JobsNavBar), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsOCSnowflake](#JobsOCSnowflake), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [JobsTimeUtils](#JobsTimeUtils), [JobsViewNavigator](#JobsViewNavigator), [MJExtension](https://github.com/CoderMJLee/MJExtension), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [MJRefreshExtra](#MJRefreshExtra), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [SDWebImage](https://github.com/SDWebImage/SDWebImage), [TABAnimated](#TABAnimated), [TFPopup](#TFPopup), [WHToast](https://github.com/remember17/WHToast), [WHToastExtra](#WHToastExtra), [XZMRefresh](https://github.com/xiezhongmin/XZMRefresh), YYImage | 0 |  |
 | [**JobsNetWorkTools**](#JobsNetWorkTools) | `JobsByPods/JobsNetWorkTools@Pods/JobsNetWorkTools.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCTimer](#JobsOCTimer) | 1 | [**JobsBitsMonitor**](#JobsBitsMonitor) |
-| [**JobsNetWorkTools**](#JobsNetWorkTools) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNetWorkTools@Pods/JobsNetWorkTools.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCTimer](#JobsOCTimer) | 1 | [**JobsBitsMonitor**](#JobsBitsMonitor) |
-| [**JobsNetWorkTools**](#JobsNetWorkTools) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNetWorkTools@Pods/JobsNetWorkTools.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCTimer](#JobsOCTimer) | 1 | [**JobsBitsMonitor**](#JobsBitsMonitor) |
 | [**JobsOCAudioRecorder**](#JobsOCAudioRecorder) | `JobsByPods/JobsOCAudioRecorder@Pods/JobsOCAudioRecorder.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCTimer](#JobsOCTimer) | 0 |  |
-| [**JobsOCAudioRecorder**](#JobsOCAudioRecorder) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCAudioRecorder@Pods/JobsOCAudioRecorder.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCTimer](#JobsOCTimer) | 0 |  |
-| [**JobsOCAudioRecorder**](#JobsOCAudioRecorder) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCAudioRecorder@Pods/JobsOCAudioRecorder.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCTimer](#JobsOCTimer) | 0 |  |
 | [**JobsOCCalendar**](#JobsOCCalendar) | `JobsByPods/JobsOCCalendar@Pods/JobsOCCalendar.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsOCCalendar**](#JobsOCCalendar) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCCalendar@Pods/JobsOCCalendar.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsOCCalendar**](#JobsOCCalendar) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCCalendar@Pods/JobsOCCalendar.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsOCComment**](#JobsOCComment) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCComment@Pods/JobsOCComment.podspec` | 7 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCRefresher](#JobsOCRefresher), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
 | [**JobsOCComment**](#JobsOCComment) | `JobsByPods/JobsOCComment@Pods/JobsOCComment.podspec` | 7 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCRefresher](#JobsOCRefresher), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
-| [**JobsOCComment**](#JobsOCComment) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCComment@Pods/JobsOCComment.podspec` | 7 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCRefresher](#JobsOCRefresher), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
-| [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCCountryCodeCtrl@Pods/JobsOCCountryCodeCtrl.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsLanMgr](#JobsLanMgr), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [XYColorOC](#XYColorOC) | 2 | [**JobsAppDoor**](#JobsAppDoor), [**JobsOCTools**](#JobsOCTools) |
 | [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl) | `JobsByPods/JobsOCCountryCodeCtrl@Pods/JobsOCCountryCodeCtrl.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsLanMgr](#JobsLanMgr), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [XYColorOC](#XYColorOC) | 2 | [**JobsAppDoor**](#JobsAppDoor), [**JobsOCTools**](#JobsOCTools) |
-| [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCCountryCodeCtrl@Pods/JobsOCCountryCodeCtrl.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsLanMgr](#JobsLanMgr), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [XYColorOC](#XYColorOC) | 2 | [**JobsAppDoor**](#JobsAppDoor), [**JobsOCTools**](#JobsOCTools) |
-| [**JobsOCDSL**](#JobsOCDSL) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCDSL@Pods/JobsOCDSL.podspec` | 17 | [FSCalendar](#FSCalendar), [GKNavigationBar](https://github.com/QuintGao/GKNavigationBar), [HXPhotoPickerObjC](https://github.com/SilenceLove/HXPhotoPickerObjC), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsOCTimer](#JobsOCTimer), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [SDWebImage](https://github.com/SDWebImage/SDWebImage), [Texture](#Texture), [YTKNetwork](https://github.com/yuantiku/YTKNetwork), [ZFPlayer](https://github.com/renzifeng/ZFPlayer) | 59 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JXCategoryViewExtra**](#JXCategoryViewExtra), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsClockView**](#JobsClockView), [**JobsCustomView**](#JobsCustomView), [**JobsDebug**](#JobsDebug), [**JobsDebugPanel**](#JobsDebugPanel), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsFuseAnimation**](#JobsFuseAnimation), [**JobsGestureLock**](#JobsGestureLock), [**JobsHotLabel**](#JobsHotLabel), [**JobsImageNumberView**](#JobsImageNumberView), [**JobsImageRotation**](#JobsImageRotation), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain), [**JobsMenuView**](#JobsMenuView), [**JobsMonitorNetwoking**](#JobsMonitorNetwoking), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCAudioRecorder**](#JobsOCAudioRecorder), [**JobsOCCalendar**](#JobsOCCalendar), [**JobsOCComment**](#JobsOCComment), [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl), [**JobsOCExcel**](#JobsOCExcel), [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr), [**JobsOCMarkdown**](#JobsOCMarkdown), [**JobsOCNumberStepper**](#JobsOCNumberStepper), [**JobsOCOpen**](#JobsOCOpen), [**JobsOCRefresher**](#JobsOCRefresher), [**JobsOCSearcher**](#JobsOCSearcher), [**JobsOCSkeletonView**](#JobsOCSkeletonView), [**JobsOCSplash**](#JobsOCSplash), [**JobsOCTools**](#JobsOCTools), [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling), [**JobsOCVideoRecorder**](#JobsOCVideoRecorder), [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr), [**JobsProgressBar**](#JobsProgressBar), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsScreenCapture**](#JobsScreenCapture), [**JobsSuspend**](#JobsSuspend), [**JobsTabBarCtrl**](#JobsTabBarCtrl), [**JobsTimeUtils**](#JobsTimeUtils), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**JobsViewNavigator**](#JobsViewNavigator), [**JobsViewPush**](#JobsViewPush), [**JobsWallet**](#JobsWallet), [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra), [**MJRefreshExtra**](#MJRefreshExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra), [**TFPopupExtra**](#TFPopupExtra), [**YTKNetworkExtra**](#YTKNetworkExtra), [**ZFPlayerExtra**](#ZFPlayerExtra), [**ZMJCellExtra**](#ZMJCellExtra) |
-| [**JobsOCDSL**](#JobsOCDSL) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCDSL@Pods/JobsOCDSL.podspec` | 17 | [FSCalendar](#FSCalendar), [GKNavigationBar](https://github.com/QuintGao/GKNavigationBar), [HXPhotoPickerObjC](https://github.com/SilenceLove/HXPhotoPickerObjC), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsOCTimer](#JobsOCTimer), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [SDWebImage](https://github.com/SDWebImage/SDWebImage), [Texture](#Texture), [YTKNetwork](https://github.com/yuantiku/YTKNetwork), [ZFPlayer](https://github.com/renzifeng/ZFPlayer) | 59 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JXCategoryViewExtra**](#JXCategoryViewExtra), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsClockView**](#JobsClockView), [**JobsCustomView**](#JobsCustomView), [**JobsDebug**](#JobsDebug), [**JobsDebugPanel**](#JobsDebugPanel), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsFuseAnimation**](#JobsFuseAnimation), [**JobsGestureLock**](#JobsGestureLock), [**JobsHotLabel**](#JobsHotLabel), [**JobsImageNumberView**](#JobsImageNumberView), [**JobsImageRotation**](#JobsImageRotation), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain), [**JobsMenuView**](#JobsMenuView), [**JobsMonitorNetwoking**](#JobsMonitorNetwoking), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCAudioRecorder**](#JobsOCAudioRecorder), [**JobsOCCalendar**](#JobsOCCalendar), [**JobsOCComment**](#JobsOCComment), [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl), [**JobsOCExcel**](#JobsOCExcel), [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr), [**JobsOCMarkdown**](#JobsOCMarkdown), [**JobsOCNumberStepper**](#JobsOCNumberStepper), [**JobsOCOpen**](#JobsOCOpen), [**JobsOCRefresher**](#JobsOCRefresher), [**JobsOCSearcher**](#JobsOCSearcher), [**JobsOCSkeletonView**](#JobsOCSkeletonView), [**JobsOCSplash**](#JobsOCSplash), [**JobsOCTools**](#JobsOCTools), [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling), [**JobsOCVideoRecorder**](#JobsOCVideoRecorder), [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr), [**JobsProgressBar**](#JobsProgressBar), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsScreenCapture**](#JobsScreenCapture), [**JobsSuspend**](#JobsSuspend), [**JobsTabBarCtrl**](#JobsTabBarCtrl), [**JobsTimeUtils**](#JobsTimeUtils), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**JobsViewNavigator**](#JobsViewNavigator), [**JobsViewPush**](#JobsViewPush), [**JobsWallet**](#JobsWallet), [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra), [**MJRefreshExtra**](#MJRefreshExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra), [**TFPopupExtra**](#TFPopupExtra), [**YTKNetworkExtra**](#YTKNetworkExtra), [**ZFPlayerExtra**](#ZFPlayerExtra), [**ZMJCellExtra**](#ZMJCellExtra) |
 | [**JobsOCDSL**](#JobsOCDSL) | `JobsByPods/JobsOCDSL@Pods/JobsOCDSL.podspec` | 17 | [FSCalendar](#FSCalendar), [GKNavigationBar](https://github.com/QuintGao/GKNavigationBar), [HXPhotoPickerObjC](https://github.com/SilenceLove/HXPhotoPickerObjC), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsOCTimer](#JobsOCTimer), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [SDWebImage](https://github.com/SDWebImage/SDWebImage), [Texture](#Texture), [YTKNetwork](https://github.com/yuantiku/YTKNetwork), [ZFPlayer](https://github.com/renzifeng/ZFPlayer) | 59 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JXCategoryViewExtra**](#JXCategoryViewExtra), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsClockView**](#JobsClockView), [**JobsCustomView**](#JobsCustomView), [**JobsDebug**](#JobsDebug), [**JobsDebugPanel**](#JobsDebugPanel), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsFuseAnimation**](#JobsFuseAnimation), [**JobsGestureLock**](#JobsGestureLock), [**JobsHotLabel**](#JobsHotLabel), [**JobsImageNumberView**](#JobsImageNumberView), [**JobsImageRotation**](#JobsImageRotation), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain), [**JobsMenuView**](#JobsMenuView), [**JobsMonitorNetwoking**](#JobsMonitorNetwoking), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCAudioRecorder**](#JobsOCAudioRecorder), [**JobsOCCalendar**](#JobsOCCalendar), [**JobsOCComment**](#JobsOCComment), [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl), [**JobsOCExcel**](#JobsOCExcel), [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr), [**JobsOCMarkdown**](#JobsOCMarkdown), [**JobsOCNumberStepper**](#JobsOCNumberStepper), [**JobsOCOpen**](#JobsOCOpen), [**JobsOCRefresher**](#JobsOCRefresher), [**JobsOCSearcher**](#JobsOCSearcher), [**JobsOCSkeletonView**](#JobsOCSkeletonView), [**JobsOCSplash**](#JobsOCSplash), [**JobsOCTools**](#JobsOCTools), [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling), [**JobsOCVideoRecorder**](#JobsOCVideoRecorder), [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr), [**JobsProgressBar**](#JobsProgressBar), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsScreenCapture**](#JobsScreenCapture), [**JobsSuspend**](#JobsSuspend), [**JobsTabBarCtrl**](#JobsTabBarCtrl), [**JobsTimeUtils**](#JobsTimeUtils), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**JobsViewNavigator**](#JobsViewNavigator), [**JobsViewPush**](#JobsViewPush), [**JobsWallet**](#JobsWallet), [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra), [**MJRefreshExtra**](#MJRefreshExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra), [**TFPopupExtra**](#TFPopupExtra), [**YTKNetworkExtra**](#YTKNetworkExtra), [**ZFPlayerExtra**](#ZFPlayerExtra), [**ZMJCellExtra**](#ZMJCellExtra) |
 | [**JobsOCDefs**](#JobsOCDefs) | `JobsByPods/JobsOCDefs@Pods/JobsOCDefs.podspec` | 6 | [GKNavigationBar](https://github.com/QuintGao/GKNavigationBar), [JobsBlock](#JobsBlock), [JobsGetWindow](#JobsGetWindow), [JobsStringUtils](#JobsStringUtils), [XYColorOC](#XYColorOC), [YTKNetwork](https://github.com/yuantiku/YTKNetwork) | 104 | [**AFSecurityPolicyExtra**](#AFSecurityPolicyExtra), [**BRPickerViewExtra**](#BRPickerViewExtra), [**FDFullscreenPopGesture**](#FDFullscreenPopGesture), [**FMDatabaseExtra**](#FMDatabaseExtra), [**FSCalendar**](#FSCalendar), [**FSCalendarExtra**](#FSCalendarExtra), [**FileFolderHandleTool**](#FileFolderHandleTool), [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**HTMLDocumentExtra**](#HTMLDocumentExtra), [**HXPhotoManagerExtra**](#HXPhotoManagerExtra), [**HXPhotoViewExtra**](#HXPhotoViewExtra), [**IQKeyboardManagerExtra**](#IQKeyboardManagerExtra), [**JXCategoryViewExtra**](#JXCategoryViewExtra), [**JobsAPIs**](#JobsAPIs), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsBioKit**](#JobsBioKit), [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsBluetooth**](#JobsBluetooth), [**JobsCallBackBlockDSL**](#JobsCallBackBlockDSL), [**JobsClass**](#JobsClass), [**JobsClockView**](#JobsClockView), [**JobsCountdownBtn**](#JobsCountdownBtn), [**JobsCryptography**](#JobsCryptography), [**JobsCustomView**](#JobsCustomView), [**JobsDebug**](#JobsDebug), [**JobsDebugPanel**](#JobsDebugPanel), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsFuseAnimation**](#JobsFuseAnimation), [**JobsGestureLock**](#JobsGestureLock), [**JobsHotLabel**](#JobsHotLabel), [**JobsIconfont**](#JobsIconfont), [**JobsImageNumberView**](#JobsImageNumberView), [**JobsImageRotation**](#JobsImageRotation), [**JobsLanMgr**](#JobsLanMgr), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsLocker**](#JobsLocker), [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain), [**JobsMakes**](#JobsMakes), [**JobsMarqueeView**](#JobsMarqueeView), [**JobsMenuView**](#JobsMenuView), [**JobsModel**](#JobsModel), [**JobsModelDSL**](#JobsModelDSL), [**JobsMonitorNetwoking**](#JobsMonitorNetwoking), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsNetWorkTools**](#JobsNetWorkTools), [**JobsOCAudioRecorder**](#JobsOCAudioRecorder), [**JobsOCCalendar**](#JobsOCCalendar), [**JobsOCComment**](#JobsOCComment), [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCDeviceGuard**](#JobsOCDeviceGuard), [**JobsOCExcel**](#JobsOCExcel), [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha), [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr), [**JobsOCMarkdown**](#JobsOCMarkdown), [**JobsOCNumberStepper**](#JobsOCNumberStepper), [**JobsOCOpen**](#JobsOCOpen), [**JobsOCPatch**](#JobsOCPatch), [**JobsOCProtocols**](#JobsOCProtocols), [**JobsOCRefresher**](#JobsOCRefresher), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCSearcher**](#JobsOCSearcher), [**JobsOCSkeletonView**](#JobsOCSkeletonView), [**JobsOCSnowflake**](#JobsOCSnowflake), [**JobsOCSplash**](#JobsOCSplash), [**JobsOCTimer**](#JobsOCTimer), [**JobsOCTimerMgr**](#JobsOCTimerMgr), [**JobsOCTools**](#JobsOCTools), [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling), [**JobsOCVideoRecorder**](#JobsOCVideoRecorder), [**JobsOCWebSocket**](#JobsOCWebSocket), [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr), [**JobsProgressBar**](#JobsProgressBar), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsScreenCapture**](#JobsScreenCapture), [**JobsSuspend**](#JobsSuspend), [**JobsTabBarCtrl**](#JobsTabBarCtrl), [**JobsTimeUtils**](#JobsTimeUtils), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**JobsViewNavigator**](#JobsViewNavigator), [**JobsViewPush**](#JobsViewPush), [**JobsWallet**](#JobsWallet), [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra), [**MGSwipeTableCellExtra**](#MGSwipeTableCellExtra), [**MJRefreshExtra**](#MJRefreshExtra), [**ReachabilityExtra**](#ReachabilityExtra), [**SRWebSocketExtra**](#SRWebSocketExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra), [**SZTextViewExtra**](#SZTextViewExtra), [**TFPopup**](#TFPopup), [**TFPopupExtra**](#TFPopupExtra), [**TKPermissionKit**](#TKPermissionKit), [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL), [**WHToastExtra**](#WHToastExtra), [**WMZCode**](#WMZCode), [**YTKNetworkExtra**](#YTKNetworkExtra), [**ZFPlayerExtra**](#ZFPlayerExtra), [**ZMJCellExtra**](#ZMJCellExtra) |
-| [**JobsOCDefs**](#JobsOCDefs) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCDefs@Pods/JobsOCDefs.podspec` | 6 | [GKNavigationBar](https://github.com/QuintGao/GKNavigationBar), [JobsBlock](#JobsBlock), [JobsGetWindow](#JobsGetWindow), [JobsStringUtils](#JobsStringUtils), [XYColorOC](#XYColorOC), [YTKNetwork](https://github.com/yuantiku/YTKNetwork) | 104 | [**AFSecurityPolicyExtra**](#AFSecurityPolicyExtra), [**BRPickerViewExtra**](#BRPickerViewExtra), [**FDFullscreenPopGesture**](#FDFullscreenPopGesture), [**FMDatabaseExtra**](#FMDatabaseExtra), [**FSCalendar**](#FSCalendar), [**FSCalendarExtra**](#FSCalendarExtra), [**FileFolderHandleTool**](#FileFolderHandleTool), [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**HTMLDocumentExtra**](#HTMLDocumentExtra), [**HXPhotoManagerExtra**](#HXPhotoManagerExtra), [**HXPhotoViewExtra**](#HXPhotoViewExtra), [**IQKeyboardManagerExtra**](#IQKeyboardManagerExtra), [**JXCategoryViewExtra**](#JXCategoryViewExtra), [**JobsAPIs**](#JobsAPIs), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsBioKit**](#JobsBioKit), [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsBluetooth**](#JobsBluetooth), [**JobsCallBackBlockDSL**](#JobsCallBackBlockDSL), [**JobsClass**](#JobsClass), [**JobsClockView**](#JobsClockView), [**JobsCountdownBtn**](#JobsCountdownBtn), [**JobsCryptography**](#JobsCryptography), [**JobsCustomView**](#JobsCustomView), [**JobsDebug**](#JobsDebug), [**JobsDebugPanel**](#JobsDebugPanel), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsFuseAnimation**](#JobsFuseAnimation), [**JobsGestureLock**](#JobsGestureLock), [**JobsHotLabel**](#JobsHotLabel), [**JobsIconfont**](#JobsIconfont), [**JobsImageNumberView**](#JobsImageNumberView), [**JobsImageRotation**](#JobsImageRotation), [**JobsLanMgr**](#JobsLanMgr), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsLocker**](#JobsLocker), [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain), [**JobsMakes**](#JobsMakes), [**JobsMarqueeView**](#JobsMarqueeView), [**JobsMenuView**](#JobsMenuView), [**JobsModel**](#JobsModel), [**JobsModelDSL**](#JobsModelDSL), [**JobsMonitorNetwoking**](#JobsMonitorNetwoking), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsNetWorkTools**](#JobsNetWorkTools), [**JobsOCAudioRecorder**](#JobsOCAudioRecorder), [**JobsOCCalendar**](#JobsOCCalendar), [**JobsOCComment**](#JobsOCComment), [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCDeviceGuard**](#JobsOCDeviceGuard), [**JobsOCExcel**](#JobsOCExcel), [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha), [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr), [**JobsOCMarkdown**](#JobsOCMarkdown), [**JobsOCNumberStepper**](#JobsOCNumberStepper), [**JobsOCOpen**](#JobsOCOpen), [**JobsOCPatch**](#JobsOCPatch), [**JobsOCProtocols**](#JobsOCProtocols), [**JobsOCRefresher**](#JobsOCRefresher), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCSearcher**](#JobsOCSearcher), [**JobsOCSkeletonView**](#JobsOCSkeletonView), [**JobsOCSnowflake**](#JobsOCSnowflake), [**JobsOCSplash**](#JobsOCSplash), [**JobsOCTimer**](#JobsOCTimer), [**JobsOCTimerMgr**](#JobsOCTimerMgr), [**JobsOCTools**](#JobsOCTools), [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling), [**JobsOCVideoRecorder**](#JobsOCVideoRecorder), [**JobsOCWebSocket**](#JobsOCWebSocket), [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr), [**JobsProgressBar**](#JobsProgressBar), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsScreenCapture**](#JobsScreenCapture), [**JobsSuspend**](#JobsSuspend), [**JobsTabBarCtrl**](#JobsTabBarCtrl), [**JobsTimeUtils**](#JobsTimeUtils), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**JobsViewNavigator**](#JobsViewNavigator), [**JobsViewPush**](#JobsViewPush), [**JobsWallet**](#JobsWallet), [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra), [**MGSwipeTableCellExtra**](#MGSwipeTableCellExtra), [**MJRefreshExtra**](#MJRefreshExtra), [**ReachabilityExtra**](#ReachabilityExtra), [**SRWebSocketExtra**](#SRWebSocketExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra), [**SZTextViewExtra**](#SZTextViewExtra), [**TFPopup**](#TFPopup), [**TFPopupExtra**](#TFPopupExtra), [**TKPermissionKit**](#TKPermissionKit), [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL), [**WHToastExtra**](#WHToastExtra), [**WMZCode**](#WMZCode), [**YTKNetworkExtra**](#YTKNetworkExtra), [**ZFPlayerExtra**](#ZFPlayerExtra), [**ZMJCellExtra**](#ZMJCellExtra) |
-| [**JobsOCDefs**](#JobsOCDefs) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCDefs@Pods/JobsOCDefs.podspec` | 6 | [GKNavigationBar](https://github.com/QuintGao/GKNavigationBar), [JobsBlock](#JobsBlock), [JobsGetWindow](#JobsGetWindow), [JobsStringUtils](#JobsStringUtils), [XYColorOC](#XYColorOC), [YTKNetwork](https://github.com/yuantiku/YTKNetwork) | 104 | [**AFSecurityPolicyExtra**](#AFSecurityPolicyExtra), [**BRPickerViewExtra**](#BRPickerViewExtra), [**FDFullscreenPopGesture**](#FDFullscreenPopGesture), [**FMDatabaseExtra**](#FMDatabaseExtra), [**FSCalendar**](#FSCalendar), [**FSCalendarExtra**](#FSCalendarExtra), [**FileFolderHandleTool**](#FileFolderHandleTool), [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**HTMLDocumentExtra**](#HTMLDocumentExtra), [**HXPhotoManagerExtra**](#HXPhotoManagerExtra), [**HXPhotoViewExtra**](#HXPhotoViewExtra), [**IQKeyboardManagerExtra**](#IQKeyboardManagerExtra), [**JXCategoryViewExtra**](#JXCategoryViewExtra), [**JobsAPIs**](#JobsAPIs), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsBioKit**](#JobsBioKit), [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsBluetooth**](#JobsBluetooth), [**JobsCallBackBlockDSL**](#JobsCallBackBlockDSL), [**JobsClass**](#JobsClass), [**JobsClockView**](#JobsClockView), [**JobsCountdownBtn**](#JobsCountdownBtn), [**JobsCryptography**](#JobsCryptography), [**JobsCustomView**](#JobsCustomView), [**JobsDebug**](#JobsDebug), [**JobsDebugPanel**](#JobsDebugPanel), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsFuseAnimation**](#JobsFuseAnimation), [**JobsGestureLock**](#JobsGestureLock), [**JobsHotLabel**](#JobsHotLabel), [**JobsIconfont**](#JobsIconfont), [**JobsImageNumberView**](#JobsImageNumberView), [**JobsImageRotation**](#JobsImageRotation), [**JobsLanMgr**](#JobsLanMgr), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsLocker**](#JobsLocker), [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain), [**JobsMakes**](#JobsMakes), [**JobsMarqueeView**](#JobsMarqueeView), [**JobsMenuView**](#JobsMenuView), [**JobsModel**](#JobsModel), [**JobsModelDSL**](#JobsModelDSL), [**JobsMonitorNetwoking**](#JobsMonitorNetwoking), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsNetWorkTools**](#JobsNetWorkTools), [**JobsOCAudioRecorder**](#JobsOCAudioRecorder), [**JobsOCCalendar**](#JobsOCCalendar), [**JobsOCComment**](#JobsOCComment), [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCDeviceGuard**](#JobsOCDeviceGuard), [**JobsOCExcel**](#JobsOCExcel), [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha), [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr), [**JobsOCMarkdown**](#JobsOCMarkdown), [**JobsOCNumberStepper**](#JobsOCNumberStepper), [**JobsOCOpen**](#JobsOCOpen), [**JobsOCPatch**](#JobsOCPatch), [**JobsOCProtocols**](#JobsOCProtocols), [**JobsOCRefresher**](#JobsOCRefresher), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCSearcher**](#JobsOCSearcher), [**JobsOCSkeletonView**](#JobsOCSkeletonView), [**JobsOCSnowflake**](#JobsOCSnowflake), [**JobsOCSplash**](#JobsOCSplash), [**JobsOCTimer**](#JobsOCTimer), [**JobsOCTimerMgr**](#JobsOCTimerMgr), [**JobsOCTools**](#JobsOCTools), [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling), [**JobsOCVideoRecorder**](#JobsOCVideoRecorder), [**JobsOCWebSocket**](#JobsOCWebSocket), [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr), [**JobsProgressBar**](#JobsProgressBar), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsScreenCapture**](#JobsScreenCapture), [**JobsSuspend**](#JobsSuspend), [**JobsTabBarCtrl**](#JobsTabBarCtrl), [**JobsTimeUtils**](#JobsTimeUtils), [**JobsUploadingProgressView**](#JobsUploadingProgressView), [**JobsViewNavigator**](#JobsViewNavigator), [**JobsViewPush**](#JobsViewPush), [**JobsWallet**](#JobsWallet), [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra), [**MGSwipeTableCellExtra**](#MGSwipeTableCellExtra), [**MJRefreshExtra**](#MJRefreshExtra), [**ReachabilityExtra**](#ReachabilityExtra), [**SRWebSocketExtra**](#SRWebSocketExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra), [**SZTextViewExtra**](#SZTextViewExtra), [**TFPopup**](#TFPopup), [**TFPopupExtra**](#TFPopupExtra), [**TKPermissionKit**](#TKPermissionKit), [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL), [**WHToastExtra**](#WHToastExtra), [**WMZCode**](#WMZCode), [**YTKNetworkExtra**](#YTKNetworkExtra), [**ZFPlayerExtra**](#ZFPlayerExtra), [**ZMJCellExtra**](#ZMJCellExtra) |
 | [**JobsOCDeviceGuard**](#JobsOCDeviceGuard) | `JobsByPods/JobsOCDeviceGuard@Pods/JobsOCDeviceGuard.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsOCExcel**](#JobsOCExcel) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCExcel@Pods/JobsOCExcel.podspec` | 7 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCUILabelScrolling](#JobsOCUILabelScrolling), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
-| [**JobsOCExcel**](#JobsOCExcel) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCExcel@Pods/JobsOCExcel.podspec` | 7 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCUILabelScrolling](#JobsOCUILabelScrolling), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
 | [**JobsOCExcel**](#JobsOCExcel) | `JobsByPods/JobsOCExcel@Pods/JobsOCExcel.podspec` | 7 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCUILabelScrolling](#JobsOCUILabelScrolling), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
 | [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha) | `JobsByPods/JobsOCGraphicCaptcha@Pods/JobsOCGraphicCaptcha.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsModel](#JobsModel), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs) | 2 | [**JobsAppDoor**](#JobsAppDoor), [**JobsOCTools**](#JobsOCTools) |
-| [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCGraphicCaptcha@Pods/JobsOCGraphicCaptcha.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsModel](#JobsModel), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs) | 2 | [**JobsAppDoor**](#JobsAppDoor), [**JobsOCTools**](#JobsOCTools) |
-| [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCGraphicCaptcha@Pods/JobsOCGraphicCaptcha.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsModel](#JobsModel), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs) | 2 | [**JobsAppDoor**](#JobsAppDoor), [**JobsOCTools**](#JobsOCTools) |
 | [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr) | `JobsByPods/JobsOCKeyboardMgr@Pods/JobsOCKeyboardMgr.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 2 | [**JobsAppDoor**](#JobsAppDoor), [**JobsOCTools**](#JobsOCTools) |
-| [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCKeyboardMgr@Pods/JobsOCKeyboardMgr.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 2 | [**JobsAppDoor**](#JobsAppDoor), [**JobsOCTools**](#JobsOCTools) |
-| [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCKeyboardMgr@Pods/JobsOCKeyboardMgr.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 2 | [**JobsAppDoor**](#JobsAppDoor), [**JobsOCTools**](#JobsOCTools) |
-| [**JobsOCMarkdown**](#JobsOCMarkdown) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCMarkdown@Pods/JobsOCMarkdown.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
 | [**JobsOCMarkdown**](#JobsOCMarkdown) | `JobsByPods/JobsOCMarkdown@Pods/JobsOCMarkdown.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
-| [**JobsOCMarkdown**](#JobsOCMarkdown) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCMarkdown@Pods/JobsOCMarkdown.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
-| [**JobsOCNumberStepper**](#JobsOCNumberStepper) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCNumberStepper@Pods/JobsOCNumberStepper.podspec` | 6 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
 | [**JobsOCNumberStepper**](#JobsOCNumberStepper) | `JobsByPods/JobsOCNumberStepper@Pods/JobsOCNumberStepper.podspec` | 6 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
-| [**JobsOCNumberStepper**](#JobsOCNumberStepper) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCNumberStepper@Pods/JobsOCNumberStepper.podspec` | 6 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
 | [**JobsOCOpen**](#JobsOCOpen) | `JobsByPods/JobsOCOpen@Pods/JobsOCOpen.podspec` | 6 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsGetWindow](#JobsGetWindow), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsStringUtils](#JobsStringUtils) | 0 |  |
-| [**JobsOCOpen**](#JobsOCOpen) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCOpen@Pods/JobsOCOpen.podspec` | 6 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsGetWindow](#JobsGetWindow), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsStringUtils](#JobsStringUtils) | 0 |  |
-| [**JobsOCOpen**](#JobsOCOpen) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCOpen@Pods/JobsOCOpen.podspec` | 6 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsGetWindow](#JobsGetWindow), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsStringUtils](#JobsStringUtils) | 0 |  |
-| [**JobsOCPatch**](#JobsOCPatch) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCPatch@Pods/JobsOCPatch.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsOCPatch**](#JobsOCPatch) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCPatch@Pods/JobsOCPatch.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 0 |  |
 | [**JobsOCPatch**](#JobsOCPatch) | `JobsByPods/JobsOCPatch@Pods/JobsOCPatch.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 0 |  |
 | [**JobsOCProtocols**](#JobsOCProtocols) | `JobsByPods/JobsOCProtocols@Pods/JobsOCProtocols.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [SPAlertController](https://github.com/SPStore/SPAlertController), [YTKNetwork](https://github.com/yuantiku/YTKNetwork) | 29 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsAPIs**](#JobsAPIs), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBaseUI**](#JobsBaseUI), [**JobsClockView**](#JobsClockView), [**JobsCustomView**](#JobsCustomView), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsHotLabel**](#JobsHotLabel), [**JobsImageNumberView**](#JobsImageNumberView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsModel**](#JobsModel), [**JobsModelDSL**](#JobsModelDSL), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsNetWorkTools**](#JobsNetWorkTools), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCTimer**](#JobsOCTimer), [**JobsOCTimerMgr**](#JobsOCTimerMgr), [**JobsOCTools**](#JobsOCTools), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsWallet**](#JobsWallet), [**MJRefreshExtra**](#MJRefreshExtra), [**WHToastExtra**](#WHToastExtra), [**WMZCode**](#WMZCode), [**YTKNetworkExtra**](#YTKNetworkExtra) |
-| [**JobsOCProtocols**](#JobsOCProtocols) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCProtocols@Pods/JobsOCProtocols.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [SPAlertController](https://github.com/SPStore/SPAlertController), [YTKNetwork](https://github.com/yuantiku/YTKNetwork) | 29 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsAPIs**](#JobsAPIs), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBaseUI**](#JobsBaseUI), [**JobsClockView**](#JobsClockView), [**JobsCustomView**](#JobsCustomView), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsHotLabel**](#JobsHotLabel), [**JobsImageNumberView**](#JobsImageNumberView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsModel**](#JobsModel), [**JobsModelDSL**](#JobsModelDSL), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsNetWorkTools**](#JobsNetWorkTools), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCTimer**](#JobsOCTimer), [**JobsOCTimerMgr**](#JobsOCTimerMgr), [**JobsOCTools**](#JobsOCTools), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsWallet**](#JobsWallet), [**MJRefreshExtra**](#MJRefreshExtra), [**WHToastExtra**](#WHToastExtra), [**WMZCode**](#WMZCode), [**YTKNetworkExtra**](#YTKNetworkExtra) |
-| [**JobsOCProtocols**](#JobsOCProtocols) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCProtocols@Pods/JobsOCProtocols.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [SPAlertController](https://github.com/SPStore/SPAlertController), [YTKNetwork](https://github.com/yuantiku/YTKNetwork) | 29 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsAPIs**](#JobsAPIs), [**JobsAppDoor**](#JobsAppDoor), [**JobsAppTools**](#JobsAppTools), [**JobsBaseUI**](#JobsBaseUI), [**JobsClockView**](#JobsClockView), [**JobsCustomView**](#JobsCustomView), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsHotLabel**](#JobsHotLabel), [**JobsImageNumberView**](#JobsImageNumberView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsModel**](#JobsModel), [**JobsModelDSL**](#JobsModelDSL), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsNetWorkTools**](#JobsNetWorkTools), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCTimer**](#JobsOCTimer), [**JobsOCTimerMgr**](#JobsOCTimerMgr), [**JobsOCTools**](#JobsOCTools), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsWallet**](#JobsWallet), [**MJRefreshExtra**](#MJRefreshExtra), [**WHToastExtra**](#WHToastExtra), [**WMZCode**](#WMZCode), [**YTKNetworkExtra**](#YTKNetworkExtra) |
-| [**JobsOCRefresher**](#JobsOCRefresher) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCRefresher@Pods/JobsOCRefresher.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsFuseAnimation](#JobsFuseAnimation), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCComment**](#JobsOCComment) |
 | [**JobsOCRefresher**](#JobsOCRefresher) | `JobsByPods/JobsOCRefresher@Pods/JobsOCRefresher.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsFuseAnimation](#JobsFuseAnimation), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCComment**](#JobsOCComment) |
-| [**JobsOCRefresher**](#JobsOCRefresher) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCRefresher@Pods/JobsOCRefresher.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsFuseAnimation](#JobsFuseAnimation), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCComment**](#JobsOCComment) |
-| [**JobsOCRuntimeKits**](#JobsOCRuntimeKits) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCRuntimeKits@Pods/JobsOCRuntimeKits.podspec` | 10 | [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCSnowflake](#JobsOCSnowflake), [JobsRandomUtils](#JobsRandomUtils), [WHToastExtra](#WHToastExtra) | 14 | [**FMDatabaseExtra**](#FMDatabaseExtra), [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsCustomView**](#JobsCustomView), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCTools**](#JobsOCTools), [**JobsSuspend**](#JobsSuspend), [**MJRefreshExtra**](#MJRefreshExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra) |
 | [**JobsOCRuntimeKits**](#JobsOCRuntimeKits) | `JobsByPods/JobsOCRuntimeKits@Pods/JobsOCRuntimeKits.podspec` | 10 | [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCSnowflake](#JobsOCSnowflake), [JobsRandomUtils](#JobsRandomUtils), [WHToastExtra](#WHToastExtra) | 14 | [**FMDatabaseExtra**](#FMDatabaseExtra), [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsCustomView**](#JobsCustomView), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCTools**](#JobsOCTools), [**JobsSuspend**](#JobsSuspend), [**MJRefreshExtra**](#MJRefreshExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra) |
-| [**JobsOCRuntimeKits**](#JobsOCRuntimeKits) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCRuntimeKits@Pods/JobsOCRuntimeKits.podspec` | 10 | [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCSnowflake](#JobsOCSnowflake), [JobsRandomUtils](#JobsRandomUtils), [WHToastExtra](#WHToastExtra) | 14 | [**FMDatabaseExtra**](#FMDatabaseExtra), [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsCustomView**](#JobsCustomView), [**JobsDropDownListView**](#JobsDropDownListView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCTools**](#JobsOCTools), [**JobsSuspend**](#JobsSuspend), [**MJRefreshExtra**](#MJRefreshExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra) |
-| [**JobsOCSearcher**](#JobsOCSearcher) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSearcher@Pods/JobsOCSearcher.podspec` | 6 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
-| [**JobsOCSearcher**](#JobsOCSearcher) | `JobsByPods/JobsOCSearcher@Pods/JobsOCSearcher.podspec` | 6 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
-| [**JobsOCSearcher**](#JobsOCSearcher) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSearcher@Pods/JobsOCSearcher.podspec` | 6 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
-| [**JobsOCSkeletonView**](#JobsOCSkeletonView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSkeletonView@Pods/JobsOCSkeletonView.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
+| [**JobsOCSearcher**](#JobsOCSearcher) | `JobsByPods/JobsOCSearcher@Pods/JobsOCSearcher.podspec` | 7 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
 | [**JobsOCSkeletonView**](#JobsOCSkeletonView) | `JobsByPods/JobsOCSkeletonView@Pods/JobsOCSkeletonView.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsOCSkeletonView**](#JobsOCSkeletonView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSkeletonView@Pods/JobsOCSkeletonView.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsOCSnowflake**](#JobsOCSnowflake) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSnowflake@Pods/JobsOCSnowflake.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 2 | [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits) |
-| [**JobsOCSnowflake**](#JobsOCSnowflake) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSnowflake@Pods/JobsOCSnowflake.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 2 | [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits) |
 | [**JobsOCSnowflake**](#JobsOCSnowflake) | `JobsByPods/JobsOCSnowflake@Pods/JobsOCSnowflake.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 2 | [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits) |
-| [**JobsOCSplash**](#JobsOCSplash) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSplash@Pods/JobsOCSplash.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCTimer](#JobsOCTimer) | 0 |  |
-| [**JobsOCSplash**](#JobsOCSplash) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSplash@Pods/JobsOCSplash.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCTimer](#JobsOCTimer) | 0 |  |
 | [**JobsOCSplash**](#JobsOCSplash) | `JobsByPods/JobsOCSplash@Pods/JobsOCSplash.podspec` | 6 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCTimer](#JobsOCTimer) | 0 |  |
 | [**JobsOCStabilitySupport**](#JobsOCStabilitySupport) | `JobsByPods/JobsOCStabilitySupport@Pods/JobsOCStabilitySupport.podspec` | 0 |  | 0 |  |
 | [**JobsOCTimer**](#JobsOCTimer) | `JobsByPods/JobsOCTimer@Pods/JobsOCTimer.podspec` | 9 | [JobsBlock](#JobsBlock), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsStringUtils](#JobsStringUtils), [SDWebImage](https://github.com/SDWebImage/SDWebImage), [WHToast](https://github.com/remember17/WHToast), [WHToastExtra](#WHToastExtra) | 12 | [**JobsClockView**](#JobsClockView), [**JobsCountdownBtn**](#JobsCountdownBtn), [**JobsFuseAnimation**](#JobsFuseAnimation), [**JobsImageRotation**](#JobsImageRotation), [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain), [**JobsNetWorkTools**](#JobsNetWorkTools), [**JobsOCAudioRecorder**](#JobsOCAudioRecorder), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCSplash**](#JobsOCSplash), [**JobsOCTimerMgr**](#JobsOCTimerMgr), [**JobsOCTools**](#JobsOCTools), [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling) |
-| [**JobsOCTimer**](#JobsOCTimer) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTimer@Pods/JobsOCTimer.podspec` | 9 | [JobsBlock](#JobsBlock), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsStringUtils](#JobsStringUtils), [SDWebImage](https://github.com/SDWebImage/SDWebImage), [WHToast](https://github.com/remember17/WHToast), [WHToastExtra](#WHToastExtra) | 12 | [**JobsClockView**](#JobsClockView), [**JobsCountdownBtn**](#JobsCountdownBtn), [**JobsFuseAnimation**](#JobsFuseAnimation), [**JobsImageRotation**](#JobsImageRotation), [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain), [**JobsNetWorkTools**](#JobsNetWorkTools), [**JobsOCAudioRecorder**](#JobsOCAudioRecorder), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCSplash**](#JobsOCSplash), [**JobsOCTimerMgr**](#JobsOCTimerMgr), [**JobsOCTools**](#JobsOCTools), [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling) |
-| [**JobsOCTimer**](#JobsOCTimer) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTimer@Pods/JobsOCTimer.podspec` | 9 | [JobsBlock](#JobsBlock), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsStringUtils](#JobsStringUtils), [SDWebImage](https://github.com/SDWebImage/SDWebImage), [WHToast](https://github.com/remember17/WHToast), [WHToastExtra](#WHToastExtra) | 12 | [**JobsClockView**](#JobsClockView), [**JobsCountdownBtn**](#JobsCountdownBtn), [**JobsFuseAnimation**](#JobsFuseAnimation), [**JobsImageRotation**](#JobsImageRotation), [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain), [**JobsNetWorkTools**](#JobsNetWorkTools), [**JobsOCAudioRecorder**](#JobsOCAudioRecorder), [**JobsOCDSL**](#JobsOCDSL), [**JobsOCSplash**](#JobsOCSplash), [**JobsOCTimerMgr**](#JobsOCTimerMgr), [**JobsOCTools**](#JobsOCTools), [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling) |
 | [**JobsOCTimerMgr**](#JobsOCTimerMgr) | `JobsByPods/JobsOCTimerMgr@Pods/JobsOCTimerMgr.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCTimer](#JobsOCTimer) | 1 | [**JobsMarqueeView**](#JobsMarqueeView) |
-| [**JobsOCTimerMgr**](#JobsOCTimerMgr) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTimerMgr@Pods/JobsOCTimerMgr.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCTimer](#JobsOCTimer) | 1 | [**JobsMarqueeView**](#JobsMarqueeView) |
-| [**JobsOCTimerMgr**](#JobsOCTimerMgr) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTimerMgr@Pods/JobsOCTimerMgr.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCTimer](#JobsOCTimer) | 1 | [**JobsMarqueeView**](#JobsMarqueeView) |
 | [**JobsOCTools**](#JobsOCTools) | `JobsByPods/JobsOCTools@Pods/JobsOCTools.podspec` | 50 | [AFSecurityPolicyExtra](#AFSecurityPolicyExtra), [FDFullscreenPopGesture](#FDFullscreenPopGesture), [FMDatabaseExtra](#FMDatabaseExtra), [FSCalendar](#FSCalendar), [FSCalendarExtra](#FSCalendarExtra), [GKCustomNavigationBarExtra](#GKCustomNavigationBarExtra), [HTMLDocumentExtra](#HTMLDocumentExtra), [HXPhotoManagerExtra](#HXPhotoManagerExtra), [HXPhotoViewExtra](#HXPhotoViewExtra), [IQKeyboardManagerExtra](#IQKeyboardManagerExtra), [JXCategoryViewExtra](#JXCategoryViewExtra), [JobsAppTools](#JobsAppTools), [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsCountdownBtn](#JobsCountdownBtn), [JobsCryptography](#JobsCryptography), [JobsDeviceInfo](#JobsDeviceInfo), [JobsFuseAnimation](#JobsFuseAnimation), [JobsHotLabel](#JobsHotLabel), [JobsLanMgr](#JobsLanMgr), [JobsLoadingImage](#JobsLoadingImage), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCCountryCodeCtrl](#JobsOCCountryCodeCtrl), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCGraphicCaptcha](#JobsOCGraphicCaptcha), [JobsOCKeyboardMgr](#JobsOCKeyboardMgr), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsOCTimer](#JobsOCTimer), [JobsStringUtils](#JobsStringUtils), [JobsSuspend](#JobsSuspend), [LMJDropdownMenuExtra](#LMJDropdownMenuExtra), [MGSwipeTableCellExtra](#MGSwipeTableCellExtra), [Masonry](https://github.com/SnapKit/Masonry), [PPBadgeView](https://github.com/jkpang/PPBadgeView), [RACExtra](#RACExtra), [ReachabilityExtra](#ReachabilityExtra), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [SRWebSocketExtra](#SRWebSocketExtra), [SZTextViewExtra](#SZTextViewExtra), [SocketRocket](https://github.com/facebookincubator/SocketRocket), [TFPopupExtra](#TFPopupExtra), [XYColorOC](#XYColorOC), [ZFPlayer](https://github.com/renzifeng/ZFPlayer), [ZFPlayerExtra](#ZFPlayerExtra), [ZMJCellExtra](#ZMJCellExtra), [lottie-ios](https://github.com/airbnb/lottie-ios) | 1 | [**JobsAppDoor**](#JobsAppDoor) |
-| [**JobsOCTools**](#JobsOCTools) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTools@Pods/JobsOCTools.podspec` | 50 | [AFSecurityPolicyExtra](#AFSecurityPolicyExtra), [FDFullscreenPopGesture](#FDFullscreenPopGesture), [FMDatabaseExtra](#FMDatabaseExtra), [FSCalendar](#FSCalendar), [FSCalendarExtra](#FSCalendarExtra), [GKCustomNavigationBarExtra](#GKCustomNavigationBarExtra), [HTMLDocumentExtra](#HTMLDocumentExtra), [HXPhotoManagerExtra](#HXPhotoManagerExtra), [HXPhotoViewExtra](#HXPhotoViewExtra), [IQKeyboardManagerExtra](#IQKeyboardManagerExtra), [JXCategoryViewExtra](#JXCategoryViewExtra), [JobsAppTools](#JobsAppTools), [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsCountdownBtn](#JobsCountdownBtn), [JobsCryptography](#JobsCryptography), [JobsDeviceInfo](#JobsDeviceInfo), [JobsFuseAnimation](#JobsFuseAnimation), [JobsHotLabel](#JobsHotLabel), [JobsLanMgr](#JobsLanMgr), [JobsLoadingImage](#JobsLoadingImage), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCCountryCodeCtrl](#JobsOCCountryCodeCtrl), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCGraphicCaptcha](#JobsOCGraphicCaptcha), [JobsOCKeyboardMgr](#JobsOCKeyboardMgr), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsOCTimer](#JobsOCTimer), [JobsStringUtils](#JobsStringUtils), [JobsSuspend](#JobsSuspend), [LMJDropdownMenuExtra](#LMJDropdownMenuExtra), [MGSwipeTableCellExtra](#MGSwipeTableCellExtra), [Masonry](https://github.com/SnapKit/Masonry), [PPBadgeView](https://github.com/jkpang/PPBadgeView), [RACExtra](#RACExtra), [ReachabilityExtra](#ReachabilityExtra), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [SRWebSocketExtra](#SRWebSocketExtra), [SZTextViewExtra](#SZTextViewExtra), [SocketRocket](https://github.com/facebookincubator/SocketRocket), [TFPopupExtra](#TFPopupExtra), [XYColorOC](#XYColorOC), [ZFPlayer](https://github.com/renzifeng/ZFPlayer), [ZFPlayerExtra](#ZFPlayerExtra), [ZMJCellExtra](#ZMJCellExtra), [lottie-ios](https://github.com/airbnb/lottie-ios) | 1 | [**JobsAppDoor**](#JobsAppDoor) |
-| [**JobsOCTools**](#JobsOCTools) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTools@Pods/JobsOCTools.podspec` | 50 | [AFSecurityPolicyExtra](#AFSecurityPolicyExtra), [FDFullscreenPopGesture](#FDFullscreenPopGesture), [FMDatabaseExtra](#FMDatabaseExtra), [FSCalendar](#FSCalendar), [FSCalendarExtra](#FSCalendarExtra), [GKCustomNavigationBarExtra](#GKCustomNavigationBarExtra), [HTMLDocumentExtra](#HTMLDocumentExtra), [HXPhotoManagerExtra](#HXPhotoManagerExtra), [HXPhotoViewExtra](#HXPhotoViewExtra), [IQKeyboardManagerExtra](#IQKeyboardManagerExtra), [JXCategoryViewExtra](#JXCategoryViewExtra), [JobsAppTools](#JobsAppTools), [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsCountdownBtn](#JobsCountdownBtn), [JobsCryptography](#JobsCryptography), [JobsDeviceInfo](#JobsDeviceInfo), [JobsFuseAnimation](#JobsFuseAnimation), [JobsHotLabel](#JobsHotLabel), [JobsLanMgr](#JobsLanMgr), [JobsLoadingImage](#JobsLoadingImage), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCCountryCodeCtrl](#JobsOCCountryCodeCtrl), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCGraphicCaptcha](#JobsOCGraphicCaptcha), [JobsOCKeyboardMgr](#JobsOCKeyboardMgr), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsOCTimer](#JobsOCTimer), [JobsStringUtils](#JobsStringUtils), [JobsSuspend](#JobsSuspend), [LMJDropdownMenuExtra](#LMJDropdownMenuExtra), [MGSwipeTableCellExtra](#MGSwipeTableCellExtra), [Masonry](https://github.com/SnapKit/Masonry), [PPBadgeView](https://github.com/jkpang/PPBadgeView), [RACExtra](#RACExtra), [ReachabilityExtra](#ReachabilityExtra), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [SRWebSocketExtra](#SRWebSocketExtra), [SZTextViewExtra](#SZTextViewExtra), [SocketRocket](https://github.com/facebookincubator/SocketRocket), [TFPopupExtra](#TFPopupExtra), [XYColorOC](#XYColorOC), [ZFPlayer](https://github.com/renzifeng/ZFPlayer), [ZFPlayerExtra](#ZFPlayerExtra), [ZMJCellExtra](#ZMJCellExtra), [lottie-ios](https://github.com/airbnb/lottie-ios) | 1 | [**JobsAppDoor**](#JobsAppDoor) |
 | [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling) | `JobsByPods/JobsOCUILabelScrolling@Pods/JobsOCUILabelScrolling.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCTimer](#JobsOCTimer) | 1 | [**JobsOCExcel**](#JobsOCExcel) |
-| [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCUILabelScrolling@Pods/JobsOCUILabelScrolling.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCTimer](#JobsOCTimer) | 1 | [**JobsOCExcel**](#JobsOCExcel) |
-| [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCUILabelScrolling@Pods/JobsOCUILabelScrolling.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCTimer](#JobsOCTimer) | 1 | [**JobsOCExcel**](#JobsOCExcel) |
-| [**JobsOCVideoRecorder**](#JobsOCVideoRecorder) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCVideoRecorder@Pods/JobsOCVideoRecorder.podspec` | 7 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry), [TKPermissionKit](#TKPermissionKit) | 0 |  |
 | [**JobsOCVideoRecorder**](#JobsOCVideoRecorder) | `JobsByPods/JobsOCVideoRecorder@Pods/JobsOCVideoRecorder.podspec` | 7 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry), [TKPermissionKit](#TKPermissionKit) | 0 |  |
-| [**JobsOCVideoRecorder**](#JobsOCVideoRecorder) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCVideoRecorder@Pods/JobsOCVideoRecorder.podspec` | 7 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry), [TKPermissionKit](#TKPermissionKit) | 0 |  |
-| [**JobsOCWebSocket**](#JobsOCWebSocket) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCWebSocket@Pods/JobsOCWebSocket.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [SRWebSocketExtra](#SRWebSocketExtra), [SocketRocket](https://github.com/facebookincubator/SocketRocket) | 0 |  |
 | [**JobsOCWebSocket**](#JobsOCWebSocket) | `JobsByPods/JobsOCWebSocket@Pods/JobsOCWebSocket.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [SRWebSocketExtra](#SRWebSocketExtra), [SocketRocket](https://github.com/facebookincubator/SocketRocket) | 0 |  |
-| [**JobsOCWebSocket**](#JobsOCWebSocket) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCWebSocket@Pods/JobsOCWebSocket.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [SRWebSocketExtra](#SRWebSocketExtra), [SocketRocket](https://github.com/facebookincubator/SocketRocket) | 0 |  |
 | [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr) | `JobsByPods/JobsPresentTransitionMgr@Pods/JobsPresentTransitionMgr.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsPresentTransitionMgr@Pods/JobsPresentTransitionMgr.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsPresentTransitionMgr@Pods/JobsPresentTransitionMgr.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsProgressBar**](#JobsProgressBar) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsProgressBar@Pods/JobsProgressBar.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
 | [**JobsProgressBar**](#JobsProgressBar) | `JobsByPods/JobsProgressBar@Pods/JobsProgressBar.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsProgressBar**](#JobsProgressBar) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsProgressBar@Pods/JobsProgressBar.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsRandomUtils**](#JobsRandomUtils) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsRandomUtils@Pods/JobsRandomUtils.podspec` | 0 |  | 2 | [**JobsBaseUI**](#JobsBaseUI), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits) |
-| [**JobsRandomUtils**](#JobsRandomUtils) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsRandomUtils@Pods/JobsRandomUtils.podspec` | 0 |  | 2 | [**JobsBaseUI**](#JobsBaseUI), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits) |
 | [**JobsRandomUtils**](#JobsRandomUtils) | `JobsByPods/JobsRandomUtils@Pods/JobsRandomUtils.podspec` | 0 |  | 2 | [**JobsBaseUI**](#JobsBaseUI), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits) |
 | [**JobsRichTextUtils**](#JobsRichTextUtils) | `JobsByPods/JobsRichTextUtils@Pods/JobsRichTextUtils.podspec` | 10 | [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsStringUtils](#JobsStringUtils), [XYColorOC](#XYColorOC) | 9 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsSuspend**](#JobsSuspend), [**MJRefreshExtra**](#MJRefreshExtra) |
-| [**JobsRichTextUtils**](#JobsRichTextUtils) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsRichTextUtils@Pods/JobsRichTextUtils.podspec` | 10 | [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsStringUtils](#JobsStringUtils), [XYColorOC](#XYColorOC) | 9 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsSuspend**](#JobsSuspend), [**MJRefreshExtra**](#MJRefreshExtra) |
-| [**JobsRichTextUtils**](#JobsRichTextUtils) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsRichTextUtils@Pods/JobsRichTextUtils.podspec` | 10 | [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsStringUtils](#JobsStringUtils), [XYColorOC](#XYColorOC) | 9 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsSuspend**](#JobsSuspend), [**MJRefreshExtra**](#MJRefreshExtra) |
-| [**JobsScreenCapture**](#JobsScreenCapture) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsScreenCapture@Pods/JobsScreenCapture.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
+| [**JobsRustOCR**](#JobsRustOCR) | `JobsByPods/JobsRustOCR@Pods/JobsRustOCR.podspec` | 0 |  | 0 |  |
 | [**JobsScreenCapture**](#JobsScreenCapture) | `JobsByPods/JobsScreenCapture@Pods/JobsScreenCapture.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
-| [**JobsScreenCapture**](#JobsScreenCapture) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsScreenCapture@Pods/JobsScreenCapture.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry) | 0 |  |
-| [**JobsStringUtils**](#JobsStringUtils) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsStringUtils@Pods/JobsStringUtils.podspec` | 0 |  | 20 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsAPIs**](#JobsAPIs), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsCustomView**](#JobsCustomView), [**JobsDebug**](#JobsDebug), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsLanMgr**](#JobsLanMgr), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsModel**](#JobsModel), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCDefs**](#JobsOCDefs), [**JobsOCOpen**](#JobsOCOpen), [**JobsOCTimer**](#JobsOCTimer), [**JobsOCTools**](#JobsOCTools), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsTimeUtils**](#JobsTimeUtils), [**MJRefreshExtra**](#MJRefreshExtra), [**YTKNetworkExtra**](#YTKNetworkExtra) |
-| [**JobsStringUtils**](#JobsStringUtils) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsStringUtils@Pods/JobsStringUtils.podspec` | 0 |  | 20 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsAPIs**](#JobsAPIs), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsCustomView**](#JobsCustomView), [**JobsDebug**](#JobsDebug), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsLanMgr**](#JobsLanMgr), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsModel**](#JobsModel), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCDefs**](#JobsOCDefs), [**JobsOCOpen**](#JobsOCOpen), [**JobsOCTimer**](#JobsOCTimer), [**JobsOCTools**](#JobsOCTools), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsTimeUtils**](#JobsTimeUtils), [**MJRefreshExtra**](#MJRefreshExtra), [**YTKNetworkExtra**](#YTKNetworkExtra) |
 | [**JobsStringUtils**](#JobsStringUtils) | `JobsByPods/JobsStringUtils@Pods/JobsStringUtils.podspec` | 0 |  | 20 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsAPIs**](#JobsAPIs), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsCustomView**](#JobsCustomView), [**JobsDebug**](#JobsDebug), [**JobsDeviceInfo**](#JobsDeviceInfo), [**JobsLanMgr**](#JobsLanMgr), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsModel**](#JobsModel), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCDefs**](#JobsOCDefs), [**JobsOCOpen**](#JobsOCOpen), [**JobsOCTimer**](#JobsOCTimer), [**JobsOCTools**](#JobsOCTools), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsTimeUtils**](#JobsTimeUtils), [**MJRefreshExtra**](#MJRefreshExtra), [**YTKNetworkExtra**](#YTKNetworkExtra) |
 | [**JobsSuspend**](#JobsSuspend) | `JobsByPods/JobsSuspend@Pods/JobsSuspend.podspec` | 12 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsLoadingImage](#JobsLoadingImage), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsRichTextUtils](#JobsRichTextUtils), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [XYColorOC](#XYColorOC) | 3 | [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsMonitorNetwoking**](#JobsMonitorNetwoking), [**JobsOCTools**](#JobsOCTools) |
-| [**JobsSuspend**](#JobsSuspend) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsSuspend@Pods/JobsSuspend.podspec` | 12 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsLoadingImage](#JobsLoadingImage), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsRichTextUtils](#JobsRichTextUtils), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [XYColorOC](#XYColorOC) | 3 | [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsMonitorNetwoking**](#JobsMonitorNetwoking), [**JobsOCTools**](#JobsOCTools) |
-| [**JobsSuspend**](#JobsSuspend) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsSuspend@Pods/JobsSuspend.podspec` | 12 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsLoadingImage](#JobsLoadingImage), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsRichTextUtils](#JobsRichTextUtils), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [XYColorOC](#XYColorOC) | 3 | [**JobsBitsMonitor**](#JobsBitsMonitor), [**JobsMonitorNetwoking**](#JobsMonitorNetwoking), [**JobsOCTools**](#JobsOCTools) |
-| [**JobsTabBarCtrl**](#JobsTabBarCtrl) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsTabBarCtrl@Pods/JobsTabBarCtrl.podspec` | 6 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
 | [**JobsTabBarCtrl**](#JobsTabBarCtrl) | `JobsByPods/JobsTabBarCtrl@Pods/JobsTabBarCtrl.podspec` | 6 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsTabBarCtrl**](#JobsTabBarCtrl) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsTabBarCtrl@Pods/JobsTabBarCtrl.podspec` | 6 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsTimeUtils**](#JobsTimeUtils) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsTimeUtils@Pods/JobsTimeUtils.podspec` | 9 | [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsMakes](#JobsMakes), [JobsModel](#JobsModel), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsStringUtils](#JobsStringUtils), [WHToastExtra](#WHToastExtra) | 5 | [**JobsAPIs**](#JobsAPIs), [**JobsBaseUI**](#JobsBaseUI), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**YTKNetworkExtra**](#YTKNetworkExtra) |
-| [**JobsTimeUtils**](#JobsTimeUtils) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsTimeUtils@Pods/JobsTimeUtils.podspec` | 9 | [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsMakes](#JobsMakes), [JobsModel](#JobsModel), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsStringUtils](#JobsStringUtils), [WHToastExtra](#WHToastExtra) | 5 | [**JobsAPIs**](#JobsAPIs), [**JobsBaseUI**](#JobsBaseUI), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**YTKNetworkExtra**](#YTKNetworkExtra) |
 | [**JobsTimeUtils**](#JobsTimeUtils) | `JobsByPods/JobsTimeUtils@Pods/JobsTimeUtils.podspec` | 9 | [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsMakes](#JobsMakes), [JobsModel](#JobsModel), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsStringUtils](#JobsStringUtils), [WHToastExtra](#WHToastExtra) | 5 | [**JobsAPIs**](#JobsAPIs), [**JobsBaseUI**](#JobsBaseUI), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**YTKNetworkExtra**](#YTKNetworkExtra) |
-| [**JobsUploadingProgressView**](#JobsUploadingProgressView) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsUploadingProgressView@Pods/JobsUploadingProgressView.podspec` | 7 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
 | [**JobsUploadingProgressView**](#JobsUploadingProgressView) | `JobsByPods/JobsUploadingProgressView@Pods/JobsUploadingProgressView.podspec` | 7 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsUploadingProgressView**](#JobsUploadingProgressView) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsUploadingProgressView@Pods/JobsUploadingProgressView.podspec` | 7 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
 | [**JobsViewNavigator**](#JobsViewNavigator) | `JobsByPods/JobsViewNavigator@Pods/JobsViewNavigator.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry) | 1 | [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr) |
-| [**JobsViewNavigator**](#JobsViewNavigator) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsViewNavigator@Pods/JobsViewNavigator.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry) | 1 | [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr) |
-| [**JobsViewNavigator**](#JobsViewNavigator) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsViewNavigator@Pods/JobsViewNavigator.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [Masonry](https://github.com/SnapKit/Masonry) | 1 | [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr) |
-| [**JobsViewPush**](#JobsViewPush) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsViewPush@Pods/JobsViewPush.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
-| [**JobsViewPush**](#JobsViewPush) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsViewPush@Pods/JobsViewPush.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
 | [**JobsViewPush**](#JobsViewPush) | `JobsByPods/JobsViewPush@Pods/JobsViewPush.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs) | 0 |  |
 | [**JobsWallet**](#JobsWallet) | `JobsByPods/JobsWallet@Pods/JobsWallet.podspec` | 9 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsModel](#JobsModel), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [Masonry](https://github.com/SnapKit/Masonry), [XYColorOC](#XYColorOC) | 0 |  |
-| [**JobsWallet**](#JobsWallet) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsWallet@Pods/JobsWallet.podspec` | 9 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsModel](#JobsModel), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [Masonry](https://github.com/SnapKit/Masonry), [XYColorOC](#XYColorOC) | 0 |  |
-| [**JobsWallet**](#JobsWallet) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsWallet@Pods/JobsWallet.podspec` | 9 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsModel](#JobsModel), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [Masonry](https://github.com/SnapKit/Masonry), [XYColorOC](#XYColorOC) | 0 |  |
 | [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra) | `JobsByPods/LMJDropdownMenuExtra@Pods/LMJDropdownMenuExtra.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [LMJDropdownMenu](https://github.com/JerryLMJ/LMJDropdownMenu) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/LMJDropdownMenuExtra@Pods/LMJDropdownMenuExtra.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [LMJDropdownMenu](https://github.com/JerryLMJ/LMJDropdownMenu) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/LMJDropdownMenuExtra@Pods/LMJDropdownMenuExtra.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [LMJDropdownMenu](https://github.com/JerryLMJ/LMJDropdownMenu) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**MGSwipeTableCellExtra**](#MGSwipeTableCellExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/MGSwipeTableCellExtra@Pods/MGSwipeTableCellExtra.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [MGSwipeTableCell](https://github.com/MortimerGoro/MGSwipeTableCell) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**MGSwipeTableCellExtra**](#MGSwipeTableCellExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/MGSwipeTableCellExtra@Pods/MGSwipeTableCellExtra.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [MGSwipeTableCell](https://github.com/MortimerGoro/MGSwipeTableCell) | 1 | [**JobsOCTools**](#JobsOCTools) |
 | [**MGSwipeTableCellExtra**](#MGSwipeTableCellExtra) | `JobsByPods/MGSwipeTableCellExtra@Pods/MGSwipeTableCellExtra.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [MGSwipeTableCell](https://github.com/MortimerGoro/MGSwipeTableCell) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**MJRefreshExtra**](#MJRefreshExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/MJRefreshExtra@Pods/MJRefreshExtra.podspec` | 18 | [JobsBlock](#JobsBlock), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsLoadingImage](#JobsLoadingImage), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [TABAnimated](#TABAnimated), [WHToastExtra](#WHToastExtra), [XYColorOC](#XYColorOC), [XZMRefresh](https://github.com/xiezhongmin/XZMRefresh), [lottie-ios](https://github.com/airbnb/lottie-ios) | 6 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsBaseUI**](#JobsBaseUI), [**JobsCustomView**](#JobsCustomView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr) |
 | [**MJRefreshExtra**](#MJRefreshExtra) | `JobsByPods/MJRefreshExtra@Pods/MJRefreshExtra.podspec` | 18 | [JobsBlock](#JobsBlock), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsLoadingImage](#JobsLoadingImage), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [TABAnimated](#TABAnimated), [WHToastExtra](#WHToastExtra), [XYColorOC](#XYColorOC), [XZMRefresh](https://github.com/xiezhongmin/XZMRefresh), [lottie-ios](https://github.com/airbnb/lottie-ios) | 6 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsBaseUI**](#JobsBaseUI), [**JobsCustomView**](#JobsCustomView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr) |
-| [**MJRefreshExtra**](#MJRefreshExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/MJRefreshExtra@Pods/MJRefreshExtra.podspec` | 18 | [JobsBlock](#JobsBlock), [JobsDeviceInfo](#JobsDeviceInfo), [JobsLanMgr](#JobsLanMgr), [JobsLoadingImage](#JobsLoadingImage), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [JobsRichTextUtils](#JobsRichTextUtils), [JobsStringUtils](#JobsStringUtils), [MJRefresh](https://github.com/CoderMJLee/MJRefresh), [TABAnimated](#TABAnimated), [WHToastExtra](#WHToastExtra), [XYColorOC](#XYColorOC), [XZMRefresh](https://github.com/xiezhongmin/XZMRefresh), [lottie-ios](https://github.com/airbnb/lottie-ios) | 6 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsBaseUI**](#JobsBaseUI), [**JobsCustomView**](#JobsCustomView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr) |
 | [**RACExtra**](#RACExtra) | `JobsByPods/RACExtra@Pods/RACExtra.podspec` | 0 |  | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**ReachabilityExtra**](#ReachabilityExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ReachabilityExtra@Pods/ReachabilityExtra.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [Reachability](https://github.com/tonymillion/Reachability) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**ReachabilityExtra**](#ReachabilityExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ReachabilityExtra@Pods/ReachabilityExtra.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [Reachability](https://github.com/tonymillion/Reachability) | 1 | [**JobsOCTools**](#JobsOCTools) |
 | [**ReachabilityExtra**](#ReachabilityExtra) | `JobsByPods/ReachabilityExtra@Pods/ReachabilityExtra.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [Reachability](https://github.com/tonymillion/Reachability) | 1 | [**JobsOCTools**](#JobsOCTools) |
 | [**SRWebSocketExtra**](#SRWebSocketExtra) | `JobsByPods/SRWebSocketExtra@Pods/SRWebSocketExtra.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [SocketRocket](https://github.com/facebookincubator/SocketRocket) | 2 | [**JobsOCTools**](#JobsOCTools), [**JobsOCWebSocket**](#JobsOCWebSocket) |
-| [**SRWebSocketExtra**](#SRWebSocketExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SRWebSocketExtra@Pods/SRWebSocketExtra.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [SocketRocket](https://github.com/facebookincubator/SocketRocket) | 2 | [**JobsOCTools**](#JobsOCTools), [**JobsOCWebSocket**](#JobsOCWebSocket) |
-| [**SRWebSocketExtra**](#SRWebSocketExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SRWebSocketExtra@Pods/SRWebSocketExtra.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [SocketRocket](https://github.com/facebookincubator/SocketRocket) | 2 | [**JobsOCTools**](#JobsOCTools), [**JobsOCWebSocket**](#JobsOCWebSocket) |
 | [**SYSAlertControllerExtra**](#SYSAlertControllerExtra) | `JobsByPods/SYSAlertControllerExtra@Pods/SYSAlertControllerExtra.podspec` | 9 | [JobsBlock](#JobsBlock), [JobsLanMgr](#JobsLanMgr), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [WHToast](https://github.com/remember17/WHToast), [WHToastExtra](#WHToastExtra) | 0 |  |
-| [**SYSAlertControllerExtra**](#SYSAlertControllerExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SYSAlertControllerExtra@Pods/SYSAlertControllerExtra.podspec` | 9 | [JobsBlock](#JobsBlock), [JobsLanMgr](#JobsLanMgr), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [WHToast](https://github.com/remember17/WHToast), [WHToastExtra](#WHToastExtra) | 0 |  |
-| [**SYSAlertControllerExtra**](#SYSAlertControllerExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SYSAlertControllerExtra@Pods/SYSAlertControllerExtra.podspec` | 9 | [JobsBlock](#JobsBlock), [JobsLanMgr](#JobsLanMgr), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCRuntimeKits](#JobsOCRuntimeKits), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [WHToast](https://github.com/remember17/WHToast), [WHToastExtra](#WHToastExtra) | 0 |  |
 | [**SZTextViewExtra**](#SZTextViewExtra) | `JobsByPods/SZTextViewExtra@Pods/SZTextViewExtra.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [SZTextView](https://github.com/glaszig/SZTextView) | 2 | [**JobsBaseUI**](#JobsBaseUI), [**JobsOCTools**](#JobsOCTools) |
-| [**SZTextViewExtra**](#SZTextViewExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SZTextViewExtra@Pods/SZTextViewExtra.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [SZTextView](https://github.com/glaszig/SZTextView) | 2 | [**JobsBaseUI**](#JobsBaseUI), [**JobsOCTools**](#JobsOCTools) |
-| [**SZTextViewExtra**](#SZTextViewExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SZTextViewExtra@Pods/SZTextViewExtra.podspec` | 3 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs), [SZTextView](https://github.com/glaszig/SZTextView) | 2 | [**JobsBaseUI**](#JobsBaseUI), [**JobsOCTools**](#JobsOCTools) |
 | [**TABAnimated**](#TABAnimated) | `JobsByPods/ManualByOCPods@Pods/TABAnimated/TABAnimated.podspec` | 0 |  | 7 | [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsBaseUI**](#JobsBaseUI), [**JobsCustomView**](#JobsCustomView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**MJRefreshExtra**](#MJRefreshExtra) |
 | [**TFPopup**](#TFPopup) | `JobsByPods/ManualByOCPods@Pods/TFPopup/TFPopup.podspec` | 2 | [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 2 | [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**TFPopupExtra**](#TFPopupExtra) |
-| [**TFPopupExtra**](#TFPopupExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/TFPopupExtra@Pods/TFPopupExtra.podspec` | 8 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsCustomView](#JobsCustomView), [JobsFiltrationView](#JobsFiltrationView), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [TFPopup](#TFPopup) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**TFPopupExtra**](#TFPopupExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/TFPopupExtra@Pods/TFPopupExtra.podspec` | 8 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsCustomView](#JobsCustomView), [JobsFiltrationView](#JobsFiltrationView), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [TFPopup](#TFPopup) | 1 | [**JobsOCTools**](#JobsOCTools) |
 | [**TFPopupExtra**](#TFPopupExtra) | `JobsByPods/TFPopupExtra@Pods/TFPopupExtra.podspec` | 8 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsCustomView](#JobsCustomView), [JobsFiltrationView](#JobsFiltrationView), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [TFPopup](#TFPopup) | 1 | [**JobsOCTools**](#JobsOCTools) |
 | [**TKPermissionKit**](#TKPermissionKit) | `JobsByPods/ManualByOCPods@Pods/TKPermissionKit/TKPermissionKit.podspec` | 4 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsLanMgr](#JobsLanMgr), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsOCVideoRecorder**](#JobsOCVideoRecorder) |
 | [**Texture**](#Texture) | `JobsByPods/ManualByOCPods@Pods/Texture/Texture.podspec` | 4 | IGListDiffKit, IGListKit, PINRemoteImage, Yoga | 1 | [**JobsOCDSL**](#JobsOCDSL) |
-| [**This**](#This) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/This@Pods/This.podspec` | 0 |  | 3 | [**JobsAPIs**](#JobsAPIs), [**JobsBaseUI**](#JobsBaseUI), [**JobsCustomView**](#JobsCustomView) |
 | [**This**](#This) | `JobsByPods/This@Pods/This.podspec` | 0 |  | 3 | [**JobsAPIs**](#JobsAPIs), [**JobsBaseUI**](#JobsBaseUI), [**JobsCustomView**](#JobsCustomView) |
-| [**This**](#This) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/This@Pods/This.podspec` | 0 |  | 3 | [**JobsAPIs**](#JobsAPIs), [**JobsBaseUI**](#JobsBaseUI), [**JobsCustomView**](#JobsCustomView) |
-| [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/UIBaseTextFieldDSL@Pods/UIBaseTextFieldDSL.podspec` | 3 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsAppDoor**](#JobsAppDoor) |
-| [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/UIBaseTextFieldDSL@Pods/UIBaseTextFieldDSL.podspec` | 3 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsAppDoor**](#JobsAppDoor) |
 | [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL) | `JobsByPods/UIBaseTextFieldDSL@Pods/UIBaseTextFieldDSL.podspec` | 3 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsOCDefs](#JobsOCDefs) | 1 | [**JobsAppDoor**](#JobsAppDoor) |
 | [**WHToastExtra**](#WHToastExtra) | `JobsByPods/WHToastExtra@Pods/WHToastExtra.podspec` | 13 | [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [MJExtension](https://github.com/CoderMJLee/MJExtension), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [SDWebImage](https://github.com/SDWebImage/SDWebImage), [WHToast](https://github.com/remember17/WHToast), [XYColorOC](#XYColorOC) | 11 | [**JobsAPIs**](#JobsAPIs), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCTimer**](#JobsOCTimer), [**JobsTimeUtils**](#JobsTimeUtils), [**MJRefreshExtra**](#MJRefreshExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra), [**YTKNetworkExtra**](#YTKNetworkExtra) |
-| [**WHToastExtra**](#WHToastExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/WHToastExtra@Pods/WHToastExtra.podspec` | 13 | [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [MJExtension](https://github.com/CoderMJLee/MJExtension), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [SDWebImage](https://github.com/SDWebImage/SDWebImage), [WHToast](https://github.com/remember17/WHToast), [XYColorOC](#XYColorOC) | 11 | [**JobsAPIs**](#JobsAPIs), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCTimer**](#JobsOCTimer), [**JobsTimeUtils**](#JobsTimeUtils), [**MJRefreshExtra**](#MJRefreshExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra), [**YTKNetworkExtra**](#YTKNetworkExtra) |
-| [**WHToastExtra**](#WHToastExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/WHToastExtra@Pods/WHToastExtra.podspec` | 13 | [JobsBlock](#JobsBlock), [JobsClass](#JobsClass), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [MJExtension](https://github.com/CoderMJLee/MJExtension), [Masonry](https://github.com/SnapKit/Masonry), [ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC), [SDWebImage](https://github.com/SDWebImage/SDWebImage), [WHToast](https://github.com/remember17/WHToast), [XYColorOC](#XYColorOC) | 11 | [**JobsAPIs**](#JobsAPIs), [**JobsBasePopupView**](#JobsBasePopupView), [**JobsBaseUI**](#JobsBaseUI), [**JobsNavBar**](#JobsNavBar), [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr), [**JobsOCRuntimeKits**](#JobsOCRuntimeKits), [**JobsOCTimer**](#JobsOCTimer), [**JobsTimeUtils**](#JobsTimeUtils), [**MJRefreshExtra**](#MJRefreshExtra), [**SYSAlertControllerExtra**](#SYSAlertControllerExtra), [**YTKNetworkExtra**](#YTKNetworkExtra) |
 | [**WMZCode**](#WMZCode) | `JobsByPods/ManualByOCPods@Pods/WMZCode/WMZCode.podspec` | 5 | [JobsBlock](#JobsBlock), [JobsByOCPods](#JobsByOCPods), [JobsMakes](#JobsMakes), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols) | 0 |  |
 | [**XYColorOC**](#XYColorOC) | `JobsByPods/ManualByOCPods@Pods/XYColorOC/XYColorOC.podspec` | 0 |  | 18 | [**BRPickerViewExtra**](#BRPickerViewExtra), [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra), [**JobsAppDoor**](#JobsAppDoor), [**JobsBaseUI**](#JobsBaseUI), [**JobsCustomView**](#JobsCustomView), [**JobsDebugPanel**](#JobsDebugPanel), [**JobsFiltrationView**](#JobsFiltrationView), [**JobsLinkageMenuView**](#JobsLinkageMenuView), [**JobsModel**](#JobsModel), [**JobsNavBar**](#JobsNavBar), [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl), [**JobsOCDefs**](#JobsOCDefs), [**JobsOCTools**](#JobsOCTools), [**JobsRichTextUtils**](#JobsRichTextUtils), [**JobsSuspend**](#JobsSuspend), [**JobsWallet**](#JobsWallet), [**MJRefreshExtra**](#MJRefreshExtra), [**WHToastExtra**](#WHToastExtra) |
-| [**YTKNetworkExtra**](#YTKNetworkExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/YTKNetworkExtra@Pods/YTKNetworkExtra.podspec` | 13 | [AFNetworking](https://github.com/AFNetworking/AFNetworking), [JobsBlock](#JobsBlock), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsStringUtils](#JobsStringUtils), [JobsTimeUtils](#JobsTimeUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [WHToastExtra](#WHToastExtra), [YTKNetwork](https://github.com/yuantiku/YTKNetwork) | 3 | [**JobsAPIs**](#JobsAPIs), [**JobsCustomView**](#JobsCustomView), [**JobsLinkageMenuView**](#JobsLinkageMenuView) |
 | [**YTKNetworkExtra**](#YTKNetworkExtra) | `JobsByPods/YTKNetworkExtra@Pods/YTKNetworkExtra.podspec` | 13 | [AFNetworking](https://github.com/AFNetworking/AFNetworking), [JobsBlock](#JobsBlock), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsStringUtils](#JobsStringUtils), [JobsTimeUtils](#JobsTimeUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [WHToastExtra](#WHToastExtra), [YTKNetwork](https://github.com/yuantiku/YTKNetwork) | 3 | [**JobsAPIs**](#JobsAPIs), [**JobsCustomView**](#JobsCustomView), [**JobsLinkageMenuView**](#JobsLinkageMenuView) |
-| [**YTKNetworkExtra**](#YTKNetworkExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/YTKNetworkExtra@Pods/YTKNetworkExtra.podspec` | 13 | [AFNetworking](https://github.com/AFNetworking/AFNetworking), [JobsBlock](#JobsBlock), [JobsLanMgr](#JobsLanMgr), [JobsMakes](#JobsMakes), [JobsModelDSL](#JobsModelDSL), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [JobsOCProtocols](#JobsOCProtocols), [JobsStringUtils](#JobsStringUtils), [JobsTimeUtils](#JobsTimeUtils), [MJExtension](https://github.com/CoderMJLee/MJExtension), [WHToastExtra](#WHToastExtra), [YTKNetwork](https://github.com/yuantiku/YTKNetwork) | 3 | [**JobsAPIs**](#JobsAPIs), [**JobsCustomView**](#JobsCustomView), [**JobsLinkageMenuView**](#JobsLinkageMenuView) |
 | [**YYKits**](#YYKits) | `JobsByPods/ManualByOCPods@Pods/YYKits/YYKits.podspec` | 0 |  | 0 |  |
 | [**ZBNetworking**](#ZBNetworking) | `JobsByPods/ManualByOCPods@Pods/ZBNetworking/ZBNetworking.podspec` | 1 | [AFNetworking](https://github.com/AFNetworking/AFNetworking) | 0 |  |
 | [**ZFPlayerExtra**](#ZFPlayerExtra) | `JobsByPods/ZFPlayerExtra@Pods/ZFPlayerExtra.podspec` | 5 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [ZFPlayer](https://github.com/renzifeng/ZFPlayer) | 2 | [**JobsAppDoor**](#JobsAppDoor), [**JobsOCTools**](#JobsOCTools) |
-| [**ZFPlayerExtra**](#ZFPlayerExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ZFPlayerExtra@Pods/ZFPlayerExtra.podspec` | 5 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [ZFPlayer](https://github.com/renzifeng/ZFPlayer) | 2 | [**JobsAppDoor**](#JobsAppDoor), [**JobsOCTools**](#JobsOCTools) |
-| [**ZFPlayerExtra**](#ZFPlayerExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ZFPlayerExtra@Pods/ZFPlayerExtra.podspec` | 5 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [ZFPlayer](https://github.com/renzifeng/ZFPlayer) | 2 | [**JobsAppDoor**](#JobsAppDoor), [**JobsOCTools**](#JobsOCTools) |
 | [**ZMJCellExtra**](#ZMJCellExtra) | `JobsByPods/ZMJCellExtra@Pods/ZMJCellExtra.podspec` | 6 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [ZMJGanttChart](https://github.com/keshiim/ZMJGanttChart) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**ZMJCellExtra**](#ZMJCellExtra) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ZMJCellExtra@Pods/ZMJCellExtra.podspec` | 6 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [ZMJGanttChart](https://github.com/keshiim/ZMJGanttChart) | 1 | [**JobsOCTools**](#JobsOCTools) |
-| [**ZMJCellExtra**](#ZMJCellExtra) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ZMJCellExtra@Pods/ZMJCellExtra.podspec` | 6 | [JobsBaseUI](#JobsBaseUI), [JobsBlock](#JobsBlock), [JobsMakes](#JobsMakes), [JobsOCDSL](#JobsOCDSL), [JobsOCDefs](#JobsOCDefs), [ZMJGanttChart](https://github.com/keshiim/ZMJGanttChart) | 1 | [**JobsOCTools**](#JobsOCTools) |
 | [**ZWPullMenuView**](#ZWPullMenuView) | `JobsByPods/ManualByOCPods@Pods/ZWPullMenuView/ZWPullMenuView.podspec` | 1 | [JobsByOCPods](#JobsByOCPods) | 1 | [**JobsBitsMonitor**](#JobsBitsMonitor) |
 
 ## <span id="jobs-toc-heading-4" data-jobs-toc="v2">二、0 下游依赖 Pod <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -999,28 +359,15 @@
 | [**DeviceKit**](#DeviceKit) | `JobsByPods/ManualByOCPods@Pods/DeviceKit/DeviceKit.podspec` |
 | [**GTCaptcha4**](#GTCaptcha4) | `JobsByPods/ManualByOCPods@Pods/GTCaptcha4/GTCaptcha4.podspec` |
 | [**JobsAppIconRibbon**](#JobsAppIconRibbon) | `JobsByPods/JobsAppIconRibbon@Pods/JobsAppIconRibbon.podspec` |
-| [**JobsAppIconRibbon**](#JobsAppIconRibbon) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppIconRibbon@Pods/JobsAppIconRibbon.podspec` |
-| [**JobsAppIconRibbon**](#JobsAppIconRibbon) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppIconRibbon@Pods/JobsAppIconRibbon.podspec` |
-| [**JobsByOCPods**](#JobsByOCPods) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsByOCPods@Pods/JobsByOCPods.podspec` |
 | [**JobsByOCPods**](#JobsByOCPods) | `JobsByPods/JobsByOCPods@Pods/JobsByOCPods.podspec` |
-| [**JobsByOCPods**](#JobsByOCPods) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsByOCPods@Pods/JobsByOCPods.podspec` |
-| [**JobsGetWindow**](#JobsGetWindow) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsGetWindow@Pods/JobsGetWindow.podspec` |
 | [**JobsGetWindow**](#JobsGetWindow) | `JobsByPods/JobsGetWindow@Pods/JobsGetWindow.podspec` |
-| [**JobsGetWindow**](#JobsGetWindow) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsGetWindow@Pods/JobsGetWindow.podspec` |
-| [**JobsLoadingImage**](#JobsLoadingImage) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLoadingImage@Pods/JobsLoadingImage.podspec` |
-| [**JobsLoadingImage**](#JobsLoadingImage) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLoadingImage@Pods/JobsLoadingImage.podspec` |
 | [**JobsOCStabilitySupport**](#JobsOCStabilitySupport) | `JobsByPods/JobsOCStabilitySupport@Pods/JobsOCStabilitySupport.podspec` |
-| [**JobsRandomUtils**](#JobsRandomUtils) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsRandomUtils@Pods/JobsRandomUtils.podspec` |
 | [**JobsRandomUtils**](#JobsRandomUtils) | `JobsByPods/JobsRandomUtils@Pods/JobsRandomUtils.podspec` |
-| [**JobsRandomUtils**](#JobsRandomUtils) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsRandomUtils@Pods/JobsRandomUtils.podspec` |
-| [**JobsStringUtils**](#JobsStringUtils) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsStringUtils@Pods/JobsStringUtils.podspec` |
-| [**JobsStringUtils**](#JobsStringUtils) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsStringUtils@Pods/JobsStringUtils.podspec` |
+| [**JobsRustOCR**](#JobsRustOCR) | `JobsByPods/JobsRustOCR@Pods/JobsRustOCR.podspec` |
 | [**JobsStringUtils**](#JobsStringUtils) | `JobsByPods/JobsStringUtils@Pods/JobsStringUtils.podspec` |
 | [**RACExtra**](#RACExtra) | `JobsByPods/RACExtra@Pods/RACExtra.podspec` |
 | [**TABAnimated**](#TABAnimated) | `JobsByPods/ManualByOCPods@Pods/TABAnimated/TABAnimated.podspec` |
-| [**This**](#This) | `work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/This@Pods/This.podspec` |
 | [**This**](#This) | `JobsByPods/This@Pods/This.podspec` |
-| [**This**](#This) | `work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/This@Pods/This.podspec` |
 | [**XYColorOC**](#XYColorOC) | `JobsByPods/ManualByOCPods@Pods/XYColorOC/XYColorOC.podspec` |
 | [**YYKits**](#YYKits) | `JobsByPods/ManualByOCPods@Pods/YYKits/YYKits.podspec` |
 
@@ -1510,6 +857,7 @@ flowchart LR
   Na65e59600826["JobsOCRuntimeKits"] --> N08b2a250a092["WHToastExtra"]
   N3a0334fae65a["JobsOCSearcher"] --> Nab53e8669cd3["JobsBaseUI"]
   N3a0334fae65a["JobsOCSearcher"] --> N1df8cd4ff855["JobsBlock"]
+  N3a0334fae65a["JobsOCSearcher"] --> N04d01727957b["JobsLanMgr"]
   N3a0334fae65a["JobsOCSearcher"] --> N590072ebdded["JobsMakes"]
   N3a0334fae65a["JobsOCSearcher"] --> N018c2243ba9d["JobsOCDSL"]
   N3a0334fae65a["JobsOCSearcher"] --> N0394efe9fe42["JobsOCDefs"]
@@ -2295,6 +1643,7 @@ flowchart LR
   Na65e59600826["JobsOCRuntimeKits"] --> N08b2a250a092["WHToastExtra"]
   N3a0334fae65a["JobsOCSearcher"] --> Nab53e8669cd3["JobsBaseUI"]
   N3a0334fae65a["JobsOCSearcher"] --> N1df8cd4ff855["JobsBlock"]
+  N3a0334fae65a["JobsOCSearcher"] --> N04d01727957b["JobsLanMgr"]
   N3a0334fae65a["JobsOCSearcher"] --> N590072ebdded["JobsMakes"]
   N3a0334fae65a["JobsOCSearcher"] --> N018c2243ba9d["JobsOCDSL"]
   N3a0334fae65a["JobsOCSearcher"] --> N0394efe9fe42["JobsOCDefs"]
@@ -2617,36 +1966,6 @@ flowchart LR
 
 ### <span id="jobs-toc-heading-11" data-jobs-toc="v2">1、<font id="AFSecurityPolicyExtra">AFSecurityPolicyExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/AFSecurityPolicyExtra@Pods/AFSecurityPolicyExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**AFNetworking**](https://github.com/AFNetworking/AFNetworking)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-12" data-jobs-toc="v2">2、<font id="AFSecurityPolicyExtra">AFSecurityPolicyExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/AFSecurityPolicyExtra@Pods/AFSecurityPolicyExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**AFNetworking**](https://github.com/AFNetworking/AFNetworking)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-13" data-jobs-toc="v2">3、<font id="AFSecurityPolicyExtra">AFSecurityPolicyExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
 Podspec：`JobsByPods/AFSecurityPolicyExtra@Pods/AFSecurityPolicyExtra.podspec`
 
 - **上游依赖**
@@ -2660,12 +1979,12 @@ Podspec：`JobsByPods/AFSecurityPolicyExtra@Pods/AFSecurityPolicyExtra.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-14" data-jobs-toc="v2">4、<font id="BEMCheckBox">BEMCheckBox</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-12" data-jobs-toc="v2">2、<font id="BEMCheckBox">BEMCheckBox</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/ManualByOCPods@Pods/BEMCheckBox/BEMCheckBox.podspec`
 
 
-### <span id="jobs-toc-heading-15" data-jobs-toc="v2">5、<font id="BRPickerView">BRPickerView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-13" data-jobs-toc="v2">3、<font id="BRPickerView">BRPickerView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/ManualByOCPods@Pods/BRPickerView/BRPickerView.podspec`
 
@@ -2679,26 +1998,7 @@ Podspec：`JobsByPods/ManualByOCPods@Pods/BRPickerView/BRPickerView.podspec`
   - [**JobsModelDSL**](#JobsModelDSL)
 
 
-### <span id="jobs-toc-heading-16" data-jobs-toc="v2">6、<font id="BRPickerViewExtra">BRPickerViewExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/BRPickerViewExtra@Pods/BRPickerViewExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsCustomView**](#JobsCustomView)
-
-- **下游依赖**
-
-  - [**BRPickerView**](#BRPickerView)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**XYColorOC**](#XYColorOC)
-
-
-### <span id="jobs-toc-heading-17" data-jobs-toc="v2">7、<font id="BRPickerViewExtra">BRPickerViewExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-14" data-jobs-toc="v2">4、<font id="BRPickerViewExtra">BRPickerViewExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/BRPickerViewExtra@Pods/BRPickerViewExtra.podspec`
 
@@ -2717,31 +2017,12 @@ Podspec：`JobsByPods/BRPickerViewExtra@Pods/BRPickerViewExtra.podspec`
   - [**XYColorOC**](#XYColorOC)
 
 
-### <span id="jobs-toc-heading-18" data-jobs-toc="v2">8、<font id="BRPickerViewExtra">BRPickerViewExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/BRPickerViewExtra@Pods/BRPickerViewExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsCustomView**](#JobsCustomView)
-
-- **下游依赖**
-
-  - [**BRPickerView**](#BRPickerView)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**XYColorOC**](#XYColorOC)
-
-
-### <span id="jobs-toc-heading-19" data-jobs-toc="v2">9、<font id="DeviceKit">DeviceKit</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-15" data-jobs-toc="v2">5、<font id="DeviceKit">DeviceKit</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/ManualByOCPods@Pods/DeviceKit/DeviceKit.podspec`
 
 
-### <span id="jobs-toc-heading-20" data-jobs-toc="v2">10、<font id="FDFullscreenPopGesture">FDFullscreenPopGesture</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-16" data-jobs-toc="v2">6、<font id="FDFullscreenPopGesture">FDFullscreenPopGesture</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/FDFullscreenPopGesture@Pods/FDFullscreenPopGesture.podspec`
 
@@ -2756,23 +2037,7 @@ Podspec：`JobsByPods/FDFullscreenPopGesture@Pods/FDFullscreenPopGesture.podspec
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-21" data-jobs-toc="v2">11、<font id="FMDatabaseExtra">FMDatabaseExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FMDatabaseExtra@Pods/FMDatabaseExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**FMDB**](https://github.com/ccgus/fmdb)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-
-
-### <span id="jobs-toc-heading-22" data-jobs-toc="v2">12、<font id="FMDatabaseExtra">FMDatabaseExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-17" data-jobs-toc="v2">7、<font id="FMDatabaseExtra">FMDatabaseExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/FMDatabaseExtra@Pods/FMDatabaseExtra.podspec`
 
@@ -2788,23 +2053,7 @@ Podspec：`JobsByPods/FMDatabaseExtra@Pods/FMDatabaseExtra.podspec`
   - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
 
 
-### <span id="jobs-toc-heading-23" data-jobs-toc="v2">13、<font id="FMDatabaseExtra">FMDatabaseExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FMDatabaseExtra@Pods/FMDatabaseExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**FMDB**](https://github.com/ccgus/fmdb)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-
-
-### <span id="jobs-toc-heading-24" data-jobs-toc="v2">14、<font id="FSCalendar">FSCalendar</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-18" data-jobs-toc="v2">8、<font id="FSCalendar">FSCalendar</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/ManualByOCPods@Pods/FSCalendar/FSCalendar.podspec`
 
@@ -2821,22 +2070,7 @@ Podspec：`JobsByPods/ManualByOCPods@Pods/FSCalendar/FSCalendar.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-25" data-jobs-toc="v2">15、<font id="FSCalendarExtra">FSCalendarExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FSCalendarExtra@Pods/FSCalendarExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**FSCalendar**](#FSCalendar)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-26" data-jobs-toc="v2">16、<font id="FSCalendarExtra">FSCalendarExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-19" data-jobs-toc="v2">9、<font id="FSCalendarExtra">FSCalendarExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/FSCalendarExtra@Pods/FSCalendarExtra.podspec`
 
@@ -2851,22 +2085,7 @@ Podspec：`JobsByPods/FSCalendarExtra@Pods/FSCalendarExtra.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-27" data-jobs-toc="v2">17、<font id="FSCalendarExtra">FSCalendarExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FSCalendarExtra@Pods/FSCalendarExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**FSCalendar**](#FSCalendar)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-28" data-jobs-toc="v2">18、<font id="FileFolderHandleTool">FileFolderHandleTool</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-20" data-jobs-toc="v2">10、<font id="FileFolderHandleTool">FileFolderHandleTool</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/FileFolderHandleTool@Pods/FileFolderHandleTool.podspec`
 
@@ -2880,68 +2099,7 @@ Podspec：`JobsByPods/FileFolderHandleTool@Pods/FileFolderHandleTool.podspec`
   - [**TXFileOperation**](https://github.com/xtzPioneer/TXFileOperation)
 
 
-### <span id="jobs-toc-heading-29" data-jobs-toc="v2">19、<font id="FileFolderHandleTool">FileFolderHandleTool</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FileFolderHandleTool@Pods/FileFolderHandleTool.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**TXFileOperation**](https://github.com/xtzPioneer/TXFileOperation)
-
-
-### <span id="jobs-toc-heading-30" data-jobs-toc="v2">20、<font id="FileFolderHandleTool">FileFolderHandleTool</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/FileFolderHandleTool@Pods/FileFolderHandleTool.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**TXFileOperation**](https://github.com/xtzPioneer/TXFileOperation)
-
-
-### <span id="jobs-toc-heading-31" data-jobs-toc="v2">21、<font id="GKCustomNavigationBarExtra">GKCustomNavigationBarExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/GKCustomNavigationBarExtra@Pods/GKCustomNavigationBarExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**GKNavigationBar**](https://github.com/QuintGao/GKNavigationBar)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**TABAnimated**](#TABAnimated)
-  - [**XYColorOC**](#XYColorOC)
-  - [**XZMRefresh**](https://github.com/xiezhongmin/XZMRefresh)
-
-
-### <span id="jobs-toc-heading-32" data-jobs-toc="v2">22、<font id="GKCustomNavigationBarExtra">GKCustomNavigationBarExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-21" data-jobs-toc="v2">11、<font id="GKCustomNavigationBarExtra">GKCustomNavigationBarExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/GKCustomNavigationBarExtra@Pods/GKCustomNavigationBarExtra.podspec`
 
@@ -2974,40 +2132,7 @@ Podspec：`JobsByPods/GKCustomNavigationBarExtra@Pods/GKCustomNavigationBarExtra
   - [**XZMRefresh**](https://github.com/xiezhongmin/XZMRefresh)
 
 
-### <span id="jobs-toc-heading-33" data-jobs-toc="v2">23、<font id="GKCustomNavigationBarExtra">GKCustomNavigationBarExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/GKCustomNavigationBarExtra@Pods/GKCustomNavigationBarExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**GKNavigationBar**](https://github.com/QuintGao/GKNavigationBar)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**TABAnimated**](#TABAnimated)
-  - [**XYColorOC**](#XYColorOC)
-  - [**XZMRefresh**](https://github.com/xiezhongmin/XZMRefresh)
-
-
-### <span id="jobs-toc-heading-34" data-jobs-toc="v2">24、<font id="GTCaptcha4">GTCaptcha4</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-22" data-jobs-toc="v2">12、<font id="GTCaptcha4">GTCaptcha4</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/ManualByOCPods@Pods/GTCaptcha4/GTCaptcha4.podspec`
 
@@ -3016,7 +2141,7 @@ Podspec：`JobsByPods/ManualByOCPods@Pods/GTCaptcha4/GTCaptcha4.podspec`
   - [**JobsModel**](#JobsModel)
 
 
-### <span id="jobs-toc-heading-35" data-jobs-toc="v2">25、<font id="HTMLDocumentExtra">HTMLDocumentExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-23" data-jobs-toc="v2">13、<font id="HTMLDocumentExtra">HTMLDocumentExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/HTMLDocumentExtra@Pods/HTMLDocumentExtra.podspec`
 
@@ -3031,67 +2156,7 @@ Podspec：`JobsByPods/HTMLDocumentExtra@Pods/HTMLDocumentExtra.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-36" data-jobs-toc="v2">26、<font id="HTMLDocumentExtra">HTMLDocumentExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HTMLDocumentExtra@Pods/HTMLDocumentExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**HTMLReader**](https://github.com/nolanw/HTMLReader)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-37" data-jobs-toc="v2">27、<font id="HTMLDocumentExtra">HTMLDocumentExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HTMLDocumentExtra@Pods/HTMLDocumentExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**HTMLReader**](https://github.com/nolanw/HTMLReader)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-38" data-jobs-toc="v2">28、<font id="HXPhotoManagerExtra">HXPhotoManagerExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HXPhotoManagerExtra@Pods/HXPhotoManagerExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**HXPhotoPickerObjC**](https://github.com/SilenceLove/HXPhotoPickerObjC)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-39" data-jobs-toc="v2">29、<font id="HXPhotoManagerExtra">HXPhotoManagerExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HXPhotoManagerExtra@Pods/HXPhotoManagerExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**HXPhotoPickerObjC**](https://github.com/SilenceLove/HXPhotoPickerObjC)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-40" data-jobs-toc="v2">30、<font id="HXPhotoManagerExtra">HXPhotoManagerExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-24" data-jobs-toc="v2">14、<font id="HXPhotoManagerExtra">HXPhotoManagerExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/HXPhotoManagerExtra@Pods/HXPhotoManagerExtra.podspec`
 
@@ -3106,22 +2171,7 @@ Podspec：`JobsByPods/HXPhotoManagerExtra@Pods/HXPhotoManagerExtra.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-41" data-jobs-toc="v2">31、<font id="HXPhotoViewExtra">HXPhotoViewExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HXPhotoViewExtra@Pods/HXPhotoViewExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**HXPhotoPickerObjC**](https://github.com/SilenceLove/HXPhotoPickerObjC)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-42" data-jobs-toc="v2">32、<font id="HXPhotoViewExtra">HXPhotoViewExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-25" data-jobs-toc="v2">15、<font id="HXPhotoViewExtra">HXPhotoViewExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/HXPhotoViewExtra@Pods/HXPhotoViewExtra.podspec`
 
@@ -3136,52 +2186,7 @@ Podspec：`JobsByPods/HXPhotoViewExtra@Pods/HXPhotoViewExtra.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-43" data-jobs-toc="v2">33、<font id="HXPhotoViewExtra">HXPhotoViewExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/HXPhotoViewExtra@Pods/HXPhotoViewExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**HXPhotoPickerObjC**](https://github.com/SilenceLove/HXPhotoPickerObjC)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-44" data-jobs-toc="v2">34、<font id="IQKeyboardManagerExtra">IQKeyboardManagerExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/IQKeyboardManagerExtra@Pods/IQKeyboardManagerExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**IQKeyboardManager**](https://github.com/hackiftekhar/IQKeyboardManager)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-45" data-jobs-toc="v2">35、<font id="IQKeyboardManagerExtra">IQKeyboardManagerExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/IQKeyboardManagerExtra@Pods/IQKeyboardManagerExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**IQKeyboardManager**](https://github.com/hackiftekhar/IQKeyboardManager)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-46" data-jobs-toc="v2">36、<font id="IQKeyboardManagerExtra">IQKeyboardManagerExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-26" data-jobs-toc="v2">16、<font id="IQKeyboardManagerExtra">IQKeyboardManagerExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/IQKeyboardManagerExtra@Pods/IQKeyboardManagerExtra.podspec`
 
@@ -3196,43 +2201,7 @@ Podspec：`JobsByPods/IQKeyboardManagerExtra@Pods/IQKeyboardManagerExtra.podspec
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-47" data-jobs-toc="v2">37、<font id="JXCategoryViewExtra">JXCategoryViewExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JXCategoryViewExtra@Pods/JXCategoryViewExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JXCategoryView**](https://github.com/pujiaxin33/JXCategoryView)
-  - [**JXPagingView**](https://github.com/pujiaxin33/JXPagingView)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-48" data-jobs-toc="v2">38、<font id="JXCategoryViewExtra">JXCategoryViewExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JXCategoryViewExtra@Pods/JXCategoryViewExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JXCategoryView**](https://github.com/pujiaxin33/JXCategoryView)
-  - [**JXPagingView**](https://github.com/pujiaxin33/JXPagingView)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-49" data-jobs-toc="v2">39、<font id="JXCategoryViewExtra">JXCategoryViewExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-27" data-jobs-toc="v2">17、<font id="JXCategoryViewExtra">JXCategoryViewExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JXCategoryViewExtra@Pods/JXCategoryViewExtra.podspec`
 
@@ -3250,30 +2219,7 @@ Podspec：`JobsByPods/JXCategoryViewExtra@Pods/JXCategoryViewExtra.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-50" data-jobs-toc="v2">40、<font id="JobsAPIs">JobsAPIs</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAPIs@Pods/JobsAPIs.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**TXFileOperation**](https://github.com/xtzPioneer/TXFileOperation)
-  - [**This**](#This)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**YTKNetwork**](https://github.com/yuantiku/YTKNetwork)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-
-
-### <span id="jobs-toc-heading-51" data-jobs-toc="v2">41、<font id="JobsAPIs">JobsAPIs</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-28" data-jobs-toc="v2">18、<font id="JobsAPIs">JobsAPIs</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsAPIs@Pods/JobsAPIs.podspec`
 
@@ -3296,30 +2242,7 @@ Podspec：`JobsByPods/JobsAPIs@Pods/JobsAPIs.podspec`
   - [**YTKNetworkExtra**](#YTKNetworkExtra)
 
 
-### <span id="jobs-toc-heading-52" data-jobs-toc="v2">42、<font id="JobsAPIs">JobsAPIs</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAPIs@Pods/JobsAPIs.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**TXFileOperation**](https://github.com/xtzPioneer/TXFileOperation)
-  - [**This**](#This)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**YTKNetwork**](https://github.com/yuantiku/YTKNetwork)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-
-
-### <span id="jobs-toc-heading-53" data-jobs-toc="v2">43、<font id="JobsAppDoor">JobsAppDoor</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-29" data-jobs-toc="v2">19、<font id="JobsAppDoor">JobsAppDoor</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsAppDoor@Pods/JobsAppDoor.podspec`
 
@@ -3351,111 +2274,12 @@ Podspec：`JobsByPods/JobsAppDoor@Pods/JobsAppDoor.podspec`
   - [**ZFPlayerExtra**](#ZFPlayerExtra)
 
 
-### <span id="jobs-toc-heading-54" data-jobs-toc="v2">44、<font id="JobsAppDoor">JobsAppDoor</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppDoor@Pods/JobsAppDoor.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsCountdownBtn**](#JobsCountdownBtn)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsFuseAnimation**](#JobsFuseAnimation)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha)
-  - [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL)
-  - [**XYColorOC**](#XYColorOC)
-  - [**ZFPlayer**](https://github.com/renzifeng/ZFPlayer)
-  - [**ZFPlayerExtra**](#ZFPlayerExtra)
-
-
-### <span id="jobs-toc-heading-55" data-jobs-toc="v2">45、<font id="JobsAppDoor">JobsAppDoor</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppDoor@Pods/JobsAppDoor.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsCountdownBtn**](#JobsCountdownBtn)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsFuseAnimation**](#JobsFuseAnimation)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha)
-  - [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL)
-  - [**XYColorOC**](#XYColorOC)
-  - [**ZFPlayer**](https://github.com/renzifeng/ZFPlayer)
-  - [**ZFPlayerExtra**](#ZFPlayerExtra)
-
-
-### <span id="jobs-toc-heading-56" data-jobs-toc="v2">46、<font id="JobsAppIconRibbon">JobsAppIconRibbon</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppIconRibbon@Pods/JobsAppIconRibbon.podspec`
-
-
-### <span id="jobs-toc-heading-57" data-jobs-toc="v2">47、<font id="JobsAppIconRibbon">JobsAppIconRibbon</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppIconRibbon@Pods/JobsAppIconRibbon.podspec`
-
-
-### <span id="jobs-toc-heading-58" data-jobs-toc="v2">48、<font id="JobsAppIconRibbon">JobsAppIconRibbon</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-30" data-jobs-toc="v2">20、<font id="JobsAppIconRibbon">JobsAppIconRibbon</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsAppIconRibbon@Pods/JobsAppIconRibbon.podspec`
 
 
-### <span id="jobs-toc-heading-59" data-jobs-toc="v2">49、<font id="JobsAppTools">JobsAppTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppTools@Pods/JobsAppTools.podspec`
-
-- **上游依赖**
-
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-
-
-### <span id="jobs-toc-heading-60" data-jobs-toc="v2">50、<font id="JobsAppTools">JobsAppTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-31" data-jobs-toc="v2">21、<font id="JobsAppTools">JobsAppTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsAppTools@Pods/JobsAppTools.podspec`
 
@@ -3480,58 +2304,7 @@ Podspec：`JobsByPods/JobsAppTools@Pods/JobsAppTools.podspec`
   - [**JobsOCProtocols**](#JobsOCProtocols)
 
 
-### <span id="jobs-toc-heading-61" data-jobs-toc="v2">51、<font id="JobsAppTools">JobsAppTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsAppTools@Pods/JobsAppTools.podspec`
-
-- **上游依赖**
-
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-
-
-### <span id="jobs-toc-heading-62" data-jobs-toc="v2">52、<font id="JobsBasePopupView">JobsBasePopupView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBasePopupView@Pods/JobsBasePopupView.podspec`
-
-- **上游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-
-- **下游依赖**
-
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**WHToastExtra**](#WHToastExtra)
-
-
-### <span id="jobs-toc-heading-63" data-jobs-toc="v2">53、<font id="JobsBasePopupView">JobsBasePopupView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-32" data-jobs-toc="v2">22、<font id="JobsBasePopupView">JobsBasePopupView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsBasePopupView@Pods/JobsBasePopupView.podspec`
 
@@ -3557,33 +2330,7 @@ Podspec：`JobsByPods/JobsBasePopupView@Pods/JobsBasePopupView.podspec`
   - [**WHToastExtra**](#WHToastExtra)
 
 
-### <span id="jobs-toc-heading-64" data-jobs-toc="v2">54、<font id="JobsBasePopupView">JobsBasePopupView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBasePopupView@Pods/JobsBasePopupView.podspec`
-
-- **上游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-
-- **下游依赖**
-
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**WHToastExtra**](#WHToastExtra)
-
-
-### <span id="jobs-toc-heading-65" data-jobs-toc="v2">55、<font id="JobsBaseUI">JobsBaseUI</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-33" data-jobs-toc="v2">23、<font id="JobsBaseUI">JobsBaseUI</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsBaseUI@Pods/JobsBaseUI.podspec`
 
@@ -3650,151 +2397,7 @@ Podspec：`JobsByPods/JobsBaseUI@Pods/JobsBaseUI.podspec`
   - [**lottie-ios**](https://github.com/airbnb/lottie-ios)
 
 
-### <span id="jobs-toc-heading-66" data-jobs-toc="v2">56、<font id="JobsBaseUI">JobsBaseUI</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBaseUI@Pods/JobsBaseUI.podspec`
-
-- **上游依赖**
-
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDebugPanel**](#JobsDebugPanel)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsGestureLock**](#JobsGestureLock)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsImageNumberView**](#JobsImageNumberView)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCComment**](#JobsOCComment)
-  - [**JobsOCExcel**](#JobsOCExcel)
-  - [**JobsOCNumberStepper**](#JobsOCNumberStepper)
-  - [**JobsOCOpen**](#JobsOCOpen)
-  - [**JobsOCSearcher**](#JobsOCSearcher)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**JobsTabBarCtrl**](#JobsTabBarCtrl)
-  - [**JobsUploadingProgressView**](#JobsUploadingProgressView)
-  - [**JobsWallet**](#JobsWallet)
-  - [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL)
-  - [**ZFPlayerExtra**](#ZFPlayerExtra)
-  - [**ZMJCellExtra**](#ZMJCellExtra)
-
-- **下游依赖**
-
-  - [**GKNavigationBar**](https://github.com/QuintGao/GKNavigationBar)
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsLoadingImage**](#JobsLoadingImage)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsRandomUtils**](#JobsRandomUtils)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**SZTextViewExtra**](#SZTextViewExtra)
-  - [**TABAnimated**](#TABAnimated)
-  - [**This**](#This)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**XYColorOC**](#XYColorOC)
-  - [**XZMRefresh**](https://github.com/xiezhongmin/XZMRefresh)
-  - [**lottie-ios**](https://github.com/airbnb/lottie-ios)
-
-
-### <span id="jobs-toc-heading-67" data-jobs-toc="v2">57、<font id="JobsBaseUI">JobsBaseUI</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBaseUI@Pods/JobsBaseUI.podspec`
-
-- **上游依赖**
-
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDebugPanel**](#JobsDebugPanel)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsGestureLock**](#JobsGestureLock)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsImageNumberView**](#JobsImageNumberView)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCComment**](#JobsOCComment)
-  - [**JobsOCExcel**](#JobsOCExcel)
-  - [**JobsOCNumberStepper**](#JobsOCNumberStepper)
-  - [**JobsOCOpen**](#JobsOCOpen)
-  - [**JobsOCSearcher**](#JobsOCSearcher)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**JobsTabBarCtrl**](#JobsTabBarCtrl)
-  - [**JobsUploadingProgressView**](#JobsUploadingProgressView)
-  - [**JobsWallet**](#JobsWallet)
-  - [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL)
-  - [**ZFPlayerExtra**](#ZFPlayerExtra)
-  - [**ZMJCellExtra**](#ZMJCellExtra)
-
-- **下游依赖**
-
-  - [**GKNavigationBar**](https://github.com/QuintGao/GKNavigationBar)
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsLoadingImage**](#JobsLoadingImage)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsRandomUtils**](#JobsRandomUtils)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**SZTextViewExtra**](#SZTextViewExtra)
-  - [**TABAnimated**](#TABAnimated)
-  - [**This**](#This)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**XYColorOC**](#XYColorOC)
-  - [**XZMRefresh**](https://github.com/xiezhongmin/XZMRefresh)
-  - [**lottie-ios**](https://github.com/airbnb/lottie-ios)
-
-
-### <span id="jobs-toc-heading-68" data-jobs-toc="v2">58、<font id="JobsBioKit">JobsBioKit</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBioKit@Pods/JobsBioKit.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-69" data-jobs-toc="v2">59、<font id="JobsBioKit">JobsBioKit</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-34" data-jobs-toc="v2">24、<font id="JobsBioKit">JobsBioKit</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsBioKit@Pods/JobsBioKit.podspec`
 
@@ -3804,51 +2407,7 @@ Podspec：`JobsByPods/JobsBioKit@Pods/JobsBioKit.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-70" data-jobs-toc="v2">60、<font id="JobsBioKit">JobsBioKit</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBioKit@Pods/JobsBioKit.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-71" data-jobs-toc="v2">61、<font id="JobsBitsMonitor">JobsBitsMonitor</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBitsMonitor@Pods/JobsBitsMonitor.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsNetWorkTools**](#JobsNetWorkTools)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**ZWPullMenuView**](#ZWPullMenuView)
-
-
-### <span id="jobs-toc-heading-72" data-jobs-toc="v2">62、<font id="JobsBitsMonitor">JobsBitsMonitor</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBitsMonitor@Pods/JobsBitsMonitor.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsNetWorkTools**](#JobsNetWorkTools)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**ZWPullMenuView**](#ZWPullMenuView)
-
-
-### <span id="jobs-toc-heading-73" data-jobs-toc="v2">63、<font id="JobsBitsMonitor">JobsBitsMonitor</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-35" data-jobs-toc="v2">25、<font id="JobsBitsMonitor">JobsBitsMonitor</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsBitsMonitor@Pods/JobsBitsMonitor.podspec`
 
@@ -3865,243 +2424,7 @@ Podspec：`JobsByPods/JobsBitsMonitor@Pods/JobsBitsMonitor.podspec`
   - [**ZWPullMenuView**](#ZWPullMenuView)
 
 
-### <span id="jobs-toc-heading-74" data-jobs-toc="v2">64、<font id="JobsBlock">JobsBlock</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBlock@Pods/JobsBlock.podspec`
-
-- **上游依赖**
-
-  - [**AFSecurityPolicyExtra**](#AFSecurityPolicyExtra)
-  - [**BRPickerViewExtra**](#BRPickerViewExtra)
-  - [**FDFullscreenPopGesture**](#FDFullscreenPopGesture)
-  - [**FMDatabaseExtra**](#FMDatabaseExtra)
-  - [**FSCalendar**](#FSCalendar)
-  - [**FSCalendarExtra**](#FSCalendarExtra)
-  - [**FileFolderHandleTool**](#FileFolderHandleTool)
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**HTMLDocumentExtra**](#HTMLDocumentExtra)
-  - [**HXPhotoManagerExtra**](#HXPhotoManagerExtra)
-  - [**HXPhotoViewExtra**](#HXPhotoViewExtra)
-  - [**IQKeyboardManagerExtra**](#IQKeyboardManagerExtra)
-  - [**JXCategoryViewExtra**](#JXCategoryViewExtra)
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBioKit**](#JobsBioKit)
-  - [**JobsBitsMonitor**](#JobsBitsMonitor)
-  - [**JobsBluetooth**](#JobsBluetooth)
-  - [**JobsCallBackBlockDSL**](#JobsCallBackBlockDSL)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsClockView**](#JobsClockView)
-  - [**JobsCountdownBtn**](#JobsCountdownBtn)
-  - [**JobsCryptography**](#JobsCryptography)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDebug**](#JobsDebug)
-  - [**JobsDebugPanel**](#JobsDebugPanel)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsFuseAnimation**](#JobsFuseAnimation)
-  - [**JobsGestureLock**](#JobsGestureLock)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsIconfont**](#JobsIconfont)
-  - [**JobsImageNumberView**](#JobsImageNumberView)
-  - [**JobsImageRotation**](#JobsImageRotation)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsLoadingImage**](#JobsLoadingImage)
-  - [**JobsLocker**](#JobsLocker)
-  - [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsMarqueeView**](#JobsMarqueeView)
-  - [**JobsMenuView**](#JobsMenuView)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsMonitorNetwoking**](#JobsMonitorNetwoking)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsNetWorkTools**](#JobsNetWorkTools)
-  - [**JobsOCAudioRecorder**](#JobsOCAudioRecorder)
-  - [**JobsOCCalendar**](#JobsOCCalendar)
-  - [**JobsOCComment**](#JobsOCComment)
-  - [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCDeviceGuard**](#JobsOCDeviceGuard)
-  - [**JobsOCExcel**](#JobsOCExcel)
-  - [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha)
-  - [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr)
-  - [**JobsOCMarkdown**](#JobsOCMarkdown)
-  - [**JobsOCNumberStepper**](#JobsOCNumberStepper)
-  - [**JobsOCOpen**](#JobsOCOpen)
-  - [**JobsOCPatch**](#JobsOCPatch)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRefresher**](#JobsOCRefresher)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsOCSearcher**](#JobsOCSearcher)
-  - [**JobsOCSkeletonView**](#JobsOCSkeletonView)
-  - [**JobsOCSnowflake**](#JobsOCSnowflake)
-  - [**JobsOCSplash**](#JobsOCSplash)
-  - [**JobsOCTimer**](#JobsOCTimer)
-  - [**JobsOCTimerMgr**](#JobsOCTimerMgr)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling)
-  - [**JobsOCVideoRecorder**](#JobsOCVideoRecorder)
-  - [**JobsOCWebSocket**](#JobsOCWebSocket)
-  - [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr)
-  - [**JobsProgressBar**](#JobsProgressBar)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsScreenCapture**](#JobsScreenCapture)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**JobsTabBarCtrl**](#JobsTabBarCtrl)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**JobsUploadingProgressView**](#JobsUploadingProgressView)
-  - [**JobsViewNavigator**](#JobsViewNavigator)
-  - [**JobsViewPush**](#JobsViewPush)
-  - [**JobsWallet**](#JobsWallet)
-  - [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra)
-  - [**MGSwipeTableCellExtra**](#MGSwipeTableCellExtra)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**ReachabilityExtra**](#ReachabilityExtra)
-  - [**SRWebSocketExtra**](#SRWebSocketExtra)
-  - [**SYSAlertControllerExtra**](#SYSAlertControllerExtra)
-  - [**SZTextViewExtra**](#SZTextViewExtra)
-  - [**TFPopup**](#TFPopup)
-  - [**TFPopupExtra**](#TFPopupExtra)
-  - [**TKPermissionKit**](#TKPermissionKit)
-  - [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**WMZCode**](#WMZCode)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-  - [**ZFPlayerExtra**](#ZFPlayerExtra)
-  - [**ZMJCellExtra**](#ZMJCellExtra)
-
-- **下游依赖**
-
-  - [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)
-
-
-### <span id="jobs-toc-heading-75" data-jobs-toc="v2">65、<font id="JobsBlock">JobsBlock</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBlock@Pods/JobsBlock.podspec`
-
-- **上游依赖**
-
-  - [**AFSecurityPolicyExtra**](#AFSecurityPolicyExtra)
-  - [**BRPickerViewExtra**](#BRPickerViewExtra)
-  - [**FDFullscreenPopGesture**](#FDFullscreenPopGesture)
-  - [**FMDatabaseExtra**](#FMDatabaseExtra)
-  - [**FSCalendar**](#FSCalendar)
-  - [**FSCalendarExtra**](#FSCalendarExtra)
-  - [**FileFolderHandleTool**](#FileFolderHandleTool)
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**HTMLDocumentExtra**](#HTMLDocumentExtra)
-  - [**HXPhotoManagerExtra**](#HXPhotoManagerExtra)
-  - [**HXPhotoViewExtra**](#HXPhotoViewExtra)
-  - [**IQKeyboardManagerExtra**](#IQKeyboardManagerExtra)
-  - [**JXCategoryViewExtra**](#JXCategoryViewExtra)
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBioKit**](#JobsBioKit)
-  - [**JobsBitsMonitor**](#JobsBitsMonitor)
-  - [**JobsBluetooth**](#JobsBluetooth)
-  - [**JobsCallBackBlockDSL**](#JobsCallBackBlockDSL)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsClockView**](#JobsClockView)
-  - [**JobsCountdownBtn**](#JobsCountdownBtn)
-  - [**JobsCryptography**](#JobsCryptography)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDebug**](#JobsDebug)
-  - [**JobsDebugPanel**](#JobsDebugPanel)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsFuseAnimation**](#JobsFuseAnimation)
-  - [**JobsGestureLock**](#JobsGestureLock)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsIconfont**](#JobsIconfont)
-  - [**JobsImageNumberView**](#JobsImageNumberView)
-  - [**JobsImageRotation**](#JobsImageRotation)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsLoadingImage**](#JobsLoadingImage)
-  - [**JobsLocker**](#JobsLocker)
-  - [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsMarqueeView**](#JobsMarqueeView)
-  - [**JobsMenuView**](#JobsMenuView)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsMonitorNetwoking**](#JobsMonitorNetwoking)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsNetWorkTools**](#JobsNetWorkTools)
-  - [**JobsOCAudioRecorder**](#JobsOCAudioRecorder)
-  - [**JobsOCCalendar**](#JobsOCCalendar)
-  - [**JobsOCComment**](#JobsOCComment)
-  - [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCDeviceGuard**](#JobsOCDeviceGuard)
-  - [**JobsOCExcel**](#JobsOCExcel)
-  - [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha)
-  - [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr)
-  - [**JobsOCMarkdown**](#JobsOCMarkdown)
-  - [**JobsOCNumberStepper**](#JobsOCNumberStepper)
-  - [**JobsOCOpen**](#JobsOCOpen)
-  - [**JobsOCPatch**](#JobsOCPatch)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRefresher**](#JobsOCRefresher)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsOCSearcher**](#JobsOCSearcher)
-  - [**JobsOCSkeletonView**](#JobsOCSkeletonView)
-  - [**JobsOCSnowflake**](#JobsOCSnowflake)
-  - [**JobsOCSplash**](#JobsOCSplash)
-  - [**JobsOCTimer**](#JobsOCTimer)
-  - [**JobsOCTimerMgr**](#JobsOCTimerMgr)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling)
-  - [**JobsOCVideoRecorder**](#JobsOCVideoRecorder)
-  - [**JobsOCWebSocket**](#JobsOCWebSocket)
-  - [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr)
-  - [**JobsProgressBar**](#JobsProgressBar)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsScreenCapture**](#JobsScreenCapture)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**JobsTabBarCtrl**](#JobsTabBarCtrl)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**JobsUploadingProgressView**](#JobsUploadingProgressView)
-  - [**JobsViewNavigator**](#JobsViewNavigator)
-  - [**JobsViewPush**](#JobsViewPush)
-  - [**JobsWallet**](#JobsWallet)
-  - [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra)
-  - [**MGSwipeTableCellExtra**](#MGSwipeTableCellExtra)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**ReachabilityExtra**](#ReachabilityExtra)
-  - [**SRWebSocketExtra**](#SRWebSocketExtra)
-  - [**SYSAlertControllerExtra**](#SYSAlertControllerExtra)
-  - [**SZTextViewExtra**](#SZTextViewExtra)
-  - [**TFPopup**](#TFPopup)
-  - [**TFPopupExtra**](#TFPopupExtra)
-  - [**TKPermissionKit**](#TKPermissionKit)
-  - [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**WMZCode**](#WMZCode)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-  - [**ZFPlayerExtra**](#ZFPlayerExtra)
-  - [**ZMJCellExtra**](#ZMJCellExtra)
-
-- **下游依赖**
-
-  - [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)
-
-
-### <span id="jobs-toc-heading-76" data-jobs-toc="v2">66、<font id="JobsBlock">JobsBlock</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-36" data-jobs-toc="v2">26、<font id="JobsBlock">JobsBlock</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsBlock@Pods/JobsBlock.podspec`
 
@@ -4219,7 +2542,7 @@ Podspec：`JobsByPods/JobsBlock@Pods/JobsBlock.podspec`
   - [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)
 
 
-### <span id="jobs-toc-heading-77" data-jobs-toc="v2">67、<font id="JobsBluetooth">JobsBluetooth</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-37" data-jobs-toc="v2">27、<font id="JobsBluetooth">JobsBluetooth</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsBluetooth@Pods/JobsBluetooth.podspec`
 
@@ -4229,55 +2552,7 @@ Podspec：`JobsByPods/JobsBluetooth@Pods/JobsBluetooth.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-78" data-jobs-toc="v2">68、<font id="JobsBluetooth">JobsBluetooth</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBluetooth@Pods/JobsBluetooth.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-79" data-jobs-toc="v2">69、<font id="JobsBluetooth">JobsBluetooth</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsBluetooth@Pods/JobsBluetooth.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-80" data-jobs-toc="v2">70、<font id="JobsByOCPods">JobsByOCPods</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsByOCPods@Pods/JobsByOCPods.podspec`
-
-- **上游依赖**
-
-  - [**FileFolderHandleTool**](#FileFolderHandleTool)
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsBitsMonitor**](#JobsBitsMonitor)
-  - [**JobsCountdownBtn**](#JobsCountdownBtn)
-  - [**JobsCryptography**](#JobsCryptography)
-  - [**JobsDebugPanel**](#JobsDebugPanel)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsImageNumberView**](#JobsImageNumberView)
-  - [**JobsMarqueeView**](#JobsMarqueeView)
-  - [**JobsMenuView**](#JobsMenuView)
-  - [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl)
-  - [**JobsOCSplash**](#JobsOCSplash)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsOCVideoRecorder**](#JobsOCVideoRecorder)
-  - [**JobsTabBarCtrl**](#JobsTabBarCtrl)
-  - [**JobsUploadingProgressView**](#JobsUploadingProgressView)
-  - [**TFPopupExtra**](#TFPopupExtra)
-  - [**TKPermissionKit**](#TKPermissionKit)
-  - [**WMZCode**](#WMZCode)
-  - [**ZWPullMenuView**](#ZWPullMenuView)
-
-
-### <span id="jobs-toc-heading-81" data-jobs-toc="v2">71、<font id="JobsByOCPods">JobsByOCPods</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-38" data-jobs-toc="v2">28、<font id="JobsByOCPods">JobsByOCPods</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsByOCPods@Pods/JobsByOCPods.podspec`
 
@@ -4305,55 +2580,7 @@ Podspec：`JobsByPods/JobsByOCPods@Pods/JobsByOCPods.podspec`
   - [**ZWPullMenuView**](#ZWPullMenuView)
 
 
-### <span id="jobs-toc-heading-82" data-jobs-toc="v2">72、<font id="JobsByOCPods">JobsByOCPods</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsByOCPods@Pods/JobsByOCPods.podspec`
-
-- **上游依赖**
-
-  - [**FileFolderHandleTool**](#FileFolderHandleTool)
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsBitsMonitor**](#JobsBitsMonitor)
-  - [**JobsCountdownBtn**](#JobsCountdownBtn)
-  - [**JobsCryptography**](#JobsCryptography)
-  - [**JobsDebugPanel**](#JobsDebugPanel)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsImageNumberView**](#JobsImageNumberView)
-  - [**JobsMarqueeView**](#JobsMarqueeView)
-  - [**JobsMenuView**](#JobsMenuView)
-  - [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl)
-  - [**JobsOCSplash**](#JobsOCSplash)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsOCVideoRecorder**](#JobsOCVideoRecorder)
-  - [**JobsTabBarCtrl**](#JobsTabBarCtrl)
-  - [**JobsUploadingProgressView**](#JobsUploadingProgressView)
-  - [**TFPopupExtra**](#TFPopupExtra)
-  - [**TKPermissionKit**](#TKPermissionKit)
-  - [**WMZCode**](#WMZCode)
-  - [**ZWPullMenuView**](#ZWPullMenuView)
-
-
-### <span id="jobs-toc-heading-83" data-jobs-toc="v2">73、<font id="JobsCallBackBlockDSL">JobsCallBackBlockDSL</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCallBackBlockDSL@Pods/JobsCallBackBlockDSL.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-84" data-jobs-toc="v2">74、<font id="JobsCallBackBlockDSL">JobsCallBackBlockDSL</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCallBackBlockDSL@Pods/JobsCallBackBlockDSL.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-85" data-jobs-toc="v2">75、<font id="JobsCallBackBlockDSL">JobsCallBackBlockDSL</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-39" data-jobs-toc="v2">29、<font id="JobsCallBackBlockDSL">JobsCallBackBlockDSL</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsCallBackBlockDSL@Pods/JobsCallBackBlockDSL.podspec`
 
@@ -4363,61 +2590,7 @@ Podspec：`JobsByPods/JobsCallBackBlockDSL@Pods/JobsCallBackBlockDSL.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-86" data-jobs-toc="v2">76、<font id="JobsClass">JobsClass</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsClass@Pods/JobsClass.podspec`
-
-- **上游依赖**
-
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**WHToastExtra**](#WHToastExtra)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-
-
-### <span id="jobs-toc-heading-87" data-jobs-toc="v2">77、<font id="JobsClass">JobsClass</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsClass@Pods/JobsClass.podspec`
-
-- **上游依赖**
-
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**WHToastExtra**](#WHToastExtra)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-
-
-### <span id="jobs-toc-heading-88" data-jobs-toc="v2">78、<font id="JobsClass">JobsClass</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-40" data-jobs-toc="v2">30、<font id="JobsClass">JobsClass</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsClass@Pods/JobsClass.podspec`
 
@@ -4444,21 +2617,7 @@ Podspec：`JobsByPods/JobsClass@Pods/JobsClass.podspec`
   - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
 
 
-### <span id="jobs-toc-heading-89" data-jobs-toc="v2">79、<font id="JobsClockView">JobsClockView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsClockView@Pods/JobsClockView.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCTimer**](#JobsOCTimer)
-
-
-### <span id="jobs-toc-heading-90" data-jobs-toc="v2">80、<font id="JobsClockView">JobsClockView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-41" data-jobs-toc="v2">31、<font id="JobsClockView">JobsClockView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsClockView@Pods/JobsClockView.podspec`
 
@@ -4472,21 +2631,7 @@ Podspec：`JobsByPods/JobsClockView@Pods/JobsClockView.podspec`
   - [**JobsOCTimer**](#JobsOCTimer)
 
 
-### <span id="jobs-toc-heading-91" data-jobs-toc="v2">81、<font id="JobsClockView">JobsClockView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsClockView@Pods/JobsClockView.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCTimer**](#JobsOCTimer)
-
-
-### <span id="jobs-toc-heading-92" data-jobs-toc="v2">82、<font id="JobsCountdownBtn">JobsCountdownBtn</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-42" data-jobs-toc="v2">32、<font id="JobsCountdownBtn">JobsCountdownBtn</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsCountdownBtn@Pods/JobsCountdownBtn.podspec`
 
@@ -4504,75 +2649,7 @@ Podspec：`JobsByPods/JobsCountdownBtn@Pods/JobsCountdownBtn.podspec`
   - [**JobsOCTimer**](#JobsOCTimer)
 
 
-### <span id="jobs-toc-heading-93" data-jobs-toc="v2">83、<font id="JobsCountdownBtn">JobsCountdownBtn</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCountdownBtn@Pods/JobsCountdownBtn.podspec`
-
-- **上游依赖**
-
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCTimer**](#JobsOCTimer)
-
-
-### <span id="jobs-toc-heading-94" data-jobs-toc="v2">84、<font id="JobsCountdownBtn">JobsCountdownBtn</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCountdownBtn@Pods/JobsCountdownBtn.podspec`
-
-- **上游依赖**
-
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCTimer**](#JobsOCTimer)
-
-
-### <span id="jobs-toc-heading-95" data-jobs-toc="v2">85、<font id="JobsCryptography">JobsCryptography</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCryptography@Pods/JobsCryptography.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-96" data-jobs-toc="v2">86、<font id="JobsCryptography">JobsCryptography</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCryptography@Pods/JobsCryptography.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-97" data-jobs-toc="v2">87、<font id="JobsCryptography">JobsCryptography</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-43" data-jobs-toc="v2">33、<font id="JobsCryptography">JobsCryptography</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsCryptography@Pods/JobsCryptography.podspec`
 
@@ -4588,7 +2665,7 @@ Podspec：`JobsByPods/JobsCryptography@Pods/JobsCryptography.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-98" data-jobs-toc="v2">88、<font id="JobsCustomView">JobsCustomView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-44" data-jobs-toc="v2">34、<font id="JobsCustomView">JobsCustomView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsCustomView@Pods/JobsCustomView.podspec`
 
@@ -4625,99 +2702,7 @@ Podspec：`JobsByPods/JobsCustomView@Pods/JobsCustomView.podspec`
   - [**YTKNetworkExtra**](#YTKNetworkExtra)
 
 
-### <span id="jobs-toc-heading-99" data-jobs-toc="v2">89、<font id="JobsCustomView">JobsCustomView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCustomView@Pods/JobsCustomView.podspec`
-
-- **上游依赖**
-
-  - [**TFPopupExtra**](#TFPopupExtra)
-
-- **下游依赖**
-
-  - [**BRPickerView**](#BRPickerView)
-  - [**BRPickerViewExtra**](#BRPickerViewExtra)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**Reachability**](https://github.com/tonymillion/Reachability)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**TABAnimated**](#TABAnimated)
-  - [**TXFileOperation**](https://github.com/xtzPioneer/TXFileOperation)
-  - [**This**](#This)
-  - [**XYColorOC**](#XYColorOC)
-  - [**XZMRefresh**](https://github.com/xiezhongmin/XZMRefresh)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-
-
-### <span id="jobs-toc-heading-100" data-jobs-toc="v2">90、<font id="JobsCustomView">JobsCustomView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsCustomView@Pods/JobsCustomView.podspec`
-
-- **上游依赖**
-
-  - [**TFPopupExtra**](#TFPopupExtra)
-
-- **下游依赖**
-
-  - [**BRPickerView**](#BRPickerView)
-  - [**BRPickerViewExtra**](#BRPickerViewExtra)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**Reachability**](https://github.com/tonymillion/Reachability)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**TABAnimated**](#TABAnimated)
-  - [**TXFileOperation**](https://github.com/xtzPioneer/TXFileOperation)
-  - [**This**](#This)
-  - [**XYColorOC**](#XYColorOC)
-  - [**XZMRefresh**](https://github.com/xiezhongmin/XZMRefresh)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-
-
-### <span id="jobs-toc-heading-101" data-jobs-toc="v2">91、<font id="JobsDebug">JobsDebug</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDebug@Pods/JobsDebug.podspec`
-
-- **上游依赖**
-
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsStringUtils**](#JobsStringUtils)
-
-
-### <span id="jobs-toc-heading-102" data-jobs-toc="v2">92、<font id="JobsDebug">JobsDebug</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-45" data-jobs-toc="v2">35、<font id="JobsDebug">JobsDebug</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsDebug@Pods/JobsDebug.podspec`
 
@@ -4735,41 +2720,7 @@ Podspec：`JobsByPods/JobsDebug@Pods/JobsDebug.podspec`
   - [**JobsStringUtils**](#JobsStringUtils)
 
 
-### <span id="jobs-toc-heading-103" data-jobs-toc="v2">93、<font id="JobsDebug">JobsDebug</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDebug@Pods/JobsDebug.podspec`
-
-- **上游依赖**
-
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsStringUtils**](#JobsStringUtils)
-
-
-### <span id="jobs-toc-heading-104" data-jobs-toc="v2">94、<font id="JobsDebugPanel">JobsDebugPanel</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDebugPanel@Pods/JobsDebugPanel.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**XYColorOC**](#XYColorOC)
-
-
-### <span id="jobs-toc-heading-105" data-jobs-toc="v2">95、<font id="JobsDebugPanel">JobsDebugPanel</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-46" data-jobs-toc="v2">36、<font id="JobsDebugPanel">JobsDebugPanel</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsDebugPanel@Pods/JobsDebugPanel.podspec`
 
@@ -4785,23 +2736,7 @@ Podspec：`JobsByPods/JobsDebugPanel@Pods/JobsDebugPanel.podspec`
   - [**XYColorOC**](#XYColorOC)
 
 
-### <span id="jobs-toc-heading-106" data-jobs-toc="v2">96、<font id="JobsDebugPanel">JobsDebugPanel</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDebugPanel@Pods/JobsDebugPanel.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**XYColorOC**](#XYColorOC)
-
-
-### <span id="jobs-toc-heading-107" data-jobs-toc="v2">97、<font id="JobsDeviceInfo">JobsDeviceInfo</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-47" data-jobs-toc="v2">37、<font id="JobsDeviceInfo">JobsDeviceInfo</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsDeviceInfo@Pods/JobsDeviceInfo.podspec`
 
@@ -4839,83 +2774,7 @@ Podspec：`JobsByPods/JobsDeviceInfo@Pods/JobsDeviceInfo.podspec`
   - [**YTKNetwork**](https://github.com/yuantiku/YTKNetwork)
 
 
-### <span id="jobs-toc-heading-108" data-jobs-toc="v2">98、<font id="JobsDeviceInfo">JobsDeviceInfo</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDeviceInfo@Pods/JobsDeviceInfo.podspec`
-
-- **上游依赖**
-
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-
-- **下游依赖**
-
-  - [**AFNetworking**](https://github.com/AFNetworking/AFNetworking)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**TXFileOperation**](https://github.com/xtzPioneer/TXFileOperation)
-  - [**YTKNetwork**](https://github.com/yuantiku/YTKNetwork)
-
-
-### <span id="jobs-toc-heading-109" data-jobs-toc="v2">99、<font id="JobsDeviceInfo">JobsDeviceInfo</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDeviceInfo@Pods/JobsDeviceInfo.podspec`
-
-- **上游依赖**
-
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-
-- **下游依赖**
-
-  - [**AFNetworking**](https://github.com/AFNetworking/AFNetworking)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**TXFileOperation**](https://github.com/xtzPioneer/TXFileOperation)
-  - [**YTKNetwork**](https://github.com/yuantiku/YTKNetwork)
-
-
-### <span id="jobs-toc-heading-110" data-jobs-toc="v2">100、<font id="JobsDropDownListView">JobsDropDownListView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-48" data-jobs-toc="v2">38、<font id="JobsDropDownListView">JobsDropDownListView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsDropDownListView@Pods/JobsDropDownListView.podspec`
 
@@ -4935,71 +2794,7 @@ Podspec：`JobsByPods/JobsDropDownListView@Pods/JobsDropDownListView.podspec`
   - [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh)
 
 
-### <span id="jobs-toc-heading-111" data-jobs-toc="v2">101、<font id="JobsDropDownListView">JobsDropDownListView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDropDownListView@Pods/JobsDropDownListView.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh)
-
-
-### <span id="jobs-toc-heading-112" data-jobs-toc="v2">102、<font id="JobsDropDownListView">JobsDropDownListView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsDropDownListView@Pods/JobsDropDownListView.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh)
-
-
-### <span id="jobs-toc-heading-113" data-jobs-toc="v2">103、<font id="JobsFiltrationView">JobsFiltrationView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsFiltrationView@Pods/JobsFiltrationView.podspec`
-
-- **上游依赖**
-
-  - [**TFPopupExtra**](#TFPopupExtra)
-
-- **下游依赖**
-
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**XYColorOC**](#XYColorOC)
-
-
-### <span id="jobs-toc-heading-114" data-jobs-toc="v2">104、<font id="JobsFiltrationView">JobsFiltrationView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-49" data-jobs-toc="v2">39、<font id="JobsFiltrationView">JobsFiltrationView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsFiltrationView@Pods/JobsFiltrationView.podspec`
 
@@ -5023,51 +2818,7 @@ Podspec：`JobsByPods/JobsFiltrationView@Pods/JobsFiltrationView.podspec`
   - [**XYColorOC**](#XYColorOC)
 
 
-### <span id="jobs-toc-heading-115" data-jobs-toc="v2">105、<font id="JobsFiltrationView">JobsFiltrationView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsFiltrationView@Pods/JobsFiltrationView.podspec`
-
-- **上游依赖**
-
-  - [**TFPopupExtra**](#TFPopupExtra)
-
-- **下游依赖**
-
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**XYColorOC**](#XYColorOC)
-
-
-### <span id="jobs-toc-heading-116" data-jobs-toc="v2">106、<font id="JobsFuseAnimation">JobsFuseAnimation</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.podspec`
-
-- **上游依赖**
-
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsOCRefresher**](#JobsOCRefresher)
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCTimer**](#JobsOCTimer)
-  - [**lottie-ios**](https://github.com/airbnb/lottie-ios)
-
-
-### <span id="jobs-toc-heading-117" data-jobs-toc="v2">107、<font id="JobsFuseAnimation">JobsFuseAnimation</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-50" data-jobs-toc="v2">40、<font id="JobsFuseAnimation">JobsFuseAnimation</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.podspec`
 
@@ -5087,53 +2838,7 @@ Podspec：`JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.podspec`
   - [**lottie-ios**](https://github.com/airbnb/lottie-ios)
 
 
-### <span id="jobs-toc-heading-118" data-jobs-toc="v2">108、<font id="JobsFuseAnimation">JobsFuseAnimation</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsFuseAnimation@Pods/JobsFuseAnimation.podspec`
-
-- **上游依赖**
-
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsOCRefresher**](#JobsOCRefresher)
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCTimer**](#JobsOCTimer)
-  - [**lottie-ios**](https://github.com/airbnb/lottie-ios)
-
-
-### <span id="jobs-toc-heading-119" data-jobs-toc="v2">109、<font id="JobsGestureLock">JobsGestureLock</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsGestureLock@Pods/JobsGestureLock.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-120" data-jobs-toc="v2">110、<font id="JobsGestureLock">JobsGestureLock</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsGestureLock@Pods/JobsGestureLock.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-121" data-jobs-toc="v2">111、<font id="JobsGestureLock">JobsGestureLock</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-51" data-jobs-toc="v2">41、<font id="JobsGestureLock">JobsGestureLock</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsGestureLock@Pods/JobsGestureLock.podspec`
 
@@ -5146,17 +2851,7 @@ Podspec：`JobsByPods/JobsGestureLock@Pods/JobsGestureLock.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-122" data-jobs-toc="v2">112、<font id="JobsGetWindow">JobsGetWindow</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsGetWindow@Pods/JobsGetWindow.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCOpen**](#JobsOCOpen)
-
-
-### <span id="jobs-toc-heading-123" data-jobs-toc="v2">113、<font id="JobsGetWindow">JobsGetWindow</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-52" data-jobs-toc="v2">42、<font id="JobsGetWindow">JobsGetWindow</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsGetWindow@Pods/JobsGetWindow.podspec`
 
@@ -5166,61 +2861,7 @@ Podspec：`JobsByPods/JobsGetWindow@Pods/JobsGetWindow.podspec`
   - [**JobsOCOpen**](#JobsOCOpen)
 
 
-### <span id="jobs-toc-heading-124" data-jobs-toc="v2">114、<font id="JobsGetWindow">JobsGetWindow</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsGetWindow@Pods/JobsGetWindow.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCOpen**](#JobsOCOpen)
-
-
-### <span id="jobs-toc-heading-125" data-jobs-toc="v2">115、<font id="JobsHotLabel">JobsHotLabel</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsHotLabel@Pods/JobsHotLabel.podspec`
-
-- **上游依赖**
-
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-
-
-### <span id="jobs-toc-heading-126" data-jobs-toc="v2">116、<font id="JobsHotLabel">JobsHotLabel</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsHotLabel@Pods/JobsHotLabel.podspec`
-
-- **上游依赖**
-
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-
-
-### <span id="jobs-toc-heading-127" data-jobs-toc="v2">117、<font id="JobsHotLabel">JobsHotLabel</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-53" data-jobs-toc="v2">43、<font id="JobsHotLabel">JobsHotLabel</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsHotLabel@Pods/JobsHotLabel.podspec`
 
@@ -5242,29 +2883,7 @@ Podspec：`JobsByPods/JobsHotLabel@Pods/JobsHotLabel.podspec`
   - [**JobsOCProtocols**](#JobsOCProtocols)
 
 
-### <span id="jobs-toc-heading-128" data-jobs-toc="v2">118、<font id="JobsIconfont">JobsIconfont</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsIconfont@Pods/JobsIconfont.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)
-
-
-### <span id="jobs-toc-heading-129" data-jobs-toc="v2">119、<font id="JobsIconfont">JobsIconfont</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsIconfont@Pods/JobsIconfont.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)
-
-
-### <span id="jobs-toc-heading-130" data-jobs-toc="v2">120、<font id="JobsIconfont">JobsIconfont</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-54" data-jobs-toc="v2">44、<font id="JobsIconfont">JobsIconfont</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsIconfont@Pods/JobsIconfont.podspec`
 
@@ -5275,22 +2894,7 @@ Podspec：`JobsByPods/JobsIconfont@Pods/JobsIconfont.podspec`
   - [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)
 
 
-### <span id="jobs-toc-heading-131" data-jobs-toc="v2">121、<font id="JobsImageNumberView">JobsImageNumberView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsImageNumberView@Pods/JobsImageNumberView.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-
-
-### <span id="jobs-toc-heading-132" data-jobs-toc="v2">122、<font id="JobsImageNumberView">JobsImageNumberView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-55" data-jobs-toc="v2">45、<font id="JobsImageNumberView">JobsImageNumberView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsImageNumberView@Pods/JobsImageNumberView.podspec`
 
@@ -5305,34 +2909,7 @@ Podspec：`JobsByPods/JobsImageNumberView@Pods/JobsImageNumberView.podspec`
   - [**JobsOCProtocols**](#JobsOCProtocols)
 
 
-### <span id="jobs-toc-heading-133" data-jobs-toc="v2">123、<font id="JobsImageNumberView">JobsImageNumberView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsImageNumberView@Pods/JobsImageNumberView.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-
-
-### <span id="jobs-toc-heading-134" data-jobs-toc="v2">124、<font id="JobsImageRotation">JobsImageRotation</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsImageRotation@Pods/JobsImageRotation.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCTimer**](#JobsOCTimer)
-
-
-### <span id="jobs-toc-heading-135" data-jobs-toc="v2">125、<font id="JobsImageRotation">JobsImageRotation</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-56" data-jobs-toc="v2">46、<font id="JobsImageRotation">JobsImageRotation</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsImageRotation@Pods/JobsImageRotation.podspec`
 
@@ -5344,19 +2921,7 @@ Podspec：`JobsByPods/JobsImageRotation@Pods/JobsImageRotation.podspec`
   - [**JobsOCTimer**](#JobsOCTimer)
 
 
-### <span id="jobs-toc-heading-136" data-jobs-toc="v2">126、<font id="JobsImageRotation">JobsImageRotation</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsImageRotation@Pods/JobsImageRotation.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCTimer**](#JobsOCTimer)
-
-
-### <span id="jobs-toc-heading-137" data-jobs-toc="v2">127、<font id="JobsLanMgr">JobsLanMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-57" data-jobs-toc="v2">47、<font id="JobsLanMgr">JobsLanMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsLanMgr@Pods/JobsLanMgr.podspec`
 
@@ -5383,6 +2948,7 @@ Podspec：`JobsByPods/JobsLanMgr@Pods/JobsLanMgr.podspec`
   - [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl)
   - [**JobsOCRefresher**](#JobsOCRefresher)
   - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
+  - [**JobsOCSearcher**](#JobsOCSearcher)
   - [**JobsOCTimer**](#JobsOCTimer)
   - [**JobsOCTools**](#JobsOCTools)
   - [**JobsRichTextUtils**](#JobsRichTextUtils)
@@ -5402,99 +2968,7 @@ Podspec：`JobsByPods/JobsLanMgr@Pods/JobsLanMgr.podspec`
   - [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)
 
 
-### <span id="jobs-toc-heading-138" data-jobs-toc="v2">128、<font id="JobsLanMgr">JobsLanMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLanMgr@Pods/JobsLanMgr.podspec`
-
-- **上游依赖**
-
-  - [**BRPickerViewExtra**](#BRPickerViewExtra)
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBitsMonitor**](#JobsBitsMonitor)
-  - [**JobsCountdownBtn**](#JobsCountdownBtn)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDebug**](#JobsDebug)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl)
-  - [**JobsOCRefresher**](#JobsOCRefresher)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsOCTimer**](#JobsOCTimer)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**JobsUploadingProgressView**](#JobsUploadingProgressView)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**SYSAlertControllerExtra**](#SYSAlertControllerExtra)
-  - [**TKPermissionKit**](#TKPermissionKit)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)
-
-
-### <span id="jobs-toc-heading-139" data-jobs-toc="v2">129、<font id="JobsLanMgr">JobsLanMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLanMgr@Pods/JobsLanMgr.podspec`
-
-- **上游依赖**
-
-  - [**BRPickerViewExtra**](#BRPickerViewExtra)
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBitsMonitor**](#JobsBitsMonitor)
-  - [**JobsCountdownBtn**](#JobsCountdownBtn)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDebug**](#JobsDebug)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl)
-  - [**JobsOCRefresher**](#JobsOCRefresher)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsOCTimer**](#JobsOCTimer)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**JobsUploadingProgressView**](#JobsUploadingProgressView)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**SYSAlertControllerExtra**](#SYSAlertControllerExtra)
-  - [**TKPermissionKit**](#TKPermissionKit)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)
-
-
-### <span id="jobs-toc-heading-140" data-jobs-toc="v2">130、<font id="JobsLinkageMenuView">JobsLinkageMenuView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-58" data-jobs-toc="v2">48、<font id="JobsLinkageMenuView">JobsLinkageMenuView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsLinkageMenuView@Pods/JobsLinkageMenuView.podspec`
 
@@ -5531,81 +3005,7 @@ Podspec：`JobsByPods/JobsLinkageMenuView@Pods/JobsLinkageMenuView.podspec`
   - [**YTKNetworkExtra**](#YTKNetworkExtra)
 
 
-### <span id="jobs-toc-heading-141" data-jobs-toc="v2">131、<font id="JobsLinkageMenuView">JobsLinkageMenuView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLinkageMenuView@Pods/JobsLinkageMenuView.podspec`
-
-- **上游依赖**
-
-  - [**JobsMenuView**](#JobsMenuView)
-
-- **下游依赖**
-
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**TABAnimated**](#TABAnimated)
-  - [**TXFileOperation**](https://github.com/xtzPioneer/TXFileOperation)
-  - [**XYColorOC**](#XYColorOC)
-  - [**XZMRefresh**](https://github.com/xiezhongmin/XZMRefresh)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-
-
-### <span id="jobs-toc-heading-142" data-jobs-toc="v2">132、<font id="JobsLinkageMenuView">JobsLinkageMenuView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLinkageMenuView@Pods/JobsLinkageMenuView.podspec`
-
-- **上游依赖**
-
-  - [**JobsMenuView**](#JobsMenuView)
-
-- **下游依赖**
-
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**TABAnimated**](#TABAnimated)
-  - [**TXFileOperation**](https://github.com/xtzPioneer/TXFileOperation)
-  - [**XYColorOC**](#XYColorOC)
-  - [**XZMRefresh**](https://github.com/xiezhongmin/XZMRefresh)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-
-
-### <span id="jobs-toc-heading-143" data-jobs-toc="v2">133、<font id="JobsLoadingImage">JobsLoadingImage</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-59" data-jobs-toc="v2">49、<font id="JobsLoadingImage">JobsLoadingImage</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsLoadingImage@Pods/JobsLoadingImage.podspec`
 
@@ -5623,35 +3023,7 @@ Podspec：`JobsByPods/JobsLoadingImage@Pods/JobsLoadingImage.podspec`
   - [**JobsBlock**](#JobsBlock)
 
 
-### <span id="jobs-toc-heading-144" data-jobs-toc="v2">134、<font id="JobsLoadingImage">JobsLoadingImage</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLoadingImage@Pods/JobsLoadingImage.podspec`
-
-- **上游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-
-
-### <span id="jobs-toc-heading-145" data-jobs-toc="v2">135、<font id="JobsLoadingImage">JobsLoadingImage</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLoadingImage@Pods/JobsLoadingImage.podspec`
-
-- **上游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-
-
-### <span id="jobs-toc-heading-146" data-jobs-toc="v2">136、<font id="JobsLocker">JobsLocker</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-60" data-jobs-toc="v2">50、<font id="JobsLocker">JobsLocker</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsLocker@Pods/JobsLocker.podspec`
 
@@ -5661,40 +3033,7 @@ Podspec：`JobsByPods/JobsLocker@Pods/JobsLocker.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-147" data-jobs-toc="v2">137、<font id="JobsLocker">JobsLocker</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLocker@Pods/JobsLocker.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-148" data-jobs-toc="v2">138、<font id="JobsLocker">JobsLocker</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLocker@Pods/JobsLocker.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-149" data-jobs-toc="v2">139、<font id="JobsLuckyEnvelopeRain">JobsLuckyEnvelopeRain</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLuckyEnvelopeRain@Pods/JobsLuckyEnvelopeRain.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCTimer**](#JobsOCTimer)
-
-
-### <span id="jobs-toc-heading-150" data-jobs-toc="v2">140、<font id="JobsLuckyEnvelopeRain">JobsLuckyEnvelopeRain</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-61" data-jobs-toc="v2">51、<font id="JobsLuckyEnvelopeRain">JobsLuckyEnvelopeRain</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsLuckyEnvelopeRain@Pods/JobsLuckyEnvelopeRain.podspec`
 
@@ -5707,87 +3046,7 @@ Podspec：`JobsByPods/JobsLuckyEnvelopeRain@Pods/JobsLuckyEnvelopeRain.podspec`
   - [**JobsOCTimer**](#JobsOCTimer)
 
 
-### <span id="jobs-toc-heading-151" data-jobs-toc="v2">141、<font id="JobsLuckyEnvelopeRain">JobsLuckyEnvelopeRain</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsLuckyEnvelopeRain@Pods/JobsLuckyEnvelopeRain.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCTimer**](#JobsOCTimer)
-
-
-### <span id="jobs-toc-heading-152" data-jobs-toc="v2">142、<font id="JobsMakes">JobsMakes</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMakes@Pods/JobsMakes.podspec`
-
-- **上游依赖**
-
-  - [**BRPickerViewExtra**](#BRPickerViewExtra)
-  - [**FSCalendar**](#FSCalendar)
-  - [**FileFolderHandleTool**](#FileFolderHandleTool)
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JXCategoryViewExtra**](#JXCategoryViewExtra)
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsClockView**](#JobsClockView)
-  - [**JobsCryptography**](#JobsCryptography)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDebug**](#JobsDebug)
-  - [**JobsDebugPanel**](#JobsDebugPanel)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsFuseAnimation**](#JobsFuseAnimation)
-  - [**JobsGestureLock**](#JobsGestureLock)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsImageNumberView**](#JobsImageNumberView)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsMenuView**](#JobsMenuView)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCCalendar**](#JobsOCCalendar)
-  - [**JobsOCComment**](#JobsOCComment)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCExcel**](#JobsOCExcel)
-  - [**JobsOCMarkdown**](#JobsOCMarkdown)
-  - [**JobsOCNumberStepper**](#JobsOCNumberStepper)
-  - [**JobsOCRefresher**](#JobsOCRefresher)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsOCSearcher**](#JobsOCSearcher)
-  - [**JobsOCSplash**](#JobsOCSplash)
-  - [**JobsOCTimer**](#JobsOCTimer)
-  - [**JobsOCTimerMgr**](#JobsOCTimerMgr)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsOCVideoRecorder**](#JobsOCVideoRecorder)
-  - [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr)
-  - [**JobsProgressBar**](#JobsProgressBar)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsScreenCapture**](#JobsScreenCapture)
-  - [**JobsTabBarCtrl**](#JobsTabBarCtrl)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**JobsUploadingProgressView**](#JobsUploadingProgressView)
-  - [**JobsViewNavigator**](#JobsViewNavigator)
-  - [**JobsWallet**](#JobsWallet)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**WMZCode**](#WMZCode)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-  - [**ZMJCellExtra**](#ZMJCellExtra)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-153" data-jobs-toc="v2">143、<font id="JobsMakes">JobsMakes</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-62" data-jobs-toc="v2">52、<font id="JobsMakes">JobsMakes</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsMakes@Pods/JobsMakes.podspec`
 
@@ -5854,100 +3113,7 @@ Podspec：`JobsByPods/JobsMakes@Pods/JobsMakes.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-154" data-jobs-toc="v2">144、<font id="JobsMakes">JobsMakes</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMakes@Pods/JobsMakes.podspec`
-
-- **上游依赖**
-
-  - [**BRPickerViewExtra**](#BRPickerViewExtra)
-  - [**FSCalendar**](#FSCalendar)
-  - [**FileFolderHandleTool**](#FileFolderHandleTool)
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JXCategoryViewExtra**](#JXCategoryViewExtra)
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsClockView**](#JobsClockView)
-  - [**JobsCryptography**](#JobsCryptography)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDebug**](#JobsDebug)
-  - [**JobsDebugPanel**](#JobsDebugPanel)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsFuseAnimation**](#JobsFuseAnimation)
-  - [**JobsGestureLock**](#JobsGestureLock)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsImageNumberView**](#JobsImageNumberView)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsMenuView**](#JobsMenuView)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCCalendar**](#JobsOCCalendar)
-  - [**JobsOCComment**](#JobsOCComment)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCExcel**](#JobsOCExcel)
-  - [**JobsOCMarkdown**](#JobsOCMarkdown)
-  - [**JobsOCNumberStepper**](#JobsOCNumberStepper)
-  - [**JobsOCRefresher**](#JobsOCRefresher)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsOCSearcher**](#JobsOCSearcher)
-  - [**JobsOCSplash**](#JobsOCSplash)
-  - [**JobsOCTimer**](#JobsOCTimer)
-  - [**JobsOCTimerMgr**](#JobsOCTimerMgr)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsOCVideoRecorder**](#JobsOCVideoRecorder)
-  - [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr)
-  - [**JobsProgressBar**](#JobsProgressBar)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsScreenCapture**](#JobsScreenCapture)
-  - [**JobsTabBarCtrl**](#JobsTabBarCtrl)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**JobsUploadingProgressView**](#JobsUploadingProgressView)
-  - [**JobsViewNavigator**](#JobsViewNavigator)
-  - [**JobsWallet**](#JobsWallet)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**WMZCode**](#WMZCode)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-  - [**ZMJCellExtra**](#ZMJCellExtra)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-155" data-jobs-toc="v2">145、<font id="JobsMarqueeView">JobsMarqueeView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMarqueeView@Pods/JobsMarqueeView.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCTimerMgr**](#JobsOCTimerMgr)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-
-
-### <span id="jobs-toc-heading-156" data-jobs-toc="v2">146、<font id="JobsMarqueeView">JobsMarqueeView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMarqueeView@Pods/JobsMarqueeView.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCTimerMgr**](#JobsOCTimerMgr)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-
-
-### <span id="jobs-toc-heading-157" data-jobs-toc="v2">147、<font id="JobsMarqueeView">JobsMarqueeView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-63" data-jobs-toc="v2">53、<font id="JobsMarqueeView">JobsMarqueeView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsMarqueeView@Pods/JobsMarqueeView.podspec`
 
@@ -5960,35 +3126,7 @@ Podspec：`JobsByPods/JobsMarqueeView@Pods/JobsMarqueeView.podspec`
   - [**Masonry**](https://github.com/SnapKit/Masonry)
 
 
-### <span id="jobs-toc-heading-158" data-jobs-toc="v2">148、<font id="JobsMenuView">JobsMenuView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMenuView@Pods/JobsMenuView.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-159" data-jobs-toc="v2">149、<font id="JobsMenuView">JobsMenuView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMenuView@Pods/JobsMenuView.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-160" data-jobs-toc="v2">150、<font id="JobsMenuView">JobsMenuView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-64" data-jobs-toc="v2">54、<font id="JobsMenuView">JobsMenuView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsMenuView@Pods/JobsMenuView.podspec`
 
@@ -6002,73 +3140,7 @@ Podspec：`JobsByPods/JobsMenuView@Pods/JobsMenuView.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-161" data-jobs-toc="v2">151、<font id="JobsModel">JobsModel</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsModel@Pods/JobsModel.podspec`
-
-- **上游依赖**
-
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**JobsWallet**](#JobsWallet)
-
-- **下游依赖**
-
-  - [**GTCaptcha4**](#GTCaptcha4)
-  - [**HXPhotoPickerObjC**](https://github.com/SilenceLove/HXPhotoPickerObjC)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsLoadingImage**](#JobsLoadingImage)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)
-  - [**SPAlertController**](https://github.com/SPStore/SPAlertController)
-  - [**XYColorOC**](#XYColorOC)
-
-
-### <span id="jobs-toc-heading-162" data-jobs-toc="v2">152、<font id="JobsModel">JobsModel</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsModel@Pods/JobsModel.podspec`
-
-- **上游依赖**
-
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**JobsWallet**](#JobsWallet)
-
-- **下游依赖**
-
-  - [**GTCaptcha4**](#GTCaptcha4)
-  - [**HXPhotoPickerObjC**](https://github.com/SilenceLove/HXPhotoPickerObjC)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsLoadingImage**](#JobsLoadingImage)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)
-  - [**SPAlertController**](https://github.com/SPStore/SPAlertController)
-  - [**XYColorOC**](#XYColorOC)
-
-
-### <span id="jobs-toc-heading-163" data-jobs-toc="v2">153、<font id="JobsModel">JobsModel</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-65" data-jobs-toc="v2">55、<font id="JobsModel">JobsModel</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsModel@Pods/JobsModel.podspec`
 
@@ -6101,53 +3173,7 @@ Podspec：`JobsByPods/JobsModel@Pods/JobsModel.podspec`
   - [**XYColorOC**](#XYColorOC)
 
 
-### <span id="jobs-toc-heading-164" data-jobs-toc="v2">154、<font id="JobsModelDSL">JobsModelDSL</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsModelDSL@Pods/JobsModelDSL.podspec`
-
-- **上游依赖**
-
-  - [**BRPickerView**](#BRPickerView)
-  - [**BRPickerViewExtra**](#BRPickerViewExtra)
-  - [**FileFolderHandleTool**](#FileFolderHandleTool)
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBitsMonitor**](#JobsBitsMonitor)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsNetWorkTools**](#JobsNetWorkTools)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**SYSAlertControllerExtra**](#SYSAlertControllerExtra)
-  - [**TFPopupExtra**](#TFPopupExtra)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-
-
-### <span id="jobs-toc-heading-165" data-jobs-toc="v2">155、<font id="JobsModelDSL">JobsModelDSL</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-66" data-jobs-toc="v2">56、<font id="JobsModelDSL">JobsModelDSL</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsModelDSL@Pods/JobsModelDSL.podspec`
 
@@ -6193,53 +3219,7 @@ Podspec：`JobsByPods/JobsModelDSL@Pods/JobsModelDSL.podspec`
   - [**JobsOCProtocols**](#JobsOCProtocols)
 
 
-### <span id="jobs-toc-heading-166" data-jobs-toc="v2">156、<font id="JobsModelDSL">JobsModelDSL</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsModelDSL@Pods/JobsModelDSL.podspec`
-
-- **上游依赖**
-
-  - [**BRPickerView**](#BRPickerView)
-  - [**BRPickerViewExtra**](#BRPickerViewExtra)
-  - [**FileFolderHandleTool**](#FileFolderHandleTool)
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBitsMonitor**](#JobsBitsMonitor)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsNetWorkTools**](#JobsNetWorkTools)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**SYSAlertControllerExtra**](#SYSAlertControllerExtra)
-  - [**TFPopupExtra**](#TFPopupExtra)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-
-
-### <span id="jobs-toc-heading-167" data-jobs-toc="v2">157、<font id="JobsMonitorNetwoking">JobsMonitorNetwoking</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-67" data-jobs-toc="v2">57、<font id="JobsMonitorNetwoking">JobsMonitorNetwoking</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsMonitorNetwoking@Pods/JobsMonitorNetwoking.podspec`
 
@@ -6251,31 +3231,7 @@ Podspec：`JobsByPods/JobsMonitorNetwoking@Pods/JobsMonitorNetwoking.podspec`
   - [**JobsSuspend**](#JobsSuspend)
 
 
-### <span id="jobs-toc-heading-168" data-jobs-toc="v2">158、<font id="JobsMonitorNetwoking">JobsMonitorNetwoking</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMonitorNetwoking@Pods/JobsMonitorNetwoking.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsSuspend**](#JobsSuspend)
-
-
-### <span id="jobs-toc-heading-169" data-jobs-toc="v2">159、<font id="JobsMonitorNetwoking">JobsMonitorNetwoking</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsMonitorNetwoking@Pods/JobsMonitorNetwoking.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsSuspend**](#JobsSuspend)
-
-
-### <span id="jobs-toc-heading-170" data-jobs-toc="v2">160、<font id="JobsNavBar">JobsNavBar</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-68" data-jobs-toc="v2">58、<font id="JobsNavBar">JobsNavBar</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsNavBar@Pods/JobsNavBar.podspec`
 
@@ -6310,77 +3266,7 @@ Podspec：`JobsByPods/JobsNavBar@Pods/JobsNavBar.podspec`
   - [**lottie-ios**](https://github.com/airbnb/lottie-ios)
 
 
-### <span id="jobs-toc-heading-171" data-jobs-toc="v2">161、<font id="JobsNavBar">JobsNavBar</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNavBar@Pods/JobsNavBar.podspec`
-
-- **上游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-
-- **下游依赖**
-
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**TABAnimated**](#TABAnimated)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**XYColorOC**](#XYColorOC)
-  - [**XZMRefresh**](https://github.com/xiezhongmin/XZMRefresh)
-  - [**lottie-ios**](https://github.com/airbnb/lottie-ios)
-
-
-### <span id="jobs-toc-heading-172" data-jobs-toc="v2">162、<font id="JobsNavBar">JobsNavBar</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNavBar@Pods/JobsNavBar.podspec`
-
-- **上游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-
-- **下游依赖**
-
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**TABAnimated**](#TABAnimated)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**XYColorOC**](#XYColorOC)
-  - [**XZMRefresh**](https://github.com/xiezhongmin/XZMRefresh)
-  - [**lottie-ios**](https://github.com/airbnb/lottie-ios)
-
-
-### <span id="jobs-toc-heading-173" data-jobs-toc="v2">163、<font id="JobsNavigationTransitionMgr">JobsNavigationTransitionMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-69" data-jobs-toc="v2">59、<font id="JobsNavigationTransitionMgr">JobsNavigationTransitionMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsNavigationTransitionMgr@Pods/JobsNavigationTransitionMgr.podspec`
 
@@ -6423,93 +3309,7 @@ Podspec：`JobsByPods/JobsNavigationTransitionMgr@Pods/JobsNavigationTransitionM
   - **YYImage**
 
 
-### <span id="jobs-toc-heading-174" data-jobs-toc="v2">164、<font id="JobsNavigationTransitionMgr">JobsNavigationTransitionMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNavigationTransitionMgr@Pods/JobsNavigationTransitionMgr.podspec`
-
-- **下游依赖**
-
-  - [**FDFullscreenPopGesture**](#FDFullscreenPopGesture)
-  - [**GKNavigationBar**](https://github.com/QuintGao/GKNavigationBar)
-  - [**GKPhotoBrowser**](https://github.com/QuintGao/GKPhotoBrowser)
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsDebug**](#JobsDebug)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsLoadingImage**](#JobsLoadingImage)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsOCSnowflake**](#JobsOCSnowflake)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**JobsViewNavigator**](#JobsViewNavigator)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)
-  - [**TABAnimated**](#TABAnimated)
-  - [**TFPopup**](#TFPopup)
-  - [**WHToast**](https://github.com/remember17/WHToast)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**XZMRefresh**](https://github.com/xiezhongmin/XZMRefresh)
-  - **YYImage**
-
-
-### <span id="jobs-toc-heading-175" data-jobs-toc="v2">165、<font id="JobsNavigationTransitionMgr">JobsNavigationTransitionMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNavigationTransitionMgr@Pods/JobsNavigationTransitionMgr.podspec`
-
-- **下游依赖**
-
-  - [**FDFullscreenPopGesture**](#FDFullscreenPopGesture)
-  - [**GKNavigationBar**](https://github.com/QuintGao/GKNavigationBar)
-  - [**GKPhotoBrowser**](https://github.com/QuintGao/GKPhotoBrowser)
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsDebug**](#JobsDebug)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsLoadingImage**](#JobsLoadingImage)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsOCSnowflake**](#JobsOCSnowflake)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**JobsViewNavigator**](#JobsViewNavigator)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)
-  - [**TABAnimated**](#TABAnimated)
-  - [**TFPopup**](#TFPopup)
-  - [**WHToast**](https://github.com/remember17/WHToast)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**XZMRefresh**](https://github.com/xiezhongmin/XZMRefresh)
-  - **YYImage**
-
-
-### <span id="jobs-toc-heading-176" data-jobs-toc="v2">166、<font id="JobsNetWorkTools">JobsNetWorkTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-70" data-jobs-toc="v2">60、<font id="JobsNetWorkTools">JobsNetWorkTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsNetWorkTools@Pods/JobsNetWorkTools.podspec`
 
@@ -6526,41 +3326,7 @@ Podspec：`JobsByPods/JobsNetWorkTools@Pods/JobsNetWorkTools.podspec`
   - [**JobsOCTimer**](#JobsOCTimer)
 
 
-### <span id="jobs-toc-heading-177" data-jobs-toc="v2">167、<font id="JobsNetWorkTools">JobsNetWorkTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNetWorkTools@Pods/JobsNetWorkTools.podspec`
-
-- **上游依赖**
-
-  - [**JobsBitsMonitor**](#JobsBitsMonitor)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCTimer**](#JobsOCTimer)
-
-
-### <span id="jobs-toc-heading-178" data-jobs-toc="v2">168、<font id="JobsNetWorkTools">JobsNetWorkTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsNetWorkTools@Pods/JobsNetWorkTools.podspec`
-
-- **上游依赖**
-
-  - [**JobsBitsMonitor**](#JobsBitsMonitor)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCTimer**](#JobsOCTimer)
-
-
-### <span id="jobs-toc-heading-179" data-jobs-toc="v2">169、<font id="JobsOCAudioRecorder">JobsOCAudioRecorder</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-71" data-jobs-toc="v2">61、<font id="JobsOCAudioRecorder">JobsOCAudioRecorder</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCAudioRecorder@Pods/JobsOCAudioRecorder.podspec`
 
@@ -6572,31 +3338,7 @@ Podspec：`JobsByPods/JobsOCAudioRecorder@Pods/JobsOCAudioRecorder.podspec`
   - [**JobsOCTimer**](#JobsOCTimer)
 
 
-### <span id="jobs-toc-heading-180" data-jobs-toc="v2">170、<font id="JobsOCAudioRecorder">JobsOCAudioRecorder</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCAudioRecorder@Pods/JobsOCAudioRecorder.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCTimer**](#JobsOCTimer)
-
-
-### <span id="jobs-toc-heading-181" data-jobs-toc="v2">171、<font id="JobsOCAudioRecorder">JobsOCAudioRecorder</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCAudioRecorder@Pods/JobsOCAudioRecorder.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCTimer**](#JobsOCTimer)
-
-
-### <span id="jobs-toc-heading-182" data-jobs-toc="v2">172、<font id="JobsOCCalendar">JobsOCCalendar</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-72" data-jobs-toc="v2">62、<font id="JobsOCCalendar">JobsOCCalendar</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCCalendar@Pods/JobsOCCalendar.podspec`
 
@@ -6608,46 +3350,7 @@ Podspec：`JobsByPods/JobsOCCalendar@Pods/JobsOCCalendar.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-183" data-jobs-toc="v2">173、<font id="JobsOCCalendar">JobsOCCalendar</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCCalendar@Pods/JobsOCCalendar.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-184" data-jobs-toc="v2">174、<font id="JobsOCCalendar">JobsOCCalendar</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCCalendar@Pods/JobsOCCalendar.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-185" data-jobs-toc="v2">175、<font id="JobsOCComment">JobsOCComment</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCComment@Pods/JobsOCComment.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCRefresher**](#JobsOCRefresher)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-
-
-### <span id="jobs-toc-heading-186" data-jobs-toc="v2">176、<font id="JobsOCComment">JobsOCComment</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-73" data-jobs-toc="v2">63、<font id="JobsOCComment">JobsOCComment</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCComment@Pods/JobsOCComment.podspec`
 
@@ -6662,41 +3365,7 @@ Podspec：`JobsByPods/JobsOCComment@Pods/JobsOCComment.podspec`
   - [**Masonry**](https://github.com/SnapKit/Masonry)
 
 
-### <span id="jobs-toc-heading-187" data-jobs-toc="v2">177、<font id="JobsOCComment">JobsOCComment</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCComment@Pods/JobsOCComment.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCRefresher**](#JobsOCRefresher)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-
-
-### <span id="jobs-toc-heading-188" data-jobs-toc="v2">178、<font id="JobsOCCountryCodeCtrl">JobsOCCountryCodeCtrl</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCCountryCodeCtrl@Pods/JobsOCCountryCodeCtrl.podspec`
-
-- **上游依赖**
-
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**XYColorOC**](#XYColorOC)
-
-
-### <span id="jobs-toc-heading-189" data-jobs-toc="v2">179、<font id="JobsOCCountryCodeCtrl">JobsOCCountryCodeCtrl</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-74" data-jobs-toc="v2">64、<font id="JobsOCCountryCodeCtrl">JobsOCCountryCodeCtrl</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCCountryCodeCtrl@Pods/JobsOCCountryCodeCtrl.podspec`
 
@@ -6715,200 +3384,7 @@ Podspec：`JobsByPods/JobsOCCountryCodeCtrl@Pods/JobsOCCountryCodeCtrl.podspec`
   - [**XYColorOC**](#XYColorOC)
 
 
-### <span id="jobs-toc-heading-190" data-jobs-toc="v2">180、<font id="JobsOCCountryCodeCtrl">JobsOCCountryCodeCtrl</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCCountryCodeCtrl@Pods/JobsOCCountryCodeCtrl.podspec`
-
-- **上游依赖**
-
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**XYColorOC**](#XYColorOC)
-
-
-### <span id="jobs-toc-heading-191" data-jobs-toc="v2">181、<font id="JobsOCDSL">JobsOCDSL</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCDSL@Pods/JobsOCDSL.podspec`
-
-- **上游依赖**
-
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JXCategoryViewExtra**](#JXCategoryViewExtra)
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBitsMonitor**](#JobsBitsMonitor)
-  - [**JobsClockView**](#JobsClockView)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDebug**](#JobsDebug)
-  - [**JobsDebugPanel**](#JobsDebugPanel)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsFuseAnimation**](#JobsFuseAnimation)
-  - [**JobsGestureLock**](#JobsGestureLock)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsImageNumberView**](#JobsImageNumberView)
-  - [**JobsImageRotation**](#JobsImageRotation)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain)
-  - [**JobsMenuView**](#JobsMenuView)
-  - [**JobsMonitorNetwoking**](#JobsMonitorNetwoking)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCAudioRecorder**](#JobsOCAudioRecorder)
-  - [**JobsOCCalendar**](#JobsOCCalendar)
-  - [**JobsOCComment**](#JobsOCComment)
-  - [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl)
-  - [**JobsOCExcel**](#JobsOCExcel)
-  - [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr)
-  - [**JobsOCMarkdown**](#JobsOCMarkdown)
-  - [**JobsOCNumberStepper**](#JobsOCNumberStepper)
-  - [**JobsOCOpen**](#JobsOCOpen)
-  - [**JobsOCRefresher**](#JobsOCRefresher)
-  - [**JobsOCSearcher**](#JobsOCSearcher)
-  - [**JobsOCSkeletonView**](#JobsOCSkeletonView)
-  - [**JobsOCSplash**](#JobsOCSplash)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling)
-  - [**JobsOCVideoRecorder**](#JobsOCVideoRecorder)
-  - [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr)
-  - [**JobsProgressBar**](#JobsProgressBar)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsScreenCapture**](#JobsScreenCapture)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**JobsTabBarCtrl**](#JobsTabBarCtrl)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**JobsUploadingProgressView**](#JobsUploadingProgressView)
-  - [**JobsViewNavigator**](#JobsViewNavigator)
-  - [**JobsViewPush**](#JobsViewPush)
-  - [**JobsWallet**](#JobsWallet)
-  - [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**SYSAlertControllerExtra**](#SYSAlertControllerExtra)
-  - [**TFPopupExtra**](#TFPopupExtra)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-  - [**ZFPlayerExtra**](#ZFPlayerExtra)
-  - [**ZMJCellExtra**](#ZMJCellExtra)
-
-- **下游依赖**
-
-  - [**FSCalendar**](#FSCalendar)
-  - [**GKNavigationBar**](https://github.com/QuintGao/GKNavigationBar)
-  - [**HXPhotoPickerObjC**](https://github.com/SilenceLove/HXPhotoPickerObjC)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsOCTimer**](#JobsOCTimer)
-  - [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)
-  - [**Texture**](#Texture)
-  - [**YTKNetwork**](https://github.com/yuantiku/YTKNetwork)
-  - [**ZFPlayer**](https://github.com/renzifeng/ZFPlayer)
-
-
-### <span id="jobs-toc-heading-192" data-jobs-toc="v2">182、<font id="JobsOCDSL">JobsOCDSL</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCDSL@Pods/JobsOCDSL.podspec`
-
-- **上游依赖**
-
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JXCategoryViewExtra**](#JXCategoryViewExtra)
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBitsMonitor**](#JobsBitsMonitor)
-  - [**JobsClockView**](#JobsClockView)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDebug**](#JobsDebug)
-  - [**JobsDebugPanel**](#JobsDebugPanel)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsFuseAnimation**](#JobsFuseAnimation)
-  - [**JobsGestureLock**](#JobsGestureLock)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsImageNumberView**](#JobsImageNumberView)
-  - [**JobsImageRotation**](#JobsImageRotation)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain)
-  - [**JobsMenuView**](#JobsMenuView)
-  - [**JobsMonitorNetwoking**](#JobsMonitorNetwoking)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCAudioRecorder**](#JobsOCAudioRecorder)
-  - [**JobsOCCalendar**](#JobsOCCalendar)
-  - [**JobsOCComment**](#JobsOCComment)
-  - [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl)
-  - [**JobsOCExcel**](#JobsOCExcel)
-  - [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr)
-  - [**JobsOCMarkdown**](#JobsOCMarkdown)
-  - [**JobsOCNumberStepper**](#JobsOCNumberStepper)
-  - [**JobsOCOpen**](#JobsOCOpen)
-  - [**JobsOCRefresher**](#JobsOCRefresher)
-  - [**JobsOCSearcher**](#JobsOCSearcher)
-  - [**JobsOCSkeletonView**](#JobsOCSkeletonView)
-  - [**JobsOCSplash**](#JobsOCSplash)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling)
-  - [**JobsOCVideoRecorder**](#JobsOCVideoRecorder)
-  - [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr)
-  - [**JobsProgressBar**](#JobsProgressBar)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsScreenCapture**](#JobsScreenCapture)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**JobsTabBarCtrl**](#JobsTabBarCtrl)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**JobsUploadingProgressView**](#JobsUploadingProgressView)
-  - [**JobsViewNavigator**](#JobsViewNavigator)
-  - [**JobsViewPush**](#JobsViewPush)
-  - [**JobsWallet**](#JobsWallet)
-  - [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**SYSAlertControllerExtra**](#SYSAlertControllerExtra)
-  - [**TFPopupExtra**](#TFPopupExtra)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-  - [**ZFPlayerExtra**](#ZFPlayerExtra)
-  - [**ZMJCellExtra**](#ZMJCellExtra)
-
-- **下游依赖**
-
-  - [**FSCalendar**](#FSCalendar)
-  - [**GKNavigationBar**](https://github.com/QuintGao/GKNavigationBar)
-  - [**HXPhotoPickerObjC**](https://github.com/SilenceLove/HXPhotoPickerObjC)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsOCTimer**](#JobsOCTimer)
-  - [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)
-  - [**Texture**](#Texture)
-  - [**YTKNetwork**](https://github.com/yuantiku/YTKNetwork)
-  - [**ZFPlayer**](https://github.com/renzifeng/ZFPlayer)
-
-
-### <span id="jobs-toc-heading-193" data-jobs-toc="v2">183、<font id="JobsOCDSL">JobsOCDSL</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-75" data-jobs-toc="v2">65、<font id="JobsOCDSL">JobsOCDSL</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCDSL@Pods/JobsOCDSL.podspec`
 
@@ -6995,7 +3471,7 @@ Podspec：`JobsByPods/JobsOCDSL@Pods/JobsOCDSL.podspec`
   - [**ZFPlayer**](https://github.com/renzifeng/ZFPlayer)
 
 
-### <span id="jobs-toc-heading-194" data-jobs-toc="v2">184、<font id="JobsOCDefs">JobsOCDefs</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-76" data-jobs-toc="v2">66、<font id="JobsOCDefs">JobsOCDefs</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCDefs@Pods/JobsOCDefs.podspec`
 
@@ -7116,249 +3592,7 @@ Podspec：`JobsByPods/JobsOCDefs@Pods/JobsOCDefs.podspec`
   - [**YTKNetwork**](https://github.com/yuantiku/YTKNetwork)
 
 
-### <span id="jobs-toc-heading-195" data-jobs-toc="v2">185、<font id="JobsOCDefs">JobsOCDefs</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCDefs@Pods/JobsOCDefs.podspec`
-
-- **上游依赖**
-
-  - [**AFSecurityPolicyExtra**](#AFSecurityPolicyExtra)
-  - [**BRPickerViewExtra**](#BRPickerViewExtra)
-  - [**FDFullscreenPopGesture**](#FDFullscreenPopGesture)
-  - [**FMDatabaseExtra**](#FMDatabaseExtra)
-  - [**FSCalendar**](#FSCalendar)
-  - [**FSCalendarExtra**](#FSCalendarExtra)
-  - [**FileFolderHandleTool**](#FileFolderHandleTool)
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**HTMLDocumentExtra**](#HTMLDocumentExtra)
-  - [**HXPhotoManagerExtra**](#HXPhotoManagerExtra)
-  - [**HXPhotoViewExtra**](#HXPhotoViewExtra)
-  - [**IQKeyboardManagerExtra**](#IQKeyboardManagerExtra)
-  - [**JXCategoryViewExtra**](#JXCategoryViewExtra)
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBioKit**](#JobsBioKit)
-  - [**JobsBitsMonitor**](#JobsBitsMonitor)
-  - [**JobsBluetooth**](#JobsBluetooth)
-  - [**JobsCallBackBlockDSL**](#JobsCallBackBlockDSL)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsClockView**](#JobsClockView)
-  - [**JobsCountdownBtn**](#JobsCountdownBtn)
-  - [**JobsCryptography**](#JobsCryptography)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDebug**](#JobsDebug)
-  - [**JobsDebugPanel**](#JobsDebugPanel)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsFuseAnimation**](#JobsFuseAnimation)
-  - [**JobsGestureLock**](#JobsGestureLock)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsIconfont**](#JobsIconfont)
-  - [**JobsImageNumberView**](#JobsImageNumberView)
-  - [**JobsImageRotation**](#JobsImageRotation)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsLocker**](#JobsLocker)
-  - [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsMarqueeView**](#JobsMarqueeView)
-  - [**JobsMenuView**](#JobsMenuView)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsMonitorNetwoking**](#JobsMonitorNetwoking)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsNetWorkTools**](#JobsNetWorkTools)
-  - [**JobsOCAudioRecorder**](#JobsOCAudioRecorder)
-  - [**JobsOCCalendar**](#JobsOCCalendar)
-  - [**JobsOCComment**](#JobsOCComment)
-  - [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDeviceGuard**](#JobsOCDeviceGuard)
-  - [**JobsOCExcel**](#JobsOCExcel)
-  - [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha)
-  - [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr)
-  - [**JobsOCMarkdown**](#JobsOCMarkdown)
-  - [**JobsOCNumberStepper**](#JobsOCNumberStepper)
-  - [**JobsOCOpen**](#JobsOCOpen)
-  - [**JobsOCPatch**](#JobsOCPatch)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRefresher**](#JobsOCRefresher)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsOCSearcher**](#JobsOCSearcher)
-  - [**JobsOCSkeletonView**](#JobsOCSkeletonView)
-  - [**JobsOCSnowflake**](#JobsOCSnowflake)
-  - [**JobsOCSplash**](#JobsOCSplash)
-  - [**JobsOCTimer**](#JobsOCTimer)
-  - [**JobsOCTimerMgr**](#JobsOCTimerMgr)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling)
-  - [**JobsOCVideoRecorder**](#JobsOCVideoRecorder)
-  - [**JobsOCWebSocket**](#JobsOCWebSocket)
-  - [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr)
-  - [**JobsProgressBar**](#JobsProgressBar)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsScreenCapture**](#JobsScreenCapture)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**JobsTabBarCtrl**](#JobsTabBarCtrl)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**JobsUploadingProgressView**](#JobsUploadingProgressView)
-  - [**JobsViewNavigator**](#JobsViewNavigator)
-  - [**JobsViewPush**](#JobsViewPush)
-  - [**JobsWallet**](#JobsWallet)
-  - [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra)
-  - [**MGSwipeTableCellExtra**](#MGSwipeTableCellExtra)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**ReachabilityExtra**](#ReachabilityExtra)
-  - [**SRWebSocketExtra**](#SRWebSocketExtra)
-  - [**SYSAlertControllerExtra**](#SYSAlertControllerExtra)
-  - [**SZTextViewExtra**](#SZTextViewExtra)
-  - [**TFPopup**](#TFPopup)
-  - [**TFPopupExtra**](#TFPopupExtra)
-  - [**TKPermissionKit**](#TKPermissionKit)
-  - [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**WMZCode**](#WMZCode)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-  - [**ZFPlayerExtra**](#ZFPlayerExtra)
-  - [**ZMJCellExtra**](#ZMJCellExtra)
-
-- **下游依赖**
-
-  - [**GKNavigationBar**](https://github.com/QuintGao/GKNavigationBar)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsGetWindow**](#JobsGetWindow)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**XYColorOC**](#XYColorOC)
-  - [**YTKNetwork**](https://github.com/yuantiku/YTKNetwork)
-
-
-### <span id="jobs-toc-heading-196" data-jobs-toc="v2">186、<font id="JobsOCDefs">JobsOCDefs</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCDefs@Pods/JobsOCDefs.podspec`
-
-- **上游依赖**
-
-  - [**AFSecurityPolicyExtra**](#AFSecurityPolicyExtra)
-  - [**BRPickerViewExtra**](#BRPickerViewExtra)
-  - [**FDFullscreenPopGesture**](#FDFullscreenPopGesture)
-  - [**FMDatabaseExtra**](#FMDatabaseExtra)
-  - [**FSCalendar**](#FSCalendar)
-  - [**FSCalendarExtra**](#FSCalendarExtra)
-  - [**FileFolderHandleTool**](#FileFolderHandleTool)
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**HTMLDocumentExtra**](#HTMLDocumentExtra)
-  - [**HXPhotoManagerExtra**](#HXPhotoManagerExtra)
-  - [**HXPhotoViewExtra**](#HXPhotoViewExtra)
-  - [**IQKeyboardManagerExtra**](#IQKeyboardManagerExtra)
-  - [**JXCategoryViewExtra**](#JXCategoryViewExtra)
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBioKit**](#JobsBioKit)
-  - [**JobsBitsMonitor**](#JobsBitsMonitor)
-  - [**JobsBluetooth**](#JobsBluetooth)
-  - [**JobsCallBackBlockDSL**](#JobsCallBackBlockDSL)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsClockView**](#JobsClockView)
-  - [**JobsCountdownBtn**](#JobsCountdownBtn)
-  - [**JobsCryptography**](#JobsCryptography)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDebug**](#JobsDebug)
-  - [**JobsDebugPanel**](#JobsDebugPanel)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsFuseAnimation**](#JobsFuseAnimation)
-  - [**JobsGestureLock**](#JobsGestureLock)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsIconfont**](#JobsIconfont)
-  - [**JobsImageNumberView**](#JobsImageNumberView)
-  - [**JobsImageRotation**](#JobsImageRotation)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsLocker**](#JobsLocker)
-  - [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsMarqueeView**](#JobsMarqueeView)
-  - [**JobsMenuView**](#JobsMenuView)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsMonitorNetwoking**](#JobsMonitorNetwoking)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsNetWorkTools**](#JobsNetWorkTools)
-  - [**JobsOCAudioRecorder**](#JobsOCAudioRecorder)
-  - [**JobsOCCalendar**](#JobsOCCalendar)
-  - [**JobsOCComment**](#JobsOCComment)
-  - [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDeviceGuard**](#JobsOCDeviceGuard)
-  - [**JobsOCExcel**](#JobsOCExcel)
-  - [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha)
-  - [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr)
-  - [**JobsOCMarkdown**](#JobsOCMarkdown)
-  - [**JobsOCNumberStepper**](#JobsOCNumberStepper)
-  - [**JobsOCOpen**](#JobsOCOpen)
-  - [**JobsOCPatch**](#JobsOCPatch)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRefresher**](#JobsOCRefresher)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsOCSearcher**](#JobsOCSearcher)
-  - [**JobsOCSkeletonView**](#JobsOCSkeletonView)
-  - [**JobsOCSnowflake**](#JobsOCSnowflake)
-  - [**JobsOCSplash**](#JobsOCSplash)
-  - [**JobsOCTimer**](#JobsOCTimer)
-  - [**JobsOCTimerMgr**](#JobsOCTimerMgr)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling)
-  - [**JobsOCVideoRecorder**](#JobsOCVideoRecorder)
-  - [**JobsOCWebSocket**](#JobsOCWebSocket)
-  - [**JobsPresentTransitionMgr**](#JobsPresentTransitionMgr)
-  - [**JobsProgressBar**](#JobsProgressBar)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsScreenCapture**](#JobsScreenCapture)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**JobsTabBarCtrl**](#JobsTabBarCtrl)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**JobsUploadingProgressView**](#JobsUploadingProgressView)
-  - [**JobsViewNavigator**](#JobsViewNavigator)
-  - [**JobsViewPush**](#JobsViewPush)
-  - [**JobsWallet**](#JobsWallet)
-  - [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra)
-  - [**MGSwipeTableCellExtra**](#MGSwipeTableCellExtra)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**ReachabilityExtra**](#ReachabilityExtra)
-  - [**SRWebSocketExtra**](#SRWebSocketExtra)
-  - [**SYSAlertControllerExtra**](#SYSAlertControllerExtra)
-  - [**SZTextViewExtra**](#SZTextViewExtra)
-  - [**TFPopup**](#TFPopup)
-  - [**TFPopupExtra**](#TFPopupExtra)
-  - [**TKPermissionKit**](#TKPermissionKit)
-  - [**UIBaseTextFieldDSL**](#UIBaseTextFieldDSL)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**WMZCode**](#WMZCode)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-  - [**ZFPlayerExtra**](#ZFPlayerExtra)
-  - [**ZMJCellExtra**](#ZMJCellExtra)
-
-- **下游依赖**
-
-  - [**GKNavigationBar**](https://github.com/QuintGao/GKNavigationBar)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsGetWindow**](#JobsGetWindow)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**XYColorOC**](#XYColorOC)
-  - [**YTKNetwork**](https://github.com/yuantiku/YTKNetwork)
-
-
-### <span id="jobs-toc-heading-197" data-jobs-toc="v2">187、<font id="JobsOCDeviceGuard">JobsOCDeviceGuard</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-77" data-jobs-toc="v2">67、<font id="JobsOCDeviceGuard">JobsOCDeviceGuard</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCDeviceGuard@Pods/JobsOCDeviceGuard.podspec`
 
@@ -7368,37 +3602,7 @@ Podspec：`JobsByPods/JobsOCDeviceGuard@Pods/JobsOCDeviceGuard.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-198" data-jobs-toc="v2">188、<font id="JobsOCExcel">JobsOCExcel</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCExcel@Pods/JobsOCExcel.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-
-
-### <span id="jobs-toc-heading-199" data-jobs-toc="v2">189、<font id="JobsOCExcel">JobsOCExcel</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCExcel@Pods/JobsOCExcel.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-
-
-### <span id="jobs-toc-heading-200" data-jobs-toc="v2">190、<font id="JobsOCExcel">JobsOCExcel</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-78" data-jobs-toc="v2">68、<font id="JobsOCExcel">JobsOCExcel</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCExcel@Pods/JobsOCExcel.podspec`
 
@@ -7413,7 +3617,7 @@ Podspec：`JobsByPods/JobsOCExcel@Pods/JobsOCExcel.podspec`
   - [**Masonry**](https://github.com/SnapKit/Masonry)
 
 
-### <span id="jobs-toc-heading-201" data-jobs-toc="v2">191、<font id="JobsOCGraphicCaptcha">JobsOCGraphicCaptcha</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-79" data-jobs-toc="v2">69、<font id="JobsOCGraphicCaptcha">JobsOCGraphicCaptcha</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCGraphicCaptcha@Pods/JobsOCGraphicCaptcha.podspec`
 
@@ -7430,41 +3634,7 @@ Podspec：`JobsByPods/JobsOCGraphicCaptcha@Pods/JobsOCGraphicCaptcha.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-202" data-jobs-toc="v2">192、<font id="JobsOCGraphicCaptcha">JobsOCGraphicCaptcha</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCGraphicCaptcha@Pods/JobsOCGraphicCaptcha.podspec`
-
-- **上游依赖**
-
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-203" data-jobs-toc="v2">193、<font id="JobsOCGraphicCaptcha">JobsOCGraphicCaptcha</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCGraphicCaptcha@Pods/JobsOCGraphicCaptcha.podspec`
-
-- **上游依赖**
-
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-204" data-jobs-toc="v2">194、<font id="JobsOCKeyboardMgr">JobsOCKeyboardMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-80" data-jobs-toc="v2">70、<font id="JobsOCKeyboardMgr">JobsOCKeyboardMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCKeyboardMgr@Pods/JobsOCKeyboardMgr.podspec`
 
@@ -7480,52 +3650,7 @@ Podspec：`JobsByPods/JobsOCKeyboardMgr@Pods/JobsOCKeyboardMgr.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-205" data-jobs-toc="v2">195、<font id="JobsOCKeyboardMgr">JobsOCKeyboardMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCKeyboardMgr@Pods/JobsOCKeyboardMgr.podspec`
-
-- **上游依赖**
-
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-206" data-jobs-toc="v2">196、<font id="JobsOCKeyboardMgr">JobsOCKeyboardMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCKeyboardMgr@Pods/JobsOCKeyboardMgr.podspec`
-
-- **上游依赖**
-
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-207" data-jobs-toc="v2">197、<font id="JobsOCMarkdown">JobsOCMarkdown</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCMarkdown@Pods/JobsOCMarkdown.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-
-
-### <span id="jobs-toc-heading-208" data-jobs-toc="v2">198、<font id="JobsOCMarkdown">JobsOCMarkdown</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-81" data-jobs-toc="v2">71、<font id="JobsOCMarkdown">JobsOCMarkdown</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCMarkdown@Pods/JobsOCMarkdown.podspec`
 
@@ -7538,34 +3663,7 @@ Podspec：`JobsByPods/JobsOCMarkdown@Pods/JobsOCMarkdown.podspec`
   - [**Masonry**](https://github.com/SnapKit/Masonry)
 
 
-### <span id="jobs-toc-heading-209" data-jobs-toc="v2">199、<font id="JobsOCMarkdown">JobsOCMarkdown</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCMarkdown@Pods/JobsOCMarkdown.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-
-
-### <span id="jobs-toc-heading-210" data-jobs-toc="v2">200、<font id="JobsOCNumberStepper">JobsOCNumberStepper</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCNumberStepper@Pods/JobsOCNumberStepper.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-
-
-### <span id="jobs-toc-heading-211" data-jobs-toc="v2">201、<font id="JobsOCNumberStepper">JobsOCNumberStepper</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-82" data-jobs-toc="v2">72、<font id="JobsOCNumberStepper">JobsOCNumberStepper</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCNumberStepper@Pods/JobsOCNumberStepper.podspec`
 
@@ -7579,21 +3677,7 @@ Podspec：`JobsByPods/JobsOCNumberStepper@Pods/JobsOCNumberStepper.podspec`
   - [**Masonry**](https://github.com/SnapKit/Masonry)
 
 
-### <span id="jobs-toc-heading-212" data-jobs-toc="v2">202、<font id="JobsOCNumberStepper">JobsOCNumberStepper</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCNumberStepper@Pods/JobsOCNumberStepper.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-
-
-### <span id="jobs-toc-heading-213" data-jobs-toc="v2">203、<font id="JobsOCOpen">JobsOCOpen</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-83" data-jobs-toc="v2">73、<font id="JobsOCOpen">JobsOCOpen</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCOpen@Pods/JobsOCOpen.podspec`
 
@@ -7607,55 +3691,7 @@ Podspec：`JobsByPods/JobsOCOpen@Pods/JobsOCOpen.podspec`
   - [**JobsStringUtils**](#JobsStringUtils)
 
 
-### <span id="jobs-toc-heading-214" data-jobs-toc="v2">204、<font id="JobsOCOpen">JobsOCOpen</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCOpen@Pods/JobsOCOpen.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsGetWindow**](#JobsGetWindow)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsStringUtils**](#JobsStringUtils)
-
-
-### <span id="jobs-toc-heading-215" data-jobs-toc="v2">205、<font id="JobsOCOpen">JobsOCOpen</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCOpen@Pods/JobsOCOpen.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsGetWindow**](#JobsGetWindow)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsStringUtils**](#JobsStringUtils)
-
-
-### <span id="jobs-toc-heading-216" data-jobs-toc="v2">206、<font id="JobsOCPatch">JobsOCPatch</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCPatch@Pods/JobsOCPatch.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-217" data-jobs-toc="v2">207、<font id="JobsOCPatch">JobsOCPatch</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCPatch@Pods/JobsOCPatch.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-218" data-jobs-toc="v2">208、<font id="JobsOCPatch">JobsOCPatch</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-84" data-jobs-toc="v2">74、<font id="JobsOCPatch">JobsOCPatch</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCPatch@Pods/JobsOCPatch.podspec`
 
@@ -7665,7 +3701,7 @@ Podspec：`JobsByPods/JobsOCPatch@Pods/JobsOCPatch.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-219" data-jobs-toc="v2">209、<font id="JobsOCProtocols">JobsOCProtocols</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-85" data-jobs-toc="v2">75、<font id="JobsOCProtocols">JobsOCProtocols</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCProtocols@Pods/JobsOCProtocols.podspec`
 
@@ -7710,115 +3746,7 @@ Podspec：`JobsByPods/JobsOCProtocols@Pods/JobsOCProtocols.podspec`
   - [**YTKNetwork**](https://github.com/yuantiku/YTKNetwork)
 
 
-### <span id="jobs-toc-heading-220" data-jobs-toc="v2">210、<font id="JobsOCProtocols">JobsOCProtocols</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCProtocols@Pods/JobsOCProtocols.podspec`
-
-- **上游依赖**
-
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsClockView**](#JobsClockView)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsImageNumberView**](#JobsImageNumberView)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsNetWorkTools**](#JobsNetWorkTools)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsOCTimer**](#JobsOCTimer)
-  - [**JobsOCTimerMgr**](#JobsOCTimerMgr)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsWallet**](#JobsWallet)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**WMZCode**](#WMZCode)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**SPAlertController**](https://github.com/SPStore/SPAlertController)
-  - [**YTKNetwork**](https://github.com/yuantiku/YTKNetwork)
-
-
-### <span id="jobs-toc-heading-221" data-jobs-toc="v2">211、<font id="JobsOCProtocols">JobsOCProtocols</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCProtocols@Pods/JobsOCProtocols.podspec`
-
-- **上游依赖**
-
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsClockView**](#JobsClockView)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsImageNumberView**](#JobsImageNumberView)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsNetWorkTools**](#JobsNetWorkTools)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsOCTimer**](#JobsOCTimer)
-  - [**JobsOCTimerMgr**](#JobsOCTimerMgr)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsWallet**](#JobsWallet)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**WMZCode**](#WMZCode)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**SPAlertController**](https://github.com/SPStore/SPAlertController)
-  - [**YTKNetwork**](https://github.com/yuantiku/YTKNetwork)
-
-
-### <span id="jobs-toc-heading-222" data-jobs-toc="v2">212、<font id="JobsOCRefresher">JobsOCRefresher</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCRefresher@Pods/JobsOCRefresher.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCComment**](#JobsOCComment)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsFuseAnimation**](#JobsFuseAnimation)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-223" data-jobs-toc="v2">213、<font id="JobsOCRefresher">JobsOCRefresher</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-86" data-jobs-toc="v2">76、<font id="JobsOCRefresher">JobsOCRefresher</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCRefresher@Pods/JobsOCRefresher.podspec`
 
@@ -7836,60 +3764,7 @@ Podspec：`JobsByPods/JobsOCRefresher@Pods/JobsOCRefresher.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-224" data-jobs-toc="v2">214、<font id="JobsOCRefresher">JobsOCRefresher</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCRefresher@Pods/JobsOCRefresher.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCComment**](#JobsOCComment)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsFuseAnimation**](#JobsFuseAnimation)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-225" data-jobs-toc="v2">215、<font id="JobsOCRuntimeKits">JobsOCRuntimeKits</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCRuntimeKits@Pods/JobsOCRuntimeKits.podspec`
-
-- **上游依赖**
-
-  - [**FMDatabaseExtra**](#FMDatabaseExtra)
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**SYSAlertControllerExtra**](#SYSAlertControllerExtra)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCSnowflake**](#JobsOCSnowflake)
-  - [**JobsRandomUtils**](#JobsRandomUtils)
-  - [**WHToastExtra**](#WHToastExtra)
-
-
-### <span id="jobs-toc-heading-226" data-jobs-toc="v2">216、<font id="JobsOCRuntimeKits">JobsOCRuntimeKits</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-87" data-jobs-toc="v2">77、<font id="JobsOCRuntimeKits">JobsOCRuntimeKits</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCRuntimeKits@Pods/JobsOCRuntimeKits.podspec`
 
@@ -7924,56 +3799,7 @@ Podspec：`JobsByPods/JobsOCRuntimeKits@Pods/JobsOCRuntimeKits.podspec`
   - [**WHToastExtra**](#WHToastExtra)
 
 
-### <span id="jobs-toc-heading-227" data-jobs-toc="v2">217、<font id="JobsOCRuntimeKits">JobsOCRuntimeKits</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCRuntimeKits@Pods/JobsOCRuntimeKits.podspec`
-
-- **上游依赖**
-
-  - [**FMDatabaseExtra**](#FMDatabaseExtra)
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDropDownListView**](#JobsDropDownListView)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**SYSAlertControllerExtra**](#SYSAlertControllerExtra)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCSnowflake**](#JobsOCSnowflake)
-  - [**JobsRandomUtils**](#JobsRandomUtils)
-  - [**WHToastExtra**](#WHToastExtra)
-
-
-### <span id="jobs-toc-heading-228" data-jobs-toc="v2">218、<font id="JobsOCSearcher">JobsOCSearcher</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSearcher@Pods/JobsOCSearcher.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-
-
-### <span id="jobs-toc-heading-229" data-jobs-toc="v2">219、<font id="JobsOCSearcher">JobsOCSearcher</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-88" data-jobs-toc="v2">78、<font id="JobsOCSearcher">JobsOCSearcher</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCSearcher@Pods/JobsOCSearcher.podspec`
 
@@ -7981,38 +3807,14 @@ Podspec：`JobsByPods/JobsOCSearcher@Pods/JobsOCSearcher.podspec`
 
   - [**JobsBaseUI**](#JobsBaseUI)
   - [**JobsBlock**](#JobsBlock)
+  - [**JobsLanMgr**](#JobsLanMgr)
   - [**JobsMakes**](#JobsMakes)
   - [**JobsOCDSL**](#JobsOCDSL)
   - [**JobsOCDefs**](#JobsOCDefs)
   - [**Masonry**](https://github.com/SnapKit/Masonry)
 
 
-### <span id="jobs-toc-heading-230" data-jobs-toc="v2">220、<font id="JobsOCSearcher">JobsOCSearcher</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSearcher@Pods/JobsOCSearcher.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-
-
-### <span id="jobs-toc-heading-231" data-jobs-toc="v2">221、<font id="JobsOCSkeletonView">JobsOCSkeletonView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSkeletonView@Pods/JobsOCSkeletonView.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-232" data-jobs-toc="v2">222、<font id="JobsOCSkeletonView">JobsOCSkeletonView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-89" data-jobs-toc="v2">79、<font id="JobsOCSkeletonView">JobsOCSkeletonView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCSkeletonView@Pods/JobsOCSkeletonView.podspec`
 
@@ -8023,48 +3825,7 @@ Podspec：`JobsByPods/JobsOCSkeletonView@Pods/JobsOCSkeletonView.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-233" data-jobs-toc="v2">223、<font id="JobsOCSkeletonView">JobsOCSkeletonView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSkeletonView@Pods/JobsOCSkeletonView.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-234" data-jobs-toc="v2">224、<font id="JobsOCSnowflake">JobsOCSnowflake</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSnowflake@Pods/JobsOCSnowflake.podspec`
-
-- **上游依赖**
-
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-235" data-jobs-toc="v2">225、<font id="JobsOCSnowflake">JobsOCSnowflake</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSnowflake@Pods/JobsOCSnowflake.podspec`
-
-- **上游依赖**
-
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-236" data-jobs-toc="v2">226、<font id="JobsOCSnowflake">JobsOCSnowflake</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-90" data-jobs-toc="v2">80、<font id="JobsOCSnowflake">JobsOCSnowflake</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCSnowflake@Pods/JobsOCSnowflake.podspec`
 
@@ -8079,35 +3840,7 @@ Podspec：`JobsByPods/JobsOCSnowflake@Pods/JobsOCSnowflake.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-237" data-jobs-toc="v2">227、<font id="JobsOCSplash">JobsOCSplash</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSplash@Pods/JobsOCSplash.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCTimer**](#JobsOCTimer)
-
-
-### <span id="jobs-toc-heading-238" data-jobs-toc="v2">228、<font id="JobsOCSplash">JobsOCSplash</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCSplash@Pods/JobsOCSplash.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCTimer**](#JobsOCTimer)
-
-
-### <span id="jobs-toc-heading-239" data-jobs-toc="v2">229、<font id="JobsOCSplash">JobsOCSplash</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-91" data-jobs-toc="v2">81、<font id="JobsOCSplash">JobsOCSplash</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCSplash@Pods/JobsOCSplash.podspec`
 
@@ -8121,12 +3854,12 @@ Podspec：`JobsByPods/JobsOCSplash@Pods/JobsOCSplash.podspec`
   - [**JobsOCTimer**](#JobsOCTimer)
 
 
-### <span id="jobs-toc-heading-240" data-jobs-toc="v2">230、<font id="JobsOCStabilitySupport">JobsOCStabilitySupport</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-92" data-jobs-toc="v2">82、<font id="JobsOCStabilitySupport">JobsOCStabilitySupport</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCStabilitySupport@Pods/JobsOCStabilitySupport.podspec`
 
 
-### <span id="jobs-toc-heading-241" data-jobs-toc="v2">231、<font id="JobsOCTimer">JobsOCTimer</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-93" data-jobs-toc="v2">83、<font id="JobsOCTimer">JobsOCTimer</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCTimer@Pods/JobsOCTimer.podspec`
 
@@ -8158,71 +3891,7 @@ Podspec：`JobsByPods/JobsOCTimer@Pods/JobsOCTimer.podspec`
   - [**WHToastExtra**](#WHToastExtra)
 
 
-### <span id="jobs-toc-heading-242" data-jobs-toc="v2">232、<font id="JobsOCTimer">JobsOCTimer</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTimer@Pods/JobsOCTimer.podspec`
-
-- **上游依赖**
-
-  - [**JobsClockView**](#JobsClockView)
-  - [**JobsCountdownBtn**](#JobsCountdownBtn)
-  - [**JobsFuseAnimation**](#JobsFuseAnimation)
-  - [**JobsImageRotation**](#JobsImageRotation)
-  - [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain)
-  - [**JobsNetWorkTools**](#JobsNetWorkTools)
-  - [**JobsOCAudioRecorder**](#JobsOCAudioRecorder)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCSplash**](#JobsOCSplash)
-  - [**JobsOCTimerMgr**](#JobsOCTimerMgr)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)
-  - [**WHToast**](https://github.com/remember17/WHToast)
-  - [**WHToastExtra**](#WHToastExtra)
-
-
-### <span id="jobs-toc-heading-243" data-jobs-toc="v2">233、<font id="JobsOCTimer">JobsOCTimer</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTimer@Pods/JobsOCTimer.podspec`
-
-- **上游依赖**
-
-  - [**JobsClockView**](#JobsClockView)
-  - [**JobsCountdownBtn**](#JobsCountdownBtn)
-  - [**JobsFuseAnimation**](#JobsFuseAnimation)
-  - [**JobsImageRotation**](#JobsImageRotation)
-  - [**JobsLuckyEnvelopeRain**](#JobsLuckyEnvelopeRain)
-  - [**JobsNetWorkTools**](#JobsNetWorkTools)
-  - [**JobsOCAudioRecorder**](#JobsOCAudioRecorder)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCSplash**](#JobsOCSplash)
-  - [**JobsOCTimerMgr**](#JobsOCTimerMgr)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsOCUILabelScrolling**](#JobsOCUILabelScrolling)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)
-  - [**WHToast**](https://github.com/remember17/WHToast)
-  - [**WHToastExtra**](#WHToastExtra)
-
-
-### <span id="jobs-toc-heading-244" data-jobs-toc="v2">234、<font id="JobsOCTimerMgr">JobsOCTimerMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-94" data-jobs-toc="v2">84、<font id="JobsOCTimerMgr">JobsOCTimerMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCTimerMgr@Pods/JobsOCTimerMgr.podspec`
 
@@ -8239,41 +3908,7 @@ Podspec：`JobsByPods/JobsOCTimerMgr@Pods/JobsOCTimerMgr.podspec`
   - [**JobsOCTimer**](#JobsOCTimer)
 
 
-### <span id="jobs-toc-heading-245" data-jobs-toc="v2">235、<font id="JobsOCTimerMgr">JobsOCTimerMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTimerMgr@Pods/JobsOCTimerMgr.podspec`
-
-- **上游依赖**
-
-  - [**JobsMarqueeView**](#JobsMarqueeView)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCTimer**](#JobsOCTimer)
-
-
-### <span id="jobs-toc-heading-246" data-jobs-toc="v2">236、<font id="JobsOCTimerMgr">JobsOCTimerMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTimerMgr@Pods/JobsOCTimerMgr.podspec`
-
-- **上游依赖**
-
-  - [**JobsMarqueeView**](#JobsMarqueeView)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCTimer**](#JobsOCTimer)
-
-
-### <span id="jobs-toc-heading-247" data-jobs-toc="v2">237、<font id="JobsOCTools">JobsOCTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-95" data-jobs-toc="v2">85、<font id="JobsOCTools">JobsOCTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCTools@Pods/JobsOCTools.podspec`
 
@@ -8335,131 +3970,7 @@ Podspec：`JobsByPods/JobsOCTools@Pods/JobsOCTools.podspec`
   - [**lottie-ios**](https://github.com/airbnb/lottie-ios)
 
 
-### <span id="jobs-toc-heading-248" data-jobs-toc="v2">238、<font id="JobsOCTools">JobsOCTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTools@Pods/JobsOCTools.podspec`
-
-- **上游依赖**
-
-  - [**JobsAppDoor**](#JobsAppDoor)
-
-- **下游依赖**
-
-  - [**AFSecurityPolicyExtra**](#AFSecurityPolicyExtra)
-  - [**FDFullscreenPopGesture**](#FDFullscreenPopGesture)
-  - [**FMDatabaseExtra**](#FMDatabaseExtra)
-  - [**FSCalendar**](#FSCalendar)
-  - [**FSCalendarExtra**](#FSCalendarExtra)
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**HTMLDocumentExtra**](#HTMLDocumentExtra)
-  - [**HXPhotoManagerExtra**](#HXPhotoManagerExtra)
-  - [**HXPhotoViewExtra**](#HXPhotoViewExtra)
-  - [**IQKeyboardManagerExtra**](#IQKeyboardManagerExtra)
-  - [**JXCategoryViewExtra**](#JXCategoryViewExtra)
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsCountdownBtn**](#JobsCountdownBtn)
-  - [**JobsCryptography**](#JobsCryptography)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsFuseAnimation**](#JobsFuseAnimation)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsLoadingImage**](#JobsLoadingImage)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha)
-  - [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsOCTimer**](#JobsOCTimer)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra)
-  - [**MGSwipeTableCellExtra**](#MGSwipeTableCellExtra)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**PPBadgeView**](https://github.com/jkpang/PPBadgeView)
-  - [**RACExtra**](#RACExtra)
-  - [**ReachabilityExtra**](#ReachabilityExtra)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**SRWebSocketExtra**](#SRWebSocketExtra)
-  - [**SZTextViewExtra**](#SZTextViewExtra)
-  - [**SocketRocket**](https://github.com/facebookincubator/SocketRocket)
-  - [**TFPopupExtra**](#TFPopupExtra)
-  - [**XYColorOC**](#XYColorOC)
-  - [**ZFPlayer**](https://github.com/renzifeng/ZFPlayer)
-  - [**ZFPlayerExtra**](#ZFPlayerExtra)
-  - [**ZMJCellExtra**](#ZMJCellExtra)
-  - [**lottie-ios**](https://github.com/airbnb/lottie-ios)
-
-
-### <span id="jobs-toc-heading-249" data-jobs-toc="v2">239、<font id="JobsOCTools">JobsOCTools</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCTools@Pods/JobsOCTools.podspec`
-
-- **上游依赖**
-
-  - [**JobsAppDoor**](#JobsAppDoor)
-
-- **下游依赖**
-
-  - [**AFSecurityPolicyExtra**](#AFSecurityPolicyExtra)
-  - [**FDFullscreenPopGesture**](#FDFullscreenPopGesture)
-  - [**FMDatabaseExtra**](#FMDatabaseExtra)
-  - [**FSCalendar**](#FSCalendar)
-  - [**FSCalendarExtra**](#FSCalendarExtra)
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**HTMLDocumentExtra**](#HTMLDocumentExtra)
-  - [**HXPhotoManagerExtra**](#HXPhotoManagerExtra)
-  - [**HXPhotoViewExtra**](#HXPhotoViewExtra)
-  - [**IQKeyboardManagerExtra**](#IQKeyboardManagerExtra)
-  - [**JXCategoryViewExtra**](#JXCategoryViewExtra)
-  - [**JobsAppTools**](#JobsAppTools)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsCountdownBtn**](#JobsCountdownBtn)
-  - [**JobsCryptography**](#JobsCryptography)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsFuseAnimation**](#JobsFuseAnimation)
-  - [**JobsHotLabel**](#JobsHotLabel)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsLoadingImage**](#JobsLoadingImage)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCCountryCodeCtrl**](#JobsOCCountryCodeCtrl)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCGraphicCaptcha**](#JobsOCGraphicCaptcha)
-  - [**JobsOCKeyboardMgr**](#JobsOCKeyboardMgr)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsOCTimer**](#JobsOCTimer)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**LMJDropdownMenuExtra**](#LMJDropdownMenuExtra)
-  - [**MGSwipeTableCellExtra**](#MGSwipeTableCellExtra)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**PPBadgeView**](https://github.com/jkpang/PPBadgeView)
-  - [**RACExtra**](#RACExtra)
-  - [**ReachabilityExtra**](#ReachabilityExtra)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**SRWebSocketExtra**](#SRWebSocketExtra)
-  - [**SZTextViewExtra**](#SZTextViewExtra)
-  - [**SocketRocket**](https://github.com/facebookincubator/SocketRocket)
-  - [**TFPopupExtra**](#TFPopupExtra)
-  - [**XYColorOC**](#XYColorOC)
-  - [**ZFPlayer**](https://github.com/renzifeng/ZFPlayer)
-  - [**ZFPlayerExtra**](#ZFPlayerExtra)
-  - [**ZMJCellExtra**](#ZMJCellExtra)
-  - [**lottie-ios**](https://github.com/airbnb/lottie-ios)
-
-
-### <span id="jobs-toc-heading-250" data-jobs-toc="v2">240、<font id="JobsOCUILabelScrolling">JobsOCUILabelScrolling</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-96" data-jobs-toc="v2">86、<font id="JobsOCUILabelScrolling">JobsOCUILabelScrolling</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCUILabelScrolling@Pods/JobsOCUILabelScrolling.podspec`
 
@@ -8475,54 +3986,7 @@ Podspec：`JobsByPods/JobsOCUILabelScrolling@Pods/JobsOCUILabelScrolling.podspec
   - [**JobsOCTimer**](#JobsOCTimer)
 
 
-### <span id="jobs-toc-heading-251" data-jobs-toc="v2">241、<font id="JobsOCUILabelScrolling">JobsOCUILabelScrolling</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCUILabelScrolling@Pods/JobsOCUILabelScrolling.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCExcel**](#JobsOCExcel)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCTimer**](#JobsOCTimer)
-
-
-### <span id="jobs-toc-heading-252" data-jobs-toc="v2">242、<font id="JobsOCUILabelScrolling">JobsOCUILabelScrolling</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCUILabelScrolling@Pods/JobsOCUILabelScrolling.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCExcel**](#JobsOCExcel)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCTimer**](#JobsOCTimer)
-
-
-### <span id="jobs-toc-heading-253" data-jobs-toc="v2">243、<font id="JobsOCVideoRecorder">JobsOCVideoRecorder</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCVideoRecorder@Pods/JobsOCVideoRecorder.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**TKPermissionKit**](#TKPermissionKit)
-
-
-### <span id="jobs-toc-heading-254" data-jobs-toc="v2">244、<font id="JobsOCVideoRecorder">JobsOCVideoRecorder</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-97" data-jobs-toc="v2">87、<font id="JobsOCVideoRecorder">JobsOCVideoRecorder</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCVideoRecorder@Pods/JobsOCVideoRecorder.podspec`
 
@@ -8537,34 +4001,7 @@ Podspec：`JobsByPods/JobsOCVideoRecorder@Pods/JobsOCVideoRecorder.podspec`
   - [**TKPermissionKit**](#TKPermissionKit)
 
 
-### <span id="jobs-toc-heading-255" data-jobs-toc="v2">245、<font id="JobsOCVideoRecorder">JobsOCVideoRecorder</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCVideoRecorder@Pods/JobsOCVideoRecorder.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**TKPermissionKit**](#TKPermissionKit)
-
-
-### <span id="jobs-toc-heading-256" data-jobs-toc="v2">246、<font id="JobsOCWebSocket">JobsOCWebSocket</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCWebSocket@Pods/JobsOCWebSocket.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**SRWebSocketExtra**](#SRWebSocketExtra)
-  - [**SocketRocket**](https://github.com/facebookincubator/SocketRocket)
-
-
-### <span id="jobs-toc-heading-257" data-jobs-toc="v2">247、<font id="JobsOCWebSocket">JobsOCWebSocket</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-98" data-jobs-toc="v2">88、<font id="JobsOCWebSocket">JobsOCWebSocket</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsOCWebSocket@Pods/JobsOCWebSocket.podspec`
 
@@ -8576,19 +4013,7 @@ Podspec：`JobsByPods/JobsOCWebSocket@Pods/JobsOCWebSocket.podspec`
   - [**SocketRocket**](https://github.com/facebookincubator/SocketRocket)
 
 
-### <span id="jobs-toc-heading-258" data-jobs-toc="v2">248、<font id="JobsOCWebSocket">JobsOCWebSocket</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsOCWebSocket@Pods/JobsOCWebSocket.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**SRWebSocketExtra**](#SRWebSocketExtra)
-  - [**SocketRocket**](https://github.com/facebookincubator/SocketRocket)
-
-
-### <span id="jobs-toc-heading-259" data-jobs-toc="v2">249、<font id="JobsPresentTransitionMgr">JobsPresentTransitionMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-99" data-jobs-toc="v2">89、<font id="JobsPresentTransitionMgr">JobsPresentTransitionMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsPresentTransitionMgr@Pods/JobsPresentTransitionMgr.podspec`
 
@@ -8600,43 +4025,7 @@ Podspec：`JobsByPods/JobsPresentTransitionMgr@Pods/JobsPresentTransitionMgr.pod
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-260" data-jobs-toc="v2">250、<font id="JobsPresentTransitionMgr">JobsPresentTransitionMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsPresentTransitionMgr@Pods/JobsPresentTransitionMgr.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-261" data-jobs-toc="v2">251、<font id="JobsPresentTransitionMgr">JobsPresentTransitionMgr</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsPresentTransitionMgr@Pods/JobsPresentTransitionMgr.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-262" data-jobs-toc="v2">252、<font id="JobsProgressBar">JobsProgressBar</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsProgressBar@Pods/JobsProgressBar.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-263" data-jobs-toc="v2">253、<font id="JobsProgressBar">JobsProgressBar</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-100" data-jobs-toc="v2">90、<font id="JobsProgressBar">JobsProgressBar</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsProgressBar@Pods/JobsProgressBar.podspec`
 
@@ -8648,39 +4037,7 @@ Podspec：`JobsByPods/JobsProgressBar@Pods/JobsProgressBar.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-264" data-jobs-toc="v2">254、<font id="JobsProgressBar">JobsProgressBar</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsProgressBar@Pods/JobsProgressBar.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-265" data-jobs-toc="v2">255、<font id="JobsRandomUtils">JobsRandomUtils</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsRandomUtils@Pods/JobsRandomUtils.podspec`
-
-- **上游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-
-
-### <span id="jobs-toc-heading-266" data-jobs-toc="v2">256、<font id="JobsRandomUtils">JobsRandomUtils</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsRandomUtils@Pods/JobsRandomUtils.podspec`
-
-- **上游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-
-
-### <span id="jobs-toc-heading-267" data-jobs-toc="v2">257、<font id="JobsRandomUtils">JobsRandomUtils</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-101" data-jobs-toc="v2">91、<font id="JobsRandomUtils">JobsRandomUtils</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsRandomUtils@Pods/JobsRandomUtils.podspec`
 
@@ -8690,7 +4047,7 @@ Podspec：`JobsByPods/JobsRandomUtils@Pods/JobsRandomUtils.podspec`
   - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
 
 
-### <span id="jobs-toc-heading-268" data-jobs-toc="v2">258、<font id="JobsRichTextUtils">JobsRichTextUtils</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-102" data-jobs-toc="v2">92、<font id="JobsRichTextUtils">JobsRichTextUtils</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsRichTextUtils@Pods/JobsRichTextUtils.podspec`
 
@@ -8720,80 +4077,12 @@ Podspec：`JobsByPods/JobsRichTextUtils@Pods/JobsRichTextUtils.podspec`
   - [**XYColorOC**](#XYColorOC)
 
 
-### <span id="jobs-toc-heading-269" data-jobs-toc="v2">259、<font id="JobsRichTextUtils">JobsRichTextUtils</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-103" data-jobs-toc="v2">93、<font id="JobsRustOCR">JobsRustOCR</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsRichTextUtils@Pods/JobsRichTextUtils.podspec`
-
-- **上游依赖**
-
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**XYColorOC**](#XYColorOC)
+Podspec：`JobsByPods/JobsRustOCR@Pods/JobsRustOCR.podspec`
 
 
-### <span id="jobs-toc-heading-270" data-jobs-toc="v2">260、<font id="JobsRichTextUtils">JobsRichTextUtils</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsRichTextUtils@Pods/JobsRichTextUtils.podspec`
-
-- **上游依赖**
-
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsSuspend**](#JobsSuspend)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**XYColorOC**](#XYColorOC)
-
-
-### <span id="jobs-toc-heading-271" data-jobs-toc="v2">261、<font id="JobsScreenCapture">JobsScreenCapture</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsScreenCapture@Pods/JobsScreenCapture.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-
-
-### <span id="jobs-toc-heading-272" data-jobs-toc="v2">262、<font id="JobsScreenCapture">JobsScreenCapture</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-104" data-jobs-toc="v2">94、<font id="JobsScreenCapture">JobsScreenCapture</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsScreenCapture@Pods/JobsScreenCapture.podspec`
 
@@ -8806,76 +4095,7 @@ Podspec：`JobsByPods/JobsScreenCapture@Pods/JobsScreenCapture.podspec`
   - [**Masonry**](https://github.com/SnapKit/Masonry)
 
 
-### <span id="jobs-toc-heading-273" data-jobs-toc="v2">263、<font id="JobsScreenCapture">JobsScreenCapture</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsScreenCapture@Pods/JobsScreenCapture.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-
-
-### <span id="jobs-toc-heading-274" data-jobs-toc="v2">264、<font id="JobsStringUtils">JobsStringUtils</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsStringUtils@Pods/JobsStringUtils.podspec`
-
-- **上游依赖**
-
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDebug**](#JobsDebug)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCOpen**](#JobsOCOpen)
-  - [**JobsOCTimer**](#JobsOCTimer)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-
-
-### <span id="jobs-toc-heading-275" data-jobs-toc="v2">265、<font id="JobsStringUtils">JobsStringUtils</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsStringUtils@Pods/JobsStringUtils.podspec`
-
-- **上游依赖**
-
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsDebug**](#JobsDebug)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCOpen**](#JobsOCOpen)
-  - [**JobsOCTimer**](#JobsOCTimer)
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-
-
-### <span id="jobs-toc-heading-276" data-jobs-toc="v2">266、<font id="JobsStringUtils">JobsStringUtils</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-105" data-jobs-toc="v2">95、<font id="JobsStringUtils">JobsStringUtils</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsStringUtils@Pods/JobsStringUtils.podspec`
 
@@ -8903,7 +4123,7 @@ Podspec：`JobsByPods/JobsStringUtils@Pods/JobsStringUtils.podspec`
   - [**YTKNetworkExtra**](#YTKNetworkExtra)
 
 
-### <span id="jobs-toc-heading-277" data-jobs-toc="v2">267、<font id="JobsSuspend">JobsSuspend</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-106" data-jobs-toc="v2">96、<font id="JobsSuspend">JobsSuspend</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsSuspend@Pods/JobsSuspend.podspec`
 
@@ -8929,73 +4149,7 @@ Podspec：`JobsByPods/JobsSuspend@Pods/JobsSuspend.podspec`
   - [**XYColorOC**](#XYColorOC)
 
 
-### <span id="jobs-toc-heading-278" data-jobs-toc="v2">268、<font id="JobsSuspend">JobsSuspend</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsSuspend@Pods/JobsSuspend.podspec`
-
-- **上游依赖**
-
-  - [**JobsBitsMonitor**](#JobsBitsMonitor)
-  - [**JobsMonitorNetwoking**](#JobsMonitorNetwoking)
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsLoadingImage**](#JobsLoadingImage)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**XYColorOC**](#XYColorOC)
-
-
-### <span id="jobs-toc-heading-279" data-jobs-toc="v2">269、<font id="JobsSuspend">JobsSuspend</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsSuspend@Pods/JobsSuspend.podspec`
-
-- **上游依赖**
-
-  - [**JobsBitsMonitor**](#JobsBitsMonitor)
-  - [**JobsMonitorNetwoking**](#JobsMonitorNetwoking)
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsLoadingImage**](#JobsLoadingImage)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**XYColorOC**](#XYColorOC)
-
-
-### <span id="jobs-toc-heading-280" data-jobs-toc="v2">270、<font id="JobsTabBarCtrl">JobsTabBarCtrl</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsTabBarCtrl@Pods/JobsTabBarCtrl.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-281" data-jobs-toc="v2">271、<font id="JobsTabBarCtrl">JobsTabBarCtrl</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-107" data-jobs-toc="v2">97、<font id="JobsTabBarCtrl">JobsTabBarCtrl</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsTabBarCtrl@Pods/JobsTabBarCtrl.podspec`
 
@@ -9009,71 +4163,7 @@ Podspec：`JobsByPods/JobsTabBarCtrl@Pods/JobsTabBarCtrl.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-282" data-jobs-toc="v2">272、<font id="JobsTabBarCtrl">JobsTabBarCtrl</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsTabBarCtrl@Pods/JobsTabBarCtrl.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-283" data-jobs-toc="v2">273、<font id="JobsTimeUtils">JobsTimeUtils</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsTimeUtils@Pods/JobsTimeUtils.podspec`
-
-- **上游依赖**
-
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**WHToastExtra**](#WHToastExtra)
-
-
-### <span id="jobs-toc-heading-284" data-jobs-toc="v2">274、<font id="JobsTimeUtils">JobsTimeUtils</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsTimeUtils@Pods/JobsTimeUtils.podspec`
-
-- **上游依赖**
-
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**WHToastExtra**](#WHToastExtra)
-
-
-### <span id="jobs-toc-heading-285" data-jobs-toc="v2">275、<font id="JobsTimeUtils">JobsTimeUtils</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-108" data-jobs-toc="v2">98、<font id="JobsTimeUtils">JobsTimeUtils</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsTimeUtils@Pods/JobsTimeUtils.podspec`
 
@@ -9098,22 +4188,7 @@ Podspec：`JobsByPods/JobsTimeUtils@Pods/JobsTimeUtils.podspec`
   - [**WHToastExtra**](#WHToastExtra)
 
 
-### <span id="jobs-toc-heading-286" data-jobs-toc="v2">276、<font id="JobsUploadingProgressView">JobsUploadingProgressView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsUploadingProgressView@Pods/JobsUploadingProgressView.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-287" data-jobs-toc="v2">277、<font id="JobsUploadingProgressView">JobsUploadingProgressView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-109" data-jobs-toc="v2">99、<font id="JobsUploadingProgressView">JobsUploadingProgressView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsUploadingProgressView@Pods/JobsUploadingProgressView.podspec`
 
@@ -9128,22 +4203,7 @@ Podspec：`JobsByPods/JobsUploadingProgressView@Pods/JobsUploadingProgressView.p
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-288" data-jobs-toc="v2">278、<font id="JobsUploadingProgressView">JobsUploadingProgressView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsUploadingProgressView@Pods/JobsUploadingProgressView.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-289" data-jobs-toc="v2">279、<font id="JobsViewNavigator">JobsViewNavigator</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-110" data-jobs-toc="v2">100、<font id="JobsViewNavigator">JobsViewNavigator</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsViewNavigator@Pods/JobsViewNavigator.podspec`
 
@@ -9160,63 +4220,7 @@ Podspec：`JobsByPods/JobsViewNavigator@Pods/JobsViewNavigator.podspec`
   - [**Masonry**](https://github.com/SnapKit/Masonry)
 
 
-### <span id="jobs-toc-heading-290" data-jobs-toc="v2">280、<font id="JobsViewNavigator">JobsViewNavigator</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsViewNavigator@Pods/JobsViewNavigator.podspec`
-
-- **上游依赖**
-
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-
-
-### <span id="jobs-toc-heading-291" data-jobs-toc="v2">281、<font id="JobsViewNavigator">JobsViewNavigator</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsViewNavigator@Pods/JobsViewNavigator.podspec`
-
-- **上游依赖**
-
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-
-
-### <span id="jobs-toc-heading-292" data-jobs-toc="v2">282、<font id="JobsViewPush">JobsViewPush</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsViewPush@Pods/JobsViewPush.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-293" data-jobs-toc="v2">283、<font id="JobsViewPush">JobsViewPush</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsViewPush@Pods/JobsViewPush.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-294" data-jobs-toc="v2">284、<font id="JobsViewPush">JobsViewPush</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-111" data-jobs-toc="v2">101、<font id="JobsViewPush">JobsViewPush</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsViewPush@Pods/JobsViewPush.podspec`
 
@@ -9227,7 +4231,7 @@ Podspec：`JobsByPods/JobsViewPush@Pods/JobsViewPush.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-295" data-jobs-toc="v2">285、<font id="JobsWallet">JobsWallet</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-112" data-jobs-toc="v2">102、<font id="JobsWallet">JobsWallet</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/JobsWallet@Pods/JobsWallet.podspec`
 
@@ -9244,41 +4248,7 @@ Podspec：`JobsByPods/JobsWallet@Pods/JobsWallet.podspec`
   - [**XYColorOC**](#XYColorOC)
 
 
-### <span id="jobs-toc-heading-296" data-jobs-toc="v2">286、<font id="JobsWallet">JobsWallet</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsWallet@Pods/JobsWallet.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**XYColorOC**](#XYColorOC)
-
-
-### <span id="jobs-toc-heading-297" data-jobs-toc="v2">287、<font id="JobsWallet">JobsWallet</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/JobsWallet@Pods/JobsWallet.podspec`
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModel**](#JobsModel)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**XYColorOC**](#XYColorOC)
-
-
-### <span id="jobs-toc-heading-298" data-jobs-toc="v2">288、<font id="LMJDropdownMenuExtra">LMJDropdownMenuExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-113" data-jobs-toc="v2">103、<font id="LMJDropdownMenuExtra">LMJDropdownMenuExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/LMJDropdownMenuExtra@Pods/LMJDropdownMenuExtra.podspec`
 
@@ -9294,69 +4264,7 @@ Podspec：`JobsByPods/LMJDropdownMenuExtra@Pods/LMJDropdownMenuExtra.podspec`
   - [**LMJDropdownMenu**](https://github.com/JerryLMJ/LMJDropdownMenu)
 
 
-### <span id="jobs-toc-heading-299" data-jobs-toc="v2">289、<font id="LMJDropdownMenuExtra">LMJDropdownMenuExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/LMJDropdownMenuExtra@Pods/LMJDropdownMenuExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**LMJDropdownMenu**](https://github.com/JerryLMJ/LMJDropdownMenu)
-
-
-### <span id="jobs-toc-heading-300" data-jobs-toc="v2">290、<font id="LMJDropdownMenuExtra">LMJDropdownMenuExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/LMJDropdownMenuExtra@Pods/LMJDropdownMenuExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**LMJDropdownMenu**](https://github.com/JerryLMJ/LMJDropdownMenu)
-
-
-### <span id="jobs-toc-heading-301" data-jobs-toc="v2">291、<font id="MGSwipeTableCellExtra">MGSwipeTableCellExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/MGSwipeTableCellExtra@Pods/MGSwipeTableCellExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**MGSwipeTableCell**](https://github.com/MortimerGoro/MGSwipeTableCell)
-
-
-### <span id="jobs-toc-heading-302" data-jobs-toc="v2">292、<font id="MGSwipeTableCellExtra">MGSwipeTableCellExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/MGSwipeTableCellExtra@Pods/MGSwipeTableCellExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**MGSwipeTableCell**](https://github.com/MortimerGoro/MGSwipeTableCell)
-
-
-### <span id="jobs-toc-heading-303" data-jobs-toc="v2">293、<font id="MGSwipeTableCellExtra">MGSwipeTableCellExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-114" data-jobs-toc="v2">104、<font id="MGSwipeTableCellExtra">MGSwipeTableCellExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/MGSwipeTableCellExtra@Pods/MGSwipeTableCellExtra.podspec`
 
@@ -9371,42 +4279,7 @@ Podspec：`JobsByPods/MGSwipeTableCellExtra@Pods/MGSwipeTableCellExtra.podspec`
   - [**MGSwipeTableCell**](https://github.com/MortimerGoro/MGSwipeTableCell)
 
 
-### <span id="jobs-toc-heading-304" data-jobs-toc="v2">294、<font id="MJRefreshExtra">MJRefreshExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/MJRefreshExtra@Pods/MJRefreshExtra.podspec`
-
-- **上游依赖**
-
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsLoadingImage**](#JobsLoadingImage)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh)
-  - [**TABAnimated**](#TABAnimated)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**XYColorOC**](#XYColorOC)
-  - [**XZMRefresh**](https://github.com/xiezhongmin/XZMRefresh)
-  - [**lottie-ios**](https://github.com/airbnb/lottie-ios)
-
-
-### <span id="jobs-toc-heading-305" data-jobs-toc="v2">295、<font id="MJRefreshExtra">MJRefreshExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-115" data-jobs-toc="v2">105、<font id="MJRefreshExtra">MJRefreshExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/MJRefreshExtra@Pods/MJRefreshExtra.podspec`
 
@@ -9441,42 +4314,7 @@ Podspec：`JobsByPods/MJRefreshExtra@Pods/MJRefreshExtra.podspec`
   - [**lottie-ios**](https://github.com/airbnb/lottie-ios)
 
 
-### <span id="jobs-toc-heading-306" data-jobs-toc="v2">296、<font id="MJRefreshExtra">MJRefreshExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/MJRefreshExtra@Pods/MJRefreshExtra.podspec`
-
-- **上游依赖**
-
-  - [**GKCustomNavigationBarExtra**](#GKCustomNavigationBarExtra)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsDeviceInfo**](#JobsDeviceInfo)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsLoadingImage**](#JobsLoadingImage)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsRichTextUtils**](#JobsRichTextUtils)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh)
-  - [**TABAnimated**](#TABAnimated)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**XYColorOC**](#XYColorOC)
-  - [**XZMRefresh**](https://github.com/xiezhongmin/XZMRefresh)
-  - [**lottie-ios**](https://github.com/airbnb/lottie-ios)
-
-
-### <span id="jobs-toc-heading-307" data-jobs-toc="v2">297、<font id="RACExtra">RACExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-116" data-jobs-toc="v2">106、<font id="RACExtra">RACExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/RACExtra@Pods/RACExtra.podspec`
 
@@ -9485,37 +4323,7 @@ Podspec：`JobsByPods/RACExtra@Pods/RACExtra.podspec`
   - [**JobsOCTools**](#JobsOCTools)
 
 
-### <span id="jobs-toc-heading-308" data-jobs-toc="v2">298、<font id="ReachabilityExtra">ReachabilityExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ReachabilityExtra@Pods/ReachabilityExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**Reachability**](https://github.com/tonymillion/Reachability)
-
-
-### <span id="jobs-toc-heading-309" data-jobs-toc="v2">299、<font id="ReachabilityExtra">ReachabilityExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ReachabilityExtra@Pods/ReachabilityExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**Reachability**](https://github.com/tonymillion/Reachability)
-
-
-### <span id="jobs-toc-heading-310" data-jobs-toc="v2">300、<font id="ReachabilityExtra">ReachabilityExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-117" data-jobs-toc="v2">107、<font id="ReachabilityExtra">ReachabilityExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/ReachabilityExtra@Pods/ReachabilityExtra.podspec`
 
@@ -9530,7 +4338,7 @@ Podspec：`JobsByPods/ReachabilityExtra@Pods/ReachabilityExtra.podspec`
   - [**Reachability**](https://github.com/tonymillion/Reachability)
 
 
-### <span id="jobs-toc-heading-311" data-jobs-toc="v2">301、<font id="SRWebSocketExtra">SRWebSocketExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-118" data-jobs-toc="v2">108、<font id="SRWebSocketExtra">SRWebSocketExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/SRWebSocketExtra@Pods/SRWebSocketExtra.podspec`
 
@@ -9546,39 +4354,7 @@ Podspec：`JobsByPods/SRWebSocketExtra@Pods/SRWebSocketExtra.podspec`
   - [**SocketRocket**](https://github.com/facebookincubator/SocketRocket)
 
 
-### <span id="jobs-toc-heading-312" data-jobs-toc="v2">302、<font id="SRWebSocketExtra">SRWebSocketExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SRWebSocketExtra@Pods/SRWebSocketExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsOCWebSocket**](#JobsOCWebSocket)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**SocketRocket**](https://github.com/facebookincubator/SocketRocket)
-
-
-### <span id="jobs-toc-heading-313" data-jobs-toc="v2">303、<font id="SRWebSocketExtra">SRWebSocketExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SRWebSocketExtra@Pods/SRWebSocketExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-  - [**JobsOCWebSocket**](#JobsOCWebSocket)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**SocketRocket**](https://github.com/facebookincubator/SocketRocket)
-
-
-### <span id="jobs-toc-heading-314" data-jobs-toc="v2">304、<font id="SYSAlertControllerExtra">SYSAlertControllerExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-119" data-jobs-toc="v2">109、<font id="SYSAlertControllerExtra">SYSAlertControllerExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/SYSAlertControllerExtra@Pods/SYSAlertControllerExtra.podspec`
 
@@ -9595,41 +4371,7 @@ Podspec：`JobsByPods/SYSAlertControllerExtra@Pods/SYSAlertControllerExtra.podsp
   - [**WHToastExtra**](#WHToastExtra)
 
 
-### <span id="jobs-toc-heading-315" data-jobs-toc="v2">305、<font id="SYSAlertControllerExtra">SYSAlertControllerExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SYSAlertControllerExtra@Pods/SYSAlertControllerExtra.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**WHToast**](https://github.com/remember17/WHToast)
-  - [**WHToastExtra**](#WHToastExtra)
-
-
-### <span id="jobs-toc-heading-316" data-jobs-toc="v2">306、<font id="SYSAlertControllerExtra">SYSAlertControllerExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SYSAlertControllerExtra@Pods/SYSAlertControllerExtra.podspec`
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**WHToast**](https://github.com/remember17/WHToast)
-  - [**WHToastExtra**](#WHToastExtra)
-
-
-### <span id="jobs-toc-heading-317" data-jobs-toc="v2">307、<font id="SZTextViewExtra">SZTextViewExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-120" data-jobs-toc="v2">110、<font id="SZTextViewExtra">SZTextViewExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/SZTextViewExtra@Pods/SZTextViewExtra.podspec`
 
@@ -9645,39 +4387,7 @@ Podspec：`JobsByPods/SZTextViewExtra@Pods/SZTextViewExtra.podspec`
   - [**SZTextView**](https://github.com/glaszig/SZTextView)
 
 
-### <span id="jobs-toc-heading-318" data-jobs-toc="v2">308、<font id="SZTextViewExtra">SZTextViewExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SZTextViewExtra@Pods/SZTextViewExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**SZTextView**](https://github.com/glaszig/SZTextView)
-
-
-### <span id="jobs-toc-heading-319" data-jobs-toc="v2">309、<font id="SZTextViewExtra">SZTextViewExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/SZTextViewExtra@Pods/SZTextViewExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**SZTextView**](https://github.com/glaszig/SZTextView)
-
-
-### <span id="jobs-toc-heading-320" data-jobs-toc="v2">310、<font id="TABAnimated">TABAnimated</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-121" data-jobs-toc="v2">111、<font id="TABAnimated">TABAnimated</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/ManualByOCPods@Pods/TABAnimated/TABAnimated.podspec`
 
@@ -9692,7 +4402,7 @@ Podspec：`JobsByPods/ManualByOCPods@Pods/TABAnimated/TABAnimated.podspec`
   - [**MJRefreshExtra**](#MJRefreshExtra)
 
 
-### <span id="jobs-toc-heading-321" data-jobs-toc="v2">311、<font id="TFPopup">TFPopup</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-122" data-jobs-toc="v2">112、<font id="TFPopup">TFPopup</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/ManualByOCPods@Pods/TFPopup/TFPopup.podspec`
 
@@ -9707,47 +4417,7 @@ Podspec：`JobsByPods/ManualByOCPods@Pods/TFPopup/TFPopup.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-322" data-jobs-toc="v2">312、<font id="TFPopupExtra">TFPopupExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/TFPopupExtra@Pods/TFPopupExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**TFPopup**](#TFPopup)
-
-
-### <span id="jobs-toc-heading-323" data-jobs-toc="v2">313、<font id="TFPopupExtra">TFPopupExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/TFPopupExtra@Pods/TFPopupExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsByOCPods**](#JobsByOCPods)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsFiltrationView**](#JobsFiltrationView)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**TFPopup**](#TFPopup)
-
-
-### <span id="jobs-toc-heading-324" data-jobs-toc="v2">314、<font id="TFPopupExtra">TFPopupExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-123" data-jobs-toc="v2">113、<font id="TFPopupExtra">TFPopupExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/TFPopupExtra@Pods/TFPopupExtra.podspec`
 
@@ -9767,7 +4437,7 @@ Podspec：`JobsByPods/TFPopupExtra@Pods/TFPopupExtra.podspec`
   - [**TFPopup**](#TFPopup)
 
 
-### <span id="jobs-toc-heading-325" data-jobs-toc="v2">315、<font id="TKPermissionKit">TKPermissionKit</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-124" data-jobs-toc="v2">114、<font id="TKPermissionKit">TKPermissionKit</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/ManualByOCPods@Pods/TKPermissionKit/TKPermissionKit.podspec`
 
@@ -9783,7 +4453,7 @@ Podspec：`JobsByPods/ManualByOCPods@Pods/TKPermissionKit/TKPermissionKit.podspe
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-326" data-jobs-toc="v2">316、<font id="Texture">Texture</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-125" data-jobs-toc="v2">115、<font id="Texture">Texture</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/ManualByOCPods@Pods/Texture/Texture.podspec`
 
@@ -9799,18 +4469,7 @@ Podspec：`JobsByPods/ManualByOCPods@Pods/Texture/Texture.podspec`
   - **Yoga**
 
 
-### <span id="jobs-toc-heading-327" data-jobs-toc="v2">317、<font id="This">This</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/This@Pods/This.podspec`
-
-- **上游依赖**
-
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsCustomView**](#JobsCustomView)
-
-
-### <span id="jobs-toc-heading-328" data-jobs-toc="v2">318、<font id="This">This</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-126" data-jobs-toc="v2">116、<font id="This">This</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/This@Pods/This.podspec`
 
@@ -9821,48 +4480,7 @@ Podspec：`JobsByPods/This@Pods/This.podspec`
   - [**JobsCustomView**](#JobsCustomView)
 
 
-### <span id="jobs-toc-heading-329" data-jobs-toc="v2">319、<font id="This">This</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/This@Pods/This.podspec`
-
-- **上游依赖**
-
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsCustomView**](#JobsCustomView)
-
-
-### <span id="jobs-toc-heading-330" data-jobs-toc="v2">320、<font id="UIBaseTextFieldDSL">UIBaseTextFieldDSL</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/UIBaseTextFieldDSL@Pods/UIBaseTextFieldDSL.podspec`
-
-- **上游依赖**
-
-  - [**JobsAppDoor**](#JobsAppDoor)
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-331" data-jobs-toc="v2">321、<font id="UIBaseTextFieldDSL">UIBaseTextFieldDSL</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/UIBaseTextFieldDSL@Pods/UIBaseTextFieldDSL.podspec`
-
-- **上游依赖**
-
-  - [**JobsAppDoor**](#JobsAppDoor)
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDefs**](#JobsOCDefs)
-
-
-### <span id="jobs-toc-heading-332" data-jobs-toc="v2">322、<font id="UIBaseTextFieldDSL">UIBaseTextFieldDSL</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-127" data-jobs-toc="v2">117、<font id="UIBaseTextFieldDSL">UIBaseTextFieldDSL</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/UIBaseTextFieldDSL@Pods/UIBaseTextFieldDSL.podspec`
 
@@ -9877,7 +4495,7 @@ Podspec：`JobsByPods/UIBaseTextFieldDSL@Pods/UIBaseTextFieldDSL.podspec`
   - [**JobsOCDefs**](#JobsOCDefs)
 
 
-### <span id="jobs-toc-heading-333" data-jobs-toc="v2">323、<font id="WHToastExtra">WHToastExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-128" data-jobs-toc="v2">118、<font id="WHToastExtra">WHToastExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/WHToastExtra@Pods/WHToastExtra.podspec`
 
@@ -9912,77 +4530,7 @@ Podspec：`JobsByPods/WHToastExtra@Pods/WHToastExtra.podspec`
   - [**XYColorOC**](#XYColorOC)
 
 
-### <span id="jobs-toc-heading-334" data-jobs-toc="v2">324、<font id="WHToastExtra">WHToastExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/WHToastExtra@Pods/WHToastExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsOCTimer**](#JobsOCTimer)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**SYSAlertControllerExtra**](#SYSAlertControllerExtra)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)
-  - [**WHToast**](https://github.com/remember17/WHToast)
-  - [**XYColorOC**](#XYColorOC)
-
-
-### <span id="jobs-toc-heading-335" data-jobs-toc="v2">325、<font id="WHToastExtra">WHToastExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/WHToastExtra@Pods/WHToastExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsBasePopupView**](#JobsBasePopupView)
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsNavBar**](#JobsNavBar)
-  - [**JobsNavigationTransitionMgr**](#JobsNavigationTransitionMgr)
-  - [**JobsOCRuntimeKits**](#JobsOCRuntimeKits)
-  - [**JobsOCTimer**](#JobsOCTimer)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**MJRefreshExtra**](#MJRefreshExtra)
-  - [**SYSAlertControllerExtra**](#SYSAlertControllerExtra)
-  - [**YTKNetworkExtra**](#YTKNetworkExtra)
-
-- **下游依赖**
-
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsClass**](#JobsClass)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**Masonry**](https://github.com/SnapKit/Masonry)
-  - [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC)
-  - [**SDWebImage**](https://github.com/SDWebImage/SDWebImage)
-  - [**WHToast**](https://github.com/remember17/WHToast)
-  - [**XYColorOC**](#XYColorOC)
-
-
-### <span id="jobs-toc-heading-336" data-jobs-toc="v2">326、<font id="WMZCode">WMZCode</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-129" data-jobs-toc="v2">119、<font id="WMZCode">WMZCode</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/ManualByOCPods@Pods/WMZCode/WMZCode.podspec`
 
@@ -9995,7 +4543,7 @@ Podspec：`JobsByPods/ManualByOCPods@Pods/WMZCode/WMZCode.podspec`
   - [**JobsOCProtocols**](#JobsOCProtocols)
 
 
-### <span id="jobs-toc-heading-337" data-jobs-toc="v2">327、<font id="XYColorOC">XYColorOC</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-130" data-jobs-toc="v2">120、<font id="XYColorOC">XYColorOC</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/ManualByOCPods@Pods/XYColorOC/XYColorOC.podspec`
 
@@ -10021,34 +4569,7 @@ Podspec：`JobsByPods/ManualByOCPods@Pods/XYColorOC/XYColorOC.podspec`
   - [**WHToastExtra**](#WHToastExtra)
 
 
-### <span id="jobs-toc-heading-338" data-jobs-toc="v2">328、<font id="YTKNetworkExtra">YTKNetworkExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/YTKNetworkExtra@Pods/YTKNetworkExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-
-- **下游依赖**
-
-  - [**AFNetworking**](https://github.com/AFNetworking/AFNetworking)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**YTKNetwork**](https://github.com/yuantiku/YTKNetwork)
-
-
-### <span id="jobs-toc-heading-339" data-jobs-toc="v2">329、<font id="YTKNetworkExtra">YTKNetworkExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-131" data-jobs-toc="v2">121、<font id="YTKNetworkExtra">YTKNetworkExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/YTKNetworkExtra@Pods/YTKNetworkExtra.podspec`
 
@@ -10075,39 +4596,12 @@ Podspec：`JobsByPods/YTKNetworkExtra@Pods/YTKNetworkExtra.podspec`
   - [**YTKNetwork**](https://github.com/yuantiku/YTKNetwork)
 
 
-### <span id="jobs-toc-heading-340" data-jobs-toc="v2">330、<font id="YTKNetworkExtra">YTKNetworkExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/YTKNetworkExtra@Pods/YTKNetworkExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsAPIs**](#JobsAPIs)
-  - [**JobsCustomView**](#JobsCustomView)
-  - [**JobsLinkageMenuView**](#JobsLinkageMenuView)
-
-- **下游依赖**
-
-  - [**AFNetworking**](https://github.com/AFNetworking/AFNetworking)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsLanMgr**](#JobsLanMgr)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsModelDSL**](#JobsModelDSL)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**JobsOCProtocols**](#JobsOCProtocols)
-  - [**JobsStringUtils**](#JobsStringUtils)
-  - [**JobsTimeUtils**](#JobsTimeUtils)
-  - [**MJExtension**](https://github.com/CoderMJLee/MJExtension)
-  - [**WHToastExtra**](#WHToastExtra)
-  - [**YTKNetwork**](https://github.com/yuantiku/YTKNetwork)
-
-
-### <span id="jobs-toc-heading-341" data-jobs-toc="v2">331、<font id="YYKits">YYKits</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-132" data-jobs-toc="v2">122、<font id="YYKits">YYKits</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/ManualByOCPods@Pods/YYKits/YYKits.podspec`
 
 
-### <span id="jobs-toc-heading-342" data-jobs-toc="v2">332、<font id="ZBNetworking">ZBNetworking</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-133" data-jobs-toc="v2">123、<font id="ZBNetworking">ZBNetworking</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/ManualByOCPods@Pods/ZBNetworking/ZBNetworking.podspec`
 
@@ -10116,7 +4610,7 @@ Podspec：`JobsByPods/ManualByOCPods@Pods/ZBNetworking/ZBNetworking.podspec`
   - [**AFNetworking**](https://github.com/AFNetworking/AFNetworking)
 
 
-### <span id="jobs-toc-heading-343" data-jobs-toc="v2">333、<font id="ZFPlayerExtra">ZFPlayerExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-134" data-jobs-toc="v2">124、<font id="ZFPlayerExtra">ZFPlayerExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/ZFPlayerExtra@Pods/ZFPlayerExtra.podspec`
 
@@ -10134,43 +4628,7 @@ Podspec：`JobsByPods/ZFPlayerExtra@Pods/ZFPlayerExtra.podspec`
   - [**ZFPlayer**](https://github.com/renzifeng/ZFPlayer)
 
 
-### <span id="jobs-toc-heading-344" data-jobs-toc="v2">334、<font id="ZFPlayerExtra">ZFPlayerExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ZFPlayerExtra@Pods/ZFPlayerExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**ZFPlayer**](https://github.com/renzifeng/ZFPlayer)
-
-
-### <span id="jobs-toc-heading-345" data-jobs-toc="v2">335、<font id="ZFPlayerExtra">ZFPlayerExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ZFPlayerExtra@Pods/ZFPlayerExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsAppDoor**](#JobsAppDoor)
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**ZFPlayer**](https://github.com/renzifeng/ZFPlayer)
-
-
-### <span id="jobs-toc-heading-346" data-jobs-toc="v2">336、<font id="ZMJCellExtra">ZMJCellExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-135" data-jobs-toc="v2">125、<font id="ZMJCellExtra">ZMJCellExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/ZMJCellExtra@Pods/ZMJCellExtra.podspec`
 
@@ -10188,43 +4646,7 @@ Podspec：`JobsByPods/ZMJCellExtra@Pods/ZMJCellExtra.podspec`
   - [**ZMJGanttChart**](https://github.com/keshiim/ZMJGanttChart)
 
 
-### <span id="jobs-toc-heading-347" data-jobs-toc="v2">337、<font id="ZMJCellExtra">ZMJCellExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Release-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ZMJCellExtra@Pods/ZMJCellExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**ZMJGanttChart**](https://github.com/keshiim/ZMJGanttChart)
-
-
-### <span id="jobs-toc-heading-348" data-jobs-toc="v2">338、<font id="ZMJCellExtra">ZMJCellExtra</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-Podspec：`work/JobsPodsStability/full/Products/Debug-iphonesimulator/JobsOCBaseConfigDemo.app/JobsMarkdownDocuments.bundle/Documents/JobsByPods/ZMJCellExtra@Pods/ZMJCellExtra.podspec`
-
-- **上游依赖**
-
-  - [**JobsOCTools**](#JobsOCTools)
-
-- **下游依赖**
-
-  - [**JobsBaseUI**](#JobsBaseUI)
-  - [**JobsBlock**](#JobsBlock)
-  - [**JobsMakes**](#JobsMakes)
-  - [**JobsOCDSL**](#JobsOCDSL)
-  - [**JobsOCDefs**](#JobsOCDefs)
-  - [**ZMJGanttChart**](https://github.com/keshiim/ZMJGanttChart)
-
-
-### <span id="jobs-toc-heading-349" data-jobs-toc="v2">339、<font id="ZWPullMenuView">ZWPullMenuView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-136" data-jobs-toc="v2">126、<font id="ZWPullMenuView">ZWPullMenuView</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/ManualByOCPods@Pods/ZWPullMenuView/ZWPullMenuView.podspec`
 
@@ -10237,7 +4659,7 @@ Podspec：`JobsByPods/ManualByOCPods@Pods/ZWPullMenuView/ZWPullMenuView.podspec`
   - [**JobsByOCPods**](#JobsByOCPods)
 
 
-## <span id="jobs-toc-heading-350" data-jobs-toc="v2">九、生成的文件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-137" data-jobs-toc="v2">九、生成的文件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - `PodspecDependencies_interactive.html`：可搜索、可拖拽、可缩放动态图，内置 `2D 关系图` / `3D 空间图` 切换
 - `PodspecDependencies.md`：本报告

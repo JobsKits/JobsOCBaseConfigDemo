@@ -8,12 +8,12 @@
 
 /* Begin PBXBuildFile section */
 		0914C5907BA49F2FC8811CC4 /* JobsOCBaseConfigDemoUITestsLaunchTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 0E7E591D6C4D0C6BBBD252B2 /* JobsOCBaseConfigDemoUITestsLaunchTests.m */; };
+		1577ADE3CE2A9C68D103AE5D /* Pods_JobsOCBaseConfigDemoTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DF32FAB93EAB83B4B0296D5D /* Pods_JobsOCBaseConfigDemoTests.framework */; };
 		30238BC1D50902CA6D066A27 /* Pods_JobsOCBaseConfigDemo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8BE608D790F4B9DDF11D6090 /* Pods_JobsOCBaseConfigDemo.framework */; };
 		BC1C719151A2A5E6269A5C16 /* JobsOCBaseConfigDemoTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C920BD66667884C72A4E65C3 /* JobsOCBaseConfigDemoTests.m */; };
 		ED67DD17E96F487CDFFD4C46 /* JobsOCBaseConfigDemoUITests.m in Sources */ = {isa = PBXBuildFile; fileRef = 1367FE9E27F6821172EED101 /* JobsOCBaseConfigDemoUITests.m */; };
 		F20000012F22000100C0DE01 /* JobsOCWidgetExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = F20000042F22000100C0DE01 /* JobsOCWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		FD5160958FC5B3F4F6F55BCF /* JobsOCDeviceGuardLaunchTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 5C07B4BF400BC7367305831F /* JobsOCDeviceGuardLaunchTests.m */; };
-		C61E9C376157007E481087E3 /* DerivedAppIconAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9A10B42CCD77F150E93607C9 /* DerivedAppIconAssets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -83,7 +83,6 @@
 		27F667EB859B4DC3250541AF /* JobsAudioSessionFixture.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsAudioSessionFixture.h; sourceTree = "<group>"; };
 		286ECD64DC96CA018A6BA7C5 /* JobsOCDSLAnimatedNumberStabilityTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsOCDSLAnimatedNumberStabilityTests.h; sourceTree = "<group>"; };
 		2878F02F869EC256676A8370 /* Pods-JobsOCBaseConfigDemo.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JobsOCBaseConfigDemo.debug.xcconfig"; path = "Target Support Files/Pods-JobsOCBaseConfigDemo/Pods-JobsOCBaseConfigDemo.debug.xcconfig"; sourceTree = "<group>"; };
-		D3A781313263C15C19640C9C /* Pods-JobsOCBaseConfigDemoTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JobsOCBaseConfigDemoTests.debug.xcconfig"; path = "Target Support Files/Pods-JobsOCBaseConfigDemoTests/Pods-JobsOCBaseConfigDemoTests.debug.xcconfig"; sourceTree = "<group>"; };
 		29B35FCECA5CB9D93EC9A419 /* JobsUIKitRegistrationTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JobsUIKitRegistrationTests.m; sourceTree = "<group>"; };
 		29ECB606BF5007B2DD499B66 /* JobsMarqueeViewStabilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JobsMarqueeViewStabilityTests.m; sourceTree = "<group>"; };
 		334CF99DDFCA3454B0232D2C /* JobsSplashCacheFixture.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsSplashCacheFixture.h; sourceTree = "<group>"; };
@@ -106,6 +105,7 @@
 		54629834A5C91E9A8BEE5D24 /* JobsAudioPlayerInitializationFixture.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsAudioPlayerInitializationFixture.h; sourceTree = "<group>"; };
 		54840A153704023CEA553BB6 /* JobsClassLifecycleTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsClassLifecycleTests.h; sourceTree = "<group>"; };
 		560A5B08BF5F0091A74E2A64 /* JobsUIKitRegistrationTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsUIKitRegistrationTests.h; sourceTree = "<group>"; };
+		568EABBA6DA6838704BA71F4 /* Pods-JobsOCBaseConfigDemoTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JobsOCBaseConfigDemoTests.release.xcconfig"; path = "Target Support Files/Pods-JobsOCBaseConfigDemoTests/Pods-JobsOCBaseConfigDemoTests.release.xcconfig"; sourceTree = "<group>"; };
 		5712AB0C41A940E9BB6A2D92 /* JobsNavigationTransitionTestContext.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JobsNavigationTransitionTestContext.m; sourceTree = "<group>"; };
 		5776D5356BEE10B0FB2E7FD0 /* JobsNavigationTransitionMgrStabilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JobsNavigationTransitionMgrStabilityTests.m; sourceTree = "<group>"; };
 		59A1AAA5D361D2B03E281525 /* JobsOCSnowflakeStabilityTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsOCSnowflakeStabilityTests.h; sourceTree = "<group>"; };
@@ -168,17 +168,51 @@
 		B53DD71881343065993521D3 /* JobsCipherCompatibilityTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsCipherCompatibilityTests.h; sourceTree = "<group>"; };
 		B8C0B2C484C58B0DABEF50B2 /* JobsModelTimestampTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JobsModelTimestampTests.m; sourceTree = "<group>"; };
 		BBF923DDFD0D6EDE07B7A2CE /* JobsCallbackLifecycleTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JobsCallbackLifecycleTests.m; sourceTree = "<group>"; };
-		BC23F37683B7F66536BE5CDF /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = "wrapper.pb-project"; path = "ScriptsByPods/自动化测试相关脚本/【MacOS】🧪iOS自动巡检.command/Runner/JobsCrashCrawler.xcodeproj"; sourceTree = SOURCE_ROOT; };
 		BF23009E0431F05AE9C9C1AA /* JobsOCBaseConfigDemoUITests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsOCBaseConfigDemoUITests.h; sourceTree = "<group>"; };
 		C014C3F3A2E31F113CB64462 /* JobsProgressBarStabilityTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsProgressBarStabilityTests.h; sourceTree = "<group>"; };
 		C02A930824319AAE25205397 /* JobsOCSkeletonViewStabilityTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsOCSkeletonViewStabilityTests.h; sourceTree = "<group>"; };
 		C401DA937BD6B1FE00808367 /* JobsModelTimestampTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsModelTimestampTests.h; sourceTree = "<group>"; };
 		C50913B32F85D89000F261DA /* JobsOCBaseConfigDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JobsOCBaseConfigDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		C5DD47E830A963CA00DD0A97 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
-		C5DD480830A963CA00DD0A97 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
-		C5DD482A30A963CA00DD0A97 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
-		C5DD535230A963CA00DD0A97 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
-		C5DD537730A963CA00DD0A97 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C54A768530B3F9FB003171E5 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C54A76A530B3F9FB003171E5 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C54A76C730B3F9FB003171E5 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C54A81EF30B3F9FB003171E5 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C54A821430B3F9FB003171E5 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C59F1B4930AF20F00021DF83 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C59F1B6930AF20F00021DF83 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C59F1B8B30AF20F00021DF83 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C59F26B330AF20F00021DF83 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C59F26D830AF20F00021DF83 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C59F663030AF0D050021DF83 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C59F665030AF0D050021DF83 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C59F667230AF0D050021DF83 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C59F719A30AF0D050021DF83 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C59F71BF30AF0D050021DF83 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5D804A930B880DC00F2FF48 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5D804C930B880DC00F2FF48 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5D804EB30B880DC00F2FF48 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5D8101330B880DC00F2FF48 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5D8103830B880DC00F2FF48 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5D8278A30B88F8300F2FF48 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5D827AA30B88F8300F2FF48 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5D827CC30B88F8300F2FF48 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5D832F430B88F8300F2FF48 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5D8331930B88F8300F2FF48 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5D86A3530B8AA5D00F2FF48 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5D86A5530B8AA5D00F2FF48 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5D86A7730B8AA5D00F2FF48 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5D8759F30B8AA5D00F2FF48 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5D875C430B8AA5D00F2FF48 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5D8C23730B87A8100F2FF48 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5D8C25730B87A8100F2FF48 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5D8C27930B87A8100F2FF48 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5D8CDA130B87A8100F2FF48 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5D8CDC630B87A8100F2FF48 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5DC9EB230B577DA000CF664 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5DC9ED230B577DA000CF664 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5DC9EF430B577DA000CF664 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5DCAA1C30B577DA000CF664 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C5DCAA4130B577DA000CF664 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
 		C5E5D48581F2B340FFFF01E0 /* JobsAPIRequestProtocolFixture.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsAPIRequestProtocolFixture.h; sourceTree = "<group>"; };
 		C8D382144B293D99B3D5C2AE /* JobsSplashTransferTaskFixture.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JobsSplashTransferTaskFixture.m; sourceTree = "<group>"; };
 		C920BD66667884C72A4E65C3 /* JobsOCBaseConfigDemoTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = JobsOCBaseConfigDemoTests.m; sourceTree = "<group>"; };
@@ -191,6 +225,7 @@
 		CF279F6848E2E96BD82D5CF2 /* JobsWindowFixture.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsWindowFixture.h; sourceTree = "<group>"; };
 		D1ACE309811F26C5FDEDB883 /* run_regression.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = run_regression.rb; sourceTree = "<group>"; };
 		D214D159AD7C35B0DAD508B5 /* JobsBioKitStabilityTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsBioKitStabilityTests.h; sourceTree = "<group>"; };
+		D3A781313263C15C19640C9C /* Pods-JobsOCBaseConfigDemoTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JobsOCBaseConfigDemoTests.debug.xcconfig"; path = "Target Support Files/Pods-JobsOCBaseConfigDemoTests/Pods-JobsOCBaseConfigDemoTests.debug.xcconfig"; sourceTree = "<group>"; };
 		D3E80F2757A340B866924F7E /* JobsOCAudioRecorderStabilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JobsOCAudioRecorderStabilityTests.m; sourceTree = "<group>"; };
 		D42C8B55E6D0D28D9A693EBA /* run_regression.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = run_regression.rb; sourceTree = "<group>"; };
 		D47957DF9CEBCC6AFB79A12D /* JobsOCBaseConfigDemoUITestsLaunchTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsOCBaseConfigDemoUITestsLaunchTests.h; sourceTree = "<group>"; };
@@ -202,6 +237,7 @@
 		DBEC31B9A46F350A6560A54C /* record_reactiveobjc.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = record_reactiveobjc.rb; sourceTree = "<group>"; };
 		DD6EAC9BEC7112EB1DFBCE63 /* select_simulator.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = select_simulator.rb; sourceTree = "<group>"; };
 		DE1CA9248C8171F070C73526 /* JobsCallbackLifecycleTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsCallbackLifecycleTests.h; sourceTree = "<group>"; };
+		DF32FAB93EAB83B4B0296D5D /* Pods_JobsOCBaseConfigDemoTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_JobsOCBaseConfigDemoTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		DF843CD7A7723392A8589227 /* JobsPatchRollbackTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsPatchRollbackTests.h; sourceTree = "<group>"; };
 		E36D285931F9CA122401C59D /* JobsNavigationTransitionMgrStabilityTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsNavigationTransitionMgrStabilityTests.h; sourceTree = "<group>"; };
 		E48477B8B2ED9FCC32493F48 /* run_regression.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = run_regression.rb; sourceTree = "<group>"; };
@@ -221,79 +257,94 @@
 		FD88D73D63326DDA5845DB29 /* run_regression.rb */ = {isa = PBXFileReference; lastKnownFileType = text.script.ruby; path = run_regression.rb; sourceTree = "<group>"; };
 		FE8E77987930D17D5B9111D9 /* JobsAPIRequestProtocolFixture.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JobsAPIRequestProtocolFixture.m; sourceTree = "<group>"; };
 		FEB5A76B145481E5A94BBC3D /* Pods-JobsOCBaseConfigDemo.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JobsOCBaseConfigDemo.release.xcconfig"; path = "Target Support Files/Pods-JobsOCBaseConfigDemo/Pods-JobsOCBaseConfigDemo.release.xcconfig"; sourceTree = "<group>"; };
-		568EABBA6DA6838704BA71F4 /* Pods-JobsOCBaseConfigDemoTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JobsOCBaseConfigDemoTests.release.xcconfig"; path = "Target Support Files/Pods-JobsOCBaseConfigDemoTests/Pods-JobsOCBaseConfigDemoTests.release.xcconfig"; sourceTree = "<group>"; };
-		9A10B42CCD77F150E93607C9 /* DerivedAppIconAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = DerivedAppIconAssets.xcassets; path = "$(BUILD_DIR)/JobsAppIconRibbonAssets/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)/Assets.xcassets"; sourceTree = "<absolute>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
 		C50913CA2F85D89100F261DA /* Exceptions for "JobsOCBaseConfigDemo" folder in "JobsOCBaseConfigDemo" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				"其他/libs/图片资源文件/xcassets/Assets.xcassets",
 				"其他/配置info.plist/Info.plist.bak",
 				"其他/配置info.plist/README.md",
-				"其他/iOS模拟器/iOS模拟器.md",
 				"其他/JobsConfig.xcconfig",
-				"其他/libs/Json文件/【MacOS】Mock.command",
-				"业务逻辑/功能模块/Demo@抽奖轮盘/ViewController/LuckyDiskDemoVC/LuckyDiskDemoVC.PNG",
-				"业务逻辑/功能模块/Demo@发帖功能/发帖.png",
-				"业务逻辑/功能模块/Demo@设置手势密码/设置手势密码.png",
-				"业务逻辑/功能模块/Demo@竖形菜单选择功能/View/弹框样式_10/弹框样式_10.png",
-				"业务逻辑/功能模块/Demo@竖形菜单选择功能/View/FMGameCVCell/FMGameCVCell_1.png",
-				"业务逻辑/功能模块/Demo@竖形菜单选择功能/View/FMGameCVCell/FMGameCVCell_2.png",
-				"业务逻辑/功能模块/Demo@自定义UITableViewCell内置控件距离并添加复制按钮/View/订单详情Cell/订单详情Cell01.png",
-				"业务逻辑/功能模块/Demo@自定义UITableViewCell内置控件距离并添加复制按钮/View/订单详情Cell/订单详情Cell02.png",
-				"业务逻辑/功能模块/Demo@ARKit/README.md",
-				"业务逻辑/功能模块/Demo@Flutter/README.md",
-				"业务逻辑/功能模块/Demo@JobsComment/Outlines/JobsComment【OutLines 01】.png",
-				"业务逻辑/功能模块/Demo@JobsComment/Outlines/JobsComment【OutLines 02】.png",
-				"业务逻辑/功能模块/Demo@JobsComment/Outlines/JobsComment【OutLines 03】.png",
-				"业务逻辑/功能模块/Demo@JobsComment/Outlines/JobsComment【OutLines 04】.png",
-				"业务逻辑/功能模块/Demo@JobsComment/Outlines/JobsComment【OutLines 05】.png",
-				"业务逻辑/功能模块/Demo@JobsDeviceDescription/README.md",
-				"业务逻辑/功能模块/Demo@JobsDeviceGuardLaunch/README.md",
-				"业务逻辑/功能模块/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 01】.png",
-				"业务逻辑/功能模块/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 02】.png",
-				"业务逻辑/功能模块/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 03】.png",
-				"业务逻辑/功能模块/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 04】.png",
-				"业务逻辑/功能模块/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 05】.png",
-				"业务逻辑/功能模块/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 06】.png",
-				"业务逻辑/功能模块/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 07】.png",
-				"业务逻辑/功能模块/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 08】.png",
-				"业务逻辑/功能模块/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 09】.png",
-				"业务逻辑/功能模块/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 10】.png",
-				"业务逻辑/功能模块/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 11】.png",
-				"业务逻辑/功能模块/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 12】.png",
-				"业务逻辑/功能模块/Demo@JXCategoryView垂直表达/JXCategoryView垂直表达.png",
-				"业务逻辑/功能模块/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjChoiceStadiumView/BaiShaETProjChoiceStadiumView.png",
-				"业务逻辑/功能模块/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjCollectionHeaderView/BaiShaETProjCollectionHeaderView.png",
-				"业务逻辑/功能模块/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVCell/BaiShaETProjVIPSubCVCell_01/BaiShaETProjVIPSubCVCell_01.png",
-				"业务逻辑/功能模块/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVCell/BaiShaETProjVIPSubCVCell_02/BaiShaETProjVIPSubCVCell_02.png",
-				"业务逻辑/功能模块/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVCell/BaiShaETProjVIPSubCVCell_03/BaiShaETProjVIPSubCVCell_03.png",
-				"业务逻辑/功能模块/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVCell/BaiShaETProjVIPSubCVCell_04/BaiShaETProjVIPSubCVCell_04.png",
-				"业务逻辑/功能模块/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVCell/BaiShaETProjVIPSubCVCell_05/BaiShaETProjVIPSubCVCell_05.png",
-				"业务逻辑/功能模块/Demo@Masonry的应用与实践/MSMineView2/MSMineView2.jpg",
-				"业务逻辑/功能模块/Demo@OC动态添加类、方法列表、属性列表/objc_msgSend执行流程-消息发送.png",
-				"业务逻辑/功能模块/Demo@OC动态添加类、方法列表、属性列表/objc_property_attribute_t.png",
-				"业务逻辑/功能模块/Demo@Progress/Outlines/Progress【OutLines】.png",
-				"业务逻辑/功能模块/Demo@UICollectionView实现重叠的卡包效果/View/BaiShaETProjBankAccMgmtCVCell.png",
-				"业务逻辑/功能模块/Demo@UITableViewCell的折叠效果/View/MSCommentView/MSCommentView.jpg",
-				"业务逻辑/功能模块/Demo@UITableViewCellEditorVC/View/MsgEditBoardView/MsgEditBoardView.png",
-				"业务逻辑/功能模块/Demo@UITableViewCellEditorVC/ViewController/消息详情页/消息详情页.png",
-				"业务逻辑/功能模块/Demo@Widget/assets/image-20240622130013733.png",
-				"业务逻辑/功能模块/Demo@Widget/assets/image-20240622130050640.png",
-				"业务逻辑/功能模块/Demo@Widget/assets/image-20240622130146666.png",
-				"业务逻辑/功能模块/Demo@Widget/assets/image-20240622130338752.png",
-				"业务逻辑/Common/☀️业务模块中公用的View/自定义弹框/全局统一的下拉选择器改为屏幕中部弹出的列表/PopListBaseView/全局统一的下拉选择器改为屏幕中部弹出的列表.jpg",
-				"业务逻辑/Common/☀️业务模块中公用的View/自定义视图/维护/维护.png",
-				"业务逻辑/Common/App工具类/3rd/JhtBanner（卡片式滑动效果）/README.md",
-				"业务逻辑/Common/App工具类/3rd/JobsShareView/分享弹窗.jpg",
-				"业务逻辑/Common/App工具类/3rd/WMZBanner/README.md",
-				"业务逻辑/Common/App工具类/UIKits+3rd/NSObject/NSObject+LiveChat/NSObject+LiveChat.m",
-				"业务逻辑/Common/App工具类/UIKits+3rd/NSObject/NSObject+MyAppTools/README.md",
+				"其他/Resources/Json文件/【MacOS】Mock.command",
+				"其他/Sys.lib/icon.png",
+				"其他/Sys.lib/iOS模拟器.md",
+				"其他/Sys.lib/Libarclite/libarclite_appletvos.a",
+				"其他/Sys.lib/Libarclite/libarclite_appletvsimulator.a",
+				"其他/Sys.lib/Libarclite/libarclite_iphoneos.a",
+				"其他/Sys.lib/Libarclite/libarclite_iphonesimulator.a",
+				"其他/Sys.lib/Libarclite/libarclite_macosx.a",
+				"其他/Sys.lib/Libarclite/libarclite_watchos.a",
+				"其他/Sys.lib/Libarclite/libarclite_watchsimulator.a",
+				"其他/Sys.lib/Libarclite/README.md",
+				"其他/Sys.lib/libstdc++/assets/image-20240430112026271.png",
+				"其他/Sys.lib/libstdc++/iPhone-Device/libstdc++.6.0.9.tbd",
+				"其他/Sys.lib/libstdc++/iPhone-Device/libstdc++.6.tbd",
+				"其他/Sys.lib/libstdc++/iPhone-Simulator/libstdc++.6.0.9.dylib",
+				"其他/Sys.lib/libstdc++/iPhone-Simulator/libstdc++.6.0.9.tbd",
+				"其他/Sys.lib/libstdc++/iPhone-Simulator/libstdc++.6.dylib",
+				"其他/Sys.lib/libstdc++/iPhone-Simulator/libstdc++.6.tbd",
+				"其他/Sys.lib/libstdc++/iPhone-Simulator/libstdc++.dylib",
+				"其他/Sys.lib/libstdc++/libstdc++.md/README.md",
 				"业务逻辑/控制器/ViewController@1/JobsOCRecentDemosVC/README.md",
 				"业务逻辑/控制器/ViewController@1/JobsOCWorldClockVC/README.md",
-				"业务逻辑/Common/BaseUI/MSMineView6CVCell/MSMineView6CVCell.jpg",
+				"业务逻辑/Commons/☀️业务模块中公用的View/自定义弹框/全局统一的下拉选择器改为屏幕中部弹出的列表/PopListBaseView/全局统一的下拉选择器改为屏幕中部弹出的列表.jpg",
+				"业务逻辑/Commons/☀️业务模块中公用的View/自定义视图/维护/维护.png",
+				"业务逻辑/Commons/App工具类/3rd/JhtBanner（卡片式滑动效果）/README.md",
+				"业务逻辑/Commons/App工具类/3rd/JobsShareView/分享弹窗.jpg",
+				"业务逻辑/Commons/App工具类/3rd/WMZBanner/README.md",
+				"业务逻辑/Commons/App工具类/UIKits+3rd/NSObject/NSObject+LiveChat/NSObject+LiveChat.m",
+				"业务逻辑/Commons/App工具类/UIKits+3rd/NSObject/NSObject+MyAppTools/README.md",
+				"业务逻辑/Commons/BaseUI/MSMineView6CVCell/MSMineView6CVCell.jpg",
+				"业务逻辑/Demo@功能列表/Demo@抽奖轮盘/ViewController/LuckyDiskDemoVC/LuckyDiskDemoVC.PNG",
+				"业务逻辑/Demo@功能列表/Demo@发帖功能/发帖.png",
+				"业务逻辑/Demo@功能列表/Demo@设置手势密码/设置手势密码.png",
+				"业务逻辑/Demo@功能列表/Demo@竖形菜单选择功能/View/弹框样式_10/弹框样式_10.png",
+				"业务逻辑/Demo@功能列表/Demo@竖形菜单选择功能/View/FMGameCVCell/FMGameCVCell_1.png",
+				"业务逻辑/Demo@功能列表/Demo@竖形菜单选择功能/View/FMGameCVCell/FMGameCVCell_2.png",
+				"业务逻辑/Demo@功能列表/Demo@自定义UITableViewCell内置控件距离并添加复制按钮/View/订单详情Cell/订单详情Cell01.png",
+				"业务逻辑/Demo@功能列表/Demo@自定义UITableViewCell内置控件距离并添加复制按钮/View/订单详情Cell/订单详情Cell02.png",
+				"业务逻辑/Demo@功能列表/Demo@ARKit/README.md",
+				"业务逻辑/Demo@功能列表/Demo@Flutter/README.md",
+				"业务逻辑/Demo@功能列表/Demo@JobsComment/Outlines/JobsComment【OutLines 01】.png",
+				"业务逻辑/Demo@功能列表/Demo@JobsComment/Outlines/JobsComment【OutLines 02】.png",
+				"业务逻辑/Demo@功能列表/Demo@JobsComment/Outlines/JobsComment【OutLines 03】.png",
+				"业务逻辑/Demo@功能列表/Demo@JobsComment/Outlines/JobsComment【OutLines 04】.png",
+				"业务逻辑/Demo@功能列表/Demo@JobsComment/Outlines/JobsComment【OutLines 05】.png",
+				"业务逻辑/Demo@功能列表/Demo@JobsDeviceDescription/README.md",
+				"业务逻辑/Demo@功能列表/Demo@JobsDeviceGuardLaunch/README.md",
+				"业务逻辑/Demo@功能列表/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 01】.png",
+				"业务逻辑/Demo@功能列表/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 02】.png",
+				"业务逻辑/Demo@功能列表/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 03】.png",
+				"业务逻辑/Demo@功能列表/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 04】.png",
+				"业务逻辑/Demo@功能列表/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 05】.png",
+				"业务逻辑/Demo@功能列表/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 06】.png",
+				"业务逻辑/Demo@功能列表/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 07】.png",
+				"业务逻辑/Demo@功能列表/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 08】.png",
+				"业务逻辑/Demo@功能列表/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 09】.png",
+				"业务逻辑/Demo@功能列表/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 10】.png",
+				"业务逻辑/Demo@功能列表/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 11】.png",
+				"业务逻辑/Demo@功能列表/Demo@JobsIM/JobsIMComponent/JobsIMCore/Outlines/JobsIM【Outlines 12】.png",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryView垂直表达/JXCategoryView垂直表达.png",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjChoiceStadiumView/BaiShaETProjChoiceStadiumView.png",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjCollectionHeaderView/BaiShaETProjCollectionHeaderView.png",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVCell/BaiShaETProjVIPSubCVCell_01/BaiShaETProjVIPSubCVCell_01.png",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVCell/BaiShaETProjVIPSubCVCell_02/BaiShaETProjVIPSubCVCell_02.png",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVCell/BaiShaETProjVIPSubCVCell_03/BaiShaETProjVIPSubCVCell_03.png",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVCell/BaiShaETProjVIPSubCVCell_04/BaiShaETProjVIPSubCVCell_04.png",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVCell/BaiShaETProjVIPSubCVCell_05/BaiShaETProjVIPSubCVCell_05.png",
+				"业务逻辑/Demo@功能列表/Demo@Masonry的应用与实践/MSMineView2/MSMineView2.jpg",
+				"业务逻辑/Demo@功能列表/Demo@OC动态添加类、方法列表、属性列表/objc_msgSend执行流程-消息发送.png",
+				"业务逻辑/Demo@功能列表/Demo@OC动态添加类、方法列表、属性列表/objc_property_attribute_t.png",
+				"业务逻辑/Demo@功能列表/Demo@Progress/Outlines/Progress【OutLines】.png",
+				"业务逻辑/Demo@功能列表/Demo@UICollectionView实现重叠的卡包效果/View/BaiShaETProjBankAccMgmtCVCell.png",
+				"业务逻辑/Demo@功能列表/Demo@UITableViewCell的折叠效果/View/MSCommentView/MSCommentView.jpg",
+				"业务逻辑/Demo@功能列表/Demo@UITableViewCellEditorVC/View/MsgEditBoardView/MsgEditBoardView.png",
+				"业务逻辑/Demo@功能列表/Demo@UITableViewCellEditorVC/ViewController/消息详情页/消息详情页.png",
+				"业务逻辑/Demo@功能列表/Demo@Widget/assets/image-20240622130013733.png",
+				"业务逻辑/Demo@功能列表/Demo@Widget/assets/image-20240622130050640.png",
+				"业务逻辑/Demo@功能列表/Demo@Widget/assets/image-20240622130146666.png",
+				"业务逻辑/Demo@功能列表/Demo@Widget/assets/image-20240622130338752.png",
 				Info.plist,
 			);
 			target = C50913B22F85D89000F261DA /* JobsOCBaseConfigDemo */;
@@ -308,10 +359,13 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		0F8ABA7105684BB9AE67D7FA /* JobsOCWidgetShared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = JobsOCWidgetShared;
+			sourceTree = "<group>";
+		};
 		339D118F3B6C9408C88A7CA7 /* ScriptsByPods */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
 			path = ScriptsByPods;
 			sourceTree = "<group>";
 		};
@@ -331,11 +385,9 @@
 			path = JobsOCWidgetExtension;
 			sourceTree = "<group>";
 		};
-		F71515152026111500000001 /* 项目相关报告 */ = {
+		F71515152026111500000001 /* 项目相关报告.md */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
-			path = "项目相关报告";
+			path = "项目相关报告.md";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -360,6 +412,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1577ADE3CE2A9C68D103AE5D /* Pods_JobsOCBaseConfigDemoTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1159,6 +1212,7 @@
 			isa = PBXGroup;
 			children = (
 				8BE608D790F4B9DDF11D6090 /* Pods_JobsOCBaseConfigDemo.framework */,
+				DF32FAB93EAB83B4B0296D5D /* Pods_JobsOCBaseConfigDemoTests.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -1365,16 +1419,16 @@
 		C50913AA2F85D89000F261DA = {
 			isa = PBXGroup;
 			children = (
-				9A10B42CCD77F150E93607C9 /* DerivedAppIconAssets.xcassets */,
-				F71515152026111500000001 /* 项目相关报告 */,
+				F71515152026111500000001 /* 项目相关报告.md */,
 				C50913B52F85D89000F261DA /* JobsOCBaseConfigDemo */,
 				F20000082F22000100C0DE01 /* JobsOCWidgetExtension */,
+				0F8ABA7105684BB9AE67D7FA /* JobsOCWidgetShared */,
 				339D118F3B6C9408C88A7CA7 /* ScriptsByPods */,
 				C50913B42F85D89000F261DA /* Products */,
 				EA4E9321151D073227FB210E /* Pods */,
 				93091DF3A4BAECE6B7AEAD38 /* Frameworks */,
 				90CC8887322BCF0A0015632F /* 自动化测试 */,
-				C5DD338430A963C900DD0A97 /* Recovered References */,
+				C59F069030AF20EF0021DF83 /* Recovered References */,
 			);
 			sourceTree = "<group>";
 		};
@@ -1389,50 +1443,322 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		C5C5B1D230A8734F00ADF875 /* Products */ = {
+		C54A82BA30B3F9FB003171E5 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		C5DD338430A963C900DD0A97 /* Recovered References */ = {
+		C54A82BC30B3F9FB003171E5 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				BC23F37683B7F66536BE5CDF /* JobsCrashCrawler.xcodeproj */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C54A82BE30B3F9FB003171E5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C54A82C030B3F9FB003171E5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C54A82C230B3F9FB003171E5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C59F069030AF20EF0021DF83 /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				C59F665030AF0D050021DF83 /* JobsCrashCrawler.xcodeproj */,
+				C59F719A30AF0D050021DF83 /* JobsCrashCrawler.xcodeproj */,
+				C59F71BF30AF0D050021DF83 /* JobsCrashCrawler.xcodeproj */,
+				C59F667230AF0D050021DF83 /* JobsCrashCrawler.xcodeproj */,
+				C59F663030AF0D050021DF83 /* JobsCrashCrawler.xcodeproj */,
+				C59F26D830AF20F00021DF83 /* JobsCrashCrawler.xcodeproj */,
+				C59F1B4930AF20F00021DF83 /* JobsCrashCrawler.xcodeproj */,
+				C59F26B330AF20F00021DF83 /* JobsCrashCrawler.xcodeproj */,
+				C59F1B6930AF20F00021DF83 /* JobsCrashCrawler.xcodeproj */,
+				C59F1B8B30AF20F00021DF83 /* JobsCrashCrawler.xcodeproj */,
+				C54A821430B3F9FB003171E5 /* JobsCrashCrawler.xcodeproj */,
+				C54A76C730B3F9FB003171E5 /* JobsCrashCrawler.xcodeproj */,
+				C54A81EF30B3F9FB003171E5 /* JobsCrashCrawler.xcodeproj */,
+				C54A76A530B3F9FB003171E5 /* JobsCrashCrawler.xcodeproj */,
+				C54A768530B3F9FB003171E5 /* JobsCrashCrawler.xcodeproj */,
+				C5DCAA4130B577DA000CF664 /* JobsCrashCrawler.xcodeproj */,
+				C5DC9EB230B577DA000CF664 /* JobsCrashCrawler.xcodeproj */,
+				C5DC9ED230B577DA000CF664 /* JobsCrashCrawler.xcodeproj */,
+				C5DC9EF430B577DA000CF664 /* JobsCrashCrawler.xcodeproj */,
+				C5DCAA1C30B577DA000CF664 /* JobsCrashCrawler.xcodeproj */,
+				C5D8CDC630B87A8100F2FF48 /* JobsCrashCrawler.xcodeproj */,
+				C5D8C23730B87A8100F2FF48 /* JobsCrashCrawler.xcodeproj */,
+				C5D8CDA130B87A8100F2FF48 /* JobsCrashCrawler.xcodeproj */,
+				C5D8C25730B87A8100F2FF48 /* JobsCrashCrawler.xcodeproj */,
+				C5D8C27930B87A8100F2FF48 /* JobsCrashCrawler.xcodeproj */,
+				C5D804EB30B880DC00F2FF48 /* JobsCrashCrawler.xcodeproj */,
+				C5D8101330B880DC00F2FF48 /* JobsCrashCrawler.xcodeproj */,
+				C5D8103830B880DC00F2FF48 /* JobsCrashCrawler.xcodeproj */,
+				C5D804C930B880DC00F2FF48 /* JobsCrashCrawler.xcodeproj */,
+				C5D804A930B880DC00F2FF48 /* JobsCrashCrawler.xcodeproj */,
+				C5D8278A30B88F8300F2FF48 /* JobsCrashCrawler.xcodeproj */,
+				C5D832F430B88F8300F2FF48 /* JobsCrashCrawler.xcodeproj */,
+				C5D827CC30B88F8300F2FF48 /* JobsCrashCrawler.xcodeproj */,
+				C5D8331930B88F8300F2FF48 /* JobsCrashCrawler.xcodeproj */,
+				C5D827AA30B88F8300F2FF48 /* JobsCrashCrawler.xcodeproj */,
 			);
 			name = "Recovered References";
 			sourceTree = "<group>";
 		};
-		C5DD541330A963CA00DD0A97 /* Products */ = {
+		C59F277C30AF20F00021DF83 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		C5DD541530A963CA00DD0A97 /* Products */ = {
+		C59F277E30AF20F00021DF83 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		C5DD541730A963CA00DD0A97 /* Products */ = {
+		C59F278030AF20F00021DF83 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		C5DD541930A963CA00DD0A97 /* Products */ = {
+		C59F278230AF20F00021DF83 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		C5DD541B30A963CA00DD0A97 /* Products */ = {
+		C59F278430AF20F00021DF83 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C59F726330AF0D050021DF83 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C59F726530AF0D050021DF83 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C59F726730AF0D050021DF83 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C59F726930AF0D050021DF83 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C59F726B30AF0D050021DF83 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5D810DE30B880DC00F2FF48 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5D810E030B880DC00F2FF48 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5D810E230B880DC00F2FF48 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5D810E430B880DC00F2FF48 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5D810E630B880DC00F2FF48 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5D833BF30B88F8300F2FF48 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5D833C130B88F8300F2FF48 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5D833C330B88F8300F2FF48 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5D833C530B88F8300F2FF48 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5D833C730B88F8300F2FF48 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5D8766A30B8AA5D00F2FF48 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5D8766C30B8AA5D00F2FF48 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5D8766E30B8AA5D00F2FF48 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5D8767030B8AA5D00F2FF48 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5D8767230B8AA5D00F2FF48 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5D8CE6C30B87A8100F2FF48 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5D8CE6E30B87A8100F2FF48 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5D8CE7030B87A8100F2FF48 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5D8CE7230B87A8100F2FF48 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5D8CE7430B87A8100F2FF48 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5DCAAE730B577DA000CF664 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5DCAAE930B577DA000CF664 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5DCAAEB30B577DA000CF664 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5DCAAED30B577DA000CF664 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C5DCAAEF30B577DA000CF664 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 			);
@@ -1703,6 +2029,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = C6926E2D14AEDD9BD64C7731 /* Build configuration list for PBXNativeTarget "JobsOCBaseConfigDemoTests" */;
 			buildPhases = (
+				BBC4667A4729FF83DE9C4853 /* [CP] Check Pods Manifest.lock */,
 				51E285F0FA23921602FE56B5 /* Sources */,
 				C60F4661216B1BA37FE329B7 /* Frameworks */,
 				FD4D768FA8471CF7F99BA321 /* Resources */,
@@ -1755,6 +2082,7 @@
 				F200000D2F22000100C0DE01 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
+				0F8ABA7105684BB9AE67D7FA /* JobsOCWidgetShared */,
 				C50913B52F85D89000F261DA /* JobsOCBaseConfigDemo */,
 			);
 			name = JobsOCBaseConfigDemo;
@@ -1775,6 +2103,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
+				0F8ABA7105684BB9AE67D7FA /* JobsOCWidgetShared */,
 				F20000082F22000100C0DE01 /* JobsOCWidgetExtension */,
 			);
 			name = JobsOCWidgetExtension;
@@ -1825,28 +2154,164 @@
 			projectDirPath = "";
 			projectReferences = (
 				{
-					ProductGroup = C5DD541330A963CA00DD0A97 /* Products */;
-					ProjectRef = C5DD482A30A963CA00DD0A97 /* JobsCrashCrawler.xcodeproj */;
+					ProductGroup = C54A82BA30B3F9FB003171E5 /* Products */;
+					ProjectRef = C54A821430B3F9FB003171E5 /* JobsCrashCrawler.xcodeproj */;
 				},
 				{
-					ProductGroup = C5DD541930A963CA00DD0A97 /* Products */;
-					ProjectRef = C5DD47E830A963CA00DD0A97 /* JobsCrashCrawler.xcodeproj */;
+					ProductGroup = C5D8766E30B8AA5D00F2FF48 /* Products */;
+					ProjectRef = C5D86A5530B8AA5D00F2FF48 /* JobsCrashCrawler.xcodeproj */;
 				},
 				{
-					ProductGroup = C5DD541B30A963CA00DD0A97 /* Products */;
-					ProjectRef = C5DD535230A963CA00DD0A97 /* JobsCrashCrawler.xcodeproj */;
+					ProductGroup = C5D8767230B8AA5D00F2FF48 /* Products */;
+					ProjectRef = C5D875C430B8AA5D00F2FF48 /* JobsCrashCrawler.xcodeproj */;
 				},
 				{
-					ProductGroup = C5DD541730A963CA00DD0A97 /* Products */;
-					ProjectRef = C5DD537730A963CA00DD0A97 /* JobsCrashCrawler.xcodeproj */;
+					ProductGroup = C54A82BC30B3F9FB003171E5 /* Products */;
+					ProjectRef = C54A81EF30B3F9FB003171E5 /* JobsCrashCrawler.xcodeproj */;
 				},
 				{
-					ProductGroup = C5DD541530A963CA00DD0A97 /* Products */;
-					ProjectRef = C5DD480830A963CA00DD0A97 /* JobsCrashCrawler.xcodeproj */;
+					ProductGroup = C5D8CE7230B87A8100F2FF48 /* Products */;
+					ProjectRef = C5D8CDC630B87A8100F2FF48 /* JobsCrashCrawler.xcodeproj */;
 				},
 				{
-					ProductGroup = C5C5B1D230A8734F00ADF875 /* Products */;
-					ProjectRef = BC23F37683B7F66536BE5CDF /* JobsCrashCrawler.xcodeproj */;
+					ProductGroup = C59F726B30AF0D050021DF83 /* Products */;
+					ProjectRef = C59F665030AF0D050021DF83 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C59F726530AF0D050021DF83 /* Products */;
+					ProjectRef = C59F71BF30AF0D050021DF83 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5DCAAEF30B577DA000CF664 /* Products */;
+					ProjectRef = C5DC9ED230B577DA000CF664 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C59F278030AF20F00021DF83 /* Products */;
+					ProjectRef = C59F1B6930AF20F00021DF83 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C59F277C30AF20F00021DF83 /* Products */;
+					ProjectRef = C59F1B8B30AF20F00021DF83 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5D8CE6E30B87A8100F2FF48 /* Products */;
+					ProjectRef = C5D8C25730B87A8100F2FF48 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5D810E230B880DC00F2FF48 /* Products */;
+					ProjectRef = C5D8103830B880DC00F2FF48 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5D833C330B88F8300F2FF48 /* Products */;
+					ProjectRef = C5D8278A30B88F8300F2FF48 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5D833C530B88F8300F2FF48 /* Products */;
+					ProjectRef = C5D832F430B88F8300F2FF48 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5DCAAE730B577DA000CF664 /* Products */;
+					ProjectRef = C5DCAA1C30B577DA000CF664 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5D810DE30B880DC00F2FF48 /* Products */;
+					ProjectRef = C5D804C930B880DC00F2FF48 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5D8766A30B8AA5D00F2FF48 /* Products */;
+					ProjectRef = C5D86A3530B8AA5D00F2FF48 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C54A82C230B3F9FB003171E5 /* Products */;
+					ProjectRef = C54A76A530B3F9FB003171E5 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5D833C130B88F8300F2FF48 /* Products */;
+					ProjectRef = C5D827CC30B88F8300F2FF48 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5DCAAEB30B577DA000CF664 /* Products */;
+					ProjectRef = C5DCAA4130B577DA000CF664 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C59F726730AF0D050021DF83 /* Products */;
+					ProjectRef = C59F667230AF0D050021DF83 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5D810E430B880DC00F2FF48 /* Products */;
+					ProjectRef = C5D804EB30B880DC00F2FF48 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5D833C730B88F8300F2FF48 /* Products */;
+					ProjectRef = C5D8331930B88F8300F2FF48 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C59F278230AF20F00021DF83 /* Products */;
+					ProjectRef = C59F1B4930AF20F00021DF83 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5DCAAE930B577DA000CF664 /* Products */;
+					ProjectRef = C5DC9EB230B577DA000CF664 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5D810E030B880DC00F2FF48 /* Products */;
+					ProjectRef = C5D8101330B880DC00F2FF48 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5D8CE7430B87A8100F2FF48 /* Products */;
+					ProjectRef = C5D8C23730B87A8100F2FF48 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C59F278430AF20F00021DF83 /* Products */;
+					ProjectRef = C59F26B330AF20F00021DF83 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5D8CE6C30B87A8100F2FF48 /* Products */;
+					ProjectRef = C5D8CDA130B87A8100F2FF48 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5D833BF30B88F8300F2FF48 /* Products */;
+					ProjectRef = C5D827AA30B88F8300F2FF48 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5D8CE7030B87A8100F2FF48 /* Products */;
+					ProjectRef = C5D8C27930B87A8100F2FF48 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C54A82BE30B3F9FB003171E5 /* Products */;
+					ProjectRef = C54A76C730B3F9FB003171E5 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5D8766C30B8AA5D00F2FF48 /* Products */;
+					ProjectRef = C5D8759F30B8AA5D00F2FF48 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5D8767030B8AA5D00F2FF48 /* Products */;
+					ProjectRef = C5D86A7730B8AA5D00F2FF48 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C59F726930AF0D050021DF83 /* Products */;
+					ProjectRef = C59F663030AF0D050021DF83 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5DCAAED30B577DA000CF664 /* Products */;
+					ProjectRef = C5DC9EF430B577DA000CF664 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C59F277E30AF20F00021DF83 /* Products */;
+					ProjectRef = C59F26D830AF20F00021DF83 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C59F726330AF0D050021DF83 /* Products */;
+					ProjectRef = C59F719A30AF0D050021DF83 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C5D810E630B880DC00F2FF48 /* Products */;
+					ProjectRef = C5D804A930B880DC00F2FF48 /* JobsCrashCrawler.xcodeproj */;
+				},
+				{
+					ProductGroup = C54A82C030B3F9FB003171E5 /* Products */;
+					ProjectRef = C54A768530B3F9FB003171E5 /* JobsCrashCrawler.xcodeproj */;
 				},
 			);
 			projectRoot = "";
@@ -1871,7 +2336,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C61E9C376157007E481087E3 /* DerivedAppIconAssets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1899,8 +2363,12 @@
 			);
 			inputFileListPaths = (
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1926,7 +2394,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/zsh;
-			shellScript = "/bin/zsh \"${SRCROOT}/ScriptsByPods/自动化测试相关脚本/save_device_ipa_after_build.command/save_device_ipa_after_build.command\"\n";
+			shellScript = "if [[ \"${JOBS_SKIP_BUILD_IPA:-NO}\" == YES ]]; then\n  print -r -- 'note: JOBS_SKIP_BUILD_IPA=YES，跳过本次 IPA 快照。'\nelse\n  /bin/zsh \"${SRCROOT}/ScriptsByPods/自动化测试相关脚本/save_device_ipa_after_build.command/save_device_ipa_after_build.command\"\nfi\n";
 			showEnvVarsInLog = 0;
 		};
 		B8C185EA73EE1F17275B1FA8 /* [CP] Check Pods Manifest.lock */ = {
@@ -1945,6 +2413,28 @@
 			);
 			outputPaths = (
 				"$(DERIVED_FILE_DIR)/Pods-JobsOCBaseConfigDemo-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		BBC4667A4729FF83DE9C4853 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-JobsOCBaseConfigDemoTests-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1979,8 +2469,12 @@
 			);
 			inputFileListPaths = (
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -2175,6 +2669,12 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/其他/Sys.lib/libstdc++/iPhone-Simulator",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/其他/Sys.lib/libstdc++/iPhone-Device",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/其他/Sys.lib/Libarclite",
+				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.JobsOCBaseConfigDemo.byPods;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -2220,6 +2720,12 @@
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/其他/Sys.lib/libstdc++/iPhone-Simulator",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/其他/Sys.lib/libstdc++/iPhone-Device",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/其他/Sys.lib/Libarclite",
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.JobsOCBaseConfigDemo.byPods;
@@ -2370,6 +2876,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "JobsOCWidgetExtension/JobsOCWidgetExtension-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -2398,6 +2905,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "JobsOCWidgetExtension/JobsOCWidgetExtension-Bridging-Header.h";
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

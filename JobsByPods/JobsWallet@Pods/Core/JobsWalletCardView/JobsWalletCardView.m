@@ -38,8 +38,22 @@ Prop_strong()JobsWalletCollectionViewLayout *walletLayout;
         _expandStyle = expandStyle;
         _cardModels = cardModels.copy ?: @[];
         self.byBgColor(JobsClearColor);
-        self.collectionView.byAlpha(1);
-    };return self;
+        // UIKit 初始化时即要求传入布局，稍后配置 collectionViewLayout 会触发异常。
+        _collectionView = [[UICollectionView alloc] initWithFrame:CGRectZero collectionViewLayout:self.walletLayout];
+        [_collectionView registerClass:JobsWalletCardCollectionViewCell.class
+            forCellWithReuseIdentifier:NSStringFromClass(JobsWalletCardCollectionViewCell.class)];
+        _collectionView
+            .byDelegate(self)
+            .byDataSource(self)
+            .byShowsVerticalScrollIndicator(NO)
+            .byAlwaysBounceVertical(YES)
+            .byBgColor(JobsClearColor)
+            .addOn(self)
+            .byAdd(^(MASConstraintMaker *make) {
+                make.edges.equalTo(self);
+            });
+    }
+    return self;
 }
 
 -(jobsByNSArrayJobsWalletCardModelBlock _Nonnull)reloadDataWithCardModels{
@@ -112,25 +126,6 @@ Prop_strong()JobsWalletCollectionViewLayout *walletLayout;
 didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
     if (indexPath.item >= self.cardModels.count) return;
     self.walletLayout.toggleIndexPath(indexPath);
-}
-
--(UICollectionView *)collectionView{
-    if (!_collectionView) {
-        _collectionView = jobsMakeCollectionView(^(__kindof UICollectionView * _Nullable collectionView) {
-            collectionView
-                .byCollectionViewLayout(self.walletLayout)
-                .byDelegate(self)
-                .byDataSource(self)
-                .byShowsVerticalScrollIndicator(NO)
-                .byAlwaysBounceVertical(YES)
-                .byBgColor(JobsClearColor)
-                .addOn(self)
-                .byAdd(^(MASConstraintMaker *make) {
-                    make.edges.equalTo(self);
-                });
-        });
-        [_collectionView registerClass:JobsWalletCardCollectionViewCell.class forCellWithReuseIdentifier:NSStringFromClass(JobsWalletCardCollectionViewCell.class)];
-    };return _collectionView;
 }
 
 -(JobsWalletCollectionViewLayout *)walletLayout{

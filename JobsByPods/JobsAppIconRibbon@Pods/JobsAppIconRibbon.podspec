@@ -16,9 +16,9 @@ environment ribbons while preserving the original icon assets.
   spec.preserve_paths   = ['Scripts/**/*', 'JobsAppIconRibbon.config']
   spec.script_phase = {
     :name => 'Generate AppIcon Environment Ribbon',
-    :script => 'JOBS_APP_ICON_RIBBON_NONINTERACTIVE=1 /bin/zsh "${PODS_TARGET_SRCROOT}/Scripts/JobsAppIconRibbon.sh"',
+    :script => 'JOBS_APP_ICON_RIBBON_NONINTERACTIVE=1 JOBS_APP_ICON_RIBBON_IN_PLACE=1 /bin/zsh "${PODS_TARGET_SRCROOT}/Scripts/JobsAppIconRibbon.sh"',
     :execution_position => :before_compile,
-    :output_files => ['$(BUILD_DIR)/JobsAppIconRibbonAssets/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)/Assets.xcassets'],
+    :output_files => ['$(PODS_TARGET_SRCROOT)/../../JobsOCBaseConfigDemo/其他/Resources/图片资源文件/xcassets/Assets.xcassets/JobsAppIconRibbon-$(CONFIGURATION).appiconset'],
     :always_out_of_date => '1'
   }
 

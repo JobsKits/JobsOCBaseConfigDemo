@@ -30,7 +30,9 @@
 `JobsOCExcel` 是通用 Excel 风格 UI 组件，不负责 `.xlsx` 文件解析。它可以放进普通 View、`UITableViewCell` 或 `UICollectionViewCell`。
 
 - 所有单元格宽高固定。
-- `freezeThroughColumn = N` 时冻结第 `0...N` 列；传 `NSNotFound` 不冻结。
+- 启用冻结列后，横向滚动在内容边缘停止，冻结列和滚动列的边界始终相接。
+- `freezeThroughColumn = N` 时冻结第 `0...N` 列；传 `NSNotFound` 不冻结列。
+- `freezeThroughRow = N` 时冻结表头和第 `0...N` 条数据行；传 `NSNotFound` 或使用原配置方法时不冻结行。
 - 未冻结列横向滚动；冻结区与非冻结区共享纵向滚动，展开全高时外层列表继续负责纵向滚动。
 - 每个表头和数据格都能独立使用 `JobsLabelTextDisplayMode` 的四种文字策略。
 
@@ -54,10 +56,11 @@ NSArray<JobsOCExcelRow *> *rows = @[
 [excelView configureWithColumns:columns
                            rows:rows
             freezeThroughColumn:0
+               freezeThroughRow:0
                           style:nil];
 ```
 
-`requiredHeight` 和 intrinsic content size 由固定表头高、行高与行数共同决定。调用方可以读取或同步 `horizontalContentOffset`。
+`requiredHeight` 和 intrinsic content size 由固定表头高、行高与行数共同决定。调用方可以读取或同步 `horizontalContentOffset`，也可以调用 `setVerticalContentOffset:animated:` 控制内部纵向偏移。启用冻结行时为 Excel 设置有限高度。可见面积较小时，固定可容纳且给其余数据留有空间的前缀。
 
 <a id="jobs-architecture"></a>
 

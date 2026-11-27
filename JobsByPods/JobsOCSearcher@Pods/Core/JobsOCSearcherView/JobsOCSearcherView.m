@@ -70,6 +70,40 @@ Prop_copy(readwrite)NSArray <NSString *>*historySearches;
 
 @implementation JobsOCSearcherView
 
++(NSAttributedString *)highlightedResultText:(NSAttributedString *)text
+                                      query:(NSString *)query
+                                    options:(NSStringCompareOptions)options
+                                     locale:(NSLocale *_Nullable)locale{
+    if (!query.length || !text.length) {
+        return text;
+    }
+
+    NSString *string = text.string;
+    NSRange remainingRange = NSMakeRange(0, string.length);
+    NSMutableAttributedString *highlightedText = nil;
+    NSDictionary<NSAttributedStringKey, id> *highlightAttributes = nil;
+    while (remainingRange.length) {
+        NSRange match = [string rangeOfString:query
+                                     options:options
+                                       range:remainingRange
+                                      locale:locale];
+        if (match.location == NSNotFound || !match.length) {
+            break;
+        }
+        if (!highlightedText) {
+            highlightedText = text.mutableCopy;
+            highlightAttributes = @{
+                NSForegroundColorAttributeName: UIColor.whiteColor,
+                NSBackgroundColorAttributeName: JobsThemeCenter.shared.darkMode ? HEXCOLOR(0x616161) : HEXCOLOR(0x927000)
+            };
+        }
+        [highlightedText addAttributes:highlightAttributes range:match];
+        NSUInteger nextLocation = NSMaxRange(match);
+        remainingRange = NSMakeRange(nextLocation, string.length - nextLocation);
+    }
+    return highlightedText ?: text;
+}
+
 -(JobsRetJobsOCSearcherViewByConfigBlock _Nonnull)byConfig{
     @jobs_weakify(self)
     return ^__kindof JobsOCSearcherView *_Nullable(JobsOCSearcherConfig *_Nullable config){
@@ -322,11 +356,14 @@ Prop_copy(readwrite)NSArray <NSString *>*historySearches;
         if (!self) return;
         UIColor *foreground = self.config.textColor ?: JobsLabelColor;
         UIColor *secondary = self.config.secondaryTextColor ?: JobsLabelColor.colorWithAlphaComponentBy(0.7);
-        UIColor *action = self.config.accentColor ?: (JobsThemeCenter.shared.darkMode ? HEXCOLOR(0x8BC4EB) : HEXCOLOR(0x195E83));
+        BOOL darkMode = JobsThemeCenter.shared.darkMode;
+        UIColor *action = self.config.accentColor ?: (darkMode ? HEXCOLOR(0x8BC4EB) : HEXCOLOR(0x195E83));
+        UIColor *inputBorderColor = darkMode ? HEXCOLOR(0x6F7580) : HEXCOLOR(0x7D838F);
         self.byBgColor(self.config.pageBackgroundColor ?: JobsSystemBackgroundColor);
         self.searchContainerView.byBgColor(self.config.inputBackgroundColor ?: JobsSecondarySystemBackgroundColor)
             .byLayer(^(CALayer *layer) {
-                layer.byBorderWidth(0);
+                layer.byBorderWidth(1)
+                    .byBorderColorUIColor(inputBorderColor);
             });
         self.textField.byAttributedPlaceholder(JobsAttributedStringByAttributes((self.config.placeholder.length ? self.config.placeholder : @"请输入搜索内容").jobsTr(), @{
             NSForegroundColorAttributeName: secondary,
@@ -864,14 +901,7 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
 -(UIView *)searchContainerView{
     if (!_searchContainerView) {
         _searchContainerView = jobsMakeView(^(__kindof UIView * _Nullable view) {
-            view
-            .byBgColor(JobsSecondarySystemBackgroundColor)
-                .byCornerRadius(12)
-                .byLayer(^(CALayer * _Nullable layer) {
-                    layer
-                        .byBorderWidth(0.5)
-                        .byBorderColor(RGBA_COLOR(0.86 * 255.0, 0.89 * 255.0, 0.93 * 255.0, 1).CGColor);
-                });
+            view.byCornerRadius(12);
         });
     }
     return _searchContainerView;
@@ -1169,7 +1199,8 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
                 .bySubTitleFont(UIFontWeightRegularSize(15))
                 .byTitleCor(self.config.textColor ?: JobsLabelColor)
                 .bySubTitleCor(self.config.accentColor ?: (JobsThemeCenter.shared.darkMode ? HEXCOLOR(0x8BC4EB) : HEXCOLOR(0x195E83)))
-                .byImagePlacement(NSDirectionalRectEdgeTop)
+                .byNormalImage([UIImage systemImageNamed:@"tray"
+                                         withConfiguration:[UIImageSymbolConfiguration configurationWithPointSize:30 weight:UIImageSymbolWeightRegular]])
                 .byTitlePadding(8)
                 .byTitleLineBreakMode(NSLineBreakByWordWrapping)
                 .bySubtitleLineBreakMode(NSLineBreakByWordWrapping)
@@ -1181,7 +1212,9 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
         self.emptyStateButton.resetByButtonModel(model, NO)
             .jobsResetTitleAlignment(UIButtonConfigurationTitleAlignmentCenter)
             .jobsUpdateButtonConfiguration(^(UIButtonConfiguration *configuration) {
-                configuration.byTitleLineBreakMode(NSLineBreakByWordWrapping)
+                configuration.byImagePlacement(NSDirectionalRectEdgeTop)
+                    .byImagePadding(12)
+                    .byTitleLineBreakMode(NSLineBreakByWordWrapping)
                     .bySubtitleLineBreakMode(NSLineBreakByWordWrapping)
                     .byTitlePadding(8)
                     .byContentInsets(NSDirectionalEdgeInsetsMake(16, 12, 16, 12));

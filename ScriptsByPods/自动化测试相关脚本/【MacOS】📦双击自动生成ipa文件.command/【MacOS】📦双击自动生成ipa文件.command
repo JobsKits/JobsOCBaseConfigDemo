@@ -227,7 +227,13 @@ JOBS_STYLE_APPLIED
     if ! (umask 077; {
         printf '#!/bin/sh\n'
         printf '[ -t 0 ] && [ "$(tty)" = '\''%s'\'' ] || { printf '\''请在原终端运行恢复入口。\\n'\'' >&2; exit 1; }\n' "$jobs_style_tty"
-        printf 'printf '\''本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：'\'' >&2\n'
+        /bin/cat <<'JOBS_STYLE_RESTORE_PROMPT'
+if [ -t 2 ] && [ -z "${NO_COLOR+x}" ] && [ -n "${TERM:-}" ] && [ "$TERM" != dumb ] && [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] && ! /usr/bin/env | LC_ALL=C /usr/bin/grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
+  printf '\033[1;31m%s\033[0m' '本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：' >&2
+else
+  printf '%s' '本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：' >&2
+fi
+JOBS_STYLE_RESTORE_PROMPT
         printf 'IFS= read -r jobs_restore_choice\n[ "$jobs_restore_choice" = YES ] || exit 1\n'
         printf 'printf '\''%%s\\033[0m'\'' '\''%s'\'' > /dev/tty\n' "$jobs_style_saved"
     } > "$jobs_style_recovery"); then
@@ -787,6 +793,84 @@ make_ipa() {
   log "OK 已生成：$ipa_path"
 }
 
+# JOBS_INPUT_CHOICE_STYLE_BEGIN
+# 提示配色只用于交互终端，按实际输出流判断是否显示。
+jobs_prompt_color_ready() {
+  [ -z "${NO_COLOR+x}" ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] &&
+    [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] &&
+    ! /usr/bin/env | LC_ALL=C /usr/bin/grep -qiE '^(SOURCETREE|SOURCE_TREE)'
+}
+# 整行着色并保留原换行；纯文本日志会移除显示用的 SGR。
+jobs_prompt_format() {
+  /usr/bin/awk -v color="$1" -v log_line="${2:-0}" '
+    function render(value) {
+      gsub(esc "\\[[0-9;]*m", "", value)
+      if (color && length(value)) return esc "[1;31m" value esc "[0m"
+      return value
+    }
+    BEGIN { esc = sprintf("%c", 27) }
+    NR > 1 { printf "%s\n", render(pending) }
+    { pending = $0 }
+    END {
+      if (NR) {
+        if (!log_line) sub(sprintf("%c", 1) "$", "", pending)
+        printf "%s", render(pending)
+      }
+    }
+  '
+}
+# Xcode 的 CocoaPods 子进程将输出交给 tee，提示直接发往同一终端。
+jobs_prompt_can_use_pod_tty() {
+  [ "${JOBS_XCODE_POD_PROMPT_TTY:-0}" = 1 ] && [ -t 0 ] && jobs_prompt_color_ready
+}
+# 还原源提示的末尾换行，并让管道中的子进程继承调用方认定的 TTY 能力。
+jobs_prompt_filter() {
+  local jobs_prompt_color=0
+  if [ "${jobs_prompt_input_tty:-0}" = 1 ] && jobs_prompt_color_ready; then
+    if [ -t 1 ]; then
+      jobs_prompt_color=1
+    elif [ "${jobs_prompt_pod_tty:-0}" = 1 ] && [ -p /dev/fd/1 ] && (
+      exec 3>/dev/tty || exit 1
+      { /bin/cat; printf '\001'; } | jobs_prompt_format 1 >&3
+    ) 2>/dev/null; then
+      return 0
+    fi
+  fi
+  { /bin/cat; printf '\001'; } | jobs_prompt_format "$jobs_prompt_color"
+}
+# 包装提示命令，保留原输出流、参数与退出码。
+jobs_prompt_output() {
+  local jobs_prompt_status=0 jobs_prompt_stderr=0 jobs_prompt_arg="" jobs_prompt_previous=""
+  local jobs_prompt_pod_tty=0 jobs_prompt_input_tty=0
+  if [ -t 0 ]; then jobs_prompt_input_tty=1; fi
+  if jobs_prompt_can_use_pod_tty; then jobs_prompt_pod_tty=1; fi
+  if [ "${1:-}" = print ]; then
+    for jobs_prompt_arg in "$@"; do
+      case "$jobs_prompt_arg" in -?*u2*|-u2) jobs_prompt_stderr=1 ;; esac
+      if [ "$jobs_prompt_previous" = -u ] && [ "$jobs_prompt_arg" = 2 ]; then jobs_prompt_stderr=1; fi
+      jobs_prompt_previous="$jobs_prompt_arg"
+      [ "$jobs_prompt_arg" != -- ] || break
+    done
+  fi
+  if [ -n "${ZSH_VERSION:-}" ]; then
+    if [ "$jobs_prompt_stderr" = 1 ]; then
+      "$@" 2>&1 | jobs_prompt_filter >&2
+      jobs_prompt_status=$(( ${pipestatus[1]} != 0 ? ${pipestatus[1]} : ${pipestatus[2]} ))
+    else
+      "$@" | jobs_prompt_filter
+      jobs_prompt_status=$(( ${pipestatus[1]} != 0 ? ${pipestatus[1]} : ${pipestatus[2]} ))
+    fi
+  elif [ -n "${BASH_VERSION:-}" ]; then
+    "$@" | jobs_prompt_filter
+    jobs_prompt_status=$(( ${PIPESTATUS[0]} != 0 ? ${PIPESTATUS[0]} : ${PIPESTATUS[1]} ))
+  else
+    "$@" | jobs_prompt_filter
+    jobs_prompt_status=$?
+  fi
+  return "$jobs_prompt_status"
+}
+# JOBS_INPUT_CHOICE_STYLE_END
+
 # ================================== 交互确认 ==================================
 confirm_or_exit() {
   [[ "$CONFIRM" == "1" ]] || return 0
@@ -796,7 +880,7 @@ confirm_or_exit() {
   echo "  Scheme：$SCHEME"
   echo "  配置：$CONFIG"
   echo "  输出：$OUT_DIR"
-  echo -n "继续 (y/N)："
+  jobs_prompt_output printf '%s' "继续 (y/N)："
   read -r ans
   [[ "$ans" == "y" || "$ans" == "Y" ]] || { warn_echo "已取消"; exit 0; }
 }

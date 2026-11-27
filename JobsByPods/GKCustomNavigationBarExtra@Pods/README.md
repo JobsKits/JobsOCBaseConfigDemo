@@ -108,6 +108,7 @@ GKCustomNavigationBarExtra@Pods/
 - `gk_navTitleBtnBy(UIButtonModel *)`：创建并配置导航栏标题按钮。
 - `gk_navTitleViewBy(UIViewModel *)`：以 `textModel` 作为主标题、`subTextModel` 作为副标题，创建上下结构的 `titleView` 并同步写入 `gk_navTitleView`。
 - `gk_navMainTitleLab` / `gk_navSubTitleLab`：允许调用方继续调整两层标签；默认均为单行、居中、可缩放，并使用裁剪而非尾部省略号。
+- `jobsConfigureGKScrollingTitleWithModel:configureLabel:` 用完整主标题建立单行标题区，并将标签交给调用方配置。Masonry Demo 传入 `JobsOCUILabelScrolling` 的连续模式，只有主标题超出宽度时才滚动。
 
 ```objc
 self.gk_navTitleViewBy(jobsMakeViewModel(^(__kindof UIViewModel * _Nullable data) {

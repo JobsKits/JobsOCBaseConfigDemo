@@ -44,6 +44,12 @@
 #import "JobsOCUILabelScrolling.h"
 #endif
 
+#if __has_include(<JobsOCSearcher/JobsOCSearcher.h>)
+#import <JobsOCSearcher/JobsOCSearcher.h>
+#else
+#import "JobsOCSearcher.h"
+#endif
+
 #if __has_include(<JobsBlock/JobsBlock.h>)
 #import <JobsBlock/JobsBlock.h>
 #else
@@ -66,26 +72,19 @@ UITableViewDataSource,
 UITableViewDelegate
 >
 
-+(JobsRetCGFloatByVoidBlock _Nonnull)collapsedHeight;
-+(CGFloat)collapsedHeightByTitle:(NSString *)title
-                      itemCount:(NSUInteger)itemCount
-                     tableWidth:(CGFloat)tableWidth;
-+(CGFloat)expandedHeightByTitle:(NSString *)title
-                     itemCount:(NSUInteger)itemCount
-            sectionDescription:(NSString *_Nullable)sectionDescription
-                    tableWidth:(CGFloat)tableWidth;
 +(JobsRetCGFloatByVoidBlock _Nonnull)innerRowHeight;
 -(JobsRetJobsOCRootFoldTableCellByStrBlock _Nonnull)bySectionDescription;
-+(CGFloat)expandedHeightByItemCount:(NSUInteger)itemCount
-                 sectionDescription:(NSString *_Nullable)sectionDescription
-                    innerTableWidth:(CGFloat)innerTableWidth;
 -(void)configureWithSectionModel:(JobsOCDemoSectionModel *)sectionModel
+                    sectionNumber:(NSUInteger)sectionNumber
                         expanded:(BOOL)expanded
+                     searchQuery:(NSString *_Nullable)searchQuery
                      selectBlock:(jobsByNSIntegerBlock _Nullable)selectBlock
                          pinBlock:(jobsByNSIntegerBlock _Nullable)pinBlock;
 -(void)configurePinnedWithSectionModel:(JobsOCDemoSectionModel *)sectionModel
+                          sectionNumber:(NSUInteger)sectionNumber
                            selectBlock:(jobsByNSIntegerBlock _Nullable)selectBlock
                             unpinBlock:(jobsByNSIntegerBlock _Nullable)unpinBlock;
+-(BOOL)containsExpandedDetailsAtPoint:(CGPoint)point;
 -(void)setExpanded:(BOOL)expanded
           animated:(BOOL)animated;
 

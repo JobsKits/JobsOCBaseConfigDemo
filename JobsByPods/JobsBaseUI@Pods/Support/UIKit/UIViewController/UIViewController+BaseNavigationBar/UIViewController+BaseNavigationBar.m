@@ -13,7 +13,12 @@
 #import <JobsBaseUI/UIButton+UIControlState.h>
 #import <JobsOCDSL/UIButton+DSL.h>
 
+static char JobsOCDemoNavigationLanguageObserverKey;
 static NSInteger const JobsOCDemoThemeButtonTag = 0x4A54484D;
+static CGFloat const JobsOCDemoMenuEdgeInset = 8;
+static CGFloat const JobsOCDemoMenuCornerRadius = 8;
+static CGFloat const JobsOCDemoMenuRowHeight = 48;
+
 
 static BOOL JobsOCIsDemoRootViewController(UIViewController *viewController) {
     return [NSStringFromClass(viewController.class) isEqualToString:@"ViewController_1"];
@@ -164,6 +169,9 @@ static void JobsOCApplyDemoNavigationTheme(UIViewController *viewController,
         .byGKNavBackgroundColor(backgroundColor)
         .byGKNavTitleColor(mainTitleColor)
         .byGKNavShadowColor(center.resolvedColorForKey(JobsThemeColorKeyTextQuaternary));
+    if (!viewController.gk_navTitleView) {
+        viewController.byGKNavTitleFont(UIFontWeightSemiboldSize(17));
+    }
     JobsOCApplyNavigationTitleViewTheme(viewController.gk_navTitleView,
                                        mainTitleColor,
                                        subTitleColor);
@@ -191,6 +199,8 @@ static void JobsOCApplyDemoNavigationTheme(UIViewController *viewController,
 
 @interface UIViewController (BaseNavigationBarTheme)
 
+-(void)jobs_demoNavigationLanguageDidChange:(NSNotification *)notification;
+-(void)jobs_refreshSystemNavigationBackTitle;
 -(JobsRetBtnByVoidBlock _Nonnull)jobs_demoThemeButton;
 -(JobsRetBarButtonItemByVoidBlock _Nonnull)jobs_demoThemeBarButtonItem;
 -(JobsRetNSArrayUIButtonByVoidBlock _Nonnull)jobs_demoBusinessButtons;
@@ -208,6 +218,7 @@ static void JobsOCApplyDemoNavigationTheme(UIViewController *viewController,
                                  title:(NSString *)title
                                  image:(UIImage *_Nullable)image
                                  index:(NSInteger)index
+                             rowHeight:(CGFloat)rowHeight
                               rowCount:(NSInteger)rowCount
                                 action:(jobsByVoidBlock)action;
 
@@ -227,6 +238,10 @@ JobsKey(_isHiddenNavigationBar)
     Jobs_setAssociatedRETAIN_NONATOMIC(_isHiddenNavigationBar, @(isHiddenNavigationBar))
 }
 
+-(BOOL)jobs_hidesDemoNavigationMenu{
+    return NO;
+}
+
 -(jobsByVoidBlock _Nonnull)jobs_ensureDemoThemeButton{
     @jobs_weakify(self)
     return ^{
@@ -234,15 +249,30 @@ JobsKey(_isHiddenNavigationBar)
         if (!self) return;
         if (@available(iOS 13.0, *)) {
             if (!JobsOCIsDemoNavigationChild(self)) return;
-            self.view.byBgColor(JobsSystemBackgroundColor);
-            UIButton *themeButton = self.jobs_demoThemeButton().bySelected(JobsThemeCenter.shared.isDarkMode);
-            UIBarButtonItem *themeItem = self.jobs_demoThemeBarButtonItem();
+            if (!objc_getAssociatedObject(self, &JobsOCDemoNavigationLanguageObserverKey)) {
+                [NSNotificationCenter.defaultCenter addObserver:self
+                                                       selector:@selector(jobs_demoNavigationLanguageDidChange:)
+                                                           name:语言切换
+                                                         object:nil];
+                objc_setAssociatedObject(self, &JobsOCDemoNavigationLanguageObserverKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+            }
+            [self jobs_refreshSystemNavigationBackTitle];
             [JobsThemeCenter.shared bindObject:self
                                           slot:@"JobsBaseUI.navigationTheme"
                                          apply:^(__kindof UIViewController *object,
                                                  JobsThemeCenter *center) {
                 JobsOCApplyDemoNavigationTheme(object, center);
             }];
+            if (self.jobs_hidesDemoNavigationMenu) {
+                self.byGKNavRightBarButtonItem(nil)
+                    .byGKNavRightBarButtonItems(nil);
+                self.navigationItem.byRightBarButtonItem(nil)
+                    .byRightBarButtonItems(nil);
+                return;
+            }
+            self.view.byBgColor(JobsSystemBackgroundColor);
+            self.jobs_updateDemoTriggerPresentation();
+            UIBarButtonItem *themeItem = self.jobs_demoThemeBarButtonItem();
             if (JobsOCIsSystemNavigationBarDemo(self)) {
                 NSArray<UIBarButtonItem *> *items = self.navigationItem.rightBarButtonItems ?:
                     (self.navigationItem.rightBarButtonItem ? @[self.navigationItem.rightBarButtonItem] : @[]);
@@ -259,10 +289,33 @@ JobsKey(_isHiddenNavigationBar)
                                                 themeItem:themeItem];
             self.byGKNavRightBarButtonItem(nil);
             self.byGKNavRightBarButtonItems(@[themeItem]);
-            themeButton.bySelected(JobsThemeCenter.shared.isDarkMode);
         }
     };
 }
+-(void)jobs_refreshSystemNavigationBackTitle {
+    if (!JobsOCIsSystemNavigationBarDemo(self)) return;
+    NSArray<UIViewController *> *stack = self.navigationController.viewControllers;
+    NSUInteger index = [stack indexOfObjectIdenticalTo:self];
+    if (index == NSNotFound || index == 0) return;
+    UINavigationItem *previousItem = stack[index - 1].navigationItem;
+    if (@available(iOS 14.0, *)) {
+        if (previousItem.backBarButtonItem) {
+            previousItem.backBarButtonItem.title = @"返回".jobsTr();
+        } else {
+            previousItem.backButtonTitle = @"返回".jobsTr();
+        }
+    }
+}
+
+-(void)jobs_demoNavigationLanguageDidChange:(NSNotification *)notification {
+    [self jobs_refreshSystemNavigationBackTitle];
+    if (self.jobs_demoActionMenuOverlay()) {
+        self.jobs_showDemoActionMenu(NO);
+    } else {
+        self.jobs_updateDemoTriggerPresentation();
+    }
+}
+
 #pragma mark —— 全局主题切换按钮
 JobsKey(_jobs_demoThemeButton)
 -(JobsRetBtnByVoidBlock _Nonnull)jobs_demoThemeButton{
@@ -281,12 +334,12 @@ JobsKey(_jobs_demoThemeButton)
                     .normalStateImageBy(normalImage)
                     .selectedStateImageBy(selectedImage)
                     .jobsResetBtnBgCor(JobsClearColor)
+                    .jobsResetBtnBgImage(nil)
                     .onClickBy(^(UIButton *sender) {
                         @jobs_strongify(self)
                         self.jobs_showDemoActionMenu(self.jobs_demoActionMenuOverlay() == nil);
                     })
                     .byAccessibilityLabel(@"切换全局主题")
-                    .bySelected(JobsThemeCenter.shared.isDarkMode)
                     .byTag(JobsOCDemoThemeButtonTag)
                     .byTintColor(tintColor)
                     .bySize(CGSizeMake(44, 44));
@@ -365,8 +418,6 @@ JobsKey(_jobs_demoActionMenuOverlay)
             ? @"ellipsis.circle.fill"
             : @"ellipsis.circle"];
         button
-            .normalStateImageBy(image)
-            .selectedStateImageBy(image)
             .bySelected(NO)
             .byAccessibilityIdentifier(@"JobsOCDemoActionMenuTrigger");
         button.accessibilityLabel = expanded
@@ -375,12 +426,17 @@ JobsKey(_jobs_demoActionMenuOverlay)
         [JobsThemeCenter.shared bindObject:button
                                      slot:@"JobsBaseUI.themeButton.presentation"
                                     apply:^(__kindof UIButton *object, JobsThemeCenter *center) {
-            NSString *effective = center.isDarkMode
-                ? @"主题切换：黑夜".jobsTr()
-                : @"主题切换：白天".jobsTr();
+            UIColor *foreground = center.resolvedColorForKey(JobsThemeColorKeyTextPrimary);
+            UIImage *foregroundImage = [image imageWithTintColor:foreground renderingMode:UIImageRenderingModeAlwaysOriginal];
+            object
+                .jobsResetBtnImage(foregroundImage)
+                .normalStateImageBy(foregroundImage)
+                .selectedStateImageBy(foregroundImage)
+                .byTintColor(foreground);
+            NSString *effective = center.isDarkMode ? @"黑夜".jobsTr() : @"白天".jobsTr();
             if (center.followingSystem) {
                 object.accessibilityValue = [NSString stringWithFormat:@"%@, %@",
-                    @"主题切换：跟随系统".jobsTr(), effective];
+                    @"跟随系统".jobsTr(), effective];
             } else if ([center.currentStyle isEqualToString:JobsThemeStyleLight] ||
                        [center.currentStyle isEqualToString:JobsThemeStyleDark]) {
                 object.accessibilityValue = effective;
@@ -455,33 +511,68 @@ JobsKey(_jobs_demoActionMenuOverlay)
         UIView *overlay = self.jobs_demoActionMenuOverlay();
         if (overlay) overlay.byRemove();
         self.jobs_setDemoActionMenuOverlay(nil);
-        if (!show) return;
-        overlay = jobsMakeBaseView(^(__kindof BaseView * _Nullable view) {
-            view
-                .byBgColor(JobsClearColor)
-                .addOn(self.view)
+        if (!show || self.jobs_hidesDemoNavigationMenu) return;
+        NSArray<UIButton *> *businessButtons = self.jobs_demoBusinessButtons();
+        NSArray<NSString *> *titles = @[@"白天".jobsTr(), @"黑夜".jobsTr(), @"跟随系统".jobsTr()];
+        NSMutableArray<NSString *> *allTitles = titles.mutableCopy;
+        [businessButtons enumerateObjectsUsingBlock:^(UIButton *button, NSUInteger index, BOOL *stop) {
+            [allTitles addObject:[self jobs_demoActionTitleForButton:button index:index]];
+        }];
+
+        UIView *host = self.view;
+        CGRect safeBounds = UIEdgeInsetsInsetRect(host.bounds, host.safeAreaInsets);
+        UIButton *trigger = self.jobs_demoThemeButton();
+        CGRect triggerFrame = trigger.window && trigger.window == host.window
+            ? [trigger convertRect:trigger.bounds toView:host]
+            : CGRectMake(CGRectGetMaxX(safeBounds) - JobsOCDemoMenuEdgeInset,
+                         CGRectGetMinY(safeBounds), 0, 0);
+        UIFont *font = [UIFontMetrics.defaultMetrics scaledFontForFont:UIFontWeightMediumSize(15)];
+        NSDictionary *textAttributes = @{NSFontAttributeName: font};
+        CGFloat width = 112;
+        for (NSString *title in allTitles) {
+            width = MAX(width, ceil([title sizeWithAttributes:textAttributes].width) + 64);
+        }
+        width = MIN(width, MAX(0, CGRectGetWidth(safeBounds) - 2 * JobsOCDemoMenuEdgeInset));
+        CGFloat rowHeight = JobsOCDemoMenuRowHeight;
+        for (NSString *title in allTitles) {
+            CGRect textRect = [title boundingRectWithSize:CGSizeMake(MAX(1, width - 64), CGFLOAT_MAX)
+                                                  options:NSStringDrawingUsesLineFragmentOrigin | NSStringDrawingUsesFontLeading
+                                               attributes:textAttributes
+                                                  context:nil];
+            rowHeight = MAX(rowHeight, ceil(CGRectGetHeight(textRect)) + 16);
+        }
+        NSInteger rowCount = allTitles.count;
+        CGFloat contentHeight = rowCount * rowHeight;
+        CGFloat minimumX = CGRectGetMinX(safeBounds) + JobsOCDemoMenuEdgeInset;
+        CGFloat maximumX = CGRectGetMaxX(safeBounds) - width - JobsOCDemoMenuEdgeInset;
+        CGFloat x = MIN(MAX(CGRectGetMaxX(triggerFrame) - width, minimumX), maximumX);
+        CGFloat y = MAX(CGRectGetMinY(safeBounds) + 4, CGRectGetMaxY(triggerFrame) + 4);
+        CGFloat height = MIN(contentHeight, CGRectGetMaxY(safeBounds) - y - JobsOCDemoMenuEdgeInset);
+        if (width <= 0 || height <= 0) {
+            self.jobs_updateDemoTriggerPresentation();
+            return;
+        }
+
+        overlay = jobsMakeBaseView(^(__kindof BaseView *view) {
+            view.byBgColor(JobsClearColor)
+                .addOn(host)
                 .byAdd(^(MASConstraintMaker *make) {
-                    if (JobsOCIsSystemNavigationBarDemo(self)) {
-                        make.edges.equalTo(self.view);
-                    }else{
-                        make.top.equalTo(self.gk_navigationBar.mas_bottom);
-                        make.left.right.bottom.equalTo(self.view);
-                    }
+                    make.edges.equalTo(host);
                 });
         });
-        NSInteger rowCount = self.jobs_demoBusinessButtons().count + 3;
-        UIView *menuView = jobsMakeBaseView(^(__kindof BaseView * _Nullable view) {
-            view
+        UIScrollView *menuView = jobsMakeScrollView(^(__kindof UIScrollView *view) {
+            view.byScrollEnabled(height < contentHeight)
+                .byContentInsetAdjustmentBehavior(UIScrollViewContentInsetAdjustmentNever)
+                .byContentSize(CGSizeMake(width, contentHeight))
                 .byBgColor(JobsSecondarySystemBackgroundColor)
-                .byCornerRadius(8)
+                .byCornerRadius(JobsOCDemoMenuCornerRadius)
                 .byClipsToBounds(YES)
-                .addOn(overlay)
-                .byAdd(^(MASConstraintMaker *make) {
-                    make.top.equalTo(overlay).offset(6);
-                    make.right.equalTo(overlay).offset(-12);
-                    make.width.mas_equalTo(MIN(320, CGRectGetWidth(self.view.bounds) - 24));
-                    make.height.mas_equalTo(rowCount * 44);
-                });
+                .byFrame(CGRectMake(x, y, width, height))
+                .addOn(overlay);
+        });
+        UIView *rowsView = jobsMakeBaseView(^(__kindof BaseView *view) {
+            view.byFrame(CGRectMake(0, 0, width, contentHeight))
+                .addOn(menuView);
         });
         @jobs_weakify(self)
         __weak UIView *weakOverlay = overlay;
@@ -498,9 +589,7 @@ JobsKey(_jobs_demoActionMenuOverlay)
         overlay.tapGR.byCancelsTouchesInView(NO);
         self.jobs_setDemoActionMenuOverlay(overlay);
         NSArray<JobsThemeStyle> *styles = @[JobsThemeStyleLight, JobsThemeStyleDark];
-        NSArray<NSString *> *titles = @[@"主题切换：白天".jobsTr(),
-                                       @"主题切换：黑夜".jobsTr(),
-                                       @"主题切换：跟随系统".jobsTr()];
+        NSArray<NSString *> *symbols = @[@"sun.max", @"moon", @"circle.lefthalf.filled"];
         [titles enumerateObjectsUsingBlock:^(NSString *title, NSUInteger index, BOOL *stop) {
             @jobs_strongify(self)
             JobsThemeStyle style = index < styles.count ? styles[index] : nil;
@@ -508,10 +597,11 @@ JobsKey(_jobs_demoActionMenuOverlay)
                 ? JobsThemeCenter.shared.followingSystem
                 : (!JobsThemeCenter.shared.followingSystem &&
                    [JobsThemeCenter.shared.currentStyle isEqualToString:style]);
-            [self jobs_addDemoActionMenuRowToView:menuView
+            [self jobs_addDemoActionMenuRowToView:rowsView
                                            title:title
-                                           image:[UIImage systemImageNamed:selected ? @"checkmark.circle.fill" : @"circle"]
+                                           image:[UIImage systemImageNamed:selected ? @"checkmark" : symbols[index]]
                                            index:index
+                                       rowHeight:rowHeight
                                         rowCount:rowCount
                                           action:^{
                 @jobs_strongify(self)
@@ -523,15 +613,15 @@ JobsKey(_jobs_demoActionMenuOverlay)
                 }
             }];
         }];
-        [self.jobs_demoBusinessButtons() enumerateObjectsUsingBlock:^(UIButton *sourceButton,
+        [businessButtons enumerateObjectsUsingBlock:^(UIButton *sourceButton,
                                                                     NSUInteger index,
                                                                     BOOL *stop) {
             @jobs_strongify(self)
-            [self jobs_addDemoActionMenuRowToView:menuView
-                                            title:[self jobs_demoActionTitleForButton:sourceButton
-                                                                               index:index]
+            [self jobs_addDemoActionMenuRowToView:rowsView
+                                            title:allTitles[index + titles.count]
                                             image:sourceButton.imageByState(sourceButton.jobs_effectiveState)
                                             index:index + 3
+                                        rowHeight:rowHeight
                                          rowCount:rowCount
                                            action:^{
                 @jobs_strongify(self)
@@ -560,12 +650,13 @@ JobsKey(_jobs_demoActionMenuOverlay)
                                  title:(NSString *)title
                                  image:(UIImage *)image
                                  index:(NSInteger)index
+                             rowHeight:(CGFloat)rowHeight
                               rowCount:(NSInteger)rowCount
                                 action:(jobsByVoidBlock)action{
     UIButton *rowButton = JobsOCMakeDemoActionButton(^(__kindof UIButton * _Nullable button) {
         button
             .jobsResetBtnTitle(title)
-            .jobsResetBtnTitleFont(UIFontWeightMediumSize(15))
+            .jobsResetBtnTitleFont([UIFontMetrics.defaultMetrics scaledFontForFont:UIFontWeightMediumSize(15)])
             .jobsResetBtnTitleCor(JobsLabelColor)
             .jobsResetBtnImage([image imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate])
             .jobsResetImagePlacement_Padding(NSDirectionalRectEdgeLeading, 8)
@@ -577,9 +668,9 @@ JobsKey(_jobs_demoActionMenuOverlay)
             .byTintColor(JobsLabelColor)
             .addOn(menuView)
             .byAdd(^(MASConstraintMaker *make) {
-                make.top.equalTo(menuView).offset(index * 44);
+                make.top.equalTo(menuView).offset(index * rowHeight);
                 make.left.right.equalTo(menuView);
-                make.height.mas_equalTo(44);
+                make.height.mas_equalTo(rowHeight);
             });
     });
     rowButton.titleLabel.numberOfLines = 0;

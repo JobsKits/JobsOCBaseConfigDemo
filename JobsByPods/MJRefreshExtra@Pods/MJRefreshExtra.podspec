@@ -53,6 +53,7 @@ Pod::Spec.new do |spec|
   spec.dependency 'JobsMakes'
   spec.dependency 'JobsBlock'
   spec.dependency 'JobsOCDSL'
+  # 兼容旧 Objective-C LOTAnimationView API。
   spec.dependency 'lottie-ios', '~> 2.5.3'
   spec.dependency 'JobsOCDefs'
   spec.dependency 'XZMRefresh'

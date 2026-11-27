@@ -7,7 +7,7 @@
 
 #import "JobsOCWebSocketStabilityTests.h"
 
-// 用途：实现自动化测试；验证心跳只接受当前连接的匹配 pong、超时终止，以及未连接客户端的释放。
+// 用途：实现自动化测试；验证连接打开回调、心跳匹配与超时终止，以及未连接客户端的释放。
 // 运行：在 Xcode 的 Pods 工程 JobsOCWebSocket-Unit-Stability 测试 Target 执行，或由现有 CI 调用；不编入主 App。
 
 @interface JobsOCWebSocketClient (JobsStabilityTesting)
@@ -19,6 +19,25 @@
 @end
 
 @implementation JobsOCWebSocketStabilityTests
+
+-(void)testOnlyCurrentSocketOpenCallbackEntersConnected{
+    JobsOCWebSocketClient *client = [JobsOCWebSocketClient new];
+    client.heartbeatInterval = 0;
+    JobsWebSocketTransportFixture *current = [JobsWebSocketTransportFixture new];
+    JobsWebSocketTransportFixture *old = [JobsWebSocketTransportFixture new];
+    id<SRWebSocketDelegate> delegate = (id<SRWebSocketDelegate>)client;
+    dispatch_queue_t queue = [client valueForKey:@"workQueue"];
+    dispatch_sync(queue, ^{
+        [client setValue:current forKey:@"socket"];
+        [client setValue:@(JobsOCWebSocketStateConnecting) forKey:@"state"];
+
+        XCTAssertNoThrow([delegate webSocketDidOpen:(SRWebSocket *)old]);
+        XCTAssertEqual(client.state, JobsOCWebSocketStateConnecting);
+
+        XCTAssertNoThrow([delegate webSocketDidOpen:(SRWebSocket *)current]);
+        XCTAssertEqual(client.state, JobsOCWebSocketStateConnected);
+    });
+}
 
 -(void)testOnlyCurrentSocketAndMatchingPongClearProbe{
     JobsOCWebSocketClient *client = [JobsOCWebSocketClient new];

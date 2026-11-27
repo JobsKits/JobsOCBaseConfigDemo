@@ -40,6 +40,8 @@
 
 本地 Pod 统一放在工程的 `JobsByPods` 下，本模块目录为 `JobsByPods/JobsAppIconRibbon@Pods`；新工程不保留 `Libs` 目录。独立调用从脚本祖先的 Podfile 定位工程，默认读取模块根的 `JobsAppIconRibbon.config`；显式环境参数仍可覆盖。原图路径继续相对工程根目录，生成器不修改原图。
 
+本工程的源图标位于 [`其他/Resources` 下的 AppIcon](<../../JobsOCBaseConfigDemo/其他/Resources/图片资源文件/xcassets/Assets.xcassets/AppIcon.appiconset>)。移动 catalog 时同步更新 `SOURCE_APPICONSET`、Pod 构建阶段输出路径和主 App 的资源成员。
+
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、快速使用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 1. 在 `Podfile` 或依赖拆分文件中引入：
@@ -77,7 +79,7 @@
 
 不需要添加任何业务层调用代码。
 
-本宿主将 `$(BUILD_DIR)/JobsAppIconRibbonAssets/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)/Assets.xcassets` 显式加入主 App 的 Resources。原同步目录中的 `Assets.xcassets` 保留导航与生成输入，从主 App 自动 Resources 成员中切出，防止同时编译两个同名资源目录。迁移到其它宿主时须同步此真实资源输入，单独挂载生成脚本不会自动修改 App 工程。
+本宿主由 Pod 的 Xcode 构建阶段传入 `JOBS_APP_ICON_RIBBON_IN_PLACE=1`，同步在已有的 `Assets.xcassets` 生成当前配置的 `JobsAppIconRibbon-$(CONFIGURATION).appiconset`。该 catalog 由 Xcode 同步目录加入主 App 的 Resources，清理 DerivedData 后也能正常解析。原图和其它资源保持原样，绶带图标目录由 Git 忽略。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、配置项 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -114,7 +116,7 @@ JobsAppIconRibbon-UAT
 流程图见[架构脉络与关键设计](#jobs-architecture-diagram-1)。
 
 - 原始 AppIcon 始终只读。
-- Xcode 构建时完整复制源 `.xcassets`，在上述按配置／平台隔离的 `BUILD_DIR` 目录渲染，原目录所有资源保持只读；App 资源阶段实际消费这个派生 catalog。
+- 其他宿主未启用同级生成时，脚本可在 `$(BUILD_DIR)/JobsAppIconRibbonAssets/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)/Assets.xcassets` 渲染完整派生副本，由宿主配置相应的编译输入。
 - 独立手动生成仍默认在原始 `.appiconset` 同级输出；Swift 入口可显式传入 `--output-catalog <输出.xcassets>` 使用完整派生副本。
 - 输出名称为 `<OUTPUT_NAME_PREFIX>-<CONFIGURATION>.appiconset`。
 - 建议在 `.gitignore` 中加入：
@@ -222,7 +224,7 @@ flowchart LR
 
 可重复 Mac 回归入口为 [Tests/run_regression.rb](<./Tests/run_regression.rb>)，通过真实生成器及故障输入校验配置拒绝、路径别名、输出符号链接、破损图片与失败时旧输出保留。命令见本轮单元验证；验证结果见本 README 统一验收记录。
 
-回归同时覆盖完整派生 catalog、其它资源保留、源目录字节指纹不变、重复生成、失败时整目录保留、源／符号链接别名拒绝，以及真实 zsh 构建入口使用配置／平台输出目录。隔离 Xcode App 已验证动态派生资源引用可由 actool 编入 `Assets.car`；本宿主最终整包仍以本轮实际构建和远端 CI 为准。
+回归覆盖完整派生 catalog、其它资源字节一致、失败时保留已有产物、源／符号链接别名拒绝、真实 zsh 构建入口的两种目录模式，以及同一配置的真机和模拟器并发首次生成。
 
 ## <span id="jobs-toc-heading-16" data-jobs-toc="v2">十一、目录计数与安装边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

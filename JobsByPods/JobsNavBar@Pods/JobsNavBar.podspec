@@ -65,6 +65,7 @@ navigation bar view support and related configuration models for Jobs projects.
   spec.dependency 'WHToastExtra'
   spec.dependency 'XYColorOC'
   spec.dependency 'XZMRefresh'
+  # 兼容旧 Objective-C LOTAnimationView API。
   spec.dependency 'lottie-ios', '~> 2.5.3'
 
   JobsPodspecKitForJobsNavBar.add_support_subspec(spec, support_context)

@@ -115,8 +115,7 @@ Prop_strong()UILabel *replySummaryLabel;
     [self.containerView mas_updateConstraints:^(MASConstraintMaker *make) {
         make.left.equalTo(self.contentView).offset(JobsOCCommentLeadingByModeAndDepth(mode, depth));
     }];
-    BOOL isChild = depth > 0;
-    self.containerView.byBgColor((isChild && mode == JobsOCCommentModeNetEase) ? RGBA_COLOR(0.96 * 255.0, 0.97 * 255.0, 0.99 * 255.0, 1) : UIColor.whiteColor);
+    self.containerView.byBgColor(JobsClearColor);
     self.nameLabel.byText(comment.nickname.length ? comment.nickname : @"匿名用户");
     self.timeLabel.byText(comment.publishTime);
     self.contentLabel.byText(comment.content);
@@ -146,7 +145,7 @@ Prop_strong()UILabel *replySummaryLabel;
     [self.containerView mas_updateConstraints:^(MASConstraintMaker *make) {
         make.left.equalTo(self.contentView).offset(JobsOCCommentLeadingByModeAndDepth(config.mode, depth));
     }];
-    self.containerView.byBgColor(JobsSecondarySystemBackgroundColor);
+    self.containerView.byBgColor(JobsClearColor);
     self.avatarImageView.byHidden(YES);
     self.avatarLabel.byHidden(YES);
     self.nameLabel.byHidden(YES);
@@ -288,7 +287,7 @@ Prop_strong()UILabel *replySummaryLabel;
         _nameLabel = jobsMakeLabel(^(__kindof UILabel * _Nullable label) {
             label
                 .byFont(UIFontWeightSemiboldSize(15))
-                .byTextCor(RGBA_COLOR(0.11 * 255.0, 0.16 * 255.0, 0.23 * 255.0, 1));
+                .byTextCor(JobsLabelColor);
         });
     };return _nameLabel;
 }
@@ -298,7 +297,7 @@ Prop_strong()UILabel *replySummaryLabel;
         _timeLabel = jobsMakeLabel(^(__kindof UILabel * _Nullable label) {
             label
                 .byFont(UIFontWeightRegularSize(12))
-                .byTextCor(RGBA_COLOR(0.54 * 255.0, 0.60 * 255.0, 0.68 * 255.0, 1));
+                .byTextCor(JobsSecondaryLabelColor);
         });
     };return _timeLabel;
 }
@@ -308,7 +307,7 @@ Prop_strong()UILabel *replySummaryLabel;
         _replyHintLabel = jobsMakeLabel(^(__kindof UILabel * _Nullable label) {
             label
                 .byFont(UIFontWeightMediumSize(12))
-                .byTextCor(RGBA_COLOR(0.23 * 255.0, 0.42 * 255.0, 0.74 * 255.0, 1));
+                .byTextCor(JobsSystemBlueColor);
         });
     };return _replyHintLabel;
 }
@@ -363,7 +362,7 @@ Prop_strong()UILabel *replySummaryLabel;
         _contentLabel = jobsMakeLabel(^(__kindof UILabel * _Nullable label) {
             label
                 .byFont(UIFontWeightRegularSize(15))
-                .byTextCor(RGBA_COLOR(0.22 * 255.0, 0.26 * 255.0, 0.32 * 255.0, 1))
+                .byTextCor(JobsLabelColor)
                 .byNumberOfLines(0);
         });
     };return _contentLabel;
@@ -374,7 +373,7 @@ Prop_strong()UILabel *replySummaryLabel;
         _metaLabel = jobsMakeLabel(^(__kindof UILabel * _Nullable label) {
             label
                 .byFont(UIFontWeightRegularSize(12))
-                .byTextCor(RGBA_COLOR(0.55 * 255.0, 0.60 * 255.0, 0.66 * 255.0, 1));
+                .byTextCor(JobsSecondaryLabelColor);
         });
     };return _metaLabel;
 }
@@ -384,7 +383,7 @@ Prop_strong()UILabel *replySummaryLabel;
         _replySummaryLabel = jobsMakeLabel(^(__kindof UILabel * _Nullable label) {
             label
                 .byFont(UIFontWeightMediumSize(13))
-                .byTextCor(RGBA_COLOR(0.19 * 255.0, 0.39 * 255.0, 0.72 * 255.0, 1))
+                .byTextCor(JobsSystemBlueColor)
                 .byHidden(YES);
         });
     };return _replySummaryLabel;

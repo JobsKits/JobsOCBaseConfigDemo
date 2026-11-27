@@ -1,6 +1,6 @@
 # `JobsBaseUI`
 
-Demo 主题入口调用 `JobsThemeCenter.toggle`；`JobsOCDefs` 根据主工程 JSON 数据包重放已登记的背景色、文字色和显式主题图片，并发布 `JobsThemeDidChangeNotification`，不遍历 Scene、Window 或控制器树。
+Demo 主题入口通过 `JobsThemeCenter` 选择白天、黑夜或跟随系统；`JobsOCDefs` 根据主工程 JSON 数据包重放已登记的背景色、文字色和显式主题图片，并发布 `JobsThemeDidChangeNotification`，不遍历 Scene、Window 或控制器树。
 
 <iframe
   src="https://dragonir.github.io/3d/#/earth"
@@ -101,8 +101,9 @@ JobsBaseUI@Pods/
 - `Core` 里需要暴露给外部的头文件应进入 `public_header_files`；实现细节、兼容代码、内部分类优先放在 `Support`。
 - 不要用互相依赖或扩大 `HEADER_SEARCH_PATHS` 掩盖边界问题，必要时把公共能力下沉到更底层 Pod。
 - `Support/UIKit/UIButton/UIButton+SDWebImage` 只保留历史兼容入口，真实链式实现已下沉到 `JobsOCDSL/3rd/SDWebImage+DSL`。
+- `IrregularBtn` 在布局时为每个实例按 `pointMutArr` 重建多边形遮罩，并按相同路径判断点击命中。调用方重新计算顶点后可请求重新布局。
 - `BaseViewController` 会在 Demo 子页面进入前及转场完成后兜底 Jobs/GK 导航栏、Jobs 返回按钮和标题；只处理真实导航栈成员或直接模态页面，导航 / Tab / Split 容器、`UIAlertController` 及其私有子控制器不会创建导航栏。已有系统富文本标题及右侧业务按钮会迁移到 GK 导航栏，不再沿用系统导航容器。根页面不处理，专门演示系统导航栏的 `JobsNavigationDemoVC` 继续使用系统导航栏但参与同一主题绑定；全屏业务页可覆写 `jobs_requiresDefaultNavigationBar` 并返回 `NO`，明确关闭整套默认导航 UI。
-- `UIViewController+BaseNavigationBar` 会识别 `ViewController_1` Demo 根列表的导航 / 模态子页面及类名包含 `Demo` 的独立演示页，优先从 `UIButtonConfiguration.image` 取得返回按钮实际图片，兼容普通状态图片，并按当前有效前景色重新着色；同步刷新主文字色和透明背景，并把 GK / 系统导航的普通标题、富文本 titleView、双行主副标题收口到主题主 / 次文字色。左右导航按钮在 iOS 26+ 隐藏系统共享底板，切换主题后继续保持透明。右上角最多只保留一个透明背景的主题入口；没有业务动作时直接切换主题，月亮 / 太阳图标与无障碍文案表达下一次点击会切换到的主题；存在业务动作时用 Demo 总入口同款 `ellipsis.circle` 展开下拉列表，展开后切换为填充图标与“收起”语义，统一承载主题与页面动作。切换结果由 `JobsThemeCenter` 持久化并按资源绑定更新。
+- `UIViewController+BaseNavigationBar` 会识别 `ViewController_1` Demo 根列表的导航 / 模态子页面及类名包含 `Demo` 的独立演示页，优先从 `UIButtonConfiguration.image` 取得返回按钮实际图片，兼容普通状态图片，并按当前有效前景色重新着色；同步刷新主文字色和透明背景，并把 GK / 系统导航的普通标题、富文本 titleView、双行主副标题收口到主题主 / 次文字色。左右导航按钮在 iOS 26+ 隐藏系统共享底板，切换主题后继续保持透明。普通 Demo 通过右上角唯一的 `ellipsis.circle` 展开主题与页面动作，展开后切换为填充图标与「收起」语义。独立设置页覆盖 `jobs_hidesDemoNavigationMenu` 令右上留空，导航栏继续随主题刷新。切换结果由 `JobsThemeCenter` 持久化并按资源绑定更新。
 - `JobsBaseDataSettingVC` 允许控制器先加载、后进入导航 / Tab 容器；返回手势代理在 `viewWillAppear:` 且确认 gesture 非空后配置，不在 `viewDidLoad` 对可能为空的导航对象直接调用 Block DSL。
 - `JobsDebugVC` 通过 `JobsControllerDeallocTipsEnabled()` / `JobsSetControllerDeallocTipsEnabled(...)` 持久化控制销毁 Toast，默认开启；关闭只隐藏提示，不影响通知清理与调试日志。
 

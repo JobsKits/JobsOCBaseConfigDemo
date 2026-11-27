@@ -138,7 +138,12 @@ Prop_assign()NSInteger concurrentCount;
     return ^(CADisplayLink * displayLink){
         @jobs_strongify(self)
         if (!self) return;
-        self.view.jobs_fuseDisplayLinkTick(displayLink);
+        UIView *view = self.view;
+        if (!view) {
+            [displayLink invalidate];
+            return;
+        }
+        view.jobs_fuseDisplayLinkTick(displayLink);
     };
 }
 
@@ -194,16 +199,20 @@ Prop_assign()NSInteger concurrentCount;
         @jobs_strongify(self)
         if (!self) return;
         self.jobsStop();
-        self.emitBubble();
         @jobs_weakify(self)
         self.byTimer([NSTimer timerWithTimeInterval:self.config.emissionInterval
                                             repeats:YES
                                               block:^(NSTimer *timer) {
             @jobs_strongify(self)
+            if (!self) {
+                [timer invalidate];
+                return;
+            }
             self.emitBubble();
         }]);
         [NSRunLoop.mainRunLoop addTimer:self.timer
                                 forMode:NSRunLoopCommonModes];
+        self.emitBubble();
     };
 }
 
@@ -355,6 +364,7 @@ Prop_assign()NSInteger concurrentCount;
         if (!self) return nil;
         void (^work)(void) = ^{
             _JobsFuseBubbleRunner *runner = Jobs_getAssociatedObject(JobsFuseBubbleRunnerKey);
+            if (!runner) return;
             runner.jobsStop();
             Jobs_setAssociatedRETAIN_NONATOMIC(JobsFuseBubbleRunnerKey, nil)
         };
@@ -444,7 +454,9 @@ Prop_assign()NSInteger concurrentCount;
             ringLayer.byStrokeStart(0);
             ringLayer.byStrokeEnd(currentStrokeEnd);
             ringLayer.byOpacity(currentRingOpacity);
-            trackLayer.byOpacity(currentTrackOpacity);
+            if (trackLayer) {
+                trackLayer.byOpacity(currentTrackOpacity);
+            }
             [CATransaction commit];
             Jobs_setAssociatedRETAIN_NONATOMIC(JobsFuseRetreatStartTSKey, @(CACurrentMediaTime()))
             Jobs_setAssociatedRETAIN_NONATOMIC(JobsFuseRetreatInitialStrokeKey, @(currentStrokeEnd))
@@ -614,7 +626,9 @@ Prop_assign()NSInteger concurrentCount;
             ringLayer.byStrokeStart(0);
             ringLayer.byStrokeEnd(strokeEnd);
             ringLayer.byOpacity(ringOpacity);
-            trackLayer.byOpacity(trackOpacity * (1.0 - raw));
+            if (trackLayer) {
+                trackLayer.byOpacity(trackOpacity * (1.0 - raw));
+            }
             [CATransaction commit];
             if (raw >= 1.0) {
                 displayLink.invalidate;

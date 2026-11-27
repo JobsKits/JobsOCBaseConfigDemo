@@ -93,6 +93,7 @@ digraph PodspecDependencies {
   "JobsProgressBar";
   "JobsRandomUtils";
   "JobsRichTextUtils";
+  "JobsRustOCR";
   "JobsScreenCapture";
   "JobsStringUtils";
   "JobsSuspend";
@@ -573,6 +574,7 @@ digraph PodspecDependencies {
   "JobsOCRuntimeKits" -> "WHToastExtra";
   "JobsOCSearcher" -> "JobsBaseUI";
   "JobsOCSearcher" -> "JobsBlock";
+  "JobsOCSearcher" -> "JobsLanMgr";
   "JobsOCSearcher" -> "JobsMakes";
   "JobsOCSearcher" -> "JobsOCDSL";
   "JobsOCSearcher" -> "JobsOCDefs";

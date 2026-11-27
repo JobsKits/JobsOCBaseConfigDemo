@@ -407,7 +407,13 @@ JOBS_STYLE_APPLIED
     if ! (umask 077; {
         printf '#!/bin/sh\n'
         printf '[ -t 0 ] && [ "$(tty)" = '\''%s'\'' ] || { printf '\''请在原终端运行恢复入口。\\n'\'' >&2; exit 1; }\n' "$jobs_style_tty"
-        printf 'printf '\''本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：'\'' >&2\n'
+        /bin/cat <<'JOBS_STYLE_RESTORE_PROMPT'
+if [ -t 2 ] && [ -z "${NO_COLOR+x}" ] && [ -n "${TERM:-}" ] && [ "$TERM" != dumb ] && [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] && ! /usr/bin/env | LC_ALL=C /usr/bin/grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
+  printf '\033[1;31m%s\033[0m' '本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：' >&2
+else
+  printf '%s' '本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：' >&2
+fi
+JOBS_STYLE_RESTORE_PROMPT
         printf 'IFS= read -r jobs_restore_choice\n[ "$jobs_restore_choice" = YES ] || exit 1\n'
         printf 'printf '\''%%s\\033[0m'\'' '\''%s'\'' > /dev/tty\n' "$jobs_style_saved"
     } > "$jobs_style_recovery"); then
@@ -544,10 +550,88 @@ USE_COLOR=0
 CARGO_BIN=""
 RUSTUP_BIN=""
 INPUT_SHA=""
-ORT_VERSION="1.24.2"
-ORT_URL="https://download.onnxruntime.ai/pod-archive-onnxruntime-c-1.24.2.zip"
-ORT_SHA="f7100a992d2a8135168c8afd831e6a58b465349101982aa58b3e11d36e600b54"
+ORT_VERSION=""
+ORT_URL=""
+ORT_SHA=""
 typeset -a BUILD_TARGETS
+
+# JOBS_INPUT_CHOICE_STYLE_BEGIN
+# 提示配色只用于交互终端，按实际输出流判断是否显示。
+jobs_prompt_color_ready() {
+  [ -z "${NO_COLOR+x}" ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] &&
+    [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] &&
+    ! /usr/bin/env | LC_ALL=C /usr/bin/grep -qiE '^(SOURCETREE|SOURCE_TREE)'
+}
+# 整行着色并保留原换行；纯文本日志会移除显示用的 SGR。
+jobs_prompt_format() {
+  /usr/bin/awk -v color="$1" -v log_line="${2:-0}" '
+    function render(value) {
+      gsub(esc "\\[[0-9;]*m", "", value)
+      if (color && length(value)) return esc "[1;31m" value esc "[0m"
+      return value
+    }
+    BEGIN { esc = sprintf("%c", 27) }
+    NR > 1 { printf "%s\n", render(pending) }
+    { pending = $0 }
+    END {
+      if (NR) {
+        if (!log_line) sub(sprintf("%c", 1) "$", "", pending)
+        printf "%s", render(pending)
+      }
+    }
+  '
+}
+# Xcode 的 CocoaPods 子进程将输出交给 tee，提示直接发往同一终端。
+jobs_prompt_can_use_pod_tty() {
+  [ "${JOBS_XCODE_POD_PROMPT_TTY:-0}" = 1 ] && [ -t 0 ] && jobs_prompt_color_ready
+}
+# 还原源提示的末尾换行，并让管道中的子进程继承调用方认定的 TTY 能力。
+jobs_prompt_filter() {
+  local jobs_prompt_color=0
+  if [ "${jobs_prompt_input_tty:-0}" = 1 ] && jobs_prompt_color_ready; then
+    if [ -t 1 ]; then
+      jobs_prompt_color=1
+    elif [ "${jobs_prompt_pod_tty:-0}" = 1 ] && [ -p /dev/fd/1 ] && (
+      exec 3>/dev/tty || exit 1
+      { /bin/cat; printf '\001'; } | jobs_prompt_format 1 >&3
+    ) 2>/dev/null; then
+      return 0
+    fi
+  fi
+  { /bin/cat; printf '\001'; } | jobs_prompt_format "$jobs_prompt_color"
+}
+# 包装提示命令，保留原输出流、参数与退出码。
+jobs_prompt_output() {
+  local jobs_prompt_status=0 jobs_prompt_stderr=0 jobs_prompt_arg="" jobs_prompt_previous=""
+  local jobs_prompt_pod_tty=0 jobs_prompt_input_tty=0
+  if [ -t 0 ]; then jobs_prompt_input_tty=1; fi
+  if jobs_prompt_can_use_pod_tty; then jobs_prompt_pod_tty=1; fi
+  if [ "${1:-}" = print ]; then
+    for jobs_prompt_arg in "$@"; do
+      case "$jobs_prompt_arg" in -?*u2*|-u2) jobs_prompt_stderr=1 ;; esac
+      if [ "$jobs_prompt_previous" = -u ] && [ "$jobs_prompt_arg" = 2 ]; then jobs_prompt_stderr=1; fi
+      jobs_prompt_previous="$jobs_prompt_arg"
+      [ "$jobs_prompt_arg" != -- ] || break
+    done
+  fi
+  if [ -n "${ZSH_VERSION:-}" ]; then
+    if [ "$jobs_prompt_stderr" = 1 ]; then
+      "$@" 2>&1 | jobs_prompt_filter >&2
+      jobs_prompt_status=$(( ${pipestatus[1]} != 0 ? ${pipestatus[1]} : ${pipestatus[2]} ))
+    else
+      "$@" | jobs_prompt_filter
+      jobs_prompt_status=$(( ${pipestatus[1]} != 0 ? ${pipestatus[1]} : ${pipestatus[2]} ))
+    fi
+  elif [ -n "${BASH_VERSION:-}" ]; then
+    "$@" | jobs_prompt_filter
+    jobs_prompt_status=$(( ${PIPESTATUS[0]} != 0 ? ${PIPESTATUS[0]} : ${PIPESTATUS[1]} ))
+  else
+    "$@" | jobs_prompt_filter
+    jobs_prompt_status=$?
+  fi
+  return "$jobs_prompt_status"
+}
+# JOBS_INPUT_CHOICE_STYLE_END
 
 show_intro_and_authorize() {
     local argument
@@ -580,11 +664,7 @@ show_intro_and_authorize() {
     (( ASSUME_YES )) && return 0
     [[ -t 0 && -t 1 ]] || { printf '%s\n' '无人值守运行必须显式传 --yes 或 --non-interactive。' >&2; return 2; }
     local answer=""
-    if (( USE_COLOR )); then
-        printf '\033[1;32m%s\033[0m\033[1;31m%s\033[0m' '按回车继续；' '输入任意字符后回车取消：'
-    else
-        printf '%s' '按回车继续；输入任意字符后回车取消：'
-    fi
+    jobs_prompt_output printf '%s' '按回车继续；输入任意字符后回车取消：'
     IFS= read -r answer || return 130
     [[ -z "$answer" ]] || return 10
 }
@@ -652,7 +732,7 @@ verify_inputs() {
     [[ -n "$CARGO_BIN" ]] || CARGO_BIN="${CARGO_HOME:-$HOME/.cargo}/bin/cargo"
     RUSTUP_BIN="$(command -v rustup)"
     [[ -n "$RUSTUP_BIN" ]] || RUSTUP_BIN="${CARGO_HOME:-$HOME/.cargo}/bin/rustup"
-    [[ -x "$CARGO_BIN" && -x "$RUSTUP_BIN" ]] || { fail '需要Rust 1.92或更新版本及rustup，请先从https://rustup.rs准备工具链。'; return 1; }
+    [[ -x "$CARGO_BIN" && -x "$RUSTUP_BIN" ]] || { fail '缺少 Cargo 或 rustup。请按 Cargo.toml 的 rust-version 准备 Rust 工具链。'; return 1; }
     run_logged "$CARGO_BIN" --version || return 1
     [[ -f "$SOURCE_ROOT/Cargo.toml" && -f "$SOURCE_ROOT/Cargo.lock" && -f "$SOURCE_ROOT/src/lib.rs" && -f "$SOURCE_ROOT/include/JobsOCRCore.h" ]] || { fail 'Source/JobsOCR源码包不完整。'; return 1; }
     [[ -f "$SOURCE_ROOT/tests/core_contract.rs" && -f "$SOURCE_ROOT/tests/layout_contract.rs" && -f "$SOURCE_ROOT/tests/lm_contract.rs" ]] || { fail '源码包缺少可独立运行的测试。'; return 1; }
@@ -678,6 +758,21 @@ acquire_lock() {
     print -r -- "$$" > "$LOCK_DIR/owner" || return 1
     LOCK_HELD=1
     STAGING_ROOT="$(mktemp -d "$CACHE_ROOT/staging.XXXXXXXX")" || return 1
+}
+
+read_ort_manifest() {
+    local manifest="$SDK_ROOT/Source/ONNXRuntime.json"
+    [[ -f "$manifest" && ! -L "$manifest" ]] || { fail '缺少本项目的 ONNX Runtime 清单。'; return 1; }
+    ORT_VERSION="$(/usr/bin/plutil -extract version raw -o - "$manifest")" &&
+    ORT_URL="$(/usr/bin/plutil -extract url raw -o - "$manifest")" &&
+    ORT_SHA="$(/usr/bin/plutil -extract sha256 raw -o - "$manifest")" ||
+        { fail '无法读取 ONNX Runtime 清单的版本、地址或 SHA256。'; return 1; }
+    if [[ ! "$ORT_VERSION" =~ '^[0-9]+\.[0-9]+\.[0-9]+$' ||
+          "$ORT_URL" != "https://download.onnxruntime.ai/pod-archive-onnxruntime-c-$ORT_VERSION.zip" ||
+          ! "$ORT_SHA" =~ '^[0-9a-f]{64}$' ]]; then
+        fail 'ONNX Runtime 清单的稳定版本、官方归档地址或 SHA256 无效。'
+        return 1
+    fi
 }
 
 prepare_runtime() {
@@ -845,6 +940,7 @@ main() {
     (( authorization_code == 0 )) || return "$authorization_code"
     initialize_runtime || return 1 # 按脚本实际位置解析SDK及本次日志。
     verify_inputs || return 1 # 核对完整源码、Apple工具及Rust目标。
+    read_ort_manifest || return 1
     (( CHECK_ONLY )) && return 0
     acquire_lock || return 1 # 独占构建缓存并保留失败证据。
     calculate_input_sha || return 1 # 缓存同时绑定源码、构建器和目标集合。

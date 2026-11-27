@@ -60,6 +60,7 @@ UIKit categories, model helpers, and related resource files.
 
   spec.dependency 'Masonry'
   spec.dependency 'MJRefresh'
+  # 兼容旧 Objective-C LOTAnimationView API。
   spec.dependency 'lottie-ios', '~> 2.5.3'
   spec.dependency 'XYColorOC'
   spec.dependency 'SZTextViewExtra'

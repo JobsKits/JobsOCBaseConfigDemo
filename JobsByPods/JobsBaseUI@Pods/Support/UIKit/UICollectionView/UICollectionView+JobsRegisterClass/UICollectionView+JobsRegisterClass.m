@@ -61,17 +61,22 @@
     @jobs_weakify(self)
     return ^__kindof UICollectionView *_Nullable(Class _Nonnull cls,NSString * _Nullable salt) {
         @jobs_strongify(self)
-        if(cls) self.registerCollectionElementKindSectionHeaderClass_(cls,cls.description.add(salt));
+        if (cls) {
+            NSString *reuseIdentifier = [cls.description stringByAppendingString:salt ?: @""];
+            [self registerClass:cls
+     forSupplementaryViewOfKind:UICollectionElementKindSectionHeader
+            withReuseIdentifier:reuseIdentifier];
+        }
         return self;
     };
 }
 
 -(JobsRetCollectionViewByClassAndSaltStrBlock _Nonnull)registerCollectionElementKindSectionHeaderClass_{
     @jobs_weakify(self)
-    return ^__kindof UICollectionView *_Nullable(Class _Nonnull cls,NSString * _Nullable reuseIdentifier) {
+    return ^__kindof UICollectionView *_Nullable(Class _Nonnull cls,NSString * _Nullable customKind) {
         @jobs_strongify(self)
         [self registerClass:cls
- forSupplementaryViewOfKind:isValue(reuseIdentifier) ? reuseIdentifier : UICollectionElementKindSectionHeader
+ forSupplementaryViewOfKind:isValue(customKind) ? customKind : UICollectionElementKindSectionHeader
         withReuseIdentifier:cls.description];
         return self;
     };
@@ -81,18 +86,23 @@
     @jobs_weakify(self)
     return ^__kindof UICollectionView *_Nullable(Class _Nonnull cls,NSString * _Nullable salt) {
         @jobs_strongify(self)
-        if(cls) self.registerCollectionElementKindSectionFooterClass_(cls,cls.description.add(salt));
+        if (cls) {
+            NSString *reuseIdentifier = [cls.description stringByAppendingString:salt ?: @""];
+            [self registerClass:cls
+     forSupplementaryViewOfKind:UICollectionElementKindSectionFooter
+            withReuseIdentifier:reuseIdentifier];
+        }
         return self;
     };
 }
 
 -(JobsRetCollectionViewByClassAndSaltStrBlock _Nonnull)registerCollectionElementKindSectionFooterClass_{
     @jobs_weakify(self)
-    return ^__kindof UICollectionView *_Nullable(Class _Nonnull cls,NSString * _Nullable reuseIdentifier) {
+    return ^__kindof UICollectionView *_Nullable(Class _Nonnull cls,NSString * _Nullable customKind) {
         @jobs_strongify(self)
         [self registerClass:cls
-        forSupplementaryViewOfKind:isValue(reuseIdentifier) ? reuseIdentifier : UICollectionElementKindSectionFooter
-        withReuseIdentifier:reuseIdentifier];
+        forSupplementaryViewOfKind:isValue(customKind) ? customKind : UICollectionElementKindSectionFooter
+        withReuseIdentifier:customKind.length ? customKind : cls.description];
         return self;
     };
 }
@@ -104,11 +114,6 @@
     UICollectionReusableView *collectionReusableView = [self dequeueReusableSupplementaryViewOfKind:UICollectionElementKindSectionHeader
                                                                                 withReuseIdentifier:cls.description
                                                                                        forIndexPath:indexPath];
-    if (!collectionReusableView) {
-        collectionReusableView = [self dequeueReusableSupplementaryViewOfKind:UICollectionElementKindSectionHeader
-                                                          withReuseIdentifier:cls.description
-                                                                 forIndexPath:indexPath];
-    }
     ((id<UIMarkProtocol>)collectionReusableView).indexPath = indexPath;
     return collectionReusableView;
 }
@@ -119,11 +124,6 @@
     UICollectionReusableView *collectionReusableView = [self dequeueReusableSupplementaryViewOfKind:UICollectionElementKindSectionFooter
                                                                                 withReuseIdentifier:cls.description
                                                                                        forIndexPath:indexPath];
-    if (!collectionReusableView) {
-        collectionReusableView = [self dequeueReusableSupplementaryViewOfKind:UICollectionElementKindSectionFooter
-                                                          withReuseIdentifier:cls.description
-                                                                 forIndexPath:indexPath];
-    }
     ((id<UIMarkProtocol>)collectionReusableView).indexPath = indexPath;
     return collectionReusableView;
 }

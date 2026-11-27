@@ -67,6 +67,8 @@ Prop_copy(readonly)NSArray<JobsOCExcelColumn *> *columns;
 Prop_copy(readonly)NSArray<JobsOCExcelRow *> *rows;
 /// NSNotFound 表示不冻结；N 表示冻结第 0...N 列。
 Prop_assign(readonly)NSInteger freezeThroughColumn;
+/// NSNotFound 表示不冻结行；N 表示冻结表头和第 0...N 条数据行。
+Prop_assign(readonly)NSInteger freezeThroughRow;
 Prop_strong(readonly)JobsOCExcelStyle *style;
 Prop_assign(readonly)CGFloat requiredHeight;
 Prop_assign(readonly)CGFloat horizontalContentOffset;
@@ -79,10 +81,18 @@ Prop_copy(nullable)jobsByVoidBlock onReloadRequested;
                        rows:(NSArray<JobsOCExcelRow *> *)rows
         freezeThroughColumn:(NSInteger)freezeThroughColumn
                       style:(nullable JobsOCExcelStyle *)style;
+-(void)configureWithColumns:(NSArray<JobsOCExcelColumn *> *)columns
+                       rows:(NSArray<JobsOCExcelRow *> *)rows
+        freezeThroughColumn:(NSInteger)freezeThroughColumn
+           freezeThroughRow:(NSInteger)freezeThroughRow
+                      style:(nullable JobsOCExcelStyle *)style;
 -(void)reloadData;
 -(jobsByVoidBlock _Nonnull)jobsReloadData;
 -(void)setHorizontalContentOffset:(CGFloat)offset
                          animated:(BOOL)animated;
+
+-(void)setVerticalContentOffset:(CGFloat)offset
+                       animated:(BOOL)animated;
 
 // JOBS_PROPERTY_DSL_DECLARATION_AUTOGEN_BEGIN JobsOCExcelView
 -(JobsRetJobsOCExcelViewByNSArrayJobsOCExcelColumnBlock _Nonnull)byColumns;

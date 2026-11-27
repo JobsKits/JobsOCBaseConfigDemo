@@ -7,6 +7,8 @@
 
 #ifndef JobsOCBaseConfigPrefixHeader_pch
 #define JobsOCBaseConfigPrefixHeader_pch
+
+#if defined(__OBJC__) && !defined(__cplusplus)
 #pragma mark —— 系统 SDK
 #import <arpa/inet.h>                                       // 提供网络地址转换函数，如 IP 地址在字符串与二进制格式之间转换。
 #import <AVFoundation/AVFoundation.h>                       // 提供音视频采集、播放、编辑与处理能力，如媒体资源加载、缩略图提取、音频混合等。
@@ -200,4 +202,5 @@
 
 #pragma mark —— 网络请求
 #import "JobsNetworkingHeader.h"                     // 网络层统一导入头文件，包含请求、响应、配置和业务封装。
+#endif /* Objective-C */
 #endif /* JobsOCBaseConfigPrefixHeader_pch */

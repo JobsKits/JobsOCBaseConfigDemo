@@ -99,7 +99,11 @@ if $PROGRAM_NAME == __FILE__
     original_bytes = keys.map { |key| original.fetch(key).fetch(:raw) }.join
     recovery_source = "#!/bin/sh\n" \
       "[ -t 0 ] && [ \"$(tty)\" = '#{tty_name}' ] || { printf '请在原终端运行恢复入口。\\n' >&2; exit 1; }\n" \
-      "printf '本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：' >&2\n" \
+      "if [ -t 2 ] && [ -z \"${NO_COLOR+x}\" ] && [ -n \"${TERM:-}\" ] && [ \"$TERM\" != dumb ] && [ \"${PLAIN_OUTPUT:-0}\" != 1 ] && [ \"${IS_SOURCETREE_RUNTIME:-0}\" != 1 ] && ! /usr/bin/env | LC_ALL=C /usr/bin/grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then\n" \
+      "  printf '\\033[1;31m%s\\033[0m' '本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：' >&2\n" \
+      "else\n" \
+      "  printf '%s' '本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：' >&2\n" \
+      "fi\n" \
       "IFS= read -r jobs_restore_choice\n[ \"$jobs_restore_choice\" = YES ] || exit 1\n" \
       "printf '%s\\033[0m' '#{original_bytes}' > /dev/tty\n"
     File.open(recovery, File::WRONLY | File::CREAT | File::EXCL, 0o600) do |file|

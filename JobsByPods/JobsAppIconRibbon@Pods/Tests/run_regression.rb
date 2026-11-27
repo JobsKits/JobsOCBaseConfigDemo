@@ -336,4 +336,29 @@ Dir.mktmpdir('jobs-ribbon-regression-') do |root|
   abort 'Build wrapper changed source assets' unless snapshot.call(catalog) == source_before
   abort 'Catalog staging directories leaked' unless Dir.glob(File.join(root, '**', '.JobsAppIconRibbonCatalog-*')).empty?
   puts 'PASS: complete derived catalogs, source freeze, repeat build, atomic failure preservation, alias guards and actual build wrapper'
+
+  build_environment = {
+    'JOBS_APP_ICON_RIBBON_NONINTERACTIVE' => '1',
+    'JOBS_APP_ICON_RIBBON_IN_PLACE' => '1',
+    'JOBS_APP_ICON_RIBBON_PROJECT_DIR' => root,
+    'JOBS_APP_ICON_RIBBON_CONFIG_PATH' => config,
+    'BUILD_DIR' => File.join(root, 'In-Place Products'),
+    'CONFIGURATION' => 'Debug'
+  }
+  results = %w[-iphoneos -iphonesimulator].map do |platform|
+    Thread.new do
+      Open3.capture2e(build_environment.merge('EFFECTIVE_PLATFORM_NAME' => platform), '/bin/zsh', script)
+    end
+  end
+  results.each do |result|
+    output, status = result.value
+    abort output unless status.success?
+  end
+  generated_name = 'JobsAppIconRibbon-Debug.appiconset'
+  after = snapshot.call(catalog)
+  abort 'In-place generation changed originals' unless after.reject { |path, _| path.start_with?(generated_name + '/') } == source_before
+  abort 'In-place generator did not render the ribbon' unless after[generated_name + '/icon.png'] == accepted[generated_name + '/icon.png']
+  abort 'In-place generator staged a separate catalog' if File.exist?(build_environment['BUILD_DIR'])
+  abort 'In-place staging directories leaked' unless Dir.glob(File.join(catalog, '.JobsAppIconRibbon-*')).empty?
+  puts 'PASS: concurrent device and simulator builds share the configuration icon without changing source assets'
 end

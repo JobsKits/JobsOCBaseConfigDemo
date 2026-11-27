@@ -9,7 +9,7 @@ import SwiftUI
 import WidgetKit
 
 struct JobsOCHomeWidget: Widget {
-    let kind = JobsOCWidgetSharedStore.widgetKind
+    let kind = JobsOCWidgetSharedStore.widgetKind()
 
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: JobsOCWidgetTimelineProvider()) { entry in

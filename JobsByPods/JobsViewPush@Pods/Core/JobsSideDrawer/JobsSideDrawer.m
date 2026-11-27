@@ -393,6 +393,16 @@ Prop_assign(readwrite,getter=isOpen)BOOL open;
     };
 }
 
+-(BOOL)gestureRecognizer:(UIGestureRecognizer *)gestureRecognizer
+      shouldReceiveTouch:(UITouch *)touch{
+    return gestureRecognizer != self.openGesture || [self allowsOpeningGesture];
+}
+
+-(BOOL)allowsOpeningGesture{
+    BOOL (^shouldBegin)(void) = self.configuration.shouldBeginOpeningGesture;
+    return !shouldBegin || shouldBegin();
+}
+
 -(BOOL)gestureRecognizerShouldBegin:(UIGestureRecognizer *)gestureRecognizer{
     JobsRetBOOLByUIGestureRecognizerBlock action = ((JobsRetBOOLByUIGestureRecognizerBlock (*)(__typeof__(self), SEL))JobsBlockInstanceMethodIMP(JobsSideDrawer.class, @selector(jobsGestureRecognizerShouldBegin)))(self, @selector(jobsGestureRecognizerShouldBegin));
     return action ? action(gestureRecognizer) : NO;
@@ -403,7 +413,12 @@ Prop_assign(readwrite,getter=isOpen)BOOL open;
     return ^BOOL(UIGestureRecognizer * gestureRecognizer){
         @jobs_strongify(self)
         if (!self) return NO;
-        if (gestureRecognizer != self.closeGesture) return YES;
+        if (gestureRecognizer == self.openGesture) {
+            return [self allowsOpeningGesture];
+        }
+        if (gestureRecognizer != self.closeGesture) {
+            return YES;
+        }
         CGPoint velocity = [(UIPanGestureRecognizer *)gestureRecognizer velocityInView:self.hostView];
         BOOL horizontal = self.configuration.direction == JobsSideDrawerDirectionLeft || self.configuration.direction == JobsSideDrawerDirectionRight;
         CGFloat openingVelocity = self.openingComponentForPoint(velocity);

@@ -22,7 +22,7 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-入口先显示内置自述：标题红色加粗，编号正文蓝色且不加粗；终端按回车后进入工具链体检，各项安装、更新、地图同步和报告导出均为“直接回车跳过、任意非空输入执行”，按 `Ctrl+C` 取消。全量重建数据库另需精确输入 `YES`。没有可交互输入时，默认清楚提示并跳过写任务，不创建日志或锁；显式 `--check-only` / `JOBS_POD_INSTALL_INTERACTION=check-only` 只读体检，不安装、建图或导出，不能据此声称地图已更新。`CODEGRAPH_AUTO_INIT`、`JOBS_POD_INSTALL_HOOK` 和旧确认环境变量都不能跳过终端确认。
+入口先显示内置自述，标题红色加粗，编号正文蓝色且不加粗。回车进入工具链体检。看到「是否初始化 / 更新当前工程代码地图」时，直接回车执行，任意非空输入后回车跳过。工具安装、修复、升级和报告导出继续使用非空输入确认，直接回车跳过。按 `Ctrl+C` 取消。全量重建数据库另需精确输入 `YES`。没有可交互输入时，默认清楚提示并跳过写任务，不创建日志或锁；显式 `--check-only` / `JOBS_POD_INSTALL_INTERACTION=check-only` 只读体检，不安装、建图或导出，不能据此声称地图已更新。`CODEGRAPH_AUTO_INIT`、`JOBS_POD_INSTALL_HOOK` 和旧确认环境变量都不能跳过终端确认。
 
 `【MacOS】codegraph_init.command` 由 `Podfile` 的 `post_integrate` 在工程集成完成后同步调用，在当前终端选择 [**CodeGraph**](https://github.com/colbymchenry/codegraph) 初始化 / 同步及相邻 `../【MacOS】codegraph_export_md.command/【MacOS】codegraph_export_md.command` 的深度 [**Markdown**](https://markdown.cn) / [**Mermaid**](https://mermaid.js.org) 图谱导出。
 
@@ -31,9 +31,10 @@
 - `pod install` 成功集成后保留终端输入，等待用户选择和本次任务完成；辅助脚本失败只告警，不改变 CocoaPods 已完成的安装结果。
 - 导出慢时定时记录心跳和最近日志，便于判断任务是否仍在运行。
 - 默认不再硬筛 `calls,extends,implements`，而是交给导出脚本根据数据库实际 `edge kind` 自动生成有内容的报告。
-- 工具按“发现 → 实际执行体检 → 逐项选择安装 / 更新 → 执行一次 → 复检”处理；健康组件默认复用，普通操作回车跳过。
+- 工具按“发现 → 实际执行体检 → 逐项选择安装 / 更新 → 执行一次 → 复检”处理；健康组件默认复用，可选工具维护回车跳过。
 - 全局工具链锁串行化体检与安装，工程锁覆盖索引及导出；重复调用不会并发改写同一工程。
 - 成功必须同时满足精确工程数据库的 `nodes` 表、JSON 项目 / 输出路径、索引时间、完整状态及待处理计数校验。
+- 目标索引通过完整性校验后，`index.filesWithParseErrors` 大于零会显示涉及文件数的解析告警，随后仍可按提示选择导出。工具链的隔离样例继续要求零解析错误。待处理变更、待重建文件及无效状态会使本次地图流程失败并停止导出。
 
 | 检查对象 | 当前行为 |
 | --- | --- |
@@ -55,8 +56,8 @@ flowchart TD
   B -->|interactive| D[自述回车确认]
   D --> E[工具链体检并逐项选择安装或更新]
   E --> F{选择更新地图}
-  F -->|回车跳过| C
-  F -->|非空执行| G{是否存在数据库}
+  F -->|非空输入或输入结束| C
+  F -->|直接回车执行| G{是否存在数据库}
   G -->|存在且状态健康| H[codegraph sync]
   G -->|旧状态或建议重建| Y{精确输入 YES}
   H -->|失败| Y
@@ -179,9 +180,11 @@ flowchart TD
 | 日志 | 说明 |
 | --- | --- |
 | 系统临时目录中的 `codegraph_init.<工程摘要>.async.log` | 以前后台调用留下的日志，当前同步入口不再写入 |
-| 系统临时目录中的 `codegraph_init.<工程摘要>.log` | 初始化 / 同步 / 调度与工具链体检日志 |
+| 系统临时目录中的 `codegraph_init.<工程摘要>.log` | 初始化 / 同步 / 调度与工具链体检日志，保留 CLI 的原始状态 JSON |
 | 系统临时目录中的 `codegraph_export_md.log` | 导出脚本前台日志 |
 | 系统临时目录中的 `codegraph_export_md.async.log` | 以前独立后台调用留下的日志，当前不再启动第二层后台导出 |
+
+终端用系统自带 `plutil` 将状态 JSON 按字段分行，以两个空格显示嵌套层级。格式化失败时报告本次状态读取错误，原始 JSON 留在日志供排查。
 
 ## <span id="jobs-toc-heading-7" data-jobs-toc="v2">六、环境开关与恢复边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

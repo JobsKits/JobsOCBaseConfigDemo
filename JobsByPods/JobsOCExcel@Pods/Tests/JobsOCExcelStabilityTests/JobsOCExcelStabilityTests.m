@@ -62,6 +62,34 @@
 }
 
 
+-(void)testExcelFrozenColumnsKeepTheScrollBoundaryAttached{
+    NSArray<JobsOCExcelColumn *> *columns = @[
+        [JobsOCExcelColumn columnWithTitle:@"冻结列" width:80],
+        [JobsOCExcelColumn columnWithTitle:@"滚动列" width:320]
+    ];
+    NSArray<JobsOCExcelRow *> *rows = @[JobsOCExcelRow.rowWithValues(@[@"A", @"B"])];
+    JobsOCExcelStyle *style = JobsOCExcelStyle.new;
+    style.bouncesHorizontally = YES;
+    JobsOCExcelView *excel = [JobsOCExcelView.alloc initWithFrame:CGRectMake(0, 0, 200, 160)];
+
+    [excel configureWithColumns:columns rows:rows freezeThroughColumn:0 style:style];
+    [excel layoutIfNeeded];
+    UIView *frozenPane = [excel valueForKey:@"frozenPaneView"];
+    UIScrollView *scrollPane = [excel valueForKey:@"horizontalScrollView"];
+    XCTAssertEqualWithAccuracy(CGRectGetMaxX(frozenPane.frame), CGRectGetMinX(scrollPane.frame), 0.01);
+    XCTAssertFalse(scrollPane.bounces);
+    XCTAssertFalse(scrollPane.alwaysBounceHorizontal);
+    XCTAssertEqual(scrollPane.contentInsetAdjustmentBehavior, UIScrollViewContentInsetAdjustmentNever);
+    [excel setHorizontalContentOffset:70 animated:NO];
+    XCTAssertEqualWithAccuracy(excel.horizontalContentOffset, 70, 0.01);
+    [excel setHorizontalContentOffset:-40 animated:NO];
+    XCTAssertEqualWithAccuracy(excel.horizontalContentOffset, 0, 0.01);
+
+    [excel configureWithColumns:columns rows:rows freezeThroughColumn:NSNotFound style:style];
+    XCTAssertTrue(scrollPane.bounces);
+    XCTAssertTrue(scrollPane.alwaysBounceHorizontal);
+}
+
 -(void)testExcelEmptyReloadButtonCallsHost{
     void (^verifyButton)(void) = ^{
         JobsOCExcelView *excel = [JobsOCExcelView.alloc initWithFrame:CGRectMake(0, 0, 320, 240)];

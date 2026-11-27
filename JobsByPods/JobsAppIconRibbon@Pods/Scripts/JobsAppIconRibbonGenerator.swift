@@ -262,13 +262,12 @@ private final class JobsAppIconRibbonGenerator {
 
     private func replaceDirectory(staging: URL, output: URL) throws {
         // macOS 原子交换两个目录；交换后 staging 持有旧输出，由调用方 defer 清理。
-        let result: Int32
-        if fileManager.fileExists(atPath: output.path) {
-            result = renameatx_np(AT_FDCWD, staging.path, AT_FDCWD, output.path, UInt32(RENAME_SWAP))
-        } else {
-            result = rename(staging.path, output.path)
+        if renameatx_np(AT_FDCWD, staging.path, AT_FDCWD, output.path, UInt32(RENAME_EXCL)) == 0 {
+            return
         }
-        guard result == 0 else {
+        // 同一配置的真机和模拟器构建可能同时首次写入。
+        guard errno == EEXIST,
+              renameatx_np(AT_FDCWD, staging.path, AT_FDCWD, output.path, UInt32(RENAME_SWAP)) == 0 else {
             throw RibbonGeneratorError.replacementFailed(errno)
         }
     }

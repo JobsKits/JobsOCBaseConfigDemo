@@ -14,8 +14,6 @@ module JobsCocoaPodsSource
   SCRIPT_NAME = '【MacOS】🌐CocoaPods源自动选择.command'.freeze
   DEFAULT_PROBE_TIMEOUT = 8
   DEFAULT_CONNECT_TIMEOUT = 2
-  DEFAULT_SAMPLE_NAME = 'AFNetworking'.freeze
-  DEFAULT_SAMPLE_VERSION = '4.0.1'.freeze
   OUTPUT_LIMIT = 4096
 
   # 仅改当前锁对象的查询结果，磁盘内容和严格部署比较保持原样。
@@ -135,26 +133,27 @@ module JobsCocoaPodsSource
     ].include?(value)
   end
 
-  # 双源探测同一个锁定 podspec，避免仅比较首页或无关小文件。
+  # 显式样本优先，其次用公共源锁定的 podspec，空值由联网入口动态选样。
   def sample_path(lockfile)
-    sample_name = DEFAULT_SAMPLE_NAME
-    sample_version = DEFAULT_SAMPLE_VERSION
-    if lockfile && lockfile.respond_to?(:pods_by_spec_repo)
-      lockfile.pods_by_spec_repo.each do |repo, names|
-        next unless public_source?(repo)
+    explicit_path = ENV.fetch('JOBS_SPECS_SAMPLE_PATH', '')
+    return explicit_path unless explicit_path.empty?
+    return unless lockfile && lockfile.respond_to?(:pods_by_spec_repo)
 
-        matched = Array(names).map { |name| name.to_s.split('/').first }.find do |name|
-          name.match?(/\A[A-Za-z0-9_+.-]+\z/) && safe_version?(lockfile.version(name).to_s)
-        end
-        next unless matched
+    lockfile.pods_by_spec_repo.each do |repo, names|
+      next unless public_source?(repo)
 
-        sample_name = matched
-        sample_version = lockfile.version(matched).to_s
-        break
+      Array(names).each do |entry|
+        name = entry.to_s.split('/').first.to_s
+        next unless name.match?(/\A[A-Za-z0-9_+.-]+\z/) && !name.include?('..')
+
+        version = lockfile.version(name).to_s
+        next unless safe_version?(version) && !version.include?('..')
+
+        shard = Digest::MD5.hexdigest(name)[0, 3].chars.join('/')
+        return "Specs/#{shard}/#{name}/#{version}/#{name}.podspec.json"
       end
     end
-    shard = Digest::MD5.hexdigest(sample_name)[0, 3].chars.join('/')
-    "Specs/#{shard}/#{sample_name}/#{sample_version}/#{sample_name}.podspec.json"
+    nil
   end
 
   # 无网络探测时，只有原 Git 锁与可读的本地 Git 规格缓存才回退 Git。
@@ -169,7 +168,9 @@ module JobsCocoaPodsSource
 
   # 只读本地源目录和采样文件，不触发 git fetch 或仓库初始化。
   def cached_git_source_usable?(relative_path)
-    return false unless defined?(Pod::Config)
+    return false unless defined?(Pod::Config) && relative_path
+    return false if relative_path.include?('..')
+    return false unless relative_path.match?(%r{\ASpecs/[0-9a-f]/[0-9a-f]/[0-9a-f]/([A-Za-z0-9_.+-]+)/[A-Za-z0-9_.+-]+/\1\.podspec\.json\z})
 
     Pod::Config.instance.sources_manager.all.any? do |source|
       next false unless git_source?(source.url)

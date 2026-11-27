@@ -55,12 +55,14 @@
 JobsKey(_filtrationView)
 @dynamic filtrationView;
 -(JobsFiltrationView *)filtrationView{
-    JobsFiltrationView *FiltrationView = Jobs_getAssociatedObject(_filtrationView);
-    if (!FiltrationView) {
-        Jobs_setAssociatedRETAIN_NONATOMIC(_filtrationView, JobsFiltrationView
-                                           .BySize(JobsFiltrationView.viewSizeByModel(nil))
-                                           .JobsRichViewByModel2(nil));
-    };return FiltrationView;
+    JobsFiltrationView *filtrationView = Jobs_getAssociatedObject(_filtrationView);
+    if (!filtrationView) {
+        filtrationView = JobsFiltrationView
+            .BySize(JobsFiltrationView.viewSizeByModel(nil))
+            .JobsRichViewByModel2(nil);
+        Jobs_setAssociatedRETAIN_NONATOMIC(_filtrationView, filtrationView)
+    }
+    return filtrationView;
 }
 
 -(void)setFiltrationView:(JobsFiltrationView *)filtrationView{
@@ -70,12 +72,14 @@ JobsKey(_filtrationView)
 JobsKey(_customView)
 @dynamic customView;
 -(JobsCustomView *)customView{
-    JobsCustomView *CustomView = Jobs_getAssociatedObject(_customView);
-    if (!CustomView) {
-        Jobs_setAssociatedRETAIN_NONATOMIC(_customView, JobsCustomView
-                                           .BySize(JobsFiltrationView.viewSizeByModel(nil))
-                                           .JobsRichViewByModel2(nil))
-    };return CustomView;
+    JobsCustomView *customView = Jobs_getAssociatedObject(_customView);
+    if (!customView) {
+        customView = JobsCustomView
+            .BySize(JobsCustomView.viewSizeByModel(nil))
+            .JobsRichViewByModel2(nil);
+        Jobs_setAssociatedRETAIN_NONATOMIC(_customView, customView)
+    }
+    return customView;
 }
 
 -(void)setCustomView:(JobsCustomView *)customView{

@@ -141,7 +141,7 @@ Prop_strong()LOTAnimationView *signatureSloganLottieView;
         @jobs_strongify(self)
         if (!self) return;
         [super viewWillDisappear:animated];
-        self.signatureSloganLottieView.stop;
+        [self->_signatureSloganLottieView stop];
     };
 }
 #pragma mark —— lazyLoad

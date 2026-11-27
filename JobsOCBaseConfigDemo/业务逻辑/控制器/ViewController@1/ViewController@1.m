@@ -6,6 +6,9 @@
 //
 
 #import "ViewController@1.h"
+#import "JobsOCAppSwitchDemoVC.h"
+#import "JobsOCAvatarHistoryDemoVC.h"
+#import "JobsOCVoicePlaybackDemoVC.h"
 #import "JobsOCDemoListSettingsVC.h"
 #if DEBUG
 #import "JobsOCDeviceGuardBlockedVC.h"
@@ -27,6 +30,35 @@ static NSUserDefaults *JobsOCCoverageRootDefaults(void) {
     return NSUserDefaults.standardUserDefaults;
 }
 
+static UIImage *JobsOCDemoNavigationAppIcon(void){
+    NSDictionary *icons = [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleIcons"];
+    NSString *alternateName = UIApplication.sharedApplication.alternateIconName;
+    NSDictionary *alternateIcon = alternateName ? icons[@"CFBundleAlternateIcons"][alternateName] : nil;
+    NSString *primaryFile = [icons[@"CFBundlePrimaryIcon"][@"CFBundleIconFiles"] lastObject];
+    NSString *alternateFile = [alternateIcon[@"CFBundleIconFiles"] lastObject];
+    UIImage *alternateImage = alternateFile.length ? alternateFile.img : nil;
+    UIImage *primaryImage = primaryFile.length ? primaryFile.img : nil;
+    return alternateImage ?: primaryImage ?: @"AppIconPreviewPrimary".img;
+}
+
+static NSString *JobsOCDemoInstallationDateText(void){
+    // Documents is created with the app's data container and survives ordinary updates.
+    NSURL *documents = [NSFileManager.defaultManager URLsForDirectory:NSDocumentDirectory
+                                                           inDomains:NSUserDomainMask].firstObject;
+    id date = nil;
+    [documents getResourceValue:&date forKey:NSURLCreationDateKey error:NULL];
+    if (![date isKindOfClass:NSDate.class]) return nil;
+    NSDateFormatter *formatter = NSDateFormatter.new;
+    formatter.locale = [NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"];
+    formatter.dateFormat = @"yyyy.MM.dd HH:mm:ss";
+    return [formatter stringFromDate:date];
+}
+
+static NSUInteger JobsOCVisibleDemoSectionNumber(NSIndexPath *indexPath){
+    // 置顶分组占用前一节的一行，编号按当前显示顺序计算。
+    return (NSUInteger)(indexPath.section + indexPath.row + 1);
+}
+
 BOOL ISLogin;
 static NSString *const JobsOCDemoCollapseOnReturnKey = @"com.BSports.JobsOCDemoListCollapseOnDemoReturn";
 static NSString *const JobsOCDemoListReturnToTopAndRefreshUserDefaultsKey = @"com.BSports.JobsOCDemoListReturnToTopAndRefreshUserDefaultsKey";
@@ -37,6 +69,7 @@ static NSString *const JobsOCDemoPinnedDemoUserDefaultsKey = @"com.BSports.JobsO
 static NSString *const JobsOCDemoSuspendTimeButtonVisibleUserDefaultsKey = @"com.jobs.demoList.showsSuspendTimeButton";
 static NSString *const JobsOCDemoProjectDisplayName = @"JobsOCBaseConfigDemo@ByPods";
 static NSString *const JobsOCFunctionMenuCellReuseIdentifier = @"UITableViewCell";
+static CGFloat const JobsOCFunctionMenuRowHorizontalPadding = 76;
 static NSString *const JobsOCDemoSideMenuCellReuseIdentifier = @"JobsOCDemoSideMenuCell";
 static NSString *const JobsOCDemoPinnedCellReuseIdentifier = @"JobsOCDemoPinnedCell";
 static NSString *const JobsOCDemoSuspendSpinTimerIdentifier = @"ViewController_1.suspendSpinBtn.timer";
@@ -66,10 +99,14 @@ static UILongPressGestureRecognizer *JobsOCDemoSuspendLongPressGesture(UIView *v
 @interface ViewController_1 ()
 /// UI
 Prop_strong()UIButton *userHeadBtn;
+Prop_strong()UIImageView *demoNavigationLabIcon;
 Prop_strong()UILabel *demoNavigationTitleLab;
 Prop_strong()UILabel *demoNavigationProjectLab;
 Prop_strong()UIView *demoNavigationTitleView;
 Prop_strong()UIView *demoSideMenuView;
+Prop_strong()UIView *demoSideMenuHeaderView;
+Prop_strong()UIImageView *demoSideMenuHeaderImageView;
+Prop_strong()UILabel *demoSideMenuInstallationDateLabel;
 Prop_strong()UITableView *demoSideMenuTableView;
 Prop_strong()JobsSideDrawer *demoSideDrawer;
 Prop_strong()UIButton *functionMenuBtn;
@@ -87,6 +124,7 @@ Prop_assign()BOOL demoSearchSpinWasHidden;
 Prop_assign()BOOL demoSearchFuseWasHidden;
 Prop_assign()BOOL demoSearchNavigationWasHidden;
 Prop_assign()BOOL demoSearchLegacyNavigationWasHidden;
+Prop_assign()BOOL demoSearchTabBarWasHidden;
 Prop_assign()BOOL demoSearchDrawerAllowed;
 Prop_assign()BOOL demoSearchRefreshWasHidden;
 Prop_assign()BOOL demoSearchDismissGestureWasEnabled;
@@ -218,7 +256,7 @@ Prop_assign()JobsOCDemoListCellTextDisplayStrategy appliedCellTextDisplayStrateg
 -(JobsRetStrByVoidBlock _Nonnull)demoFoldSwitchTitle;
 -(JobsRetCGFloatByVoidBlock _Nonnull)functionMenuTableWidth;
 -(JobsRetCGFloatByVoidBlock _Nonnull)functionMenuTableHeight;
--(JobsRetCGFloatByNSIntegerBlock _Nonnull)functionMenuRowHeight;
+-(JobsRetCGFloatByVoidBlock _Nonnull)functionMenuRowHeight;
 -(JobsRetImageByCorBlock _Nonnull)demoSideMenuImageByTintColor;
 -(UIImage *)functionMenuImageBySymbolName:(NSString *)symbolName
                                 tintColor:(UIColor *)tintColor;
@@ -457,6 +495,7 @@ Prop_assign()JobsOCDemoListCellTextDisplayStrategy appliedCellTextDisplayStrateg
                             block:^(id _Nullable weakSelf, id _Nullable arg) {
             @jobs_strongify(self)
             if (self) {
+                [self.tableView reloadData];
                 self.refreshSuspendTimeButtonTitle();
             }
         }];
@@ -588,6 +627,7 @@ Prop_assign()JobsOCDemoListCellTextDisplayStrategy appliedCellTextDisplayStrateg
         if (!self) return;
             [super viewDidAppear:animated];
             self->_homeInteractive = YES;
+            self.prepareDemoSideMenuIfNeeded();
             self.updateSuspendTimeButtonLayout();
 #if DEBUG
             BOOL coverageRouteRequested = [self jobs_applyCoverageLaunchRouteIfRequested];
@@ -1183,27 +1223,12 @@ Prop_assign()JobsOCDemoListCellTextDisplayStrategy appliedCellTextDisplayStrateg
 heightForRowAtIndexPath:(NSIndexPath *)indexPath{
     if (tableView == _demoSideMenuTableView) return JobsWidth(64);
     if (tableView == _functionMenuTableView) {
-        return self.functionMenuRowHeight(indexPath.row);
+        return self.functionMenuRowHeight();
     }
-    BOOL pinnedDemo = self.isPinnedDemoIndexPath(indexPath);
-    BOOL expandedDemo = self.isDemoFoldIndexPath(indexPath) &&
-                        [self.expandedDemoSectionIndexSet containsIndex:indexPath.row];
-    if (pinnedDemo || expandedDemo) {
-        CGFloat tableWidth = CGRectGetWidth(tableView.bounds);
-        if (tableWidth <= 0) tableWidth = JobsMainScreen_WIDTH();
-        JobsOCDemoSectionModel *sectionModel = pinnedDemo
-            ? self.pinnedDemoSectionModel()
-            : self.visibleDemoSectionArr()[indexPath.row];
-        return [JobsOCRootFoldTableCell expandedHeightByTitle:sectionModel.title
-                                                  itemCount:sectionModel.dataMutArr.count
-                                         sectionDescription:sectionModel.sectionDescription
-                                                 tableWidth:tableWidth];
+    if (self.isPinnedDemoIndexPath(indexPath) || self.isDemoFoldIndexPath(indexPath)) {
+        return UITableViewAutomaticDimension;
     }
-    if (!self.isDemoFoldIndexPath(indexPath)) return CGFLOAT_MIN;
-    JobsOCDemoSectionModel *sectionModel = self.visibleDemoSectionArr()[indexPath.row];
-    return [JobsOCRootFoldTableCell collapsedHeightByTitle:sectionModel.title
-                                               itemCount:sectionModel.dataMutArr.count
-                                              tableWidth:CGRectGetWidth(tableView.bounds)];
+    return CGFLOAT_MIN;
 }
 
 - (CGFloat)tableView:(UITableView *)tableView
@@ -1297,7 +1322,7 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
             .byCellImageView(^(__kindof UIImageView * _Nullable imageView) {
                 imageView
                     .byImage([symbolName.sys_img imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate])
-                    .byTintColor(self.demoListSecondaryTextColor());
+                    .byTintColor(UIColor.systemBlueColor);
             })
             .byAccessoryView(nil)
             .byAccessoryType(UITableViewCellAccessoryDisclosureIndicator)
@@ -1313,27 +1338,43 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
     if (tableView == _functionMenuTableView) {
         UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:JobsOCFunctionMenuCellReuseIdentifier
                                                                 forIndexPath:indexPath];
-        cell
-            .byAccessibilityElement(YES)
-            .byAccessibilityIdentifier([NSString stringWithFormat:@"jobs.coverage.open.function.%ld", (long)indexPath.row]);
-        UIColor *backgroundColor = self.functionMenuSurfaceColor();
-        cell.byLayoutMargins(UIEdgeInsetsMake(0, 16, 0, 16));
+        NSString *title = self.functionMenuTitles()[indexPath.row];
+        NSArray<NSString *> *symbols = @[
+            @"magnifyingglass",
+            self.anyVisibleDemoSectionExpanded() ? @"rectangle.compress.vertical" : @"rectangle.expand.vertical",
+            @"gearshape"
+        ];
+        NSString *symbolName = symbols[indexPath.row];
+        UIListContentConfiguration *content = UIListContentConfiguration.cellConfiguration;
+        content.text = title;
+        content.image = [symbolName.sys_img imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+        content.imageProperties.preferredSymbolConfiguration = [UIImageSymbolConfiguration configurationWithPointSize:17
+                                                                                                              weight:UIImageSymbolWeightRegular];
+        content.imageProperties.reservedLayoutSize = CGSizeMake(22, 22);
+        content.imageProperties.tintColor = self.demoListPrimaryTextColor();
+        content.imageToTextPadding = 10;
+        content.directionalLayoutMargins = NSDirectionalEdgeInsetsMake(0, 16, 0, 16);
+        content.textProperties.font = [UIFontMetrics.defaultMetrics scaledFontForFont:UIFontWeightRegularSize(16)];
+        content.textProperties.adjustsFontForContentSizeCategory = NO;
+        content.textProperties.color = self.demoListPrimaryTextColor();
+        content.textProperties.numberOfLines = 1;
+        content.textProperties.lineBreakMode = NSLineBreakByTruncatingTail;
+        content.textProperties.adjustsFontSizeToFitWidth = YES;
+        content.textProperties.minimumScaleFactor = 0.75;
+        cell.accessibilityLabel = title;
         return cell
-            .byTextLabel(^(__kindof UILabel * _Nullable label) {
-                label.byText(self.functionMenuTitles()[indexPath.row])
-                    .byFont([UIFontMetrics.defaultMetrics scaledFontForFont:UIFontWeightRegularSize(16)])
-                    .byNumberOfLines(0)
-                    .byLineBreakMode(NSLineBreakByWordWrapping)
-                    .byTextCor(self.demoListPrimaryTextColor());
-            })
+            .byAutomaticallyUpdatesContentConfiguration(NO)
+            .byContentConfiguration(content)
             .bySelectionStyle(UITableViewCellSelectionStyleDefault)
             .bySelectedBackgroundView(jobsMakeView(^(__kindof UIView * _Nullable view) {
                 view.byBgColor(self.demoListCellSelectedBackgroundColor());
             }))
             .byContentView(^(__kindof UIView * _Nullable contentView) {
-                contentView.byBgColor(backgroundColor);
+                contentView.byBgColor(JobsClearColor);
             })
-            .byBgColor(backgroundColor);
+            .byAccessibilityElement(YES)
+            .byAccessibilityIdentifier([NSString stringWithFormat:@"jobs.coverage.open.function.%ld", (long)indexPath.row])
+            .byBgColor(JobsClearColor);
     }
 
     if (self.isPinnedDemoIndexPath(indexPath)) {
@@ -1343,7 +1384,9 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
                                                   reuseIdentifier:JobsOCDemoPinnedCellReuseIdentifier];
         }
         @jobs_weakify(self)
-        [cell configurePinnedWithSectionModel:self.pinnedDemoSectionModel()
+        JobsOCDemoSectionModel *sectionModel = self.pinnedDemoSectionModel();
+        [cell configurePinnedWithSectionModel:sectionModel
+                                  sectionNumber:JobsOCVisibleDemoSectionNumber(indexPath)
                                   selectBlock:^(NSInteger itemIndex) {
             @jobs_strongify(self)
             if (itemIndex >= 0 && itemIndex < (NSInteger)self.pinnedDemoMutArr.count) {
@@ -1367,7 +1410,9 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
     JobsOCDemoSectionModel *sectionModel = self.visibleDemoSectionArr()[indexPath.row];
     @jobs_weakify(self)
     [cell configureWithSectionModel:sectionModel
+                        sectionNumber:JobsOCVisibleDemoSectionNumber(indexPath)
                             expanded:[self.expandedDemoSectionIndexSet containsIndex:indexPath.row]
+                         searchQuery:self.demoSearchEnabled ? self->_demoSearcherView.normalizedQuery : nil
                          selectBlock:^(NSInteger itemIndex) {
         @jobs_strongify(self)
         if ([self demoSearchActive]())
@@ -1434,6 +1479,9 @@ moveRowAtIndexPath:(NSIndexPath *)sourceIndexPath
     [self moveDemoSectionFromIndexPath:sourceIndexPath
                            toIndexPath:destinationIndexPath];
     self.saveDemoSectionOrder();
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if (tableView.window) [tableView reloadData];
+    });
 }
 
 - (BOOL)tableView:(UITableView *)tableView
@@ -1492,9 +1540,35 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
         @jobs_strongify(self)
         if (!self) return nil;
         UIView *mainView = self.tabBarController.navigationController.view;
+        if (!mainView.window) mainView = self.tabBarController.view;
         if (!mainView.window) mainView = self.navigationController.view;
         return mainView ?: self.view;
     };
+}
+
+-(BOOL)canBeginDemoSideMenuOpeningGesture{
+    if (!self.homeInteractive || self.homeSplashVisible || self.demoSearchEnabled || !self.viewIfLoaded.window) {
+        return NO;
+    }
+    for (UIViewController *controller = self; controller; controller = controller.parentViewController) {
+        if (controller.presentedViewController || controller.transitionCoordinator) {
+            return NO;
+        }
+        UIViewController *parent = controller.parentViewController;
+        if ([parent isKindOfClass:UINavigationController.class]) {
+            UINavigationController *navigation = (UINavigationController *)parent;
+            if (navigation.viewControllers.count != 1 || navigation.topViewController != controller) {
+                return NO;
+            }
+        }
+        if ([parent isKindOfClass:UITabBarController.class]) {
+            UITabBarController *tabs = (UITabBarController *)parent;
+            if (tabs.selectedViewController != controller) {
+                return NO;
+            }
+        }
+    }
+    return YES;
 }
 
 -(jobsByVoidBlock _Nonnull)prepareDemoSideMenuIfNeeded{
@@ -1527,13 +1601,20 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
                 .byDirection(JobsSideDrawerDirectionLeft)
                 .byPresentedRatio(0.5)
                 .byContentMode([JobsOCCoverageRootDefaults() boolForKey:@"JobsOCDemoSideDrawerFixed"] ? JobsSideDrawerContentModeFixed : JobsSideDrawerContentModeFollowing);
-            self.jobsSetDemoSideDrawer([[JobsSideDrawer alloc] initWithHostView:hostView drawerView:menuView contentView:mainView configuration:configuration]);
             @jobs_weakify(self)
+            configuration.shouldBeginOpeningGesture = ^BOOL {
+                @jobs_strongify(self)
+                return [self canBeginDemoSideMenuOpeningGesture];
+            };
+            self.jobsSetDemoSideDrawer([[JobsSideDrawer alloc] initWithHostView:hostView drawerView:menuView contentView:mainView configuration:configuration]);
             self.demoSideDrawer.stateChanged = ^(__unused BOOL open) {
                 @jobs_strongify(self)
                 BOOL currentOpen = self.demoSideDrawer.isOpen;
                 self.jobsSetDemoSideMenuOpen(currentOpen);
                 self.userHeadBtn.bySelected(currentOpen);
+                if (currentOpen) {
+                    self.demoSideMenuHeaderImageView.byImage(JobsOCDemoNavigationAppIcon());
+                }
             };
         }
     };
@@ -1833,6 +1914,54 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
     };return _demoSideMenuView;
 }
 
+-(UIImageView *)demoSideMenuHeaderImageView{
+    if (!_demoSideMenuHeaderImageView) {
+        _demoSideMenuHeaderImageView = jobsMakeImageView(^(UIImageView *imageView) {
+            imageView.byImage(JobsOCDemoNavigationAppIcon())
+                .byContentMode(UIViewContentModeScaleAspectFit)
+                .byClipsToBounds(YES);
+            imageView.layer.byCornerRadius(12);
+        });
+    }
+    return _demoSideMenuHeaderImageView;
+}
+
+-(UILabel *)demoSideMenuInstallationDateLabel{
+    if (!_demoSideMenuInstallationDateLabel) {
+        _demoSideMenuInstallationDateLabel = jobsMakeLabel(^(UILabel *label) {
+            label.byText(JobsOCDemoInstallationDateText())
+                .byTextCor(self.demoListSecondaryTextColor())
+                .byFont([UIFont monospacedDigitSystemFontOfSize:12 weight:UIFontWeightRegular])
+                .byTextAlignment(NSTextAlignmentCenter)
+                .byAdjustsFontSizeToFitWidth(YES)
+                .byMinimumScaleFactor(0.75)
+                .byAccessibilityIdentifier(@"jobs.drawer.installationDate");
+        });
+    }
+    return _demoSideMenuInstallationDateLabel;
+}
+
+-(UIView *)demoSideMenuHeaderView{
+    if (!_demoSideMenuHeaderView) {
+        _demoSideMenuHeaderView = jobsMakeView(^(UIView *view) {
+            // UITableView sizes its header from its frame; Masonry lays out the contents.
+            view.byFrame(CGRectMake(0, 0, self.demoSideMenuWidth(), 110))
+                .byAutoresizingMask(UIViewAutoresizingFlexibleWidth)
+                .byBgColor(JobsClearColor);
+        });
+        self.demoSideMenuHeaderImageView.addOn(_demoSideMenuHeaderView).byAdd(^(MASConstraintMaker *make) {
+            make.top.equalTo(self->_demoSideMenuHeaderView).offset(16);
+            make.centerX.equalTo(self->_demoSideMenuHeaderView);
+            make.width.height.mas_equalTo(52);
+        });
+        self.demoSideMenuInstallationDateLabel.addOn(_demoSideMenuHeaderView).byAdd(^(MASConstraintMaker *make) {
+            make.top.equalTo(self.demoSideMenuHeaderImageView.mas_bottom).offset(8);
+            make.left.right.equalTo(self->_demoSideMenuHeaderView).insets(UIEdgeInsetsMake(0, 12, 0, 12));
+        });
+    }
+    return _demoSideMenuHeaderView;
+}
+
 -(UITableView *)demoSideMenuTableView{
     if (!_demoSideMenuTableView) {
         /// 半屏抽屉不预留分组外边距，保留菜单标题的可用宽度。
@@ -1843,6 +1972,7 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
                 .byDataSource(self)
                 .bySeparatorStyle(UITableViewCellSeparatorStyleNone)
                 .byRowHeight(JobsWidth(64))
+                .byTableHeaderView(self.demoSideMenuHeaderView)
                 .byEstimatedRowHeight(0)
                 .byEstimatedSectionHeaderHeight(0)
                 .byEstimatedSectionFooterHeight(0)
@@ -1893,22 +2023,44 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
     };return _demoNavigationProjectLab;
 }
 
+-(UIImageView *)demoNavigationLabIcon{
+    if (!_demoNavigationLabIcon) {
+        _demoNavigationLabIcon = jobsMakeImageView(^(UIImageView *imageView) {
+            imageView.byImage([@"flask".sys_img imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate])
+                .byContentMode(UIViewContentModeScaleAspectFit)
+                .byTintColor(UIColor.systemBlueColor);
+            imageView.isAccessibilityElement = NO;
+        });
+    }
+    return _demoNavigationLabIcon;
+}
+
 -(UIView *)demoNavigationTitleView{
     if (!_demoNavigationTitleView) {
         _demoNavigationTitleView = jobsMakeView(^(__kindof UIView * _Nullable view) {
             view
                 .byFrame(CGRectMake(0, 0, 280, 34))
                 .byBgColor(JobsClearColor);
-            self.demoNavigationTitleLab
-                .addOn(view)
-                .byAdd(^(MASConstraintMaker *make) {
-                    make.top.left.right.equalTo(view);
-                    make.height.mas_equalTo(20);
-                });
+            UIStackView *heading = jobsMakeStackView(^(UIStackView *stackView) {
+                stackView.byAxis(UILayoutConstraintAxisHorizontal)
+                    .byAlignment(UIStackViewAlignmentCenter)
+                    .bySpacing(6);
+                [stackView addArrangedSubview:self.demoNavigationLabIcon];
+                [stackView addArrangedSubview:self.demoNavigationTitleLab];
+            });
+            [self.demoNavigationLabIcon mas_makeConstraints:^(MASConstraintMaker *make) {
+                make.width.height.mas_equalTo(20);
+            }];
+            heading.addOn(view).byAdd(^(MASConstraintMaker *make) {
+                make.top.centerX.equalTo(view);
+                make.left.greaterThanOrEqualTo(view);
+                make.right.lessThanOrEqualTo(view);
+                make.height.mas_equalTo(20);
+            });
             self.demoNavigationProjectLab
                 .addOn(view)
                 .byAdd(^(MASConstraintMaker *make) {
-                    make.top.equalTo(self.demoNavigationTitleLab.mas_bottom).offset(1);
+                    make.top.equalTo(heading.mas_bottom).offset(1);
                     make.left.right.bottom.equalTo(view);
                 });
         });
@@ -2035,9 +2187,7 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
         self.refreshDemoSearchTheme();
         self.refreshDemoSearchIsolation();
         if (self->_functionMenuTableView) {
-            self->_functionMenuTableView
-                .bySeparatorColor(self.demoListSeparatorColor())
-                .byBgColor(self.functionMenuSurfaceColor());
+            self->_functionMenuTableView.byBgColor(self.functionMenuSurfaceColor());
             self.updateFunctionMenuLayout();
             if (self->_functionMenuTableView.window && !self->_functionMenuTableView.hidden) {
                 [self->_functionMenuTableView reloadData];
@@ -2046,6 +2196,9 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
         if (self->_demoSideMenuView) {
             self->_demoSideMenuView.byBgColor(self.demoListFunctionMenuBackgroundColor());
             self->_demoSideMenuTableView.byBgColor(JobsClearColor);
+            if (self->_demoSideMenuInstallationDateLabel) {
+                self->_demoSideMenuInstallationDateLabel.byTextCor(self.demoListSecondaryTextColor());
+            }
             if (self->_demoSideMenuTableView.window && self.demoSideMenuOpen) {
                 [self->_demoSideMenuTableView reloadData];
             }
@@ -2165,45 +2318,47 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
     return ^{
         @jobs_strongify(self)
         if (!self) return;
+        BOOL darkMode = self.demoListDarkModeEnabled();
         UIColor *backgroundColor = self.demoListNavigationBackgroundColor();
         UIColor *titleColor = self.demoListPrimaryTextColor();
-        UIColor *selectedColor = HEXCOLOR(0x1D7FF2);
-        if (@available(iOS 13.0, *)) {
-            UITabBarAppearance *appearance = jobsMakeTabBarAppearance(^(__kindof UITabBarAppearance * _Nullable appearance) {
-                appearance
-                    .byConfigureWithOpaqueBackground()
-                    .byBackgroundColor(backgroundColor)
-                    .byShadowColor(self.demoListSeparatorColor());
-            });
-            UITabBar.jobsApplyStandardAppearance(appearance);
-            if (@available(iOS 15.0, *)) {
-                UITabBar.jobsApplyScrollEdgeAppearance(appearance);
+        UIColor *selectedColor = darkMode ? HEXCOLOR(0x8BC4EB) : HEXCOLOR(0x185FAF);
+        UITabBarAppearance *appearance = jobsMakeTabBarAppearance(^(__kindof UITabBarAppearance * _Nullable appearance) {
+            appearance
+                .byConfigureWithOpaqueBackground()
+                .byBackgroundColor(backgroundColor)
+                .byShadowColor(self.demoListSeparatorColor());
+            for (UITabBarItemAppearance *layout in @[appearance.stackedLayoutAppearance,
+                                                    appearance.inlineLayoutAppearance,
+                                                    appearance.compactInlineLayoutAppearance]) {
+                layout.normal.iconColor = titleColor;
+                layout.normal.titleTextAttributes = @{NSForegroundColorAttributeName: titleColor};
+                layout.selected.iconColor = selectedColor;
+                layout.selected.titleTextAttributes = @{NSForegroundColorAttributeName: selectedColor};
             }
+        });
+        UITabBar.jobsApplyStandardAppearance(appearance);
+        if (@available(iOS 15.0, *)) {
+            UITabBar.jobsApplyScrollEdgeAppearance(appearance);
         }
-        NSMutableArray <UITabBar *>*tabBars = NSMutableArray.array;
-        if (self.tabBarController.tabBar) [tabBars addObject:self.tabBarController.tabBar];
+
+        NSMutableArray<UITabBar *> *tabBars = NSMutableArray.array;
+        if (self.tabBarController.tabBar) {
+            [tabBars addObject:self.tabBarController.tabBar];
+        }
         if (AppDelegate.tabBarVC.tabBar && ![tabBars containsObject:AppDelegate.tabBarVC.tabBar]) {
             [tabBars addObject:AppDelegate.tabBarVC.tabBar];
         }
         for (UITabBar *tabBar in tabBars) {
             tabBar
-                .byBarTintColor(backgroundColor)
-                .byTintColor(selectedColor)
+                .byOverrideUserInterfaceStyle(darkMode ? UIUserInterfaceStyleDark : UIUserInterfaceStyleLight)
                 .byBgColor(backgroundColor);
-            if (@available(iOS 10.0, *)) {
-                tabBar.byUnselectedItemTintColor(titleColor);
-            }
-            if (@available(iOS 13.0, *)) {
-                UITabBarAppearance *appearance = jobsMakeTabBarAppearance(^(__kindof UITabBarAppearance * _Nullable appearance) {
-                    appearance
-                        .byConfigureWithOpaqueBackground()
-                        .byBackgroundColor(backgroundColor)
-                        .byShadowColor(self.demoListSeparatorColor());
-                });
-                tabBar.byStandardAppearance(appearance);
-                if (@available(iOS 15.0, *)) {
-                    tabBar.byScrollEdgeAppearance(appearance);
-                }
+            tabBar
+                .byBarTintColor(backgroundColor)
+                .byUnselectedItemTintColor(titleColor)
+                .byStandardAppearance(appearance)
+                .byTintColor(selectedColor);
+            if (@available(iOS 15.0, *)) {
+                tabBar.byScrollEdgeAppearance(appearance);
             }
         }
         for (UIButton *button in AppDelegate.tabBarItemMutArr) {
@@ -2330,7 +2485,7 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
                     view.byFrame(CGRectMake(0, 0, 0, CGFLOAT_MIN));
                 }))
                 .byScrollEnabled(NO)
-                .byContentInset(UIEdgeInsetsMake(8, 0, 8, 0))
+                .byContentInset(UIEdgeInsetsZero)
                 .byScrollIndicatorInsets(UIEdgeInsetsZero)
                 .byContentInsetAdjustmentBehavior(UIScrollViewContentInsetAdjustmentNever)
                 .byBgColor(self.functionMenuSurfaceColor())
@@ -2375,6 +2530,9 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
             make.height.mas_equalTo(height);
         }];
         self->_functionMenuTableView.byScrollEnabled(height < desiredHeight);
+        self->_functionMenuTableView.layer
+            .byBorderWidth(1 / MAX(self.view.traitCollection.displayScale, 1))
+            .byBorderColor(self.demoListSeparatorColor().CGColor);
         self.functionMenuShadowView.layer
             .byShadowColor(JobsBlackColor.CGColor)
             .byShadowOpacity(self.demoListDarkModeEnabled() ? .42f : .18f)
@@ -2427,7 +2585,9 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
         @jobs_weakify(self)
         _tableView = jobsMakeTableViewByInsetGrouped(^(__kindof UITableView * _Nullable tableView) {
             @jobs_strongify(self)
-                    tableView.bySeparatorStyle(UITableViewCellSeparatorStyleNone)
+            tableView.byRowHeight(UITableViewAutomaticDimension)
+                .byEstimatedRowHeight(80)
+                .bySeparatorStyle(UITableViewCellSeparatorStyleNone)
                 .bySeparatorColor(HEXCOLOR(0xEEE2C8))
                 .byAllowsSelectionDuringEditing(NO)
                 .bySectionHeaderTopPadding(0)
@@ -2568,7 +2728,8 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
             if (filteredSectionModel.dataMutArr.count) {
                 [result addObject:filteredSectionModel];
             }
-        };return result;
+        }
+        return result;
     };
 }
 
@@ -2937,14 +3098,10 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
 -(BOOL)isDemoFoldInnerRowPoint:(CGPoint)point
                      indexPath:(NSIndexPath *)indexPath{
     if (!self.isDemoFoldIndexPath(indexPath)) return NO;
-    CGRect rowRect = [self.tableView rectForRowAtIndexPath:indexPath];
-    CGFloat pointYInCell = point.y - CGRectGetMinY(rowRect);
-    JobsOCDemoSectionModel *sectionModel = self.visibleDemoSectionArr()[indexPath.row];
-    CGFloat headerHeight = [JobsOCRootFoldTableCell collapsedHeightByTitle:sectionModel.title
-                                                              itemCount:sectionModel.dataMutArr.count
-                                                             tableWidth:CGRectGetWidth(self.tableView.bounds)];
-    return pointYInCell >= headerHeight &&
-           pointYInCell <= CGRectGetHeight(rowRect);
+    JobsOCRootFoldTableCell *cell = (JobsOCRootFoldTableCell *)[self.tableView cellForRowAtIndexPath:indexPath];
+    if (!cell) return NO;
+    CGPoint pointInCell = [cell convertPoint:point fromView:self.tableView];
+    return [cell containsExpandedDetailsAtPoint:pointInCell];
 }
 
 -(BOOL)viewModel:(UIViewModel *)viewModel containsKeyword:(NSString *)keyword{
@@ -2965,6 +3122,9 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
         NSString *subTitle = viewModel.subTextModel.attributedTitle.string ?: viewModel.subTextModel.text ?: @"";
         NSString *clsName = viewModel.cls ? NSStringFromClass(viewModel.cls) : @"";
         NSString *key = [NSString stringWithFormat:@"%@ %@ %@",title,subTitle,clsName];
+        if ([clsName hasPrefix:@"JXCategory"]) {
+            return @"JXCategoryView";
+        }
         if (viewModel.cls == CXBVC.class ||
             viewModel.cls == RandomTestVC.class) {
             return @"其他".jobsTr();
@@ -3000,10 +3160,13 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
             @"MultiTimer".inStr(key)) {
             return @"Timer".jobsTr();
         }
+        if (viewModel.cls == CoreDataVC.class ||
+            viewModel.cls == FMDB_VC.class ||
+            viewModel.cls == Realm_VC.class ||
+            viewModel.cls == JobsWCDBDemoVC.class) {
+            return @"数据库".jobsTr();
+        }
         if (@"RustOCR".inStr(key) ||
-            @"CoreData".inStr(key) ||
-            @"FMDB".inStr(key) ||
-            @"Realm".inStr(key) ||
             @"YTK".inStr(key) ||
             @"WebSocket".inStr(key) ||
             @"CoreText".inStr(key) ||
@@ -3033,6 +3196,7 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
             @"Progress".inStr(key) ||
             @"Widget".inStr(key) ||
             @"AppIcon".inStr(key) ||
+            @"AppSwitch".inStr(key) ||
             @"本地推送".inStr(key) ||
             @"剪切板".inStr(key) ||
             @"热更新".inStr(key) ||
@@ -3066,7 +3230,6 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
             @"Btn".inStr(key) ||
             @"Button".inStr(key) ||
             @"Custom".inStr(key) ||
-            @"JXCategory".inStr(key) ||
             @"Handwriting".inStr(key) ||
             @"手写板".inStr(key) ||
             @"Keyboard".inStr(key) ||
@@ -3280,12 +3443,13 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
         NSIndexPath *indexPath = self.demoSectionDragIndexPath;
         UITableViewCell *cell = indexPath ? [self.tableView cellForRowAtIndexPath:indexPath] : nil;
         void (^clearState)(void) = ^{
-            cell.byHidden(NO);
+            if (cell) cell.byHidden(NO);
             [self.demoSectionDragSnapshotView removeFromSuperview];
             self.jobsSetDemoSectionDragSnapshotView(nil);
             self.jobsSetDemoSectionDragIndexPath(nil);
             self.jobsSetDemoSectionDragTouchOffsetY(0);
             self.saveDemoSectionOrder();
+            if (self.tableView.window) [self.tableView reloadData];
         };
         if (!cell) {
             clearState();
@@ -3440,30 +3604,17 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
         UIFont *font = [UIFontMetrics.defaultMetrics scaledFontForFont:UIFontWeightRegularSize(16)];
         CGFloat width = 112;
         for (NSString *title in self.functionMenuTitles()) {
-            width = MAX(width, ceil([title sizeWithAttributes:@{NSFontAttributeName:font}].width) + 32);
+            width = MAX(width, ceil([title sizeWithAttributes:@{NSFontAttributeName:font}].width) + JobsOCFunctionMenuRowHorizontalPadding);
         }
         CGRect safeBounds = UIEdgeInsetsInsetRect(self.view.bounds, self.view.safeAreaInsets);
         return MIN(width, MAX(0, CGRectGetWidth(safeBounds) - 16));
     };
 }
 
--(JobsRetCGFloatByNSIntegerBlock _Nonnull)functionMenuRowHeight{
-    @jobs_weakify(self)
-    return ^CGFloat(NSInteger index){
-        @jobs_strongify(self)
-        if (!self) {
-            return 0;
-        }
-        NSArray<NSString *> *titles = self.functionMenuTitles();
-        if (index < 0 || index >= (NSInteger)titles.count) {
-            return 48;
-        }
+-(JobsRetCGFloatByVoidBlock _Nonnull)functionMenuRowHeight{
+    return ^CGFloat{
         UIFont *font = [UIFontMetrics.defaultMetrics scaledFontForFont:UIFontWeightRegularSize(16)];
-        CGRect textBounds = [titles[index] boundingRectWithSize:CGSizeMake(MAX(1, self.functionMenuTableWidth() - 32), CGFLOAT_MAX)
-                                                       options:NSStringDrawingUsesLineFragmentOrigin | NSStringDrawingUsesFontLeading
-                                                    attributes:@{NSFontAttributeName:font}
-                                                       context:nil];
-        return MAX(48, ceil(CGRectGetHeight(textBounds)) + 16);
+        return MAX(48, ceil(font.lineHeight) + 16);
     };
 }
 
@@ -3471,14 +3622,8 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
     @jobs_weakify(self)
     return ^CGFloat{
         @jobs_strongify(self)
-        if (!self) {
-            return 0;
-        }
-        CGFloat height = 16;
-        for (NSInteger index = 0; index < (NSInteger)self.functionMenuTitles().count; index++) {
-            height += self.functionMenuRowHeight(index);
-        }
-        return height;
+        if (!self) return 0;
+        return self.functionMenuTitles().count * self.functionMenuRowHeight();
     };
 }
 
@@ -3547,6 +3692,7 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
         @jobs_strongify(self)
         if (!self || enabled == self.demoSearchEnabled) return;
         UITableView *tableView = self.tableView;
+        UITabBarController *tabBarController = self.tabBarController;
         if (enabled) {
             self->_demoSearchHomeContentOffset = tableView.contentOffset;
             self->_demoSearchHomeExpandedSections = self.expandedDemoSectionIndexSet.copy;
@@ -3554,6 +3700,11 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
             self->_demoSearchFuseWasHidden = self.suspendFuseBtn.hidden;
             self->_demoSearchNavigationWasHidden = self.gk_navigationBar.hidden;
             self->_demoSearchLegacyNavigationWasHidden = self.navBar.hidden;
+            if (@available(iOS 18.0, *)) {
+                self->_demoSearchTabBarWasHidden = tabBarController.isTabBarHidden;
+            } else {
+                self->_demoSearchTabBarWasHidden = tabBarController.tabBar.hidden;
+            }
             self->_demoSearchRefreshWasHidden = tableView.mj_header.hidden;
             self->_demoSearchDismissGestureWasEnabled = self.functionMenuDismissTapGesture.enabled;
             self.functionMenuDismissTapGesture.byEnabled(NO);
@@ -3566,6 +3717,14 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
             }
         }
         self.jobsSetDemoSearchEnabled(enabled);
+        if (tabBarController) {
+            BOOL tabBarHidden = enabled || self.demoSearchTabBarWasHidden;
+            if (@available(iOS 18.0, *)) {
+                [tabBarController setTabBarHidden:tabBarHidden animated:NO];
+            } else {
+                tabBarController.tabBar.byHidden(tabBarHidden);
+            }
+        }
         tableView.byTableHeaderView(nil);
         if (enabled) {
             UIView *host = self.demoSearchHostView;
@@ -3632,7 +3791,6 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
             .byShowsSearchButton(NO)
             .byAccessibilityIdentifierPrefix(@"jobs.root.search")
             .byPageBackgroundColor(self.demoListPageBackgroundColor())
-            .byInputBackgroundColor(self.demoListCellBackgroundColor())
             .byTextColor(self.demoListPrimaryTextColor())
             .bySecondaryTextColor(self.demoListPrimaryTextColor().colorWithAlphaComponentBy(0.65))
             .byAccentColor(JobsThemeCenter.shared.darkMode ? HEXCOLOR(0x8BC4EB) : HEXCOLOR(0x195E83))
@@ -4069,6 +4227,11 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
     };return _demoSectionMutArr;
 }
 
+static UIImage *JobsOCDemoRowIconNamed(NSString *name){
+    UIImage *icon = name.img;
+    return icon ? icon.dw_RescaleImageToSize(CGSizeMake(22, 22)) : nil;
+}
+
 -(NSMutableArray<UIViewModel *> *)dataMutArr{
     if (!_dataMutArr) {
         @jobs_weakify(self)
@@ -4082,10 +4245,27 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
                                                                     size:CGSizeMake(JobsWidth(30), JobsWidth(30))
                                                                    color:UIColor.systemIndigoColor]));
             data.add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
-                model.byTitle(@"Core Data 本地数据库".jobsTr())
+                model.byTitle(@"Core Data本地数据库示例".jobsTr())
                      .bySubTitle(@"User 模型定义姓名与年龄，SQLite 文件保存实际记录。本页仅演示本地持久化。".jobsTr())
                      .byCls(CoreDataVC.class);
-            })).byImage(@"CoreDataDatabaseIcon".img));
+            })).byImage(JobsOCDemoRowIconNamed(@"CoreDataDatabaseIcon")));
+            data.add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
+                model.byTitle(@"FMDB示例".jobsTr())
+                     .bySubTitle(@"增删查改".jobsTr())
+                     .byCls(FMDB_VC.class);
+            })));
+            data.add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
+                model.byTitle(@"Realm示例".jobsTr())
+                     .bySubTitle(@"增删查改".jobsTr())
+                     .byCls(Realm_VC.class);
+            })));
+            data.add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
+                model.byTitle(@"WCDB示例".jobsTr())
+                     .bySubTitle([NSString stringWithFormat:@"%@ / %@",
+                                                           @"插入一行".jobsTr(),
+                                                           @"查询最近20条数据".jobsTr()])
+                     .byCls(JobsWCDBDemoVC.class);
+            })));
             data.add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
                 model.byTitle(@"ARKit · 空间实验室".jobsTr())
                      .bySubTitle(@"Apple 增强现实 / 平面检测 / 模型放置".jobsTr())
@@ -4169,6 +4349,16 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
                      .byCls(JobsSwiftParityEditProfileDemoVC.class);
             })))
             .add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
+                model.byTitle(@"语音消息与倍速播放".jobsTr())
+                     .bySubTitle(@"语音条、暂停、倍速及长按菜单".jobsTr())
+                     .byCls(JobsOCVoicePlaybackDemoVC.class);
+            })))
+            .add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
+                model.byTitle(@"头像伸缩与历史轮播".jobsTr())
+                     .bySubTitle(@"下拉放大、横向浏览与长按删除".jobsTr())
+                     .byCls(JobsOCAvatarHistoryDemoVC.class);
+            })))
+            .add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
                 model.byTitle(@"PDF 浏览".jobsTr())
                      .bySubTitle(@"PDFKit DSL 装载本地文档".jobsTr())
                      .byCls(JobsSwiftParityPDFDemoVC.class);
@@ -4232,7 +4422,7 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
                 model.byTitle(@"设备安全与越狱检测".jobsTr())
                      .bySubTitle(@"多信号证据、重新检测与业务访问策略".jobsTr())
                      .byCls(JobsDeviceGuardDemoVC.class);
-            })).byImage(@"JobsDeviceGuardShield".img))
+            })).byImage(JobsOCDemoRowIconNamed(@"JobsDeviceGuardShield")))
             .add(
                 self.makeDatas(
                     jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
@@ -4414,20 +4604,17 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
                      .byCls(HotRefreshVC.class);
             })))
             .add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
-                model.byTitle(@"FMDB示例".jobsTr())
-                     .bySubTitle(@"增删查改".jobsTr())
-                     .byCls(FMDB_VC.class);
-            })))
-            .add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
-                model.byTitle(@"Realm示例".jobsTr())
-                     .bySubTitle(@"增删查改".jobsTr())
-                     .byCls(Realm_VC.class);
-            })))
-            .add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
                 model.byTitle(@"• 带小圆点文本及对齐".jobsTr())
                      .bySubTitle(@"圆点颜色、图片圆点与多行悬挂缩进对齐".jobsTr())
                      .byCls(PointLabTestVC.class);
             })))
+            .add(self.makeDatas(jobsMakeDecorationModel(^(JobsDecorationModel *model) {
+                model.byTitle(@"应用间跳转".jobsTr())
+                    .bySubTitle(@"打开其他 Demo 应用".jobsTr())
+                    .byCls(JobsOCAppSwitchDemoVC.class);
+            })).byImage([JobsIconfontManager.shared iconImageForGlyph:JobsIconfontGlyphDirection
+                                                                    size:CGSizeMake(JobsWidth(30), JobsWidth(30))
+                                                                   color:UIColor.systemIndigoColor]))
             .add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
                 model.byTitle(@"iOS Widget".jobsTr())
                      .bySubTitle(@"尺寸预览、状态更新与 Extension 接入说明".jobsTr())
@@ -4663,7 +4850,7 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
                      .byCls(CustomBtnVC.class);
             })))
             .add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
-                model.byTitle(@"GXCardViewDemoVC".jobsTr())
+                model.byTitle(@"Tinder 式滑动卡片堆".jobsTr())
                      .bySubTitle(@"卡片式布局(探探附近/QQ配对)，可以设置卡片堆叠效果，可以设置循环效果".jobsTr())
                      .byCls(GXCardViewDemoVC.class);
             })))

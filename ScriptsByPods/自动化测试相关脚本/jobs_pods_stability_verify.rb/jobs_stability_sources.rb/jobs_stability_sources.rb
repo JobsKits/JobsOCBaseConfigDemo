@@ -11,7 +11,13 @@ module JobsStabilitySources
 
   # 仅识别配置实际指定的 Debug / Release 派生目录；原始 AppIcon 始终保留。
   def self.generated_icon_sets(root)
-    config = [File.join(root, 'JobsAppIconRibbon.config'), File.join(root, 'Libs', '构建工具', 'JobsAppIconRibbon@Pods', 'JobsAppIconRibbon.config'), File.join(root, 'Libs', '构建工具', 'JobsAppIconRibbon', 'JobsAppIconRibbon.config'), File.join(root, 'JobsOCBaseConfigDemo', '启动配置', 'JobsAppIconRibbon', 'JobsAppIconRibbon.config')].find { |path| File.file?(path) }
+    config = [
+      File.join(root, 'JobsAppIconRibbon.config'),
+      File.join(root, 'JobsByPods', 'JobsAppIconRibbon@Pods', 'JobsAppIconRibbon.config'),
+      File.join(root, 'Libs', '构建工具', 'JobsAppIconRibbon@Pods', 'JobsAppIconRibbon.config'),
+      File.join(root, 'Libs', '构建工具', 'JobsAppIconRibbon', 'JobsAppIconRibbon.config'),
+      File.join(root, 'JobsOCBaseConfigDemo', '启动配置', 'JobsAppIconRibbon', 'JobsAppIconRibbon.config')
+    ].find { |path| File.file?(path) }
     return [] unless config
 
     values = File.read(config, encoding: 'UTF-8').each_line.each_with_object({}) do |line, result|
