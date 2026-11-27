@@ -5,6 +5,7 @@ digraph PodspecDependencies {
   "DeviceKitByObjc";
   "IGListDiffKit";
   "IGListKit";
+  "JobsRustOCR";
   "PINRemoteImage";
   "Texture";
   "Yoga";

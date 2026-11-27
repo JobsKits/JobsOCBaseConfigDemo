@@ -121,7 +121,7 @@ def ui
 #  pod 'YYKit'
   pod 'YYImage'
 #  pod 'UICountingLabel'
-  pod 'pop', '~> 1.0.10'
+  pod 'pop'
   gk # GK一族
   jx # JX一族
   alert # 提示框
@@ -146,14 +146,14 @@ def func
   pod 'HXPhotoPickerObjC/SDWebImage'      # https://github.com/SilenceLove/HXPhotoPickerObjC 相册选择（使用SDWebImage加载网络图片） 没有完全兼容横屏
   pod 'BMLongPressDragCellCollectionView' # https://github.com/liangdahong/BMLongPressDragCellCollectionView
   pod 'JPImageresizerView'                # https://github.com/Rogue24/JPImageresizerView 一个专门裁剪图片、GIF、视频的轮子，简单易用，功能丰富（高自由度的参数设定、支持旋转和镜像翻转、蒙版、压缩等），能满足绝大部分裁剪的需求。
-  pod 'lottie-ios', '~> 2.5.3'            # 这是OC终极版本 https://github.com/airbnb/lottie-ios
-#  pod 'WCDB'
+  pod 'lottie-ios', '~> 2.5.3'            # 兼容旧 Objective-C LOTAnimationView API https://github.com/airbnb/lottie-ios/blob/3.0.0/README.md
   pod 'AYCheckVersion'                    # https://github.com/AYJk/AYCheckVersion 提示更新 Check version from AppStore / 从AppStore检查更新
 #  pod 'FSCalendar'                        # https://github.com/WenchaoD/FSCalendar 日历签到
 #  pod 'LCAuthManager'                     # https://github.com/LennonChin/LCAuthManager 简单易用的权限验证库，提供了手势密码、生物特性验证（包括Touch ID和Face ID）的集成
 end
 # 数据库相关
 def database
+  pod 'WCDB.objc', '>= 2.1.16'          # 2.1.16 修复 Xcode 26.4 编译问题 https://github.com/Tencent/wcdb/releases/tag/v2.1.16
   pod 'Realm'
   pod 'JQFMDB'                             # https://github.com/gaojunquan/JQFMDB 对 FMDB进行的二次封装
   pod 'FMDB'                               # https://github.com/ccgus/fmdb
@@ -165,9 +165,9 @@ end
 
 def byJobs
 #  pod 'JobsBlock',      :git => 'https://github.com/JobsKits/JobsBlock.git' ,:tag => '1.0.1'
-  pod 'Texture',        :path => './JobsByPods/ManualByOCPods@Pods/Texture'
-  pod 'BRPickerView',   :path => './JobsByPods/ManualByOCPods@Pods/BRPickerView'
-  pod 'DeviceKitByObjc',:path => './JobsByPods/ManualByOCPods@Pods/DeviceKitByObjc'
+  pod 'Texture',         :path => './JobsByPods/ManualByOCPods@Pods/Texture'
+  pod 'BRPickerView',    :path => './JobsByPods/ManualByOCPods@Pods/BRPickerView'
+  pod 'DeviceKitByObjc', :path => './JobsByPods/ManualByOCPods@Pods/DeviceKitByObjc'
 end
 # ============================== 目标工程（按需保留其一或同时保留） ==============================
 # OC Demo（你刚刚说“同样的”，所以一并给出）

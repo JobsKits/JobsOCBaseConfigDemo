@@ -98,7 +98,7 @@ Prop_strong()NSMutableSet <NSString *>*expandedRootIDMutSet;
         if (!self) return;
         self.byConfig(config ? : JobsOCCommentConfig.defaultConfig());
         self.byComments(@[]);
-        self.byBgColor([UIColor colorWithRed:0.96 green:0.97 blue:0.99 alpha:1]);
+        self.byBgColor(JobsSystemBackgroundColor);
         [self addSubview:self.tableView];
         [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
             make.edges.equalTo(self);

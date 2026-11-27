@@ -44,6 +44,7 @@ Prop_assign()CGFloat presentedRatio;
 Prop_assign()NSTimeInterval animationDuration;
 Prop_strong()UIColor *dimColor;
 Prop_assign()BOOL allowsInteractiveTransition;
+Prop_copy(nullable)BOOL (^shouldBeginOpeningGesture)(void);
 
 -(JobsRetJobsSideDrawerConfigurationByJobsSideDrawerDirectionBlock _Nonnull)byDirection;
 -(JobsRetJobsSideDrawerConfigurationByJobsSideDrawerContentModeBlock _Nonnull)byContentMode;

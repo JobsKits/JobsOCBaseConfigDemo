@@ -11,7 +11,7 @@ struct JobsOCWidgetTimelineProvider: TimelineProvider {
     func placeholder(in context: Context) -> JobsOCWidgetEntry {
         JobsOCWidgetEntry(
             date: Date(),
-            counter: JobsOCWidgetSharedStore.defaultCounter,
+            counter: JobsOCWidgetSharedStore.defaultCounter(),
             updatedAt: Date()
         )
     }
@@ -33,8 +33,8 @@ struct JobsOCWidgetTimelineProvider: TimelineProvider {
     private func currentEntry() -> JobsOCWidgetEntry {
         JobsOCWidgetEntry(
             date: Date(),
-            counter: JobsOCWidgetSharedStore.counter,
-            updatedAt: JobsOCWidgetSharedStore.updatedAt
+            counter: JobsOCWidgetSharedStore.counter(),
+            updatedAt: JobsOCWidgetSharedStore.updatedAt()
         )
     }
 }

@@ -37,9 +37,9 @@
 
 ## 二、<span id="implementation">源码位置与验收入口</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-- 页面：`JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@RustOCR/JobsRustOCRDemoVC`；新旧页面源码一致。
+- 页面：`JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/JobsRustOCRDemoVC`；新旧页面源码一致。
 - 路由：首页 `ViewController@1.h/.m` 中的 `JobsRustOCRDemoVC`，稳定最近使用标识为 `cls:JobsRustOCRDemoVC`。
-- 旧工程 SDK：完整包在 `JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@RustOCR/SDK/JobsRustOCR`，公开源码 `Core/JobsRustOCR`、私有头 `Support/JobsRustOCRPrivate`、资源 `Resource` 直接留在主工程，不新增Pod。旧前缀头含历史C-only头文件，直接让main编`.mm`会触发PCH++错误；因此同一xcodeproj内新增原生静态库target `JobsRustOCRLegacy`，只编这份同源桥接、显式不用旧PCH，main依赖并链接它。静态XCFramework、bundle、c++、ImageIO／CoreGraphics与弱CoreML仍由main装配。未修改第三方头或全局PCH，PBXProject根UUID不变。
+- 旧工程 SDK：完整包在 `JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR`，公开源码 `Core/JobsRustOCR`、私有头 `Support/JobsRustOCRPrivate`、资源 `Resource` 直接留在主工程，不新增Pod。旧前缀头含历史C-only头文件，直接让main编`.mm`会触发PCH++错误；因此同一xcodeproj内新增原生静态库target `JobsRustOCRLegacy`，只编这份同源桥接、显式不用旧PCH，main依赖并链接它。静态XCFramework、bundle、c++、ImageIO／CoreGraphics与弱CoreML仍由main装配。未修改第三方头或全局PCH，PBXProject根UUID不变。
 - 运行时：官方 ORT Apple 1.24.2 与同源五目标 Rust 静态库合并，XCFramework 含 iOS ARM64、模拟器 ARM64／x86_64、MacOS ARM64／x86_64；三 slice 使用相同 `libJobsOCRCore.a`，LibraryPath／BinaryPath 一致。新旧业务 App 当前最低 iOS16.6。
 - 资源：`Resource/JobsRustOCRResources.bundle` 含离线模型、韩文扫描样本与 ODC-BY 来源；`ThirdPartyLicenses` 随最终 App 保留代码 LICENSE／NOTICE、模型、ORT 和51个 Rust 传递 crate 原始许可。
 - 状态：结果只保留在内存；默认展示内置样本并等待手动识别。取消、退后台及从导航离页使当前请求代际失效，旧回调不能覆盖新请求。照片选择使用系统 PHPicker，不申请整个图库访问权限。
@@ -52,6 +52,8 @@
 
 最终App：共享核心工程的 `交付/iOS/OCOld/JobsOCBaseConfigDemo.app`；原始JSON、截图、build／UI日志、逐文件App哈希和manifest在 `测试/报告与证据/iOS/OCOld`。完整xcresult保留在核心工程 `work/Validation/OCOldOCRFinal.xcresult`。首轮全局PCH++失败和修复后通过日志均保留；此前final6无SDK包不计OCR验收。
 
+2026-11-23 目录搬迁回归：主工程改用 `Demo@功能列表` 下的 XCFramework 和头文件，并恢复 `JobsRustOCRLegacy` 的 Objective-C++ 桥接编译引用。本地静态库目标已通过 arm64 模拟器构建并导出 `JobsRustOCR` 类符号，XCFramework 已核对真机、模拟器和 macOS 切片。共享工作流中的 SDK 准备步骤已同步到同一相对路径，配置回归通过。同一工作区的 Debug arm64 整包构建已通过，App 安装到 iPhone 17 Pro／iOS 27.2 模拟器后显示首启画面。成品内检测与识别模型文件齐全。本轮未重新执行样本识别。
+
 仍待：iOS真机、照片选择、取消竞争、复制到剪贴板，以及完整十语／三主题交互矩阵。当前真实界面用例为中文浅色，不能扩写为全矩阵通过。
 
 ## 四、<span id="source-delivery">源码交付与本地编译</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
@@ -61,7 +63,7 @@
 | 资产 | 当前合同 | 默认／持久化／生命周期与验证 |
 | --- | --- | --- |
 | 自有核心源码 | SDK 的 `Source/JobsOCR` 包含 Cargo 清单、锁文件、src、C接口、测试与许可 | 不依赖开发机外部OCR目录；源码可直接研究修改；六SDK的21份Source／Scripts／忽略规则逐字节同源，自检与Cargo.lock可见性已验 |
-| 构建入口 | [BuildRustOCR.command](<../../JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@RustOCR/SDK/JobsRustOCR/Scripts/BuildRustOCR.command>)；[参数及依赖](<../../JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@RustOCR/SDK/JobsRustOCR/Scripts/README.md>) | 先手动运行再执行原有pod install／构建；CI显式--non-interactive；源码变化后重新执行 |
+| 构建入口 | [BuildRustOCR.command](<../../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Scripts/BuildRustOCR.command>)；[参数及依赖](<../../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Scripts/README.md>) | 先手动运行再执行原有pod install／构建；CI显式--non-interactive；源码变化后重新执行 |
 | 本地产物 | `Frameworks/JobsOCRCore.xcframework` 的.a与 `.build-rust-ocr/` 缓存 | Git忽略；当前暂存中的自建.a精确移除并保留本地文件；不擅自重写历史 |
 | 第三方与模型 | 锁定官方ONNX Runtime 1.24.2 ZIP并核对SHA；原模型／许可继续随资源bundle分发 | 自有Rust本地编译与第三方官方依赖下载分别声明；首次构建可能联网，准备完可显式离线 |
 | 运行行为 | 既有入口、手动识别、取消、真实结果、错误重试、十语三主题 | 默认值、偏好和生命周期沿原合同，不新增假识别回退；本批实际构建及运行另记 |
@@ -70,7 +72,7 @@
 从本项目根目录构建核心：
 
 ```shell
-/bin/zsh "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@RustOCR/SDK/JobsRustOCR/Scripts/BuildRustOCR.command" --yes
+/bin/zsh "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Scripts/BuildRustOCR.command" --yes
 ```
 
 本批源码验证：共享包与Flutter iOS SDK副本均已实际用Rust1.95.0完成五Apple目标编译、组合XCFramework及原库保留；六SDK源码／脚本同源检查、自检、Cargo.lock不会被OC的*.lock误忽略、Git索引无自建.a均通过。21项核心测试与7组失败／迁移检查见共享OCR的源码交付报告；本宿主72c最终CI及官方Debug包正常启动已另验；其它宿主的本批UI与远端验收分别记账，不外推上述核心构建。
@@ -98,9 +100,9 @@
 
 ## 七、<span id="mixed-script-source-20261117">中英混排核心与源码状态</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-当前[随仓源码](<../../JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@RustOCR/SDK/JobsRustOCR/Source/JobsOCR>)已同步本机验收通过的中英混排路由，包含 `pipeline.rs`、`runtime.rs`、`lib.rs`、`routing.rs`、独立 E2E 测试和 `MixedScript` 夹具。核心常规测试 30 项、显式 E2E 1 项覆盖 8 张真实夹具（其中 4 张精确逐行控制）通过；范围与证据见[共享核心回归记录](<../../../../OCR/项目相关报告/混排回归/README.md>)。
+当前[随仓源码](<../../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Source/JobsOCR>)已同步本机验收通过的中英混排路由，包含 `pipeline.rs`、`runtime.rs`、`lib.rs`、`routing.rs`、独立 E2E 测试和 `MixedScript` 夹具。核心常规测试 30 项、显式 E2E 1 项覆盖 8 张真实夹具（其中 4 张精确逐行控制）通过；范围与证据见[共享核心回归记录](<../../../../OCR/项目相关报告/混排回归/README.md>)。
 
-本状态确认核心本机回归及随仓源码一致；本宿主尚未使用此次新核心重编、运行，原有 35 行样本／界面／Workflow 记录仍限原批次。使用新核心前先运行[SDK 本地构建入口](<../../JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@RustOCR/SDK/JobsRustOCR/Scripts/BuildRustOCR.command>)，源码输入哈希变化会使旧库缓存失效；保留本地构建方式，不分发自建 `.a`。显式 E2E 需指定本机 ORT 与随 SDK 的模型目录。
+本状态确认核心本机回归及随仓源码一致；本宿主尚未使用此次新核心重编、运行，原有 35 行样本／界面／Workflow 记录仍限原批次。使用新核心前先运行[SDK 本地构建入口](<../../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Scripts/BuildRustOCR.command>)，源码输入哈希变化会使旧库缓存失效；保留本地构建方式，不分发自建 `.a`。显式 E2E 需指定本机 ORT 与随 SDK 的模型目录。
 
 <a id="🔚" href="#前言">我是有底线的➤点我回到首页</a>
 

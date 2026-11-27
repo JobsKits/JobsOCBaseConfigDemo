@@ -35,16 +35,18 @@ Prop_copy()NSString *historyText;
     if (self = [super initWithStyle:style reuseIdentifier:reuseIdentifier]) {
         self.bySelectionStyle(UITableViewCellSelectionStyleNone);
         self.byBgColor(UIColor.clearColor);
-    self.contentView.byBgColor(JobsSecondarySystemBackgroundColor);
+        self.contentView.byBgColor(JobsSecondarySystemBackgroundColor);
+        [self.historyLabel setContentCompressionResistancePriority:UILayoutPriorityDefaultLow
+                                                          forAxis:UILayoutConstraintAxisHorizontal];
         self.historyLabel.addOn(self.contentView);
         self.deleteButton.addOn(self.contentView);
         [self.historyLabel mas_makeConstraints:^(MASConstraintMaker *make) {
-            make.left.equalTo(self.contentView).offset(16);
+            make.leading.equalTo(self.contentView).offset(16);
             make.centerY.equalTo(self.contentView);
-            make.right.equalTo(self.deleteButton.mas_left).offset(-12);
+            make.trailing.equalTo(self.deleteButton.mas_leading).offset(-12);
         }];
         [self.deleteButton mas_makeConstraints:^(MASConstraintMaker *make) {
-            make.right.equalTo(self.contentView).offset(-10);
+            make.trailing.equalTo(self.contentView).offset(-10);
             make.centerY.equalTo(self.contentView);
             make.height.mas_equalTo(44);
             make.width.greaterThanOrEqualTo(@44);
@@ -114,14 +116,19 @@ Prop_copy()NSString *historyText;
     if (!_deleteButton) {
         @jobs_weakify(self)
         _deleteButton = jobsMakeButton(^(__kindof UIButton * _Nullable button) {
+            UIImage *trash = [[UIImage systemImageNamed:@"trash"] imageWithTintColor:UIColor.systemRedColor
+                                                    renderingMode:UIImageRenderingModeAlwaysOriginal];
             button
                 .jobsResetBtnTitle(@"删除".jobsTr())
-                .jobsResetBtnTitleCor(RGBA_COLOR(0.63 * 255.0, 0.67 * 255.0, 0.73 * 255.0, 1))
+                .jobsResetBtnTitleCor(JobsLabelColor)
                 .jobsResetBtnTitleFont(UIFontWeightRegularSize(14))
-                .byContentEdgeInsets(UIEdgeInsetsMake(0, 6, 0, 6))
+                .jobsResetBtnImage(trash)
+                .jobsResetImagePlacement_Padding(NSDirectionalRectEdgeLeading, 6)
                 .onClickBy(^(__kindof UIButton * _Nullable button) {
                     weak_self.deleteButtonEvent();
-                });
+                })
+                .byContentHorizontalAlignment(UIControlContentHorizontalAlignmentTrailing)
+                .byContentEdgeInsets(UIEdgeInsetsMake(0, 6, 0, 6));
         });
     };return _deleteButton;
 }
@@ -136,7 +143,7 @@ Prop_copy()NSString *historyText;
         self.historyLabel.byTextCor(config.textColor ?: JobsLabelColor);
         self.contentView.byBgColor(config.pageBackgroundColor ?: JobsSystemBackgroundColor);
         self.deleteButton.jobsResetBtnTitle((config.deleteHistoryButtonTitle ?: @"删除").jobsTr())
-            .jobsResetBtnTitleCor(config.accentColor ?: (JobsThemeCenter.shared.darkMode ? HEXCOLOR(0x8BC4EB) : HEXCOLOR(0x195E83)));
+            .jobsResetBtnTitleCor(config.textColor ?: JobsLabelColor);
     };
 }
 

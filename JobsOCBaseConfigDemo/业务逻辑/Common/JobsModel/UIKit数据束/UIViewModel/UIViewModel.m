@@ -58,7 +58,7 @@ AppToolsProtocol_synthesize
     if (!_backBtnTitleModel) {
         _backBtnTitleModel = jobsMakeTextModel(^(__kindof UITextModel * _Nullable data) {
             data
-                .byText(@"Back".jobsTr())
+                .byText(@"返回".jobsTr())
                 .byTextCor(JobsLabelColor);
         });
     };return _backBtnTitleModel;

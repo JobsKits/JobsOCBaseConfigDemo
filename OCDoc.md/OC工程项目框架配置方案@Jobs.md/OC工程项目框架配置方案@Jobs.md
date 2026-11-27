@@ -489,7 +489,8 @@ _collectionView = jobsMakeCollectionView(^(__kindof UICollectionView * _Nullable
 │   ├── 其他/libs/                # Assets、多语言和宿主资源
 │   ├── PodsManual/                       # 手工第三方隔离区，不按 Jobs 源码维护
 │   └── 🔨Manual_Add_ThirdParty（按需引入）/
-├── JobsOCWidgetExtension/                # WidgetKit Extension 与共享 Store
+├── JobsOCWidgetExtension/                # WidgetKit Extension
+├── JobsOCWidgetShared/                   # App 与扩展共用的 Objective-C 存储
 ├── ScriptsByPods/                        # CocoaPods 与工程辅助脚本
 ├── Podfile                               # 外部依赖安装策略和 Build Settings
 ├── Podfile.deps                          # 外部依赖声明
@@ -581,6 +582,7 @@ sequenceDiagram
 - 根切换仍按 Scene 生命周期处理；主题不参与 Window 遍历，只重放已登记的背景、文字与显式图片资源。
 - Jobs 自维护页面优先继承 `BaseViewController` 等当前页面基座；导航统一走基座默认导航流程、`byGKNav*` DSL 与 `jobs_ensureDemoThemeButton` 所在公共层。
 - Demo 公共导航层统一刷新返回按钮的 template 图标、主文字色和透明背景；左右导航按钮在 iOS 26+ 隐藏系统共享底板，切换主题后继续保持透明，并把 GK / 系统导航的普通标题、富文本 titleView、双行主副标题分别收口到主题主 / 次文字色。
+- 演示页面右上角公共菜单用图标和本地化短标题列出白天、黑夜、跟随系统，已有业务动作仍从同一菜单进入。默认返回标题使用应用语言的「返回」翻译。
 - 公共层注入的主题入口按钮始终使用透明背景，不显示额外色块。
 - 页面原有业务右按钮先建立，再由公共导航层补主题入口；不能用主题按钮覆盖业务动作。
 - `UIAlertController` 是系统弹框，不参与 Demo 导航栏和主题按钮注入；直接 `presentViewController:` 即可。
@@ -591,7 +593,7 @@ sequenceDiagram
 
 #### 8.2.1、<span id="native-unified-searcher">统一搜索组件与宿主边界</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-首页搜索与组件 Demo 都实际创建 `JobsOCSearcherView`，共享输入、文字取消、推荐词、历史去重／容量／删除／清空、历史与结果切换及完整空态。首页保留原历史存储键，空关键词只展示历史，清空关键词回历史；组件 Demo 保留八个推荐词并用本地技术词表展示真实匹配结果与释义，选择结果会记录当前关键词。
+首页搜索与组件 Demo 都实际创建 `JobsOCSearcherView`，共享输入、文字取消、推荐词、历史去重／容量／删除／清空、历史与结果切换及完整空态。首页保留原历史存储键，空关键词只展示历史，清空关键词回历史；组件 Demo 保留八个推荐词并用本地技术词表展示真实匹配结果与释义，选择结果会记录当前关键词。 搜索结果的标题、副标题或释义中，关键词的每处匹配均显示为白天黄底白字、黑夜灰底白字。 Markdown 文档目录同样高亮文档标题和工程相对路径中的匹配片段。
 
 `JobsOCSearcherConfig` 注入全局设置对应的文案和语义配色，组件不保存独立语言或主题偏好；`reloadWithConfig` 保留当前关键词、输入焦点和历史。`historyScope` 用于账号隔离，`persistsHistory=NO` 用于当前组件的内存历史，容量限制为 1–1000（默认 20）。推荐／历史选择只填入并回调，确认搜索才自动记录；宿主点结果可主动 `saveHistoryByText`。
 
@@ -750,9 +752,9 @@ JobsOCBaseConfigDemo/
 
 ### <span id="jobs-toc-heading-40" data-jobs-toc="v2">10.3、Widget Extension 与 App Group <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- `JobsOCWidgetExtension/` 承载 WidgetKit target，`JobsOCWidgetSharedStore.swift` 是共享状态入口。
+- `JobsOCWidgetShared/JobsOCWidgetSharedStore/` 提供 Objective-C 共享存储，源码同时加入 App 与 Widget Extension target，由扩展的桥接头供 Swift 时间线和视图读取。
 - App 与 Widget 的 Entitlements 当前统一使用 `group.com.JobsOCBaseConfigDemo`。
-- 宿主通过 `JobsWidgetCenterBridge` 写入共享状态并刷新 Timeline；Extension 只读取共享模型生成条目和视图。
+- 宿主通过 `JobsOCWidgetSharedStore` 写入计数、更新时间和全局语言快照，再通过 `JobsWidgetCenterBridge` 请求 WidgetKit 刷新时间线。扩展通过同一存储生成条目和视图。
 - Widget target 保持 `APPLICATION_EXTENSION_API_ONLY = YES`，不能引用仅 App 可用的 API，也不能把宿主全部依赖拖进扩展。
 - 完整验证需要在模拟器 / 真机桌面添加 Widget；宿主页中的预览不等于系统扩展已经运行。
 

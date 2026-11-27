@@ -99,6 +99,20 @@ static void JobsGKConfigureNavigationTitleLabel(UILabel *label,
         return titleView;
     };
 }
+-(void)jobsConfigureGKScrollingTitleWithModel:(UIViewModel *)model
+                                configureLabel:(jobsByLabelBlock)configureLabel{
+    UIView *titleView = self.gk_navTitleViewBy(model);
+    UILabel *titleLabel = self.gk_navMainTitleLab;
+    if (!titleView || !titleLabel) return;
+
+    titleView.accessibilityLabel = nil;
+    titleView.accessibilityElements = @[titleLabel];
+    titleLabel.isAccessibilityElement = YES;
+    titleLabel.adjustsFontSizeToFitWidth = NO;
+    titleLabel.accessibilityLabel = JobsGKNavigationTitleText(model.textModel);
+    configureLabel(titleLabel);
+}
+
 #pragma mark —— Prop_strong(nullable)__kindof UIButtonModel *gk_navTitleBtnModel;
 JobsKey(_gk_navTitleBtnModel)
 @dynamic gk_navTitleBtnModel;

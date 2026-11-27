@@ -245,6 +245,7 @@ require 'fileutils'
 require 'open3'
 require 'pty'
 require 'timeout'
+require 'base64'
 
 # 用途：回归依赖报告与 PIF 修复入口的交互确认、只读分支、工具依赖处理及输出路径保护。
 # 运行：在终端执行 ruby 本文件，由 Minitest 自动运行用例。
@@ -258,8 +259,11 @@ class JobsPodReportInteractionTest < Minitest::Test
     @project = File.join(@temporary, '工程 空格 (测试)')
     @trace = File.join(@temporary, 'trace')
     @bin = File.join(@temporary, 'bin')
-    FileUtils.mkdir_p([@project, @bin, File.join(@temporary, 'brew')])
+    FileUtils.mkdir_p([@project, @bin, File.join(@temporary, 'brew/Cellar'), File.join(@temporary, 'brew/bin'),
+                      File.join(@temporary, 'brew/opt'), File.join(@temporary, 'brew/var/homebrew/linked')])
     File.write(File.join(@project, 'Podfile'), '# fixture')
+    File.binwrite(File.join(@temporary, 'fixture.png'),
+                  Base64.strict_decode64('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aB1kAAAAASUVORK5CYII='))
     @libraries = {}
     { report: REPORT, pif: PIF }.each do |kind, path|
       library = File.join(@temporary, "#{kind}.zsh")
@@ -272,12 +276,28 @@ class JobsPodReportInteractionTest < Minitest::Test
       case "$1" in
         --version|-v) print -r -- 'Homebrew fixture' ;;
         --prefix) print -r -- "$HOME/brew" ;;
+        --cellar) print -r -- "$HOME/brew/Cellar" ;;
         shellenv) print -r -- 'export FIXTURE_SHELLENV=activated' ;;
         config) exit 0 ;;
         list) [[ -f "$HOME/graphviz-ready" ]] ;;
+        deps) [[ "$*" == 'deps --formula graphviz' ]] || exit 72; print -r -- harfbuzz ;;
+        info)
+          [[ "$*" == 'info --json=v2 --formula harfbuzz' ]] || exit 72
+          print -r -- '{"formulae":[{"name":"harfbuzz","versions":{"stable":"15.2.0"},"revision":0}]}'
+          ;;
+        reinstall)
+          [[ "$*" == 'reinstall --formula harfbuzz' && "$HOMEBREW_NO_INSTALL_CLEANUP" == 1 ]] || exit 72
+          /bin/mkdir -p "$HOME/brew/Cellar/harfbuzz/15.2.0" || exit 72
+          /usr/bin/touch "$HOME/brew/Cellar/harfbuzz/15.2.0/INSTALL_RECEIPT.json"
+          ;;
+        link)
+          [[ "$*" == 'link --formula graphviz' && -d "$HOME/brew/opt/harfbuzz" ]] || exit 72
+          /bin/ln -s -- "$HOME/brew/opt/graphviz/bin/dot" "$HOME/brew/bin/dot"
+          ;;
         install|upgrade)
           [[ "${MOCK_GRAPHVIZ_FAIL:-0}" != 1 ]] || exit 23
           /usr/bin/touch "$HOME/graphviz-ready"
+          /bin/ln -sf -- "$FIXTURE_BIN/dot" "$HOME/brew/bin/dot"
           ;;
         update|cleanup|doctor) exit 0 ;;
         *) exit 72 ;;
@@ -287,8 +307,9 @@ class JobsPodReportInteractionTest < Minitest::Test
       print -r -- "dot:$*" >> "$FIXTURE_TRACE"
       [[ -f "$HOME/graphviz-ready" ]] || exit 1
       [[ "${MOCK_DOT_FAIL:-0}" != 1 ]] || exit 24
+      [[ "${MOCK_GRAPHVIZ_NEEDS_HARFBUZZ:-0}" != 1 || -d "$HOME/brew/opt/harfbuzz" ]] || exit 25
       if [[ "$1" != -V ]]; then
-        print -r -- 'fixture png' > "${@: -1}"
+        /bin/cp -- "$HOME/fixture.png" "${@: -1}"
       fi
     ZSH
     @environment = {
@@ -459,6 +480,34 @@ class JobsPodReportInteractionTest < Minitest::Test
                            environment: { 'MOCK_GRAPHVIZ_FAIL' => '1' })
     refute status.success?, output
     assert_includes output, 'Graphviz upgrade 失败'
+  end
+
+  def test_confirmed_graphviz_maintenance_repairs_dependency_before_relink_and_png_verification
+    %w[brew-ready graphviz-ready].each { |name| File.write(File.join(@temporary, name), '') }
+    brew = File.join(@temporary, 'brew')
+    previous = File.join(brew, 'Cellar/harfbuzz/15.1.0')
+    graphviz = File.join(brew, 'Cellar/graphviz/16.1.2')
+    FileUtils.mkdir_p([previous, File.join(graphviz, 'bin')])
+    File.write(File.join(previous, 'INSTALL_RECEIPT.json'), '{}')
+    File.symlink('../Cellar/harfbuzz/15.2.0', File.join(brew, 'opt/harfbuzz'))
+    File.symlink('../../../Cellar/harfbuzz/15.2.0', File.join(brew, 'var/homebrew/linked/harfbuzz'))
+    File.symlink('../Cellar/graphviz/16.1.2', File.join(brew, 'opt/graphviz'))
+    File.symlink(File.join(@bin, 'dot'), File.join(graphviz, 'bin/dot'))
+    environment = { 'MOCK_GRAPHVIZ_NEEDS_HARFBUZZ' => '1' }
+
+    output, status = shell(:report, brew_fixture + 'ensure_graphviz', input: "\n\n", environment: environment)
+    assert status.success?, output
+    refute_includes events, 'brew:reinstall --formula harfbuzz'
+    refute File.directory?(File.join(brew, 'opt/harfbuzz'))
+
+    output, status = shell(:report, brew_fixture + 'ensure_graphviz', input: "\ngo\n", environment: environment)
+    assert status.success?, output
+    assert_equal ['brew:reinstall --formula harfbuzz', 'brew:link --formula graphviz'],
+                 events.grep(/^brew:(?:reinstall|link) /)
+    refute_includes events, 'brew:upgrade graphviz'
+    assert_equal 2, events.grep(/^dot:-Tpng /).size
+    assert File.file?(File.join(previous, 'INSTALL_RECEIPT.json'))
+    assert File.directory?(File.join(brew, 'var/homebrew/linked/harfbuzz'))
   end
 
   def test_graphviz_eof_cancels_before_installation

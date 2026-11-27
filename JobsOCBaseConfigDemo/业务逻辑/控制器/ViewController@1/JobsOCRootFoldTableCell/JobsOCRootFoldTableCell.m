@@ -14,12 +14,23 @@ static NSString *const JobsOCRootFoldInnerCellReuseIdentifier = @"JobsOCRootFold
 static NSString *const JobsOCDemoIconFallbackSymbolName = @"questionmark.app";
 static NSTimeInterval const JobsOCChargingProgressInterval = 0.45;
 static CGFloat const JobsOCAnimatedTitleIconSize = 22;
+static CGFloat const JobsOCSectionMinimumHeaderHeight = 64;
+static CGFloat const JobsOCSectionNumberDiameter = 22;
+static CGFloat const JobsOCSectionNumberTitleSpacing = 8;
+static CGFloat const JobsOCSectionCardHorizontalInset = 10;
+static CGFloat const JobsOCSectionHeaderHorizontalInset = 16;
+static CGFloat const JobsOCSectionChevronWidth = 16;
+static CGFloat const JobsOCSectionChevronSpacing = 10;
+static CGFloat const JobsOCSectionCountSpacing = 8;
+static CGFloat const JobsOCDatabaseGroupHeadingHeight = 28;
 
 @interface JobsOCRootFoldTableCell ()
 
 Prop_strong()UIView *cardView;
 Prop_strong()UIView *headerView;
+@property (nonatomic, strong, readonly) UILabel *sectionNumberLabel;
 Prop_strong()UILabel *titleLab;
+Prop_strong()UILabel *itemCountLab;
 Prop_strong()UILabel *subTitleLab;
 Prop_strong()UIImageView *chevronView;
 Prop_strong()UIView *detailClipView;
@@ -27,6 +38,7 @@ Prop_strong()UITableView *innerTableView;
 Prop_strong()UILongPressGestureRecognizer *innerCellLongPressGesture;
 Prop_strong()NSArray <UIViewModel *>*items;
 Prop_copy()NSString *sectionDescription;
+Prop_copy(nullable)NSString *searchQuery;
 Prop_copy()jobsByNSIntegerBlock selectBlock;
 Prop_copy()jobsByNSIntegerBlock pinBlock;
 Prop_assign()NSInteger pinAccessoryIndex;
@@ -44,6 +56,8 @@ Prop_assign()NSInteger chargingProgressPhase;
 -(jobsByVoidBlock _Nonnull)prepareChargingProgressTimerIfNeeded;
 -(jobsByVoidBlock _Nonnull)syncChargingProgressTimerState;
 -(jobsByVoidBlock _Nonnull)refreshVisibleChargingProgressTitle;
+-(void)highlightMatchesInLabel:(UILabel *)label
+                attributedText:(NSAttributedString *_Nullable)attributedText;
 -(jobsByVoidBlock _Nonnull)syncVisibleInnerTextScrollingState;
 -(jobsByLabelBlock _Nonnull)applyTextDisplayStrategyToLabel;
 -(jobsByTableViewCellBlock _Nonnull)syncTextScrollingStateForCell;
@@ -74,9 +88,12 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
 
 @implementation JobsOCRootFoldTableCell{
 
+    UILabel *_sectionNumberLabel;
     MASConstraint *_innerTableHeightConstraint;
-    MASConstraint *_headerHeightConstraint;
+    MASConstraint *_innerTableBottomConstraint;
     BOOL _expanded;
+    BOOL _showsDatabaseGroups;
+    NSUInteger _nativeDatabaseRowCount;
 }
 
 -(JobsRetJobsOCRootFoldTableCellByStrBlock _Nonnull)bySectionDescription{
@@ -97,6 +114,14 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
 
 +(UIFont *)titleFont{
     return UIFontWeightMediumSize(17);
+}
+
++(UIFont *)scaledTitleFontForTraitCollection:(UITraitCollection *)traits{
+    return [UIFontMetrics.defaultMetrics scaledFontForFont:self.titleFont compatibleWithTraitCollection:traits];
+}
+
++(NSString *)countTextForItems:(NSUInteger)itemCount{
+    return [NSString stringWithFormat:@"(%lu)", (unsigned long)itemCount];
 }
 
 +(JobsRetFontByVoidBlock _Nonnull)subTitleFont{
@@ -138,39 +163,6 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
 +(JobsRetCGFloatByVoidBlock _Nonnull)headerTitleBottom{
     return ^CGFloat{
         return 10;
-    };
-}
-
-+(JobsRetCGFloatByVoidBlock _Nonnull)headerSubTitleTop{
-    return ^CGFloat{
-        return self.headerTitleTop() + self.titleHeight() + self.headerTitleGap();
-    };
-}
-
-+(JobsRetCGFloatByVoidBlock _Nonnull)titleHeight{
-    return ^CGFloat{
-        return ceil(self.titleFont.lineHeight);
-    };
-}
-
-+(JobsRetCGFloatByVoidBlock _Nonnull)subTitleHeight{
-    return ^CGFloat{
-        return ceil(self.subTitleFont().lineHeight);
-    };
-}
-
-+(CGFloat)headerHeight{
-    return (((JobsRetCGFloatByVoidBlock (*)(__typeof__(self), SEL))JobsBlockClassMethodIMP(JobsOCRootFoldTableCell.class, @selector(jobsHeaderHeight)))(self, @selector(jobsHeaderHeight)))();
-}
-
-+(JobsRetCGFloatByVoidBlock _Nonnull)jobsHeaderHeight{
-    return ^CGFloat{
-        CGFloat textHeight = self.headerTitleTop() +
-                             self.titleHeight() +
-                             self.headerTitleGap() +
-                             self.subTitleHeight() +
-                             self.headerTitleBottom();
-        return MAX(64, textHeight);
     };
 }
 
@@ -217,13 +209,6 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
     };
 }
 
-+(JobsRetCGFloatByNSStringBlock _Nonnull)sectionDescriptionHeightByText{
-    return ^CGFloat(NSString * text){
-        return [self sectionDescriptionHeightByText:text
-                                        headerWidth:self.sectionDescriptionEstimatedHeaderWidth()];
-    };
-}
-
 +(CGFloat)sectionDescriptionHeightByText:(NSString *)text
                              headerWidth:(CGFloat)headerWidth{
     NSString *description = text.length ? text.jobsTr() : @"";
@@ -234,51 +219,6 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
                                              attributes:@{NSFontAttributeName : self.sectionDescriptionFont()}
                                                 context:nil];
     return ceil(CGRectGetHeight(textRect)) + self.sectionDescriptionVerticalInset() * 2;
-}
-
-+(CGFloat)measuredHeaderHeightByTitleText:(NSString *)text tableWidth:(CGFloat)tableWidth{
-    if (tableWidth <= 78 || !text.length) {
-        return self.jobsHeaderHeight();
-    }
-    CGRect bounds = [text boundingRectWithSize:CGSizeMake(tableWidth - 78, CGFLOAT_MAX)
-                                      options:NSStringDrawingUsesLineFragmentOrigin | NSStringDrawingUsesFontLeading
-                                   attributes:@{NSFontAttributeName : self.titleFont}
-                                      context:nil];
-    return MAX(self.jobsHeaderHeight(), self.headerTitleTop() + ceil(CGRectGetHeight(bounds)) +
-        self.headerTitleGap() + self.subTitleHeight() + self.headerTitleBottom());
-}
-
-+(CGFloat)collapsedHeightByTitle:(NSString *)title
-                      itemCount:(NSUInteger)itemCount
-                     tableWidth:(CGFloat)tableWidth{
-    NSString *text = [NSString stringWithFormat:@"%@  (%lu)", title ?: @"", (unsigned long)itemCount];
-    return [self measuredHeaderHeightByTitleText:text tableWidth:tableWidth] + self.verticalInset() * 2;
-}
-
-+(CGFloat)expandedHeightByTitle:(NSString *)title
-                     itemCount:(NSUInteger)itemCount
-            sectionDescription:(NSString *_Nullable)sectionDescription
-                    tableWidth:(CGFloat)tableWidth{
-    CGFloat contentWidth = MAX(120, tableWidth - 20);
-    return [self collapsedHeightByTitle:title itemCount:itemCount tableWidth:tableWidth] +
-        self.innerTop() + [self sectionDescriptionHeightByText:sectionDescription headerWidth:contentWidth] +
-        itemCount * self.innerRowHeight() + self.innerBottom();
-}
-
-+(JobsRetCGFloatByVoidBlock _Nonnull)collapsedHeight{
-    return ^CGFloat{
-        return self.jobsHeaderHeight() + self.verticalInset() * 2;
-    };
-}
-
-+(CGFloat)expandedHeightByItemCount:(NSUInteger)itemCount
-                 sectionDescription:(NSString *)sectionDescription
-                    innerTableWidth:(CGFloat)innerTableWidth{
-    CGFloat width = innerTableWidth > 0 ? innerTableWidth : self.sectionDescriptionEstimatedHeaderWidth();
-    CGFloat innerContentHeight = [self sectionDescriptionHeightByText:sectionDescription
-                                                           headerWidth:width];
-    innerContentHeight += itemCount * self.innerRowHeight();
-    return self.collapsedHeight() + self.innerTop() + innerContentHeight + self.innerBottom();
 }
 
 - (instancetype)initWithStyle:(UITableViewCellStyle)style
@@ -320,6 +260,9 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
         if (self.chargingProgressTimer) self.chargingProgressTimer.jobsStop();
         self.byChargingProgressTimer(nil);
         self.byChargingProgressPhase(0);
+        self->_searchQuery = nil;
+        self->_showsDatabaseGroups = NO;
+        self->_nativeDatabaseRowCount = 0;
         self.byItems(@[]);
         [self.innerTableView reloadData];
         self.bySectionDescription(nil);
@@ -389,11 +332,6 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
         @jobs_strongify(self)
         if (!self) return;
         [super layoutSubviews];
-        CGFloat width = CGRectGetWidth(self.contentView.bounds);
-        if (width > 78) {
-            CGFloat height = [JobsOCRootFoldTableCell measuredHeaderHeightByTitleText:self.titleLab.text tableWidth:width];
-            [self->_headerHeightConstraint setOffset:height];
-        }
         self.reloadSectionDescriptionHeaderViewIfNeeded();
     };
 }
@@ -430,6 +368,7 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
         self.headerView.byHidden(NO);
         self.chevronView.byHidden(NO);
         self.titleLab.byHidden(NO);
+        self.itemCountLab.byHidden(NO);
         self.subTitleLab.byHidden(NO);
         self.detailClipView.byHidden(NO);
         self.innerTableView.byHidden(NO);
@@ -443,6 +382,10 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
         if (!self) return;
         self.cardView.byBgColor(JobsThemeCenter.shared.isDarkMode ? RGB_COLOR(25, 27, 32) : JobsSecondarySystemBackgroundColor);
         self.titleLab.byTextCor(JobsLabelColor);
+        self.itemCountLab.byTextCor(JobsLabelColor);
+        UIColor *sectionNumberColor = [UIColor.systemBlueColor resolvedColorWithTraitCollection:self.traitCollection];
+        self.sectionNumberLabel.byTextCor(sectionNumberColor);
+        self.sectionNumberLabel.layer.byBorderColor(sectionNumberColor.CGColor);
         self.subTitleLab.byTextCor(JobsLabelColor.colorWithAlphaComponentBy(.72));
         self.chevronView.byTintColor(JobsSecondaryLabelColor);
         self.innerTableView.bySeparatorColor(JobsSeparatorColor);
@@ -498,7 +441,7 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
         if (!self) return nil;
         NSString *text = self.textByViewModel(viewModel);
         if (self.isClockViewModel(viewModel)) {
-            return [NSString stringWithFormat:@"　 %@",text];
+            return [NSString stringWithFormat:@"　 %@", text];
         }
         if (!self.isChargingProgressViewModel(viewModel)) return text;
         NSArray <NSString *>*states = @[@"🟩⬜⬜", @"🟩🟩⬜", @"🟩🟩🟩"];
@@ -570,13 +513,36 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
         @jobs_strongify(self)
         if (!self) return;
         for (NSIndexPath *indexPath in self.innerTableView.indexPathsForVisibleRows) {
-            if (indexPath.row >= self.items.count) continue;
-            UIViewModel *viewModel = self.items[indexPath.row];
+            NSUInteger itemIndex = [self itemIndexForInnerIndexPath:indexPath];
+            if (itemIndex == NSNotFound) {
+                continue;
+            }
+            UIViewModel *viewModel = self.items[itemIndex];
             if (!self.isChargingProgressViewModel(viewModel)) continue;
-            [[self.innerTableView cellForRowAtIndexPath:indexPath].textLabel
-                .byText(self.displayTextByViewModel(viewModel)) byReloadTextScroll];
+            UILabel *titleLabel = [self.innerTableView cellForRowAtIndexPath:indexPath].textLabel;
+            titleLabel.byText(self.displayTextByViewModel(viewModel));
+            [self highlightMatchesInLabel:titleLabel attributedText:nil];
+            titleLabel.byReloadTextScroll();
         }
     };
+}
+
+-(void)highlightMatchesInLabel:(UILabel *)label
+                attributedText:(NSAttributedString *_Nullable)attributedText{
+    if (!self.searchQuery.length || !label.text.length) {
+        return;
+    }
+
+    NSAttributedString *text = attributedText ?: [NSAttributedString.alloc
+        initWithString:label.text
+            attributes:@{NSFontAttributeName: label.font, NSForegroundColorAttributeName: label.textColor}];
+    NSAttributedString *highlightedText = [JobsOCSearcherView highlightedResultText:text
+                                                                              query:self.searchQuery
+                                                                            options:NSCaseInsensitiveSearch
+                                                                             locale:NSLocale.currentLocale];
+    if (highlightedText != text) {
+        label.byAttributedText(highlightedText);
+    }
 }
 
 -(jobsByVoidBlock _Nonnull)syncVisibleInnerTextScrollingState{
@@ -785,6 +751,7 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
                 @"JobsSwiftParityControlEventsDemoVC": @"gamecontroller.fill",
                 @"JobsSwiftParityTraitChangeDemoVC": @"circle.lefthalf.fill",
                 @"JobsSwiftParityEditProfileDemoVC": @"person.crop.circle.badge.checkmark",
+                @"JobsOCAvatarHistoryDemoVC": @"photo.on.rectangle.angled",
                 @"JobsSwiftParityPDFDemoVC": @"doc.richtext.fill",
                 @"JobsSwiftParityToastDemoVC": @"text.bubble.fill",
                 @"JobsSwiftParityAlertDemoVC": @"exclamationmark.bubble.fill",
@@ -834,8 +801,10 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
                 @"JobsPostVC": @"square.and.pencil",
                 @"PicToStrStoreVC": @"lock.doc",
                 @"HotRefreshVC": @"flame",
+                @"JobsOCDatabaseDemoListVC": @"cylinder.split.1x2",
                 @"FMDB_VC": @"cylinder",
                 @"Realm_VC": @"externaldrive",
+                @"JobsWCDBDemoVC": @"cylinder.split.1x2",
                 @"PointLabTestVC": @"list.bullet",
                 @"WidgetVC": @"apps.iphone",
                 @"LandscapeSwitchVC": @"iphone.landscape",
@@ -1055,10 +1024,14 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
         if (gesture.state != UIGestureRecognizerStateBegan) return;
         CGPoint point = [gesture locationInView:self.innerTableView];
         NSIndexPath *indexPath = [self.innerTableView indexPathForRowAtPoint:point];
-        if (!indexPath ||
-            indexPath.row < 0 ||
-            indexPath.row >= (NSInteger)self.items.count) return;
-        self.byPinAccessoryIndex(indexPath.row);
+        if (!indexPath) {
+            return;
+        }
+        NSUInteger itemIndex = [self itemIndexForInnerIndexPath:indexPath];
+        if (itemIndex == NSNotFound) {
+            return;
+        }
+        self.byPinAccessoryIndex(itemIndex);
         NSObject.feedbackGenerator(nil);
         [self.innerTableView reloadData];
     };
@@ -1092,8 +1065,10 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
     return ^CGFloat{
         @jobs_strongify(self)
         if (!self) return (CGFloat){0};
+        NSUInteger groupCount = self->_showsDatabaseGroups ? [self numberOfSectionsInTableView:self.innerTableView] : 0;
         return self.sectionDescriptionHeaderHeight() +
-               self.items.count * JobsOCRootFoldTableCell.innerRowHeight();
+               self.items.count * JobsOCRootFoldTableCell.innerRowHeight() +
+               groupCount * JobsOCDatabaseGroupHeadingHeight;
     };
 }
 
@@ -1151,11 +1126,17 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
 }
 
 -(void)configureWithSectionModel:(JobsOCDemoSectionModel *)sectionModel
+                    sectionNumber:(NSUInteger)sectionNumber
                         expanded:(BOOL)expanded
+                     searchQuery:(NSString *_Nullable)searchQuery
                      selectBlock:(jobsByNSIntegerBlock _Nullable)selectBlock
                          pinBlock:(jobsByNSIntegerBlock _Nullable)pinBlock{
+    _searchQuery = searchQuery.copy;
     self.byPinnedSectionStyle(NO);
     self.byItems(sectionModel.dataMutArr.copy ?: @[]);
+    _showsDatabaseGroups = [sectionModel.title isEqualToString:@"数据库".jobsTr()];
+    _nativeDatabaseRowCount = _showsDatabaseGroups &&
+        [NSStringFromClass(self.items.firstObject.cls) isEqualToString:@"CoreDataVC"] ? 1 : 0;
     if (JobsOCCoverageGestureProbeEnabled()) {
         Class firstClass = self.items.firstObject.cls;
         self.headerView.accessibilityIdentifier = firstClass
@@ -1166,9 +1147,17 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
     self.bySelectBlock(selectBlock);
     self.byPinBlock(pinBlock);
     self.byPinAccessoryIndex(NSNotFound);
-    self.titleLab.byText([NSString stringWithFormat:@"%@  (%lu)",
-                          sectionModel.title,
-                          (unsigned long)self.items.count]);
+    NSString *number = [NSString stringWithFormat:@"%lu", (unsigned long)sectionNumber];
+    NSString *title = sectionModel.title ?: @"";
+    NSString *count = [JobsOCRootFoldTableCell countTextForItems:self.items.count];
+    self.cardView.accessibilityIdentifier = [@"jobs.root.sectionCard." stringByAppendingString:number];
+    self.subTitleLab.accessibilityIdentifier = [@"jobs.root.sectionSubtitle." stringByAppendingString:number];
+    self.sectionNumberLabel.byText(number);
+    self.titleLab.byText(title)
+        .byAccessibilityIdentifier([@"jobs.root.sectionTitle." stringByAppendingString:number]);
+    self.itemCountLab.byText(count)
+        .byAccessibilityIdentifier([@"jobs.root.sectionItemCount." stringByAppendingString:number]);
+    self.headerView.accessibilityLabel = [NSString stringWithFormat:@"%@. %@  %@", number, title, count];
     self.chevronView.byImage(self.chevronImage());
     self.chevronView.byHidden(NO);
     self.innerTableView.byTableHeaderView(self.sectionDescriptionHeaderViewByText(self.sectionDescription));
@@ -1179,17 +1168,29 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
 }
 
 -(void)configurePinnedWithSectionModel:(JobsOCDemoSectionModel *)sectionModel
+                          sectionNumber:(NSUInteger)sectionNumber
                            selectBlock:(jobsByNSIntegerBlock _Nullable)selectBlock
                             unpinBlock:(jobsByNSIntegerBlock _Nullable)unpinBlock{
+    _searchQuery = nil;
     self.byPinnedSectionStyle(YES);
+    _showsDatabaseGroups = NO;
+    _nativeDatabaseRowCount = 0;
     self.byItems(sectionModel.dataMutArr.copy ?: @[]);
     self.bySectionDescription(nil);
     self.bySelectBlock(selectBlock);
     self.byPinBlock(unpinBlock);
     self.byPinAccessoryIndex(NSNotFound);
-    self.titleLab.byText([NSString stringWithFormat:@"%@  (%lu)",
-                          sectionModel.title,
-                          (unsigned long)self.items.count]);
+    NSString *number = [NSString stringWithFormat:@"%lu", (unsigned long)sectionNumber];
+    NSString *title = sectionModel.title ?: @"";
+    NSString *count = [JobsOCRootFoldTableCell countTextForItems:self.items.count];
+    self.cardView.accessibilityIdentifier = [@"jobs.root.sectionCard." stringByAppendingString:number];
+    self.subTitleLab.accessibilityIdentifier = [@"jobs.root.sectionSubtitle." stringByAppendingString:number];
+    self.sectionNumberLabel.byText(number);
+    self.titleLab.byText(title)
+        .byAccessibilityIdentifier([@"jobs.root.sectionTitle." stringByAppendingString:number]);
+    self.itemCountLab.byText(count)
+        .byAccessibilityIdentifier([@"jobs.root.sectionItemCount." stringByAppendingString:number]);
+    self.headerView.accessibilityLabel = [NSString stringWithFormat:@"%@. %@  %@", number, title, count];
     self.chevronView.byImage(nil);
     self.chevronView.byHidden(YES);
     self.innerTableView.byTableHeaderView(nil);
@@ -1206,6 +1207,7 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
     self.subTitleLab.byText(self.subTitleTextByExpanded(expanded));
     CGFloat targetHeight = expanded ? self.innerTableContentHeight() : 0;
     [_innerTableHeightConstraint setOffset:targetHeight];
+    [_innerTableBottomConstraint setOffset:expanded ? -JobsOCRootFoldTableCell.innerBottom() : JobsOCRootFoldTableCell.innerTop()];
     if (expanded) self.detailClipView.byHidden(NO);
     void (^changes)(void) = ^{
         self.detailClipView.byAlpha(expanded ? 1 : 0);
@@ -1229,10 +1231,68 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
     self.syncChargingProgressTimerState();
 }
 
+-(BOOL)containsExpandedDetailsAtPoint:(CGPoint)point{
+    if (!_expanded) return NO;
+    CGPoint detailPoint = [self.detailClipView convertPoint:point fromView:self];
+    return CGRectContainsPoint(self.detailClipView.bounds, detailPoint);
+}
+
 #pragma mark —— UITableViewDataSource & UITableViewDelegate
+-(NSUInteger)itemIndexForInnerIndexPath:(NSIndexPath *)indexPath{
+    NSUInteger itemIndex = indexPath.row + (indexPath.section > 0 ? _nativeDatabaseRowCount : 0);
+    return itemIndex < self.items.count ? itemIndex : NSNotFound;
+}
+
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView{
+    if (!_showsDatabaseGroups) {
+        return 1;
+    }
+    return (_nativeDatabaseRowCount > 0) + (self.items.count > _nativeDatabaseRowCount);
+}
+
 - (NSInteger)tableView:(UITableView *)tableView
  numberOfRowsInSection:(NSInteger)section{
-    return self.items.count;
+    if (section == 0 && _nativeDatabaseRowCount > 0) {
+        return _nativeDatabaseRowCount;
+    }
+    return self.items.count - _nativeDatabaseRowCount;
+}
+
+- (CGFloat)tableView:(UITableView *)tableView
+heightForHeaderInSection:(NSInteger)section{
+    return _showsDatabaseGroups ? JobsOCDatabaseGroupHeadingHeight : 0;
+}
+
+- (UIView *)tableView:(UITableView *)tableView
+viewForHeaderInSection:(NSInteger)section{
+    if (!_showsDatabaseGroups) {
+        return nil;
+    }
+    BOOL nativeSection = section == 0 && _nativeDatabaseRowCount > 0;
+    NSString *title = nativeSection ? @"原生数据库".jobsTr() : @"第三方数据库".jobsTr();
+    NSString *identifier = nativeSection ? @"jobs.root.database.native" : @"jobs.root.database.thirdParty";
+    return jobsMakeView(^(__kindof UIView * _Nullable view) {
+        view.byBgColor(JobsClearColor);
+        jobsMakeLabel(^(__kindof UILabel * _Nullable label) {
+            label
+                .byText(title)
+                .byTextCor(JobsLabelColor.colorWithAlphaComponentBy(.72))
+                .byFont(UIFontWeightMediumSize(13))
+                .byAdjustsFontSizeToFitWidth(YES)
+                .byAccessibilityIdentifier(identifier)
+                .addOn(view)
+                .byAdd(^(MASConstraintMaker *make) {
+                    make.leading.trailing.equalTo(view).inset(16);
+                    make.centerY.equalTo(view);
+                });
+            label.accessibilityTraits |= UIAccessibilityTraitHeader;
+        });
+    });
+}
+
+- (CGFloat)tableView:(UITableView *)tableView
+heightForFooterInSection:(NSInteger)section{
+    return CGFLOAT_MIN;
 }
 
 - (CGFloat)tableView:(UITableView *)tableView
@@ -1247,7 +1307,8 @@ heightForRowAtIndexPath:(NSIndexPath *)indexPath{
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle
                                       reuseIdentifier:JobsOCRootFoldInnerCellReuseIdentifier];
     }
-    if (indexPath.row < 0 || indexPath.row >= (NSInteger)self.items.count) {
+    NSUInteger itemIndex = [self itemIndexForInnerIndexPath:indexPath];
+    if (itemIndex == NSNotFound) {
         self.removeAnimatedTitleIconsFromCell(cell);
         cell.textLabel.byText(nil);
         cell.detailTextLabel
@@ -1258,7 +1319,7 @@ heightForRowAtIndexPath:(NSIndexPath *)indexPath{
         cell.byAccessoryType(UITableViewCellAccessoryNone);
         return cell;
     }
-    UIViewModel *viewModel = self.items[indexPath.row];
+    UIViewModel *viewModel = self.items[itemIndex];
     if (JobsOCCoverageGestureProbeEnabled()) {
         cell.accessibilityIdentifier = viewModel.cls
             ? [@"jobs.coverage.root.item." stringByAppendingString:NSStringFromClass(viewModel.cls)] : nil;
@@ -1288,16 +1349,18 @@ heightForRowAtIndexPath:(NSIndexPath *)indexPath{
     }
     cell.textLabel.byTextCor(JobsLabelColor);
     cell.detailTextLabel.byTextCor(JobsLabelColor.colorWithAlphaComponentBy(.72));
+    [self highlightMatchesInLabel:cell.textLabel attributedText:nil];
+    [self highlightMatchesInLabel:cell.detailTextLabel attributedText:cell.detailTextLabel.attributedText];
     cell.byTintColor(JobsSecondaryLabelColor);
     self.applyTextDisplayStrategyToLabel(cell.textLabel);
     self.applyTextDisplayStrategyToLabel(cell.detailTextLabel);
-    if (self.pinAccessoryIndex == indexPath.row) {
+    if (self.pinAccessoryIndex == itemIndex) {
         cell.byAccessoryType(UITableViewCellAccessoryNone);
-        cell.byAccessoryView(self.pinAccessoryButtonByIndex(indexPath.row));
+        cell.byAccessoryView(self.pinAccessoryButtonByIndex(itemIndex));
     }else{
         cell.byAccessoryType(UITableViewCellAccessoryDisclosureIndicator);
     }
-    BOOL isLastItem = indexPath.row == self.items.count - 1;
+    BOOL isLastItem = indexPath.row == [self tableView:tableView numberOfRowsInSection:indexPath.section] - 1;
     cell
         .bySelectionStyle(UITableViewCellSelectionStyleDefault)
         .bySelectedBackgroundView(jobsMakeView(^(__kindof UIView * _Nullable view) {
@@ -1335,8 +1398,10 @@ didEndDisplayingCell:(UITableViewCell *)cell
 didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
     [tableView deselectRowAtIndexPath:indexPath
                              animated:YES];
-    if (indexPath.row < 0 || indexPath.row >= (NSInteger)self.items.count) return;
-    if (self.selectBlock) self.selectBlock(indexPath.row);
+    NSUInteger itemIndex = [self itemIndexForInnerIndexPath:indexPath];
+    if (itemIndex != NSNotFound && self.selectBlock) {
+        self.selectBlock(itemIndex);
+    }
 }
 #pragma mark —— lazyLoad
 -(UIView *)cardView{
@@ -1348,8 +1413,8 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
                 .byAdd(^(MASConstraintMaker *make) {
                     make.top.equalTo(self.contentView).offset(JobsOCRootFoldTableCell.verticalInset());
                     make.bottom.equalTo(self.contentView).offset(-JobsOCRootFoldTableCell.verticalInset());
-                    make.left.equalTo(self.contentView).offset(10);
-                    make.right.equalTo(self.contentView).offset(-10);
+                    make.left.equalTo(self.contentView).offset(JobsOCSectionCardHorizontalInset);
+                    make.right.equalTo(self.contentView).offset(-JobsOCSectionCardHorizontalInset);
                 });
         });
     };return _cardView;
@@ -1361,7 +1426,7 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
             view.addOn(self.cardView)
                 .byAdd(^(MASConstraintMaker *make) {
                     make.top.left.right.equalTo(self.cardView);
-                    make.height.mas_equalTo(JobsOCRootFoldTableCell.headerHeight).priority(999);
+                    make.height.greaterThanOrEqualTo(@(JobsOCSectionMinimumHeaderHeight)).priority(999);
                 });
         });
     };return _headerView;
@@ -1373,46 +1438,90 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
             imageView.byContentMode(UIViewContentModeScaleAspectFit)
                 .addOn(self.headerView)
                 .byAdd(^(MASConstraintMaker *make) {
-                    make.right.equalTo(self.headerView).offset(-16);
+                    make.right.equalTo(self.headerView).offset(-JobsOCSectionHeaderHorizontalInset);
                     make.centerY.equalTo(self.headerView);
-                    make.size.mas_equalTo(CGSizeMake(16, 16));
+                    make.size.mas_equalTo(CGSizeMake(JobsOCSectionChevronWidth, JobsOCSectionChevronWidth));
                 });
         });
     };return _chevronView;
 }
 
+-(UILabel *)sectionNumberLabel{
+    if (!_sectionNumberLabel) {
+        _sectionNumberLabel = jobsMakeLabel(^(__kindof UILabel *label) {
+            label.byFont(UIFontWeightSemiboldSize(13))
+                .byTextAlignment(NSTextAlignmentCenter)
+                .byAdjustsFontSizeToFitWidth(YES)
+                .byMinimumScaleFactor(0.7)
+                .byAccessibilityElement(NO)
+                .addOn(self.headerView)
+                .byAdd(^(MASConstraintMaker *make) {
+                    make.left.equalTo(self.headerView).offset(JobsOCSectionHeaderHorizontalInset);
+                    make.centerY.equalTo(self.headerView);
+                    make.size.mas_equalTo(CGSizeMake(JobsOCSectionNumberDiameter, JobsOCSectionNumberDiameter));
+                });
+            label.layer.byBorderWidth(1).byCornerRadius(JobsOCSectionNumberDiameter / 2);
+        });
+    }
+    return _sectionNumberLabel;
+}
+
 -(UILabel *)titleLab{
     if (!_titleLab) {
         _titleLab = jobsMakeLabel(^(__kindof UILabel * _Nullable label) {
-            label.byFont(JobsOCRootFoldTableCell.titleFont)
+            label.byFont([JobsOCRootFoldTableCell scaledTitleFontForTraitCollection:self.traitCollection])
+                .byAdjustsFontForContentSizeCategory(YES)
                 .byNumberOfLines(0)
                 .byLineBreakMode(NSLineBreakByWordWrapping)
                 .byAdjustsFontSizeToFitWidth(NO)
                 .byMinimumScaleFactor(1)
                 .addOn(self.headerView)
                 .byAdd(^(MASConstraintMaker *make) {
-                    make.left.equalTo(self.headerView).offset(16);
-                    make.right.lessThanOrEqualTo(self.chevronView.mas_left).offset(-10);
+                    make.left.equalTo(self.sectionNumberLabel.mas_right).offset(JobsOCSectionNumberTitleSpacing);
+                    make.right.equalTo(self.itemCountLab.mas_left).offset(-JobsOCSectionCountSpacing);
                     make.top.equalTo(self.headerView).offset(JobsOCRootFoldTableCell.headerTitleTop());
                 });
         });
     };return _titleLab;
 }
 
+-(UILabel *)itemCountLab{
+    if (!_itemCountLab) {
+        _itemCountLab = jobsMakeLabel(^(__kindof UILabel *label) {
+            [label setContentCompressionResistancePriority:UILayoutPriorityRequired
+                                                    forAxis:UILayoutConstraintAxisHorizontal];
+            [label setContentHuggingPriority:UILayoutPriorityRequired
+                                     forAxis:UILayoutConstraintAxisHorizontal];
+            label.byFont([JobsOCRootFoldTableCell scaledTitleFontForTraitCollection:self.traitCollection])
+                .byAdjustsFontForContentSizeCategory(YES)
+                .byNumberOfLines(1)
+                .addOn(self.headerView)
+                .byAdd(^(MASConstraintMaker *make) {
+                    make.right.lessThanOrEqualTo(self.chevronView.mas_left).offset(-JobsOCSectionChevronSpacing);
+                    make.top.equalTo(self.headerView).offset(JobsOCRootFoldTableCell.headerTitleTop());
+                });
+        });
+    }
+    return _itemCountLab;
+}
+
 -(UILabel *)subTitleLab{
     if (!_subTitleLab) {
         _subTitleLab = jobsMakeLabel(^(__kindof UILabel * _Nullable label) {
-            label.byFont(JobsOCRootFoldTableCell.subTitleFont())
-                .byNumberOfLines(1)
-                .byLineBreakMode(NSLineBreakByTruncatingTail)
+            UIFont *font = [UIFontMetrics.defaultMetrics scaledFontForFont:JobsOCRootFoldTableCell.subTitleFont()
+                                              compatibleWithTraitCollection:self.traitCollection];
+            label.byFont(font)
+                .byAdjustsFontForContentSizeCategory(YES)
+                .byNumberOfLines(0)
+                .byLineBreakMode(NSLineBreakByWordWrapping)
                 .byAdjustsFontSizeToFitWidth(NO)
                 .byMinimumScaleFactor(1)
                 .addOn(self.headerView)
                 .byAdd(^(MASConstraintMaker *make) {
                     make.left.equalTo(self.titleLab);
-                    make.right.lessThanOrEqualTo(self.chevronView.mas_left).offset(-10);
+                    make.right.equalTo(self.chevronView.mas_left).offset(-10);
                     make.top.equalTo(self.titleLab.mas_bottom).offset(JobsOCRootFoldTableCell.headerTitleGap());
-                    make.height.mas_equalTo(JobsOCRootFoldTableCell.subTitleHeight());
+                    make.bottom.lessThanOrEqualTo(self.headerView).offset(-JobsOCRootFoldTableCell.headerTitleBottom()).priority(999);
                 });
         });
     };return _subTitleLab;
@@ -1449,6 +1558,7 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
                 .byRowHeight(JobsOCRootFoldTableCell.innerRowHeight())
                 .byEstimatedRowHeight(0)
                 .byEstimatedSectionHeaderHeight(0)
+                .bySectionHeaderTopPadding(0)
                 .byEstimatedSectionFooterHeight(0)
                 .bySeparatorInset(UIEdgeInsetsMake(0, 16, 0, 16))
                 .byScrollEnabled(NO)
@@ -1459,7 +1569,9 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
                     make.top.equalTo(self.detailClipView).offset(JobsOCRootFoldTableCell.innerTop());
                     make.left.right.equalTo(self.detailClipView);
                     self->_innerTableHeightConstraint = make.height.mas_equalTo(0).priority(999);
-                    make.bottom.lessThanOrEqualTo(self.detailClipView).offset(-JobsOCRootFoldTableCell.innerBottom()).priority(999);
+                    // 折叠时将详情容器压到零高，展开时为列表保留下边距。
+                    self->_innerTableBottomConstraint = make.bottom.equalTo(self.detailClipView)
+                        .offset(JobsOCRootFoldTableCell.innerTop()).priority(999);
                 });
             [tableView addGestureRecognizer:self.innerCellLongPressGesture];
         });

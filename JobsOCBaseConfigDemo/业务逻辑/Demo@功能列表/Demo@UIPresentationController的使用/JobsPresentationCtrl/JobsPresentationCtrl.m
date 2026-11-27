@@ -1,0 +1,628 @@
+//
+//  JobsPresentationCtrl.m
+//  JobsOCBaseConfigDemo
+//
+//  Created by Jobs on 2026年5月13日，星期三.
+//
+
+#import "JobsPresentationCtrl.h"
+#import "../../../Common/App工具类/测试支持/JobsOCCoverageGestureProbe/JobsOCCoverageGestureProbe.h"
+
+//! The corner radius applied to the view containing the presented view
+//! controller.
+#define CORNER_RADIUS   16.f
+
+@interface JobsPresentationCtrl ()
+
+/// UI
+Prop_strong()UIView *dimmingView;
+Prop_strong()UIView *presentationWrappingView;
+@property(nonatomic, strong) UIPanGestureRecognizer *panGestureRecognizer;
+@property(nonatomic, assign) CGRect panStartFrame;
+@property(nonatomic, assign) CGRect interactiveFrame;
+@property(nonatomic, assign) BOOL hasInteractiveFrame;
+
+-(void)jobs_handlePanGesture:(UIPanGestureRecognizer *)panGestureRecognizer;
+-(void)jobs_dismissFromBackdrop:(UITapGestureRecognizer *)gesture;
+-(jobsByPanGestureRecognizerBlock _Nonnull)jobsJobs_handlePanGesture;
+-(JobsRetFrameByCGFloatBlock _Nonnull)jobs_frameByTop;
+-(JobsRetCGFloatByVoidBlock _Nonnull)jobs_defaultPresentedMinY;
+-(JobsRetUIScrollViewByUIGestureRecognizerBlock _Nonnull)jobs_hitScrollViewByGesture;
+
+@end
+
+// JOBS_PROPERTY_DSL_SETTER_DECLARATION_AUTOGEN_BEGIN JobsPresentationCtrl
+@interface JobsPresentationCtrl (JobsPropertyDSLSetterAutogen_cf58baecee)
+-(void)setDimmingView:(UIView * _Nullable)data;
+-(void)setHasInteractiveFrame:(BOOL)data;
+-(void)setInteractiveFrame:(CGRect)data;
+-(void)setPanStartFrame:(CGRect)data;
+-(void)setPresentationWrappingView:(UIView * _Nullable)data;
+@end
+// JOBS_PROPERTY_DSL_SETTER_DECLARATION_AUTOGEN_END JobsPresentationCtrl
+
+@implementation JobsPresentationCtrl
+
+#pragma mark —— 覆写系统方法
+- (instancetype)initWithPresentedViewController:(UIViewController *)presentedViewController
+                       presentingViewController:(UIViewController *)presentingViewController{
+    if (self = [super initWithPresentedViewController:presentedViewController
+                             presentingViewController:presentingViewController]) {
+        // The presented view controller must have a modalPresentationStyle
+        // of UIModalPresentationCustom for a custom presentation controller
+        // to be used.
+        presentedViewController.modalPresentationStyle = UIModalPresentationCustom;
+    };return self;
+}
+
+- (UIView *)presentedView{
+    return (((JobsRetViewByVoidBlock (*)(__typeof__(self), SEL))JobsBlockInstanceMethodIMP(JobsPresentationCtrl.class, @selector(jobsPresentedView)))(self, @selector(jobsPresentedView)))();
+}
+
+- (JobsRetViewByVoidBlock _Nonnull)jobsPresentedView{
+    @jobs_weakify(self)
+    return ^UIView *{
+        @jobs_strongify(self)
+        if (!self) return nil;
+        // Return the wrapping view created in -presentationTransitionWillBegin.
+        return self.presentationWrappingView ?: [super presentedView];
+    };
+}
+/**
+ This is one of the first methods invoked on the presentation controller
+ at the start of a presentation.  By the time this method is called,
+ the containerView has been created and the view hierarchy set up for the
+ presentation.  However, the -presentedView has not yet been retrieved.
+ */
+- (void)presentationTransitionWillBegin{
+    (((jobsByVoidBlock (*)(__typeof__(self), SEL))JobsBlockInstanceMethodIMP(JobsPresentationCtrl.class, @selector(jobsPresentationTransitionWillBegin)))(self, @selector(jobsPresentationTransitionWillBegin)))();
+}
+
+- (jobsByVoidBlock _Nonnull)jobsPresentationTransitionWillBegin{
+    @jobs_weakify(self)
+    return ^{
+        @jobs_strongify(self)
+        if (!self) return;
+        // The default implementation of -presentedView returns
+        // self.presentedViewController.view.
+        UIView *presentedViewControllerView = [super presentedView];
+        // Wrap the presented view controller's view in an intermediate hierarchy
+        // that applies a shadow and rounded corners to the top-left and top-right
+        // edges.  The final effect is built using three intermediate views.
+        //
+        // presentationWrapperView              <- shadow
+        //   |- presentationRoundedCornerView   <- rounded corners (masksToBounds)
+        //        |- presentedViewControllerWrapperView
+        //             |- presentedViewControllerView (presentedViewController.view)
+        //
+        // SEE ALSO: The note in AAPLCustomPresentationSecondViewController.m.
+        {
+            UIView *presentationWrapperView = jobsMakeView(^(__kindof UIView * _Nullable view) {
+                view
+                    .byFrame(self.frameOfPresentedViewInContainerView)
+                    .byLayer(^(CALayer *layer) {
+                        layer
+                            .byShadowOpacity(0.44f)
+                            .byShadowRadius(13.f)
+                            .byShadowOffset(CGSizeMake(0, -6.f));
+                    });
+            });
+            self.byPresentationWrappingView(presentationWrapperView);
+            if (JobsOCCoverageGestureProbeEnabled()) {
+                presentationWrapperView.accessibilityIdentifier = @"jobs.coverage.presentation.wrapper";
+            }
+            self.panGestureRecognizer = [UIPanGestureRecognizer.alloc initWithTarget:self
+                                                                              action:@selector(jobs_handlePanGesture:)];
+            self.panGestureRecognizer.byDelegate(self);
+            [presentationWrapperView addGestureRecognizer:self.panGestureRecognizer];
+            // presentationRoundedCornerView is CORNER_RADIUS points taller than the
+            // height of the presented view controller's view.  This is because
+            // the cornerRadius is applied to all corners of the view.  Since the
+            // effect calls for only the top two corners to be rounded we size
+            // the view such that the bottom CORNER_RADIUS points lie below
+            // the bottom edge of the screen.
+            UIView *presentationRoundedCornerView = jobsMakeView(^(__kindof UIView * _Nullable view) {
+                view
+                    .byFrame(UIEdgeInsetsInsetRect(presentationWrapperView.bounds, UIEdgeInsetsMake(0, 0, -CORNER_RADIUS, 0)))
+                    .byAutoresizingMask(UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight)
+                    .byLayer(^(CALayer *layer) {
+                        layer
+                            .byCornerRadius(CORNER_RADIUS)
+                            .byMasksToBounds(YES);
+                    });
+            });
+            // To undo the extra height added to presentationRoundedCornerView,
+            // presentedViewControllerWrapperView is inset by CORNER_RADIUS points.
+            // This also matches the size of presentedViewControllerWrapperView's
+            // bounds to the size of -frameOfPresentedViewInContainerView.
+            UIView *presentedViewControllerWrapperView = jobsMakeView(^(__kindof UIView * _Nullable view) {
+                view
+                    .byFrame(UIEdgeInsetsInsetRect(presentationRoundedCornerView.bounds, UIEdgeInsetsMake(0, 0, CORNER_RADIUS, 0)))
+                    .byAutoresizingMask(UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight);
+            });
+            // Add presentedViewControllerView -> presentedViewControllerWrapperView.
+            presentedViewControllerView
+                .byAutoresizingMask(UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight)
+                .byFrame(presentedViewControllerWrapperView.bounds)
+                .addOn(presentedViewControllerWrapperView);
+            // Add presentedViewControllerWrapperView -> presentationRoundedCornerView.
+            presentedViewControllerWrapperView.addOn(presentationRoundedCornerView);
+            // Add presentationRoundedCornerView -> presentationWrapperView.
+            presentationRoundedCornerView.addOn(presentationWrapperView);
+        }
+        // Add a dimming view behind presentationWrapperView.  self.presentedView
+        // is added later (by the animator) so any views added here will be
+        // appear behind the -presentedView.
+        {
+            UIView *dimmingView = jobsMakeView(^(__kindof UIView * _Nullable view) {
+                view
+                    .byFrame(self.containerView.bounds)
+                    .byBgColor(JobsBlackColor)
+                    .byOpaque(NO)
+                    .byAutoresizingMask(UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight);
+            });
+            UITapGestureRecognizer *backdropTap = [UITapGestureRecognizer.alloc initWithTarget:self
+                                                                                    action:@selector(jobs_dismissFromBackdrop:)];
+            [dimmingView addGestureRecognizer:backdropTap];
+            self.byDimmingView(dimmingView);
+            dimmingView.addOn(self.containerView);
+            // Get the transition coordinator for the presentation so we can
+            // fade in the dimmingView alongside the presentation animation.
+            id<UIViewControllerTransitionCoordinator> transitionCoordinator = self.presentedViewController.transitionCoordinator ?: self.presentingViewController.transitionCoordinator;
+            dimmingView.byAlpha(0.0);
+            BOOL animating = [transitionCoordinator animateAlongsideTransition:^(id<UIViewControllerTransitionCoordinatorContext> context) {
+                dimmingView.byAlpha(0.5);
+            } completion:NULL];
+            if (!animating) dimmingView.byAlpha(0.5);
+        }
+    };
+}
+
+- (void)presentationTransitionDidEnd:(BOOL)completed{
+    ((((jobsByBOOLBlock (*)(__typeof__(self), SEL))JobsBlockInstanceMethodIMP(JobsPresentationCtrl.class, @selector(presentationTransitionDidEnd)))(self, @selector(presentationTransitionDidEnd))))(completed);
+}
+-(jobsByBOOLBlock _Nonnull)presentationTransitionDidEnd{
+    @jobs_weakify(self)
+    return ^(BOOL completed){
+        @jobs_strongify(self)
+        if (!self) return;
+        // The value of the 'completed' argument is the same value passed to the
+        // -completeTransition: method by the animator.  It may
+        // be NO in the case of a cancelled interactive transition.
+        if (completed == NO){
+            // The system removes the presented view controller's view from its
+            // superview and disposes of the containerView.  This implicitly
+            // removes the views created in -presentationTransitionWillBegin: from
+            // the view hierarchy.  However, we still need to relinquish our strong
+            // references to those view.
+            self.byPresentationWrappingView(nil);
+            self.byDimmingView(nil);
+        }
+    };
+}
+
+- (void)dismissalTransitionWillBegin{
+    (((jobsByVoidBlock (*)(__typeof__(self), SEL))JobsBlockInstanceMethodIMP(JobsPresentationCtrl.class, @selector(jobsDismissalTransitionWillBegin)))(self, @selector(jobsDismissalTransitionWillBegin)))();
+}
+
+- (jobsByVoidBlock _Nonnull)jobsDismissalTransitionWillBegin{
+    @jobs_weakify(self)
+    return ^{
+        @jobs_strongify(self)
+        if (!self) return;
+        // Get the transition coordinator for the dismissal so we can
+        // fade out the dimmingView alongside the dismissal animation.
+        UIView *dimmingView = self.dimmingView;
+        if (!dimmingView) return;
+        id<UIViewControllerTransitionCoordinator> transitionCoordinator = self.presentedViewController.transitionCoordinator ?: self.presentingViewController.transitionCoordinator;
+        BOOL animating = [transitionCoordinator animateAlongsideTransition:^(id<UIViewControllerTransitionCoordinatorContext> context) {
+            dimmingView.byAlpha(0.0);
+        } completion:^(id<UIViewControllerTransitionCoordinatorContext> context) {
+            if (context.isCancelled) dimmingView.byAlpha(0.5);
+        }];
+        if (!animating) dimmingView.byAlpha(0.0);
+    };
+}
+
+- (void)dismissalTransitionDidEnd:(BOOL)completed{
+    ((((jobsByBOOLBlock (*)(__typeof__(self), SEL))JobsBlockInstanceMethodIMP(JobsPresentationCtrl.class, @selector(dismissalTransitionDidEnd)))(self, @selector(dismissalTransitionDidEnd))))(completed);
+}
+-(jobsByBOOLBlock _Nonnull)dismissalTransitionDidEnd{
+    @jobs_weakify(self)
+    return ^(BOOL completed){
+        @jobs_strongify(self)
+        if (!self) return;
+        // The value of the 'completed' argument is the same value passed to the
+        // -completeTransition: method by the animator.  It may
+        // be NO in the case of a cancelled interactive transition.
+        if (completed == YES){
+            // The system removes the presented view controller's view from its
+            // superview and disposes of the containerView.  This implicitly
+            // removes the views created in -presentationTransitionWillBegin: from
+            // the view hierarchy.  However, we still need to relinquish our strong
+            // references to those view.
+            self.byPresentationWrappingView(nil);
+            self.byDimmingView(nil);
+        }
+    };
+}
+
+#pragma mark —— Layout
+/**
+ 
+ This method is invoked whenever the presentedViewController's
+ preferredContentSize property changes.  It is also invoked just before the
+ presentation transition begins (prior to -presentationTransitionWillBegin).
+ */
+-(void)preferredContentSizeDidChangeForChildContentContainer:(id<UIContentContainer>)container{
+    ((((jobsByIDUIContentContainerBlock (*)(__typeof__(self), SEL))JobsBlockInstanceMethodIMP(JobsPresentationCtrl.class, @selector(preferredContentSizeDidChangeForChildContentContainer)))(self, @selector(preferredContentSizeDidChangeForChildContentContainer))))(container);
+}
+-(jobsByIDUIContentContainerBlock _Nonnull)preferredContentSizeDidChangeForChildContentContainer{
+    @jobs_weakify(self)
+    return ^(id<UIContentContainer> container){
+        @jobs_strongify(self)
+        if (!self) return;
+        [super preferredContentSizeDidChangeForChildContentContainer:container];
+        if (container == self.presentedViewController)
+            [self.containerView setNeedsLayout];
+    };
+}
+/**
+ 
+ When the presentation controller receives a
+ -viewWillTransitionToSize:withTransitionCoordinator: message it calls this
+ method to retrieve the new size for the presentedViewController's view.
+ The presentation controller then sends a
+ -viewWillTransitionToSize:withTransitionCoordinator: message to the
+ presentedViewController with this size as the first argument.
+
+ Note that it is up to the presentation controller to adjust the frame
+ of the presented view controller's view to match this promised size.
+ We do this in -containerViewWillLayoutSubviews.
+ */
+-(CGSize)sizeForChildContentContainer:(id<UIContentContainer>)container
+              withParentContainerSize:(CGSize)parentSize{
+    if (container == self.presentedViewController)
+        return ((UIViewController*)container).preferredContentSize;
+    else return [super sizeForChildContentContainer:container withParentContainerSize:parentSize];
+}
+
+- (CGRect)frameOfPresentedViewInContainerView{
+    JobsRetFrameByVoidBlock action = ((JobsRetFrameByVoidBlock (*)(__typeof__(self), SEL))JobsBlockInstanceMethodIMP(JobsPresentationCtrl.class, @selector(jobsFrameOfPresentedViewInContainerView)))(self, @selector(jobsFrameOfPresentedViewInContainerView));
+    return action ? action() : (CGRect){0};
+}
+
+-(JobsRetFrameByVoidBlock _Nonnull)jobsFrameOfPresentedViewInContainerView{
+    @jobs_weakify(self)
+    return ^CGRect{
+        @jobs_strongify(self)
+        if (!self) return (CGRect){0};
+        CGRect containerViewBounds = self.containerView.bounds;
+        if (self.hasInteractiveFrame) return self.interactiveFrame;
+        CGSize presentedViewContentSize = [self sizeForChildContentContainer:self.presentedViewController
+                                                     withParentContainerSize:containerViewBounds.size];
+        // The presented view extends presentedViewContentSize.height points from
+        // the bottom edge of the screen.
+        CGRect presentedViewControllerFrame = containerViewBounds;
+        presentedViewControllerFrame.size.height = presentedViewContentSize.height;
+        presentedViewControllerFrame.origin.y = CGRectGetMaxY(containerViewBounds) - presentedViewContentSize.height;
+        return presentedViewControllerFrame;
+    };
+}
+/**
+ 
+ This method is similar to the -viewWillLayoutSubviews method in
+ UIViewController.  It allows the presentation controller to alter the
+ layout of any custom views it manages.
+ */
+- (void)containerViewWillLayoutSubviews{
+    (((jobsByVoidBlock (*)(__typeof__(self), SEL))JobsBlockInstanceMethodIMP(JobsPresentationCtrl.class, @selector(jobsContainerViewWillLayoutSubviews)))(self, @selector(jobsContainerViewWillLayoutSubviews)))();
+}
+
+- (jobsByVoidBlock _Nonnull)jobsContainerViewWillLayoutSubviews{
+    @jobs_weakify(self)
+    return ^{
+        @jobs_strongify(self)
+        if (!self) return;
+        [super containerViewWillLayoutSubviews];
+        UIView *dimmingView = self.dimmingView;
+        UIView *wrapper = self.presentationWrappingView;
+        if (dimmingView) dimmingView.byFrame(self.containerView.bounds);
+        if (wrapper) wrapper.byFrame(self.frameOfPresentedViewInContainerView);
+    };
+}
+#pragma mark —— Gesture
+-(void)jobs_dismissFromBackdrop:(UITapGestureRecognizer *)gesture{
+    UIViewController *controller = self.presentedViewController;
+    if (gesture.state == UIGestureRecognizerStateRecognized &&
+        controller.presentingViewController && !controller.isBeingDismissed && !controller.isBeingPresented) {
+        [controller dismissViewControllerAnimated:YES completion:nil];
+    }
+}
+
+-(void)jobs_handlePanGesture:(UIPanGestureRecognizer *)panGestureRecognizer{
+    jobsByPanGestureRecognizerBlock action = ((jobsByPanGestureRecognizerBlock (*)(__typeof__(self), SEL))JobsBlockInstanceMethodIMP(JobsPresentationCtrl.class, @selector(jobsJobs_handlePanGesture)))(self, @selector(jobsJobs_handlePanGesture));
+    if (action) action(panGestureRecognizer);
+}
+
+-(jobsByPanGestureRecognizerBlock _Nonnull)jobsJobs_handlePanGesture{
+    @jobs_weakify(self)
+    return ^(UIPanGestureRecognizer * panGestureRecognizer){
+        @jobs_strongify(self)
+        if (!self) return;
+        if (!self.presentationWrappingView || !self.containerView) return;
+        switch (panGestureRecognizer.state) {
+            /// 处理 UIGestureRecognizerStateBegan 分支
+            case UIGestureRecognizerStateBegan:
+                self.byPanStartFrame(self.presentationWrappingView.frame);
+                self.byInteractiveFrame(self.panStartFrame);
+                self.byHasInteractiveFrame(YES);
+                break;
+            /// 处理 UIGestureRecognizerStateChanged 分支
+            case UIGestureRecognizerStateChanged: {
+                CGFloat top = self.panStartFrame.origin.y + [panGestureRecognizer translationInView:self.containerView].y;
+                self.byInteractiveFrame(self.jobs_frameByTop(top));
+                self.presentationWrappingView.byFrame(self.interactiveFrame);
+            } break;
+            /// 处理 UIGestureRecognizerStateEnded 分支
+            case UIGestureRecognizerStateEnded:
+            /// 处理 UIGestureRecognizerStateCancelled 分支
+            case UIGestureRecognizerStateCancelled:
+            /// 处理 UIGestureRecognizerStateFailed 分支
+            case UIGestureRecognizerStateFailed: {
+                CGFloat velocityY = [panGestureRecognizer velocityInView:self.containerView].y;
+                if (CGRectGetMinY(self.presentationWrappingView.frame) > self.jobs_defaultPresentedMinY()) {
+                    [self.presentingViewController dismissViewControllerAnimated:YES
+                                                                      completion:NULL];
+                    if (JobsOCCoverageGestureProbeEnabled() && panGestureRecognizer.state == UIGestureRecognizerStateEnded) {
+                        self.presentingViewController.view.accessibilityValue = @"presentationPan:ended:dismissalRequested";
+                    }
+                }else{
+                    self.byInteractiveFrame(self.presentationWrappingView.frame);
+                    UIView.jobsAnimateWithSpring(0.28,
+                        0,
+                        0.88,
+                        fabs(velocityY) / 1000.f,
+                        UIViewAnimationOptionCurveEaseOut,
+                        ^{
+                        self.presentationWrappingView.byFrame(self.interactiveFrame);
+                    },
+                        NULL);
+                }
+            } break;
+            /// 未匹配已知分支时执行兜底处理
+            default:
+                break;
+        }
+    };
+}
+
+-(JobsRetFrameByCGFloatBlock _Nonnull)jobs_frameByTop{
+    @jobs_weakify(self)
+    return ^CGRect(CGFloat top){
+        @jobs_strongify(self)
+        if (!self) return (CGRect){0};
+        CGRect containerViewBounds = self.containerView.bounds;
+        CGFloat clampedTop = MIN(MAX(0, top), CGRectGetHeight(containerViewBounds));
+        CGRect frame = containerViewBounds;
+        frame.origin.y = clampedTop;
+        frame.size.height = CGRectGetHeight(containerViewBounds) - clampedTop;
+        return frame;
+    };
+}
+
+-(JobsRetCGFloatByVoidBlock _Nonnull)jobs_defaultPresentedMinY{
+    @jobs_weakify(self)
+    return ^CGFloat{
+        @jobs_strongify(self)
+        if (!self) return (CGFloat){0};
+        CGRect containerViewBounds = self.containerView.bounds;
+        CGSize presentedViewContentSize = [self sizeForChildContentContainer:self.presentedViewController
+                                                     withParentContainerSize:containerViewBounds.size];
+        return CGRectGetMaxY(containerViewBounds) - presentedViewContentSize.height;
+    };
+}
+
+-(JobsRetUIScrollViewByUIGestureRecognizerBlock _Nonnull)jobs_hitScrollViewByGesture{
+    @jobs_weakify(self)
+    return ^UIScrollView *(UIGestureRecognizer * gestureRecognizer){
+        @jobs_strongify(self)
+        if (!self) return nil;
+        CGPoint point = [gestureRecognizer locationInView:self.presentationWrappingView];
+        UIView *hitView = [self.presentationWrappingView hitTest:point
+                                                       withEvent:nil];
+        while (hitView) {
+            if ([hitView isKindOfClass:UIScrollView.class]) return (UIScrollView *)hitView;
+            hitView = hitView.superview;
+        };return nil;
+    };
+}
+
+-(BOOL)gestureRecognizerShouldBegin:(UIGestureRecognizer *)gestureRecognizer{
+    JobsRetBOOLByUIGestureRecognizerBlock action = ((JobsRetBOOLByUIGestureRecognizerBlock (*)(__typeof__(self), SEL))JobsBlockInstanceMethodIMP(JobsPresentationCtrl.class, @selector(jobsGestureRecognizerShouldBegin)))(self, @selector(jobsGestureRecognizerShouldBegin));
+    return action ? action(gestureRecognizer) : NO;
+}
+
+-(JobsRetBOOLByUIGestureRecognizerBlock _Nonnull)jobsGestureRecognizerShouldBegin{
+    @jobs_weakify(self)
+    return ^BOOL(UIGestureRecognizer * gestureRecognizer){
+        @jobs_strongify(self)
+        if (!self) return NO;
+        if (gestureRecognizer != self.panGestureRecognizer) return YES;
+        UIPanGestureRecognizer *panGestureRecognizer = (UIPanGestureRecognizer *)gestureRecognizer;
+        CGPoint velocity = [panGestureRecognizer velocityInView:self.containerView];
+        if (fabs(velocity.y) <= fabs(velocity.x)) return NO;
+        UIScrollView *scrollView = self.jobs_hitScrollViewByGesture(gestureRecognizer);
+        CGFloat scrollTop = -scrollView.contentInset.top;
+        if (velocity.y > 0 && scrollView && scrollView.contentOffset.y > scrollTop + 0.5) return NO;
+        if (velocity.y < 0 && CGRectGetMinY(self.presentationWrappingView.frame) <= 0) return NO;
+        return YES;
+    };
+}
+#pragma mark —— UIViewControllerAnimatedTransitioning
+-(NSTimeInterval)transitionDuration:(id<UIViewControllerContextTransitioning>)transitionContext{
+    JobsRetNSTimeIntervalByIDUIViewControllerContextTransitioningBlock action = ((JobsRetNSTimeIntervalByIDUIViewControllerContextTransitioningBlock (*)(__typeof__(self), SEL))JobsBlockInstanceMethodIMP(JobsPresentationCtrl.class, @selector(jobsTransitionDuration)))(self, @selector(jobsTransitionDuration));
+    return action ? action(transitionContext) : (NSTimeInterval){0};
+}
+
+-(JobsRetNSTimeIntervalByIDUIViewControllerContextTransitioningBlock _Nonnull)jobsTransitionDuration{
+    @jobs_weakify(self)
+    return ^NSTimeInterval(id<UIViewControllerContextTransitioning> transitionContext){
+        @jobs_strongify(self)
+        if (!self) return (NSTimeInterval){0};
+        return [transitionContext isAnimated] ? 0.35 : 0;
+    };
+}
+/**
+ 
+ The presentation animation is tightly integrated with the overall
+ presentation so it makes the most sense to implement
+ <UIViewControllerAnimatedTransitioning> in the presentation controller
+ rather than in a separate object.
+ */
+-(void)animateTransition:(id<UIViewControllerContextTransitioning>)transitionContext{
+    ((((jobsByIDUIViewControllerContextTransitioningBlock (*)(__typeof__(self), SEL))JobsBlockInstanceMethodIMP(JobsPresentationCtrl.class, @selector(animateTransition)))(self, @selector(animateTransition))))(transitionContext);
+}
+-(jobsByIDUIViewControllerContextTransitioningBlock _Nonnull)animateTransition{
+    @jobs_weakify(self)
+    return ^(id<UIViewControllerContextTransitioning> transitionContext){
+        @jobs_strongify(self)
+        if (!self) return;
+        UIViewController *toViewController = [transitionContext viewControllerForKey:UITransitionContextToViewControllerKey];
+        UIView *containerView = transitionContext.containerView;
+        BOOL isPresenting = toViewController == self.presentedViewController;
+        UIView *animatedView = [transitionContext viewForKey:isPresenting ? UITransitionContextToViewKey : UITransitionContextFromViewKey] ?: self.presentationWrappingView;
+        if (!animatedView || !containerView) {
+            [transitionContext completeTransition:!transitionContext.transitionWasCancelled];
+            return;
+        }
+        CGRect finalFrame;
+        if (isPresenting) {
+            finalFrame = [transitionContext finalFrameForViewController:toViewController];
+            animatedView.byFrame(CGRectOffset(finalFrame, 0, CGRectGetMaxY(containerView.bounds) - CGRectGetMinY(finalFrame)));
+            [containerView addSubview:animatedView];
+        }else{
+            // UIKit may omit the retained presenter's view during dismissal.
+            UIView *returningView = [transitionContext viewForKey:UITransitionContextToViewKey];
+            if (returningView && !returningView.superview) {
+                [containerView insertSubview:returningView atIndex:0];
+            }
+            finalFrame = CGRectOffset(animatedView.frame, 0, CGRectGetMaxY(containerView.bounds) - CGRectGetMinY(animatedView.frame));
+        }
+        NSTimeInterval transitionDuration = [self transitionDuration:transitionContext];
+        UIView.jobsAnimateWithSpring(transitionDuration,
+            0,
+            0.88,
+            0.8,
+            UIViewAnimationOptionCurveEaseOut,
+            ^{
+            animatedView.byFrame(finalFrame);
+        },
+            ^(BOOL finished) {
+            // When we complete, tell the transition context
+            // passing along the BOOL that indicates whether the transition
+            // finished or not.
+            BOOL wasCancelled = [transitionContext transitionWasCancelled];
+            [transitionContext completeTransition:!wasCancelled];
+        });
+    };
+}
+#pragma mark —— UIViewControllerTransitioningDelegate
+/**
+ 
+ If the modalPresentationStyle of the presented view controller is
+ UIModalPresentationCustom, the system calls this method on the presented
+ view controller's transitioningDelegate to retrieve the presentation
+ controller that will manage the presentation.  If your implementation
+ returns nil, an instance of UIPresentationController is used.
+ */
+-(UIPresentationController*)presentationControllerForPresentedViewController:(UIViewController *)presented
+                                                    presentingViewController:(UIViewController *)presenting
+                                                        sourceViewController:(UIViewController *)source{
+    NSAssert(self.presentedViewController == presented, @"You didn't initialize %@ with the correct presentedViewController.  Expected %@, got %@.",
+             self, presented, self.presentedViewController);
+    return self;
+}
+/**
+ 
+ The system calls this method on the presented view controller's
+ transitioningDelegate to retrieve the animator object used for animating
+ the presentation of the incoming view controller.  Your implementation is
+ expected to return an object that conforms to the
+ UIViewControllerAnimatedTransitioning protocol, or nil if the default
+ presentation animation should be used.
+ */
+-(id<UIViewControllerAnimatedTransitioning>)animationControllerForPresentedController:(UIViewController *)presented
+                                                                 presentingController:(UIViewController *)presenting
+                                                                     sourceController:(UIViewController *)source{
+    return self;
+}
+/**
+ 
+ The system calls this method on the presented view controller's
+ transitioningDelegate to retrieve the animator object used for animating
+ the dismissal of the presented view controller.  Your implementation is
+ expected to return an object that conforms to the
+ UIViewControllerAnimatedTransitioning protocol, or nil if the default
+ dismissal animation should be used.
+ */
+-(id<UIViewControllerAnimatedTransitioning>)animationControllerForDismissedController:(UIViewController *)dismissed{
+    return ((((JobsRetIDUIViewControllerAnimatedTransitioningByUIViewControllerBlock (*)(__typeof__(self), SEL))JobsBlockInstanceMethodIMP(JobsPresentationCtrl.class, @selector(animationControllerForDismissedController)))(self, @selector(animationControllerForDismissedController))))(dismissed);
+}
+-(JobsRetIDUIViewControllerAnimatedTransitioningByUIViewControllerBlock _Nonnull)animationControllerForDismissedController{
+    @jobs_weakify(self)
+    return ^id<UIViewControllerAnimatedTransitioning>(UIViewController * dismissed){
+        @jobs_strongify(self)
+        if (!self) return nil;
+        return self;
+    };
+}
+
+// JOBS_PROPERTY_DSL_IMPLEMENTATION_AUTOGEN_BEGIN JobsPresentationCtrl
+-(JobsRetJobsPresentationCtrlByBOOLBlock _Nonnull)byHasInteractiveFrame{
+    @jobs_weakify(self)
+    return ^__kindof JobsPresentationCtrl * _Nullable(BOOL data){
+        @jobs_strongify(self)
+        [self setHasInteractiveFrame:data];
+        return self;
+    };
+}
+
+-(JobsRetJobsPresentationCtrlByCGRectBlock _Nonnull)byInteractiveFrame{
+    @jobs_weakify(self)
+    return ^__kindof JobsPresentationCtrl * _Nullable(CGRect data){
+        @jobs_strongify(self)
+        [self setInteractiveFrame:data];
+        return self;
+    };
+}
+
+-(JobsRetJobsPresentationCtrlByCGRectBlock _Nonnull)byPanStartFrame{
+    @jobs_weakify(self)
+    return ^__kindof JobsPresentationCtrl * _Nullable(CGRect data){
+        @jobs_strongify(self)
+        [self setPanStartFrame:data];
+        return self;
+    };
+}
+
+-(JobsRetJobsPresentationCtrlByUIViewBlock _Nonnull)byDimmingView{
+    @jobs_weakify(self)
+    return ^__kindof JobsPresentationCtrl * _Nullable(UIView * _Nullable data){
+        @jobs_strongify(self)
+        [self setDimmingView:data];
+        return self;
+    };
+}
+
+-(JobsRetJobsPresentationCtrlByUIViewBlock _Nonnull)byPresentationWrappingView{
+    @jobs_weakify(self)
+    return ^__kindof JobsPresentationCtrl * _Nullable(UIView * _Nullable data){
+        @jobs_strongify(self)
+        [self setPresentationWrappingView:data];
+        return self;
+    };
+}
+// JOBS_PROPERTY_DSL_IMPLEMENTATION_AUTOGEN_END JobsPresentationCtrl
+
+@end

@@ -3,5 +3,6 @@ digraph PodspecDependencies {
   node [shape=box, fontname="Helvetica"];
   "BRPickerView";
   "DeviceKitByObjc";
+  "JobsRustOCR";
   "Texture";
 }

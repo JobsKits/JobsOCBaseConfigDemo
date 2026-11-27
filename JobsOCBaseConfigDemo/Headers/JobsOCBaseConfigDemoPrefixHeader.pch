@@ -8,7 +8,7 @@
 #ifndef JobsOCBaseConfigPrefixHeader_pch
 #define JobsOCBaseConfigPrefixHeader_pch
 
-#ifdef __OBJC__
+#if defined(__OBJC__) && !defined(__cplusplus)
 #pragma mark —— 系统SDK
 #import <pthread.h>                               ///
 #import <os/lock.h>                               ///
@@ -81,6 +81,6 @@
 #pragma mark —— 网络请求
 #import "JobsNetworkingHeader.h"
 
-#endif /* __OBJC__ */
+#endif /* Objective-C */
 
 #endif /* JobsOCBaseConfigPrefixHeader_pch */

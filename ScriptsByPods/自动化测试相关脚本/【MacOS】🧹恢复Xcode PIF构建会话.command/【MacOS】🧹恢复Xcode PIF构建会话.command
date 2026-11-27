@@ -225,7 +225,14 @@ JOBS_STYLE_APPLIED
     if ! (umask 077; {
         printf '#!/bin/sh\n'
         printf '[ -t 0 ] && [ "$(tty)" = '\''%s'\'' ] || { printf '\''请在原终端运行恢复入口。\\n'\'' >&2; exit 1; }\n' "$jobs_style_tty"
-        printf 'printf '\''本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：'\'' >&2\n'
+
+        /bin/cat <<'JOBS_RESTORE_PROMPT'
+if [ -t 2 ] && [ -z "${NO_COLOR+x}" ] && [ -n "${TERM:-}" ] && [ "$TERM" != dumb ] && [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] && ! /usr/bin/env | LC_ALL=C /usr/bin/grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
+  printf '\033[1;31m%s\033[0m' '本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：' >&2
+else
+  printf '%s' '本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：' >&2
+fi
+JOBS_RESTORE_PROMPT
         printf 'IFS= read -r jobs_restore_choice\n[ "$jobs_restore_choice" = YES ] || exit 1\n'
         printf 'printf '\''%%s\\033[0m'\'' '\''%s'\'' > /dev/tty\n' "$jobs_style_saved"
     } > "$jobs_style_recovery"); then
@@ -332,6 +339,54 @@ jobs_terminal_style_bootstrap() {
 jobs_terminal_style_bootstrap "$0" "$@"
 # <<< Jobs terminal style protection v1 <<<
 
+# JOBS_INPUT_CHOICE_STYLE_BEGIN
+# 判断当前终端是否允许 ANSI 提示；所有交互仍从原输入通道读取。
+jobs_prompt_color_ready() {
+  [ -z "${NO_COLOR+x}" ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] &&
+    [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] &&
+    ! /usr/bin/env | LC_ALL=C /usr/bin/grep -qiE '^(SOURCETREE|SOURCE_TREE)'
+}
+# 为显式提示保留原换行，在每行末尾立即复位。
+jobs_prompt_filter() {
+  local jobs_prompt_mode="$1"
+  { /bin/cat; printf '\001'; } | /usr/bin/awk -v mode="$jobs_prompt_mode" '
+    BEGIN { esc = sprintf("%c", 27); first = 1 }
+    function render(line) {
+      if (mode == "original") return line
+      gsub(esc "\\[[0-9;]*m", "", line)
+      if (mode == "red" && line != "") return esc "[1;31m" line esc "[0m"
+      return line
+    }
+    {
+      if (!first) printf "%s\n", render(pending)
+      pending = $0
+      first = 0
+    }
+    END {
+      if (!first) {
+        sub(sprintf("%c", 1) "$", "", pending)
+        printf "%s", render(pending)
+      }
+    }
+  '
+}
+# 仅包装显式询问，不把普通日志或自述送入提示着色。
+jobs_prompt_output() {
+  if [ -t 0 ] && jobs_prompt_color_ready; then
+    if [ -t 1 ]; then
+      "$@" | jobs_prompt_filter red
+      return $?
+    fi
+    if [ "${JOBS_XCODE_POD_PROMPT_TTY:-0}" = 1 ] && [ -p /dev/fd/1 ]; then
+      if { "$@" | jobs_prompt_filter red >/dev/tty; } 2>/dev/null; then
+        return
+      fi
+    fi
+  fi
+  "$@" | jobs_prompt_filter plain
+}
+# JOBS_INPUT_CHOICE_STYLE_END
+
 # 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
 jobs_intro_style() {
   local intro_color=0
@@ -423,7 +478,7 @@ show_script_intro_and_wait() {
     exit 0
   fi
   print -r -- "即将仅向当前用户的空闲 Xcode 构建服务发送 TERM。" | jobs_intro_style body
-  print -n -r -- "输入 YES 继续："
+  jobs_prompt_output print -n -r -- "输入全大写 YES（区分大小写）继续："
   local answer=""
   if ! read -r answer || [[ "${answer}" != "YES" ]]; then
     print -r -- "已取消，未修改任何进程。" | jobs_intro_style body

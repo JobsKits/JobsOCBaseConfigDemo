@@ -53,9 +53,11 @@ Prop_strong()UIColor *foregroundColorAttributeNameCor;
 Prop_strong()UIFont *fontAttributeName;
 
 -(JobsRetVCByIDBlock _Nonnull)goBack;
-/// Demo 子页面右侧只保留主题入口；其它业务动作合并到同入口下拉列表。
+/// 独立设置页可以覆盖此属性以隐藏右侧快捷菜单，同时沿用导航栏主题。
+Prop_assign(readonly)BOOL jobs_hidesDemoNavigationMenu;
+/// Demo 子页面右侧的快捷菜单可合并主题及其它业务动作。
 -(jobsByVoidBlock _Nonnull)jobs_ensureDemoThemeButton;
-/// 设置页与 Demo 导航共用白天、黑夜、跟随系统选择。
+/// 显示 Demo 导航的主题选择菜单。
 -(instancetype)jobs_presentThemeSelection;
 
 @end

@@ -13,6 +13,7 @@
 		301425FAEC55EBF382888071 /* libJobsRustOCRLegacy.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E7EAF89EDEEF9CDF1911D733 /* libJobsRustOCRLegacy.a */; };
 		40655CFB249A07D713871F51 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F842EFB9BA9E5E25D462D1CD /* CoreGraphics.framework */; };
 		78C0CB48F68B0D16FDB922A2 /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F781AD6F53D7CC7C808ADC26 /* ImageIO.framework */; };
+		7D5B253EBFB770539B858259 /* Pods_JobsOCBaseConfigDemoTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7C93E643D7BC52EBE06D972D /* Pods_JobsOCBaseConfigDemoTests.framework */; };
 		8A41B52D164FA190EEBBD662 /* Pods_JobsOCBaseConfigDemo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9BC55DE57AB3F4D7765115D7 /* Pods_JobsOCBaseConfigDemo.framework */; };
 		C55C79812E16749000B56985 /* JobsOCBaseConfigDemoTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C55C79802E16749000B56985 /* JobsOCBaseConfigDemoTests.m */; };
 		C55C798B2E16749000B56985 /* JobsOCBaseConfigDemoUITests.m in Sources */ = {isa = PBXBuildFile; fileRef = C55C798A2E16749000B56985 /* JobsOCBaseConfigDemoUITests.m */; };
@@ -45,114 +46,30 @@
 			remoteGlobalIDString = C55C795C2E16748E00B56985;
 			remoteInfo = JobsOCBaseConfigDemo;
 		};
-		C5C5078330A881C600ADF875 /* PBXContainerItemProxy */ = {
+		C59F278730AF210A0021DF83 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = C5C5FC0A30A87EF700ADF875 /* JobsCrashCrawler.xcodeproj */;
+			containerPortal = C59F046C30AF20E00021DF83 /* JobsCrashCrawler.xcodeproj */;
 			proxyType = 2;
 			remoteGlobalIDString = 100000000000000000000003;
 			remoteInfo = JobsCrashCrawler;
 		};
-		C5C5078630A881C600ADF875 /* PBXContainerItemProxy */ = {
+		C59F278A30AF210A0021DF83 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = C5C5FC3030A87EF700ADF875 /* JobsCrashCrawler.xcodeproj */;
+			containerPortal = C59F049230AF20E00021DF83 /* JobsCrashCrawler.xcodeproj */;
 			proxyType = 2;
 			remoteGlobalIDString = 100000000000000000000003;
 			remoteInfo = JobsCrashCrawler;
 		};
-		C5C51B9130A879A400ADF875 /* PBXContainerItemProxy */ = {
+		C59FAE3230AF201C0021DF83 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = C5C5101A30A8797F00ADF875 /* JobsCrashCrawler.xcodeproj */;
+			containerPortal = C59FAC3830AF20060021DF83 /* JobsCrashCrawler.xcodeproj */;
 			proxyType = 2;
 			remoteGlobalIDString = 100000000000000000000003;
 			remoteInfo = JobsCrashCrawler;
 		};
-		C5C51B9430A879A400ADF875 /* PBXContainerItemProxy */ = {
+		C59FAE3530AF201C0021DF83 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = C5C5104030A8797F00ADF875 /* JobsCrashCrawler.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 100000000000000000000003;
-			remoteInfo = JobsCrashCrawler;
-		};
-		C5C51CEE30A8755100ADF875 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C5C51AF330A874F300ADF875 /* JobsCrashCrawler.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 100000000000000000000003;
-			remoteInfo = JobsCrashCrawler;
-		};
-		C5C51CF130A8755100ADF875 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C5C51ACD30A874F300ADF875 /* JobsCrashCrawler.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 100000000000000000000003;
-			remoteInfo = JobsCrashCrawler;
-		};
-		C5C59C3030A877CE00ADF875 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C5C59A2330A877BB00ADF875 /* JobsCrashCrawler.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 100000000000000000000003;
-			remoteInfo = JobsCrashCrawler;
-		};
-		C5C59C3330A877CE00ADF875 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C5C59A4930A877BB00ADF875 /* JobsCrashCrawler.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 100000000000000000000003;
-			remoteInfo = JobsCrashCrawler;
-		};
-		C5C5A86C30A8732900ADF875 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C5C5A7DC30A8718E00ADF875 /* JobsCrashCrawler.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 100000000000000000000003;
-			remoteInfo = JobsCrashCrawler;
-		};
-		C5C5A86F30A8732900ADF875 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C5C5A80230A8718E00ADF875 /* JobsCrashCrawler.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 100000000000000000000003;
-			remoteInfo = JobsCrashCrawler;
-		};
-		C5C5E6AE30A8745B00ADF875 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C5C5E61630A873FF00ADF875 /* JobsCrashCrawler.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 100000000000000000000003;
-			remoteInfo = JobsCrashCrawler;
-		};
-		C5C5E6B130A8745B00ADF875 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C5C5E5F030A873FF00ADF875 /* JobsCrashCrawler.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 100000000000000000000003;
-			remoteInfo = JobsCrashCrawler;
-		};
-		C5DD337E30A9612600DD0A97 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C5DD315F30A95E8600DD0A97 /* JobsCrashCrawler.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 100000000000000000000003;
-			remoteInfo = JobsCrashCrawler;
-		};
-		C5DD338130A9612600DD0A97 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C5DD318530A95E8600DD0A97 /* JobsCrashCrawler.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 100000000000000000000003;
-			remoteInfo = JobsCrashCrawler;
-		};
-		C5DDC0EA30AA065800DD0A97 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C5DDBECC30AA064A00DD0A97 /* JobsCrashCrawler.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 100000000000000000000003;
-			remoteInfo = JobsCrashCrawler;
-		};
-		C5DDC0ED30AA065800DD0A97 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C5DDBEF230AA064A00DD0A97 /* JobsCrashCrawler.xcodeproj */;
+			containerPortal = C59FAC1230AF20060021DF83 /* JobsCrashCrawler.xcodeproj */;
 			proxyType = 2;
 			remoteGlobalIDString = 100000000000000000000003;
 			remoteInfo = JobsCrashCrawler;
@@ -185,10 +102,11 @@
 		12070D0F60209ADF3460BBC5 /* JobsOCBaseConfigDemoUITestsLaunchTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsOCBaseConfigDemoUITestsLaunchTests.h; sourceTree = "<group>"; };
 		1DBC2BC566003E5DEDAA0AAC /* JobsPodsStabilitySceneDelegate.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = JobsPodsStabilitySceneDelegate.h; sourceTree = "<group>"; };
 		298E71FA2AF841B1C0B9694F /* JobsOCBaseConfigDemoUITests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsOCBaseConfigDemoUITests.h; sourceTree = "<group>"; };
-		5319E2476F99663282257159 /* JobsRustOCR.mm */ = {isa = PBXFileReference; includeInIndex = 1; name = JobsRustOCR.mm; path = "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@RustOCR/SDK/JobsRustOCR/Core/JobsRustOCR/JobsRustOCR.mm"; sourceTree = SOURCE_ROOT; };
+		5319E2476F99663282257159 /* JobsRustOCR.mm */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.objcpp; name = JobsRustOCR.mm; path = "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Core/JobsRustOCR/JobsRustOCR.mm"; sourceTree = SOURCE_ROOT; };
 		6629CBBCE8EC3460163286FC /* JobsOCBaseConfigDemoTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsOCBaseConfigDemoTests.h; sourceTree = "<group>"; };
-		6A017859472FEEDA2150DF6E /* JobsOCRCore.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = wrapper.xcframework; name = JobsOCRCore.xcframework; path = "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@RustOCR/SDK/JobsRustOCR/Frameworks/JobsOCRCore.xcframework"; sourceTree = SOURCE_ROOT; };
-		703FAACF22AED87EE0D21355 /* libc++.tbd */ = {isa = PBXFileReference; includeInIndex = 1; name = "libc++.tbd"; path = "usr/lib/libc++.tbd"; sourceTree = SDKROOT; };
+		6A017859472FEEDA2150DF6E /* JobsOCRCore.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = wrapper.xcframework; name = JobsOCRCore.xcframework; path = "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Frameworks/JobsOCRCore.xcframework"; sourceTree = SOURCE_ROOT; };
+		703FAACF22AED87EE0D21355 /* libc++.tbd */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = "libc++.tbd"; path = "usr/lib/libc++.tbd"; sourceTree = SDKROOT; };
+		7C93E643D7BC52EBE06D972D /* Pods_JobsOCBaseConfigDemoTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_JobsOCBaseConfigDemoTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		9BC55DE57AB3F4D7765115D7 /* Pods_JobsOCBaseConfigDemo.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_JobsOCBaseConfigDemo.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		B92E6216071FFC61BFDE03F8 /* CoreBluetooth.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreBluetooth.framework; path = System/Library/Frameworks/CoreBluetooth.framework; sourceTree = SDKROOT; };
 		B98CFB888978DDF24FA0B969 /* Pods-JobsOCBaseConfigDemo.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JobsOCBaseConfigDemo.release.xcconfig"; path = "Target Support Files/Pods-JobsOCBaseConfigDemo/Pods-JobsOCBaseConfigDemo.release.xcconfig"; sourceTree = "<group>"; };
@@ -199,27 +117,17 @@
 		C55C79862E16749000B56985 /* JobsOCBaseConfigDemoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = JobsOCBaseConfigDemoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C55C798A2E16749000B56985 /* JobsOCBaseConfigDemoUITests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JobsOCBaseConfigDemoUITests.m; sourceTree = "<group>"; };
 		C55C798C2E16749000B56985 /* JobsOCBaseConfigDemoUITestsLaunchTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JobsOCBaseConfigDemoUITestsLaunchTests.m; sourceTree = "<group>"; };
-		C5C5101A30A8797F00ADF875 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
-		C5C5104030A8797F00ADF875 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
-		C5C51ACD30A874F300ADF875 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
-		C5C51AF330A874F300ADF875 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
-		C5C59A2330A877BB00ADF875 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
-		C5C59A4930A877BB00ADF875 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
-		C5C5A7DC30A8718E00ADF875 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
-		C5C5A80230A8718E00ADF875 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
-		C5C5E5F030A873FF00ADF875 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
-		C5C5E61630A873FF00ADF875 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
-		C5C5FC0A30A87EF700ADF875 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
-		C5C5FC3030A87EF700ADF875 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
-		C5DD315F30A95E8600DD0A97 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
-		C5DD318530A95E8600DD0A97 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
-		C5DDBECC30AA064A00DD0A97 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
-		C5DDBEF230AA064A00DD0A97 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C59F046C30AF20E00021DF83 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C59F049230AF20E00021DF83 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C59FAC1230AF20060021DF83 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
+		C59FAC3830AF20060021DF83 /* JobsCrashCrawler.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = JobsCrashCrawler.xcodeproj; sourceTree = "<group>"; };
 		E7EAF89EDEEF9CDF1911D733 /* libJobsRustOCRLegacy.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libJobsRustOCRLegacy.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		F30000212F22000100C0DE01 /* JobsOCWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = JobsOCWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F781AD6F53D7CC7C808ADC26 /* ImageIO.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ImageIO.framework; path = System/Library/Frameworks/ImageIO.framework; sourceTree = SDKROOT; };
+		F79FFE42BAD0AA50F4A23560 /* Pods-JobsOCBaseConfigDemoTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JobsOCBaseConfigDemoTests.release.xcconfig"; path = "Target Support Files/Pods-JobsOCBaseConfigDemoTests/Pods-JobsOCBaseConfigDemoTests.release.xcconfig"; sourceTree = "<group>"; };
 		F842EFB9BA9E5E25D462D1CD /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
 		FA847A5EB5BF97692168C819 /* Pods-JobsOCBaseConfigDemo.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JobsOCBaseConfigDemo.debug.xcconfig"; path = "Target Support Files/Pods-JobsOCBaseConfigDemo/Pods-JobsOCBaseConfigDemo.debug.xcconfig"; sourceTree = "<group>"; };
+		FDDF4EC54D7A0940369B809F /* Pods-JobsOCBaseConfigDemoTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JobsOCBaseConfigDemoTests.debug.xcconfig"; path = "Target Support Files/Pods-JobsOCBaseConfigDemoTests/Pods-JobsOCBaseConfigDemoTests.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -1271,508 +1179,183 @@
 		C51DD2BD3012764600ACBEEE /* Exceptions for "JobsOCBaseConfigDemo" folder in "JobsOCBaseConfigDemo" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				"/Localized: 其他/libs/语言包/InfoPlist.strings",
-				"/Localized: 其他/libs/语言包/Localizable.strings",
-				"/Localized: 其他/libs/storyboard/LaunchScreen.storyboard",
-				"其他/CoreData/JobsOCBaseConfigDemo.xcdatamodeld",
-				"其他/libs/视频资源文件/非iph_X.mp4",
-				"其他/libs/视频资源文件/iph_X.mp4",
-				"其他/libs/视频资源文件/welcome_video.mp4",
-				"其他/libs/图片资源文件/组件/广告或者公示弹出框/登录弹窗@3x.png",
-				"其他/libs/图片资源文件/组件/AppCommon/测试弹窗的背景图@2x.png",
-				"其他/libs/图片资源文件/组件/AppCommon/测试弹窗的背景图@3x.png",
-				"其他/libs/图片资源文件/组件/AppCommon/测试弹窗的确定按钮@2x.png",
-				"其他/libs/图片资源文件/组件/AppCommon/测试弹窗的确定按钮@3x.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsIM/输入框无值@2x.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsIM/输入框无值@3x.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsIM/输入框有值@2x.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsIM/输入框有值@3x.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsIM/右气泡@2x.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsIM/右气泡@3x.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsIM/左气泡@2x.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsIM/左气泡@3x.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsIM/Check@2x.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsIM/Check@3x.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsIM/Class@2x.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsIM/Class@3x.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsIM/Drop@2x.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsIM/Drop@3x.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsIM/Fav@2x.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsIM/Fav@3x.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsIM/Header@2x.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsIM/Header@3x.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsIM/Menu@2x.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsIM/Menu@3x.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsOCCountryCodeCtrl/JobsOCCountryCodeCtrlTaiwanBlueSkyWhiteSun.png",
-				"其他/libs/图片资源文件/组件/Demo@JobsOCSearcherCore/放大镜.png",
-				"其他/libs/图片资源文件/组件/Demo@PushTransformAnimation/0.jpeg",
-				"其他/libs/图片资源文件/组件/Demo@PushTransformAnimation/1.jpeg",
-				"其他/libs/图片资源文件/组件/Demo@PushTransformAnimation/2.jpeg",
-				"其他/libs/图片资源文件/组件/Demo@PushTransformAnimation/3.jpeg",
-				"其他/libs/图片资源文件/组件/GestureLock/橙色椭圆.png",
-				"其他/libs/图片资源文件/组件/GestureLock/红色椭圆.png",
-				"其他/libs/图片资源文件/组件/GestureLock/灰色椭圆.png",
-				"其他/libs/图片资源文件/组件/GestureLock/gesture_headIcon@2x.png",
-				"其他/libs/图片资源文件/组件/GestureLock/gesture_indicator_normal@2x.png",
-				"其他/libs/图片资源文件/组件/GestureLock/gesture_indicator_selected@2x.png",
-				"其他/libs/图片资源文件/组件/GestureLock/gesture_normal@2x.png",
-				"其他/libs/图片资源文件/组件/GestureLock/gesture_selected@2x.png",
-				"其他/libs/图片资源文件/组件/JobsDebugPanel/JobsDebugPanelButton.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/0@2x.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/0@3x.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/1@2x.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/1@3x.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/2@2x.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/2@3x.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/3@2x.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/3@3x.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/4@2x.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/4@3x.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/5@2x.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/5@3x.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/6@2x.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/6@3x.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/7@2x.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/7@3x.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/8@2x.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/8@3x.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/9@2x.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/9@3x.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/小数点@2x.png",
-				"其他/libs/图片资源文件/组件/JobsImageNumberView/小数点@3x.png",
-				"其他/libs/图片资源文件/组件/JobsShowNumView/JobsShowNum@2x.png",
-				"其他/libs/图片资源文件/组件/JobsShowNumView/JobsShowNum@3x.png",
-				"其他/libs/图片资源文件/组件/JobsWelcomeVC/启动页_01.png",
-				"其他/libs/图片资源文件/组件/JobsWelcomeVC/启动页_02.png",
-				"其他/libs/图片资源文件/组件/JobsWelcomeVC/启动页_03.png",
-				"其他/libs/图片资源文件/组件/JobsWelcomeVC/启动页_04.png",
-				"其他/libs/图片资源文件/组件/JobsWelcomeVC/启动页_05.png",
-				"其他/libs/图片资源文件/组件/NSObject/toastLoading.gif",
-				"其他/libs/图片资源文件/组件/UIButton/del_Photo@2x.png",
-				"其他/libs/图片资源文件/组件/UIButton/del_Photo@3x.png",
-				"其他/libs/图片资源文件/组件/UITableViewCell/WhiteRightArrow@2x.png",
-				"其他/libs/图片资源文件/组件/UITableViewCell/WhiteRightArrow@3x.png",
-				"其他/libs/图片资源文件/组件/UIViewController/旋转.png",
-				"其他/libs/图片资源文件/bundle/登录 * 注册 * 密码找回.bundle",
-				"其他/libs/图片资源文件/bundle/开屏页面.bundle",
-				"其他/libs/图片资源文件/bundle/空白图.png",
-				"其他/libs/图片资源文件/bundle/刷新.bundle",
-				"其他/libs/图片资源文件/bundle/头像.bundle",
-				"其他/libs/图片资源文件/bundle/音律跳动.bundle",
-				"其他/libs/图片资源文件/bundle/Gif/动态头像/动态头像_1 尺寸84.gif",
-				"其他/libs/图片资源文件/bundle/Gif/动态头像/动态头像_1 尺寸126.gif",
-				"其他/libs/图片资源文件/bundle/Gif/动态头像/动态头像_2 尺寸84.gif",
-				"其他/libs/图片资源文件/bundle/Gif/动态头像/动态头像_2 尺寸126.gif",
-				"其他/libs/图片资源文件/bundle/Gif/钱袋.gif",
-				"其他/libs/图片资源文件/bundle/Gif/热度.gif",
-				"其他/libs/图片资源文件/bundle/Gif/跳动的竖线.gif",
-				"其他/libs/图片资源文件/bundle/Gif/Bt9h.gif",
-				"其他/libs/图片资源文件/bundle/Gif/GIF大图.gif",
-				"其他/libs/图片资源文件/bundle/JsonRes.bundle",
-				"其他/libs/图片资源文件/bundle/Others.bundle",
-				"其他/libs/图片资源文件/bundle/RBCLikeButton.bundle",
-				"其他/libs/图片资源文件/bundle/TabbaritemImage.bundle",
-				"其他/libs/图片资源文件/bundle/Telegram.bundle",
-				"其他/libs/图片资源文件/bundle/ZYTextField.bundle",
-				"其他/libs/图片资源文件/png/启动页/不同分辨率的启动页/320x480.png",
-				"其他/libs/图片资源文件/png/启动页/不同分辨率的启动页/480x762.png",
-				"其他/libs/图片资源文件/png/启动页/不同分辨率的启动页/640x960.png",
-				"其他/libs/图片资源文件/png/启动页/不同分辨率的启动页/640x1136.png",
-				"其他/libs/图片资源文件/png/启动页/不同分辨率的启动页/720x1242.png",
-				"其他/libs/图片资源文件/png/启动页/不同分辨率的启动页/750x1334.png",
-				"其他/libs/图片资源文件/png/启动页/不同分辨率的启动页/828x1792.png",
-				"其他/libs/图片资源文件/png/启动页/不同分辨率的启动页/1080x1882.png",
-				"其他/libs/图片资源文件/png/启动页/不同分辨率的启动页/1125x2436.png",
-				"其他/libs/图片资源文件/png/启动页/不同分辨率的启动页/1170x2532.png",
-				"其他/libs/图片资源文件/png/启动页/不同分辨率的启动页/1179x2556.png",
-				"其他/libs/图片资源文件/png/启动页/不同分辨率的启动页/1242x2208.png",
-				"其他/libs/图片资源文件/png/启动页/不同分辨率的启动页/1242x2688.png",
-				"其他/libs/图片资源文件/png/启动页/不同分辨率的启动页/1284x2778.png",
-				"其他/libs/图片资源文件/png/启动页/不同分辨率的启动页/1290x2796.png",
-				"其他/libs/图片资源文件/png/启动页/默认占位启动页/启动页SLOGAN.png",
-				"其他/libs/图片资源文件/xcassets/临时的占位图.xcassets",
-				"其他/libs/图片资源文件/xcassets/视频模块.xcassets",
-				"其他/libs/图片资源文件/xcassets/相册选取图片和视频.xcassets",
-				"其他/libs/图片资源文件/xcassets/幸运转盘.xcassets",
-				"其他/libs/图片资源文件/xcassets/AppDoor.xcassets",
-				"其他/libs/图片资源文件/xcassets/Assets.xcassets",
-				"其他/libs/图片资源文件/xcassets/Customer.xcassets",
-				"其他/libs/图片资源文件/xcassets/Tabbar.xcassets",
-				"其他/libs/外源字体/Bayon.ttf",
-				"其他/libs/颜色资源/ColorAssets.xcassets",
-				"其他/libs/Json文件/假数据.json",
-				"其他/libs/Json文件/CityList.json",
-				"其他/libs/Json文件/CommentData.json",
-				"其他/libs/Json文件/Countries.json",
-				"其他/libs/Json文件/CountryList.json",
-				"其他/libs/Json文件/data.json",
-				"其他/libs/Json文件/IdTypeList.json",
-				"其他/libs/Json文件/IncomeSource.json",
-				"其他/libs/Json文件/JobsThemeResources.json",
-				"其他/libs/Json文件/OccupationList.json",
-				"其他/libs/Json文件/Philippines.json",
-				"其他/libs/Json文件/UserData.json",
-				"其他/libs/Lottie资源/JobsCategoryTitleWriting_CaiPiao.json",
-				"其他/libs/Lottie资源/JobsCategoryTitleWriting_DianZi.json",
-				"其他/libs/Lottie资源/JobsCategoryTitleWriting_DouHua.json",
-				"其他/libs/Lottie资源/JobsCategoryTitleWriting_HaoChe.json",
-				"其他/libs/Lottie资源/JobsCategoryTitleWriting_LianZiGeng.json",
-				"其他/libs/Lottie资源/JobsCategoryTitleWriting_MeiNv.json",
-				"其他/libs/Lottie资源/JobsCategoryTitleWriting_PaiGu.json",
-				"其他/libs/Lottie资源/JobsCategoryTitleWriting_QiPai.json",
-				"其他/libs/Lottie资源/JobsCategoryTitleWriting_QuanBuYouXi.json",
-				"其他/libs/Lottie资源/JobsCategoryTitleWriting_TiYu.json",
-				"其他/libs/Lottie资源/JobsCategoryTitleWriting_ZhengRou.json",
-				"其他/libs/Lottie资源/JobsCategoryTitleWriting_ZhenRen.json",
-				"其他/libs/Lottie资源/JobsCategoryTitleWriting.json",
-				"其他/libs/Lottie资源/JobsSignatureSlogan.json",
-				"其他/libs/PDF/Terms of Use.pdf",
-				"其他/libs/Plist资源文件/MetaData.plist",
-				"其他/libs/TSV文件/data.tsv",
+				"/Localized: 其他/Resources/语言包/InfoPlist.strings",
+				"/Localized: 其他/Resources/语言包/Localizable.strings",
+				"/Localized: 其他/Resources/storyboard/LaunchScreen.storyboard",
+				"其他/Resources/视频资源文件/非iph_X.mp4",
+				"其他/Resources/视频资源文件/iph_X.mp4",
+				"其他/Resources/视频资源文件/welcome_video.mp4",
+				"其他/Resources/图片资源文件/组件/广告或者公示弹出框/登录弹窗@3x.png",
+				"其他/Resources/图片资源文件/组件/AppCommon/测试弹窗的背景图@2x.png",
+				"其他/Resources/图片资源文件/组件/AppCommon/测试弹窗的背景图@3x.png",
+				"其他/Resources/图片资源文件/组件/AppCommon/测试弹窗的确定按钮@2x.png",
+				"其他/Resources/图片资源文件/组件/AppCommon/测试弹窗的确定按钮@3x.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsIM/输入框无值@2x.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsIM/输入框无值@3x.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsIM/输入框有值@2x.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsIM/输入框有值@3x.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsIM/右气泡@2x.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsIM/右气泡@3x.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsIM/左气泡@2x.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsIM/左气泡@3x.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsIM/Check@2x.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsIM/Check@3x.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsIM/Class@2x.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsIM/Class@3x.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsIM/Drop@2x.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsIM/Drop@3x.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsIM/Fav@2x.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsIM/Fav@3x.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsIM/Header@2x.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsIM/Header@3x.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsIM/Menu@2x.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsIM/Menu@3x.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsOCCountryCodeCtrl/JobsOCCountryCodeCtrlTaiwanBlueSkyWhiteSun.png",
+				"其他/Resources/图片资源文件/组件/Demo@JobsOCSearcherCore/放大镜.png",
+				"其他/Resources/图片资源文件/组件/Demo@PushTransformAnimation/0.jpeg",
+				"其他/Resources/图片资源文件/组件/Demo@PushTransformAnimation/1.jpeg",
+				"其他/Resources/图片资源文件/组件/Demo@PushTransformAnimation/2.jpeg",
+				"其他/Resources/图片资源文件/组件/Demo@PushTransformAnimation/3.jpeg",
+				"其他/Resources/图片资源文件/组件/GestureLock/橙色椭圆.png",
+				"其他/Resources/图片资源文件/组件/GestureLock/红色椭圆.png",
+				"其他/Resources/图片资源文件/组件/GestureLock/灰色椭圆.png",
+				"其他/Resources/图片资源文件/组件/GestureLock/gesture_headIcon@2x.png",
+				"其他/Resources/图片资源文件/组件/GestureLock/gesture_indicator_normal@2x.png",
+				"其他/Resources/图片资源文件/组件/GestureLock/gesture_indicator_selected@2x.png",
+				"其他/Resources/图片资源文件/组件/GestureLock/gesture_normal@2x.png",
+				"其他/Resources/图片资源文件/组件/GestureLock/gesture_selected@2x.png",
+				"其他/Resources/图片资源文件/组件/JobsDebugPanel/JobsDebugPanelButton.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/0@2x.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/0@3x.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/1@2x.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/1@3x.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/2@2x.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/2@3x.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/3@2x.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/3@3x.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/4@2x.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/4@3x.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/5@2x.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/5@3x.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/6@2x.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/6@3x.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/7@2x.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/7@3x.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/8@2x.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/8@3x.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/9@2x.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/9@3x.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/小数点@2x.png",
+				"其他/Resources/图片资源文件/组件/JobsImageNumberView/小数点@3x.png",
+				"其他/Resources/图片资源文件/组件/JobsShowNumView/JobsShowNum@2x.png",
+				"其他/Resources/图片资源文件/组件/JobsShowNumView/JobsShowNum@3x.png",
+				"其他/Resources/图片资源文件/组件/JobsWelcomeVC/启动页_01.png",
+				"其他/Resources/图片资源文件/组件/JobsWelcomeVC/启动页_02.png",
+				"其他/Resources/图片资源文件/组件/JobsWelcomeVC/启动页_03.png",
+				"其他/Resources/图片资源文件/组件/JobsWelcomeVC/启动页_04.png",
+				"其他/Resources/图片资源文件/组件/JobsWelcomeVC/启动页_05.png",
+				"其他/Resources/图片资源文件/组件/NSObject/toastLoading.gif",
+				"其他/Resources/图片资源文件/组件/UIButton/del_Photo@2x.png",
+				"其他/Resources/图片资源文件/组件/UIButton/del_Photo@3x.png",
+				"其他/Resources/图片资源文件/组件/UITableViewCell/WhiteRightArrow@2x.png",
+				"其他/Resources/图片资源文件/组件/UITableViewCell/WhiteRightArrow@3x.png",
+				"其他/Resources/图片资源文件/组件/UIViewController/旋转.png",
+				"其他/Resources/图片资源文件/bundle/登录 * 注册 * 密码找回.bundle",
+				"其他/Resources/图片资源文件/bundle/开屏页面.bundle",
+				"其他/Resources/图片资源文件/bundle/空白图.png",
+				"其他/Resources/图片资源文件/bundle/刷新.bundle",
+				"其他/Resources/图片资源文件/bundle/头像.bundle",
+				"其他/Resources/图片资源文件/bundle/音律跳动.bundle",
+				"其他/Resources/图片资源文件/bundle/Gif/动态头像/动态头像_1 尺寸84.gif",
+				"其他/Resources/图片资源文件/bundle/Gif/动态头像/动态头像_1 尺寸126.gif",
+				"其他/Resources/图片资源文件/bundle/Gif/动态头像/动态头像_2 尺寸84.gif",
+				"其他/Resources/图片资源文件/bundle/Gif/动态头像/动态头像_2 尺寸126.gif",
+				"其他/Resources/图片资源文件/bundle/Gif/钱袋.gif",
+				"其他/Resources/图片资源文件/bundle/Gif/热度.gif",
+				"其他/Resources/图片资源文件/bundle/Gif/跳动的竖线.gif",
+				"其他/Resources/图片资源文件/bundle/Gif/Bt9h.gif",
+				"其他/Resources/图片资源文件/bundle/Gif/GIF大图.gif",
+				"其他/Resources/图片资源文件/bundle/JsonRes.bundle",
+				"其他/Resources/图片资源文件/bundle/Others.bundle",
+				"其他/Resources/图片资源文件/bundle/RBCLikeButton.bundle",
+				"其他/Resources/图片资源文件/bundle/TabbaritemImage.bundle",
+				"其他/Resources/图片资源文件/bundle/Telegram.bundle",
+				"其他/Resources/图片资源文件/bundle/ZYTextField.bundle",
+				"其他/Resources/图片资源文件/png/启动页/不同分辨率的启动页/320x480.png",
+				"其他/Resources/图片资源文件/png/启动页/不同分辨率的启动页/480x762.png",
+				"其他/Resources/图片资源文件/png/启动页/不同分辨率的启动页/640x960.png",
+				"其他/Resources/图片资源文件/png/启动页/不同分辨率的启动页/640x1136.png",
+				"其他/Resources/图片资源文件/png/启动页/不同分辨率的启动页/720x1242.png",
+				"其他/Resources/图片资源文件/png/启动页/不同分辨率的启动页/750x1334.png",
+				"其他/Resources/图片资源文件/png/启动页/不同分辨率的启动页/828x1792.png",
+				"其他/Resources/图片资源文件/png/启动页/不同分辨率的启动页/1080x1882.png",
+				"其他/Resources/图片资源文件/png/启动页/不同分辨率的启动页/1125x2436.png",
+				"其他/Resources/图片资源文件/png/启动页/不同分辨率的启动页/1170x2532.png",
+				"其他/Resources/图片资源文件/png/启动页/不同分辨率的启动页/1179x2556.png",
+				"其他/Resources/图片资源文件/png/启动页/不同分辨率的启动页/1242x2208.png",
+				"其他/Resources/图片资源文件/png/启动页/不同分辨率的启动页/1242x2688.png",
+				"其他/Resources/图片资源文件/png/启动页/不同分辨率的启动页/1284x2778.png",
+				"其他/Resources/图片资源文件/png/启动页/不同分辨率的启动页/1290x2796.png",
+				"其他/Resources/图片资源文件/png/启动页/默认占位启动页/启动页SLOGAN.png",
+				"其他/Resources/图片资源文件/xcassets/临时的占位图.xcassets",
+				"其他/Resources/图片资源文件/xcassets/视频模块.xcassets",
+				"其他/Resources/图片资源文件/xcassets/相册选取图片和视频.xcassets",
+				"其他/Resources/图片资源文件/xcassets/幸运转盘.xcassets",
+				"其他/Resources/图片资源文件/xcassets/AppDoor.xcassets",
+				"其他/Resources/图片资源文件/xcassets/Assets.xcassets",
+				"其他/Resources/图片资源文件/xcassets/Customer.xcassets",
+				"其他/Resources/图片资源文件/xcassets/Tabbar.xcassets",
+				"其他/Resources/外源字体/Bayon.ttf",
+				"其他/Resources/颜色资源/ColorAssets.xcassets",
+				"其他/Resources/CoreData/JobsOCBaseConfigDemo.xcdatamodeld",
+				"其他/Resources/Json文件/假数据.json",
+				"其他/Resources/Json文件/CityList.json",
+				"其他/Resources/Json文件/CommentData.json",
+				"其他/Resources/Json文件/Countries.json",
+				"其他/Resources/Json文件/CountryList.json",
+				"其他/Resources/Json文件/data.json",
+				"其他/Resources/Json文件/IdTypeList.json",
+				"其他/Resources/Json文件/IncomeSource.json",
+				"其他/Resources/Json文件/JobsThemeResources.json",
+				"其他/Resources/Json文件/OccupationList.json",
+				"其他/Resources/Json文件/Philippines.json",
+				"其他/Resources/Json文件/UserData.json",
+				"其他/Resources/Lottie资源/JobsCategoryTitleWriting_CaiPiao.json",
+				"其他/Resources/Lottie资源/JobsCategoryTitleWriting_DianZi.json",
+				"其他/Resources/Lottie资源/JobsCategoryTitleWriting_DouHua.json",
+				"其他/Resources/Lottie资源/JobsCategoryTitleWriting_HaoChe.json",
+				"其他/Resources/Lottie资源/JobsCategoryTitleWriting_LianZiGeng.json",
+				"其他/Resources/Lottie资源/JobsCategoryTitleWriting_MeiNv.json",
+				"其他/Resources/Lottie资源/JobsCategoryTitleWriting_PaiGu.json",
+				"其他/Resources/Lottie资源/JobsCategoryTitleWriting_QiPai.json",
+				"其他/Resources/Lottie资源/JobsCategoryTitleWriting_QuanBuYouXi.json",
+				"其他/Resources/Lottie资源/JobsCategoryTitleWriting_TiYu.json",
+				"其他/Resources/Lottie资源/JobsCategoryTitleWriting_ZhengRou.json",
+				"其他/Resources/Lottie资源/JobsCategoryTitleWriting_ZhenRen.json",
+				"其他/Resources/Lottie资源/JobsCategoryTitleWriting.json",
+				"其他/Resources/Lottie资源/JobsSignatureSlogan.json",
+				"其他/Resources/PDF/Terms of Use.pdf",
+				"其他/Resources/Plist资源文件/MetaData.plist",
+				"其他/Resources/TSV文件/data.tsv",
 				"其他/Sys.lib/Libarclite/libarclite_iphonesimulator.a",
 				"其他/Sys.lib/libstdc++/iPhone-Simulator/libstdc++.6.0.9.dylib",
 				"其他/Sys.lib/libstdc++/iPhone-Simulator/libstdc++.6.0.9.tbd",
 				"其他/Sys.lib/libstdc++/iPhone-Simulator/libstdc++.6.dylib",
 				"其他/Sys.lib/libstdc++/iPhone-Simulator/libstdc++.6.tbd",
 				"其他/Sys.lib/libstdc++/iPhone-Simulator/libstdc++.dylib",
-				"启动配置/JobsPrivacy/PrivacyInfo.xcprivacy",
-				"入口/AppDelegate/AppDelegate.m",
-				"入口/AppDelegate/AppDelegate+Func/AppDelegate+Func.m",
-				"入口/AppDelegate/AppDelegate+TabBarCtr/AppDelegate+TabBarCtr.m",
-				"入口/AppDelegate/AppDelegate+UIApplicationDelegate/AppDelegate+UIApplicationDelegate.m",
-				"入口/AppDelegate/AppDelegate+UIApplicationDelegate/AppDelegate+UISceneSessionLifeCycle/AppDelegate+UISceneSessionLifeCycle.m",
-				"入口/main.m",
-				"入口/SceneDelegate/SceneDelegate.m",
-				"入口/SceneDelegate/SceneDelegate+UISceneDelegate/SceneDelegate+UISceneDelegate.m",
-				"业务逻辑/功能模块/录音与本地音频管理/Core/JobsOCAudioRecorder/JobsOCAudioRecorder.m",
-				"业务逻辑/功能模块/Demo@按钮完全覆盖Cell/JobsButtonCoverCellDemoListVC/JobsButtonCoverCellDemoListVC.m",
-				"业务逻辑/功能模块/Demo@按钮完全覆盖Cell/JobsButtonCoverCollectionCellDemoVC/JobsButtonCoverCollectionCellDemoVC.m",
-				"业务逻辑/功能模块/Demo@按钮完全覆盖Cell/JobsButtonCoverTableCellDemoVC/JobsButtonCoverTableCellDemoVC.m",
-				"业务逻辑/功能模块/Demo@本地通知/ViewController/LocalNotificationsVC.m",
-				"业务逻辑/功能模块/Demo@测试剪切板提示关闭/ViewController/CtrlClipboardCueVC/CtrlClipboardCueVC.m",
-				"业务逻辑/功能模块/Demo@抽奖轮盘/Model/LuckyWheelSegment/LuckyWheelSegment.m",
-				"业务逻辑/功能模块/Demo@抽奖轮盘/Model/ScrollDecelerator/ScrollDecelerator.m",
-				"业务逻辑/功能模块/Demo@抽奖轮盘/View/LuckyWheelView/LuckyWheelView.m",
-				"业务逻辑/功能模块/Demo@抽奖轮盘/ViewController/LotteryVC/LotteryVC.m",
-				"业务逻辑/功能模块/Demo@抽奖轮盘/ViewController/LuckyDiskDemoVC/LuckyDiskDemoVC.m",
-				"业务逻辑/功能模块/Demo@抽奖轮盘/ViewController/LuckyWheelDemoVC/LuckyWheelDemoVC.m",
-				"业务逻辑/功能模块/Demo@打马赛克/JobsMosaicBaseDemoVC/JobsMosaicBaseDemoVC.m",
-				"业务逻辑/功能模块/Demo@打马赛克/JobsMosaicBrushDemoVC/JobsMosaicBrushDemoVC.m",
-				"业务逻辑/功能模块/Demo@打马赛克/JobsMosaicBrushImageView/JobsMosaicBrushImageView.m",
-				"业务逻辑/功能模块/Demo@打马赛克/JobsMosaicDemoListVC/JobsMosaicDemoListVC.m",
-				"业务逻辑/功能模块/Demo@打马赛克/JobsMosaicWholeImageDemoVC/JobsMosaicWholeImageDemoVC.m",
-				"业务逻辑/功能模块/Demo@打马赛克/UIImage+JobsMosaicDemo/UIImage+JobsMosaicDemo.m",
-				"业务逻辑/功能模块/Demo@倒计时进度条/JobsCountdownLayerDemoVC/JobsCountdownLayerDemoVC.m",
-				"业务逻辑/功能模块/Demo@倒计时进度条/JobsProgressDemoVC/JobsProgressDemoVC.m",
-				"业务逻辑/功能模块/Demo@倒计时进度条/JobsSysProgressDemoVC/JobsSysProgressDemoVC.m",
-				"业务逻辑/功能模块/Demo@抖音双球刷新动画/JobsDouyinRefreshDemoVC/JobsDouyinRefreshDemoVC.m",
-				"业务逻辑/功能模块/Demo@读取真机崩溃日志/JobsOCCrashLogVC/JobsOCCrashLogVC.m",
-				"业务逻辑/功能模块/Demo@多语言切换/ViewController/AppLanguageVC/AppLanguageVC.m",
-				"业务逻辑/功能模块/Demo@二维码和条形码/JobsQRCodeDemoVC/JobsQRCodeDemoVC.m",
-				"业务逻辑/功能模块/Demo@发帖功能/View/JobsPostDelView/JobsPostDelView.m",
-				"业务逻辑/功能模块/Demo@发帖功能/ViewController/JobsPostVC/JobsPostVC.m",
-				"业务逻辑/功能模块/Demo@横屏UI切换/ViewController/LandscapeSwitchVC.m",
-				"业务逻辑/功能模块/Demo@截屏保护/JobsScreenshotProtectionDemoVC/JobsScreenshotProtectionDemoVC.m",
-				"业务逻辑/功能模块/Demo@截屏保护/JobsScreenshotTipsDemoVC/JobsScreenshotTipsDemoVC.m",
-				"业务逻辑/功能模块/Demo@苹果滑动开锁/SlideToUnlockDemoVC/SlideToUnlockDemoVC.m",
-				"业务逻辑/功能模块/Demo@球形特效（可拖动点选）/JobsSphereDemoVC/JobsSphereDemoVC.m",
-				"业务逻辑/功能模块/Demo@热更新/ViewController/HotRefreshVC/HotRefreshVC.m",
-				"业务逻辑/功能模块/Demo@日历功能模块/ViewController/CalendarVC/CalendarVC.m",
-				"业务逻辑/功能模块/Demo@设置手势密码/JobsMembersSubsBaseVC/JobsMembersSubsBaseVC.m",
-				"业务逻辑/功能模块/Demo@设置手势密码/JobsSettingGestureVC/JobsSettingGestureVC.m",
-				"业务逻辑/功能模块/Demo@手写板/JobsHandwritingCanvasView/JobsHandwritingCanvasView.m",
-				"业务逻辑/功能模块/Demo@手写板/JobsHandwritingDemoVC/JobsHandwritingDemoVC.m",
-				"业务逻辑/功能模块/Demo@竖形菜单选择功能/Model/GoodsClassModel/GoodsClassModel.m",
-				"业务逻辑/功能模块/Demo@竖形菜单选择功能/View/弹框样式_10/BaiShaETProjPopupView10/BaiShaETProjPopupView10.m",
-				"业务逻辑/功能模块/Demo@竖形菜单选择功能/View/BaiShaETProjSearchView/BaiShaETProjSearchView.m",
-				"业务逻辑/功能模块/Demo@竖形菜单选择功能/View/FMGameCVCell/FMGameCVCell.m",
-				"业务逻辑/功能模块/Demo@竖形菜单选择功能/View/FMHomeMainBizSubView（可独立使用）/FMHomeMainBizSubView.m",
-				"业务逻辑/功能模块/Demo@竖形菜单选择功能/View/JobsVerticalMenuSubView/JobsVerticalMenuSubView.m",
-				"业务逻辑/功能模块/Demo@竖形菜单选择功能/View/VerticalMenuSubView/LeftCell（左边的标题）/LeftCell/LeftCell.m",
-				"业务逻辑/功能模块/Demo@竖形菜单选择功能/View/VerticalMenuSubView/ThreeClassCell（有UICollectionView）/ThreeClassCell/ThreeClassCell.m",
-				"业务逻辑/功能模块/Demo@竖形菜单选择功能/View/VerticalMenuSubView/TreeClassItemCell（最具体的Cell）/TreeClassItemCell/TreeClassItemCell.m",
-				"业务逻辑/功能模块/Demo@竖形菜单选择功能/ViewController/JobsVerticalMenuMainVC/JobsVerticalMenuMainVC.m",
-				"业务逻辑/功能模块/Demo@竖形菜单选择功能/ViewController/JobsVerticalMenuSubVC/JobsVerticalMenuSubVC.m",
-				"业务逻辑/功能模块/Demo@竖形菜单选择功能/ViewController/JobsVerticalMenuVC/JobsVerticalMenuVC@0/JobsVerticalMenuVC@0.m",
-				"业务逻辑/功能模块/Demo@竖形菜单选择功能/ViewController/JobsVerticalMenuVC/JobsVerticalMenuVC@1/JobsVerticalMenuVC@1.m",
-				"业务逻辑/功能模块/Demo@竖形菜单选择功能/ViewController/JobsVerticalMenuVC/JobsVerticalMenuVC@2/JobsVerticalMenuVC@2.m",
-				"业务逻辑/功能模块/Demo@数据库/Core Data/ViewController/CoreDataVC/CoreDataVC.m",
-				"业务逻辑/功能模块/Demo@数据库/Core Data/JobsCoreDataUserStore/JobsCoreDataUserStore.m",
-				"业务逻辑/功能模块/Demo@数据库/FMDB/JobsFMDBMgr/JobsFMDBMgr.m",
-				"业务逻辑/功能模块/Demo@数据库/FMDB/ViewController/FMDB_VC/FMDB_VC.m",
-				"业务逻辑/功能模块/Demo@数据库/Realm/Model/User_Realm/User_Realm.m",
-				"业务逻辑/功能模块/Demo@数据库/Realm/ViewController/Realm_VC/Realm_VC.m",
-				"业务逻辑/功能模块/Demo@双端功能对齐/JobsSwiftParityAlertDemoVC/JobsSwiftParityAlertDemoVC.m",
-				"业务逻辑/功能模块/Demo@双端功能对齐/JobsSwiftParityAnimatedButtonNumberDemoVC/JobsSwiftParityAnimatedButtonNumberDemoVC.m",
-				"业务逻辑/功能模块/Demo@双端功能对齐/JobsSwiftParityControlEventsDemoVC/JobsSwiftParityControlEventsDemoVC.m",
-				"业务逻辑/功能模块/Demo@双端功能对齐/JobsSwiftParityDashboardDemoVC/JobsSwiftParityDashboardDemoVC.m",
-				"业务逻辑/功能模块/Demo@双端功能对齐/JobsSwiftParityDemoBaseVC/JobsSwiftParityDemoBaseVC.m",
-				"业务逻辑/功能模块/Demo@双端功能对齐/JobsSwiftParityEditProfileDemoVC/JobsSwiftParityEditProfileDemoVC.m",
-				"业务逻辑/功能模块/Demo@双端功能对齐/JobsSwiftParityMomentsPreviewDemoVC/JobsSwiftParityMomentsPreviewDemoVC.m",
-				"业务逻辑/功能模块/Demo@双端功能对齐/JobsSwiftParityOpenDemoVC/JobsSwiftParityOpenDemoVC.m",
-				"业务逻辑/功能模块/Demo@双端功能对齐/JobsSwiftParityPDFDemoVC/JobsSwiftParityPDFDemoVC.m",
-				"业务逻辑/功能模块/Demo@双端功能对齐/JobsSwiftParitySnowflakeDemoVC/JobsSwiftParitySnowflakeDemoVC.m",
-				"业务逻辑/功能模块/Demo@双端功能对齐/JobsSwiftParityTaskCenterDemoVC/JobsSwiftParityTaskCenterDemoVC.m",
-				"业务逻辑/功能模块/Demo@双端功能对齐/JobsSwiftParityThrottleDebounceDemoVC/JobsSwiftParityThrottleDebounceDemoVC.m",
-				"业务逻辑/功能模块/Demo@双端功能对齐/JobsSwiftParityToastDemoVC/JobsSwiftParityToastDemoVC.m",
-				"业务逻辑/功能模块/Demo@双端功能对齐/JobsSwiftParityTraitChangeDemoVC/JobsSwiftParityTraitChangeDemoVC.m",
-				"业务逻辑/功能模块/Demo@随机数测试模块/ViewController/RandomTestVC/RandomTestVC.m",
-				"业务逻辑/功能模块/Demo@探究猿题库网络框架（YTKNetwork）/Api/GetCustomerContactApi/GetCustomerContactApi.m",
-				"业务逻辑/功能模块/Demo@探究猿题库网络框架（YTKNetwork）/Api/GetImageApi/GetImageApi.m",
-				"业务逻辑/功能模块/Demo@探究猿题库网络框架（YTKNetwork）/Api/GetUserInfoApi/GetUserInfoApi.m",
-				"业务逻辑/功能模块/Demo@探究猿题库网络框架（YTKNetwork）/Api/RegisterApi/RegisterApi.m",
-				"业务逻辑/功能模块/Demo@探究猿题库网络框架（YTKNetwork）/Api/UploadImageApi/UploadImageApi.m",
-				"业务逻辑/功能模块/Demo@探究猿题库网络框架（YTKNetwork）/YTKNetworkDemo/YTKNetworkStudyVC/YTKNetworkStudyVC.m",
-				"业务逻辑/功能模块/Demo@图片字符串化（加盐）存取/ViewController/PicToStrStoreSubC/PicToStrStoreSubVC/PicToStrStoreSubVC.m",
-				"业务逻辑/功能模块/Demo@图片字符串化（加盐）存取/ViewController/PicToStrStoreVC/PicToStrStoreVC.m",
-				"业务逻辑/功能模块/Demo@文字前面小圆点/ViewController/PointLabTestVC.m",
-				"业务逻辑/功能模块/Demo@系统导航栏/JobsNavigationDemoVC/JobsNavigationDemoVC.m",
-				"业务逻辑/功能模块/Demo@相册选取图片和视频/ViewController/JobsShootingVC/JobsShootingVC.m",
-				"业务逻辑/功能模块/Demo@在Objc中实现协议扩展/ProtocolKitVC/PKProtocolExtension/改良版本/PKProtocolExtension.m",
-				"业务逻辑/功能模块/Demo@在Objc中实现协议扩展/ProtocolKitVC/ProtocolKitVC.m",
-				"业务逻辑/功能模块/Demo@长按点赞冒泡/JobsLongPressLikeDemoVC/JobsLongPressLikeDemoVC.m",
-				"业务逻辑/功能模块/Demo@直播间滚动留言模块/JobsLiveCommentDemoVC/JobsLiveCommentDemoVC.m",
-				"业务逻辑/功能模块/Demo@直播间滚动留言模块/JobsLiveInputBar/JobsLiveInputBar.m",
-				"业务逻辑/功能模块/Demo@直播间滚动留言模块/JobsLiveMsgCell/JobsLiveMsgCell.m",
-				"业务逻辑/功能模块/Demo@直播推流/JobsLiveStreamDemoVC/JobsLiveStreamDemoVC.m",
-				"业务逻辑/功能模块/Demo@中国大陆居民身份证验证/JobsCNIDDemoVC/JobsCNIDDemoVC.m",
-				"业务逻辑/功能模块/Demo@钟/JobsClockDemoVC/JobsClockDemoVC.m",
-				"业务逻辑/功能模块/Demo@字符串解压缩/ViewController/CompressStrVC.m",
-				"业务逻辑/功能模块/Demo@自定义UITableViewCell内置控件距离并添加复制按钮/View/订单详情Cell/BaiShaETProjOrderDetailsCVCell/BaiShaETProjOrderDetailsCVCell.m",
-				"业务逻辑/功能模块/Demo@自定义UITableViewCell内置控件距离并添加复制按钮/ViewController/CustomTableViewCellVC/CustomTableViewCellVC.m",
-				"业务逻辑/功能模块/Demo@App图标切换/ViewController/AppIconSwitchingVC/AppIconSwitchingVC.m",
-				"业务逻辑/功能模块/Demo@ARKit/JobsARKitDemoVC/JobsARKitDemoVC.m",
-				"业务逻辑/功能模块/Demo@ARKit/JobsARKitScene/JobsARKitScene.m",
-				"业务逻辑/功能模块/Demo@ARKit/JobsARKitText/JobsARKitText.m",
-				"业务逻辑/功能模块/Demo@ARKit/Resource/JobsARKit.json",
-				"业务逻辑/功能模块/Demo@CoreMotion/JobsCoreMotionDemoVC/JobsCoreMotionDemoVC.m",
-				"业务逻辑/功能模块/Demo@CoreTextLearning/CoreTextLearningCore/NotifiManager/NotifiManager.m",
-				"业务逻辑/功能模块/Demo@CoreTextLearning/CoreTextLearningCore/NotifiOperation/NotifiOperation.m",
-				"业务逻辑/功能模块/Demo@CoreTextLearning/CoreTextLearningCore/NotifiViewFactory/NotifiViewFactory.m",
-				"业务逻辑/功能模块/Demo@CoreTextLearning/View/CutomView/CutomView.m",
-				"业务逻辑/功能模块/Demo@CoreTextLearning/View/NotifiView/NotifiView.m",
-				"业务逻辑/功能模块/Demo@CoreTextLearning/ViewController/CoreTextLearningVC.m",
-				"业务逻辑/功能模块/Demo@CXB/View/UIView+layout.m",
-				"业务逻辑/功能模块/Demo@CXB/ViewController/CXBVC.m",
-				"业务逻辑/功能模块/Demo@Douyin_ZFPlayer/Model/VideoModel/VideoModel.m",
-				"业务逻辑/功能模块/Demo@Douyin_ZFPlayer/View/JobsPlayerTBVCell/JobsPlayerTBVCell.m",
-				"业务逻辑/功能模块/Demo@Douyin_ZFPlayer/View/JobsRightBtnsView/JobsRightBtnsView.m",
-				"业务逻辑/功能模块/Demo@Douyin_ZFPlayer/View/JobsVideoTBVCell/JobsVideoTBVCell.m",
-				"业务逻辑/功能模块/Demo@Douyin_ZFPlayer/View/ZFDouYinControlView/ZFDouYinControlView.m",
-				"业务逻辑/功能模块/Demo@Douyin_ZFPlayer/ViewController/Douyin_ZFPlayerVC@1/Douyin_ZFPlayerVC@1.m",
-				"业务逻辑/功能模块/Demo@Douyin_ZFPlayer/ViewController/Douyin_ZFPlayerVC@2/Douyin_ZFPlayerVC@2.m",
-				"业务逻辑/功能模块/Demo@Douyin_ZFPlayer/ViewController/JobsZFPlayerDemoListVC/JobsZFPlayerDemoListVC.m",
-				"业务逻辑/功能模块/Demo@DynamicView/ViewController/DynamicViewTestVC/DynamicViewTestVC.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-JobsExcelView/Model/JobsExcelConfigureViewModel/JobsExcelConfigureViewModel.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-JobsExcelView/View/Cell/UICollectionViewCell/JobsTopViewItem/JobsTopViewItem.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-JobsExcelView/View/Cell/UICollectionViewCell/MainTableViewCellItem/MainTableViewCellItem.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-JobsExcelView/View/Cell/UITableViewCell/MainTableViewCell/MainTableViewCell.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-JobsExcelView/View/Cell/UITableViewCell/TableViewOneCell/TableViewOneCell.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-JobsExcelView/View/JobsExcelContentView/JobsExcelContentView.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-JobsExcelView/View/JobsExcelLeftListView/JobsExcelLeftListView.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-JobsExcelView/View/JobsExcelTopHeadView/JobsExcelTopHeadView.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-JobsExcelView/View/JobsExcelView/JobsExcelView.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-JobsExcelView/ViewController/JobsExcelVC.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/ChannelCell/ChannelCell.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/DateCell/DateCell.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/DayTitleCell/DayTitleCell.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/HeaderCell/HeaderCell.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/HourCell/HourCell.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/MyBlankCell/MyBlankCell.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/ScheduleCell/ScheduleCell.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/SlotCell/SlotCell.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/TextCell/TextCell.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/TimeCell/TimeCell.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/TimeTitleCell/TimeTitleCell.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/ZMJChartBarCell/ZMJChartBarCell.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/ZMJHeaderCell/ZMJHeaderCell.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/ZMJTaskCell/ZMJTaskCell.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/ZMJTextCell/ZMJTextCell.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-SpreadsheetView/View/ZMJTask/ZMJTask.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-SpreadsheetView/View/ZMJTaskView/ZMJTaskView.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-SpreadsheetView/ViewController/ZMJClassDataVC/ZMJClassDataVC.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-SpreadsheetView/ViewController/ZMJGanttListVC/ZMJGanttListVC.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-SpreadsheetView/ViewController/ZMJSchedule/ZMJScheduleVC.m",
-				"业务逻辑/功能模块/Demo@Excel/Excel-SpreadsheetView/ViewController/ZMJTimeableVC/ZMJTimeableVC.m",
-				"业务逻辑/功能模块/Demo@Excel/ExcelVC/ViewController/ExcelVC.m",
-				"业务逻辑/功能模块/Demo@Flutter/NativeWebViewPlugin/NativeWebViewPlugin.m",
-				"业务逻辑/功能模块/Demo@Flutter/WebViewController/WebViewController.m",
-				"业务逻辑/功能模块/Demo@GXCardViewDemo/GXCardViewDemoVC/GXCardViewDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsAppDoor-2/Outlines/™Whisky On The Rocks® 2020-12-12 11.17.46.mp4",
-				"业务逻辑/功能模块/Demo@JobsAppDoor-2/Outlines/™Whisky On The Rocks® 2020-12-12 11.17.50.mp4",
-				"业务逻辑/功能模块/Demo@JobsAppDoor-2/View/找回密码相关页面/找回密码第二步/ForgetCodeStep_02View/ForgetCodeStep_02View.m",
-				"业务逻辑/功能模块/Demo@JobsAppDoor-2/View/找回密码相关页面/找回密码第一步/ForgetCodeStep_01View/ForgetCodeStep_01View.m",
-				"业务逻辑/功能模块/Demo@JobsAppDoor-2/View/找回密码相关页面/找回密码流程图/FindCodeFlowChartView/FindCodeFlowChartView.m",
-				"业务逻辑/功能模块/Demo@JobsAppDoor/JobsAppDoorDemoListVC/JobsAppDoorDemoListVC.m",
-				"业务逻辑/功能模块/Demo@JobsBluetooth/JobsBluetoothDemoVC/JobsBluetoothDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsBluetooth/JobsBluetoothDemoVC/JobsBluetoothFeatureDemoVC/JobsBluetoothFeatureDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsComment/JobsCommentCore/Model/JobsCommentConfig/JobsCommentConfig.m",
-				"业务逻辑/功能模块/Demo@JobsComment/JobsCommentCore/Model/JobsCommentModel/JobsCommentModel.m",
-				"业务逻辑/功能模块/Demo@JobsComment/JobsCommentCore/View/二级标题/JobsInfoTBVCell/JobsInfoTBVCell.m",
-				"业务逻辑/功能模块/Demo@JobsComment/JobsCommentCore/View/二级标题/JobsLoadMoreTBVCell/JobsLoadMoreTBVCell.m",
-				"业务逻辑/功能模块/Demo@JobsComment/JobsCommentCore/View/一级标题/JobsCommentPopUpView_viewForHeaderInSection/JobsCommentPopUpView_viewForHeaderInSection.m",
-				"业务逻辑/功能模块/Demo@JobsComment/JobsCommentCore/View/JobsCommentTitleHeaderView/JobsCommentTitleHeaderView.m",
-				"业务逻辑/功能模块/Demo@JobsComment/JobsCommentCore/ViewController/JobsCommentCoreVC/JobsCommentCoreVC.m",
-				"业务逻辑/功能模块/Demo@JobsComment/JobsCommentCore/ViewController/JobsPopUpVC/JobsPopUpVC.m",
-				"业务逻辑/功能模块/Demo@JobsComment/JobsCommentVC/JobsCommentVC.m",
-				"业务逻辑/功能模块/Demo@JobsDebugPanel/JobsDebugPanelDemoVC/JobsDebugPanelDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsDebugPanel/JobsDebugPanelProbeRequest/JobsDebugPanelProbeRequest.m",
-				"业务逻辑/功能模块/Demo@JobsDeviceDescription/JobsDeviceCollectionClient/JobsDeviceCollectionClient.m",
-				"业务逻辑/功能模块/Demo@JobsDeviceDescription/JobsDeviceCollectionText/JobsDeviceCollectionText.m",
-				"业务逻辑/功能模块/Demo@JobsDeviceDescription/JobsDeviceDescription/JobsDeviceDescription.m",
-				"业务逻辑/功能模块/Demo@JobsDeviceDescription/JobsDeviceInfoItem/JobsDeviceInfoItem.m",
-				"业务逻辑/功能模块/Demo@JobsDeviceDescription/JobsUserInfoVC/JobsUserInfoVC.m",
-				"业务逻辑/功能模块/Demo@JobsDeviceGuard/JobsDeviceGuardDemoVC/JobsDeviceGuardDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsDeviceGuardLaunch/JobsOCDeviceGuardBlockedVC/JobsOCDeviceGuardBlockedVC.m",
-				"业务逻辑/功能模块/Demo@JobsDeviceGuardLaunch/JobsOCDeviceGuardLaunchDecision/JobsOCDeviceGuardLaunchDecision.m",
-				"业务逻辑/功能模块/Demo@JobsDeviceGuardLaunch/JobsOCDeviceGuardLaunchGate/JobsOCDeviceGuardLaunchGate.m",
-				"业务逻辑/功能模块/Demo@JobsDropDownList/JobsDropDownListVC/JobsDropDownListVC.m",
-				"业务逻辑/功能模块/Demo@JobsEmptyDataView/UICollectionView+EmptyData/UICollectionView+EmptyData.m",
-				"业务逻辑/功能模块/Demo@JobsEmptyDataView/UITableView+EmptyData/UITableView+EmptyData.m",
-				"业务逻辑/功能模块/Demo@JobsGraphicCaptcha/JobsGraphicCaptchaDemoVC/JobsGraphicCaptchaDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsIconfont/JobsIconfontDemoVCs/JobsIconfontDemoVCs.m",
-				"业务逻辑/功能模块/Demo@JobsIM/JobsIMComponent/JobsIMCore/JobsIMCoreView/JobsIMChatInfoTBVCell/JobsIMChatInfoTBVCell.m",
-				"业务逻辑/功能模块/Demo@JobsIM/JobsIMComponent/JobsIMCore/JobsIMCoreView/JobsIMInputview/JobsIMInputview.m",
-				"业务逻辑/功能模块/Demo@JobsIM/JobsIMComponent/JobsIMCore/JobsIMVC/JobsIMVC.m",
-				"业务逻辑/功能模块/Demo@JobsIM/JobsIMComponent/JobsIMListView/JobsIMListView.m",
-				"业务逻辑/功能模块/Demo@JobsIM/JobsIMComponent/JobsIMListView/TableViewCell/JobsIMListTBVCell/JobsIMListTBVCell.m",
-				"业务逻辑/功能模块/Demo@JobsIM/JobsIMComponent/JobsIMModel/JobsIMChatInfoModel/JobsIMChatInfoModel.m",
-				"业务逻辑/功能模块/Demo@JobsIM/JobsIMComponent/JobsIMModel/JobsIMListDataModel/JobsIMListDataModel.m",
-				"业务逻辑/功能模块/Demo@JobsIM/JobsIMComponent/JobsIMModel/MGSwipeButtonModel/MGSwipeButtonModel.m",
-				"业务逻辑/功能模块/Demo@JobsIM/JobsIMShowVC/JobsIMShowVC.m",
-				"业务逻辑/功能模块/Demo@JobsLinkageMenuView/JobsLinkageMenuViewDemoVC/JobsLinkageMenuViewDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsOCAudioRecorder/JobsOCAudioRecorderDemoVC/JobsOCAudioRecorderDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsOCComment/JobsOCCommentDemoVC/JobsOCCommentDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsOCComment/JobsOCCommentModeDetailVC/JobsOCCommentModeDetailVC.m",
-				"业务逻辑/功能模块/Demo@JobsOCCountryCodeCtrl/JobsOCCountryCodeCtrl/JobsOCCountryCodeCtrl.m",
-				"业务逻辑/功能模块/Demo@JobsOCCountryCodeCtrl/JobsOCCountryCodeCtrlDemoVC/JobsOCCountryCodeCtrlDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsOCExcel/JobsOCExcelDemoCell/JobsOCExcelDemoCell.m",
-				"业务逻辑/功能模块/Demo@JobsOCExcel/JobsOCExcelDemoVC/JobsOCExcelDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsOCGraphicCaptcha/JobsOCGraphicCaptchaDemoVC/JobsOCGraphicCaptchaDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsOCKeyboardMgr/JobsOCKeyboardMgrDemoVC/JobsOCKeyboardMgrDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsOCMarkdown/JobsOCMarkdownDocumentsDemoVC/JobsOCMarkdownDocumentsDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsOCNumberStepper/JobsOCNumberStepperDemoVC/JobsOCNumberStepperDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsOCRefresher/JobsOCRefresherDemoVC/JobsOCRefresherDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsOCSearcherCore/JobsOCSearcherDemoVC/JobsOCSearcherDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsOCSearcherCore/View/JobsOCSearcherBar/JobsOCSearcherBar.m",
-				"业务逻辑/功能模块/Demo@JobsOCSkeletonView/JobsOCSkeletonUser/JobsOCSkeletonUser.m",
-				"业务逻辑/功能模块/Demo@JobsOCSkeletonView/JobsOCSkeletonUserCell/JobsOCSkeletonUserCell.m",
-				"业务逻辑/功能模块/Demo@JobsOCSkeletonView/JobsOCSkeletonViewDemoVC/JobsOCSkeletonViewDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsSideDrawer/JobsSideDrawerDemoVC/JobsSideDrawerDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsTabBarCtrl/JobsTabBarCtrlDemoVC/JobsTabBarCtrlDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsTimer/JobsLuckyEnvelopeRain/Core/JobsRedPacketRainConfig/JobsRedPacketRainConfig.m",
-				"业务逻辑/功能模块/Demo@JobsTimer/JobsLuckyEnvelopeRain/Core/JobsRedPacketRainView/JobsRedPacketRainView.m",
-				"业务逻辑/功能模块/Demo@JobsTimer/JobsMarqueeView/Core/JobsMarqueeView/JobsMarqueeViewCore/JobsMarqueeViewCore.m",
-				"业务逻辑/功能模块/Demo@JobsTimer/View/JobsCountdownView/JobsCountdownView.m",
-				"业务逻辑/功能模块/Demo@JobsTimer/ViewController/JobsCountdownButtonDemoVC/JobsCountdownButtonDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsTimer/ViewController/JobsImageRotationDemoVC/JobsImageRotationDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsTimer/ViewController/JobsMarqueeViewDemoVC/JobsMarqueeViewDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsTimer/ViewController/JobsMultiTimerTableDemoVC/JobsMultiTimerTableDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsTimer/ViewController/JobsOCTimerMgrDemoVC/JobsOCTimerMgrDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsTimer/ViewController/JobsRedPacketRainDemoVC/JobsRedPacketRainDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsTimer/ViewController/JobsTimerDemoListVC/JobsTimerDemoListVC.m",
-				"业务逻辑/功能模块/Demo@JobsTimer/ViewController/JobsTimerVC/JobsTimerVC.m",
-				"业务逻辑/功能模块/Demo@JobsTimer/ViewController/UILabelScrollingDemoVC/UILabelScrollingDemoVC.m",
-				"业务逻辑/功能模块/Demo@JobsViewNavigator/View/JobsPushView/JobsPushView.m",
-				"业务逻辑/功能模块/Demo@JobsViewNavigator/ViewController/JobsViewNavigatorTestVC.m",
-				"业务逻辑/功能模块/Demo@JobsViewPush/JobsViewPushDemoVC/JobsViewPushDemoVC.m",
-				"业务逻辑/功能模块/Demo@JXCategoryPopup/JXCategoryPopupSubVC/JXCategoryPopupSubVC.m",
-				"业务逻辑/功能模块/Demo@JXCategoryPopup/JXCategoryPopupVC/JXCategoryPopupVC.m",
-				"业务逻辑/功能模块/Demo@JXCategoryView垂直表达/JXCategoryViewVerticalShowSubBaseVC/JXCategoryViewVerticalShowSubBaseVC.m",
-				"业务逻辑/功能模块/Demo@JXCategoryView垂直表达/JXCategoryViewVerticalShowVC/JXCategoryViewVerticalShowVC.m",
-				"业务逻辑/功能模块/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjChoiceStadiumView/BaiShaETProjChoiceStadiumView.m",
-				"业务逻辑/功能模块/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjCollectionHeaderView/BaiShaETProjCollectionHeaderView.m",
-				"业务逻辑/功能模块/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVCell/BaiShaETProjVIPSubCVCell_01/BaiShaETProjVIPSubCVCell_01.m",
-				"业务逻辑/功能模块/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVCell/BaiShaETProjVIPSubCVCell_02/BaiShaETProjVIPSubCVCell_02.m",
-				"业务逻辑/功能模块/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVCell/BaiShaETProjVIPSubCVCell_03/BaiShaETProjVIPSubCVCell_03.m",
-				"业务逻辑/功能模块/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVCell/BaiShaETProjVIPSubCVCell_04/BaiShaETProjVIPSubCVCell_04.m",
-				"业务逻辑/功能模块/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVCell/BaiShaETProjVIPSubCVCell_05/BaiShaETProjVIPSubCVCell_05.m",
-				"业务逻辑/功能模块/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVFooterView/BaiShaETProjVIPSubCVFooterView.m",
-				"业务逻辑/功能模块/Demo@JXCategoryView下拉headerView变大/ViewController/BaiShaETProjMembersSubsBaseVC/BaiShaETProjMembersSubsBaseVC.m",
-				"业务逻辑/功能模块/Demo@JXCategoryView下拉headerView变大/ViewController/JXCategoryViewWithHeaderViewSubVC/JXCategoryViewWithHeaderViewSubVC.m",
-				"业务逻辑/功能模块/Demo@JXCategoryView下拉headerView变大/ViewController/JXCategoryViewWithHeaderViewVC/JXCategoryViewWithHeaderViewVC.m",
-				"业务逻辑/功能模块/Demo@Masonry的应用与实践/MasonryVC/MasonryVC.m",
-				"业务逻辑/功能模块/Demo@Masonry的应用与实践/MSMineView2/MSMineView2.m",
-				"业务逻辑/功能模块/Demo@MicroAppLearning/JobsMicroAppDemoVC/JobsMicroAppDemoVC.m",
-				"业务逻辑/功能模块/Demo@MicroAppLearning/JobsMicroLearningBaseVC/JobsMicroLearningBaseVC.m",
-				"业务逻辑/功能模块/Demo@MicroAppLearning/JobsMicroPlatformDemoVC/JobsMicroPlatformDemoVC.m",
-				"业务逻辑/功能模块/Demo@MicroAppLearning/JobsMicroPlatformProvider/JobsMicroPlatformProvider.m",
-				"业务逻辑/功能模块/Demo@MicroAppLearning/JobsMicroPWADemoVC/JobsMicroPWADemoVC.m",
-				"业务逻辑/功能模块/Demo@MicroAppLearning/JobsMicroSandboxDemoVC/JobsMicroSandboxDemoVC.m",
-				"业务逻辑/功能模块/Demo@MicroAppLearning/JobsMicroSandboxStore/JobsMicroSandboxStore.m",
-				"业务逻辑/功能模块/Demo@MicroAppLearning/JobsMicroSessionDemoVC/JobsMicroSessionDemoVC.m",
-				"业务逻辑/功能模块/Demo@MicroAppLearning/JobsMicroWeakScriptHandler/JobsMicroWeakScriptHandler.m",
-				"业务逻辑/功能模块/Demo@MicroAppLearning/Resource/JobsMicroLearning.bundle",
-				"业务逻辑/功能模块/Demo@MicroAppLearning/WKWebView+JobsMicroFactory/WKWebView+JobsMicroFactory.m",
-				"业务逻辑/功能模块/Demo@NSProxy功能探究（只有在OC里面OK）/Model/MyProxy/MyProxy.m",
-				"业务逻辑/功能模块/Demo@NSProxy功能探究（只有在OC里面OK）/Model/Person/Person.m",
-				"业务逻辑/功能模块/Demo@NSProxy功能探究（只有在OC里面OK）/Model/RealServiceA/RealServiceA.m",
-				"业务逻辑/功能模块/Demo@NSProxy功能探究（只有在OC里面OK）/Model/RealServiceB/RealServiceB.m",
-				"业务逻辑/功能模块/Demo@NSProxy功能探究（只有在OC里面OK）/Model/WeakTarget/WeakTarget.m",
-				"业务逻辑/功能模块/Demo@NSProxy功能探究（只有在OC里面OK）/ViewController/NSProxyDemoVC/NSProxyDemoVC.m",
-				"业务逻辑/功能模块/Demo@OC动态添加类、方法列表、属性列表/OCDynamic/OCDynamic.m",
-				"业务逻辑/功能模块/Demo@OC动态添加类、方法列表、属性列表/OCDynamicRegisterVC/OCDynamicRegisterVC.m",
-				"业务逻辑/功能模块/Demo@PeekAndPop/ViewController/MyCollectionVC/MyCollectionVC.m",
-				"业务逻辑/功能模块/Demo@PeekAndPop/ViewController/MyTableVC/MyTableTableVC/MyTableTableVC.m",
-				"业务逻辑/功能模块/Demo@PeekAndPop/ViewController/PeekAndPopVC/PeekAndPopVC.m",
-				"业务逻辑/功能模块/Demo@PeekAndPop/ViewController/PreviewVC/PreviewVC.m",
-				"业务逻辑/功能模块/Demo@Progress/PHCycleView/PHCycleView.m",
-				"业务逻辑/功能模块/Demo@Progress/ProgressVC/JobsProgressVC/JobsProgressVC.m",
-				"业务逻辑/功能模块/Demo@PushTransformAnimation/A_VC/A_VC.m",
-				"业务逻辑/功能模块/Demo@PushTransformAnimation/Animation/BackAnimation/BackAnimation.m",
-				"业务逻辑/功能模块/Demo@PushTransformAnimation/Animation/PushAnimation/PushAnimation.m",
-				"业务逻辑/功能模块/Demo@PushTransformAnimation/B_VC/B_VC.m",
-				"业务逻辑/功能模块/Demo@PushTransformAnimation/MyFansTBVCell/MyFansTBVCell.m",
-				"业务逻辑/功能模块/Demo@SceneDelegate/JobsOCSceneCoordinator/JobsOCSceneCoordinator.m",
-				"业务逻辑/功能模块/Demo@SceneDelegate/JobsOCSceneDelegateDemoVC/JobsOCSceneDelegateDemoVC.m",
-				"业务逻辑/功能模块/Demo@TestBaseLabel/ViewController/TestBaseLabelVC/TestBaseLabelVC.m",
-				"业务逻辑/功能模块/Demo@TestIrregularView/ViewController/TestIrregularViewTestVC/TestIrregularViewTestVC.m",
-				"业务逻辑/功能模块/Demo@TestLabel/ViewController/TestLabelDemoModel/TestLabelDemoModel.m",
-				"业务逻辑/功能模块/Demo@TestLabel/ViewController/TestLabelDetailVC/TestLabelDetailVC.m",
-				"业务逻辑/功能模块/Demo@TestLabel/ViewController/TestLabelVC/TestLabelVC.m",
-				"业务逻辑/功能模块/Demo@Texture/View/TDButtonCellNode/TDButtonCellNode.m",
-				"业务逻辑/功能模块/Demo@Texture/View/TDDrawCellNode/TDDrawCellNode.m",
-				"业务逻辑/功能模块/Demo@Texture/View/TDDrawingNode/TDDrawingNode.m",
-				"业务逻辑/功能模块/Demo@Texture/View/TDEditableTextCellNode/TDEditableTextCellNode.m",
-				"业务逻辑/功能模块/Demo@Texture/View/TDHorizontalCarouselCellNode/TDHorizontalCarouselCellNode.m",
-				"业务逻辑/功能模块/Demo@Texture/View/TDHorizontalItemNode/TDHorizontalItemNode.m",
-				"业务逻辑/功能模块/Demo@Texture/View/TDImageCellNode/TDImageCellNode.m",
-				"业务逻辑/功能模块/Demo@Texture/View/TDMapCellNode/TDMapCellNode.m",
-				"业务逻辑/功能模块/Demo@Texture/View/TDNetImageCellNode/TDNetImageCellNode.m",
-				"业务逻辑/功能模块/Demo@Texture/View/TDTextCellNode/TDTextCellNode.m",
-				"业务逻辑/功能模块/Demo@Texture/View/TDVideoCellNode/TDVideoCellNode.m",
-				"业务逻辑/功能模块/Demo@Texture/ViewController/TextureDemoVC.m",
-				"业务逻辑/功能模块/Demo@TransparentRegion/TransparentRegionVC/TransparentRegionVC.m",
-				"业务逻辑/功能模块/Demo@UIButton子控件的排布/ViewController/CustomBtnDemoBaseVC/CustomBtnDemoBaseVC.m",
-				"业务逻辑/功能模块/Demo@UIButton子控件的排布/ViewController/CustomBtnImageBottomVC/CustomBtnImageBottomVC.m",
-				"业务逻辑/功能模块/Demo@UIButton子控件的排布/ViewController/CustomBtnImageLeadingVC/CustomBtnImageLeadingVC.m",
-				"业务逻辑/功能模块/Demo@UIButton子控件的排布/ViewController/CustomBtnImageTopVC/CustomBtnImageTopVC.m",
-				"业务逻辑/功能模块/Demo@UIButton子控件的排布/ViewController/CustomBtnImageTrailingVC/CustomBtnImageTrailingVC.m",
-				"业务逻辑/功能模块/Demo@UIButton子控件的排布/ViewController/CustomBtnVC/CustomBtnVC.m",
-				"业务逻辑/功能模块/Demo@UICollectionView实现重叠的卡包效果/View/BaiShaETProjBankAccMgmtCVCell/BaiShaETProjBankAccMgmtCVCell.m",
-				"业务逻辑/功能模块/Demo@UICollectionView实现重叠的卡包效果/ViewController/JobsWalletVC/JobsWalletVC.m",
-				"业务逻辑/功能模块/Demo@UILabel数字动效/JobsAnimatedNumberLabelDemoVC/JobsAnimatedNumberLabelDemoVC.m",
-				"业务逻辑/功能模块/Demo@UILabel文字旋转/ViewController/UILabelWordRotatingVC/UILabelWordRotatingVC.m",
-				"业务逻辑/功能模块/Demo@UIPresentationController的使用/JobsPresentationCtrl/JobsPresentationCtrl.m",
-				"业务逻辑/功能模块/Demo@UIPresentationController的使用/JobsPresentedVC/JobsPresentedVC.m",
-				"业务逻辑/功能模块/Demo@UIPresentationController的使用/JobsPresentingVC/JobsPresentingVC.m",
-				"业务逻辑/功能模块/Demo@UITableViewCell的折叠效果/Model/MSCommentModel/MSCommentModel.m",
-				"业务逻辑/功能模块/Demo@UITableViewCell的折叠效果/View/MSCommentTableHeaderFooterView/MSCommentTableHeaderFooterView.m",
-				"业务逻辑/功能模块/Demo@UITableViewCell的折叠效果/View/MSCommentTBVCell/MSCommentTBVCell.m",
-				"业务逻辑/功能模块/Demo@UITableViewCell的折叠效果/View/MSCommentView/MSCommentView.m",
-				"业务逻辑/功能模块/Demo@UITableViewCell的折叠效果/ViewController/UITBVCellFoldVC/UITBVCellFoldVC.m",
-				"业务逻辑/功能模块/Demo@UITableViewCellEditorVC/Model/JobsMsgDataModel/JobsMsgDataModel.m",
-				"业务逻辑/功能模块/Demo@UITableViewCellEditorVC/View/MsgEditBoardView/MsgEditBoardView.m",
-				"业务逻辑/功能模块/Demo@UITableViewCellEditorVC/ViewController/消息详情页/JobsMsgDetailVC/JobsMsgDetailVC.m",
-				"业务逻辑/功能模块/Demo@UITableViewCellEditorVC/ViewController/UITableViewCellEditorVC/UITableViewCellEditorVC.m",
-				"业务逻辑/功能模块/Demo@WebSocket/JobsWebSocketDemoVC/JobsWebSocketDemoVC.m",
-				"业务逻辑/功能模块/Demo@Widget/Support/JobsWidgetCenterBridge.swift",
-				"业务逻辑/功能模块/Demo@Widget/ViewController/WidgetVC/WidgetVC.m",
+				"启动入口/AppDelegate/AppDelegate.m",
+				"启动入口/AppDelegate/AppDelegate+Func/AppDelegate+Func.m",
+				"启动入口/AppDelegate/AppDelegate+TabBarCtr/AppDelegate+TabBarCtr.m",
+				"启动入口/AppDelegate/AppDelegate+UIApplicationDelegate/AppDelegate+UIApplicationDelegate.m",
+				"启动入口/AppDelegate/AppDelegate+UIApplicationDelegate/AppDelegate+UISceneSessionLifeCycle/AppDelegate+UISceneSessionLifeCycle.m",
+				"启动入口/main.m",
+				"启动入口/SceneDelegate/SceneDelegate.m",
+				"启动入口/SceneDelegate/SceneDelegate+UISceneDelegate/SceneDelegate+UISceneDelegate.m",
 				"业务逻辑/控制器/FMHomeWebVC/FMHomeWebVC.m",
 				"业务逻辑/控制器/ViewController@1/JobsOCDemoListSettingsVC/JobsOCDemoListSettingsVC.m",
 				"业务逻辑/控制器/ViewController@1/JobsOCDemoSectionModel/JobsOCDemoSectionModel.m",
-				"业务逻辑/控制器/ViewController@1/JobsOCRootFoldTableCell/JobsOCRootFoldTableCell.m",
 				"业务逻辑/控制器/ViewController@1/JobsOCRecentDemosVC/JobsOCRecentDemosVC.m",
+				"业务逻辑/控制器/ViewController@1/JobsOCRootFoldTableCell/JobsOCRootFoldTableCell.m",
 				"业务逻辑/控制器/ViewController@1/JobsOCWorldClockVC/JobsOCWorldClockVC.m",
 				"业务逻辑/控制器/ViewController@1/JobsOCWorldClockVC/Model/JobsOCWorldClockCatalog/JobsOCWorldClockCatalog.m",
 				"业务逻辑/控制器/ViewController@1/ViewController@1.m",
@@ -1919,8 +1502,343 @@
 				"业务逻辑/Common/JobsModel/UIKit数据束/UNNotificationRequestModel/UNNotificationRequestModel.m",
 				"业务逻辑/Common/JobsModel/UIKit数据束/URLManagerModel/URLManagerModel.m",
 				"业务逻辑/Common/JobsModel/UIKit数据束/UserDefaultModel/UserDefaultModel.m",
-				"业务逻辑/功能模块/Demo@RustOCR/JobsRustOCRDemoVC/JobsRustOCRDemoVC.m",
-				"业务逻辑/功能模块/Demo@RustOCR/SDK/JobsRustOCR/Resource/JobsRustOCRResources.bundle",
+				"业务逻辑/Demo@功能列表/录音与本地音频管理/Core/JobsOCAudioRecorder/JobsOCAudioRecorder.m",
+				"业务逻辑/Demo@功能列表/Demo@按钮完全覆盖Cell/JobsButtonCoverCellDemoListVC/JobsButtonCoverCellDemoListVC.m",
+				"业务逻辑/Demo@功能列表/Demo@按钮完全覆盖Cell/JobsButtonCoverCollectionCellDemoVC/JobsButtonCoverCollectionCellDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@按钮完全覆盖Cell/JobsButtonCoverTableCellDemoVC/JobsButtonCoverTableCellDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@本地通知/ViewController/LocalNotificationsVC.m",
+				"业务逻辑/Demo@功能列表/Demo@测试剪切板提示关闭/ViewController/CtrlClipboardCueVC/CtrlClipboardCueVC.m",
+				"业务逻辑/Demo@功能列表/Demo@抽奖轮盘/Model/LuckyWheelSegment/LuckyWheelSegment.m",
+				"业务逻辑/Demo@功能列表/Demo@抽奖轮盘/Model/ScrollDecelerator/ScrollDecelerator.m",
+				"业务逻辑/Demo@功能列表/Demo@抽奖轮盘/View/LuckyWheelView/LuckyWheelView.m",
+				"业务逻辑/Demo@功能列表/Demo@抽奖轮盘/ViewController/LotteryVC/LotteryVC.m",
+				"业务逻辑/Demo@功能列表/Demo@抽奖轮盘/ViewController/LuckyDiskDemoVC/LuckyDiskDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@抽奖轮盘/ViewController/LuckyWheelDemoVC/LuckyWheelDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@打马赛克/JobsMosaicBaseDemoVC/JobsMosaicBaseDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@打马赛克/JobsMosaicBrushDemoVC/JobsMosaicBrushDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@打马赛克/JobsMosaicBrushImageView/JobsMosaicBrushImageView.m",
+				"业务逻辑/Demo@功能列表/Demo@打马赛克/JobsMosaicDemoListVC/JobsMosaicDemoListVC.m",
+				"业务逻辑/Demo@功能列表/Demo@打马赛克/JobsMosaicWholeImageDemoVC/JobsMosaicWholeImageDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@打马赛克/UIImage+JobsMosaicDemo/UIImage+JobsMosaicDemo.m",
+				"业务逻辑/Demo@功能列表/Demo@倒计时进度条/JobsCountdownLayerDemoVC/JobsCountdownLayerDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@倒计时进度条/JobsProgressDemoVC/JobsProgressDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@倒计时进度条/JobsSysProgressDemoVC/JobsSysProgressDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@抖音双球刷新动画/JobsDouyinRefreshDemoVC/JobsDouyinRefreshDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@读取真机崩溃日志/JobsOCCrashLogVC/JobsOCCrashLogVC.m",
+				"业务逻辑/Demo@功能列表/Demo@多语言切换/ViewController/AppLanguageVC/AppLanguageVC.m",
+				"业务逻辑/Demo@功能列表/Demo@二维码和条形码/JobsQRCodeDemoVC/JobsQRCodeDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@发帖功能/View/JobsPostDelView/JobsPostDelView.m",
+				"业务逻辑/Demo@功能列表/Demo@发帖功能/ViewController/JobsPostVC/JobsPostVC.m",
+				"业务逻辑/Demo@功能列表/Demo@横屏UI切换/ViewController/LandscapeSwitchVC.m",
+				"业务逻辑/Demo@功能列表/Demo@截屏保护/JobsScreenshotProtectionDemoVC/JobsScreenshotProtectionDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@截屏保护/JobsScreenshotTipsDemoVC/JobsScreenshotTipsDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@苹果滑动开锁/SlideToUnlockDemoVC/SlideToUnlockDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@球形特效（可拖动点选）/JobsSphereDemoVC/JobsSphereDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@热更新/ViewController/HotRefreshVC/HotRefreshVC.m",
+				"业务逻辑/Demo@功能列表/Demo@日历功能模块/ViewController/CalendarVC/CalendarVC.m",
+				"业务逻辑/Demo@功能列表/Demo@设置手势密码/JobsMembersSubsBaseVC/JobsMembersSubsBaseVC.m",
+				"业务逻辑/Demo@功能列表/Demo@设置手势密码/JobsSettingGestureVC/JobsSettingGestureVC.m",
+				"业务逻辑/Demo@功能列表/Demo@手写板/JobsHandwritingCanvasView/JobsHandwritingCanvasView.m",
+				"业务逻辑/Demo@功能列表/Demo@手写板/JobsHandwritingDemoVC/JobsHandwritingDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@竖形菜单选择功能/Model/GoodsClassModel/GoodsClassModel.m",
+				"业务逻辑/Demo@功能列表/Demo@竖形菜单选择功能/View/弹框样式_10/BaiShaETProjPopupView10/BaiShaETProjPopupView10.m",
+				"业务逻辑/Demo@功能列表/Demo@竖形菜单选择功能/View/BaiShaETProjSearchView/BaiShaETProjSearchView.m",
+				"业务逻辑/Demo@功能列表/Demo@竖形菜单选择功能/View/FMGameCVCell/FMGameCVCell.m",
+				"业务逻辑/Demo@功能列表/Demo@竖形菜单选择功能/View/FMHomeMainBizSubView（可独立使用）/FMHomeMainBizSubView.m",
+				"业务逻辑/Demo@功能列表/Demo@竖形菜单选择功能/View/JobsVerticalMenuSubView/JobsVerticalMenuSubView.m",
+				"业务逻辑/Demo@功能列表/Demo@竖形菜单选择功能/View/VerticalMenuSubView/LeftCell（左边的标题）/LeftCell/LeftCell.m",
+				"业务逻辑/Demo@功能列表/Demo@竖形菜单选择功能/View/VerticalMenuSubView/ThreeClassCell（有UICollectionView）/ThreeClassCell/ThreeClassCell.m",
+				"业务逻辑/Demo@功能列表/Demo@竖形菜单选择功能/View/VerticalMenuSubView/TreeClassItemCell（最具体的Cell）/TreeClassItemCell/TreeClassItemCell.m",
+				"业务逻辑/Demo@功能列表/Demo@竖形菜单选择功能/ViewController/JobsVerticalMenuMainVC/JobsVerticalMenuMainVC.m",
+				"业务逻辑/Demo@功能列表/Demo@竖形菜单选择功能/ViewController/JobsVerticalMenuSubVC/JobsVerticalMenuSubVC.m",
+				"业务逻辑/Demo@功能列表/Demo@竖形菜单选择功能/ViewController/JobsVerticalMenuVC/JobsVerticalMenuVC@0/JobsVerticalMenuVC@0.m",
+				"业务逻辑/Demo@功能列表/Demo@竖形菜单选择功能/ViewController/JobsVerticalMenuVC/JobsVerticalMenuVC@1/JobsVerticalMenuVC@1.m",
+				"业务逻辑/Demo@功能列表/Demo@竖形菜单选择功能/ViewController/JobsVerticalMenuVC/JobsVerticalMenuVC@2/JobsVerticalMenuVC@2.m",
+				"业务逻辑/Demo@功能列表/Demo@数据库/Core Data/JobsCoreDataUserStore/JobsCoreDataUserStore.m",
+				"业务逻辑/Demo@功能列表/Demo@数据库/Core Data/ViewController/CoreDataVC/CoreDataVC.m",
+				"业务逻辑/Demo@功能列表/Demo@数据库/FMDB/JobsFMDBMgr/JobsFMDBMgr.m",
+				"业务逻辑/Demo@功能列表/Demo@数据库/FMDB/ViewController/FMDB_VC/FMDB_VC.m",
+				"业务逻辑/Demo@功能列表/Demo@数据库/Realm/Model/User_Realm/User_Realm.m",
+				"业务逻辑/Demo@功能列表/Demo@数据库/Realm/ViewController/Realm_VC/Realm_VC.m",
+				"业务逻辑/Demo@功能列表/Demo@数据库/WCDB/JobsWCDBDemoStore/JobsWCDBDemoStore.mm",
+				"业务逻辑/Demo@功能列表/Demo@数据库/WCDB/ViewController/JobsWCDBDemoVC/JobsWCDBDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@双端功能对齐/JobsSwiftParityAlertDemoVC/JobsSwiftParityAlertDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@双端功能对齐/JobsSwiftParityAnimatedButtonNumberDemoVC/JobsSwiftParityAnimatedButtonNumberDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@双端功能对齐/JobsSwiftParityControlEventsDemoVC/JobsSwiftParityControlEventsDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@双端功能对齐/JobsSwiftParityDashboardDemoVC/JobsSwiftParityDashboardDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@双端功能对齐/JobsSwiftParityDemoBaseVC/JobsSwiftParityDemoBaseVC.m",
+				"业务逻辑/Demo@功能列表/Demo@双端功能对齐/JobsSwiftParityEditProfileDemoVC/JobsSwiftParityEditProfileDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@双端功能对齐/JobsSwiftParityMomentsPreviewDemoVC/JobsSwiftParityMomentsPreviewDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@双端功能对齐/JobsSwiftParityOpenDemoVC/JobsSwiftParityOpenDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@双端功能对齐/JobsSwiftParityPDFDemoVC/JobsSwiftParityPDFDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@双端功能对齐/JobsSwiftParitySnowflakeDemoVC/JobsSwiftParitySnowflakeDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@双端功能对齐/JobsSwiftParityTaskCenterDemoVC/JobsSwiftParityTaskCenterDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@双端功能对齐/JobsSwiftParityThrottleDebounceDemoVC/JobsSwiftParityThrottleDebounceDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@双端功能对齐/JobsSwiftParityToastDemoVC/JobsSwiftParityToastDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@双端功能对齐/JobsSwiftParityTraitChangeDemoVC/JobsSwiftParityTraitChangeDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@头像伸缩与历史/JobsOCAvatarHistoryDemoVC/JobsOCAvatarHistoryDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@头像伸缩与历史/JobsOCAvatarHistoryView/JobsOCAvatarHistoryView.m",
+				"业务逻辑/Demo@功能列表/Demo@头像伸缩与历史/JobsAvatarHistorySample.mp4",
+				"业务逻辑/Demo@功能列表/Demo@语音消息与倍速播放/JobsOCVoicePlaybackDemoVC/JobsOCVoicePlaybackDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@语音消息与倍速播放/JobsOCVoicePlaybackBar/JobsOCVoicePlaybackBar.m",
+				"业务逻辑/Demo@功能列表/Demo@语音消息与倍速播放/JobsOCVoiceWaveformView/JobsOCVoiceWaveformView.m",
+				"业务逻辑/Demo@功能列表/Demo@语音消息与倍速播放/JobsVoiceDemoSample.wav",
+				"业务逻辑/Demo@功能列表/Demo@随机数测试模块/ViewController/RandomTestVC/RandomTestVC.m",
+				"业务逻辑/Demo@功能列表/Demo@探究猿题库网络框架（YTKNetwork）/Api/GetCustomerContactApi/GetCustomerContactApi.m",
+				"业务逻辑/Demo@功能列表/Demo@探究猿题库网络框架（YTKNetwork）/Api/GetImageApi/GetImageApi.m",
+				"业务逻辑/Demo@功能列表/Demo@探究猿题库网络框架（YTKNetwork）/Api/GetUserInfoApi/GetUserInfoApi.m",
+				"业务逻辑/Demo@功能列表/Demo@探究猿题库网络框架（YTKNetwork）/Api/JobsYTKDemoService/JobsYTKDemoService.m",
+				"业务逻辑/Demo@功能列表/Demo@探究猿题库网络框架（YTKNetwork）/Api/RegisterApi/RegisterApi.m",
+				"业务逻辑/Demo@功能列表/Demo@探究猿题库网络框架（YTKNetwork）/Api/UploadImageApi/UploadImageApi.m",
+				"业务逻辑/Demo@功能列表/Demo@探究猿题库网络框架（YTKNetwork）/YTKNetworkDemo/YTKNetworkStudyVC/YTKNetworkStudyVC.m",
+				"业务逻辑/Demo@功能列表/Demo@图片字符串化（加盐）存取/ViewController/PicToStrStoreSubC/PicToStrStoreSubVC/PicToStrStoreSubVC.m",
+				"业务逻辑/Demo@功能列表/Demo@图片字符串化（加盐）存取/ViewController/PicToStrStoreVC/PicToStrStoreVC.m",
+				"业务逻辑/Demo@功能列表/Demo@文字前面小圆点/ViewController/PointLabTestVC.m",
+				"业务逻辑/Demo@功能列表/Demo@系统导航栏/JobsNavigationDemoVC/JobsNavigationDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@相册选取图片和视频/ViewController/JobsShootingVC/JobsShootingVC.m",
+				"业务逻辑/Demo@功能列表/Demo@在Objc中实现协议扩展/ProtocolKitVC/PKProtocolExtension/改良版本/PKProtocolExtension.m",
+				"业务逻辑/Demo@功能列表/Demo@在Objc中实现协议扩展/ProtocolKitVC/ProtocolKitVC.m",
+				"业务逻辑/Demo@功能列表/Demo@长按点赞冒泡/JobsLongPressLikeDemoVC/JobsLongPressLikeDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@直播间滚动留言模块/JobsLiveCommentDemoVC/JobsLiveCommentDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@直播间滚动留言模块/JobsLiveInputBar/JobsLiveInputBar.m",
+				"业务逻辑/Demo@功能列表/Demo@直播间滚动留言模块/JobsLiveMsgCell/JobsLiveMsgCell.m",
+				"业务逻辑/Demo@功能列表/Demo@直播推流/JobsLiveStreamDemoVC/JobsLiveStreamDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@中国大陆居民身份证验证/JobsCNIDDemoVC/JobsCNIDDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@钟/JobsClockDemoVC/JobsClockDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@字符串解压缩/ViewController/CompressStrVC.m",
+				"业务逻辑/Demo@功能列表/Demo@自定义UITableViewCell内置控件距离并添加复制按钮/View/订单详情Cell/BaiShaETProjOrderDetailsCVCell/BaiShaETProjOrderDetailsCVCell.m",
+				"业务逻辑/Demo@功能列表/Demo@自定义UITableViewCell内置控件距离并添加复制按钮/ViewController/CustomTableViewCellVC/CustomTableViewCellVC.m",
+				"业务逻辑/Demo@功能列表/Demo@应用间跳转/JobsOCAppSwitchDemoVC/JobsOCAppSwitchDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@App图标切换/ViewController/AppIconSwitchingVC/AppIconSwitchingVC.m",
+				"业务逻辑/Demo@功能列表/Demo@ARKit/JobsARKitDemoVC/JobsARKitDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@ARKit/JobsARKitScene/JobsARKitScene.m",
+				"业务逻辑/Demo@功能列表/Demo@ARKit/JobsARKitText/JobsARKitText.m",
+				"业务逻辑/Demo@功能列表/Demo@ARKit/Resource/JobsARKit.json",
+				"业务逻辑/Demo@功能列表/Demo@CoreMotion/JobsCoreMotionDemoVC/JobsCoreMotionDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@CoreTextLearning/CoreTextLearningCore/NotifiManager/NotifiManager.m",
+				"业务逻辑/Demo@功能列表/Demo@CoreTextLearning/CoreTextLearningCore/NotifiOperation/NotifiOperation.m",
+				"业务逻辑/Demo@功能列表/Demo@CoreTextLearning/CoreTextLearningCore/NotifiViewFactory/NotifiViewFactory.m",
+				"业务逻辑/Demo@功能列表/Demo@CoreTextLearning/View/CutomView/CutomView.m",
+				"业务逻辑/Demo@功能列表/Demo@CoreTextLearning/View/NotifiView/NotifiView.m",
+				"业务逻辑/Demo@功能列表/Demo@CoreTextLearning/ViewController/CoreTextLearningVC.m",
+				"业务逻辑/Demo@功能列表/Demo@CXB/View/UIView+layout.m",
+				"业务逻辑/Demo@功能列表/Demo@CXB/ViewController/CXBVC.m",
+				"业务逻辑/Demo@功能列表/Demo@Douyin_ZFPlayer/Model/VideoModel/VideoModel.m",
+				"业务逻辑/Demo@功能列表/Demo@Douyin_ZFPlayer/View/JobsPlayerTBVCell/JobsPlayerTBVCell.m",
+				"业务逻辑/Demo@功能列表/Demo@Douyin_ZFPlayer/View/JobsRightBtnsView/JobsRightBtnsView.m",
+				"业务逻辑/Demo@功能列表/Demo@Douyin_ZFPlayer/View/JobsVideoTBVCell/JobsVideoTBVCell.m",
+				"业务逻辑/Demo@功能列表/Demo@Douyin_ZFPlayer/View/ZFDouYinControlView/ZFDouYinControlView.m",
+				"业务逻辑/Demo@功能列表/Demo@Douyin_ZFPlayer/ViewController/Douyin_ZFPlayerVC@1/Douyin_ZFPlayerVC@1.m",
+				"业务逻辑/Demo@功能列表/Demo@Douyin_ZFPlayer/ViewController/Douyin_ZFPlayerVC@2/Douyin_ZFPlayerVC@2.m",
+				"业务逻辑/Demo@功能列表/Demo@Douyin_ZFPlayer/ViewController/JobsZFPlayerDemoListVC/JobsZFPlayerDemoListVC.m",
+				"业务逻辑/Demo@功能列表/Demo@DynamicView/ViewController/DynamicViewTestVC/DynamicViewTestVC.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-JobsExcelView/Model/JobsExcelConfigureViewModel/JobsExcelConfigureViewModel.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-JobsExcelView/View/Cell/UICollectionViewCell/JobsTopViewItem/JobsTopViewItem.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-JobsExcelView/View/Cell/UICollectionViewCell/MainTableViewCellItem/MainTableViewCellItem.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-JobsExcelView/View/Cell/UITableViewCell/MainTableViewCell/MainTableViewCell.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-JobsExcelView/View/Cell/UITableViewCell/TableViewOneCell/TableViewOneCell.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-JobsExcelView/View/JobsExcelContentView/JobsExcelContentView.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-JobsExcelView/View/JobsExcelLeftListView/JobsExcelLeftListView.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-JobsExcelView/View/JobsExcelTopHeadView/JobsExcelTopHeadView.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-JobsExcelView/View/JobsExcelView/JobsExcelView.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-JobsExcelView/ViewController/JobsExcelVC.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/ChannelCell/ChannelCell.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/DateCell/DateCell.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/DayTitleCell/DayTitleCell.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/HeaderCell/HeaderCell.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/HourCell/HourCell.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/MyBlankCell/MyBlankCell.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/ScheduleCell/ScheduleCell.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/SlotCell/SlotCell.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/TextCell/TextCell.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/TimeCell/TimeCell.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/TimeTitleCell/TimeTitleCell.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/ZMJChartBarCell/ZMJChartBarCell.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/ZMJHeaderCell/ZMJHeaderCell.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/ZMJTaskCell/ZMJTaskCell.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-SpreadsheetView/View/ZMJCells/ZMJTextCell/ZMJTextCell.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-SpreadsheetView/View/ZMJTask/ZMJTask.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-SpreadsheetView/View/ZMJTaskView/ZMJTaskView.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-SpreadsheetView/ViewController/ZMJClassDataVC/ZMJClassDataVC.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-SpreadsheetView/ViewController/ZMJGanttListVC/ZMJGanttListVC.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-SpreadsheetView/ViewController/ZMJSchedule/ZMJScheduleVC.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/Excel-SpreadsheetView/ViewController/ZMJTimeableVC/ZMJTimeableVC.m",
+				"业务逻辑/Demo@功能列表/Demo@Excel/ExcelVC/ViewController/ExcelVC.m",
+				"业务逻辑/Demo@功能列表/Demo@Flutter/NativeWebViewPlugin/NativeWebViewPlugin.m",
+				"业务逻辑/Demo@功能列表/Demo@Flutter/WebViewController/WebViewController.m",
+				"业务逻辑/Demo@功能列表/Demo@GXCardViewDemo/GXCardViewDemoVC/GXCardViewDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsAppDoor-2/Outlines/™Whisky On The Rocks® 2020-12-12 11.17.46.mp4",
+				"业务逻辑/Demo@功能列表/Demo@JobsAppDoor-2/Outlines/™Whisky On The Rocks® 2020-12-12 11.17.50.mp4",
+				"业务逻辑/Demo@功能列表/Demo@JobsAppDoor-2/View/找回密码相关页面/找回密码第二步/ForgetCodeStep_02View/ForgetCodeStep_02View.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsAppDoor-2/View/找回密码相关页面/找回密码第一步/ForgetCodeStep_01View/ForgetCodeStep_01View.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsAppDoor-2/View/找回密码相关页面/找回密码流程图/FindCodeFlowChartView/FindCodeFlowChartView.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsAppDoor/JobsAppDoorDemoListVC/JobsAppDoorDemoListVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsBluetooth/JobsBluetoothDemoVC/JobsBluetoothDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsBluetooth/JobsBluetoothDemoVC/JobsBluetoothFeatureDemoVC/JobsBluetoothFeatureDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsComment/JobsCommentCore/Model/JobsCommentConfig/JobsCommentConfig.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsComment/JobsCommentCore/Model/JobsCommentModel/JobsCommentModel.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsComment/JobsCommentCore/View/二级标题/JobsInfoTBVCell/JobsInfoTBVCell.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsComment/JobsCommentCore/View/二级标题/JobsLoadMoreTBVCell/JobsLoadMoreTBVCell.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsComment/JobsCommentCore/View/一级标题/JobsCommentPopUpView_viewForHeaderInSection/JobsCommentPopUpView_viewForHeaderInSection.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsComment/JobsCommentCore/View/JobsCommentTitleHeaderView/JobsCommentTitleHeaderView.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsComment/JobsCommentCore/ViewController/JobsCommentCoreVC/JobsCommentCoreVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsComment/JobsCommentCore/ViewController/JobsPopUpVC/JobsPopUpVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsComment/JobsCommentVC/JobsCommentVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsDebugPanel/JobsDebugPanelDemoVC/JobsDebugPanelDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsDebugPanel/JobsDebugPanelProbeRequest/JobsDebugPanelProbeRequest.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsDeviceDescription/JobsDeviceCollectionClient/JobsDeviceCollectionClient.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsDeviceDescription/JobsDeviceCollectionText/JobsDeviceCollectionText.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsDeviceDescription/JobsDeviceDescription/JobsDeviceDescription.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsDeviceDescription/JobsDeviceInfoItem/JobsDeviceInfoItem.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsDeviceDescription/JobsUserInfoVC/JobsUserInfoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsDeviceGuard/JobsDeviceGuardDemoVC/JobsDeviceGuardDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsDeviceGuardLaunch/JobsOCDeviceGuardBlockedVC/JobsOCDeviceGuardBlockedVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsDeviceGuardLaunch/JobsOCDeviceGuardLaunchDecision/JobsOCDeviceGuardLaunchDecision.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsDeviceGuardLaunch/JobsOCDeviceGuardLaunchGate/JobsOCDeviceGuardLaunchGate.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsDropDownList/JobsDropDownListVC/JobsDropDownListVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsEmptyDataView/UICollectionView+EmptyData/UICollectionView+EmptyData.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsEmptyDataView/UITableView+EmptyData/UITableView+EmptyData.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsGraphicCaptcha/JobsGraphicCaptchaDemoVC/JobsGraphicCaptchaDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsIconfont/JobsIconfontDemoVCs/JobsIconfontDemoVCs.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsIM/JobsIMComponent/JobsIMCore/JobsIMCoreView/JobsIMChatInfoTBVCell/JobsIMChatInfoTBVCell.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsIM/JobsIMComponent/JobsIMCore/JobsIMCoreView/JobsIMInputview/JobsIMInputview.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsIM/JobsIMComponent/JobsIMCore/JobsIMVC/JobsIMVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsIM/JobsIMComponent/JobsIMListView/JobsIMListView.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsIM/JobsIMComponent/JobsIMListView/TableViewCell/JobsIMListTBVCell/JobsIMListTBVCell.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsIM/JobsIMComponent/JobsIMModel/JobsIMChatInfoModel/JobsIMChatInfoModel.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsIM/JobsIMComponent/JobsIMModel/JobsIMListDataModel/JobsIMListDataModel.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsIM/JobsIMComponent/JobsIMModel/MGSwipeButtonModel/MGSwipeButtonModel.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsIM/JobsIMShowVC/JobsIMShowVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsLinkageMenuView/JobsLinkageMenuViewDemoVC/JobsLinkageMenuViewDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsOCAudioRecorder/JobsOCAudioRecorderDemoVC/JobsOCAudioRecorderDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsOCComment/JobsOCCommentDemoVC/JobsOCCommentDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsOCComment/JobsOCCommentModeDetailVC/JobsOCCommentModeDetailVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsOCCountryCodeCtrl/JobsOCCountryCodeCtrl/JobsOCCountryCodeCtrl.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsOCCountryCodeCtrl/JobsOCCountryCodeCtrlDemoVC/JobsOCCountryCodeCtrlDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsOCExcel/JobsOCExcelDemoCell/JobsOCExcelDemoCell.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsOCExcel/JobsOCExcelDemoVC/JobsOCExcelDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsOCGraphicCaptcha/JobsOCGraphicCaptchaDemoVC/JobsOCGraphicCaptchaDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsOCKeyboardMgr/JobsOCKeyboardMgrDemoVC/JobsOCKeyboardMgrDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsOCMarkdown/JobsOCMarkdownDocumentsDemoVC/JobsOCMarkdownDocumentsDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsOCNumberStepper/JobsOCNumberStepperDemoVC/JobsOCNumberStepperDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsOCRefresher/JobsOCRefresherDemoVC/JobsOCRefresherDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsOCSearcherCore/JobsOCSearcherDemoVC/JobsOCSearcherDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsOCSearcherCore/View/JobsOCSearcherBar/JobsOCSearcherBar.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsOCSkeletonView/JobsOCSkeletonUser/JobsOCSkeletonUser.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsOCSkeletonView/JobsOCSkeletonUserCell/JobsOCSkeletonUserCell.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsOCSkeletonView/JobsOCSkeletonViewDemoVC/JobsOCSkeletonViewDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsSideDrawer/JobsSideDrawerDemoVC/JobsSideDrawerDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsTabBarCtrl/JobsTabBarCtrlDemoVC/JobsTabBarCtrlDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsTimer/JobsLuckyEnvelopeRain/Core/JobsRedPacketRainConfig/JobsRedPacketRainConfig.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsTimer/JobsLuckyEnvelopeRain/Core/JobsRedPacketRainView/JobsRedPacketRainView.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsTimer/JobsMarqueeView/Core/JobsMarqueeView/JobsMarqueeViewCore/JobsMarqueeViewCore.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsTimer/View/JobsCountdownView/JobsCountdownView.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsTimer/ViewController/JobsCountdownButtonDemoVC/JobsCountdownButtonDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsTimer/ViewController/JobsImageRotationDemoVC/JobsImageRotationDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsTimer/ViewController/JobsMarqueeViewDemoVC/JobsMarqueeViewDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsTimer/ViewController/JobsMultiTimerTableDemoVC/JobsMultiTimerTableDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsTimer/ViewController/JobsOCTimerMgrDemoVC/JobsOCTimerMgrDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsTimer/ViewController/JobsRedPacketRainDemoVC/JobsRedPacketRainDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsTimer/ViewController/JobsTimerDemoListVC/JobsTimerDemoListVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsTimer/ViewController/JobsTimerVC/JobsTimerVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsTimer/ViewController/UILabelScrollingDemoVC/UILabelScrollingDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsViewNavigator/View/JobsPushView/JobsPushView.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsViewNavigator/ViewController/JobsViewNavigatorTestVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JobsViewPush/JobsViewPushDemoVC/JobsViewPushDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryPopup/JXCategoryPopupSubVC/JXCategoryPopupSubVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryPopup/JXCategoryPopupVC/JXCategoryPopupVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryView垂直表达/JXCategoryViewVerticalShowSubBaseVC/JXCategoryViewVerticalShowSubBaseVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryView垂直表达/JXCategoryViewVerticalShowVC/JXCategoryViewVerticalShowVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjChoiceStadiumView/BaiShaETProjChoiceStadiumView.m",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjCollectionHeaderView/BaiShaETProjCollectionHeaderView.m",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVCell/BaiShaETProjVIPSubCVCell_01/BaiShaETProjVIPSubCVCell_01.m",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVCell/BaiShaETProjVIPSubCVCell_02/BaiShaETProjVIPSubCVCell_02.m",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVCell/BaiShaETProjVIPSubCVCell_03/BaiShaETProjVIPSubCVCell_03.m",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVCell/BaiShaETProjVIPSubCVCell_04/BaiShaETProjVIPSubCVCell_04.m",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVCell/BaiShaETProjVIPSubCVCell_05/BaiShaETProjVIPSubCVCell_05.m",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryView下拉headerView变大/View/BaiShaETProjVIPSubCVFooterView/BaiShaETProjVIPSubCVFooterView.m",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryView下拉headerView变大/ViewController/BaiShaETProjMembersSubsBaseVC/BaiShaETProjMembersSubsBaseVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryView下拉headerView变大/ViewController/JXCategoryViewWithHeaderViewSubVC/JXCategoryViewWithHeaderViewSubVC.m",
+				"业务逻辑/Demo@功能列表/Demo@JXCategoryView下拉headerView变大/ViewController/JXCategoryViewWithHeaderViewVC/JXCategoryViewWithHeaderViewVC.m",
+				"业务逻辑/Demo@功能列表/Demo@Masonry的应用与实践/MasonryVC/MasonryVC.m",
+				"业务逻辑/Demo@功能列表/Demo@Masonry的应用与实践/MSMineView2/MSMineView2.m",
+				"业务逻辑/Demo@功能列表/Demo@MicroAppLearning/JobsMicroAppDemoVC/JobsMicroAppDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@MicroAppLearning/JobsMicroLearningBaseVC/JobsMicroLearningBaseVC.m",
+				"业务逻辑/Demo@功能列表/Demo@MicroAppLearning/JobsMicroPlatformDemoVC/JobsMicroPlatformDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@MicroAppLearning/JobsMicroPlatformProvider/JobsMicroPlatformProvider.m",
+				"业务逻辑/Demo@功能列表/Demo@MicroAppLearning/JobsMicroPWADemoVC/JobsMicroPWADemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@MicroAppLearning/JobsMicroSandboxDemoVC/JobsMicroSandboxDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@MicroAppLearning/JobsMicroSandboxStore/JobsMicroSandboxStore.m",
+				"业务逻辑/Demo@功能列表/Demo@MicroAppLearning/JobsMicroSessionDemoVC/JobsMicroSessionDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@MicroAppLearning/JobsMicroWeakScriptHandler/JobsMicroWeakScriptHandler.m",
+				"业务逻辑/Demo@功能列表/Demo@MicroAppLearning/Resource/JobsMicroLearning.bundle",
+				"业务逻辑/Demo@功能列表/Demo@MicroAppLearning/WKWebView+JobsMicroFactory/WKWebView+JobsMicroFactory.m",
+				"业务逻辑/Demo@功能列表/Demo@NSProxy功能探究（只有在OC里面OK）/Model/MyProxy/MyProxy.m",
+				"业务逻辑/Demo@功能列表/Demo@NSProxy功能探究（只有在OC里面OK）/Model/Person/Person.m",
+				"业务逻辑/Demo@功能列表/Demo@NSProxy功能探究（只有在OC里面OK）/Model/RealServiceA/RealServiceA.m",
+				"业务逻辑/Demo@功能列表/Demo@NSProxy功能探究（只有在OC里面OK）/Model/RealServiceB/RealServiceB.m",
+				"业务逻辑/Demo@功能列表/Demo@NSProxy功能探究（只有在OC里面OK）/Model/WeakTarget/WeakTarget.m",
+				"业务逻辑/Demo@功能列表/Demo@NSProxy功能探究（只有在OC里面OK）/ViewController/NSProxyDemoVC/NSProxyDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@OC动态添加类、方法列表、属性列表/OCDynamic/OCDynamic.m",
+				"业务逻辑/Demo@功能列表/Demo@OC动态添加类、方法列表、属性列表/OCDynamicRegisterVC/OCDynamicRegisterVC.m",
+				"业务逻辑/Demo@功能列表/Demo@PeekAndPop/ViewController/MyCollectionVC/MyCollectionVC.m",
+				"业务逻辑/Demo@功能列表/Demo@PeekAndPop/ViewController/MyTableVC/MyTableTableVC/MyTableTableVC.m",
+				"业务逻辑/Demo@功能列表/Demo@PeekAndPop/ViewController/PeekAndPopVC/PeekAndPopVC.m",
+				"业务逻辑/Demo@功能列表/Demo@PeekAndPop/ViewController/PreviewVC/PreviewVC.m",
+				"业务逻辑/Demo@功能列表/Demo@Progress/PHCycleView/PHCycleView.m",
+				"业务逻辑/Demo@功能列表/Demo@Progress/ProgressVC/JobsProgressVC/JobsProgressVC.m",
+				"业务逻辑/Demo@功能列表/Demo@PushTransformAnimation/A_VC/A_VC.m",
+				"业务逻辑/Demo@功能列表/Demo@PushTransformAnimation/Animation/BackAnimation/BackAnimation.m",
+				"业务逻辑/Demo@功能列表/Demo@PushTransformAnimation/Animation/PushAnimation/PushAnimation.m",
+				"业务逻辑/Demo@功能列表/Demo@PushTransformAnimation/B_VC/B_VC.m",
+				"业务逻辑/Demo@功能列表/Demo@PushTransformAnimation/MyFansTBVCell/MyFansTBVCell.m",
+				"业务逻辑/Demo@功能列表/Demo@RustOCR/JobsRustOCRDemoVC/JobsRustOCRDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Resource/JobsRustOCRResources.bundle",
+				"业务逻辑/Demo@功能列表/Demo@SceneDelegate/JobsOCSceneCoordinator/JobsOCSceneCoordinator.m",
+				"业务逻辑/Demo@功能列表/Demo@SceneDelegate/JobsOCSceneDelegateDemoVC/JobsOCSceneDelegateDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@TestBaseLabel/ViewController/TestBaseLabelVC/TestBaseLabelVC.m",
+				"业务逻辑/Demo@功能列表/Demo@TestIrregularView/ViewController/TestIrregularViewTestVC/TestIrregularViewTestVC.m",
+				"业务逻辑/Demo@功能列表/Demo@TestLabel/ViewController/TestLabelDemoModel/TestLabelDemoModel.m",
+				"业务逻辑/Demo@功能列表/Demo@TestLabel/ViewController/TestLabelDetailVC/TestLabelDetailVC.m",
+				"业务逻辑/Demo@功能列表/Demo@TestLabel/ViewController/TestLabelVC/TestLabelVC.m",
+				"业务逻辑/Demo@功能列表/Demo@Texture/View/TDButtonCellNode/TDButtonCellNode.m",
+				"业务逻辑/Demo@功能列表/Demo@Texture/View/TDDrawCellNode/TDDrawCellNode.m",
+				"业务逻辑/Demo@功能列表/Demo@Texture/View/TDDrawingNode/TDDrawingNode.m",
+				"业务逻辑/Demo@功能列表/Demo@Texture/View/TDEditableTextCellNode/TDEditableTextCellNode.m",
+				"业务逻辑/Demo@功能列表/Demo@Texture/View/TDHorizontalCarouselCellNode/TDHorizontalCarouselCellNode.m",
+				"业务逻辑/Demo@功能列表/Demo@Texture/View/TDHorizontalItemNode/TDHorizontalItemNode.m",
+				"业务逻辑/Demo@功能列表/Demo@Texture/View/TDImageCellNode/TDImageCellNode.m",
+				"业务逻辑/Demo@功能列表/Demo@Texture/View/TDMapCellNode/TDMapCellNode.m",
+				"业务逻辑/Demo@功能列表/Demo@Texture/View/TDNetImageCellNode/TDNetImageCellNode.m",
+				"业务逻辑/Demo@功能列表/Demo@Texture/View/TDTextCellNode/TDTextCellNode.m",
+				"业务逻辑/Demo@功能列表/Demo@Texture/View/TDVideoCellNode/TDVideoCellNode.m",
+				"业务逻辑/Demo@功能列表/Demo@Texture/ViewController/TextureDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@TransparentRegion/TransparentRegionVC/TransparentRegionVC.m",
+				"业务逻辑/Demo@功能列表/Demo@UIButton子控件的排布/ViewController/CustomBtnDemoBaseVC/CustomBtnDemoBaseVC.m",
+				"业务逻辑/Demo@功能列表/Demo@UIButton子控件的排布/ViewController/CustomBtnImageBottomVC/CustomBtnImageBottomVC.m",
+				"业务逻辑/Demo@功能列表/Demo@UIButton子控件的排布/ViewController/CustomBtnImageLeadingVC/CustomBtnImageLeadingVC.m",
+				"业务逻辑/Demo@功能列表/Demo@UIButton子控件的排布/ViewController/CustomBtnImageTopVC/CustomBtnImageTopVC.m",
+				"业务逻辑/Demo@功能列表/Demo@UIButton子控件的排布/ViewController/CustomBtnImageTrailingVC/CustomBtnImageTrailingVC.m",
+				"业务逻辑/Demo@功能列表/Demo@UIButton子控件的排布/ViewController/CustomBtnVC/CustomBtnVC.m",
+				"业务逻辑/Demo@功能列表/Demo@UICollectionView实现重叠的卡包效果/View/BaiShaETProjBankAccMgmtCVCell/BaiShaETProjBankAccMgmtCVCell.m",
+				"业务逻辑/Demo@功能列表/Demo@UICollectionView实现重叠的卡包效果/ViewController/JobsWalletVC/JobsWalletVC.m",
+				"业务逻辑/Demo@功能列表/Demo@UILabel数字动效/JobsAnimatedNumberLabelDemoVC/JobsAnimatedNumberLabelDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@UILabel文字旋转/ViewController/UILabelWordRotatingVC/UILabelWordRotatingVC.m",
+				"业务逻辑/Demo@功能列表/Demo@UIPresentationController的使用/JobsPresentationCtrl/JobsPresentationCtrl.m",
+				"业务逻辑/Demo@功能列表/Demo@UIPresentationController的使用/JobsPresentedVC/JobsPresentedVC.m",
+				"业务逻辑/Demo@功能列表/Demo@UIPresentationController的使用/JobsPresentingVC/JobsPresentingVC.m",
+				"业务逻辑/Demo@功能列表/Demo@UITableViewCell的折叠效果/Model/MSCommentModel/MSCommentModel.m",
+				"业务逻辑/Demo@功能列表/Demo@UITableViewCell的折叠效果/View/MSCommentTableHeaderFooterView/MSCommentTableHeaderFooterView.m",
+				"业务逻辑/Demo@功能列表/Demo@UITableViewCell的折叠效果/View/MSCommentTBVCell/MSCommentTBVCell.m",
+				"业务逻辑/Demo@功能列表/Demo@UITableViewCell的折叠效果/View/MSCommentView/MSCommentView.m",
+				"业务逻辑/Demo@功能列表/Demo@UITableViewCell的折叠效果/ViewController/UITBVCellFoldVC/UITBVCellFoldVC.m",
+				"业务逻辑/Demo@功能列表/Demo@UITableViewCellEditorVC/Model/JobsMsgDataModel/JobsMsgDataModel.m",
+				"业务逻辑/Demo@功能列表/Demo@UITableViewCellEditorVC/View/MsgEditBoardView/MsgEditBoardView.m",
+				"业务逻辑/Demo@功能列表/Demo@UITableViewCellEditorVC/ViewController/消息详情页/JobsMsgDetailVC/JobsMsgDetailVC.m",
+				"业务逻辑/Demo@功能列表/Demo@UITableViewCellEditorVC/ViewController/UITableViewCellEditorVC/UITableViewCellEditorVC.m",
+				"业务逻辑/Demo@功能列表/Demo@WebSocket/JobsWebSocketDemoVC/JobsWebSocketDemoVC.m",
+				"业务逻辑/Demo@功能列表/Demo@Widget/Support/JobsWidgetCenterBridge.swift",
+				"业务逻辑/Demo@功能列表/Demo@Widget/ViewController/WidgetVC/WidgetVC.m",
 			);
 			target = C55C795C2E16748E00B56985 /* JobsOCBaseConfigDemo */;
 		};
@@ -1980,6 +1898,13 @@
 			path = "项目相关报告";
 			sourceTree = "<group>";
 		};
+		F72026112000000100C0DE01 /* JobsOCWidgetShared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = JobsOCWidgetShared;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -2009,6 +1934,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7D5B253EBFB770539B858259 /* Pods_JobsOCBaseConfigDemoTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2056,6 +1982,7 @@
 				F842EFB9BA9E5E25D462D1CD /* CoreGraphics.framework */,
 				C4F94BBA69A8D9A8FE5270FD /* CoreML.framework */,
 				703FAACF22AED87EE0D21355 /* libc++.tbd */,
+				7C93E643D7BC52EBE06D972D /* Pods_JobsOCBaseConfigDemoTests.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -2065,6 +1992,8 @@
 			children = (
 				FA847A5EB5BF97692168C819 /* Pods-JobsOCBaseConfigDemo.debug.xcconfig */,
 				B98CFB888978DDF24FA0B969 /* Pods-JobsOCBaseConfigDemo.release.xcconfig */,
+				FDDF4EC54D7A0940369B809F /* Pods-JobsOCBaseConfigDemoTests.debug.xcconfig */,
+				F79FFE42BAD0AA50F4A23560 /* Pods-JobsOCBaseConfigDemoTests.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -2083,13 +2012,14 @@
 				F71515152026111500000001 /* 项目相关报告 */,
 				C51DCC8E3012764600ACBEEE /* JobsOCBaseConfigDemo */,
 				7AA0BD540D6D1CC68CF03F01 /* Libs */,
+				F72026112000000100C0DE01 /* JobsOCWidgetShared */,
 				C51D9D1E30124DF400ACBEEE /* JobsOCWidgetExtension */,
 				C2EEF147B80217A054CE6DBF /* ScriptsByPods */,
 				C55C795E2E16748E00B56985 /* Products */,
 				ACDEB1DDA32F2109D29FC8B6 /* Pods */,
 				832FDACB9A3ADEA1B748F175 /* Frameworks */,
 				EC99C98DC1739E7CF6A86BD7 /* 自动化测试 */,
-				C5C5B1D930A873FE00ADF875 /* Recovered References */,
+				C59FCF3730AF20E00021DF83 /* Recovered References */,
 				ADA6B062ACFFF93B23240DE7 /* JobsRustOCRLegacy */,
 			);
 			sourceTree = "<group>";
@@ -2125,121 +2055,45 @@
 			path = JobsOCBaseConfigDemoUITests;
 			sourceTree = "<group>";
 		};
-		C5C5108F30A8797F00ADF875 /* Products */ = {
+		C59F052630AF20E00021DF83 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				C5C51B9530A879A400ADF875 /* JobsCrashCrawler.xctest */,
+				C59F278830AF210A0021DF83 /* JobsCrashCrawler.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		C5C5109130A8797F00ADF875 /* Products */ = {
+		C59F052830AF20E00021DF83 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				C5C51B9230A879A400ADF875 /* JobsCrashCrawler.xctest */,
+				C59F278B30AF210A0021DF83 /* JobsCrashCrawler.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		C5C51B4030A874F300ADF875 /* Products */ = {
+		C59FACCC30AF20060021DF83 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				C5C51CEF30A8755100ADF875 /* JobsCrashCrawler.xctest */,
+				C59FAE3630AF201C0021DF83 /* JobsCrashCrawler.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		C5C51B4230A874F300ADF875 /* Products */ = {
+		C59FACCE30AF20060021DF83 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				C5C51CF230A8755100ADF875 /* JobsCrashCrawler.xctest */,
+				C59FAE3330AF201C0021DF83 /* JobsCrashCrawler.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		C5C59A9830A877BB00ADF875 /* Products */ = {
+		C59FCF3730AF20E00021DF83 /* Recovered References */ = {
 			isa = PBXGroup;
 			children = (
-				C5C59C3430A877CE00ADF875 /* JobsCrashCrawler.xctest */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		C5C59A9A30A877BB00ADF875 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				C5C59C3130A877CE00ADF875 /* JobsCrashCrawler.xctest */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		C5C5A82130A8718E00ADF875 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				C5C5A87030A8732900ADF875 /* JobsCrashCrawler.xctest */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		C5C5A82330A8718E00ADF875 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				C5C5A86D30A8732900ADF875 /* JobsCrashCrawler.xctest */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		C5C5B1D930A873FE00ADF875 /* Recovered References */ = {
-			isa = PBXGroup;
-			children = (
-				C5C5A7DC30A8718E00ADF875 /* JobsCrashCrawler.xcodeproj */,
-				C5C5A80230A8718E00ADF875 /* JobsCrashCrawler.xcodeproj */,
-				C5C5E61630A873FF00ADF875 /* JobsCrashCrawler.xcodeproj */,
-				C5C5E5F030A873FF00ADF875 /* JobsCrashCrawler.xcodeproj */,
-				C5C51AF330A874F300ADF875 /* JobsCrashCrawler.xcodeproj */,
-				C5C51ACD30A874F300ADF875 /* JobsCrashCrawler.xcodeproj */,
-				C5C59A2330A877BB00ADF875 /* JobsCrashCrawler.xcodeproj */,
-				C5C59A4930A877BB00ADF875 /* JobsCrashCrawler.xcodeproj */,
-				C5C5101A30A8797F00ADF875 /* JobsCrashCrawler.xcodeproj */,
-				C5C5104030A8797F00ADF875 /* JobsCrashCrawler.xcodeproj */,
-				C5C5FC3030A87EF700ADF875 /* JobsCrashCrawler.xcodeproj */,
-				C5C5FC0A30A87EF700ADF875 /* JobsCrashCrawler.xcodeproj */,
-				C5DD315F30A95E8600DD0A97 /* JobsCrashCrawler.xcodeproj */,
-				C5DD318530A95E8600DD0A97 /* JobsCrashCrawler.xcodeproj */,
+				C59FAC3830AF20060021DF83 /* JobsCrashCrawler.xcodeproj */,
+				C59FAC1230AF20060021DF83 /* JobsCrashCrawler.xcodeproj */,
 			);
 			name = "Recovered References";
-			sourceTree = "<group>";
-		};
-		C5C5E63530A873FF00ADF875 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				C5C5E6B230A8745B00ADF875 /* JobsCrashCrawler.xctest */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		C5C5E63730A873FF00ADF875 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				C5C5E6AF30A8745B00ADF875 /* JobsCrashCrawler.xctest */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		C5C5FC8230A87EF700ADF875 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				C5C5078730A881C600ADF875 /* JobsCrashCrawler.xctest */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		C5C5FC8430A87EF700ADF875 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				C5C5078430A881C600ADF875 /* JobsCrashCrawler.xctest */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 		C5D47A6A455174A8BFC5BB01 /* iOS */ = {
@@ -2248,38 +2102,6 @@
 				B92E6216071FFC61BFDE03F8 /* CoreBluetooth.framework */,
 			);
 			name = iOS;
-			sourceTree = "<group>";
-		};
-		C5DD321930A95E8600DD0A97 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				C5DD338230A9612600DD0A97 /* JobsCrashCrawler.xctest */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		C5DD321B30A95E8600DD0A97 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				C5DD337F30A9612600DD0A97 /* JobsCrashCrawler.xctest */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		C5DDBF8630AA064A00DD0A97 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				C5DDC0EB30AA065800DD0A97 /* JobsCrashCrawler.xctest */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		C5DDBF8830AA064A00DD0A97 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				C5DDC0EE30AA065800DD0A97 /* JobsCrashCrawler.xctest */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 		EC99C98DC1739E7CF6A86BD7 /* 自动化测试 */ = {
@@ -2338,6 +2160,9 @@
 				F30000522F22000100C0DE01 /* PBXTargetDependency */,
 				891D62E316E509F3F52C172D /* PBXTargetDependency */,
 			);
+			fileSystemSynchronizedGroups = (
+				F72026112000000100C0DE01 /* JobsOCWidgetShared */,
+			);
 			name = JobsOCBaseConfigDemo;
 			productName = JobsOCBaseConfigDemo;
 			productReference = C55C795D2E16748E00B56985 /* JobsOCBaseConfigDemo.app */;
@@ -2347,6 +2172,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = C55C79932E16749000B56985 /* Build configuration list for PBXNativeTarget "JobsOCBaseConfigDemoTests" */;
 			buildPhases = (
+				93954EA5319D5BFEB3A37AF6 /* [CP] Check Pods Manifest.lock */,
 				C55C79782E16749000B56985 /* Sources */,
 				C55C79792E16749000B56985 /* Frameworks */,
 				C55C797A2E16749000B56985 /* Resources */,
@@ -2410,6 +2236,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				C51D9D1E30124DF400ACBEEE /* JobsOCWidgetExtension */,
+				F72026112000000100C0DE01 /* JobsOCWidgetShared */,
 			);
 			name = JobsOCWidgetExtension;
 			productName = JobsOCWidgetExtension;
@@ -2466,68 +2293,20 @@
 			projectDirPath = "";
 			projectReferences = (
 				{
-					ProductGroup = C5DD321B30A95E8600DD0A97 /* Products */;
-					ProjectRef = C5DD315F30A95E8600DD0A97 /* JobsCrashCrawler.xcodeproj */;
+					ProductGroup = C59FACCE30AF20060021DF83 /* Products */;
+					ProjectRef = C59FAC3830AF20060021DF83 /* JobsCrashCrawler.xcodeproj */;
 				},
 				{
-					ProductGroup = C5C5E63730A873FF00ADF875 /* Products */;
-					ProjectRef = C5C5E61630A873FF00ADF875 /* JobsCrashCrawler.xcodeproj */;
+					ProductGroup = C59F052630AF20E00021DF83 /* Products */;
+					ProjectRef = C59F046C30AF20E00021DF83 /* JobsCrashCrawler.xcodeproj */;
 				},
 				{
-					ProductGroup = C5C5109130A8797F00ADF875 /* Products */;
-					ProjectRef = C5C5101A30A8797F00ADF875 /* JobsCrashCrawler.xcodeproj */;
+					ProductGroup = C59F052830AF20E00021DF83 /* Products */;
+					ProjectRef = C59F049230AF20E00021DF83 /* JobsCrashCrawler.xcodeproj */;
 				},
 				{
-					ProductGroup = C5C5E63530A873FF00ADF875 /* Products */;
-					ProjectRef = C5C5E5F030A873FF00ADF875 /* JobsCrashCrawler.xcodeproj */;
-				},
-				{
-					ProductGroup = C5C59A9830A877BB00ADF875 /* Products */;
-					ProjectRef = C5C59A4930A877BB00ADF875 /* JobsCrashCrawler.xcodeproj */;
-				},
-				{
-					ProductGroup = C5C5A82330A8718E00ADF875 /* Products */;
-					ProjectRef = C5C5A7DC30A8718E00ADF875 /* JobsCrashCrawler.xcodeproj */;
-				},
-				{
-					ProductGroup = C5C59A9A30A877BB00ADF875 /* Products */;
-					ProjectRef = C5C59A2330A877BB00ADF875 /* JobsCrashCrawler.xcodeproj */;
-				},
-				{
-					ProductGroup = C5C51B4230A874F300ADF875 /* Products */;
-					ProjectRef = C5C51ACD30A874F300ADF875 /* JobsCrashCrawler.xcodeproj */;
-				},
-				{
-					ProductGroup = C5C5108F30A8797F00ADF875 /* Products */;
-					ProjectRef = C5C5104030A8797F00ADF875 /* JobsCrashCrawler.xcodeproj */;
-				},
-				{
-					ProductGroup = C5DD321930A95E8600DD0A97 /* Products */;
-					ProjectRef = C5DD318530A95E8600DD0A97 /* JobsCrashCrawler.xcodeproj */;
-				},
-				{
-					ProductGroup = C5C5FC8230A87EF700ADF875 /* Products */;
-					ProjectRef = C5C5FC3030A87EF700ADF875 /* JobsCrashCrawler.xcodeproj */;
-				},
-				{
-					ProductGroup = C5DDBF8630AA064A00DD0A97 /* Products */;
-					ProjectRef = C5DDBECC30AA064A00DD0A97 /* JobsCrashCrawler.xcodeproj */;
-				},
-				{
-					ProductGroup = C5C51B4030A874F300ADF875 /* Products */;
-					ProjectRef = C5C51AF330A874F300ADF875 /* JobsCrashCrawler.xcodeproj */;
-				},
-				{
-					ProductGroup = C5DDBF8830AA064A00DD0A97 /* Products */;
-					ProjectRef = C5DDBEF230AA064A00DD0A97 /* JobsCrashCrawler.xcodeproj */;
-				},
-				{
-					ProductGroup = C5C5FC8430A87EF700ADF875 /* Products */;
-					ProjectRef = C5C5FC0A30A87EF700ADF875 /* JobsCrashCrawler.xcodeproj */;
-				},
-				{
-					ProductGroup = C5C5A82130A8718E00ADF875 /* Products */;
-					ProjectRef = C5C5A80230A8718E00ADF875 /* JobsCrashCrawler.xcodeproj */;
+					ProductGroup = C59FACCC30AF20060021DF83 /* Products */;
+					ProjectRef = C59FAC1230AF20060021DF83 /* JobsCrashCrawler.xcodeproj */;
 				},
 			);
 			projectRoot = "";
@@ -2542,116 +2321,32 @@
 /* End PBXProject section */
 
 /* Begin PBXReferenceProxy section */
-		C5C5078430A881C600ADF875 /* JobsCrashCrawler.xctest */ = {
+		C59F278830AF210A0021DF83 /* JobsCrashCrawler.xctest */ = {
 			isa = PBXReferenceProxy;
 			fileType = wrapper.cfbundle;
 			path = JobsCrashCrawler.xctest;
-			remoteRef = C5C5078330A881C600ADF875 /* PBXContainerItemProxy */;
+			remoteRef = C59F278730AF210A0021DF83 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
-		C5C5078730A881C600ADF875 /* JobsCrashCrawler.xctest */ = {
+		C59F278B30AF210A0021DF83 /* JobsCrashCrawler.xctest */ = {
 			isa = PBXReferenceProxy;
 			fileType = wrapper.cfbundle;
 			path = JobsCrashCrawler.xctest;
-			remoteRef = C5C5078630A881C600ADF875 /* PBXContainerItemProxy */;
+			remoteRef = C59F278A30AF210A0021DF83 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
-		C5C51B9230A879A400ADF875 /* JobsCrashCrawler.xctest */ = {
+		C59FAE3330AF201C0021DF83 /* JobsCrashCrawler.xctest */ = {
 			isa = PBXReferenceProxy;
 			fileType = wrapper.cfbundle;
 			path = JobsCrashCrawler.xctest;
-			remoteRef = C5C51B9130A879A400ADF875 /* PBXContainerItemProxy */;
+			remoteRef = C59FAE3230AF201C0021DF83 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
-		C5C51B9530A879A400ADF875 /* JobsCrashCrawler.xctest */ = {
+		C59FAE3630AF201C0021DF83 /* JobsCrashCrawler.xctest */ = {
 			isa = PBXReferenceProxy;
 			fileType = wrapper.cfbundle;
 			path = JobsCrashCrawler.xctest;
-			remoteRef = C5C51B9430A879A400ADF875 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		C5C51CEF30A8755100ADF875 /* JobsCrashCrawler.xctest */ = {
-			isa = PBXReferenceProxy;
-			fileType = wrapper.cfbundle;
-			path = JobsCrashCrawler.xctest;
-			remoteRef = C5C51CEE30A8755100ADF875 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		C5C51CF230A8755100ADF875 /* JobsCrashCrawler.xctest */ = {
-			isa = PBXReferenceProxy;
-			fileType = wrapper.cfbundle;
-			path = JobsCrashCrawler.xctest;
-			remoteRef = C5C51CF130A8755100ADF875 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		C5C59C3130A877CE00ADF875 /* JobsCrashCrawler.xctest */ = {
-			isa = PBXReferenceProxy;
-			fileType = wrapper.cfbundle;
-			path = JobsCrashCrawler.xctest;
-			remoteRef = C5C59C3030A877CE00ADF875 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		C5C59C3430A877CE00ADF875 /* JobsCrashCrawler.xctest */ = {
-			isa = PBXReferenceProxy;
-			fileType = wrapper.cfbundle;
-			path = JobsCrashCrawler.xctest;
-			remoteRef = C5C59C3330A877CE00ADF875 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		C5C5A86D30A8732900ADF875 /* JobsCrashCrawler.xctest */ = {
-			isa = PBXReferenceProxy;
-			fileType = wrapper.cfbundle;
-			path = JobsCrashCrawler.xctest;
-			remoteRef = C5C5A86C30A8732900ADF875 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		C5C5A87030A8732900ADF875 /* JobsCrashCrawler.xctest */ = {
-			isa = PBXReferenceProxy;
-			fileType = wrapper.cfbundle;
-			path = JobsCrashCrawler.xctest;
-			remoteRef = C5C5A86F30A8732900ADF875 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		C5C5E6AF30A8745B00ADF875 /* JobsCrashCrawler.xctest */ = {
-			isa = PBXReferenceProxy;
-			fileType = wrapper.cfbundle;
-			path = JobsCrashCrawler.xctest;
-			remoteRef = C5C5E6AE30A8745B00ADF875 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		C5C5E6B230A8745B00ADF875 /* JobsCrashCrawler.xctest */ = {
-			isa = PBXReferenceProxy;
-			fileType = wrapper.cfbundle;
-			path = JobsCrashCrawler.xctest;
-			remoteRef = C5C5E6B130A8745B00ADF875 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		C5DD337F30A9612600DD0A97 /* JobsCrashCrawler.xctest */ = {
-			isa = PBXReferenceProxy;
-			fileType = wrapper.cfbundle;
-			path = JobsCrashCrawler.xctest;
-			remoteRef = C5DD337E30A9612600DD0A97 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		C5DD338230A9612600DD0A97 /* JobsCrashCrawler.xctest */ = {
-			isa = PBXReferenceProxy;
-			fileType = wrapper.cfbundle;
-			path = JobsCrashCrawler.xctest;
-			remoteRef = C5DD338130A9612600DD0A97 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		C5DDC0EB30AA065800DD0A97 /* JobsCrashCrawler.xctest */ = {
-			isa = PBXReferenceProxy;
-			fileType = wrapper.cfbundle;
-			path = JobsCrashCrawler.xctest;
-			remoteRef = C5DDC0EA30AA065800DD0A97 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		C5DDC0EE30AA065800DD0A97 /* JobsCrashCrawler.xctest */ = {
-			isa = PBXReferenceProxy;
-			fileType = wrapper.cfbundle;
-			path = JobsCrashCrawler.xctest;
-			remoteRef = C5DDC0ED30AA065800DD0A97 /* PBXContainerItemProxy */;
+			remoteRef = C59FAE3530AF201C0021DF83 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 /* End PBXReferenceProxy section */
@@ -2695,12 +2390,8 @@
 			);
 			inputFileListPaths = (
 			);
-			inputPaths = (
-			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -2729,6 +2420,28 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
+		93954EA5319D5BFEB3A37AF6 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-JobsOCBaseConfigDemoTests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
 		A2D000022026092500000002 /* Save Build IPA */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
@@ -2748,7 +2461,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/zsh;
-			shellScript = "/bin/zsh \"${SRCROOT}/ScriptsByPods/自动化测试相关脚本/save_device_ipa_after_build.command/save_device_ipa_after_build.command\"\n";
+			shellScript = "if [ \"${JOBS_SKIP_BUILD_IPA:-NO}\" = YES ]; then\n  echo \"JOBS_SKIP_BUILD_IPA=YES: skipping IPA packaging\"\n  exit 0\nfi\n/bin/zsh \"${SRCROOT}/ScriptsByPods/自动化测试相关脚本/save_device_ipa_after_build.command/save_device_ipa_after_build.command\"\n";
 			showEnvVarsInLog = 0;
 		};
 		A71510202026071500BADA55 /* Generate AppIcon Environment Ribbon */ = {
@@ -2761,11 +2474,11 @@
 				"$(SRCROOT)/Libs/构建工具/JobsAppIconRibbon/JobsAppIconRibbon.config",
 				"$(SRCROOT)/Libs/构建工具/JobsAppIconRibbon/Scripts/JobsAppIconRibbonGenerator.swift",
 				"$(SRCROOT)/Libs/构建工具/JobsAppIconRibbon/Scripts/JobsAppIconRibbon.sh",
-				"$(SRCROOT)/JobsOCBaseConfigDemo/其他/libs/图片资源文件/xcassets/Assets.xcassets/AppIcon.appiconset",
+				"$(SRCROOT)/JobsOCBaseConfigDemo/其他/Resources/图片资源文件/xcassets/Assets.xcassets/AppIcon.appiconset",
 			);
 			name = "Generate AppIcon Environment Ribbon";
 			outputPaths = (
-				"$(SRCROOT)/JobsOCBaseConfigDemo/其他/libs/图片资源文件/xcassets/Assets.xcassets/JobsAppIconRibbon-$(CONFIGURATION).appiconset",
+				"$(SRCROOT)/JobsOCBaseConfigDemo/其他/Resources/图片资源文件/xcassets/Assets.xcassets/JobsAppIconRibbon-$(CONFIGURATION).appiconset",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/zsh;
@@ -2800,12 +2513,8 @@
 			);
 			inputFileListPaths = (
 			);
-			inputPaths = (
-			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -2889,13 +2598,14 @@
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_PRECOMPILE_PREFIX_HEADER = NO;
 				GCC_PREFIX_HEADER = "";
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@RustOCR/SDK/JobsRustOCR/Core/**",
-					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@RustOCR/SDK/JobsRustOCR/Support/**",
-					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@RustOCR/SDK/JobsRustOCR/Frameworks/JobsOCRCore.xcframework/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Core/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Support/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Frameworks/JobsOCRCore.xcframework/**",
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				OTHER_LDFLAGS = "-ObjC";
@@ -3048,6 +2758,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
+					"$(PROJECT_DIR)/JobsOCWidgetShared/JobsOCWidgetSharedStore",
 					"$(PROJECT_DIR)/Libs/OCBaseConfig/JobsMixFunc/JobsClockView/JobsClockView",
 					"$(PROJECT_DIR)/Libs/OCBaseConfig/JobsMixFunc/JobsNavigationTransitionMgr/JobsNavigationTransitionMgr",
 					"$(PROJECT_DIR)/Libs/OCBaseConfig/JobsMixFunc/JobsModel/NSString+JobsModelTime",
@@ -3073,7 +2784,7 @@
 					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/其他/libs/**",
 					"$(PROJECT_DIR)/Libs/JobsOCDSL/**",
 					"$(PROJECT_DIR)/Libs/🔨Manual_Add_ThirdParty（按需引入）/**",
-					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@RustOCR/SDK/JobsRustOCR/Support/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Support/**",
 				);
 				INFOPLIST_FILE = JobsOCBaseConfigDemo/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = OCDemo;
@@ -3166,6 +2877,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
+					"$(PROJECT_DIR)/JobsOCWidgetShared/JobsOCWidgetSharedStore",
 					"$(PROJECT_DIR)/Libs/OCBaseConfig/JobsMixFunc/JobsClockView/JobsClockView",
 					"$(PROJECT_DIR)/Libs/OCBaseConfig/JobsMixFunc/JobsNavigationTransitionMgr/JobsNavigationTransitionMgr",
 					"$(PROJECT_DIR)/Libs/OCBaseConfig/JobsMixFunc/JobsModel/NSString+JobsModelTime",
@@ -3191,7 +2903,7 @@
 					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/其他/libs/**",
 					"$(PROJECT_DIR)/Libs/JobsOCDSL/**",
 					"$(PROJECT_DIR)/Libs/🔨Manual_Add_ThirdParty（按需引入）/**",
-					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@RustOCR/SDK/JobsRustOCR/Support/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Support/**",
 				);
 				INFOPLIST_FILE = JobsOCBaseConfigDemo/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = OCDemo;
@@ -3261,12 +2973,16 @@
 		};
 		C55C79942E16749000B56985 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = FA847A5EB5BF97692168C819 /* Pods-JobsOCBaseConfigDemo.debug.xcconfig */;
+			baseConfigurationReference = FDDF4EC54D7A0940369B809F /* Pods-JobsOCBaseConfigDemoTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Libs/PodsManual/极验验证码",
+				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(PROJECT_DIR)/$(PROJECT_NAME)/Headers/$(PROJECT_NAME)PrefixHeader.pch";
 				GENERATE_INFOPLIST_FILE = YES;
@@ -3283,8 +2999,33 @@
 					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/**",
 					"$(PROJECT_DIR)/Libs/**",
 					"$(PROJECT_DIR)/Tests/ComponentStability/**",
+					"$(PROJECT_DIR)/JobsOCWidgetShared/JobsOCWidgetSharedStore",
+					"$(PROJECT_DIR)/Libs/OCBaseConfig/JobsPods",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/Common/JobsModel/**",
+					"$(PROJECT_DIR)/Libs/JobsOCBaseCustomizeUIKitCore/NSObject/BaseObject/JobsModel/**",
+					"$(PROJECT_DIR)/Libs/JobsOCBaseCustomizeUIKitCore/JobsOCDSL/**",
+					"$(PROJECT_DIR)/Libs/JobsOCBaseCustomizeUIKitCore/NSObject/NSObject+Category/NSObject+CallBackInfoByBlock/JobsCallBackBlockDSL/**",
+					"$(PROJECT_DIR)/Libs/JobsOCBaseCustomizeUIKitCore/UITextField/UIBaseTextFieldDSL/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/Common/JobsModel/JobsModelDSL/**",
+					"$(PROJECT_DIR)/Libs/JobsOCBaseCustomizeUIKitCore/**",
+					"$(PROJECT_DIR)/Libs/JobsOCBaseCustomize3rdCore/**",
+					"$(PROJECT_DIR)/Libs/OCBaseConfig/**",
+					"$(PROJECT_DIR)/Libs/PodsManual/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/Common/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/启动配置/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/入口/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/其他/libs/**",
+					"$(PROJECT_DIR)/Libs/JobsOCDSL/**",
+					"$(PROJECT_DIR)/Libs/🔨Manual_Add_ThirdParty（按需引入）/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Support/**",
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/其他/Sys.lib/Libarclite",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/其他/Sys.lib/libstdc++/iPhone-Simulator",
+				);
 				MARKETING_VERSION = 1.0;
 				OTHER_LDFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = com.jobs.JobsOCBaseConfigDemoTests;
@@ -3302,12 +3043,16 @@
 		};
 		C55C79952E16749000B56985 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = B98CFB888978DDF24FA0B969 /* Pods-JobsOCBaseConfigDemo.release.xcconfig */;
+			baseConfigurationReference = F79FFE42BAD0AA50F4A23560 /* Pods-JobsOCBaseConfigDemoTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Libs/PodsManual/极验验证码",
+				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "$(PROJECT_DIR)/$(PROJECT_NAME)/Headers/$(PROJECT_NAME)PrefixHeader.pch";
 				GENERATE_INFOPLIST_FILE = YES;
@@ -3324,8 +3069,33 @@
 					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/**",
 					"$(PROJECT_DIR)/Libs/**",
 					"$(PROJECT_DIR)/Tests/ComponentStability/**",
+					"$(PROJECT_DIR)/JobsOCWidgetShared/JobsOCWidgetSharedStore",
+					"$(PROJECT_DIR)/Libs/OCBaseConfig/JobsPods",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/Common/JobsModel/**",
+					"$(PROJECT_DIR)/Libs/JobsOCBaseCustomizeUIKitCore/NSObject/BaseObject/JobsModel/**",
+					"$(PROJECT_DIR)/Libs/JobsOCBaseCustomizeUIKitCore/JobsOCDSL/**",
+					"$(PROJECT_DIR)/Libs/JobsOCBaseCustomizeUIKitCore/NSObject/NSObject+Category/NSObject+CallBackInfoByBlock/JobsCallBackBlockDSL/**",
+					"$(PROJECT_DIR)/Libs/JobsOCBaseCustomizeUIKitCore/UITextField/UIBaseTextFieldDSL/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/Common/JobsModel/JobsModelDSL/**",
+					"$(PROJECT_DIR)/Libs/JobsOCBaseCustomizeUIKitCore/**",
+					"$(PROJECT_DIR)/Libs/JobsOCBaseCustomize3rdCore/**",
+					"$(PROJECT_DIR)/Libs/OCBaseConfig/**",
+					"$(PROJECT_DIR)/Libs/PodsManual/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/Common/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/启动配置/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/入口/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/其他/libs/**",
+					"$(PROJECT_DIR)/Libs/JobsOCDSL/**",
+					"$(PROJECT_DIR)/Libs/🔨Manual_Add_ThirdParty（按需引入）/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Support/**",
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/其他/Sys.lib/Libarclite",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/其他/Sys.lib/libstdc++/iPhone-Simulator",
+				);
 				MARKETING_VERSION = 1.0;
 				OTHER_LDFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = com.jobs.JobsOCBaseConfigDemoTests;
@@ -3382,13 +3152,14 @@
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_PRECOMPILE_PREFIX_HEADER = NO;
 				GCC_PREFIX_HEADER = "";
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@RustOCR/SDK/JobsRustOCR/Core/**",
-					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@RustOCR/SDK/JobsRustOCR/Support/**",
-					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@RustOCR/SDK/JobsRustOCR/Frameworks/JobsOCRCore.xcframework/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Core/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Support/**",
+					"$(PROJECT_DIR)/JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Frameworks/JobsOCRCore.xcframework/**",
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				OTHER_LDFLAGS = "-ObjC";
@@ -3422,6 +3193,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "JobsOCWidgetExtension/JobsOCWidgetExtension-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -3450,6 +3222,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "JobsOCWidgetExtension/JobsOCWidgetExtension-Bridging-Header.h";
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

@@ -472,17 +472,14 @@ static void *JobsOCWebSocketQueueKey = &JobsOCWebSocketQueueKey;
     }
 }
 
--(jobsBySRWebSocketBlock _Nonnull)webSocketDidOpen{
-    @jobs_weakify(self)
-    return ^(SRWebSocket * webSocket){
-        @jobs_strongify(self)
-        if (!self) return;
-        if (self.socket != webSocket) return;
-        self.byReconnectAttempt(0);
-        [self publishState:JobsOCWebSocketStateConnected
-                     error:nil];
-        self.startHeartbeat();
-    };
+-(void)webSocketDidOpen:(SRWebSocket *)webSocket{
+    if (self.socket != webSocket) {
+        return;
+    }
+    self.byReconnectAttempt(0);
+    [self publishState:JobsOCWebSocketStateConnected
+                 error:nil];
+    self.startHeartbeat();
 }
 
 -(void)webSocket:(SRWebSocket *)webSocket

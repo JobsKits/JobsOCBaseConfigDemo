@@ -89,11 +89,6 @@ Prop_strong()NSMutableArray <__kindof UIViewModel *>*dataMutArr;
         @jobs_strongify(self)
         if (!self) return;
         [super drawRect:rect];
-        CGRect currentFrame = [self convertRect:self.bounds toView:jobsGetMainWindow()];
-        self.tableView.contentInset = UIEdgeInsetsMake(0,
-                                                       0,
-                                                       currentFrame.origin.y,
-                                                       0);
         /// 动画效果
         [self.tableView alphaAnimWithSortingType:(SortingType)self.direction
                                   animationBlock:nil
@@ -204,6 +199,12 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
                 .byTableFooterView(jobsMakeView(^(__kindof UIView * _Nullable view) {
                     view.byBgColor(JobsClearColor);
                 })) // 这里接入的就是一个UIView的派生类。只需要赋值Frame，不需要addSubview
+                .byEstimatedRowHeight(0)
+                .byEstimatedSectionHeaderHeight(0)
+                .byEstimatedSectionFooterHeight(0)
+                .bySectionHeaderTopPadding(0)
+                .byAlwaysBounceVertical(NO)
+                .byContentInsetAdjustmentBehavior(UIScrollViewContentInsetAdjustmentNever)
                 .byShowsVerticalScrollIndicator(NO)
                 .byBgColor(JobsSecondarySystemBackgroundColor)
                 .addOn(self)

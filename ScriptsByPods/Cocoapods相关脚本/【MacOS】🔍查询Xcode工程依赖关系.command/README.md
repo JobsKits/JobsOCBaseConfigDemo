@@ -93,8 +93,8 @@
   | `PodspecDependencies_internal.mmd` | 仓库内 Pod 相互依赖 [**Mermaid**](https://mermaid.js.org) 图源码。 |
   | `PodspecDependencies_all.dot` | 全部依赖 [**Graphviz**](https://graphviz.org/) DOT 源码。 |
   | `PodspecDependencies_internal.dot` | 仓库内 Pod 相互依赖 [**Graphviz**](https://graphviz.org/) DOT 源码。 |
-  | `PodspecDependencies_all.png` | 如果本机存在 `dot` 命令，则额外生成全部依赖 PNG。 |
-  | `PodspecDependencies_internal.png` | 如果本机存在 `dot` 命令，则额外生成仓库内依赖 PNG。 |
+  | `PodspecDependencies_all.png` | 本机的 `dot` 能渲染报告时生成全部依赖 PNG。 |
+  | `PodspecDependencies_internal.png` | 本机的 `dot` 能渲染报告时生成仓库内依赖 PNG。 |
 
 ## <span id="jobs-toc-heading-8" data-jobs-toc="v2">四、3D 互动说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -138,6 +138,9 @@ flowchart TD
 - 如果需要 PNG 图，脚本会检查 [**Homebrew**](https://brew.sh/) 和 `graphviz`。
 - 已安装 [**Homebrew**](https://brew.sh/) 时，脚本不会默认升级，只有你输入任意字符后回车才会执行更新和自检。
 - Homebrew 缺失时先询问是否安装；同意后精确输入 `YES` 选择系统标准目录，其它输入选择当前用户目录。官方安装器自行处理实际授权；仅在当前脚本激活环境，不写 shell profile。
+- 确认全局 Homebrew 维护后，先刷新软件源，再检查当前 Homebrew 的全部活动公式记录，通过后执行全局升级。仅确认 Graphviz 安装 / 升级时，检查限定于 `graphviz` 及其公式依赖。回车跳过对应操作、只读模式、显式离线及跳过辅助脚本均不会启动断链修复。
+- 遇到失效的活动版本链接时，最多等待可见的 Homebrew 公式、cask 或更新锁约 `10s`（独立下载锁继续并行），再核对链接归属、实际 Cellar 和版本。只有缺失版本匹配当前公式的稳定发行包（含 revision）时，才调用 Homebrew 定向重装一次并重新核对活动链接与安装目录。该次重装保留现有旧版本，停用隐式清理和下游包联动维护。记录不一致、版本不匹配、锁仍忙或重装失败时，终端和日志会显示原因。
+- Graphviz 已有安装且公开命令缺失时，先用该安装的 `opt` 路径渲染最小 PNG，成功后用 `brew link` 恢复公开命令。维护后用 Homebrew 公开路径的 `dot` 再渲染并验证 PNG。试跑本次 Graphviz 定向维护时，可先回车跳过全局 Homebrew 维护，再确认 Graphviz 提示。
 - 仅在你确认实际安装或更新后，才为本次 Homebrew 操作执行只读网络预检；回车跳过、只读检查或显式离线模式不进行该预检。
 - 已有显式代理环境变量（包括空字符串）或生效的 [**Git**](https://git-scm.com/) 代理配置时保留原选择；否则动态读取已启用的系统 HTTPS / HTTP / SOCKS 代理，优先测试系统代理，失败再测试原网络链路。保留 `NO_PROXY` / `no_proxy` 和系统代理例外，不执行 PAC。
 - 维护既有 Homebrew 时，预检优先使用 `HOMEBREW_BREW_GIT_REMOTE`，否则读取现有 Brew 仓库的 `origin`，没有现有配置时使用官方 GitHub；API 来源使用 `HOMEBREW_API_DOMAIN` 或官方 `formulae.brew.sh`。操作前显示脱敏来源及所选链路。

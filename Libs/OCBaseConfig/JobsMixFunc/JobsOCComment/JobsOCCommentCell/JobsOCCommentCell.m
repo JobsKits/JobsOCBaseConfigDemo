@@ -115,8 +115,7 @@ Prop_strong()UILabel *replySummaryLabel;
     [self.containerView mas_updateConstraints:^(MASConstraintMaker *make) {
         make.left.equalTo(self.contentView).offset(JobsOCCommentLeadingByModeAndDepth(mode, depth));
     }];
-    BOOL isChild = depth > 0;
-    self.containerView.byBgColor((isChild && mode == JobsOCCommentModeNetEase) ? [UIColor colorWithRed:0.96 green:0.97 blue:0.99 alpha:1] : UIColor.whiteColor);
+    self.containerView.byBgColor(JobsClearColor);
     self.nameLabel.byText(comment.nickname.length ? comment.nickname : @"");
     self.timeLabel.byText(comment.publishTime);
     self.contentLabel.byText(comment.content);
@@ -146,7 +145,7 @@ Prop_strong()UILabel *replySummaryLabel;
     [self.containerView mas_updateConstraints:^(MASConstraintMaker *make) {
         make.left.equalTo(self.contentView).offset(JobsOCCommentLeadingByModeAndDepth(config.mode, depth));
     }];
-    self.containerView.byBgColor(JobsSecondarySystemBackgroundColor);
+    self.containerView.byBgColor(JobsClearColor);
     self.avatarImageView.byHidden(YES);
     self.avatarLabel.byHidden(YES);
     self.nameLabel.byHidden(YES);
@@ -278,7 +277,7 @@ Prop_strong()UILabel *replySummaryLabel;
     if (!_nameLabel) {
         _nameLabel = jobsMakeLabel(^(UILabel *object){});
         _nameLabel.byFont([UIFont systemFontOfSize:15 weight:UIFontWeightSemibold]);
-        _nameLabel.byTextColor([UIColor colorWithRed:0.11 green:0.16 blue:0.23 alpha:1]);
+        _nameLabel.byTextColor(JobsLabelColor);
     };return _nameLabel;
 }
 
@@ -286,7 +285,7 @@ Prop_strong()UILabel *replySummaryLabel;
     if (!_timeLabel) {
         _timeLabel = jobsMakeLabel(^(UILabel *object){});
         _timeLabel.byFont([UIFont systemFontOfSize:12 weight:UIFontWeightRegular]);
-        _timeLabel.byTextColor([UIColor colorWithRed:0.54 green:0.60 blue:0.68 alpha:1]);
+        _timeLabel.byTextColor(JobsSecondaryLabelColor);
     };return _timeLabel;
 }
 
@@ -294,7 +293,7 @@ Prop_strong()UILabel *replySummaryLabel;
     if (!_replyHintLabel) {
         _replyHintLabel = jobsMakeLabel(^(UILabel *object){});
         _replyHintLabel.byFont([UIFont systemFontOfSize:12 weight:UIFontWeightMedium]);
-        _replyHintLabel.byTextColor([UIColor colorWithRed:0.23 green:0.42 blue:0.74 alpha:1]);
+        _replyHintLabel.byTextColor(JobsSystemBlueColor);
     };return _replyHintLabel;
 }
 
@@ -339,7 +338,7 @@ Prop_strong()UILabel *replySummaryLabel;
     if (!_contentLabel) {
         _contentLabel = jobsMakeLabel(^(UILabel *object){});
         _contentLabel.byFont([UIFont systemFontOfSize:15 weight:UIFontWeightRegular]);
-        _contentLabel.byTextColor([UIColor colorWithRed:0.22 green:0.26 blue:0.32 alpha:1]);
+        _contentLabel.byTextColor(JobsLabelColor);
         _contentLabel.byNumberOfLines(0);
     };return _contentLabel;
 }
@@ -348,7 +347,7 @@ Prop_strong()UILabel *replySummaryLabel;
     if (!_metaLabel) {
         _metaLabel = jobsMakeLabel(^(UILabel *object){});
         _metaLabel.byFont([UIFont systemFontOfSize:12 weight:UIFontWeightRegular]);
-        _metaLabel.byTextColor([UIColor colorWithRed:0.55 green:0.60 blue:0.66 alpha:1]);
+        _metaLabel.byTextColor(JobsSecondaryLabelColor);
     };return _metaLabel;
 }
 
@@ -356,7 +355,7 @@ Prop_strong()UILabel *replySummaryLabel;
     if (!_replySummaryLabel) {
         _replySummaryLabel = jobsMakeLabel(^(UILabel *object){});
         _replySummaryLabel.byFont([UIFont systemFontOfSize:13 weight:UIFontWeightMedium]);
-        _replySummaryLabel.byTextColor([UIColor colorWithRed:0.19 green:0.39 blue:0.72 alpha:1]);
+        _replySummaryLabel.byTextColor(JobsSystemBlueColor);
         _replySummaryLabel.byHidden(YES);
     };return _replySummaryLabel;
 }

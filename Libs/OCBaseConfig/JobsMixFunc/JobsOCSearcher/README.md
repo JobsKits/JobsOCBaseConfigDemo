@@ -32,6 +32,7 @@
 | `byResultContentView(view)` | 注入宿主拥有的结果视图。空关键词展示可选推荐与历史／空历史；非空只展示结果或无结果空态。传 nil 可解除结果归属。 |
 | `byQuery(text, recordHistory)` | 统一程序化填词／清空；只有规范化关键词真实变化才回调一次输入事件。默认由调用方显式传 `NO`，确认或结果选择再记录。 |
 | `byResultCount(count)` | 传匹配 item 总数，不能传分组数；只刷新结果／空态，不触发查询回调。 |
+| `highlightedResultText:query:options:locale:` | 宿主用筛选时的比较选项渲染结果富文本。每处匹配按当前主题使用黄底或灰底与白字，保留其它富文本属性。主题变化时重新渲染。 |
 | `focus()`／`dismissKeyboard()` | 仅控制输入焦点，不取消搜索，不清历史。结果模式点击空白同样仅收键盘。 |
 | `reloadWithConfig(config)` | 刷新文案、语义色、历史上下文，保留 query 和当前输入框／焦点；不重复发查询事件。 |
 | `inputOnly`／`initWithConfig:textField:` | 旧输入条兼容：可注入真实 UITextField 子类，组件统一拥有其 delegate／输入事件；不展示历史与结果。 |

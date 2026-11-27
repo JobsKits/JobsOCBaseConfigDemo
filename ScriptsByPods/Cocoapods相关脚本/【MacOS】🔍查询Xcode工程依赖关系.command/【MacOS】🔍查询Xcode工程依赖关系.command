@@ -221,7 +221,14 @@ JOBS_STYLE_APPLIED
     if ! (umask 077; {
         printf '#!/bin/sh\n'
         printf '[ -t 0 ] && [ "$(tty)" = '\''%s'\'' ] || { printf '\''请在原终端运行恢复入口。\\n'\'' >&2; exit 1; }\n' "$jobs_style_tty"
-        printf 'printf '\''本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：'\'' >&2\n'
+
+        /bin/cat <<'JOBS_RESTORE_PROMPT'
+if [ -t 2 ] && [ -z "${NO_COLOR+x}" ] && [ -n "${TERM:-}" ] && [ "$TERM" != dumb ] && [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] && ! /usr/bin/env | LC_ALL=C /usr/bin/grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
+  printf '\033[1;31m%s\033[0m' '本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：' >&2
+else
+  printf '%s' '本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：' >&2
+fi
+JOBS_RESTORE_PROMPT
         printf 'IFS= read -r jobs_restore_choice\n[ "$jobs_restore_choice" = YES ] || exit 1\n'
         printf 'printf '\''%%s\\033[0m'\'' '\''%s'\'' > /dev/tty\n' "$jobs_style_saved"
     } > "$jobs_style_recovery"); then
@@ -330,176 +337,78 @@ jobs_terminal_style_bootstrap "$0" "$@"
 
 # 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
 # JOBS_INPUT_CHOICE_STYLE_BEGIN
-# 只展示提示选项；不读取答案、不改变默认值、返回码或业务环境。
+# 判断当前终端是否允许 ANSI 提示；所有交互仍从原输入通道读取。
 jobs_prompt_color_ready() {
   [ -z "${NO_COLOR+x}" ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] &&
-    [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]
+    [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] &&
+    ! /usr/bin/env | LC_ALL=C /usr/bin/grep -qiE '^(SOURCETREE|SOURCE_TREE)'
 }
-# 原生 awk 分段着色；任意/非空输入优先，括号内外沿用同一个选项。
-jobs_prompt_format() {
-  /usr/bin/awk -v color="${1:-0}" -v lines="${2:-0}" -v keep="${3:-0}" '
-    function typedEnter(value, start, prefix) {
-      prefix = substr(value, 1, start - 1)
-      gsub(/[“”‘’「」『』"]/, "", prefix)
-      gsub(sprintf("%c", 39), "", prefix)
-      if (prefix ~ /(空格|[Ss][Pp][Aa][Cc][Ee])[[:space:]]*(后|再|并|[Tt][Hh][Ee][Nn])?[[:space:]]*$/) return 1
-      return prefix ~ /(输入|键入|填写|[Tt]ype)[^；;|]*[[:alnum:]_+-]+[[:space:]]*(后|再|并)?[[:space:]]*$/
-    }
-    function greenPosition(value, token, start) {
-      if (match(value, /(直接|仅|只需|只|按下|按)?[[:space:]]*(回车|回車)/)) {
-        start = RSTART
-        return typedEnter(value, start) ? 0 : start
-      }
-      if (!match(value, /(^|[^[:alnum:]_])([Ee][Nn][Tt][Ee][Rr]|[Rr][Ee][Tt][Uu][Rr][Nn])([^[:alnum:]_]|$)/)) return 0
-      start = RSTART
-      token = substr(value, RSTART, RLENGTH)
-      match(token, /[Ee][Nn][Tt][Ee][Rr]|[Rr][Ee][Tt][Uu][Rr][Nn]/)
-      start += RSTART - 1
-      return typedEnter(value, start) ? 0 : start
-    }
-    function segment(value, inherited, start, kind, prefix, body, red, green, connector, left, right, splitAt) {
-      if (value == "") return value
-      kind = inherited
-      start = 1
-      if (!kind) {
-        if (match(value, /(输入)?(任意|任何)(非空)?(字符|内容|输入|键)|非空(字符|内容|输入)?|其它输入|其他输入|[Tt]ype (anything|any[^ ]*)|[Pp]ress any key/)) {
-          red = RSTART
-        }
-        green = greenPosition(value)
-        if (red && green && green < red) {
-          left = substr(value, 1, red - 1)
-          right = substr(value, red)
-          connector = ""
-          if (match(left, /(或者|或)[[:space:]]*$/)) {
-            connector = substr(left, RSTART)
-            left = substr(left, 1, RSTART - 1)
-          }
-          return segment(left, 0) connector segment(right, 31)
-        }
-        if (red && green && red < green && match(value, /或[[:space:]]*(直接|仅|只需|只|按下|按)?(回车|回車)/)) {
-          splitAt = RSTART
-          return segment(substr(value, 1, splitAt - 1), 31) "或" segment(substr(value, splitAt + length("或")), 0)
-        }
-        if (red) {
-          kind = 31
-          start = red
-        } else if (green) {
-          kind = 32
-          start = green
-        }
-      }
-      if (!kind || !color) return value
-      prefix = substr(value, 1, start - 1)
-      body = substr(value, start)
-      return prefix esc "[1;" kind "m" body esc "[0m"
-    }
-    function render(value, output, part, boundary, inherited, kind, consumed, depth, original) {
-      original = value
-      gsub(esc "\\[[0-9;]*m", "", value)
-      if (color && keep && !greenPosition(value) && value !~ /(任意|任何|非空|其它输入|其他输入|[Tt]ype (anything|any[^ ]*)|[Pp]ress any key)/) return original
-      output = ""
-      inherited = 0
-      depth = 0
-      while (match(value, /[；;\/|，,、？?：:=＝（）()\[\]【】]/)) {
-        part = substr(value, 1, RSTART - 1)
-        boundary = substr(value, RSTART, RLENGTH)
-        consumed = RSTART + RLENGTH
-        output = output segment(part, inherited) boundary
-        if (boundary ~ /[（(\[【]/) {
-          depth++
-          if (part ~ /(任意|任何|非空|其它输入|其他输入|[Tt]ype (anything|any[^ ]*)|[Pp]ress any key)/) inherited = 31
-          else if (greenPosition(part)) inherited = 32
-        } else if (boundary ~ /[）)\]】]/) {
-          if (depth) depth--
-        } else if (boundary ~ /[：:=＝]/) {
-          if (!inherited) {
-            if (part ~ /(任意|任何|非空|其它输入|其他输入)/) inherited = 31
-            else if (greenPosition(part)) inherited = 32
-          }
-        } else if (!depth) inherited = 0
-        value = substr(value, consumed)
-      }
-      return output segment(value, inherited)
-    }
+# 为显式提示保留原换行，在每行末尾立即复位。
+jobs_prompt_filter() {
+  local jobs_prompt_mode="$1"
+  { /bin/cat; printf '\001'; } | /usr/bin/awk -v mode="$jobs_prompt_mode" '
     BEGIN { esc = sprintf("%c", 27); first = 1 }
+    function render(line) {
+      if (mode == "original") return line
+      gsub(esc "\\[[0-9;]*m", "", line)
+      if (mode == "red" && line != "") return esc "[1;31m" line esc "[0m"
+      return line
+    }
     {
-      if (lines == 2) {
-        if (!first) printf "%s\n", render(pending)
-        pending = $0
-        first = 0
-        next
-      }
-      if (!lines && !first) printf "\n"
-      printf "%s", render($0)
-      if (lines) printf "\n"
+      if (!first) printf "%s\n", render(pending)
+      pending = $0
       first = 0
     }
     END {
-      if (lines == 2 && !first) {
+      if (!first) {
         sub(sprintf("%c", 1) "$", "", pending)
         printf "%s", render(pending)
       }
     }
   '
 }
-# read 的命令替换会使 stdout 成为管道，按输入与提示所在 stderr 判断终端。
+# 内联 read 由 stderr 显示；Xcode 子脚本的提示可直接投递到终端。
 jobs_prompt_render() {
-  local jobs_prompt_color=0
-  if [ -t 0 ] && [ -t 2 ] && jobs_prompt_color_ready; then jobs_prompt_color=1; fi
-  printf "%s" "$1" | jobs_prompt_format "$jobs_prompt_color" 0
-}
-# 仅放在显示链末端；tee 在此函数之前接收纯文本，不把 ANSI 写入日志。
-jobs_prompt_stream() {
-  local jobs_prompt_color=0
-  if [ -t 1 ] && jobs_prompt_color_ready; then jobs_prompt_color=1; fi
-  jobs_prompt_format "$jobs_prompt_color" 1 1
-}
-# 显示管道保留原末尾换行；只删除本轮追加的最后一个结束标记。
-jobs_prompt_filter() {
-  local jobs_prompt_color=0
-  if [ -t 1 ] && jobs_prompt_color_ready; then jobs_prompt_color=1; fi
-  { /bin/cat; printf '\001'; } | jobs_prompt_format "$jobs_prompt_color" 2 1
-}
-# 仅包装原 printf/echo/print 展示，原参数、尾换行与显示命令退出码保持不变。
-jobs_prompt_output() {
-  local jobs_prompt_status=0 jobs_prompt_stderr=0 jobs_prompt_arg="" jobs_prompt_previous=""
-  if [ "${1:-}" = print ]; then
-    for jobs_prompt_arg in "$@"; do
-      case "$jobs_prompt_arg" in -?*u2*|-u2) jobs_prompt_stderr=1 ;; esac
-      if [ "$jobs_prompt_previous" = -u ] && [ "$jobs_prompt_arg" = 2 ]; then jobs_prompt_stderr=1; fi
-      jobs_prompt_previous="$jobs_prompt_arg"
-      [ "$jobs_prompt_arg" != -- ] || break
-    done
-  fi
-  if [ -n "${ZSH_VERSION:-}" ]; then
-    if [ "$jobs_prompt_stderr" = 1 ]; then
-      "$@" 2>&1 | jobs_prompt_filter >&2
-      jobs_prompt_status=$(( ${pipestatus[1]} != 0 ? ${pipestatus[1]} : ${pipestatus[2]} ))
-    else
-      "$@" | jobs_prompt_filter
-      jobs_prompt_status=$(( ${pipestatus[1]} != 0 ? ${pipestatus[1]} : ${pipestatus[2]} ))
+  if [ -t 0 ] && jobs_prompt_color_ready; then
+    if [ -t 2 ]; then
+      printf '\033[1;31m%s\033[0m' "$1"
+      return
     fi
-  elif [ -n "${BASH_VERSION:-}" ]; then
-    "$@" | jobs_prompt_filter
-    jobs_prompt_status=$(( ${PIPESTATUS[0]} != 0 ? ${PIPESTATUS[0]} : ${PIPESTATUS[1]} ))
-  else
-    "$@" | jobs_prompt_filter
-    jobs_prompt_status=$?
+    if [ "${JOBS_XCODE_POD_PROMPT_TTY:-0}" = 1 ] && [ -p /dev/fd/2 ] &&
+       { printf '\033[1;31m%s\033[0m' "$1" >/dev/tty; } 2>/dev/null; then
+      return
+    fi
   fi
-  return "$jobs_prompt_status"
+  printf '%s' "$1"
 }
-# 仅替换日志 primitive 的 tee：磁盘同步追加纯文，终端保留非选项原色。
+# 仅包装显式询问，不把普通日志或自述送入提示着色。
+jobs_prompt_output() {
+  if [ -t 0 ] && jobs_prompt_color_ready; then
+    if [ -t 1 ]; then
+      "$@" | jobs_prompt_filter red
+      return $?
+    fi
+    if [ "${JOBS_XCODE_POD_PROMPT_TTY:-0}" = 1 ] && [ -p /dev/fd/1 ]; then
+      if { "$@" | jobs_prompt_filter red >/dev/tty; } 2>/dev/null; then
+        return
+      fi
+    fi
+  fi
+  "$@" | jobs_prompt_filter plain
+}
+# 磁盘日志始终纯文本；普通终端日志保留原样式。
 jobs_prompt_tee() {
-  local jobs_prompt_log="$1" jobs_prompt_line="" jobs_prompt_newline=0
+  local jobs_prompt_log="$1" jobs_prompt_line="" jobs_prompt_newline=0 jobs_prompt_mode=plain
+  if [ -t 1 ] && jobs_prompt_color_ready; then jobs_prompt_mode=original; fi
   while :; do
     jobs_prompt_line=""
     if IFS= read -r jobs_prompt_line; then jobs_prompt_newline=1; else jobs_prompt_newline=0; [ -n "$jobs_prompt_line" ] || break; fi
     if [ "$jobs_prompt_newline" = 1 ]; then
-      { printf '%s\n' "$jobs_prompt_line"; printf '\001'; } | jobs_prompt_format 0 2 >> "$jobs_prompt_log" || return $?
-      printf '%s\n' "$jobs_prompt_line" | jobs_prompt_filter || return $?
+      printf '%s\n' "$jobs_prompt_line" | jobs_prompt_filter plain >> "$jobs_prompt_log" || return $?
+      printf '%s\n' "$jobs_prompt_line" | jobs_prompt_filter "$jobs_prompt_mode" || return $?
     else
-      { printf '%s' "$jobs_prompt_line"; printf '\001'; } | jobs_prompt_format 0 2 >> "$jobs_prompt_log" || return $?
-      printf '%s' "$jobs_prompt_line" | jobs_prompt_filter || return $?
+      printf '%s' "$jobs_prompt_line" | jobs_prompt_filter plain >> "$jobs_prompt_log" || return $?
+      printf '%s' "$jobs_prompt_line" | jobs_prompt_filter "$jobs_prompt_mode" || return $?
     fi
   done
 }
@@ -580,7 +489,7 @@ print_readme() {
   color_echo "2. 若自动检测不到，再让你拖入一个包含 Podfile 的目录。支持普通文件夹、Unix symlink、Finder 替身。" | jobs_intro_style body
   color_echo "3. 递归查找所有 *.podspec，并生成 Markdown 依赖报告，包含总览、0 上游依赖 Pod、外部依赖引用关系、双向明细和 Mermaid 图。" | jobs_intro_style body
   color_echo "4. 生成可搜索、可缩放、可拖拽的动态 HTML 依赖图，并内置 2D / 3D 视图切换。" | jobs_intro_style body
-  color_echo "5. 先检查 Homebrew / Graphviz；安装或升级直接回车跳过、非空输入执行；Homebrew 安装位置另行选择。" | jobs_intro_style body | jobs_prompt_filter
+  color_echo "5. 先检查 Homebrew / Graphviz；安装或升级直接回车跳过、非空输入执行；Homebrew 安装位置另行选择。" | jobs_intro_style body
   color_echo "6. 确认维护后短时预检网络；保留显式代理，否则复用可用系统代理。仅影响本次维护子进程，退出即结束，不写系统 / Git / Shell 配置；选路可能改变流量出口。" | jobs_intro_style body
   warm_echo "" | jobs_intro_style body
   warm_echo "输出目录会创建在工程目录下：PodspecDependencyReport，新报告会覆盖旧数据。" | jobs_intro_style body
@@ -588,7 +497,7 @@ print_readme() {
   warm_echo "" | jobs_intro_style body
 
   if [[ "$wait_mode" == "wait" ]]; then
-    bold_echo "准备好后按 Enter 继续..." | jobs_intro_style body | jobs_prompt_filter
+    jobs_prompt_output print -r -- "准备好后按 Enter 继续..."
     local answer=""
     if ! IFS= read -r answer || [[ -n "${answer}" ]]; then
       print -r -- "已取消，未生成报告。"
@@ -1189,11 +1098,11 @@ jobs_brew_choose_installation() {
     return 1
   fi
   print -u2 -r -- "⚠ Homebrew 尚未就绪，必须先选择安装路径："
-  print -u2 -r -- "1、输入精确大写 YES：选择系统标准目录 $system_prefix（Apple Silicon：/opt/homebrew；Intel：/usr/local）。"
+  jobs_prompt_output print -r -- "1、输入精确大写 YES：选择系统标准目录 $system_prefix（Apple Silicon：/opt/homebrew；Intel：/usr/local）。" >&2
   print -u2 -r -- "   这表示你准备向系统目录安装；官方安装器可能随后要求管理员密码，并自行验证权限。"
   jobs_prompt_output print -r -- "2、其它输入或直接回车：选择用户目录 ${JOBS_HOMEBREW_INSTALL_PREFIX:-$HOME/.local/homebrew}，不使用 sudo；有管理员权限也可选此路径。" >&2
   print -u2 -r -- "本步骤只选择路径，不收集或验证密码；选定路径失败就停止，不自动切换。按 Ctrl+C 取消整个任务。"
-  print -u2 -n -r -- "➤ 安装路径选择："
+  jobs_prompt_output print -n -r -- "➤ 安装路径选择：" >&2
   if ! IFS= read -r answer; then
     jobs_brew_note "输入已取消或结束，停止本次报告任务。"
     exit 0
@@ -1308,6 +1217,128 @@ jobs_brew_activate() {
   rehash
   HOMEBREW_NO_AUTO_UPDATE=1 "$JOBS_HOMEBREW_BIN" config >/dev/null || return 1
 }
+# >>> Jobs Homebrew keg link repair >>>
+# 等待可见的 Homebrew 锁持有者退出，实际写入仍由 Homebrew 自身加锁。
+jobs_brew_wait_for_keg_repair() {
+  local lock_dir="$1/var/homebrew/locks" log_status="$2" owners="" attempt=0 lsof_status=0
+  local -a lock_files=()
+  [[ -d "$lock_dir" ]] || return 0
+  for attempt in {1..10}; do
+    # 下载缓存锁不护卫已安装公式，公式、cask 和更新锁才参与等待。
+    lock_files=( "$lock_dir/"*.formula.lock(.N) "$lock_dir/"*.cask.lock(.N) "$lock_dir"/update(.N) )
+    (( ${#lock_files} > 0 )) || return 0
+    lsof_status=0
+    owners="$(/usr/sbin/lsof -t -- "${lock_files[@]}" 2>&1)" || lsof_status=$?
+    # 只有部分文件被打开时，lsof 仍可能返回 1 并列出 PID。
+    if (( lsof_status > 1 )) || [[ -n "$owners" && "${owners//$'\n'/}" != <-> ]]; then
+      "$log_status" '⚠ 无法核实 Homebrew 锁持有者，停止定向修复。'
+      return 1
+    fi
+    [[ -n "$owners" ]] || return 0
+    (( attempt != 1 )) || "$log_status" 'ℹ 正等待正在运行的 Homebrew 操作释放锁。'
+    /bin/sleep 1
+  done
+  "$log_status" '⚠ Homebrew 仍有操作持锁，本次未执行定向修复。'
+  return 1
+}
+# 只识别指向本公式下一个缺失版本目录的 Homebrew 正式记录。
+jobs_brew_missing_keg_target() {
+  local link="$1" rack="$2" target=""
+  [[ -L "$link" && ! -d "$link" ]] || return 0
+  target="$(/usr/bin/readlink "$link")" || return 1
+  [[ "$target" == /* ]] || target="${link:h}/$target"
+  target="${target:a}"
+  [[ ! -L "$rack" && "${target:h}" == "$rack" && ! -e "$target" && ! -L "$target" ]] || return 1
+  print -r -- "$target"
+}
+# 在已确认的维护范围内，使用 Homebrew 重装和核验精确的缺失版本。
+jobs_brew_preflight_keg_links() {
+  local brew_bin="$1" log_status="$2" run_brew="$3" scope="$4"
+  local prefix="" cellar="" dependencies="" link="" formula="" rack=""
+  local opt_record="" linked_record="" opt_target="" linked_target="" opt_check="" linked_check=""
+  local metadata="" name="" stable="" revision="" package_version="" keg="" existing=""
+  local -aU candidates=()
+  local -a expected_formulae=() installed_versions=()
+  prefix="$("$brew_bin" --prefix)" && cellar="$("$brew_bin" --cellar)" &&
+    [[ "$prefix" == /* && -d "$prefix" && "$cellar" == /* && -d "$cellar" ]] || {
+      "$log_status" '⚠ 无法确认 Homebrew 的 prefix 与 Cellar，停止维护。'
+      return 1
+    }
+  prefix="${prefix:a}"
+  cellar="${cellar:a}"
+  for link in "$prefix/opt/"*(@N) "$prefix/var/homebrew/linked/"*(@N); do
+    [[ -d "$link" ]] || candidates+=( "${link:t}" )
+  done
+  (( ${#candidates} > 0 )) || return 0
+  if [[ "$scope" != --all ]]; then
+    dependencies="$(HOMEBREW_NO_AUTO_UPDATE=1 "$brew_bin" deps --formula "$scope")" || {
+      "$log_status" "⚠ 无法核对 $scope 的 Homebrew 公式依赖，停止定向维护。"
+      return 1
+    }
+    expected_formulae=( "$scope" "${(@f)dependencies}" )
+  fi
+  for formula in "${candidates[@]}"; do
+    [[ "$scope" == --all || "${expected_formulae[(Ie)$formula]}" != 0 ]] || continue
+    [[ "$formula" =~ '^[a-z0-9][a-z0-9+_.@-]*$' ]] || {
+      "$log_status" "⚠ Homebrew 记录名称异常，停止定向修复：${(qq)formula}"
+      return 1
+    }
+    jobs_brew_wait_for_keg_repair "$prefix" "$log_status" || return 1
+    rack="$cellar/$formula"
+    opt_record="$prefix/opt/$formula"
+    linked_record="$prefix/var/homebrew/linked/$formula"
+    if ! opt_target="$(jobs_brew_missing_keg_target "$opt_record" "$rack")" ||
+       ! linked_target="$(jobs_brew_missing_keg_target "$linked_record" "$rack")" ||
+       [[ -n "$linked_target" && "$opt_target" != "$linked_target" ]]; then
+      "$log_status" "⚠ $formula 的 Homebrew 记录不一致，保留现场并停止维护。"
+      return 1
+    fi
+    [[ -n "$opt_target" ]] || continue
+    if [[ -e "$linked_record" ]]; then
+      "$log_status" "⚠ $formula 的公开链接仍指向现有安装，保留该版本并停止定向修复。"
+      return 1
+    fi
+    "$log_status" "⚠ Homebrew 活动版本目录缺失：$opt_record → $opt_target"
+    if ! metadata="$(HOMEBREW_NO_AUTO_UPDATE=1 "$brew_bin" info --json=v2 --formula "$formula")" ||
+       ! name="$(/usr/bin/plutil -extract formulae.0.name raw -expect string -o - - <<< "$metadata" 2>/dev/null)" ||
+       ! stable="$(/usr/bin/plutil -extract formulae.0.versions.stable raw -expect string -o - - <<< "$metadata" 2>/dev/null)" ||
+       ! revision="$(/usr/bin/plutil -extract formulae.0.revision raw -expect integer -o - - <<< "$metadata" 2>/dev/null)" ||
+       [[ "$name" != "$formula" || -z "$stable" || "$revision" != <-> ]]; then
+      "$log_status" "⚠ 无法核对 $formula 的官方稳定版本，保留安装记录。"
+      return 1
+    fi
+    package_version="$stable"
+    [[ "$revision" == 0 ]] || package_version="${stable}_$revision"
+    if [[ "$opt_target" != "$rack/$package_version" ]]; then
+      "$log_status" "⚠ $formula 缺失的是 ${opt_target:t}，Homebrew 当前提供 $package_version，保留安装记录。"
+      return 1
+    fi
+    if ! opt_check="$(jobs_brew_missing_keg_target "$opt_record" "$rack")" ||
+       ! linked_check="$(jobs_brew_missing_keg_target "$linked_record" "$rack")" ||
+       [[ "$opt_check" != "$opt_target" || "$linked_check" != "$linked_target" || -e "$linked_record" ]]; then
+      "$log_status" "⚠ $formula 的安装记录在检查期间已变化，请重新运行维护。"
+      return 1
+    fi
+    installed_versions=()
+    for keg in "$rack/"*(/N); do
+      [[ ! -L "$keg" && -f "$keg/INSTALL_RECEIPT.json" ]] || continue
+      installed_versions+=( "${keg:t}" )
+    done
+    existing="${(j:, :)installed_versions}"
+    "$log_status" "ℹ 来源：当前 Homebrew 的 $formula 公式，定向重装 $package_version 至 $opt_target。现有安装：${existing:-无有效安装记录}。"
+    HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1 \
+      "$run_brew" "$brew_bin" reinstall --formula "$formula" || return $?
+    if [[ ! -f "$opt_target/INSTALL_RECEIPT.json" || ! -L "$opt_record" || ! -d "$opt_record" ||
+          "${opt_record:A}" != "${opt_target:A}" ||
+          ( -n "$linked_target" && ( ! -L "$linked_record" || ! -d "$linked_record" ||
+                                     "${linked_record:A}" != "${opt_target:A}" ) ) ]]; then
+      "$log_status" "⚠ $formula 重装后活动版本或链接未通过核验，停止维护。"
+      return 1
+    fi
+    "$log_status" "✔ Homebrew 活动版本已恢复：$formula $package_version"
+  done
+}
+# <<< Jobs Homebrew keg link repair <<<
 # Homebrew 先验证现有安装，缺失时由用户选择安装及系统 / 用户路径。
 install_homebrew() {
   local installed_now=0
@@ -1339,17 +1370,30 @@ install_homebrew() {
   if (( installed_now == 1 )); then
     return 0
   fi
-  if ! report_ask_to_run "是否执行 Homebrew update、全局 upgrade、cleanup 和 doctor"; then
+  if ! report_ask_to_run "是否执行 Homebrew update、全局 upgrade、cleanup 和 doctor（含活动版本断链预检与定向修复）"; then
     note_echo "已跳过 Homebrew 更新，仅完成可用性检查。"
     return 0
   fi
   report_brew_run_network "$JOBS_HOMEBREW_BIN" update || return $?
+  jobs_brew_preflight_keg_links "$JOBS_HOMEBREW_BIN" log report_brew_run_network --all || return $?
   HOMEBREW_NO_AUTO_UPDATE=1 report_brew_run_network "$JOBS_HOMEBREW_BIN" upgrade || return $?
   report_run_logged "$JOBS_HOMEBREW_BIN" cleanup || return 1
   if ! report_run_logged "$JOBS_HOMEBREW_BIN" doctor; then
     warn_echo "Homebrew doctor 有诊断提示，后续仍按 Graphviz 真实可用性判断。"
   fi
   report_run_logged "$JOBS_HOMEBREW_BIN" --version
+}
+# 用最小图实际加载 Graphviz 渲染插件，并检验输出类型。
+report_graphviz_png_ok() {
+  local dot_bin="$1" png_file="" result=1
+  [[ -x "$dot_bin" ]] || return 1
+  png_file="$(/usr/bin/mktemp "${TMPDIR:-/tmp}/jobs-graphviz-health.XXXXXX")" || return 1
+  if print -r -- 'digraph { a -> b }' | report_run_logged "$dot_bin" -Tpng -o "$png_file" &&
+     [[ "$(/usr/bin/file -b --mime-type "$png_file")" == image/png ]]; then
+    result=0
+  fi
+  /bin/rm -f -- "$png_file"
+  return "$result"
 }
 # 检查可选 Graphviz，所有安装及更新保留逐项选择，不吞掉命令失败。
 ensure_graphviz() {
@@ -1381,14 +1425,22 @@ ensure_graphviz() {
   if "$JOBS_HOMEBREW_BIN" list --versions graphviz >/dev/null 2>&1; then
     operation="upgrade"
   fi
-  if report_ask_to_run "是否通过 Homebrew ${operation} Graphviz"; then
-    note_echo "来源：Homebrew 官方 graphviz 公式；下载地址由 Homebrew 解析。"
-    if ! HOMEBREW_NO_AUTO_UPDATE=1 report_brew_run_network "$JOBS_HOMEBREW_BIN" "$operation" graphviz; then
-      error_echo "Graphviz ${operation} 失败，未将工具安装视为成功。"
-      return 1
+  if report_ask_to_run "是否通过 Homebrew ${operation} Graphviz（含相关依赖断链预检与修复）"; then
+    jobs_brew_preflight_keg_links "$JOBS_HOMEBREW_BIN" log report_brew_run_network graphviz || return $?
+    if [[ "$operation" == upgrade && ! -e "$JOBS_HOMEBREW_PREFIX/bin/dot" ]] &&
+       report_graphviz_png_ok "$JOBS_HOMEBREW_PREFIX/opt/graphviz/bin/dot"; then
+      note_echo "Graphviz 可渲染 PNG，使用 Homebrew 恢复公开命令链接。"
+      HOMEBREW_NO_AUTO_UPDATE=1 report_run_logged "$JOBS_HOMEBREW_BIN" link --formula graphviz || return $?
+    else
+      note_echo "来源：Homebrew 官方 graphviz 公式；下载地址由 Homebrew 解析。"
+      if ! HOMEBREW_NO_AUTO_UPDATE=1 report_brew_run_network "$JOBS_HOMEBREW_BIN" "$operation" graphviz; then
+        error_echo "Graphviz ${operation} 失败，未将工具安装视为成功。"
+        return 1
+      fi
     fi
-    if ! command -v dot >/dev/null 2>&1 || ! report_run_logged dot -V; then
-      error_echo "Graphviz ${operation} 后复检失败。"
+    rehash
+    if ! report_graphviz_png_ok "$JOBS_HOMEBREW_PREFIX/bin/dot"; then
+      error_echo "Graphviz 维护后未通过 PNG 渲染复检。"
       return 1
     fi
   else

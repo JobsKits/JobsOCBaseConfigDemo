@@ -70,6 +70,12 @@ Prop_strong(readonly)UITextField *textField;
 Prop_strong(readonly)JobsOCSearcherConfig *config;
 Prop_copy(readonly)NSArray <NSString *>*historySearches;
 
+/// Style matching ranges while preserving the result's other text attributes.
++(NSAttributedString *)highlightedResultText:(NSAttributedString *)text
+                                      query:(NSString *)query
+                                    options:(NSStringCompareOptions)options
+                                     locale:(NSLocale *_Nullable)locale;
+
 /// Inject the host result view; the host still owns its data source and navigation.
 -(JobsRetJobsOCSearcherViewByUIViewBlock _Nonnull)byResultContentView;
 /// Real normalized query changes emit exactly one text-change callback.

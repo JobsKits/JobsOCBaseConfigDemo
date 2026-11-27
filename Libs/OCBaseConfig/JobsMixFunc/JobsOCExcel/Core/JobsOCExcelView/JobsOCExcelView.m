@@ -14,6 +14,7 @@ static void *JobsOCExcelViewportContext = &JobsOCExcelViewportContext;
 Prop_copy(readwrite)NSArray<JobsOCExcelColumn *> *columns;
 Prop_copy(readwrite)NSArray<JobsOCExcelRow *> *rows;
 Prop_assign(readwrite)NSInteger freezeThroughColumn;
+Prop_assign(readwrite)NSInteger freezeThroughRow;
 Prop_strong(readwrite)JobsOCExcelStyle *style;
 Prop_strong()UIView *frozenPaneView;
 Prop_strong()UIScrollView *horizontalScrollView;
@@ -38,7 +39,7 @@ Prop_strong()UIView *emptyView;
 -(jobsByVoidBlock _Nonnull)jobsRemoveGeneratedViews;
 -(jobsByVoidBlock _Nonnull)jobsApplyStyle;
 -(jobsByVoidBlock _Nonnull)jobsBuildGrid;
--(void)jobsAddLabelWithCell:(JobsOCExcelCell *)cell
+-(UILabel *)jobsAddLabelWithCell:(JobsOCExcelCell *)cell
                        font:(UIFont *)font
                   textColor:(UIColor *)textColor
             backgroundColor:(UIColor *)backgroundColor
@@ -126,9 +127,22 @@ Prop_strong()UIView *emptyView;
                        rows:(NSArray<JobsOCExcelRow *> *)rows
         freezeThroughColumn:(NSInteger)freezeThroughColumn
                       style:(JobsOCExcelStyle *)style{
+    [self configureWithColumns:columns
+                           rows:rows
+            freezeThroughColumn:freezeThroughColumn
+               freezeThroughRow:NSNotFound
+                          style:style];
+}
+
+-(void)configureWithColumns:(NSArray<JobsOCExcelColumn *> *)columns
+                       rows:(NSArray<JobsOCExcelRow *> *)rows
+        freezeThroughColumn:(NSInteger)freezeThroughColumn
+           freezeThroughRow:(NSInteger)freezeThroughRow
+                      style:(JobsOCExcelStyle *)style{
     self.byColumns(columns ?: NSArray.array);
     self.byRows(rows ?: NSArray.array);
     self.byFreezeThroughColumn(freezeThroughColumn);
+    self.freezeThroughRow = freezeThroughRow;
     self.byStyle(style.copy ?: JobsOCExcelStyle.new);
     [self reloadData];
 }
@@ -180,6 +194,14 @@ Prop_strong()UIView *emptyView;
                                        animated:animated];
 }
 
+-(void)setVerticalContentOffset:(CGFloat)offset
+                       animated:(BOOL)animated{
+    [self layoutIfNeeded];
+    CGFloat maximumOffset = MAX(0, self.verticalScrollView.contentSize.height - CGRectGetHeight(self.verticalScrollView.bounds));
+    [self.verticalScrollView setContentOffset:CGPointMake(0, isfinite(offset) ? MIN(MAX(0, offset), maximumOffset) : 0)
+                                     animated:animated];
+}
+
 -(void)scrollViewDidScroll:(UIScrollView *)scrollView{
     jobsByScrollViewBlock action = ((jobsByScrollViewBlock (*)(__typeof__(self), SEL))JobsBlockInstanceMethodIMP(JobsOCExcelView.class, @selector(jobsScrollViewDidScroll)))(self, @selector(jobsScrollViewDidScroll));
     if (action) action(scrollView);
@@ -209,6 +231,7 @@ Prop_strong()UIView *emptyView;
         self.byClipsToBounds(YES);
         self.byColumns(NSArray.array);
         self.byRows(NSArray.array);
+        self.freezeThroughRow = NSNotFound;
         self.byFreezeThroughColumn(NSNotFound);
         self.byStyle(JobsOCExcelStyle.new);
         self.byGeneratedLabels(NSMutableArray.array);
@@ -280,10 +303,11 @@ Prop_strong()UIView *emptyView;
     return ^{
         @jobs_strongify(self)
         if (!self) return;
+        BOOL allowsBounce = self.style.bouncesHorizontally && self.jobsFrozenColumnCount() == 0;
         self.horizontalScrollView
             .byShowsHorizontalScrollIndicator(self.style.showsHorizontalScrollIndicator)
-            .byBounces(self.style.bouncesHorizontally)
-            .byAlwaysBounceHorizontal(self.style.bouncesHorizontally && self.columns.count > self.jobsFrozenColumnCount());
+            .byBounces(allowsBounce)
+            .byAlwaysBounceHorizontal(allowsBounce && self.columns.count > 0);
         self.scrollContentView.byBgColor(self.style.bodyBackgroundColor);
     };
 }
@@ -306,8 +330,18 @@ Prop_strong()UIView *emptyView;
         if (!CGRectIsEmpty(viewport) && self.rows.count && self.cachedWidths.count == self.columns.count) {
             CGFloat top = self.verticalScrollView.contentOffset.y + CGRectGetMinY(viewport);
             CGFloat bottom = top + CGRectGetHeight(viewport);
-            NSInteger firstRow = MAX(0, (NSInteger)floor((top - self.style.headerHeight) / self.style.rowHeight) - 1);
+            NSInteger firstRow = MIN((NSInteger)self.rows.count, MAX(0, (NSInteger)floor((top - self.style.headerHeight) / self.style.rowHeight) - 1));
             NSInteger lastRow = MIN((NSInteger)self.rows.count, MAX(firstRow, (NSInteger)ceil((bottom - self.style.headerHeight) / self.style.rowHeight) + 1));
+            NSInteger frozenRowCount = 0;
+            if (self.freezeThroughRow >= 0 && self.freezeThroughRow != NSNotFound) {
+                CGFloat available = CGRectGetHeight(self.verticalScrollView.bounds) - self.style.headerHeight - 1;
+                NSInteger rowsThatFit = (NSInteger)MIN((CGFloat)self.rows.count, MAX(0, floor(available / self.style.rowHeight)));
+                frozenRowCount = MIN(MIN(self.freezeThroughRow, (NSInteger)self.rows.count - 1) + 1, rowsThatFit);
+            }
+            CGFloat pinnedTop = frozenRowCount ? MAX(0, self.verticalScrollView.contentOffset.y) : 0;
+            NSMutableIndexSet *visibleRows = [NSMutableIndexSet indexSetWithIndexesInRange:NSMakeRange(firstRow, lastRow - firstRow)];
+            [visibleRows addIndexesInRange:NSMakeRange(0, frozenRowCount)];
+            NSMutableArray<UILabel *> *pinnedLabels = NSMutableArray.array;
             CGFloat horizontalOffset = self.horizontalScrollView.contentOffset.x;
             CGFloat horizontalWidth = CGRectGetWidth(self.horizontalScrollView.bounds);
             for (NSInteger columnIndex = 0; columnIndex < self.columns.count; ++columnIndex) {
@@ -318,28 +352,36 @@ Prop_strong()UIView *emptyView;
                 CGFloat visibleRight = frozen ? CGRectGetWidth(self.frozenPaneView.bounds) : horizontalOffset + horizontalWidth;
                 if (left + width < visibleLeft || left > visibleRight) continue;
                 UIView *parent = frozen ? self.frozenPaneView : self.scrollContentView;
-                if (top <= self.style.headerHeight && bottom > 0) {
+                if (frozenRowCount || (top <= self.style.headerHeight && bottom > 0)) {
                     NSString *key = [NSString stringWithFormat:@"-1:%ld", (long)columnIndex];
                     [wanted addObject:key];
-                    [self jobsAddLabelWithCell:self.columns[columnIndex].header
+                    UILabel *header = [self jobsAddLabelWithCell:self.columns[columnIndex].header
                                          font:self.style.headerFont
                                     textColor:frozen ? self.style.frozenHeaderTextColor : self.style.headerTextColor
                               backgroundColor:frozen ? self.style.frozenHeaderBackgroundColor : self.style.headerBackgroundColor
-                                   parentView:parent row:-1 column:columnIndex top:0 left:left width:width height:self.style.headerHeight selectable:NO];
+                                   parentView:parent row:-1 column:columnIndex top:pinnedTop left:left width:width height:self.style.headerHeight selectable:NO];
+                    header.userInteractionEnabled = frozenRowCount > 0;
+                    if (frozenRowCount) [pinnedLabels addObject:header];
                 }
-                for (NSInteger rowIndex = firstRow; rowIndex < lastRow; ++rowIndex) {
+                [visibleRows enumerateIndexesUsingBlock:^(NSUInteger index, BOOL *stop) {
+                    NSInteger rowIndex = (NSInteger)index;
+                    BOOL pinned = rowIndex < frozenRowCount;
                     NSString *key = [NSString stringWithFormat:@"%ld:%ld", (long)rowIndex, (long)columnIndex];
                     [wanted addObject:key];
                     JobsOCExcelRow *row = self.rows[rowIndex];
                     JobsOCExcelCell *cell = columnIndex < row.cells.count ? row.cells[columnIndex] : JobsOCExcelCell.cellWithText(@"");
-                    [self jobsAddLabelWithCell:cell
+                    UILabel *label = [self jobsAddLabelWithCell:cell
                                          font:self.style.bodyFont
                                     textColor:frozen ? self.style.primaryTextColor : self.style.secondaryTextColor
                               backgroundColor:frozen ? self.style.frozenColumnBackgroundColor : self.style.bodyBackgroundColor
                                    parentView:parent row:rowIndex column:columnIndex
-                                          top:self.style.headerHeight + rowIndex * self.style.rowHeight
+                                          top:self.style.headerHeight + rowIndex * self.style.rowHeight + (pinned ? pinnedTop : 0)
                                          left:left width:width height:self.style.rowHeight selectable:YES];
-                }
+                    if (pinned) [pinnedLabels addObject:label];
+                }];
+            }
+            for (UILabel *label in pinnedLabels) {
+                [label.superview bringSubviewToFront:label];
             }
         }
         for (NSString *key in self.visibleLabels.allKeys) {
@@ -355,7 +397,7 @@ Prop_strong()UIView *emptyView;
     };
 }
 
--(void)jobsAddLabelWithCell:(JobsOCExcelCell *)cell
+-(UILabel *)jobsAddLabelWithCell:(JobsOCExcelCell *)cell
                        font:(UIFont *)font
                   textColor:(UIColor *)textColor
             backgroundColor:(UIColor *)backgroundColor
@@ -384,7 +426,8 @@ Prop_strong()UIView *emptyView;
             });
         }
         label.byStopTextScroll();
-        label.byTag(selectable ? row * MAX(1, self.columns.count) + column : -1);
+        label.byTag(selectable ? row * MAX(1, self.columns.count) + column : -1)
+            .byAccessibilityIdentifier([NSString stringWithFormat:@"jobs.excel.cell.%ld.%ld", (long)row, (long)column]);
         label.byText(cell.text)
             .byTextCor(textColor)
             .byFont(font)
@@ -401,6 +444,7 @@ Prop_strong()UIView *emptyView;
         [self.generatedLabels addObject:label];
     }
     label.byFrame(CGRectMake(left, top, width, height));
+    return label;
 }
 
 -(jobsByVoidBlock _Nonnull)jobsUpdateConstraints{
@@ -555,11 +599,13 @@ Prop_strong()UIView *emptyView;
 -(UIScrollView *)verticalScrollView{
     if (!_verticalScrollView) {
         _verticalScrollView = jobsMakeScrollView(^(__kindof UIScrollView * _Nullable scrollView) {
+            scrollView.byAccessibilityIdentifier(@"jobs.excel.vertical");
             scrollView.byDelegate(self)
                 .byShowsVerticalScrollIndicator(YES)
                 .byShowsHorizontalScrollIndicator(NO)
                 .byAlwaysBounceVertical(NO)
                 .byBounces(NO)
+                .byContentInsetAdjustmentBehavior(UIScrollViewContentInsetAdjustmentNever)
                 .addOn(self)
                 .byAdd(^(MASConstraintMaker *make) {
                     make.edges.equalTo(self);
@@ -595,10 +641,12 @@ Prop_strong()UIView *emptyView;
 -(UIScrollView *)horizontalScrollView{
     if (!_horizontalScrollView) {
         _horizontalScrollView = jobsMakeScrollView(^(__kindof UIScrollView * _Nullable scrollView) {
+            scrollView.byAccessibilityIdentifier(@"jobs.excel.horizontal");
             scrollView.byDelegate(self)
                 .byShowsVerticalScrollIndicator(NO)
                 .byAlwaysBounceVertical(NO)
                 .byDirectionalLockEnabled(YES)
+                .byContentInsetAdjustmentBehavior(UIScrollViewContentInsetAdjustmentNever)
                 .addOn(self.verticalContentView);
         });
     };return _horizontalScrollView;

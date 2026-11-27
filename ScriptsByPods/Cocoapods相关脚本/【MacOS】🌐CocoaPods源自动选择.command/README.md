@@ -41,7 +41,7 @@ Podfile 加载的 Ruby 适配器识别 `JOBS_POD_INSTALL_PURE` 和 `JOBS_POD_INS
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、网络测试与选择规则 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-优先从 `Podfile.lock` 的公共 Specs 依赖中选择已锁定的 Pod 和版本，向两条线路请求同一份真实 podspec。没有可用锁定样本时使用模块内置的公开 podspec 样本。
+显式设置 `JOBS_SPECS_SAMPLE_PATH` 时优先使用指定样本。否则从 `Podfile.lock` 的公共 Specs 依赖中选择已锁定的 Pod 和版本。没有可用锁定样本时，从官方分片索引或其官方镜像选取一个已发布的稳定 AFNetworking 版本。两个源仍须请求同一份真实 podspec 并核对 JSON 中的名称和版本。索引没有可用版本时记录本轮未验证 podspec，并按已有回退策略选择源。
 
 | 候选源 | 网络测试 |
 | --- | --- |

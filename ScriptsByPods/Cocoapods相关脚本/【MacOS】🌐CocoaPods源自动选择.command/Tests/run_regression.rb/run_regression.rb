@@ -274,6 +274,16 @@ module SpecsSourceRegression
       esac
     done
     print -r -- "$endpoint" >> "$JOBS_TEST_EVENTS"
+    if [[ "$endpoint" == */all_pods_versions_a_7_5.txt ]]; then
+      if [[ "$endpoint" == https://cdn.cocoapods.org/* && "$JOBS_TEST_INDEX" == mirror ]]; then
+        exit 7
+      elif [[ "$JOBS_TEST_INDEX" == invalid ]]; then
+        print -r -- '<html>AFNetworking/9.2.0</html>' > "$output"
+      else
+        print -rl -- 'OtherPod/1.0.0' 'AFNetworking/9.0.0/9.2.0/10.0.0-beta' > "$output"
+      fi
+      exit 0
+    fi
     if [[ "$endpoint" == https://cdn.cocoapods.org/* ]]; then
       outcome="${JOBS_TEST_CDN:-ok}"
       elapsed="${JOBS_TEST_CDN_TIME:-0.10}"
@@ -340,7 +350,7 @@ module SpecsSourceRegression
       cleaned.merge(
         'PATH' => "#{@bin}:/usr/bin:/bin:/usr/sbin:/sbin",
         'JOBS_SPECS_LOG_PATH' => File.join(@root, 'probe.log'),
-        'JOBS_SPECS_PROBE_TIMEOUT' => '1',
+        'JOBS_SPECS_PROBE_TIMEOUT' => '3',
         'JOBS_SPECS_CONNECT_TIMEOUT' => '1',
         'JOBS_TEST_EVENTS' => File.join(@root, 'events'),
         'JOBS_TEST_GIT_PID' => File.join(@root, 'git.pid'),
@@ -384,6 +394,25 @@ module SpecsSourceRegression
         url, = probe('JOBS_TEST_CDN_TIME' => '0.90', 'JOBS_TEST_GIT_TIME' => '0.10')
         assert(url == GIT, '应根据测试耗时选择 Git')
       end
+      check('无锁时从官方分片取稳定版本并验证同一个样本') do
+        url, _, events = probe('JOBS_TEST_INDEX' => 'mirror')
+        assert(url == CDN, 'CDN 的实际 podspec 应参与选源')
+        assert(events.include?('https://cocoapods.github.io/cdn.cocoapods.org/all_pods_versions_a_7_5.txt'), '未尝试官方备用索引')
+        assert(events.scan(%r{/Specs/a/7/5/AFNetworking/9\.2\.0/AFNetworking\.podspec\.json}).size == 2,
+               '两个源没有探测同一个发现的稳定版本')
+        assert(!events.include?('10.0.0-beta'), '误选预发布版本')
+      end
+      check('显式样本绕过动态版本索引') do
+        sample = 'Specs/a/7/5/AFNetworking/7.9.3/AFNetworking.podspec.json'
+        _, _, events = probe('JOBS_SPECS_SAMPLE_PATH' => sample)
+        assert(!events.include?('all_pods_versions_'), '显式样本仍访问了索引')
+        assert(events.scan(sample).size == 2, '显式样本未用于两个源')
+      end
+      check('索引 HTTP 成功但内容无效时只回退') do
+        url, diagnostics, events = probe('JOBS_TEST_INDEX' => 'invalid', 'JOBS_SPECS_FALLBACK_URL' => GIT)
+        assert(url == GIT && diagnostics.include?('没有验证任何 podspec'), '索引无法用于健康判断')
+        assert(!events.include?('/Specs/') && !events.include?('git-protocol'), '索引无效仍探测了候选')
+      end
       check('耗时接近时使用 CDN') do
         url, = probe('JOBS_TEST_CDN_TIME' => '0.11', 'JOBS_TEST_GIT_TIME' => '0.10')
         assert(url == CDN, '15% 内应选择 CDN')
@@ -406,7 +435,7 @@ module SpecsSourceRegression
       end
       check('Git 协议超时有界并回收进程') do
         started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-        assert(probe('JOBS_TEST_GIT' => 'hang').first == CDN, 'Git 超时应选 CDN')
+        assert(probe('JOBS_TEST_GIT' => 'hang', 'JOBS_SPECS_PROBE_TIMEOUT' => '1').first == CDN, 'Git 超时应选 CDN')
         assert(Process.clock_gettime(Process::CLOCK_MONOTONIC) - started < 6, 'Git 超时未受控')
         pid = File.read(File.join(@root, 'git.pid')).to_i
         begin
@@ -455,6 +484,15 @@ module SpecsSourceRegression
       end
       check('采样路径来自真实锁定 Pod') do
         assert(JobsCocoaPodsSource.sample_path(lock) == 'Specs/a/7/5/AFNetworking/4.0.1/AFNetworking.podspec.json', '采样路径错误')
+      end
+      check('显式样本覆盖锁定样本，缺少样本交给联网入口') do
+        explicit_path = 'Specs/a/7/5/AFNetworking/7.9.3/AFNetworking.podspec.json'
+        with_environment('JOBS_SPECS_SAMPLE_PATH' => explicit_path) do
+          assert(JobsCocoaPodsSource.sample_path(lock) == explicit_path, '显式样本没有优先')
+        end
+        with_environment('JOBS_SPECS_SAMPLE_PATH' => nil) do
+          assert(JobsCocoaPodsSource.sample_path(nil).nil?, '未锁定项目仍有硬编码样本')
+        end
       end
       check('不会把第三方私有镜像当公共源') do
         assert(!JobsCocoaPodsSource.public_source?('https://private.example/CocoaPods/Specs.git'), '误识别私源')

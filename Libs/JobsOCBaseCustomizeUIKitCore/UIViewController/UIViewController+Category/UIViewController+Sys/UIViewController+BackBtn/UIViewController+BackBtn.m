@@ -20,6 +20,7 @@
 }
 #pragma mark —— Prop_strong()BaseButton *backBtnCategory;
 JobsKey(_backBtnCategory)
+static char JobsOCBackButtonLanguageObserverKey;
 @dynamic backBtnCategory;
 -(BaseButton *)backBtnCategory{
     BaseButton *BackBtnCategory = Jobs_getAssociatedObject(_backBtnCategory);
@@ -33,7 +34,7 @@ JobsKey(_backBtnCategory)
             .jobsResetBtnImage([backButtonImage imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate])
             .jobsResetBtnTitleCor(backButtonColor)
             .jobsResetBtnTitleFont(self.viewModel.backBtnTitleModel.font)
-            .jobsResetBtnTitle(self.viewModel.backBtnTitleModel.text)
+            .jobsResetBtnTitle(@"返回".jobsTr())
             .jobsResetBtnBgCor(JobsClearColor)
             .onClickBy(^(UIButton *x){
                 @jobs_strongify(self)
@@ -45,8 +46,22 @@ JobsKey(_backBtnCategory)
         BackBtnCategory
             .byTintColor(backButtonColor)
             .byBgColor(JobsClearColor);
+        if (!objc_getAssociatedObject(self, &JobsOCBackButtonLanguageObserverKey)) {
+            [NSNotificationCenter.defaultCenter addObserver:self
+                                                   selector:@selector(jobs_backButtonLanguageDidChange:)
+                                                       name:语言切换
+                                                     object:nil];
+            objc_setAssociatedObject(self, &JobsOCBackButtonLanguageObserverKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        }
         Jobs_setAssociatedRETAIN_NONATOMIC(_backBtnCategory, BackBtnCategory)
     };return BackBtnCategory;
+}
+
+-(void)jobs_backButtonLanguageDidChange:(NSNotification *)notification {
+    BaseButton *button = Jobs_getAssociatedObject(_backBtnCategory);
+    button.jobsResetBtnTitle(@"返回".jobsTr());
+    [button invalidateIntrinsicContentSize];
+    [button.superview setNeedsLayout];
 }
 
 -(void)setBackBtnCategory:(UIButton *)backBtnCategory{

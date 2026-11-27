@@ -262,6 +262,7 @@ class JobsCodeGraphInitWorkflowTest < Minitest::Test
           --prefix)
             if [[ -n "${2:-}" ]]; then print -r -- "$FIXTURE_HOME/node"; else print -r -- "$FIXTURE_HOME/brew"; fi
             ;;
+          --cellar) print -r -- "$FIXTURE_HOME/brew/Cellar" ;;
           shellenv) print -r -- "export PATH=${(q)FIXTURE_HOME}/node/bin:${(q)FIXTURE_HOME}/bin:/usr/bin:/bin:/usr/sbin:/sbin" ;;
           config|doctor) exit 0 ;;
           list) [[ -f "$FIXTURE_HOME/node-ready" ]] ;;
@@ -330,7 +331,8 @@ class JobsCodeGraphInitWorkflowTest < Minitest::Test
     @project = File.join(@temporary, '项目 空格 (测试)')
     @trace = File.join(@temporary, 'trace.log')
     @library = File.join(@temporary, 'codegraph-functions.zsh')
-    FileUtils.mkdir_p([@project, File.join(@temporary, 'bin'), File.join(@temporary, 'brew'),
+    FileUtils.mkdir_p([@project, File.join(@temporary, 'bin'), File.join(@temporary, 'brew/Cellar'),
+                      File.join(@temporary, 'brew/opt'), File.join(@temporary, 'brew/var/homebrew/linked'),
                       File.join(@temporary, 'node/bin'), File.join(@temporary, 'cli/bin'),
                       File.join(@temporary, 'tmp')])
     source = File.read(SCRIPT)
@@ -616,11 +618,76 @@ class JobsCodeGraphInitWorkflowTest < Minitest::Test
       { 'lastIndexed' => nil },
       { 'index' => { 'state' => 'running', 'pendingRefs' => 0 } },
       { 'pendingChanges' => { 'added' => 1, 'modified' => 0, 'removed' => 0 } },
-      { 'index' => { 'state' => 'complete', 'pendingRefs' => 1 } }
+      { 'index' => { 'state' => 'complete', 'pendingRefs' => 1 } },
+      { 'index' => { 'state' => 'complete', 'pendingRefs' => 0, 'reindexRecommended' => true } },
+      { 'index' => { 'state' => 'complete', 'pendingRefs' => 0, 'filesNeedingReindex' => 1, 'filesWithParseErrors' => 26 } }
     ].each do |changes|
       write_status(changes)
       result = shell('validate_index_status complete; fixture_trace downstream')
       refute result[:status].success?, changes.inspect
+      refute_includes events, 'downstream'
+    end
+  end
+
+  def test_complete_project_with_parse_errors_displays_indented_json_and_keeps_raw_log
+    mark_ready('cli')
+    write_database
+    status_path = File.join(@temporary, 'status.json')
+    write_status(
+      'index' => { 'state' => 'complete', 'pendingRefs' => 0, 'filesNeedingReindex' => 0, 'filesWithParseErrors' => 26 },
+      'languages' => %w[objc swift]
+    )
+    raw_status = File.read(status_path)
+
+    result = shell('run_codegraph_index; export_codegraph_markdown')
+    assert_success result
+    assert_match(/^ {4}"filesWithParseErrors"\s*:\s*26,?$/, result[:stdout])
+    assert_match(/^ {4}"objc",?$/, result[:stdout])
+    assert_match(/^ {4}"swift",?$/, result[:stdout])
+    formatted_statuses = result[:stdout].scan(/^\{\n.*?^\}/m)
+    assert_equal [JSON.parse(raw_status)] * 2, formatted_statuses.map { |status| JSON.parse(status) }
+    refute_includes result[:stdout], raw_status
+    assert_includes result[:stdout], '索引已完成，仍有 26 个文件存在解析错误（index.filesWithParseErrors=26）'
+    assert_includes result[:stdout], '当前工程代码地图更新通过'
+    assert_includes result[:stdout], 'CODEGRAPH_SKIP_EXPORT=1，跳过 Markdown'
+    log = File.read(File.join(@temporary, 'workflow.log'))
+    assert_equal 2, log.lines(chomp: true).count(raw_status)
+    refute_match(/\e/, log)
+  end
+
+  def test_invalid_json_is_logged_without_echo_and_stops_before_index_mutation
+    mark_ready('cli')
+    write_database
+    invalid_status = '{"initialized":'
+    File.write(File.join(@temporary, 'status.json'), "#{invalid_status}\n")
+
+    result = shell('run_codegraph_index; fixture_trace downstream')
+    refute result[:status].success?
+    assert_includes result[:stdout], 'CodeGraph 状态 JSON 无法解析'
+    refute_includes result[:stdout], invalid_status
+    assert_includes File.readlines(File.join(@temporary, 'workflow.log'), chomp: true), invalid_status
+    assert_empty events.grep(/^codegraph:(?:init|sync|index) /)
+    refute_includes events, 'downstream'
+  end
+
+  def test_sample_parse_errors_remain_a_health_failure
+    mark_ready('cli')
+    write_database
+    write_status('index' => { 'state' => 'complete', 'pendingRefs' => 0, 'filesWithParseErrors' => 1 })
+
+    result = shell('validate_index_status sample; fixture_trace downstream')
+    refute result[:status].success?
+    assert_includes result[:stdout], '隔离样例存在解析错误'
+    refute_includes events, 'downstream'
+  end
+
+  def test_invalid_parse_error_count_is_rejected
+    mark_ready('cli')
+    write_database
+    [-1, '26', [1], nil].each do |count|
+      write_status('index' => { 'state' => 'complete', 'pendingRefs' => 0, 'filesWithParseErrors' => count })
+      result = shell('validate_index_status complete; fixture_trace downstream')
+      refute result[:status].success?, "filesWithParseErrors=#{count.inspect}"
       refute_includes events, 'downstream'
     end
   end

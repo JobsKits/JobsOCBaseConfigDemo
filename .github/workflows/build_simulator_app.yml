@@ -115,7 +115,7 @@ jobs:
         timeout-minutes: 30
         env:
           RUSTUP_TOOLCHAIN: '1.95.0'
-        run: /bin/zsh "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@RustOCR/SDK/JobsRustOCR/Scripts/BuildRustOCR.command" --non-interactive
+        run: /bin/zsh "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Scripts/BuildRustOCR.command" --non-interactive
 
       - name: Install CocoaPods dependencies
         timeout-minutes: 20

@@ -40,6 +40,9 @@ Prop_strong(nullable)__kindof UILabel *gk_navSubTitleLab;
 -(JobsRetGKNavBarByButtonModelBlock _Nonnull)gk_navTitleBtnBy;
 /// data.textModel 为主标题，data.subTextModel 为副标题；创建后同步写入 gk_navTitleView。
 -(JobsRetViewByViewModelBlock _Nonnull)gk_navTitleViewBy;
+/// 使用完整标题创建单行可滚动的标题区，configureLabel 接入调用方的滚动实现。
+-(void)jobsConfigureGKScrollingTitleWithModel:(UIViewModel *)model
+                                configureLabel:(jobsByLabelBlock)configureLabel;
 
 @end
 

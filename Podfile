@@ -409,7 +409,22 @@ def include_jobs_config_xcconfig(text, xcconfig_path, jobs_config_path)
   (lines + ["\n", include_line + "\n"]).join
 end
 
+pre_install do |installer|
+  # FMDB 独立链接系统 SQLite，宿主中的 WCDB 使用随附 SQLCipher。
+  installer.pod_targets.select { |target| target.root_spec.name == 'FMDB' }.each do |target|
+    target.define_singleton_method(:build_type) { Pod::BuildType.dynamic_framework }
+  end
+end
+
 post_install do |installer|
+  installer.aggregate_targets.select { |target| target.label == 'Pods-JobsOCBaseConfigDemo' }.each do |target|
+    target.xcconfigs.each do |configuration, config|
+      next unless config.other_linker_flags.fetch(:libraries).delete?('sqlite3')
+
+      config.save_as(target.xcconfig_path(configuration))
+    end
+  end
+
   ijk_framework_binary = File.join(
     __dir__,
     'Pods',
@@ -496,13 +511,14 @@ end
 def protect_jobs_host_privacy_manifest
   script_path = File.join(__dir__, 'Pods', 'Target Support Files', 'Pods-JobsOCBaseConfigDemo', 'Pods-JobsOCBaseConfigDemo-resources.sh')
   return unless File.file?(script_path)
-  manifest_path = File.join(__dir__, 'JobsOCBaseConfigDemo', '启动配置', 'JobsPrivacy', 'PrivacyInfo.xcprivacy')
+  manifest_relative_path = 'JobsOCBaseConfigDemo/启动配置/PrivacyInfo.xcprivacy'
+  manifest_path = File.join(__dir__, manifest_relative_path)
   raise "宿主隐私声明不存在: #{manifest_path}" unless File.file?(manifest_path)
   text = File.read(script_path).sub(/\n# JOBS_HOST_PRIVACY_BEGIN\n.*?# JOBS_HOST_PRIVACY_END\n?/m, '')
-  text += <<~'SCRIPT'
+  text += <<~SCRIPT
 
     # JOBS_HOST_PRIVACY_BEGIN
-    jobs_host_privacy_source="${PODS_ROOT}/../JobsOCBaseConfigDemo/启动配置/JobsPrivacy/PrivacyInfo.xcprivacy"
+    jobs_host_privacy_source="${PODS_ROOT}/../#{manifest_relative_path}"
     if [ ! -f "$jobs_host_privacy_source" ]; then
       echo "error: Jobs host PrivacyInfo.xcprivacy is missing: $jobs_host_privacy_source"
       exit 1

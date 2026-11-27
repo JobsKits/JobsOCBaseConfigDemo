@@ -1,4 +1,9 @@
 //
-//  Use this file to import your target's public headers that you would like to expose to Swift.
+//  JobsOCBaseConfigDemo-Bridging-Header.h
+//  JobsOCBaseConfigDemo
 //
+//  Created by Jobs on 2026年11月20日，星期五.
+//
+
+#import "JobsOCWidgetSharedStore.h"
 

@@ -316,14 +316,14 @@ class JobsCodeGraphInteractionTest < Minitest::Test
   end
 
   def test_legacy_missing_state_requires_exact_yes_then_full_status_verification
-    output, status = shell(index_fixture + 'run_codegraph_index', input: "go\nYES\n")
+    output, status = shell(index_fixture + 'run_codegraph_index', input: "\nYES\n")
     assert status.success?, output
     assert_equal ['index'], File.readlines(@trace, chomp: true)
     assert_includes output, '地图更新通过'
   end
 
   def test_rebuild_return_and_lowercase_yes_both_preserve_old_index
-    ["go\n\n", "go\nyes\n"].each do |input|
+    ["\n\n", "\nyes\n"].each do |input|
       output, status = shell(index_fixture + 'run_codegraph_index', input: input)
       refute status.success?, output
       assert_includes output, '已取消全量重建'
@@ -332,18 +332,36 @@ class JobsCodeGraphInteractionTest < Minitest::Test
   end
 
   def test_rebuild_does_not_accept_incomplete_or_stale_result
-    output, status = shell(index_fixture + 'run_codegraph_index', input: "go\nYES\n",
+    output, status = shell(index_fixture + 'run_codegraph_index', input: "\nYES\n",
                            environment: { 'MOCK_REBUILD_INCOMPLETE' => '1' })
     refute status.success?, output
     refute_includes output, '地图更新通过'
     assert_equal ['index'], File.readlines(@trace, chomp: true)
   end
 
-  def test_declining_index_update_never_exports
-    output, status = shell(index_fixture + 'run_codegraph_index; export_codegraph_markdown', input: "\n")
+  def test_enter_syncs_a_healthy_index
+    output, status = shell(index_fixture(legacy_index: false) + 'run_codegraph_index', input: "\n")
     assert status.success?, output
-    assert_includes output, '已跳过地图更新和导出'
-    refute File.exist?(@trace)
+    assert_includes output, '直接回车执行'
+    assert_equal ['sync'], File.readlines(@trace, chomp: true)
+    assert_includes output, '地图更新通过'
+  end
+
+  def test_enter_initializes_a_missing_index
+    File.unlink(File.join(@project, '.codegraph/codegraph.db'))
+    output, status = shell(index_fixture + 'run_codegraph_index', input: "\n")
+    assert status.success?, output
+    assert_equal ['init'], File.readlines(@trace, chomp: true)
+    assert_includes output, '地图更新通过'
+  end
+
+  def test_declining_index_update_never_exports
+    ["skip\n", " \n", "\u0004"].each do |input|
+      output, status = shell(index_fixture + 'run_codegraph_index; export_codegraph_markdown', input: input)
+      assert status.success?, output
+      assert_includes output, '已跳过地图更新和导出'
+      refute File.exist?(@trace)
+    end
   end
 
   def test_export_old_automation_markers_do_not_bypass_missing_terminal
@@ -378,11 +396,11 @@ class JobsCodeGraphInteractionTest < Minitest::Test
 
   private
 
-  def index_fixture
+  def index_fixture(legacy_index: true)
     legacy = status_json('reindexRecommended' => true, 'builtWithVersion' => '1.0.1', 'pendingRefs' => 0)
     complete = status_json('state' => 'complete', 'reindexRecommended' => false, 'pendingRefs' => 0)
     <<~ZSH
-      CODEGRAPH_STATUS_JSON='#{legacy}'
+      CODEGRAPH_STATUS_JSON='#{legacy_index ? legacy : complete}'
       codegraph_require_target_schema() { return 0; }
       codegraph_read_status() { return 0; }
       codegraph_run_logged() {

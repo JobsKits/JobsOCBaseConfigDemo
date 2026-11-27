@@ -67,7 +67,6 @@ Prop_assign()BOOL shouldApplyAppEntryAfterReturning;
 -(JobsRetBOOLByVoidBlock _Nonnull)showsSuspendTimeButton;
 -(jobsByBOOLBlock _Nonnull)setShowsSuspendTimeButton;
 -(JobsRetBOOLByVoidBlock _Nonnull)demoListDarkModeEnabled;
--(jobsByBOOLBlock _Nonnull)setDemoListDarkModeEnabled;
 -(jobsByVoidBlock _Nonnull)applyDemoListInterfaceStyle;
 -(JobsRetCorByVoidBlock _Nonnull)demoListPageBackgroundColor;
 -(JobsRetCorByVoidBlock _Nonnull)demoListNavigationBackgroundColor;
@@ -107,6 +106,10 @@ Prop_assign()BOOL shouldApplyAppEntryAfterReturning;
 @implementation JobsOCDemoListSettingsVC
 
 @synthesize tableView = _tableView;
+
+-(BOOL)jobs_hidesDemoNavigationMenu{
+    return YES;
+}
 
 -(void)loadView{
     jobsByVoidBlock action = ((jobsByVoidBlock (*)(__typeof__(self), SEL))JobsBlockInstanceMethodIMP(JobsOCDemoListSettingsVC.class, @selector(jobsLoadView)))(self, @selector(jobsLoadView));
@@ -231,6 +234,8 @@ titleForHeaderInSection:(NSInteger)section{
         AppLanguage language = self.appLanguageByRow(indexPath.row - 1);
         NSString *languageCode = indexPath.row == 0 ? @"summary" : (language == AppLanguageBySys ? @"system" : LanMgr.languageCodeByAppLanguage(language));
         cell.byAccessibilityIdentifier([@"jobs.settings.language." stringByAppendingString:languageCode]);
+    } else if (indexPath.section == JobsOCDemoListSettingSectionGeneral && indexPath.row == JobsOCDemoListSettingItemTheme) {
+        cell.byAccessibilityIdentifier(@"jobs.settings.theme");
     } else {
         cell.byAccessibilityIdentifier(nil);
     }
@@ -318,7 +323,15 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
         self.setShowsSuspendTimeButton(!self.showsSuspendTimeButton());
         (self.showsSuspendTimeButton() ? @"悬浮时间按钮已显示".jobsTr() : @"悬浮时间按钮已隐藏".jobsTr()).toast();
     }else if (item == JobsOCDemoListSettingItemTheme){
-        [self jobs_presentThemeSelection];
+        JobsThemeCenter *themeCenter = JobsThemeCenter.shared;
+        if (themeCenter.isFollowingSystem) {
+            themeCenter.setStyle(JobsThemeStyleLight);
+        } else if (themeCenter.isDarkMode) {
+            [themeCenter followSystem];
+        } else {
+            themeCenter.setStyle(JobsThemeStyleDark);
+        }
+        return;
     }else if (item == JobsOCDemoListSettingItemSideDrawerMode){
         BOOL fixed = ![NSUserDefaults.standardUserDefaults boolForKey:@"JobsOCDemoSideDrawerFixed"];
         [NSUserDefaults.standardUserDefaults setBool:fixed forKey:@"JobsOCDemoSideDrawerFixed"];
@@ -344,6 +357,7 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
                 .byDelegate(self)
                 .byDataSource(self)
                 .bySeparatorStyle(UITableViewCellSeparatorStyleSingleLine)
+                .bySeparatorEffect(nil)
                 .byRowHeight(UITableViewAutomaticDimension)
                 .byEstimatedRowHeight(JobsWidth(56))
                 .byEstimatedSectionHeaderHeight(0)
@@ -433,15 +447,6 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
     };
 }
 
--(jobsByBOOLBlock _Nonnull)setDemoListDarkModeEnabled{
-    @jobs_weakify(self)
-    return ^(BOOL enabled){
-        @jobs_strongify(self)
-        if (!self) return;
-        JobsThemeCenter.shared.setStyle(enabled ? JobsThemeStyleDark : JobsThemeStyleLight);
-    };
-}
-
 -(jobsByVoidBlock _Nonnull)applyDemoListInterfaceStyle{
     @jobs_weakify(self)
     return ^{
@@ -457,7 +462,9 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
         self.applyDemoListNavigationInterfaceStyle();
         self.applyDemoListTabBarInterfaceStyle();
         if (self->_tableView) {
-            self->_tableView.bySeparatorColor(self.demoListSeparatorColor());
+            // 使用实色，让不同配件样式的系统分隔线呈现同一颜色。
+            UIColor *separatorColor = self.demoListDarkModeEnabled() ? HEXCOLOR(0x38383A) : HEXCOLOR(0xE4E4E4);
+            self->_tableView.bySeparatorColor(separatorColor);
             [self->_tableView reloadData];
         }
     };
@@ -825,7 +832,9 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
         @jobs_strongify(self)
         if (!self) return (UITableViewCellAccessoryType){0};
         if (indexPath.section == JobsOCDemoListSettingSectionGeneral) {
-            return UITableViewCellAccessoryDisclosureIndicator;
+            return indexPath.row == JobsOCDemoListSettingItemTheme
+                ? UITableViewCellAccessoryNone
+                : UITableViewCellAccessoryDisclosureIndicator;
         }
         if (indexPath.row == 0) return UITableViewCellAccessoryNone;
         NSInteger optionRow = indexPath.row - 1;

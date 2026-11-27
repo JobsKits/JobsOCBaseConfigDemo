@@ -4,7 +4,7 @@
 # - 脚本名称：【MacOS】codegraph_init.command。
 # - 核心用途：pod install 集成后体检工具链、补齐缺失组件、更新精确工程的代码地图并导出 Markdown。
 # - 影响范围：本工程 .codegraph；必要时经 Brew 准备 Node/npm，再安装官方 CodeGraph npm 包。
-# - 运行提示：终端回车确认，各项安装 / 更新回车跳过；check-only 禁止安装和索引写入。
+# - 运行提示：终端回车确认，项目地图回车更新，工具安装 / 升级及报告导出回车跳过；check-only 禁止安装和索引写入。
 # >>> Jobs terminal style protection v1 >>>
 # 临时保护当前终端配色，业务进程自行管理原有退出清理。
 jobs_terminal_style_run() {
@@ -224,7 +224,14 @@ JOBS_STYLE_APPLIED
     if ! (umask 077; {
         printf '#!/bin/sh\n'
         printf '[ -t 0 ] && [ "$(tty)" = '\''%s'\'' ] || { printf '\''请在原终端运行恢复入口。\\n'\'' >&2; exit 1; }\n' "$jobs_style_tty"
-        printf 'printf '\''本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：'\'' >&2\n'
+
+        /bin/cat <<'JOBS_RESTORE_PROMPT'
+if [ -t 2 ] && [ -z "${NO_COLOR+x}" ] && [ -n "${TERM:-}" ] && [ "$TERM" != dumb ] && [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] && ! /usr/bin/env | LC_ALL=C /usr/bin/grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
+  printf '\033[1;31m%s\033[0m' '本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：' >&2
+else
+  printf '%s' '本操作会覆盖此终端当前配色。确认恢复脚本启动前的配色，请输入 YES：' >&2
+fi
+JOBS_RESTORE_PROMPT
         printf 'IFS= read -r jobs_restore_choice\n[ "$jobs_restore_choice" = YES ] || exit 1\n'
         printf 'printf '\''%%s\\033[0m'\'' '\''%s'\'' > /dev/tty\n' "$jobs_style_saved"
     } > "$jobs_style_recovery"); then
@@ -332,176 +339,78 @@ jobs_terminal_style_bootstrap "$0" "$@"
 # <<< Jobs terminal style protection v1 <<<
 
 # JOBS_INPUT_CHOICE_STYLE_BEGIN
-# 只展示提示选项；不读取答案、不改变默认值、返回码或业务环境。
+# 判断当前终端是否允许 ANSI 提示；所有交互仍从原输入通道读取。
 jobs_prompt_color_ready() {
   [ -z "${NO_COLOR+x}" ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] &&
-    [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]
+    [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] &&
+    ! /usr/bin/env | LC_ALL=C /usr/bin/grep -qiE '^(SOURCETREE|SOURCE_TREE)'
 }
-# 原生 awk 分段着色；任意/非空输入优先，括号内外沿用同一个选项。
-jobs_prompt_format() {
-  /usr/bin/awk -v color="${1:-0}" -v lines="${2:-0}" -v keep="${3:-0}" '
-    function typedEnter(value, start, prefix) {
-      prefix = substr(value, 1, start - 1)
-      gsub(/[“”‘’「」『』"]/, "", prefix)
-      gsub(sprintf("%c", 39), "", prefix)
-      if (prefix ~ /(空格|[Ss][Pp][Aa][Cc][Ee])[[:space:]]*(后|再|并|[Tt][Hh][Ee][Nn])?[[:space:]]*$/) return 1
-      return prefix ~ /(输入|键入|填写|[Tt]ype)[^；;|]*[[:alnum:]_+-]+[[:space:]]*(后|再|并)?[[:space:]]*$/
-    }
-    function greenPosition(value, token, start) {
-      if (match(value, /(直接|仅|只需|只|按下|按)?[[:space:]]*(回车|回車)/)) {
-        start = RSTART
-        return typedEnter(value, start) ? 0 : start
-      }
-      if (!match(value, /(^|[^[:alnum:]_])([Ee][Nn][Tt][Ee][Rr]|[Rr][Ee][Tt][Uu][Rr][Nn])([^[:alnum:]_]|$)/)) return 0
-      start = RSTART
-      token = substr(value, RSTART, RLENGTH)
-      match(token, /[Ee][Nn][Tt][Ee][Rr]|[Rr][Ee][Tt][Uu][Rr][Nn]/)
-      start += RSTART - 1
-      return typedEnter(value, start) ? 0 : start
-    }
-    function segment(value, inherited, start, kind, prefix, body, red, green, connector, left, right, splitAt) {
-      if (value == "") return value
-      kind = inherited
-      start = 1
-      if (!kind) {
-        if (match(value, /(输入)?(任意|任何)(非空)?(字符|内容|输入|键)|非空(字符|内容|输入)?|其它输入|其他输入|[Tt]ype (anything|any[^ ]*)|[Pp]ress any key/)) {
-          red = RSTART
-        }
-        green = greenPosition(value)
-        if (red && green && green < red) {
-          left = substr(value, 1, red - 1)
-          right = substr(value, red)
-          connector = ""
-          if (match(left, /(或者|或)[[:space:]]*$/)) {
-            connector = substr(left, RSTART)
-            left = substr(left, 1, RSTART - 1)
-          }
-          return segment(left, 0) connector segment(right, 31)
-        }
-        if (red && green && red < green && match(value, /或[[:space:]]*(直接|仅|只需|只|按下|按)?(回车|回車)/)) {
-          splitAt = RSTART
-          return segment(substr(value, 1, splitAt - 1), 31) "或" segment(substr(value, splitAt + length("或")), 0)
-        }
-        if (red) {
-          kind = 31
-          start = red
-        } else if (green) {
-          kind = 32
-          start = green
-        }
-      }
-      if (!kind || !color) return value
-      prefix = substr(value, 1, start - 1)
-      body = substr(value, start)
-      return prefix esc "[1;" kind "m" body esc "[0m"
-    }
-    function render(value, output, part, boundary, inherited, kind, consumed, depth, original) {
-      original = value
-      gsub(esc "\\[[0-9;]*m", "", value)
-      if (color && keep && !greenPosition(value) && value !~ /(任意|任何|非空|其它输入|其他输入|[Tt]ype (anything|any[^ ]*)|[Pp]ress any key)/) return original
-      output = ""
-      inherited = 0
-      depth = 0
-      while (match(value, /[；;\/|，,、？?：:=＝（）()\[\]【】]/)) {
-        part = substr(value, 1, RSTART - 1)
-        boundary = substr(value, RSTART, RLENGTH)
-        consumed = RSTART + RLENGTH
-        output = output segment(part, inherited) boundary
-        if (boundary ~ /[（(\[【]/) {
-          depth++
-          if (part ~ /(任意|任何|非空|其它输入|其他输入|[Tt]ype (anything|any[^ ]*)|[Pp]ress any key)/) inherited = 31
-          else if (greenPosition(part)) inherited = 32
-        } else if (boundary ~ /[）)\]】]/) {
-          if (depth) depth--
-        } else if (boundary ~ /[：:=＝]/) {
-          if (!inherited) {
-            if (part ~ /(任意|任何|非空|其它输入|其他输入)/) inherited = 31
-            else if (greenPosition(part)) inherited = 32
-          }
-        } else if (!depth) inherited = 0
-        value = substr(value, consumed)
-      }
-      return output segment(value, inherited)
-    }
+# 为显式提示保留原换行，在每行末尾立即复位。
+jobs_prompt_filter() {
+  local jobs_prompt_mode="$1"
+  { /bin/cat; printf '\001'; } | /usr/bin/awk -v mode="$jobs_prompt_mode" '
     BEGIN { esc = sprintf("%c", 27); first = 1 }
+    function render(line) {
+      if (mode == "original") return line
+      gsub(esc "\\[[0-9;]*m", "", line)
+      if (mode == "red" && line != "") return esc "[1;31m" line esc "[0m"
+      return line
+    }
     {
-      if (lines == 2) {
-        if (!first) printf "%s\n", render(pending)
-        pending = $0
-        first = 0
-        next
-      }
-      if (!lines && !first) printf "\n"
-      printf "%s", render($0)
-      if (lines) printf "\n"
+      if (!first) printf "%s\n", render(pending)
+      pending = $0
       first = 0
     }
     END {
-      if (lines == 2 && !first) {
+      if (!first) {
         sub(sprintf("%c", 1) "$", "", pending)
         printf "%s", render(pending)
       }
     }
   '
 }
-# read 的命令替换会使 stdout 成为管道，按输入与提示所在 stderr 判断终端。
+# 内联 read 由 stderr 显示；Xcode 子脚本的提示可直接投递到终端。
 jobs_prompt_render() {
-  local jobs_prompt_color=0
-  if [ -t 0 ] && [ -t 2 ] && jobs_prompt_color_ready; then jobs_prompt_color=1; fi
-  printf "%s" "$1" | jobs_prompt_format "$jobs_prompt_color" 0
-}
-# 仅放在显示链末端；tee 在此函数之前接收纯文本，不把 ANSI 写入日志。
-jobs_prompt_stream() {
-  local jobs_prompt_color=0
-  if [ -t 1 ] && jobs_prompt_color_ready; then jobs_prompt_color=1; fi
-  jobs_prompt_format "$jobs_prompt_color" 1 1
-}
-# 显示管道保留原末尾换行；只删除本轮追加的最后一个结束标记。
-jobs_prompt_filter() {
-  local jobs_prompt_color=0
-  if [ -t 1 ] && jobs_prompt_color_ready; then jobs_prompt_color=1; fi
-  { /bin/cat; printf '\001'; } | jobs_prompt_format "$jobs_prompt_color" 2 1
-}
-# 仅包装原 printf/echo/print 展示，原参数、尾换行与显示命令退出码保持不变。
-jobs_prompt_output() {
-  local jobs_prompt_status=0 jobs_prompt_stderr=0 jobs_prompt_arg="" jobs_prompt_previous=""
-  if [ "${1:-}" = print ]; then
-    for jobs_prompt_arg in "$@"; do
-      case "$jobs_prompt_arg" in -?*u2*|-u2) jobs_prompt_stderr=1 ;; esac
-      if [ "$jobs_prompt_previous" = -u ] && [ "$jobs_prompt_arg" = 2 ]; then jobs_prompt_stderr=1; fi
-      jobs_prompt_previous="$jobs_prompt_arg"
-      [ "$jobs_prompt_arg" != -- ] || break
-    done
-  fi
-  if [ -n "${ZSH_VERSION:-}" ]; then
-    if [ "$jobs_prompt_stderr" = 1 ]; then
-      "$@" 2>&1 | jobs_prompt_filter >&2
-      jobs_prompt_status=$(( ${pipestatus[1]} != 0 ? ${pipestatus[1]} : ${pipestatus[2]} ))
-    else
-      "$@" | jobs_prompt_filter
-      jobs_prompt_status=$(( ${pipestatus[1]} != 0 ? ${pipestatus[1]} : ${pipestatus[2]} ))
+  if [ -t 0 ] && jobs_prompt_color_ready; then
+    if [ -t 2 ]; then
+      printf '\033[1;31m%s\033[0m' "$1"
+      return
     fi
-  elif [ -n "${BASH_VERSION:-}" ]; then
-    "$@" | jobs_prompt_filter
-    jobs_prompt_status=$(( ${PIPESTATUS[0]} != 0 ? ${PIPESTATUS[0]} : ${PIPESTATUS[1]} ))
-  else
-    "$@" | jobs_prompt_filter
-    jobs_prompt_status=$?
+    if [ "${JOBS_XCODE_POD_PROMPT_TTY:-0}" = 1 ] && [ -p /dev/fd/2 ] &&
+       { printf '\033[1;31m%s\033[0m' "$1" >/dev/tty; } 2>/dev/null; then
+      return
+    fi
   fi
-  return "$jobs_prompt_status"
+  printf '%s' "$1"
 }
-# 仅替换日志 primitive 的 tee：磁盘同步追加纯文，终端保留非选项原色。
+# 仅包装显式询问，不把普通日志或自述送入提示着色。
+jobs_prompt_output() {
+  if [ -t 0 ] && jobs_prompt_color_ready; then
+    if [ -t 1 ]; then
+      "$@" | jobs_prompt_filter red
+      return $?
+    fi
+    if [ "${JOBS_XCODE_POD_PROMPT_TTY:-0}" = 1 ] && [ -p /dev/fd/1 ]; then
+      if { "$@" | jobs_prompt_filter red >/dev/tty; } 2>/dev/null; then
+        return
+      fi
+    fi
+  fi
+  "$@" | jobs_prompt_filter plain
+}
+# 磁盘日志始终纯文本；普通终端日志保留原样式。
 jobs_prompt_tee() {
-  local jobs_prompt_log="$1" jobs_prompt_line="" jobs_prompt_newline=0
+  local jobs_prompt_log="$1" jobs_prompt_line="" jobs_prompt_newline=0 jobs_prompt_mode=plain
+  if [ -t 1 ] && jobs_prompt_color_ready; then jobs_prompt_mode=original; fi
   while :; do
     jobs_prompt_line=""
     if IFS= read -r jobs_prompt_line; then jobs_prompt_newline=1; else jobs_prompt_newline=0; [ -n "$jobs_prompt_line" ] || break; fi
     if [ "$jobs_prompt_newline" = 1 ]; then
-      { printf '%s\n' "$jobs_prompt_line"; printf '\001'; } | jobs_prompt_format 0 2 >> "$jobs_prompt_log" || return $?
-      printf '%s\n' "$jobs_prompt_line" | jobs_prompt_filter || return $?
+      printf '%s\n' "$jobs_prompt_line" | jobs_prompt_filter plain >> "$jobs_prompt_log" || return $?
+      printf '%s\n' "$jobs_prompt_line" | jobs_prompt_filter "$jobs_prompt_mode" || return $?
     else
-      { printf '%s' "$jobs_prompt_line"; printf '\001'; } | jobs_prompt_format 0 2 >> "$jobs_prompt_log" || return $?
-      printf '%s' "$jobs_prompt_line" | jobs_prompt_filter || return $?
+      printf '%s' "$jobs_prompt_line" | jobs_prompt_filter plain >> "$jobs_prompt_log" || return $?
+      printf '%s' "$jobs_prompt_line" | jobs_prompt_filter "$jobs_prompt_mode" || return $?
     fi
   done
 }
@@ -522,7 +431,7 @@ show_script_intro_and_wait() {
   codegraph_intro_line body '1、完整体检：系统工具 / CLT → Homebrew → Node/npm → CodeGraph，以及 SQLite / JSON 和隔离样例建图。'
   codegraph_intro_line body '2、地图更新需选择执行；首次 init --yes，已有地图 sync；全量重建须精确输入 YES。'
   codegraph_intro_line body '3、缺失时 Brew 准备 node@24，再安装官方 @colbymchenry/codegraph；当前无该产品的 Brew formula。'
-  jobs_prompt_output codegraph_intro_line body '4、各项安装 / 更新直接回车跳过、任意非空输入执行；失败不影响 CocoaPods。'
+  codegraph_intro_line body '4、项目地图直接回车初始化 / 更新，任意非空输入后回车跳过。工具安装 / 升级与报告导出直接回车跳过，任意非空输入后回车执行。地图任务失败不影响 CocoaPods。'
   codegraph_intro_line body '网络：确认 Brew 维护后短时预检；保留显式代理，否则复用可用系统代理。仅影响该命令及子进程，退出即结束；可能改变流量出口，不写系统 / Git / Shell 配置。'
   codegraph_intro_line body '5、--check-only 只检查、不安装、不建图；离线模式禁止安装。日志在系统临时目录 codegraph_init.<工程摘要>.log。'
   CODEGRAPH_INTERACTION="${JOBS_POD_INSTALL_INTERACTION:-interactive}"
@@ -542,13 +451,20 @@ show_script_intro_and_wait() {
   [[ -t 0 ]] || { print -u2 -r -- '没有可交互输入，已跳过 CodeGraph 写任务；请在终端运行，或显式选择 check-only。'; exit 0; }
   IFS= read -r "answer?$(jobs_prompt_render '👉 已了解用途与影响，按回车继续；Ctrl+C 取消：')" || exit 1
 }
-# 普通安装和更新都由终端逐项选择，回车与输入结束均不授权。
+# 逐项确认，项目建图可显式使用回车执行。输入结束不执行。
 codegraph_ask_to_run() {
-  local answer=""
+  local answer="" enter_action="${2:-}" choices='直接回车跳过；任意非空输入后回车执行'
+  if [[ "$enter_action" == --run-on-enter ]]; then
+    choices='直接回车执行；任意非空输入后回车跳过'
+  fi
   (( CHECK_ONLY == 0 )) && [[ "$CODEGRAPH_INTERACTION" == interactive && -t 0 ]] || return 1
-  jobs_prompt_output print -n -r -- "$1（直接回车跳过；任意非空输入后回车执行）："
+  jobs_prompt_output print -n -r -- "$1（$choices）："
   IFS= read -r answer || return 1
-  [[ -n "$answer" ]]
+  if [[ "$enter_action" == --run-on-enter ]]; then
+    [[ -z "$answer" ]]
+  else
+    [[ -n "$answer" ]]
+  fi
 }
 # 确认后解析参数、固定日志，并限定环境变量只作用于本进程。
 initialize_runtime() {
@@ -714,6 +630,7 @@ codegraph_offer_node_upgrade() {
     candidate="$prefix/bin/node"
     [[ -x "$candidate" && "${candidate:A}" == "${CODEGRAPH_NODE_BIN:A}" ]] || continue
     if codegraph_ask_to_run "是否通过 Homebrew 升级 $formula（包含 npm）"; then
+      jobs_brew_preflight_keg_links "$JOBS_HOMEBREW_BIN" codegraph_log codegraph_brew_run_network "$formula" || codegraph_stop 'Node.js 公式或依赖断链预检失败'
       codegraph_brew_run_network "$JOBS_HOMEBREW_BIN" upgrade "$formula" || codegraph_stop 'Node.js 升级失败'
       codegraph_find_node_npm || codegraph_stop 'Node/npm 升级后复检失败'
     fi
@@ -750,7 +667,7 @@ check_codegraph_engine() {
   codegraph_run_logged env CODEGRAPH_NO_WATCH=1 "$CODEGRAPH_BIN" init --yes "$SAMPLE_DIR" || codegraph_stop 'CodeGraph 解析引擎样例建图失败'
   (
     CODEGRAPH_TARGET_DIRECTORY="$(cd -P -- "$SAMPLE_DIR" && pwd)"
-    validate_index_status complete
+    validate_index_status sample
     [[ "$(codegraph_status_field nodeCount)" == <-> && "$(codegraph_status_field nodeCount)" -gt 0 ]] || codegraph_stop '样例没有生成符号节点'
   ) || codegraph_stop 'CodeGraph 解析引擎样例数据库复检失败'
   codegraph_log '✔ CodeGraph 隔离样例真实建图与数据库体检通过。'
@@ -760,7 +677,7 @@ codegraph_rebuild_index() {
   local answer=""
   codegraph_log '⚠ 全量重建将重建本工程 CodeGraph 数据库；CLI 可能停止本工程地图守护进程，源码不变。'
   [[ "$CODEGRAPH_INTERACTION" == interactive && -t 0 ]] || codegraph_stop '全量重建需要可交互终端，本次未执行'
-  print -n -r -- '输入精确大写 YES 重建；其它输入保留现有数据库并停止本次地图任务：'
+  jobs_prompt_output print -n -r -- '输入全大写 YES（区分大小写）重建；其它输入保留现有数据库并停止本次地图任务：'
   IFS= read -r answer || codegraph_stop '未取得全量重建确认'
   [[ "$answer" == YES ]] || codegraph_stop '已取消全量重建，未将旧索引视为完整成功'
   codegraph_run_logged "$CODEGRAPH_BIN" index "$PROJECT_ROOT" || codegraph_stop 'CodeGraph 全量重建失败，未继续导出'
@@ -769,7 +686,7 @@ codegraph_rebuild_index() {
 run_codegraph_index() {
   (( CHECK_ONLY == 0 )) || { codegraph_log '✔ 只读体检完成，未安装、建图或导出；地图更新未执行。'; return 0; }
   local index_state="" reindex_recommended=""
-  codegraph_ask_to_run '是否初始化 / 更新当前工程代码地图' || { codegraph_log 'ℹ 已跳过地图更新和导出，现有地图保持原状。'; return 0; }
+  codegraph_ask_to_run '是否初始化 / 更新当前工程代码地图' --run-on-enter || { codegraph_log 'ℹ 已跳过地图更新和导出，现有地图保持原状。'; return 0; }
   if [[ -f "$PROJECT_ROOT/.codegraph/codegraph.db" ]]; then
     validate_index_status identity
     index_state="$(codegraph_status_field index.state 2>/dev/null)"
@@ -990,6 +907,11 @@ codegraph_ensure_node_npm() {
     return 0
   fi
   require_installation Node/npm
+  jobs_brew_preflight_keg_links "$JOBS_HOMEBREW_BIN" codegraph_log codegraph_brew_run_network node@24 || codegraph_stop 'Node.js 公式或依赖断链预检失败'
+  if codegraph_find_node_npm; then
+    codegraph_log "✔ Homebrew 维护后 Node/npm 已通过复检：$CODEGRAPH_NODE_BIN / $CODEGRAPH_NPM_BIN"
+    return 0
+  fi
   "$JOBS_HOMEBREW_BIN" list --versions node@24 >> "$CODEGRAPH_LOG_FILE" 2>&1 && operation=reinstall
   codegraph_log '━━━━━━━━━━ 来源｜Node.js / npm ━━━━━━━━━━'
   codegraph_log "📥 来源：Homebrew 官方 node@24 公式；动作：$operation；包下载地址由 Homebrew 解析"
@@ -1003,6 +925,128 @@ codegraph_ensure_node_npm() {
   codegraph_node_npm_ok || codegraph_stop 'Node/npm 安装后复检失败；停止，不反复安装'
   codegraph_log '✔ Node/npm 安装后健康检查通过。'
 }
+# >>> Jobs Homebrew keg link repair >>>
+# 等待可见的 Homebrew 锁持有者退出，实际写入仍由 Homebrew 自身加锁。
+jobs_brew_wait_for_keg_repair() {
+  local lock_dir="$1/var/homebrew/locks" log_status="$2" owners="" attempt=0 lsof_status=0
+  local -a lock_files=()
+  [[ -d "$lock_dir" ]] || return 0
+  for attempt in {1..10}; do
+    # 下载缓存锁不护卫已安装公式，公式、cask 和更新锁才参与等待。
+    lock_files=( "$lock_dir/"*.formula.lock(.N) "$lock_dir/"*.cask.lock(.N) "$lock_dir"/update(.N) )
+    (( ${#lock_files} > 0 )) || return 0
+    lsof_status=0
+    owners="$(/usr/sbin/lsof -t -- "${lock_files[@]}" 2>&1)" || lsof_status=$?
+    # 只有部分文件被打开时，lsof 仍可能返回 1 并列出 PID。
+    if (( lsof_status > 1 )) || [[ -n "$owners" && "${owners//$'\n'/}" != <-> ]]; then
+      "$log_status" '⚠ 无法核实 Homebrew 锁持有者，停止定向修复。'
+      return 1
+    fi
+    [[ -n "$owners" ]] || return 0
+    (( attempt != 1 )) || "$log_status" 'ℹ 正等待正在运行的 Homebrew 操作释放锁。'
+    /bin/sleep 1
+  done
+  "$log_status" '⚠ Homebrew 仍有操作持锁，本次未执行定向修复。'
+  return 1
+}
+# 只识别指向本公式下一个缺失版本目录的 Homebrew 正式记录。
+jobs_brew_missing_keg_target() {
+  local link="$1" rack="$2" target=""
+  [[ -L "$link" && ! -d "$link" ]] || return 0
+  target="$(/usr/bin/readlink "$link")" || return 1
+  [[ "$target" == /* ]] || target="${link:h}/$target"
+  target="${target:a}"
+  [[ ! -L "$rack" && "${target:h}" == "$rack" && ! -e "$target" && ! -L "$target" ]] || return 1
+  print -r -- "$target"
+}
+# 在已确认的维护范围内，使用 Homebrew 重装和核验精确的缺失版本。
+jobs_brew_preflight_keg_links() {
+  local brew_bin="$1" log_status="$2" run_brew="$3" scope="$4"
+  local prefix="" cellar="" dependencies="" link="" formula="" rack=""
+  local opt_record="" linked_record="" opt_target="" linked_target="" opt_check="" linked_check=""
+  local metadata="" name="" stable="" revision="" package_version="" keg="" existing=""
+  local -aU candidates=()
+  local -a expected_formulae=() installed_versions=()
+  prefix="$("$brew_bin" --prefix)" && cellar="$("$brew_bin" --cellar)" &&
+    [[ "$prefix" == /* && -d "$prefix" && "$cellar" == /* && -d "$cellar" ]] || {
+      "$log_status" '⚠ 无法确认 Homebrew 的 prefix 与 Cellar，停止维护。'
+      return 1
+    }
+  prefix="${prefix:a}"
+  cellar="${cellar:a}"
+  for link in "$prefix/opt/"*(@N) "$prefix/var/homebrew/linked/"*(@N); do
+    [[ -d "$link" ]] || candidates+=( "${link:t}" )
+  done
+  (( ${#candidates} > 0 )) || return 0
+  if [[ "$scope" != --all ]]; then
+    dependencies="$(HOMEBREW_NO_AUTO_UPDATE=1 "$brew_bin" deps --formula "$scope")" || {
+      "$log_status" "⚠ 无法核对 $scope 的 Homebrew 公式依赖，停止定向维护。"
+      return 1
+    }
+    expected_formulae=( "$scope" "${(@f)dependencies}" )
+  fi
+  for formula in "${candidates[@]}"; do
+    [[ "$scope" == --all || "${expected_formulae[(Ie)$formula]}" != 0 ]] || continue
+    [[ "$formula" =~ '^[a-z0-9][a-z0-9+_.@-]*$' ]] || {
+      "$log_status" "⚠ Homebrew 记录名称异常，停止定向修复：${(qq)formula}"
+      return 1
+    }
+    jobs_brew_wait_for_keg_repair "$prefix" "$log_status" || return 1
+    rack="$cellar/$formula"
+    opt_record="$prefix/opt/$formula"
+    linked_record="$prefix/var/homebrew/linked/$formula"
+    if ! opt_target="$(jobs_brew_missing_keg_target "$opt_record" "$rack")" ||
+       ! linked_target="$(jobs_brew_missing_keg_target "$linked_record" "$rack")" ||
+       [[ -n "$linked_target" && "$opt_target" != "$linked_target" ]]; then
+      "$log_status" "⚠ $formula 的 Homebrew 记录不一致，保留现场并停止维护。"
+      return 1
+    fi
+    [[ -n "$opt_target" ]] || continue
+    if [[ -e "$linked_record" ]]; then
+      "$log_status" "⚠ $formula 的公开链接仍指向现有安装，保留该版本并停止定向修复。"
+      return 1
+    fi
+    "$log_status" "⚠ Homebrew 活动版本目录缺失：$opt_record → $opt_target"
+    if ! metadata="$(HOMEBREW_NO_AUTO_UPDATE=1 "$brew_bin" info --json=v2 --formula "$formula")" ||
+       ! name="$(/usr/bin/plutil -extract formulae.0.name raw -expect string -o - - <<< "$metadata" 2>/dev/null)" ||
+       ! stable="$(/usr/bin/plutil -extract formulae.0.versions.stable raw -expect string -o - - <<< "$metadata" 2>/dev/null)" ||
+       ! revision="$(/usr/bin/plutil -extract formulae.0.revision raw -expect integer -o - - <<< "$metadata" 2>/dev/null)" ||
+       [[ "$name" != "$formula" || -z "$stable" || "$revision" != <-> ]]; then
+      "$log_status" "⚠ 无法核对 $formula 的官方稳定版本，保留安装记录。"
+      return 1
+    fi
+    package_version="$stable"
+    [[ "$revision" == 0 ]] || package_version="${stable}_$revision"
+    if [[ "$opt_target" != "$rack/$package_version" ]]; then
+      "$log_status" "⚠ $formula 缺失的是 ${opt_target:t}，Homebrew 当前提供 $package_version，保留安装记录。"
+      return 1
+    fi
+    if ! opt_check="$(jobs_brew_missing_keg_target "$opt_record" "$rack")" ||
+       ! linked_check="$(jobs_brew_missing_keg_target "$linked_record" "$rack")" ||
+       [[ "$opt_check" != "$opt_target" || "$linked_check" != "$linked_target" || -e "$linked_record" ]]; then
+      "$log_status" "⚠ $formula 的安装记录在检查期间已变化，请重新运行维护。"
+      return 1
+    fi
+    installed_versions=()
+    for keg in "$rack/"*(/N); do
+      [[ ! -L "$keg" && -f "$keg/INSTALL_RECEIPT.json" ]] || continue
+      installed_versions+=( "${keg:t}" )
+    done
+    existing="${(j:, :)installed_versions}"
+    "$log_status" "ℹ 来源：当前 Homebrew 的 $formula 公式，定向重装 $package_version 至 $opt_target。现有安装：${existing:-无有效安装记录}。"
+    HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1 \
+      "$run_brew" "$brew_bin" reinstall --formula "$formula" || return $?
+    if [[ ! -f "$opt_target/INSTALL_RECEIPT.json" || ! -L "$opt_record" || ! -d "$opt_record" ||
+          "${opt_record:A}" != "${opt_target:A}" ||
+          ( -n "$linked_target" && ( ! -L "$linked_record" || ! -d "$linked_record" ||
+                                     "${linked_record:A}" != "${opt_target:A}" ) ) ]]; then
+      "$log_status" "⚠ $formula 重装后活动版本或链接未通过核验，停止维护。"
+      return 1
+    fi
+    "$log_status" "✔ Homebrew 活动版本已恢复：$formula $package_version"
+  done
+}
+# <<< Jobs Homebrew keg link repair <<<
 # 使用明确官方 Registry 与独立用户前缀安装正确产品。
 codegraph_install_cli() {
   [[ "${1:-}" == approved ]] || require_installation CodeGraph
@@ -1018,12 +1062,15 @@ codegraph_install_cli() {
   codegraph_candidate_ok "$CODEGRAPH_BIN" || codegraph_stop 'CodeGraph 安装后版本或 CLI 接口复检失败；停止，不反复安装'
   codegraph_log "✔ CodeGraph 安装后健康检查通过：$CODEGRAPH_BIN"
 }
-# 单独收集 JSON，避免 stderr 污染状态解析。
+# 原始 CLI 状态仅写入日志，终端显示经过 JSON 解析的缩进版本。
 codegraph_read_status() {
+  local formatted_status=""
   CODEGRAPH_STATUS_JSON="$("$CODEGRAPH_BIN" status --json "$CODEGRAPH_TARGET_DIRECTORY" 2>> "$CODEGRAPH_LOG_FILE")"
   local command_result=$?
   (( command_result == 0 )) || codegraph_stop 'CodeGraph 状态读取失败' "$command_result"
-  codegraph_log "$CODEGRAPH_STATUS_JSON"
+  print -r -- "$CODEGRAPH_STATUS_JSON" >> "$CODEGRAPH_LOG_FILE" || codegraph_stop '无法写入 CodeGraph 原始状态日志'
+  formatted_status="$(/usr/bin/plutil -convert json -r -o - - <<< "$CODEGRAPH_STATUS_JSON" 2>> "$CODEGRAPH_LOG_FILE")" || codegraph_stop 'CodeGraph 状态 JSON 无法解析'
+  print -r -- "$formatted_status"
 }
 # 先检查目标自身数据库，阻止 CLI 回退父目录。
 codegraph_require_target_schema() {
@@ -1046,11 +1093,12 @@ codegraph_status_field() {
 # 核对项目身份、产物位置、索引时间和完整状态。
 codegraph_validate_status() {
   local initialized="" project_path="" index_path="" last_indexed="" index_state="" field="" count=""
+  local parse_error_type=""
   initialized="$(codegraph_status_field initialized)" || codegraph_stop 'JSON 缺少 initialized 字段'
   project_path="$(codegraph_status_field projectPath)" || codegraph_stop 'JSON 缺少 projectPath 字段'
   index_path="$(codegraph_status_field indexPath)" || codegraph_stop 'JSON 缺少 indexPath 字段'
   [[ "$initialized" == true && "$project_path" == "$CODEGRAPH_TARGET_DIRECTORY" && "$index_path" == "$CODEGRAPH_TARGET_DIRECTORY/.codegraph" ]] || codegraph_stop '地图项目身份或输出位置不匹配，未继续处理其它目录'
-  if [[ "${1:-}" == complete ]]; then
+  if [[ "${1:-}" != identity ]]; then
     last_indexed="$(codegraph_status_field lastIndexed)" || codegraph_stop 'JSON 缺少索引时间'
     index_state="$(codegraph_status_field index.state)" || codegraph_stop 'JSON 缺少索引完整状态'
     [[ -n "$last_indexed" && "$last_indexed" != null && "$index_state" == complete && -d "$CODEGRAPH_TARGET_DIRECTORY/.codegraph" ]] || codegraph_stop '地图索引未完成或产物不存在'
@@ -1059,11 +1107,18 @@ codegraph_validate_status() {
       count="$(codegraph_status_field "$field")" || codegraph_stop "JSON 缺少索引核验字段：$field"
       [[ "$count" == 0 ]] || codegraph_stop "地图仍存在待处理变更或解析问题：$field=$count"
     done
-    for field in index.filesNeedingReindex index.filesWithParseErrors; do
-      if count="$(codegraph_status_field "$field")"; then
-        [[ "$count" == 0 ]] || codegraph_stop "地图仍存在待处理变更或解析问题：$field=$count"
+    if count="$(codegraph_status_field index.filesNeedingReindex)"; then
+      [[ "$count" == 0 ]] || codegraph_stop "地图仍存在待重建文件：index.filesNeedingReindex=$count"
+    fi
+    if parse_error_type="$(/usr/bin/plutil -type index.filesWithParseErrors - <<< "$CODEGRAPH_STATUS_JSON" 2>/dev/null)"; then
+      [[ "$parse_error_type" == integer ]] || codegraph_stop "CodeGraph 解析错误计数无效：index.filesWithParseErrors 类型为 $parse_error_type"
+      count="$(codegraph_status_field index.filesWithParseErrors)" || codegraph_stop '无法读取 CodeGraph 解析错误计数'
+      [[ "$count" == <-> ]] || codegraph_stop "CodeGraph 解析错误计数无效：index.filesWithParseErrors=$count"
+      if [[ "$count" != 0 ]]; then
+        [[ "${1:-}" != sample ]] || codegraph_stop "隔离样例存在解析错误：index.filesWithParseErrors=$count"
+        codegraph_log "⚠ CodeGraph 索引已完成，仍有 $count 个文件存在解析错误（index.filesWithParseErrors=$count）。可查看本次日志中的索引状态和解析诊断。"
       fi
-    done
+    fi
   fi
 }
 # >>> Jobs Homebrew install choice >>>
@@ -1419,11 +1474,11 @@ jobs_brew_choose_installation() {
     return 1
   fi
   print -u2 -r -- "⚠ Homebrew 尚未就绪，必须先选择安装路径："
-  print -u2 -r -- "1、输入精确大写 YES：选择系统标准目录 $system_prefix（Apple Silicon：/opt/homebrew；Intel：/usr/local）。"
+  jobs_prompt_output print -r -- "1、输入全大写 YES（区分大小写）：选择系统标准目录 $system_prefix（Apple Silicon：/opt/homebrew；Intel：/usr/local）。" >&2
   print -u2 -r -- "   这表示你准备向系统目录安装；官方安装器可能随后要求管理员密码，并自行验证权限。"
   jobs_prompt_output print -r -- "2、其它输入或直接回车：选择用户目录 ${JOBS_HOMEBREW_INSTALL_PREFIX:-$HOME/.local/homebrew}，不使用 sudo；有管理员权限也可选此路径。" >&2
   print -u2 -r -- "本步骤只选择路径，不收集或验证密码；选定路径失败就停止，不自动切换。按 Ctrl+C 取消整个任务。"
-  print -u2 -n -r -- "➤ 安装路径选择："
+  jobs_prompt_output print -n -r -- "➤ 安装路径选择：" >&2
   if ! IFS= read -r answer; then
     jobs_brew_note "输入已取消或结束，停止安装。"
     return 1

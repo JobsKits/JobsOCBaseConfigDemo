@@ -16,8 +16,9 @@
 - [八、明细](#jobs-toc-heading-9)
   - [1、BRPickerView](#jobs-toc-heading-10)
   - [2、DeviceKitByObjc](#jobs-toc-heading-11)
-  - [3、Texture](#jobs-toc-heading-12)
-- [九、生成的文件](#jobs-toc-heading-13)
+  - [3、JobsRustOCR](#jobs-toc-heading-12)
+  - [4、Texture](#jobs-toc-heading-13)
+- [九、生成的文件](#jobs-toc-heading-14)
 
 </details>
 <!-- jobs-toc:end -->
@@ -25,17 +26,17 @@
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 此文件由脚本自动运行分析得出
-- 分析目录：`/Users/jobs/Documents/Github/JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo`
-- 生成时间：`2026-11-03 14:29:54`
-- Podspec 数量：`3`
-- 0 下游依赖 Pod 数量：`2`
+- 分析目录：`/Users/jobs/Documents/GitHub/JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo`
+- 生成时间：`2026-11-23 12:12:40`
+- Podspec 数量：`4`
+- 0 下游依赖 Pod 数量：`3`
 - 全部依赖边数量：`4`
 - 仓库内 Pod 依赖边数量：`0`
 - Pod 间循环依赖数量：`0`
 - 已过滤同 Pod 内部 subspec 依赖数量：`14`
 - 外部依赖来源注释文件数量：`41`
-- 已识别外部依赖来源链接数量：`75`
-- DSL 执行式解析 Podspec 数量：`3`
+- 已识别外部依赖来源链接数量：`74`
+- DSL 执行式解析 Podspec 数量：`4`
 - 静态兜底解析 Podspec 数量：`0`
 
 > 更易读的动态关系图见：`PodspecDependencies_interactive.html`，其中默认保留 2D 关系图，并新增可拖动旋转的 3D 空间图。
@@ -46,6 +47,7 @@
 |---|---|---:|---|---:|---|
 | [**BRPickerView**](#BRPickerView) | `JobsByPods/ManualByOCPods@Pods/BRPickerView/BRPickerView.podspec` | 0 |  | 0 |  |
 | [**DeviceKitByObjc**](#DeviceKitByObjc) | `JobsByPods/ManualByOCPods@Pods/DeviceKitByObjc/DeviceKitByObjc.podspec` | 0 |  | 0 |  |
+| [**JobsRustOCR**](#JobsRustOCR) | `JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/JobsRustOCR.podspec` | 0 |  | 0 |  |
 | [**Texture**](#Texture) | `JobsByPods/ManualByOCPods@Pods/Texture/Texture.podspec` | 4 | IGListDiffKit, IGListKit, PINRemoteImage, Yoga | 0 |  |
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、0 下游依赖 Pod <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -54,6 +56,7 @@
 |---|---|
 | [**BRPickerView**](#BRPickerView) | `JobsByPods/ManualByOCPods@Pods/BRPickerView/BRPickerView.podspec` |
 | [**DeviceKitByObjc**](#DeviceKitByObjc) | `JobsByPods/ManualByOCPods@Pods/DeviceKitByObjc/DeviceKitByObjc.podspec` |
+| [**JobsRustOCR**](#JobsRustOCR) | `JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/JobsRustOCR.podspec` |
 
 ## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、已过滤的同 Pod 内部 subspec 依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -88,6 +91,7 @@
 flowchart LR
   Nf545e7022087["BRPickerView"]
   N89e8e763bc82["DeviceKitByObjc"]
+  Ne0f77258418a["JobsRustOCR"]
   Na3e8ae43188a["Texture"]
 ```
 
@@ -124,7 +128,12 @@ Podspec：`JobsByPods/ManualByOCPods@Pods/BRPickerView/BRPickerView.podspec`
 Podspec：`JobsByPods/ManualByOCPods@Pods/DeviceKitByObjc/DeviceKitByObjc.podspec`
 
 
-### <span id="jobs-toc-heading-12" data-jobs-toc="v2">3、<font id="Texture">Texture</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-12" data-jobs-toc="v2">3、<font id="JobsRustOCR">JobsRustOCR</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+Podspec：`JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/JobsRustOCR.podspec`
+
+
+### <span id="jobs-toc-heading-13" data-jobs-toc="v2">4、<font id="Texture">Texture</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Podspec：`JobsByPods/ManualByOCPods@Pods/Texture/Texture.podspec`
 
@@ -136,7 +145,7 @@ Podspec：`JobsByPods/ManualByOCPods@Pods/Texture/Texture.podspec`
   - **Yoga**
 
 
-## <span id="jobs-toc-heading-13" data-jobs-toc="v2">九、生成的文件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-14" data-jobs-toc="v2">九、生成的文件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - `PodspecDependencies_interactive.html`：可搜索、可拖拽、可缩放动态图，内置 `2D 关系图` / `3D 空间图` 切换
 - `PodspecDependencies.md`：本报告

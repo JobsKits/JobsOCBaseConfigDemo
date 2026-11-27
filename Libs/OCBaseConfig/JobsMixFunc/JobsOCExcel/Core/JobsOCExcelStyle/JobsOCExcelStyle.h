@@ -39,6 +39,7 @@ Prop_strong()UIColor *secondaryTextColor;
 Prop_strong()UIFont *headerFont;
 Prop_strong()UIFont *bodyFont;
 Prop_assign()BOOL showsHorizontalScrollIndicator;
+/// 仅未冻结任何列时允许横向回弹。
 Prop_assign()BOOL bouncesHorizontally;
 
 -(JobsRetIDByCGFloatBlock _Nonnull)byRowHeight;

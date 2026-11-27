@@ -7,10 +7,6 @@
 
 #import "NSObject+JobsDropDownListView.h"
 
-static CGRect jobsDropDownListViewWindowFrameByView(UIView *view) {
-    return [view convertRect:view.bounds toView:jobsGetMainWindow()];
-}
-
 static CGFloat jobsDropDownListViewRowHeightByModel(UIViewModel *model) {
     return JobsDropDownListTBVCell.cellHeightByModel(model);
 }
@@ -30,7 +26,24 @@ static CGFloat jobsDropDownListViewHeightByModels(NSArray <__kindof UIViewModel 
                                                 motivateViewOffset:(CGFloat)motivateViewOffset
                                                        finishBlock:(jobsByIDBlock _Nullable)finishBlock{
     if (!motivateFromView || !data.count) return nil;
-    NSMutableArray <__kindof UIViewModel *>*dataMutArr = data.mutableCopy;
+    UIWindow *window = motivateFromView.window ?: jobsGetMainWindow();
+    if (!window) return nil;
+
+    CGRect anchorFrame = [motivateFromView convertRect:motivateFromView.bounds toView:window];
+    CGRect safeBounds = UIEdgeInsetsInsetRect(window.bounds, window.safeAreaInsets);
+    BOOL opensUp = direction == JobsDropDownListViewDirection_UP;
+    CGFloat anchorY = opensUp
+        ? CGRectGetMinY(anchorFrame) - motivateViewOffset
+        : CGRectGetMaxY(anchorFrame) + motivateViewOffset;
+    CGFloat availableHeight = opensUp
+        ? anchorY - CGRectGetMinY(safeBounds)
+        : CGRectGetMaxY(safeBounds) - anchorY;
+    CGFloat contentHeight = jobsDropDownListViewHeightByModels(data);
+    CGFloat pixelTolerance = 0.5 / MAX(1, window.screen.scale);
+    BOOL fitsContent = contentHeight <= availableHeight + pixelTolerance;
+    CGFloat listHeight = fitsContent ? contentHeight : availableHeight;
+    if (listHeight <= 0) return nil;
+
     JobsDropDownListView *dropDownListView = JobsDropDownListView.new.byDirection(direction);
     @jobs_weakify(dropDownListView)
     dropDownListView.actionObjBlock(^(id selectedData) {
@@ -42,18 +55,16 @@ static CGFloat jobsDropDownListViewHeightByModels(NSArray <__kindof UIViewModel 
         if (disappearBlock) disappearBlock(motivateControl);
         if (finishBlock) finishBlock(selectedData);
     });
-    CGRect anchorFrame = jobsDropDownListViewWindowFrameByView(motivateFromView);
-    CGFloat listHeight = jobsDropDownListViewHeightByModels(dataMutArr);
-    dropDownListView.jobsReloadDataWithModels(dataMutArr);
-    dropDownListView.byFrame(jobsMakeFrameByLocationModelBlock(^(__kindof JobsLocationModel * _Nullable location) {
-        location.byJobsX(anchorFrame.origin.x)
-                .byJobsY(direction == JobsDropDownListViewDirection_UP
-                    ? anchorFrame.origin.y - motivateViewOffset - listHeight
-                    : anchorFrame.origin.y + anchorFrame.size.height + motivateViewOffset)
-                .byJobsWidth(anchorFrame.size.width)
-                .byJobsHeight(listHeight);
-    }));
-    dropDownListView.addOn(jobsGetMainWindow());
+    dropDownListView.jobsReloadDataWithModels(data);
+    dropDownListView.tableView
+        .byScrollEnabled(!fitsContent)
+        .byShowsVerticalScrollIndicator(!fitsContent);
+    dropDownListView
+        .byFrame(CGRectMake(CGRectGetMinX(anchorFrame),
+                            opensUp ? anchorY - listHeight : anchorY,
+                            CGRectGetWidth(anchorFrame),
+                            listHeight))
+        .addOn(window);
     return dropDownListView;
 }
 

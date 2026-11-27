@@ -17,6 +17,7 @@
 #import "JobsOCRecentDemosVC.h"
 #import "JobsOCWorldClockVC.h"
 #import "CoreDataVC.h"
+#import "JobsWCDBDemoVC.h"
 #import "JobsRustOCRDemoVC.h"
 
 #if DEBUG

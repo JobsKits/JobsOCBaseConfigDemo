@@ -38,6 +38,7 @@
 - Debug 使用 `JobsAppIconRibbon-Debug`。
 - Release 使用 `JobsAppIconRibbon-Release`。
 - 构建时自动读取 `./JobsAppIconRibbon.config`，无需业务代码调用。
+- 脚本同步结束后才继续编译。生成失败会中止构建，可在系统临时目录查看 `JobsAppIconRibbon.log`。
 
 正常使用只需打开配置文件修改样式，然后构建对应环境。
 
@@ -59,7 +60,7 @@ JobsAppIconRibbon/
 ## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、配置项 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```properties
-SOURCE_APPICONSET=JobsOCBaseConfigDemo/其他/libs/图片资源文件/xcassets/Assets.xcassets/AppIcon.appiconset
+SOURCE_APPICONSET=JobsOCBaseConfigDemo/其他/Resources/图片资源文件/xcassets/Assets.xcassets/AppIcon.appiconset
 OUTPUT_NAME_PREFIX=JobsAppIconRibbon
 
 RIBBON_TEXT=

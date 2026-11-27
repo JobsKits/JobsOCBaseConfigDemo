@@ -48,6 +48,8 @@ save_device_ipa_after_build.command/
 /bin/zsh "${SRCROOT}/ScriptsByPods/自动化测试相关脚本/save_device_ipa_after_build.command/save_device_ipa_after_build.command"
 ```
 
+只验收构建时，向 `xcodebuild` 传入 `JOBS_SKIP_BUILD_IPA=YES`。Build Phase 会打印跳过信息后退出，DerivedData 保留本次 App，工程内 `build/` 保留现有归档。
+
 1、同时存在 `XCODE_VERSION_ACTUAL` 与 `TARGET_BUILD_DIR` 时，打印内置自述后按构建阶段无交互执行；需要取消时停止当前构建。
 
 2、终端独立运行或双击时，先展示用途和清理范围，按回车继续；随后必须输入完整 `YES` 确认清空 `build/`。按 `Ctrl+C` 或输入其它内容可取消，确认前不写日志或产物。
