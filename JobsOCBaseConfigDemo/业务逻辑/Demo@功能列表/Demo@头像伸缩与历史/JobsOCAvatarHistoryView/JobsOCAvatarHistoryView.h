@@ -7,7 +7,17 @@
 
 #import <UIKit/UIKit.h>
 
+#if __has_include(<JobsOCMediaSourceSheet/JobsOCMediaSourceSheet.h>)
+#import <JobsOCMediaSourceSheet/JobsOCMediaSourceSheet.h>
+#else
+#import "JobsOCMediaSourceSheetViewController.h"
+#endif
+
 NS_ASSUME_NONNULL_BEGIN
+
+/// Report a 0–1 fraction, or -1 for an unknown size, then supply a local video URL.
+typedef dispatch_block_t _Nullable (^JobsOCAvatarVideoPreparation)(
+    NSURL *source, void (^progress)(double), void (^completion)(NSURL * _Nullable));
 
 @interface JobsOCAvatarHistoryItem : NSObject
 
@@ -32,6 +42,11 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, readonly) NSInteger selectedPage;
 @property (nonatomic, getter=isPlaybackActive) BOOL playbackActive;
 @property (nonatomic, getter=isInteractionSuspended) BOOL interactionSuspended;
+@property (nonatomic, getter=isAutomaticPagingEnabled) BOOL automaticPagingEnabled;
+@property (nonatomic, readonly) BOOL containsVideo;
+@property (nonatomic, copy, nullable) NSURL *expansionSoundURL;
+@property (nonatomic, copy, nullable) JobsOCAvatarVideoPreparation prepareVideo;
+@property (nonatomic, copy, nullable) NSString *videoLoadingTitle;
 
 - (instancetype)initWithPlaceholder:(UIImage *)placeholder NS_DESIGNATED_INITIALIZER;
 - (instancetype)initWithFrame:(CGRect)frame NS_UNAVAILABLE;
@@ -44,6 +59,11 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)tableViewDidScroll;
 - (void)tableViewWillEndDraggingWithTargetOffset:(CGPoint *)targetContentOffset;
 - (void)collapse;
+- (void)showMediaSourceSheetFrom:(UIViewController *)presenter
+                   libraryTitle:(NSString *)libraryTitle
+                    cameraTitle:(NSString *)cameraTitle
+                    cancelTitle:(NSString *)cancelTitle
+                      selection:(void (^)(JobsOCMediaSource source))selection;
 
 @end
 

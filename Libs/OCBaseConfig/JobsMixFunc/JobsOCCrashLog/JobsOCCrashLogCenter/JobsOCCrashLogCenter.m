@@ -572,6 +572,45 @@ Prop_assign()BOOL hasStartedSession;
     };
 }
 
+- (BOOL)removeRecordsAtRanges:(NSArray<NSValue *> *)ranges fromSnapshot:(NSData *)snapshot {
+    if (!self.ioQueue || !ranges.count || !snapshot.length) {
+        return NO;
+    }
+    NSArray<NSValue *> *descending = [ranges sortedArrayUsingComparator:^NSComparisonResult(NSValue *left, NSValue *right) {
+        NSUInteger lhs = left.rangeValue.location;
+        NSUInteger rhs = right.rangeValue.location;
+        if (lhs == rhs) {
+            return NSOrderedSame;
+        }
+        return lhs > rhs ? NSOrderedAscending : NSOrderedDescending;
+    }];
+    __block BOOL success = NO;
+    dispatch_block_t remove = ^{
+        NSString *path = self.logPathHint();
+        NSData *current = [NSData dataWithContentsOfFile:path];
+        if (current.length < snapshot.length || memcmp(current.bytes, snapshot.bytes, snapshot.length) != 0) {
+            return;
+        }
+        NSMutableData *remaining = [current mutableCopy];
+        NSUInteger limit = snapshot.length;
+        for (NSValue *value in descending) {
+            NSRange range = value.rangeValue;
+            if (!range.length || range.location >= limit || range.length > limit - range.location) {
+                return;
+            }
+            [remaining replaceBytesInRange:range withBytes:NULL length:0];
+            limit = range.location;
+        }
+        success = [remaining writeToFile:path options:NSDataWritingAtomic error:NULL];
+    };
+    if (dispatch_get_specific(JobsOCCrashLogIOQueueSpecificKey) == (__bridge void *)self) {
+        remove();
+    } else {
+        dispatch_sync(self.ioQueue, remove);
+    }
+    return success;
+}
+
 -(JobsRetBOOLByNSStringBlock _Nonnull)clearWithMessage{
     @jobs_weakify(self)
     return ^BOOL(NSString *_Nullable *_Nullable message){

@@ -1888,3 +1888,28 @@
 "使用示例头像" = "Use sample avatar";
 "删除头像" = "Remove avatar";
 "更换头像" = "Change avatar";
+
+"姓名不能为空" = "Enter a name.";
+"年龄不合法" = "Enter a valid age.";
+"删除失败" = "Delete failed.";
+
+"联系人字母索引" = "Alphabetical contact index";
+"按姓名分组，滑动右侧字母快速定位" = "Group contacts by name and drag the index to jump to a letter";
+
+"下拉头像为轮播图" = "Pull down to browse avatars";
+"相册" = "Photo Library";
+"照相" = "Take Photo";
+"设备无法使用摄像头" = "The camera is unavailable on this device.";
+"请在设置中允许访问相机" = "Allow camera access in Settings.";
+"读取媒体失败" = "Could not read the media.";
+
+"一般站内信消息" = "Regular Inbox Messages";
+"进阶系统消息页面" = "Advanced System Messages";
+"取消置顶" = "Unpin";
+"详情" = "Details";
+"分享" = "Share";
+"复制内容" = "Copy Content";
+"复制全部" = "Copy All";
+
+"测试数据" = "Test records";
+"真实日志" = "Actual logs";

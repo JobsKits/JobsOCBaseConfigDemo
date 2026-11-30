@@ -1870,3 +1870,28 @@
 "使用示例头像" = "Usar avatar de ejemplo";
 "删除头像" = "Eliminar avatar";
 "更换头像" = "Cambiar avatar";
+
+"姓名不能为空" = "Introduce un nombre.";
+"年龄不合法" = "Introduce una edad válida.";
+"删除失败" = "No se pudo eliminar.";
+
+"联系人字母索引" = "Índice alfabético de contactos";
+"按姓名分组，滑动右侧字母快速定位" = "Agrupa los contactos por nombre y desliza el índice para ir a una letra";
+
+"下拉头像为轮播图" = "Desliza hacia abajo para ver los avatares";
+"相册" = "Fototeca";
+"照相" = "Hacer una foto";
+"设备无法使用摄像头" = "La cámara no está disponible en este dispositivo.";
+"请在设置中允许访问相机" = "Permite el acceso a la cámara en Ajustes.";
+"读取媒体失败" = "No se pudo leer el archivo multimedia.";
+
+"一般站内信消息" = "Mensajes de la bandeja de entrada";
+"进阶系统消息页面" = "Mensajes avanzados del sistema";
+"取消置顶" = "Desfijar";
+"详情" = "Detalles";
+"分享" = "Compartir";
+"复制内容" = "Copiar contenido";
+"复制全部" = "Copiar todo";
+
+"测试数据" = "Datos de prueba";
+"真实日志" = "Registros reales";

@@ -8,6 +8,7 @@
 #import "ViewController@1.h"
 #import "JobsOCAppSwitchDemoVC.h"
 #import "JobsOCAvatarHistoryDemoVC.h"
+#import "JobsOCContactIndexDemoVC.h"
 #import "JobsOCVoicePlaybackDemoVC.h"
 #import "../../Common/App工具类/测试支持/JobsOCCoverageGestureProbe/JobsOCCoverageGestureProbe.h"
 #import "JobsOCDemoListSettingsVC.h"
@@ -1441,9 +1442,23 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
         .byShowsReorderControl(NO)
         .byShouldIndentWhileEditing(NO);
     JobsOCDemoSectionModel *sectionModel = self.visibleDemoSectionArr()[indexPath.row];
+    NSUInteger sectionNumber = JobsOCVisibleDemoSectionNumber(indexPath);
+    if ([self demoSearchActive]()) {
+        NSArray<JobsOCDemoSectionModel *> *homeSections = self.demoSectionArrByFilteringPinnedFromSectionArr(self.demoSectionMutArr);
+        NSUInteger homeRow = [homeSections indexOfObjectPassingTest:^BOOL(JobsOCDemoSectionModel *candidate, NSUInteger index, BOOL *stop) {
+            return [candidate.title isEqualToString:sectionModel.title];
+        }];
+        if (homeRow != NSNotFound) {
+            NSInteger homeSection = self.pinnedDemoMutArr.count > 0 ? 1 : 0;
+            sectionNumber = JobsOCVisibleDemoSectionNumber([NSIndexPath indexPathForRow:homeRow inSection:homeSection]);
+        } else {
+            // 完全置顶的分组只在首页「置顶」中显示。
+            sectionNumber = 1;
+        }
+    }
     @jobs_weakify(self)
     [cell configureWithSectionModel:sectionModel
-                        sectionNumber:JobsOCVisibleDemoSectionNumber(indexPath)
+                        sectionNumber:sectionNumber
                             expanded:[self.expandedDemoSectionIndexSet containsIndex:indexPath.row]
                          searchQuery:self.demoSearchEnabled ? self->_demoSearcherView.normalizedQuery : nil
                          selectBlock:^(NSInteger itemIndex) {
@@ -3196,7 +3211,8 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
         if (viewModel.cls == CoreDataVC.class ||
             viewModel.cls == FMDB_VC.class ||
             viewModel.cls == Realm_VC.class ||
-            viewModel.cls == JobsWCDBDemoVC.class) {
+            viewModel.cls == JobsWCDBDemoVC.class ||
+            viewModel.cls == JobsObjectBoxDemoVC.class) {
             return @"数据库".jobsTr();
         }
         if (@"RustOCR".inStr(key) ||
@@ -4300,6 +4316,11 @@ static UIImage *JobsOCDemoRowIconNamed(NSString *name){
                      .byCls(JobsWCDBDemoVC.class);
             })));
             data.add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
+                model.byTitle(@"ObjectBox")
+                     .bySubTitle(@"增删查改".jobsTr())
+                     .byCls(JobsObjectBoxDemoVC.class);
+            })));
+            data.add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
                 model.byTitle(@"ARKit · 空间实验室".jobsTr())
                      .bySubTitle(@"Apple 增强现实 / 平面检测 / 模型放置".jobsTr())
                      .byCls(JobsARKitDemoVC.class);
@@ -4392,7 +4413,14 @@ static UIImage *JobsOCDemoRowIconNamed(NSString *name){
                      .byCls(JobsOCVoicePlaybackDemoVC.class);
             })))
             .add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
-                model.byTitle(@"头像伸缩与历史轮播".jobsTr())
+                model.byTitle(@"联系人字母索引".jobsTr())
+                     .bySubTitle(@"按姓名分组，滑动右侧字母快速定位".jobsTr())
+                     .byCls(JobsOCContactIndexDemoVC.class);
+            })).byImage([JobsIconfontManager.shared iconImageForGlyph:JobsIconfontGlyphSort
+                                                               size:CGSizeMake(JobsWidth(30), JobsWidth(30))
+                                                              color:UIColor.systemTealColor]))
+            .add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
+                model.byTitle(@"下拉头像为轮播图".jobsTr())
                      .bySubTitle(@"下拉放大、横向浏览与长按删除".jobsTr())
                      .byCls(JobsOCAvatarHistoryDemoVC.class);
             })))
@@ -4696,7 +4724,7 @@ static UIImage *JobsOCDemoRowIconNamed(NSString *name){
             })))
             .add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
                 model.byTitle(@"注册/登陆/忘记密码".jobsTr())
-                     .bySubTitle(@"JobsAppDoor（2种表现形式）".jobsTr())
+                     .bySubTitle(@"JobsAppDoor（3种表现形式）".jobsTr())
                      .byCls(JobsAppDoorDemoListVC.class);
             })))
             .add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {

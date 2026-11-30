@@ -1,6 +1,8 @@
 # **iOS@OC**<font color=red>靶场项目</font>蓝皮书📘
 
-在「功能实验室」搜索「头像伸缩与历史轮播」，体验下拉逐渐放大、横向浏览、自动轮播及长按删除。组件直接编入主 App target。行为与验收见[头像伸缩与历史轮播](./项目相关报告/头像伸缩与历史轮播需求.md)及[资产盘点](./项目相关报告/App骨架功能盘点.md#avatar-history-demo-20261126)。
+在「功能实验室」搜索「联系人字母索引」。点按或拖动右侧居中的 A–Z / # 定位分组，点联系人头像或姓名显示提示。组件直接编入主 App target。 [资产盘点](./项目相关报告/App骨架功能盘点.md#contact-index-demo-20261128)
+
+在「功能实验室」搜索「下拉头像为轮播图」。点头像打开相册或照相。下拉展开后可横向浏览图片与视频，加载时转圈，右上角喇叭切换静音。含视频时手动翻页，纯图片可自动轮播。组件直接编入主 App target。 [交互要求](./项目相关报告/头像伸缩与历史轮播需求.md) · [资产盘点](./项目相关报告/App骨架功能盘点.md#avatar-history-demo-20261126)
 
 在「功能实验室」搜索「语音消息与倍速播放」，可播放预置语音、真实录音、点按轮换 1×／2×／3×／5×、拖动波形定位，并从列表左滑删除本次录音。组件直接编入主 App target。详见[语音 Demo](./项目相关报告/语音消息与倍速播放需求.md)。
 
@@ -16,7 +18,7 @@ App骨架资产（启动、导航、菜单、搜索、侧栏、分组、悬浮�
 
 设置中的“返回首页时收缩分组”默认开启并保存在UserDefaults；仅具体Demo返回首页时收缩，关闭后优先保留原展开与滚动位置，不被旧“回顶部并刷新”清空。设置／搜索／世界时钟返回不触发收缩，手动展开收缩仍可用。开屏实际呈现期间浮钟隐藏并停止接收触摸，真实结束且首页可交互后恢复，原全屏拖动范围不变。首页时间Timer按每首页实例唯一标识注册，避免开屏暂停或销毁干扰另一首页；验证阶段与待验矩阵见骨架盘点。
 
-首页展开“数据库”可直达两组演示。第一组“原生数据库”提供 Core Data 本地数据库示例，第二组“第三方数据库”依次提供 FMDB、Realm、WCDB 示例。Core Data 示例已接入原有 `JobsOCBaseConfigDemo.xcdatamodeld` 的 `User(name, age)` 与实际 [**SQLite**](https://www.sqlite.org/) 存储，使用 `CoreDataVC` 手动添加、编辑、删除和确认清空；进入页面不再自动插入 Alice／Bob。写入立即保存、失败回滚，重载可重试；保留原容器默认存储路径及历史数据，沿用全局语言／主题、本地数据库图标和完整空态。本页不请求业务API或网络图片，源码及分项验证见[Core Data专项资产](./项目相关报告/App骨架功能盘点.md#coredata-assets)，运行验收以该表所列范围为准。
+首页展开“数据库”可直达两组演示。第一组“原生数据库”提供 Core Data 本地数据库示例，第二组“第三方数据库”依次提供 FMDB、Realm、WCDB、ObjectBox 示例。Core Data 示例已接入原有 `JobsOCBaseConfigDemo.xcdatamodeld` 的 `User(name, age)` 与实际 [**SQLite**](https://www.sqlite.org/) 存储，使用 `CoreDataVC` 手动添加、编辑、删除和确认清空；进入页面不再自动插入 Alice／Bob。写入立即保存、失败回滚，重载可重试；保留原容器默认存储路径及历史数据，沿用全局语言／主题、本地数据库图标和完整空态。本页不请求业务API或网络图片，源码及分项验证见[Core Data专项资产](./项目相关报告/App骨架功能盘点.md#coredata-assets)，运行验收以该表所列范围为准。
 
 本工程的[iPhone 真机与 iOS 模拟器自动巡检教程](./ScriptsByPods/自动化测试相关脚本/【MacOS】🧪iOS自动巡检.command/README.md)位于自己的 `ScriptsByPods/自动化测试相关脚本`；只操作本工程已安装的 App，报告保存在该脚本包内。开发辅助入口见[ScriptsByPods/自动化测试相关脚本 说明](./ScriptsByPods/自动化测试相关脚本/README.md)。
 
@@ -7787,7 +7789,19 @@ NSLog(@"%p %p %p %p" %p", m1, m2, m3, m4, m5);
 | [**Realm**](https://github.com/realm/realm-swift) | 面向对象的移动数据库；Swift / Objective-C 模型、托管结果和变更通知 | 查询结果可懒加载并持续观察，适合本地对象列表；跨线程不能直接传递托管对象 | 将一批对象放入同一个 write transaction；单写者和通知合并仍需考虑 | 对象、Results 和 Realm 实例有线程 / actor 隔离；用冻结对象或安全引用跨边界 | 对象查询、链接和通知方便；不以 SQL JOIN / FTS 为主要编程模型 | schema version、migration、文件加密和线程交接由应用负责 |
 | [**Core Data**](https://developer.apple.com/documentation/coredata) | Apple 对象图与持久化栈；SQLite 只是可选 persistent store | Context 的 fault、fetchBatchSize 和后台 Context 可降低内存与主线程压力 | NSBatchInsertRequest / NSBatchUpdateRequest / NSBatchDeleteRequest 适合大批量；普通逐对象 save 要分批 | 每个 NSManagedObjectContext 遵守自己的 queue；用 perform / performAndWait，不跨 Context 直接传对象 | NSPredicate、关系和对象图强；SQL 不是公开稳定接口 | model version、轻量迁移、合并策略、冲突和 context 生命周期复杂 |
 | [**SwiftData**](https://developer.apple.com/documentation/swiftdata) | Swift 原生 @Model、ModelContainer 和 ModelContext；iOS 17+ | FetchDescriptor、batchSize 和 Query 适合分批读取；SwiftUI 环境 Context 默认绑定 MainActor | 用后台 Context / actor 分批 insert、delete、save；避免把高频导入塞进 UI Context | ModelContext 受其 actor / queue 约束；模型实例不能随意跨隔离域传递 | 类型安全 predicate、关系和观察方便；不能依赖 raw SQL 或底层 SQLite 表结构 | schema migration、autosave、CloudKit 配置和系统版本门槛需要一起验证 |
-| [**ObjectBox Swift**](https://github.com/objectbox/objectbox-swift) | 生成代码的对象数据库；Swift 实体、Box、Query 和 observer | Query / relation / observer 面向对象，适合按实体和索引读取 | 批量 put 或显式异步事务明显优于每个对象一次隐式事务；导入任务应离开主线程 | 事务保证 ACID；Store、Box、Query 和 observer 的线程使用遵循当前 SDK API | 条件查询、关系和变更观察方便；不提供 SQLite 风格的任意 JOIN | 实体 ID、生成文件、模型 JSON 和 SDK 版本必须一起维护；本工程只落 Swift 生成链 |
+| [**ObjectBox Swift**](https://github.com/objectbox/objectbox-swift) | 生成代码的对象数据库；Swift 实体、Box、Query 和 observer | Query / relation / observer 面向对象，适合按实体和索引读取 | 批量 put 或显式异步事务明显优于每个对象一次隐式事务；导入任务应离开主线程 | 事务保证 ACID；Store、Box、Query 和 observer 的线程使用遵循当前 SDK API | 条件查询、关系和变更观察方便；不提供 SQLite 风格的任意 JOIN | 实体 ID、生成文件、模型 JSON 和 SDK 版本一并维护，Objective-C 通过 Swift 桥接 |
+
+功能实验室展开「数据库 → 第三方数据库 → ObjectBox」进入离线姓名与年龄记录演示。页面初次打开会读取记录，可新增、编辑和删除，重新打开后从 App 沙盒的 `Application Support/objectbox-demo` 读取。Objective-C 界面调用主工程内的 Swift 存储，Xcode 通过官方 [**ObjectBox Swift Package**](https://github.com/objectbox/objectbox-swift-spm/tree/5.3.0) 解析 `ObjectBox.xcframework` 5.3.0。实体绑定与保留模型 ID 的 JSON 随工程维护，构建直接使用已生成的 Swift 绑定。参见[ObjectBox 专项资产](./项目相关报告/App骨架功能盘点.md#objectbox-demo-20261127)。
+
+模型变更后，在仓库根目录用 ObjectBox 5.3.0 的生成器复用现有 JSON。以下命令中的 `objectbox_generator` 指向 Xcode 已解析包目录下的 `artifacts/objectbox-swift-spm/ObjectBoxGenerator/Contents/MacOS/Sourcery`。
+
+```bash
+objectbox_demo_dir="JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@数据库/ObjectBox"
+"$objectbox_generator" --sources "$objectbox_demo_dir/Model" \
+  --output "$objectbox_demo_dir/Generated/EntityInfo-ObjectBoxDemo.generated.swift" \
+  --model-json "$objectbox_demo_dir/Generated/model-ObjectBoxDemo.json" \
+  --xcode-module JobsOCBaseConfigDemo --no-statistics --disableCache
+```
 
 #### <span id="jobs-toc-heading-161" data-jobs-toc="v2">53.2、<font id=数据库具体场景矩阵>具体高频 I/O 场景选型矩阵</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -12969,7 +12983,7 @@ flowchart TD
 | 网络请求、接口加解密 | 是 / 各 Demo 分别核实 | `业务逻辑/Common/网络请求/`、AFNetworking / YTKNetwork / ZBNetworking 及 Jobs 包装；加解密能力不等于所有请求已启用 |
 | SSL Pinning / 证书绑定 | 有策略扩展，默认启用状态待核实 | `AFSecurityPolicyExtra` 或主工程对应扩展；证书资源、域名与环境应逐接口复核 |
 | 鉴权 / 密钥存储 | 有登录与 Keychain 能力；生产 OAuth / JWT 未统一声明 | JobsAppDoor、JobsKeychainHelper / JobsLocker；不公开 APIKey 文件内容 |
-| 本地持久化与数据库 | 是 | Core Data、Realm、FMDB / JQFMDB 与 WCDB 演示。第三方版本见依赖声明；迁移策略按各数据库示例，不宣称统一生产迁移链 |
+| 本地持久化与数据库 | 是 | Core Data、Realm、FMDB / JQFMDB、WCDB 与 ObjectBox 演示。第三方版本见依赖声明；迁移策略按各数据库示例，不宣称统一生产迁移链 |
 | 图片 / 视频缓存 | 是 | SDWebImage、YYImage、播放器与缓存封装；缓存时效按对应模块配置 |
 | 蓝牙 / 通知 / 定位 | 是 / 以各 Demo 为边界 | `Demo@JobsBluetooth`、通知 Demo、系统定位相关封装；能力可见不代表硬件和推送证书验证通过 |
 | 相机相册 / 录音录像 | 是 | HXPhotoPickerObjC、JPImageresizerView、JobsOCVideoRecorder / JobsOCAudioRecorder 对应 Demo |

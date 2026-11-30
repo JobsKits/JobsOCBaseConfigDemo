@@ -697,7 +697,9 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
         @jobs_strongify(self)
         if (!self) return nil;
         NSString *subText = viewModel.subTextModel.attributedTitle.string ?: viewModel.subTextModel.text ?: @"";
-        if (subText.length) return subText;
+        if (subText.length || self.searchQuery.length) {
+            return subText;
+        }
         return viewModel.cls ? NSStringFromClass(viewModel.cls) : @"";
     };
 }
@@ -805,6 +807,7 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
                 @"FMDB_VC": @"cylinder",
                 @"Realm_VC": @"externaldrive",
                 @"JobsWCDBDemoVC": @"cylinder.split.1x2",
+                @"JobsObjectBoxDemoVC": @"shippingbox",
                 @"PointLabTestVC": @"list.bullet",
                 @"WidgetVC": @"apps.iphone",
                 @"LandscapeSwitchVC": @"iphone.landscape",

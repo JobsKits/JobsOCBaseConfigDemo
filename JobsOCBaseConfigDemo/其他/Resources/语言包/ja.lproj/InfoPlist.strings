@@ -1,7 +1,7 @@
 /* Jobs App localized permission purpose strings. */
 "CFBundleDisplayName" = "OCDemo";
 "NSBluetoothAlwaysUsageDescription" = "近くのBLEデバイスの検索・接続・データ交換に使用します。";
-"NSCameraUsageDescription" = "ARKitの拡張現実体験、平面検出、動画の録画のため、カメラにアクセスします。";
+"NSCameraUsageDescription" = "ARKitの拡張現実体験、平面検出、動画の録画のため、カメラにアクセスします。プロフィール写真の撮影にもカメラを使用します。";
 "NSBluetoothPeripheralUsageDescription" = "古いシステムで近くのBLEデバイスにアクセスするために使用します。";
 "NSPhotoLibraryAddUsageDescription" = "スクリーンショットや画像、動画を写真ライブラリに追加します。";
 "NSMicrophoneUsageDescription" = "ローカル音声の録音・管理のため、マイクにアクセスします。";

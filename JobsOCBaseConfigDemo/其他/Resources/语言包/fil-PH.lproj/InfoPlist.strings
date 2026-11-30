@@ -1,7 +1,7 @@
 /* Jobs App localized permission purpose strings. */
 "CFBundleDisplayName" = "OCDemo";
 "NSBluetoothAlwaysUsageDescription" = "Ginagamit upang mag-scan, kumonekta, at makipagpalitan ng datos sa mga kalapit na aparatong Bluetooth LE.";
-"NSCameraUsageDescription" = "Kailangang gumamit ng kamera upang maranasan ang augmented reality ng ARKit, matukoy ang mga patag na ibabaw, at magrekord ng bidyo.";
+"NSCameraUsageDescription" = "Kailangang gumamit ng kamera upang maranasan ang augmented reality ng ARKit, matukoy ang mga patag na ibabaw, at magrekord ng bidyo. Ginagamit din ang camera para sa mga larawan sa profile.";
 "NSBluetoothPeripheralUsageDescription" = "Ginagamit upang makakonekta sa mga kalapit na aparatong Bluetooth LE sa mga mas lumang bersiyon ng iOS.";
 "NSPhotoLibraryAddUsageDescription" = "Kailangang magdagdag ng mga screenshot, larawan, o bidyo sa iyong aklatan ng larawan.";
 "NSMicrophoneUsageDescription" = "Kailangang gumamit ng mikropono upang magrekord at mamahala ng lokal na tunog.";

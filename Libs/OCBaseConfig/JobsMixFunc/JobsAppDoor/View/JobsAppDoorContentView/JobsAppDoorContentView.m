@@ -1363,3 +1363,346 @@ Prop_strong(nullable)RACDisposable *verificationCodeBtnEnableDisposable;
 // JOBS_PROPERTY_DSL_IMPLEMENTATION_AUTOGEN_END JobsAppDoorContentView
 
 @end
+
+@interface JobsAuthCardView () <UITextFieldDelegate, UIGestureRecognizerDelegate>
+@property (nonatomic, strong) UISegmentedControl *modes;
+@property (nonatomic, strong) UILabel *heading;
+@property (nonatomic, strong) UILabel *feedback;
+@property (nonatomic, strong) UITextField *username;
+@property (nonatomic, strong) UITextField *password;
+@property (nonatomic, strong) UITextField *confirmation;
+@property (nonatomic, strong) UIButton *passwordEye;
+@property (nonatomic, strong) UIButton *confirmationEye;
+@property (nonatomic, strong) UIButton *remember;
+@property (nonatomic, strong) UIButton *suggestion;
+@property (nonatomic, strong) UIButton *primary;
+@property (nonatomic, strong) UIStackView *fields;
+@end
+
+@implementation JobsAuthCardView
+
+- (instancetype)initWithFrame:(CGRect)frame {
+    self = [super initWithFrame:frame];
+    if (!self) {
+        return nil;
+    }
+    _minimumRegistrationPasswordLength = 15;
+    self.layer.cornerRadius = 20;
+    self.backgroundColor = UIColor.secondarySystemGroupedBackgroundColor;
+    self.modes = [UISegmentedControl.alloc initWithItems:@[@"登录".jobsTr(), @"注册".jobsTr(), @"找回密码".jobsTr()]];
+    self.modes.accessibilityIdentifier = @"jobs.auth.modes";
+    [self.modes addTarget:self action:@selector(userChangedMode) forControlEvents:UIControlEventValueChanged];
+
+    self.heading = jobsMakeLabel(^(UILabel *label) {
+        label.byText(@"Jobs荣誉出品".jobsTr())
+            .byFont([UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline])
+            .byTextAlignment(NSTextAlignmentCenter);
+    });
+    self.heading.textColor = UIColor.secondaryLabelColor;
+    self.username = [self formFieldWithPlaceholder:@"用户名".jobsTr() identifier:@"jobs.auth.username" password:NO];
+    self.username.textContentType = UITextContentTypeUsername;
+    self.password = [self formFieldWithPlaceholder:@"密码".jobsTr() identifier:@"jobs.auth.password" password:YES];
+    self.confirmation = [self formFieldWithPlaceholder:@"确认密码".jobsTr()
+                                             identifier:@"jobs.auth.confirmation" password:YES];
+    self.confirmation.textContentType = UITextContentTypeNewPassword;
+    self.passwordEye = [self addPasswordAccessoryToField:self.password];
+    self.confirmationEye = [self addPasswordAccessoryToField:self.confirmation];
+    self.suggestion = [self action:@selector(useSuggestedUsername) title:nil identifier:@"jobs.auth.suggestion"];
+    self.remember = [self action:@selector(toggleRemember) title:nil identifier:@"jobs.auth.remember"];
+    self.remember.contentHorizontalAlignment = UIControlContentHorizontalAlignmentLeading;
+    [self updateRememberTitle];
+    self.primary = [self action:@selector(submit) title:nil identifier:@"jobs.auth.submit"];
+    self.primary.backgroundColor = [UIColor colorWithRed:0.08 green:0.34 blue:0.30 alpha:1];
+    self.primary.layer.cornerRadius = 10;
+    [self.primary setTitleColor:UIColor.whiteColor forState:UIControlStateNormal];
+    self.feedback = jobsMakeLabel(^(UILabel *label) {
+        label.byFont([UIFont preferredFontForTextStyle:UIFontTextStyleFootnote])
+            .byNumberOfLines(0);
+    });
+    self.feedback.accessibilityIdentifier = @"jobs.auth.feedback";
+    self.fields = [UIStackView.alloc initWithArrangedSubviews:@[
+        self.modes, self.heading, self.username, self.suggestion, self.password,
+        self.confirmation, self.remember, self.feedback, self.primary,
+    ]];
+    self.fields.axis = UILayoutConstraintAxisVertical;
+    self.fields.spacing = 10;
+    [self addSubview:self.fields];
+    [self.fields mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.edges.equalTo(self).insets(UIEdgeInsetsMake(16, 16, 16, 16));
+    }];
+    for (UIView *control in @[self.username, self.password, self.confirmation, self.remember, self.primary]) {
+        [control mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.height.greaterThanOrEqualTo(@44).priority(999);
+        }];
+    }
+    UITapGestureRecognizer *dismiss = [UITapGestureRecognizer.alloc initWithTarget:self action:@selector(dismissKeyboard)];
+    dismiss.cancelsTouchesInView = NO;
+    dismiss.delegate = self;
+    [self addGestureRecognizer:dismiss];
+    [self setMode:JobsAuthCardModeLogin];
+    return self;
+}
+
+- (UIButton *)action:(SEL)selector title:(NSString *)title identifier:(NSString *)identifier {
+    UIButton *button = [UIButton buttonWithType:UIButtonTypeSystem];
+    [button setTitle:title forState:UIControlStateNormal];
+    [button addTarget:self action:selector forControlEvents:UIControlEventTouchUpInside];
+    button.accessibilityIdentifier = identifier;
+    return button;
+}
+
+- (UITextField *)formFieldWithPlaceholder:(NSString *)placeholder identifier:(NSString *)identifier password:(BOOL)password {
+    UITextField *field = jobsMakeTextField(^(UITextField *textField) {
+        textField.byPlaceholder(placeholder);
+    });
+    field.borderStyle = UITextBorderStyleRoundedRect;
+    field.textColor = UIColor.labelColor;
+    field.backgroundColor = UIColor.systemBackgroundColor;
+    field.autocapitalizationType = UITextAutocapitalizationTypeNone;
+    field.autocorrectionType = UITextAutocorrectionTypeNo;
+    field.delegate = self;
+    field.accessibilityIdentifier = identifier;
+    field.clearButtonMode = password ? UITextFieldViewModeNever : UITextFieldViewModeWhileEditing;
+    [field addTarget:self action:@selector(fieldChanged:) forControlEvents:UIControlEventEditingChanged];
+    if (password) {
+        field.secureTextEntry = YES;
+        field.textContentType = UITextContentTypePassword;
+    }
+    return field;
+}
+
+- (UIButton *)addPasswordAccessoryToField:(UITextField *)field {
+    NSString *identifier = field.accessibilityIdentifier;
+    UIButton *clear = [self action:@selector(clearPassword:) title:nil identifier:[identifier stringByAppendingString:@".clear"]];
+    [clear setImage:[UIImage systemImageNamed:@"xmark.circle.fill"] forState:UIControlStateNormal];
+    clear.accessibilityLabel = @"清除".jobsTr();
+    UIButton *eye = [self action:@selector(togglePassword:) title:nil identifier:[identifier stringByAppendingString:@".visibility"]];
+    [self updateEye:eye secure:YES];
+    UIStackView *accessory = [UIStackView.alloc initWithArrangedSubviews:@[clear, eye]];
+    accessory.frame = CGRectMake(0, 0, 88, 44); // UITextField sizes its accessory from its bounds.
+    accessory.distribution = UIStackViewDistributionFillEqually;
+    clear.alpha = 0;
+    clear.userInteractionEnabled = NO;
+    clear.accessibilityElementsHidden = YES;
+    field.rightView = accessory;
+    field.rightViewMode = UITextFieldViewModeAlways;
+    [field addTarget:self action:@selector(updatePasswordClear:) forControlEvents:
+        UIControlEventEditingChanged | UIControlEventEditingDidBegin | UIControlEventEditingDidEnd];
+    return eye;
+}
+
+- (void)updatePasswordClear:(UITextField *)field {
+    UIStackView *accessory = (UIStackView *)field.rightView;
+    UIView *clear = accessory.arrangedSubviews.firstObject;
+    BOOL visible = field.isFirstResponder && field.text.length > 0;
+    clear.alpha = visible ? 1 : 0;
+    clear.userInteractionEnabled = visible;
+    clear.accessibilityElementsHidden = !visible;
+}
+
+- (void)clearPassword:(UIButton *)clear {
+    UIStackView *accessory = (UIStackView *)self.password.rightView;
+    UITextField *field = clear == accessory.arrangedSubviews.firstObject ? self.password : self.confirmation;
+    field.text = nil;
+    [field sendActionsForControlEvents:UIControlEventEditingChanged];
+}
+
+- (void)updateEye:(UIButton *)eye secure:(BOOL)secure {
+    if (@available(iOS 13.0, *)) {
+        UIImageSymbolConfiguration *style = [UIImageSymbolConfiguration configurationWithPointSize:18];
+        [eye setImage:[UIImage systemImageNamed:secure ? @"eye.slash" : @"eye" withConfiguration:style]
+             forState:UIControlStateNormal];
+    } else {
+        [eye setTitle:secure ? @"显示".jobsTr() : @"隐藏".jobsTr() forState:UIControlStateNormal];
+    }
+    eye.accessibilityLabel = secure ? @"显示密码".jobsTr() : @"隐藏密码".jobsTr();
+}
+
+- (void)togglePassword:(UIButton *)eye {
+    UITextField *field = self.passwordEye == eye ? self.password : self.confirmation;
+    UITextRange *selection = field.selectedTextRange;
+    NSString *value = field.text;
+    field.secureTextEntry = !field.isSecureTextEntry;
+    field.text = value;
+    field.selectedTextRange = selection;
+    [self updateEye:eye secure:field.isSecureTextEntry];
+}
+
+- (void)setMode:(JobsAuthCardMode)mode {
+    if (mode < JobsAuthCardModeLogin || mode > JobsAuthCardModeRecovery) {
+        return;
+    }
+    [self endEditing:YES];
+    _mode = mode;
+    self.modes.selectedSegmentIndex = mode;
+    BOOL login = mode == JobsAuthCardModeLogin;
+    BOOL registerMode = mode == JobsAuthCardModeRegister;
+    self.password.hidden = mode == JobsAuthCardModeRecovery;
+    self.confirmation.hidden = !registerMode;
+    self.remember.hidden = !login;
+    [self updateSuggestion];
+    self.password.secureTextEntry = YES;
+    self.confirmation.secureTextEntry = YES;
+    [self updateEye:self.passwordEye secure:YES];
+    [self updateEye:self.confirmationEye secure:YES];
+    self.password.textContentType = registerMode ? UITextContentTypeNewPassword : UITextContentTypePassword;
+    self.password.text = nil;
+    self.confirmation.text = nil;
+    [self updatePasswordClear:self.password];
+    [self updatePasswordClear:self.confirmation];
+    self.username.returnKeyType = mode == JobsAuthCardModeRecovery ? UIReturnKeyDone : UIReturnKeyNext;
+    self.password.returnKeyType = registerMode ? UIReturnKeyNext : UIReturnKeyGo;
+    self.confirmation.returnKeyType = UIReturnKeyGo;
+    NSString *primaryTitle = login ? @"登录".jobsTr() : (registerMode ? @"注册".jobsTr() : @"找回密码".jobsTr());
+    [self.primary setTitle:primaryTitle forState:UIControlStateNormal];
+    NSString *feedback = registerMode
+        ? [NSString stringWithFormat:@"密码至少需要 %lu 个字符".jobsTr(),
+            (unsigned long)self.minimumRegistrationPasswordLength] : nil;
+    [self showFeedback:feedback isError:NO];
+}
+
+- (void)userChangedMode {
+    [self endEditing:YES];
+    JobsAuthCardMode mode = (JobsAuthCardMode)self.modes.selectedSegmentIndex;
+    if (UIAccessibilityIsReduceMotionEnabled() || !self.window) {
+        self.mode = mode;
+    } else {
+        [UIView transitionWithView:self.fields duration:0.22
+                           options:UIViewAnimationOptionTransitionCrossDissolve | UIViewAnimationOptionAllowUserInteraction
+                        animations:^{
+            self.mode = mode;
+        } completion:nil];
+    }
+    UISelectionFeedbackGenerator *feedback = UISelectionFeedbackGenerator.alloc.init;
+    [feedback selectionChanged];
+}
+
+- (void)setSuggestedUsername:(NSString *)suggestedUsername {
+    _suggestedUsername = [suggestedUsername copy];
+    [self updateSuggestion];
+}
+
+- (void)updateSuggestion {
+    self.suggestion.hidden = self.mode != JobsAuthCardModeLogin || self.suggestedUsername.length == 0;
+    [self.suggestion setTitle:self.suggestedUsername forState:UIControlStateNormal];
+}
+
+- (void)useSuggestedUsername {
+    self.username.text = self.suggestedUsername;
+    [self.password becomeFirstResponder];
+}
+
+- (void)toggleRemember {
+    [self endEditing:YES];
+    self.rememberPasswordSelected = !self.isRememberPasswordSelected;
+    if (self.onRememberChanged) {
+        self.onRememberChanged(self.isRememberPasswordSelected);
+    }
+}
+
+- (BOOL)isRememberPasswordSelected {
+    return self.remember.isSelected;
+}
+
+- (void)setRememberPasswordSelected:(BOOL)rememberPasswordSelected {
+    self.remember.selected = rememberPasswordSelected;
+    [self updateRememberTitle];
+}
+
+- (void)updateRememberTitle {
+    [self.remember setTitle:@"记住密码".jobsTr() forState:UIControlStateNormal];
+    if (@available(iOS 13.0, *)) {
+        UIImage *icon = [UIImage systemImageNamed:self.remember.isSelected ? @"largecircle.fill.circle" : @"circle"
+                               withConfiguration:[UIImageSymbolConfiguration configurationWithPointSize:18]];
+        [self.remember setImage:icon forState:UIControlStateNormal];
+    }
+}
+
+- (void)showFeedback:(NSString *)message isError:(BOOL)isError {
+    self.feedback.text = message;
+    self.feedback.hidden = message.length == 0;
+    self.feedback.textColor = isError ? UIColor.systemRedColor : UIColor.secondaryLabelColor;
+}
+
+- (UITextField *)focusedField {
+    for (UITextField *field in @[self.username, self.password, self.confirmation]) {
+        if (field.isFirstResponder) {
+            return field;
+        }
+    }
+    return nil;
+}
+
+- (void)fieldChanged:(UITextField *)field {
+    if (self.mode != JobsAuthCardModeRegister || field == self.username) {
+        [self showFeedback:nil isError:NO];
+        return;
+    }
+    NSString *password = [self.password.text precomposedStringWithCanonicalMapping] ?: @"";
+    NSUInteger count = [password lengthOfBytesUsingEncoding:NSUTF32LittleEndianStringEncoding] / sizeof(uint32_t);
+    if (count > 128 || [password lengthOfBytesUsingEncoding:NSUTF8StringEncoding] > 512) {
+        [self showFeedback:@"密码最多可输入 128 个字符".jobsTr() isError:YES];
+    } else if (count < self.minimumRegistrationPasswordLength) {
+        NSString *feedback = [NSString stringWithFormat:@"密码至少需要 %lu 个字符".jobsTr(),
+                              (unsigned long)self.minimumRegistrationPasswordLength];
+        [self showFeedback:feedback isError:NO];
+    } else if (self.confirmation.text.length) {
+        BOOL match = [password isEqualToString:[self.confirmation.text precomposedStringWithCanonicalMapping]];
+        [self showFeedback:match ? @"两次密码一致".jobsTr() : @"两次密码不一致".jobsTr() isError:!match];
+    } else {
+        [self showFeedback:nil isError:NO];
+    }
+}
+
+- (void)submit {
+    [self endEditing:YES];
+    NSString *username = [self.username.text stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+    NSString *password = self.password.text ?: @"";
+    NSString *error = nil;
+    if (!username.length) {
+        error = @"请输入用户名".jobsTr();
+    } else if (self.mode == JobsAuthCardModeLogin && !password.length) {
+        error = @"请输入密码".jobsTr();
+    } else if (self.mode == JobsAuthCardModeRegister) {
+        password = [password precomposedStringWithCanonicalMapping];
+        NSUInteger count = [password lengthOfBytesUsingEncoding:NSUTF32LittleEndianStringEncoding] / sizeof(uint32_t);
+        if (count > 128 || [password lengthOfBytesUsingEncoding:NSUTF8StringEncoding] > 512) {
+            error = @"密码最多可输入 128 个字符".jobsTr();
+        } else if (count < self.minimumRegistrationPasswordLength) {
+            error = [NSString stringWithFormat:@"密码至少需要 %lu 个字符".jobsTr(),
+                     (unsigned long)self.minimumRegistrationPasswordLength];
+        } else if (![password isEqualToString:[self.confirmation.text precomposedStringWithCanonicalMapping]]) {
+            error = @"两次密码不一致".jobsTr();
+        }
+    }
+    [self showFeedback:error isError:error != nil];
+    if (!error && self.onSubmit) {
+        self.onSubmit(self.mode, username, password, self.mode == JobsAuthCardModeLogin && self.isRememberPasswordSelected);
+    }
+}
+
+- (BOOL)textFieldShouldReturn:(UITextField *)textField {
+    if (textField == self.username && !self.password.hidden) {
+        [self.password becomeFirstResponder];
+    } else if (textField == self.password && !self.confirmation.hidden) {
+        [self.confirmation becomeFirstResponder];
+    } else {
+        [self submit];
+    }
+    return NO;
+}
+
+- (void)dismissKeyboard {
+    [self endEditing:YES];
+}
+
+- (BOOL)gestureRecognizer:(UIGestureRecognizer *)gesture shouldReceiveTouch:(UITouch *)touch {
+    for (UIView *view = touch.view; view != nil && view != self; view = view.superview) {
+        if ([view isKindOfClass:UIControl.class]) {
+            return NO;
+        }
+    }
+    return YES;
+}
+
+@end

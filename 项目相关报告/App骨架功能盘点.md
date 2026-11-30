@@ -9,7 +9,7 @@
 
 - [🔥 前言](#%E5%89%8D%E8%A8%80)
 - [一、OC新旧共同需求与资产矩阵](#matrix)
-  - [1.1、头像伸缩与历史轮播](#avatar-history-demo-20261126)
+  - [1.1、下拉头像为轮播图](#avatar-history-demo-20261126)
   - [1.3、语音消息与倍速播放](#voice-seek-demo-20261127)
 - [二、实现形态与已知差异](#shape)
 - [三、后续比对与验收](#verification)
@@ -24,10 +24,12 @@
 - [2026-11-25 下拉列表、JX 与导航 Demo](#native-jx-navigation-20261125)
 - [2026-11-26 搜索历史与首页抽屉](#ios-search-drawer-20261126)
 - [2026-11-26 首页数据库分组与 WCDB](#database-home-20261126)
+- [2026-11-27 ObjectBox 数据库 Demo](#objectbox-demo-20261127)
 - [2026-11-26 Demo 首页菜单](#demo-menu-theme-20261126)
 - [头像伸缩与历史轮播](#avatar-history-build-20261127)
 - [语音消息与倍速播放](#voice-playback-demo-20261127)
 - [2026-11-27 开屏与 Demo 回归](#oc-demo-regression-20261127)
+- [崩溃日志分组和编辑](#crash-log-groups-20261129)
 
 </details>
 <!-- jobs-toc:end -->
@@ -36,7 +38,15 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+<span id="contact-index-demo-20261128">联系人字母索引</span>从「功能实验室」打开，列表从实际导航栏下方的安全区域开始。右侧 A–Z / # 以每项 14pt 居中排列，纵向空间不足时收缩。英文及中文姓名按首字母分组，数字和 Emoji 归入 `#`。行首圆形头像取姓名的第一个完整字符，保留汉字、数字和组合 Emoji。头像依归一化后的姓名计算底色，同名固定同色，白色字形可在浅色和深色主题中辨识。点头像或整行都会显示姓名提示，通过 `contactSelectionHandler` 接入后续业务。每次打开重新加载进程内样例。入口使用项目现有 iconfont 排序图标，组件直接编入主 App target。[Demo 宿主](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@联系人字母索引/JobsOCContactIndexDemoVC/JobsOCContactIndexDemoVC.m>)。
+
+右侧点按、拖动或列表滚动更新同一选中态。选中字母的字形放大 15%，触摸时显示尖头提示，松手收起。分组与选中态位于当前页内存，退出后释放。2026-11-28 的 iPhone 17e／iOS 27.2 点按 G、拖到 S 与松手测试属于上一版。2026-11-29 已在 iPhone 17e／iOS 27.2 模拟器验证导航下方布局、索引垂直居中、A 与 # 点按、向 C 拖动、松手收起字母提示以及点头像显示 Tips。英文、汉字、数字和组合 Emoji 均在 Demo 中检查。同一模拟器复验两套工程的联系人颜色截图。Objective-C Foundation 对十组姓名校验取色结果，包含全角、大小写和组合音标等价输入。色板与白字最低计算对比度为 5.34∶1。
+
+首页搜索结果沿用首页当前分组序号，包含置顶分组占用的首位和用户拖动后的排序。结果继续显示匹配条目数及原有的条目副标题，缺少副标题时留空。搜索历史与展开状态沿用现有机制。[搜索结果行](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/JobsOCRootFoldTableCell/JobsOCRootFoldTableCell.m>)。
+
 核查日期：2026-11-15。范围为 App 的启动、开屏、根容器、首页目录、导航、菜单、搜索、侧栏、设置、悬浮控件和全局生命周期。**单列两个 Demo 的搜索高亮，其余 Demo 子页面内的业务功能不计**；菜单目的页只核对是否真正路由进入。本文区分源码实现、构建和交互验收；本轮新增菜单、最近使用、自适应浮钟与世界时钟的验证记录，其它条目沿用已注明的证据边界。
+
+「功能实验室」→「站内信」提供两个入口。一般站内信沿用原列表，列表顶部内距为 4 个适配单位。进阶系统消息用模态导航，交互条可切换真实表格或集合视图。编辑时行内容让出复选框，选中显示绿色勾选。红色删除按钮确认选中项，左删除、右取消。默认左滑删除，可注入多项并继续横向滚动。长按默认用系统菜单删除、置顶或取消置顶。示例数据仅保留在本次模态生命周期中。iPhone 17e／iOS 27.2 两套均验证普通页返回、进阶页多选删除和取消、集合长按置顶、横滑多项及默认删除。[主 target 列表组件](<../JobsOCBaseConfigDemo/业务逻辑/Common/JobsOCEditableList/JobsOCEditableList.h>)。
 
 Rust OCR 独立 Demo 的输入、结果、SDK 装配、生命周期与验证状态另见 [Rust OCR 集成资产盘点](./RustOCR集成/README.md)，不以首页登记替代识别功能验收。
 
@@ -78,9 +88,21 @@ Rust OCR 独立 Demo 的输入、结果、SDK 装配、生命周期与验证状�
 | SKEL-31 | 宿主隐私清单 | `post_integrate` 核对宿主资产并更新资源复制脚本，构建时在 Pods 资源复制后恢复宿主清单。 | 生成宿主资源复制脚本时默认启用，纯净安装同样执行。归档按 Xcode 安装路径恢复。 | 工程中的 `PrivacyInfo.xcprivacy` 与 App Bundle 中的对应资源，无运行时偏好键。 | 新旧两仓隔离副本的 Xcode 基础安装和 Sourcetree 安装均通过。生成脚本包含唯一恢复段，模拟构建和归档复制结果与源文件逐字节一致。老工程的缺失清单报错已隔离验证。实际 App 构建和归档待验。 | [宿主清单](../../../JobsOCBaseConfigDemo@ByPods/JobsOCBaseConfigDemo/启动配置/PrivacyInfo.xcprivacy)／[Podfile](../../../JobsOCBaseConfigDemo@ByPods/Podfile) | [宿主清单](../JobsOCBaseConfigDemo/启动配置/PrivacyInfo.xcprivacy)／[Podfile](../Podfile) |
 | SKEL-32 | AppIcon 环境绶带 | App 构建时读取主工程 `其他/Resources` 下的原始 AppIcon 并生成环境图标。老工程通过宿主 Build Phase 生成同级派生图标。新工程通过本地 Pod 生成独立 catalog，由主 App Resources 编译注册的 `DerivedAppIconAssets.xcassets`，该派生引用独立于 Xcode 导航树。 | Debug 和 Release 分别生成相应绶带，原始 AppIcon 保持只读。生成失败时中止构建。 | 构建期资源，无 App 运行时偏好。 | 老工程已在隔离的中文空格路径执行实际构建阶段，Debug／Release 均通过 iPhoneOS `actool` 编译并核对图标名称，原始文件逐字节一致。2026-11-23 两侧 Debug arm64 整包均通过构建和模拟器首启，成品主图标名均为 `JobsAppIconRibbon-Debug`。新工程恢复主 App Resources 注册后，Debug／Release 已通过生成与 `actool` 编译。Release 整包和真机桌面显示待验。 2026-11-24 确认导航树无派生引用，主 App 的 Debug 整包构建通过，App 包内主图标确认为 `JobsAppIconRibbon-Debug`。使用生产生成器与原始资源的隔离工程通过 Debug 模拟器和 Release iPhoneOS 图标编译。 | [JobsAppIconRibbon 配置](../../../JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsAppIconRibbon@Pods/JobsAppIconRibbon.config) | [JobsAppIconRibbon 配置](<../Libs/构建工具/JobsAppIconRibbon/JobsAppIconRibbon.config>)／[宿主 Xcode Build Phase](../JobsOCBaseConfigDemo.xcodeproj/project.pbxproj) |
 
-### 1.1、<span id="avatar-history-demo-20261126">头像伸缩与历史轮播</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### 1.1、<span id="avatar-history-demo-20261126">下拉头像为轮播图</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-功能实验室可搜索「头像伸缩与历史轮播」。默认显示圆形当前头像。列表顶端下拉后渐进放大，松手达到阈值后留在轮播，上滑复原。历史可手动横向浏览，页面可见且多于一张时通过 JobsOCTimer 轮播。长按后确认删除对应项，最后一张删除后显示默认头像。示例图片仅存本页内存，无网络及用户资料写入。组件采用主 App target，见[伸缩组件](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@头像伸缩与历史/JobsOCAvatarHistoryView/JobsOCAvatarHistoryView.m>)和[验收需求](./头像伸缩与历史轮播需求.md)。iPhone 17／iOS 27.2 的独立宿主已通过六项组件检查及一项 XCUITest 手势回归。Demo 完整工作区通过 arm64 和 x86_64 模拟器构建。旧 OC App 安装到 iPhone 17／iOS 27.2 后，独立测试运行器通过真实 Demo 路由完成同一项手势回归。
+2026-11-28 的视频加载增量通过 iOS 模拟器 arm64 完整构建。选中视频后由宿主准备文件，进度已知时显示百分比，未知时显示转圈。准备完成后从本地播放，默认静音。切页、折叠、离开或进入后台取消未完成的准备。Demo 使用本地样片演示分段传输和页内缓存命中，无持久化及网络请求。在 iPhone 17e／iOS 27.2 的实际 Demo 验证下拉展开、左滑至视频、显示「下载中 43%」、完成后进度消失、默认静音、切换喇叭和点击页码返回后再次进入视频命中页内缓存。模拟器验收覆盖喇叭状态，实际出声和震动待真机确认。
+
+功能实验室可搜索「下拉头像为轮播图」。默认显示圆形当前头像。列表顶端下拉后渐进放大，松手达到阈值后留在轮播，上滑复原。历史可手动横向浏览，页面可见、历史多于一张且没有视频时通过 JobsOCTimer 轮播。长按后确认删除对应项，最后一张删除后显示默认头像。示例图片仅存本页内存，无网络及用户资料写入。组件采用主 App target，见[伸缩组件](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@头像伸缩与历史/JobsOCAvatarHistoryView/JobsOCAvatarHistoryView.m>)和[验收需求](./头像伸缩与历史轮播需求.md)。iPhone 17／iOS 27.2 的独立宿主已通过六项组件检查及一项 XCUITest 手势回归。Demo 完整工作区通过 arm64 和 x86_64 模拟器构建。旧 OC App 安装到 iPhone 17／iOS 27.2 后，独立测试运行器通过真实 Demo 路由完成同一项手势回归。
+
+系统相册可选照片和视频。视频沿用原始媒体类型读取并复制到应用临时目录，选中后更新当前头像封面，下拉轮播时当前视频排在第一项。视频缓存随 Demo 销毁清理，删除当前视频后使用最近的历史头像。头像页不启用全局空数据占位。iPhone 17e／iOS 27.2 两套均实测从系统相册选择 MP4，首屏下拉轮播呈现视频且静音按钮可切换。
+
+列表从导航栏底边与安全区所允许的可见区域开始。点头像从底部打开共组的「相册」「照相」及独立红底「取消」。相册可以选图片或视频，照相拍摄静态头像，取消保留当前项。视频通过 ZFPlayer 的 AVPlayer 子规格播放，默认静音，在准备或缓冲时中央旋转指示，右上角切换音量。导入的视频临时文件随 Demo 生命周期清理。相册／照相选择面板直接编入主 App target。上段为旧版运行记录，本版构建和实屏验证见交互需求。
+
+2026-11-28 补齐视频轮播规则。下拉到上限释放后触发一次轻触感和随包短声。当前和历史资源只要含视频便暂停自动翻页，删除或替换后重新计算；纯图片遵循组件开关，默认开启。展开视频默认静音，可在当前页手动开声。离页和进入后台停止播放，折叠态对视频显示预先缩采样的无声 GIF。样片保留原 H.264 画面并加入演示用合成短音轨，咻声来自 JobsIM 随包素材。
+
+「注册/登陆/忘记密码」增加「认证卡片」演示，原两种样式继续可用。登录、注册、找回密码共用卡片，含焦点清除、密码显隐、切换触感和行内反馈。可复用组件注册下限默认 15 字符，演示设置为 4 字符。成功账号建议只记录最近一次通过本地校验的登录用户名，记住密码通过公开回调由宿主处理。演示无后台账号请求和密码存储。[认证卡片 API](<../Libs/OCBaseConfig/JobsMixFunc/JobsAppDoor/View/JobsAppDoorContentView/JobsAppDoorContentView.h>)。
+
+本次通过 Debug 模拟器完整构建，并在 iPhone 17／iOS 27.2 上用独立 XCTest 运行器进入实际 Demo。交互覆盖下拉展开、含视频时保持当前页、横滑进入视频、静音开关、认证模式、错误提示、密码眼睛、输入清除和四位密码注册校验。运行器按现有偏好关闭开屏广告测试，两端 App 包核对 H.264＋AAC 视频、15 帧 GIF 和 170 毫秒短声。实体设备的触感与实际出声待核。
 
 ### 1.3、<span id="voice-seek-demo-20261127">语音消息与倍速播放</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -268,8 +290,12 @@ WebSocket 前一版通过 arm64 iOS Clang 类型检查与宿主 Info.plist 格�
 
 | 条目 | 行为、默认与持久化 | 验证 | 源码 |
 | --- | --- | --- | --- |
-| SEARCH-1126 搜索历史单项删除 | 历史行尾显示红色垃圾桶图标和本地化删除文案，长关键词截断时给删除操作留出空间。删除仅移除当前记录，点按关键词提交搜索，「清空」清除全部历史。 空历史显示原有占位，首页沿用 `com.BSports.JobsOCDemoSearchHistoryUserDefaultsKey` 存储。 | 源码和 Debug arm64 模拟器整包通过。 | [JobsOCSearcherRecordCell.m](<../Libs/OCBaseConfig/JobsMixFunc/JobsOCSearcher/JobsOCSearcherRecordCell/JobsOCSearcherRecordCell.m>) · [JobsOCSearcherView.m](<../Libs/OCBaseConfig/JobsMixFunc/JobsOCSearcher/JobsOCSearcherView/JobsOCSearcherView.m>) |
+| SEARCH-1126 搜索历史单项删除 | 历史行尾显示红色垃圾桶图标，读屏使用本地化删除名称。点垃圾桶删除一条，点关键词提交搜索。右上清空打开确认，左「清空」删除历史，右「取消」保留。空历史显示原有占位，首页沿用 `com.BSports.JobsOCDemoSearchHistoryUserDefaultsKey` 存储。 | Debug arm64 整包通过。iPhone 17e／iOS 27.2 实测删除单条、左右按钮顺序、取消保留与确认清空。 | [JobsOCSearcherRecordCell.m](<../Libs/OCBaseConfig/JobsMixFunc/JobsOCSearcher/JobsOCSearcherRecordCell/JobsOCSearcherRecordCell.m>) · [JobsOCSearcherView.m](<../Libs/OCBaseConfig/JobsMixFunc/JobsOCSearcher/JobsOCSearcherView/JobsOCSearcherView.m>) |
 | DRAWER-1126 首页抽屉开启范围 | 仅在功能实验室首页可见且可交互时允许边缘滑动打开。进入子页、弹出模态页、独占搜索或切到其他 Tab 时停用抽屉的开启手势。子页沿用该页可用的导航返回手势，已打开的抽屉可通过遮罩或反向拖动关闭。 `JobsOCDemoSideDrawerFixed` 保存内容固定偏好，缺省使用内容跟随。抽屉显隐属于当前首页实例。 | 使用 iPhone 13／iOS 27.2 通过首页首启左缘开抽屉、蒙层关闭、真实 Demo 左缘返回以及返回后再开。 | [ViewController@1.m](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) · [JobsSideDrawer.m](<../Libs/OCBaseConfig/JobsMixFunc/JobsSideDrawer/JobsSideDrawer.m>) |
+| 抽屉崩溃日志 | 从应用沙盒读取 NSException 和导入的致命信号，逆序显示。点一条打开独立详情并可复制。共用进阶列表的多选及左滑删除，关闭长按菜单。确认只删除选中记录，保留其他记录、生命周期与内存采样。日志尾部并发追加会保留，日志已轮换时刷新后重试。空列表仅显示「暂无数据」，可从导航刷新。 | Debug arm64 整包通过。iPhone 17e／iOS 27.2 已验证实际抽屉入口、NSException 与信号分行显示、单条详情、长按关闭，以及选中删除后重启仍保留其他条目。无记录时实测仅有一处「暂无数据」。 | [崩溃记录](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@读取真机崩溃日志/JobsOCCrashLogVC/JobsOCCrashLogVC.m>) |
+| 全局空数据按钮 | 表格和集合视图的默认空态主文字使用跟随主题的语义前景色。OC 默认按钮没有副标题。由页面配置的文字和颜色沿用页面设置。 | 源码已同步两套工程。 | [表格空态](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@JobsEmptyDataView/UITableView+EmptyData/UITableView+EmptyData.m>)、[集合空态](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@JobsEmptyDataView/UICollectionView+EmptyData/UICollectionView+EmptyData.m>) |
+
+首页联动切换子页面沿用一个入口及左侧菜单、右侧内容和三种宽度模式。已改用按有效主题匹配的选中颜色，活动卡片和回调文字支持多行，右侧内容可纵向滚动。布局与内容为页面状态。两个 iOS 模拟器构建通过，独立模拟器启动受系统通知授权提示遮挡，页面点击待验。 [联动 Demo](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@JobsLinkageMenuView/JobsLinkageMenuViewDemoVC/JobsLinkageMenuViewDemoVC.m>)
 
 同批仪表盘、约束动画、环境监听、PDF、外链、长按菜单及计时 Demo 见 [四端逐项复核](<../../项目相关报告/原生 iOS Demo 需求复核.md#native-demo-interaction-20261126>)。
 
@@ -280,6 +306,16 @@ WebSocket 前一版通过 arm64 iOS Clang 类型检查与宿主 Info.plist 格�
 | 数据库分组 | 首页展开「数据库」直达四个示例。Core Data 在原生组，FMDB、Realm、WCDB 依次在第三方组。搜索、置顶和最近使用继续消费独立 Demo 标识。 | iOS 27.2 模拟器从首页滚动并展开，实测截图核对两个组和四项顺序，从第四项点进 WCDB。 | [首页注册](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) · [组内列表](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/JobsOCRootFoldTableCell/JobsOCRootFoldTableCell.m>) |
 | WCDB | 导航主标题 WCDB，简体中文副标题「腾讯微信二开：SQLite+SQLCipher」。点击数据库路径复制完整路径，并显示当前语言的复制成功提示。上排左侧「插入一行」与右侧「查询最近20条数据」等宽，下排「清空数据库」左右对齐上排外边缘。按钮和无边框打印台的背景、文字跟随 App 主题，操作状态和记录文案按当前语言显示。打开先显示等待操作。首次操作建表，插入成功立即展示该行数据库 ID、时间和文本。沙盒数据库 `Documents/demo_wcdb.sqlite` 独立持久化。 | Debug arm64 构建通过。iOS 27.2 模拟器实测中英文文案、按钮对齐、插入即回显及查询读回。白天和黑夜均有运行截图。点击路径后实际出现提示，剪贴板逐字比对为当前数据库完整路径。12 个语言资源通过 `plutil`。真机待验。 | [页面](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@数据库/WCDB/ViewController/JobsWCDBDemoVC/JobsWCDBDemoVC.m>) · [WCDB 存储](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@数据库/WCDB/JobsWCDBDemoStore/JobsWCDBDemoStore.mm>) · [Podfile.deps](../Podfile.deps) |
 | FMDB／Realm | 沿用各自的演示方式、查询、记录和存储。列表底色与分隔线跟随主题。FMDB 从动态框架使用系统 SQLite，WCDB 使用随附 SQLCipher。 | 数据库依赖及主题绑定已静态核对。 | [FMDB](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@数据库/FMDB/ViewController/FMDB_VC/FMDB_VC.m>) · [Realm](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@数据库/Realm/ViewController/Realm_VC/Realm_VC.m>) |
+
+## <span id="objectbox-demo-20261127">2026-11-27 ObjectBox 数据库 Demo</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+| 资产 | 实现 |
+| --- | --- |
+| 入口 | 功能实验室 → 数据库 → 第三方数据库，在 WCDB 下方点按 ObjectBox。搜索、置顶与最近使用沿用 `JobsObjectBoxDemoVC`。见[首页注册](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>)。 |
+| 操作与默认值 | 新库默认为空，表单姓名与年龄初始留空。打开页面读取记录，可新增、查询、编辑和删除姓名、年龄，并即时刷新。选择记录时回填表单，重置只清空表单。界面沿用 App 当前主题和语言。见[页面](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@数据库/ObjectBox/ViewController/JobsObjectBoxDemoVC/JobsObjectBoxDemoVC.m>)。 |
+| 持久化与生命周期 | 首次访问建立独立的 `Application Support/objectbox-demo`，App 进程内复用 ObjectBox Store。页面重进重新查询，SDK 写入提交后可在下次启动读回。见[Swift 存储](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@数据库/ObjectBox/Store/JobsObjectBoxDemoStore/JobsObjectBoxDemoStore.swift>)。 |
+| 装配差异 | 旧工程由 App target 直接编译 Swift 桥接、实体和生成绑定，由 Xcode 解析官方 Swift Package 5.3.0。实体 ID 由[模型 JSON](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@数据库/ObjectBox/Generated/model-ObjectBoxDemo.json>)保留。 |
+| 验证 | Xcode 27.2 的 arm64 Debug 模拟器构建通过。产物经 `otool` 确认链接并嵌入 ObjectBox framework。模型 JSON 不属于数据库运行资源，由现行文档打包流程随盘点链接收录。12 个语言资源通过语法检查，生成器复用原模型后两个文件均可逐字节复现。iPhone 13（iOS 27.2）模拟器 XCTest 从真实首页分组进入，验证新增、查询、选择编辑、同 ID 更新、冷启动读回、删除及再次冷启动仍无该记录。1 项通过，0 失败。真机与所有语言和主题的交互遍历待核。 |
 
 ## <span id="demo-menu-theme-20261126">2026-11-26 Demo 首页菜单</span>
 
@@ -326,6 +362,14 @@ iOS 27.2 模拟器构建通过。白天和黑夜均确认三个菜单入口可�
 - 卡包与滑卡：两侧共 6 项通过，覆盖两个卡包入口以及两种展开模式，也核对滑卡入口和导航标题、「可拖动」完整显示和滑动后进度。新工程两个子入口修复前均复现 UICollectionView 初始化布局为空，旧工程两个入口运行通过。
 
 模拟器覆盖上述交互。真机冷启动耗时、多 Scene 窗口、远程开屏媒体与 ARKit 真机追踪待实机复验。
+
+「按钮完全覆盖在 Cell 上」的列表仍提供表格与集合两类入口。导航以主标题和两类 Cell 副标题显示，行高由 78 缩至 56，导航下留白减半。两套 Objective-C 工作区 arm64 Simulator 整包构建通过。
+
+## <span id="crash-log-groups-20261129">崩溃日志分组和编辑</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+首页抽屉「崩溃日志」使用同一张表格，默认先显示三条内置测试数据，再显示真实日志。点按每条可进入独立详情。分组没有内容时省略标题和行，两组都为空时隐藏编辑和删除工具栏。左滑默认删除仅显示垃圾桶图标，仍有无障碍名称。日志页关闭长按菜单，进阶消息继续支持自定义左滑操作和长按菜单。测试数据的删除状态保存在本地偏好，真实日志沿用按原始字节范围删除，刷新与重新启动后保留删除结果。[主工程列表源码](../JobsOCBaseConfigDemo/业务逻辑/Common/JobsOCEditableList/Core/)
+
+完整 iOS Simulator Debug 构建通过。iOS 27.2 模拟器从首页抽屉验证两组顺序、详情返回、取消删除、批量删除、图标左滑、空表工具栏和重启后的删除状态，另通过进阶消息的自定义选项和横向溢出回归。详情按 Push 模式接入旧工程导航，首次回归发现的返回按钮无响应已修复并通过复测。
 
 <a id="🔚" href="#前言">返回首页</a>
 

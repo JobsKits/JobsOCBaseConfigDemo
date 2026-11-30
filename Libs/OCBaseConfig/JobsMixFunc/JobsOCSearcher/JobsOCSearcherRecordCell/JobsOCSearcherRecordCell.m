@@ -49,7 +49,7 @@ Prop_copy()NSString *historyText;
             make.trailing.equalTo(self.contentView).offset(-10);
             make.centerY.equalTo(self.contentView);
             make.height.mas_equalTo(44);
-            make.width.greaterThanOrEqualTo(@44);
+            make.width.mas_equalTo(44);
         }];
     };return self;
 }
@@ -119,16 +119,12 @@ Prop_copy()NSString *historyText;
             UIImage *trash = [[UIImage systemImageNamed:@"trash"] imageWithTintColor:UIColor.systemRedColor
                                                     renderingMode:UIImageRenderingModeAlwaysOriginal];
             button
-                .jobsResetBtnTitle(@"删除".jobsTr())
-                .jobsResetBtnTitleCor(JobsLabelColor)
-                .jobsResetBtnTitleFont(UIFontWeightRegularSize(14))
+                .byAccessibilityLabel(@"删除".jobsTr())
                 .jobsResetBtnImage(trash)
-                .jobsResetImagePlacement_Padding(NSDirectionalRectEdgeLeading, 6)
                 .onClickBy(^(__kindof UIButton * _Nullable button) {
                     weak_self.deleteButtonEvent();
                 })
-                .byContentHorizontalAlignment(UIControlContentHorizontalAlignmentTrailing)
-                .byContentEdgeInsets(UIEdgeInsetsMake(0, 6, 0, 6));
+                .byContentHorizontalAlignment(UIControlContentHorizontalAlignmentCenter);
         });
     };return _deleteButton;
 }
@@ -142,8 +138,7 @@ Prop_copy()NSString *historyText;
             return;
         self.historyLabel.byTextCor(config.textColor ?: JobsLabelColor);
         self.contentView.byBgColor(config.pageBackgroundColor ?: JobsSystemBackgroundColor);
-        self.deleteButton.jobsResetBtnTitle((config.deleteHistoryButtonTitle ?: @"删除").jobsTr())
-            .jobsResetBtnTitleCor(config.textColor ?: JobsLabelColor);
+        self.deleteButton.byAccessibilityLabel((config.deleteHistoryButtonTitle ?: @"删除").jobsTr());
     };
 }
 

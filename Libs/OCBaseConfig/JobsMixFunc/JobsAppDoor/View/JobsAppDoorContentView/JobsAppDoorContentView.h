@@ -82,5 +82,28 @@ Prop_strong()JobsAppDoorConfig *configuration;
 
 @end
 
+typedef NS_ENUM(NSInteger, JobsAuthCardMode) {
+    JobsAuthCardModeLogin,
+    JobsAuthCardModeRegister,
+    JobsAuthCardModeRecovery,
+};
+
+/// Local form shared by authentication hosts. Account operations are supplied by the host.
+API_AVAILABLE(ios(13.0))
+@interface JobsAuthCardView : UIView
+
+@property (nonatomic) JobsAuthCardMode mode;
+@property (nonatomic) NSUInteger minimumRegistrationPasswordLength;
+@property (nonatomic, copy, nullable) NSString *suggestedUsername;
+@property (nonatomic, getter=isRememberPasswordSelected) BOOL rememberPasswordSelected;
+@property (nonatomic, readonly, nullable) UITextField *focusedField;
+@property (nonatomic, copy, nullable) void (^onSubmit)(
+    JobsAuthCardMode mode, NSString *username, NSString *password, BOOL rememberPassword);
+@property (nonatomic, copy, nullable) void (^onRememberChanged)(BOOL rememberPassword);
+
+- (void)showFeedback:(nullable NSString *)message isError:(BOOL)isError;
+
+@end
+
 NS_ASSUME_NONNULL_END
 #endif /* JOBS_HEADER_GUARD_JOBSAPPDOORCONTENTVIEW_5F125A14FE */

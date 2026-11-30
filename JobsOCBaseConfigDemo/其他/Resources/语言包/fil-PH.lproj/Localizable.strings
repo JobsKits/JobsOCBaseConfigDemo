@@ -1870,3 +1870,28 @@
 "使用示例头像" = "Gumamit ng halimbawang avatar";
 "删除头像" = "Alisin ang avatar";
 "更换头像" = "Palitan ang avatar";
+
+"姓名不能为空" = "Maglagay ng pangalan.";
+"年龄不合法" = "Maglagay ng wastong edad.";
+"删除失败" = "Hindi natanggal ang tala.";
+
+"联系人字母索引" = "Alpabetikong indeks ng mga contact";
+"按姓名分组，滑动右侧字母快速定位" = "Pangkatin ayon sa pangalan at i-slide ang indeks sa kanan";
+
+"下拉头像为轮播图" = "Hilahin pababa para makita ang mga avatar";
+"相册" = "Mga Larawan";
+"照相" = "Kumuha ng litrato";
+"设备无法使用摄像头" = "Hindi magagamit ang camera sa device na ito.";
+"请在设置中允许访问相机" = "Payagan ang access sa camera sa Settings.";
+"读取媒体失败" = "Hindi mabasa ang media.";
+
+"一般站内信消息" = "Mga Karaniwang Mensahe";
+"进阶系统消息页面" = "Mga Advanced na Mensahe ng System";
+"取消置顶" = "Alisin ang Pagka-pin";
+"详情" = "Mga Detalye";
+"分享" = "Ibahagi";
+"复制内容" = "Kopyahin ang Nilalaman";
+"复制全部" = "Kopyahin Lahat";
+
+"测试数据" = "Mga rekord ng pagsubok";
+"真实日志" = "Mga aktuwal na log";

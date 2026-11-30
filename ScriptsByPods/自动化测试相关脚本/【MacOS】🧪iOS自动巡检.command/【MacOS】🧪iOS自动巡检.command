@@ -791,14 +791,19 @@ select_plan() {
         ;;
       2)
         if [[ -z "$DEVICE" ]]; then
-          device_list="$(device_options)" || die '读取设备失败；检查连接、配对或模拟器运行时，详情见日志。'
-          [[ -n "$device_list" ]] || die "没有可用 ${PLATFORM} 设备。模拟器需安装运行时；iPhone 需连接、信任配对并启用开发者模式，系统版本至少 iOS 17。"
-          print -r -- "$device_list" | pick_one '测试设备' yes
+          if ! device_list="$(device_options)"; then
+            print -u2 -r -- '读取设备失败。检查连接、配对或模拟器运行时后，选择刷新设备。'
+            device_list=''
+          elif [[ -z "$device_list" ]]; then
+            print -u2 -r -- '当前没有可用测试设备。准备好设备后，选择刷新设备。'
+          fi
+          printf '%s\n%s\n' "$device_list" $'__refresh_devices__\t刷新设备' | pick_one '测试设备' yes
           choice_code=$?
           if (( choice_code == 10 )); then
             PLATFORM=""; DEVICE=""; stage=1; continue
           fi
           (( choice_code == 0 )) || cancel_selection "$choice_code"
+          [[ "$SELECTION" != __refresh_devices__ ]] || continue
           DEVICE="$SELECTION"
         fi
         stage=3

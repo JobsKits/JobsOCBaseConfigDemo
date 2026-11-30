@@ -6,6 +6,7 @@
 //
 
 #import "UITableViewCellEditorVC.h"
+#import "JobsOCAdvancedMessageVC.h"
 #import "../../../../Common/App工具类/测试支持/JobsOCCoverageGestureProbe/JobsOCCoverageGestureProbe.h"
 
 static NSInteger const JobsMsgCellCardViewTag = 2026070601;
@@ -24,6 +25,7 @@ Prop_strong()MsgEditBoardView *msgEditBoardView;
 /// Data
 Prop_strong()NSMutableArray <JobsMsgDataModel *>*dataMutArr;
 Prop_strong()NSMutableArray <JobsMsgDataModel *>*selectedDataMutArr;
+Prop_assign()BOOL showsOrdinaryMessages;
 
 @end
 
@@ -82,6 +84,10 @@ Prop_strong()NSMutableArray <JobsMsgDataModel *>*selectedDataMutArr;
         @jobs_strongify(self)
         if (!self) return;
             [super viewDidLoad];
+            if (!self.showsOrdinaryMessages) {
+                [self setupMessageChoices];
+                return;
+            }
             @jobs_weakify(self)
             self.byLeftBarButtonItems(jobsMakeMutArr(^(NSMutableArray <UIBarButtonItem *>* _Nullable data) {
         //        @jobs_strongify(self)
@@ -95,6 +101,54 @@ Prop_strong()NSMutableArray <JobsMsgDataModel *>*selectedDataMutArr;
             self.tableView.byShow(self);
             self.msgEditBoardView.byJobsVisible(YES);
     };
+}
+
+- (void)setupMessageChoices {
+    self.view.backgroundColor = JobsSystemBackgroundColor;
+    self.makeNavByAlpha(1);
+    UIButton *ordinary = [self choiceButtonWithTitle:@"一般站内信消息".jobsTr() action:@selector(showOrdinaryMessages)];
+    ordinary.accessibilityIdentifier = @"jobs.messageMenu.ordinary";
+    UIButton *advanced = [self choiceButtonWithTitle:@"进阶系统消息页面".jobsTr() action:@selector(showAdvancedMessages)];
+    advanced.accessibilityIdentifier = @"jobs.messageMenu.advanced";
+    UIStackView *choices = [[UIStackView alloc] initWithArrangedSubviews:@[ordinary, advanced]];
+    choices.axis = UILayoutConstraintAxisVertical;
+    choices.spacing = 10;
+    [self.view addSubview:choices];
+    [choices mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(self.gk_navigationBar.mas_bottom).offset(8);
+        make.left.equalTo(self.view.mas_safeAreaLayoutGuideLeft).offset(16);
+        make.right.equalTo(self.view.mas_safeAreaLayoutGuideRight).offset(-16);
+    }];
+}
+
+- (UIButton *)choiceButtonWithTitle:(NSString *)title action:(SEL)action {
+    UIButtonConfiguration *configuration = UIButtonConfiguration.grayButtonConfiguration;
+    configuration.title = title;
+    configuration.baseForegroundColor = UIColor.labelColor;
+    configuration.baseBackgroundColor = UIColor.secondarySystemBackgroundColor;
+    configuration.image = [UIImage systemImageNamed:@"chevron.right"];
+    configuration.imagePlacement = NSDirectionalRectEdgeTrailing;
+    configuration.imagePadding = 10;
+    configuration.contentInsets = NSDirectionalEdgeInsetsMake(15, 16, 15, 16);
+    UIButton *button = [UIButton buttonWithConfiguration:configuration primaryAction:nil];
+    button.contentHorizontalAlignment = UIControlContentHorizontalAlignmentFill;
+    [button addTarget:self action:action forControlEvents:UIControlEventTouchUpInside];
+    return button;
+}
+
+- (void)showOrdinaryMessages {
+    UITableViewCellEditorVC *ordinary = [[UITableViewCellEditorVC alloc] init];
+    ordinary.showsOrdinaryMessages = YES;
+    ordinary.hidesBottomBarWhenPushed = YES;
+    ordinary.byPushOrPresent(ComingStyle_PUSH);
+    [self.navigationController pushViewController:ordinary animated:YES];
+}
+
+- (void)showAdvancedMessages {
+    JobsOCAdvancedMessageVC *advanced = [[JobsOCAdvancedMessageVC alloc] init];
+    UINavigationController *navigation = [[UINavigationController alloc] initWithRootViewController:advanced];
+    navigation.modalPresentationStyle = UIModalPresentationFullScreen;
+    [self presentViewController:navigation animated:YES completion:nil];
 }
 
 -(void)viewWillAppear:(BOOL)animated{
@@ -629,7 +683,7 @@ heightForRowAtIndexPath:(NSIndexPath *)indexPath{
                     self->_tableView.endRefreshing(YES);
                 }].byMJRefreshFooterConfigModel(self.jobsMjFooterDefaultConfig()))
                 .byShowsVerticalScrollIndicator(NO)
-                .resetContentInset(UIEdgeInsetsMake(JobsWidth(10), 0, JobsWidth(92), 0))
+                .resetContentInset(UIEdgeInsetsMake(JobsWidth(4), 0, JobsWidth(92), 0))
                 .byScrollIndicatorInsets(tableView.contentInset)
                 .byBgColor(JobsSecondarySystemBackgroundColor)
                 .addOn(self.view);

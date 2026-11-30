@@ -7,6 +7,12 @@
 
 #import <UIKit/UIKit.h>
 
+#if __has_include(<JobsOCEditableList/JobsOCEditableList.h>)
+#import <JobsOCEditableList/JobsOCEditableList.h>
+#else
+#import "JobsOCEditableList.h"
+#endif
+
 #if __has_include(<JobsBaseUI/JobsBaseUI.h>)
 #import <JobsBaseUI/JobsBaseUI.h>
 #else

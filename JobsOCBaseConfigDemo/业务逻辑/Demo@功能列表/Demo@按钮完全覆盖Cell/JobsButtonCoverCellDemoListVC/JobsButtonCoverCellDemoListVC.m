@@ -44,9 +44,14 @@ Prop_strong()NSArray<UIViewModel *> *demoArr;
                 data.byText(@"返回".jobsTr());
             })
             .byTextModelBlock(^(__kindof UITextModel * _Nullable data) {
-                data.byText(@"按钮完全覆盖在 Cell 上".jobsTr())
+                data.byText(@"按钮完全覆盖".jobsTr())
                     .byFont(UIFontWeightRegularSize(17))
                     .byTextCor(JobsLabelColor);
+            })
+            .bySubTextModelBlock(^(__kindof UITextModel * _Nullable data) {
+                data.byText(@"UITableViewCell / UICollectionViewCell")
+                    .byFont(UIFontWeightRegularSize(11))
+                    .byTextCor(JobsSecondaryLabelColor);
             })
             .byBgCor(JobsSystemBackgroundColor)
             .byNavBgCor(JobsSystemBackgroundColor);
@@ -66,6 +71,7 @@ Prop_strong()NSArray<UIViewModel *> *demoArr;
         [super viewDidLoad];
         self.view.byBgColor(JobsSystemBackgroundColor);
         self.makeNavByAlpha(1);
+        self.gk_navTitleViewBy(self.viewModel);
         self.demoTableView.byVisible(YES);
     };
 }
@@ -81,7 +87,7 @@ numberOfRowsInSection:(NSInteger)section{
 
 -(CGFloat)tableView:(UITableView *)tableView
 heightForRowAtIndexPath:(NSIndexPath *)indexPath{
-    return JobsWidth(78);
+    return JobsWidth(56);
 }
 
 -(__kindof UITableViewCell *)tableView:(UITableView *)tableView
@@ -144,10 +150,13 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
             tableView.byDelegate(self)
                 .byDataSource(self)
                 .bySeparatorStyle(UITableViewCellSeparatorStyleSingleLine)
-                .byRowHeight(JobsWidth(78))
+                .byRowHeight(JobsWidth(56))
                 .byEstimatedRowHeight(0)
                 .byBgColor(JobsClearColor);
             JobsLayoutDemoGroupedList(tableView, self.gk_navigationBar, self.view);
+            UIEdgeInsets insets = tableView.contentInset;
+            insets.top /= 2;
+            tableView.byContentInset(insets);
         });
     };return _demoTableView;
 }
