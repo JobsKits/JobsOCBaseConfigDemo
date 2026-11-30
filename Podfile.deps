@@ -186,6 +186,7 @@ def byJobsDo
   pod 'JobsDebug',                      :path => './JobsByPods/JobsDebug@Pods',                   :testspecs => ['Stability']
   pod 'JobsDebugPanel',                 :path => './JobsByPods/JobsDebugPanel@Pods', :configurations => ['Debug']
   pod 'JobsLanMgr',                     :path => './JobsByPods/JobsLanMgr@Pods'
+  pod 'JobsObjectBox',                  :path => './JobsByPods/JobsObjectBox@Pods'
   pod 'JobsBaseUI',                     :path => './JobsByPods/JobsBaseUI@Pods',                  :testspecs => ['Stability']
   pod 'JobsLocker',                     :path => './JobsByPods/JobsLocker@Pods'
   pod 'JobsBioKit',                     :path => './JobsByPods/JobsBioKit@Pods',                  :testspecs => ['Stability']
@@ -196,9 +197,14 @@ def byJobsDo
   pod 'JobsSuspend',                    :path => './JobsByPods/JobsSuspend@Pods',                 :testspecs => ['Stability']
   pod 'JobsOCTimer',                    :path => './JobsByPods/JobsOCTimer@Pods'
   pod 'JobsOCAvatarHistory',            :path => './JobsByPods/JobsOCAvatarHistory@Pods'
+  pod 'JobsOCMediaSourceSheet',         :path => './JobsByPods/JobsOCMediaSourceSheet@Pods'
   pod 'JobsImageRotation',              :path => './JobsByPods/JobsImageRotation@Pods',           :testspecs => ['Stability']
   pod 'JobsOCUILabelScrolling',         :path => './JobsByPods/JobsOCUILabelScrolling@Pods',      :testspecs => ['Stability']
   pod 'JobsOCVoicePlayback',           :path => './JobsByPods/JobsOCVoicePlayback@Pods'
+  pod 'JobsContactIndex',              :path => './JobsByPods/JobsContactIndex@Pods'
+  pod 'JobsOCEditableList',            :path => './JobsByPods/JobsOCEditableList@Pods'
+  pod 'JobsOCListCellSwipeActions',    :path => './JobsByPods/JobsOCListCellSwipeActions@Pods'
+  pod 'JobsOCListCellContextMenu',      :path => './JobsByPods/JobsOCListCellContextMenu@Pods'
   pod 'JobsOCAudioRecorder',            :path => './JobsByPods/JobsOCAudioRecorder@Pods',         :testspecs => ['Stability']
   pod 'JobsOCPatch',                    :path => './JobsByPods/JobsOCPatch@Pods',                 :testspecs => ['Stability']
   pod 'JobsByOCPods',                   :path => './JobsByPods/JobsByOCPods@Pods',                :testspecs => ['Stability']

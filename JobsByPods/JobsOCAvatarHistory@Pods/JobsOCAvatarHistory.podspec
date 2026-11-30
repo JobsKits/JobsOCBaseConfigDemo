@@ -11,7 +11,9 @@ Pod::Spec.new do |spec|
   spec.header_dir          = 'JobsOCAvatarHistory'
   spec.source_files        = ['JobsOCAvatarHistory.h', 'Core/**/*.{h,m}']
   spec.public_header_files = ['JobsOCAvatarHistory.h', 'Core/**/*.h']
-  spec.frameworks          = ['UIKit', 'AVFoundation']
+  spec.frameworks          = ['UIKit', 'AVFoundation', 'AudioToolbox']
   spec.dependency 'JobsOCTimer'
+  spec.dependency 'JobsOCMediaSourceSheet'
   spec.dependency 'Masonry'
+  spec.dependency 'ZFPlayer/AVPlayer'
 end

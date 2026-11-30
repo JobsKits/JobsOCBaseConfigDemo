@@ -7,15 +7,19 @@
 
 #import "JobsOCCrashLogVC.h"
 
+static NSString *const JobsCrashSampleDeletionKey = @"jobs.crashLog.deletedSamples";
+
 @interface JobsOCCrashLogVC ()
 
 Prop_strong()UITextView *logTextView;
+Prop_strong()JobsOCEditableListView *recordList;
+Prop_strong(nullable)NSData *logSnapshot;
+Prop_copy(nullable)NSString *recordText;
+Prop_assign()BOOL sampleDetail;
 Prop_strong()UIButton *copyButton;
-Prop_strong()UIButton *clearButton;
 Prop_strong()UIButton *refreshButton;
 
 -(jobsByVoidBlock _Nonnull)reloadLog;
--(JobsRetStrByVoidBlock _Nonnull)headerText;
 -(JobsRetImageByStrBlock _Nonnull)buttonImageBySystemName;
 
 @end
@@ -45,6 +49,9 @@ Prop_strong()UIButton *refreshButton;
             })
             .byTextModelBlock(^(__kindof UITextModel * _Nullable data) {
                 NSString *title = data.attributedTitle.string;
+                if (self.recordText) {
+                    title = self.sampleDetail ? @"测试数据".jobsTr() : @"真实日志".jobsTr();
+                }
                 data.byText(isValue(title) ? title : @"崩溃日志".jobsTr())
                     .byTextCor(JobsLabelColor)
                     .byFont(UIFontWeightRegularSize(16));
@@ -68,14 +75,20 @@ Prop_strong()UIButton *refreshButton;
         [super viewDidLoad];
         self.view.byBgColor(JobsSystemBackgroundColor);
         self.byRightBarButtonItems(jobsMakeMutArr(^(__kindof NSMutableArray<UIBarButtonItem *> * _Nullable data) {
-            data.add(self.copyButton.barBtnItem())
-                .add(self.clearButton.barBtnItem())
-                .add(self.refreshButton.barBtnItem());
+            if (self.recordText) {
+                data.add(self.copyButton.barBtnItem());
+            } else {
+                data.add(self.refreshButton.barBtnItem());
+            }
         }));
         self.byGKNavItemRightSpace(JobsWidth(8));
         self.makeNavByAlpha(1);
-        self.logTextView.byAlpha(1);
-        self.reloadLog();
+        if (self.recordText) {
+            self.logTextView.byText(self.recordText);
+        } else {
+            [self installEditableLogList];
+            self.reloadLog();
+        }
     };
 }
 
@@ -85,38 +98,166 @@ Prop_strong()UIButton *refreshButton;
     return ^{
         @jobs_strongify(self)
         if (!self) return;
-        NSString *content = ((JobsOCCrashLogCenter *)JobsOCCrashLogCenter.jobsSharedManager()).readTailByKilobytes(512);
-        self.logTextView
-            .byText(self.headerText().add(content ?: @""))
-            .byScrollRangeToVisible(NSMakeRange(0, 0));
+        JobsOCCrashLogCenter *center = (JobsOCCrashLogCenter *)JobsOCCrashLogCenter.jobsSharedManager();
+        self.logSnapshot = [NSData dataWithContentsOfFile:center.fileInfo().path];
+        NSArray *records = [[self sampleRecords] arrayByAddingObjectsFromArray:[self crashRecordsFromData:self.logSnapshot]];
+        [self.recordList reloadItems:records];
     };
 }
 
--(JobsRetStrByVoidBlock _Nonnull)headerText{
-    @jobs_weakify(self)
-    return ^NSString *{
-        @jobs_strongify(self)
-        if (!self) return nil;
-        JobsOCCrashLogCenter *center = ((JobsOCCrashLogCenter *)JobsOCCrashLogCenter.jobsSharedManager());
-        JobsOCCrashLogFileInfo *info = center.fileInfo();
-        NSString *header = [NSString stringWithFormat:@"log: %@\nexists: %@\nsize: %lld bytes\n",
-                            info.path,
-                            info.exists ? @"YES" : @"NO",
-                            info.sizeBytes];
-        if (info.modificationDate) {
-            header = header.add([NSString stringWithFormat:@"mtime: %@\n",info.modificationDate]);
+- (void)installEditableLogList {
+    __weak typeof(self) weakSelf = self;
+    JobsOCEditableListModel *model = [[JobsOCEditableListModel alloc] init];
+    model.byLongPressEnabled(NO)
+        .bySwipeEnabled(YES)
+        .byHidesToolbarWhenEmpty(YES)
+        .bySectionTitle(^NSString *(JobsOCListItem *item) {
+            return [item.identifier hasPrefix:@"sample."] ? @"测试数据".jobsTr() : @"真实日志".jobsTr();
+        })
+        .byLocalize(^NSString *(NSString *text) {
+        return text.jobsTr();
+    }).bySelection(^(JobsOCListItem *item) {
+        [weakSelf openRecord:item];
+    }).byDeletion(^BOOL(NSArray<JobsOCListItem *> *items) {
+        return [weakSelf deleteRecords:items];
+    });
+    self.recordList = [[JobsOCEditableListView alloc] initWithModel:model presenter:self];
+    [self.view addSubview:self.recordList];
+    [self.recordList mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(self.gk_navigationBar.mas_bottom);
+        make.left.right.equalTo(self.view);
+        make.bottom.equalTo(self.view.mas_safeAreaLayoutGuideBottom);
+    }];
+}
+
+- (NSArray<JobsOCListItem *> *)sampleRecords {
+    NSArray<NSArray<NSString *> *> *samples = @[
+        @[@"NSRangeException", @"09:00:00", @"NSRangeException\nreason: Index 3 is outside the range 0..<3.\nstack: sampleArrayAccess()"],
+        @[@"NSInvalidArgumentException", @"09:01:00", @"NSInvalidArgumentException\nreason: The sample payload has an unsupported value.\nstack: sampleDecodePayload()"],
+        @[@"SIGABRT", @"09:02:00", @"SIGABRT\nreason: The sample raised a fatal assertion.\nstack: sampleTerminate()"],
+    ];
+    NSArray<NSString *> *deleted = [NSUserDefaults.standardUserDefaults stringArrayForKey:JobsCrashSampleDeletionKey];
+    NSMutableArray<JobsOCListItem *> *records = [NSMutableArray arrayWithCapacity:samples.count];
+    [samples enumerateObjectsUsingBlock:^(NSArray<NSString *> *sample, NSUInteger index, BOOL *stop) {
+        NSString *identifier = [NSString stringWithFormat:@"sample.%lu", (unsigned long)index + 1];
+        if (![deleted containsObject:identifier]) {
+            [records addObject:[[JobsOCListItem alloc] initWithIdentifier:identifier title:sample[0]
+                                                              subtitle:sample[1] payload:sample[2]]];
         }
-        header = header.add([NSString stringWithFormat:@"didCrashLastRun: %@\n",
-                             center.didCrashLastRun() ? @"YES" : @"NO"]);
-        JobsOCCrashLogMemorySnapshot *memory = center.latestMemorySnapshot();
-        if (memory) {
-            header = header.add([NSString stringWithFormat:@"memory: %.1f MB (peak %.1f MB, growth %+.1f MB)\nscreen: %@\n",
-                                 (double)memory.footprintBytes / 1024.0 / 1024.0,
-                                 (double)memory.peakFootprintBytes / 1024.0 / 1024.0,
-                                 (double)memory.growthBytes / 1024.0 / 1024.0,
-                                 memory.screen]);
-        };return header.add(@"\n");
-    };
+    }];
+    return records;
+}
+
+- (NSArray<JobsOCListItem *> *)crashRecordsFromData:(nullable NSData *)data {
+    NSMutableArray<JobsOCListItem *> *records = [NSMutableArray array];
+    const uint8_t *bytes = data.bytes;
+    NSUInteger start = 0;
+    NSUInteger exceptionStart = NSNotFound;
+    for (NSUInteger index = 0; index < data.length; index++) {
+        if (bytes[index] != '\n') {
+            continue;
+        }
+        // Byte-based snapshots keep non-record lines unchanged when deleting rows.
+        NSUInteger lineStart = start;
+        start = index + 1;
+        NSString *line = [[NSString alloc] initWithBytes:bytes + lineStart
+                                                 length:index - lineStart
+                                               encoding:NSUTF8StringEncoding];
+        if ([line hasPrefix:@"[PREVIOUS_SIGNAL] signal="]) {
+            JobsOCListItem *item = [self itemFromData:data range:NSMakeRange(lineStart, start - lineStart)];
+            if (item) {
+                [records addObject:item];
+            }
+        } else if ([line hasPrefix:@"========"] && [line containsString:@"Uncaught NSException"]) {
+            exceptionStart = lineStart;
+        } else if (exceptionStart != NSNotFound && [line hasPrefix:@"========"]) {
+            JobsOCListItem *item = [self itemFromData:data range:NSMakeRange(exceptionStart, start - exceptionStart)];
+            if (item) {
+                [records addObject:item];
+            }
+            exceptionStart = NSNotFound;
+        }
+    }
+    return records.reverseObjectEnumerator.allObjects;
+}
+
+- (JobsOCListItem *)itemFromData:(NSData *)data range:(NSRange)range {
+    NSData *raw = [data subdataWithRange:range];
+    NSString *record = [[NSString alloc] initWithData:raw encoding:NSUTF8StringEncoding];
+    if (!record) {
+        return nil;
+    }
+    NSString *title = @"NSException";
+    NSString *subtitle = nil;
+    if ([record hasPrefix:@"[PREVIOUS_SIGNAL]"]) {
+        title = [record componentsSeparatedByString:@" "][1];
+        NSRange importedAt = [record rangeOfString:@"importedAt="];
+        if (importedAt.location != NSNotFound) {
+            subtitle = [[record substringFromIndex:importedAt.location]
+                stringByTrimmingCharactersInSet:NSCharacterSet.newlineCharacterSet];
+        }
+    } else {
+        for (NSString *line in [record componentsSeparatedByString:@"\n"]) {
+            if ([line hasPrefix:@"name: "]) {
+                title = [line substringFromIndex:6];
+            } else if ([line hasPrefix:@"time: "]) {
+                subtitle = [line substringFromIndex:6];
+            }
+        }
+    }
+    NSString *identifier = [NSString stringWithFormat:@"%lu-%lu-%lu", (unsigned long)range.location,
+        (unsigned long)range.length, (unsigned long)raw.hash];
+    return [[JobsOCListItem alloc] initWithIdentifier:identifier title:title subtitle:subtitle
+                                             payload:[NSValue valueWithRange:range]];
+}
+
+- (void)openRecord:(JobsOCListItem *)item {
+    BOOL sample = [item.identifier hasPrefix:@"sample."];
+    NSString *record;
+    if (sample) {
+        record = item.payload;
+    } else {
+        NSRange range = [item.payload rangeValue];
+        if (!range.length || range.location >= self.logSnapshot.length ||
+            range.length > self.logSnapshot.length - range.location) {
+            self.reloadLog();
+            return;
+        }
+        record = [[NSString alloc] initWithData:[self.logSnapshot subdataWithRange:range]
+                                     encoding:NSUTF8StringEncoding];
+    }
+    JobsOCCrashLogVC *detail = [[JobsOCCrashLogVC alloc] init];
+    detail.recordText = record;
+    detail.sampleDetail = sample;
+    detail.hidesBottomBarWhenPushed = YES;
+    detail.byPushOrPresent(ComingStyle_PUSH);
+    [self.navigationController pushViewController:detail animated:YES];
+}
+
+- (BOOL)deleteRecords:(NSArray<JobsOCListItem *> *)items {
+    NSMutableArray<NSValue *> *ranges = [NSMutableArray arrayWithCapacity:items.count];
+    NSMutableSet<NSString *> *sampleIDs = [NSMutableSet set];
+    for (JobsOCListItem *item in items) {
+        if ([item.identifier hasPrefix:@"sample."]) {
+            [sampleIDs addObject:item.identifier];
+        } else {
+            [ranges addObject:item.payload];
+        }
+    }
+    JobsOCCrashLogCenter *center = (JobsOCCrashLogCenter *)JobsOCCrashLogCenter.jobsSharedManager();
+    BOOL success = !ranges.count || (self.logSnapshot && [center removeRecordsAtRanges:ranges fromSnapshot:self.logSnapshot]);
+    if (success && sampleIDs.count) {
+        NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
+        [sampleIDs addObjectsFromArray:[defaults stringArrayForKey:JobsCrashSampleDeletionKey] ?: @[]];
+        [defaults setObject:sampleIDs.allObjects forKey:JobsCrashSampleDeletionKey];
+    }
+    if (!success) {
+        toastBy(@"日志清理失败❌".jobsTr());
+    }
+    dispatch_async(dispatch_get_main_queue(), ^{
+        self.reloadLog();
+    });
+    return success;
 }
 
 -(JobsRetImageByStrBlock _Nonnull)buttonImageBySystemName{
@@ -133,6 +274,7 @@ Prop_strong()UIButton *refreshButton;
 -(UITextView *)logTextView{
     if (!_logTextView) {
         _logTextView = jobsMakeTextView(^(__kindof UITextView * _Nullable textView) {
+            textView.accessibilityIdentifier = @"jobs.crashLog.detail";
             textView
                 .byFont(UIFontSystemFontOfSize(14))
                 .byTextCor(JobsLabelColor)
@@ -178,32 +320,6 @@ Prop_strong()UIButton *refreshButton;
                 .byFrame(CGRectMake(0, 0, JobsWidth(32), JobsWidth(32)));
         });
     };return _copyButton;
-}
-
--(UIButton *)clearButton{
-    if (!_clearButton) {
-        @jobs_weakify(self)
-        UIImage *image = self.buttonImageBySystemName(@"trash.fill");
-        _clearButton = jobsMakeButton(^(__kindof UIButton * _Nullable button) {
-            button
-                .jobsResetBtnImage(image)
-                .jobsResetBtnTitle(image ? @"" : @"清空".jobsTr())
-                .jobsResetBtnTitleCor(JobsLabelColor)
-                .jobsResetBtnTitleFont(UIFontWeightRegularSize(12))
-                .jobsResetBtnBgCor(JobsClearColor)
-                .onClickBy(^(__unused UIButton *x) {
-                    @jobs_strongify(self)
-                    NSString *message = nil;
-                    BOOL success = (((JobsOCCrashLogCenter *)JobsOCCrashLogCenter.jobsSharedManager())).clearWithMessage(&message);
-                    self.logTextView
-                        .byText(message ?: @"")
-                        .byScrollRangeToVisible(NSMakeRange(0, 0));
-                    toastBy((success ? @"日志清理成功✅" : @"日志清理失败❌").jobsTr());
-                })
-                .byTintColor(JobsLabelColor)
-                .byFrame(CGRectMake(0, 0, JobsWidth(32), JobsWidth(32)));
-        });
-    };return _clearButton;
 }
 
 -(UIButton *)refreshButton{

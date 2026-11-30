@@ -49,6 +49,8 @@ NS_ASSUME_NONNULL_BEGIN
 -(JobsRetStrByVoidBlock _Nonnull)readAll;
 -(JobsRetStrByUIntegerBlock _Nonnull)readTailByKilobytes;
 -(JobsRetBOOLByNSStringBlock _Nonnull)clearWithMessage;
+/// Removes selected byte ranges only while the persisted log still starts with this snapshot.
+- (BOOL)removeRecordsAtRanges:(NSArray<NSValue *> *)ranges fromSnapshot:(NSData *)snapshot;
 
 // JOBS_PROPERTY_DSL_DECLARATION_AUTOGEN_BEGIN JobsOCCrashLogCenter
 -(JobsRetJobsOCCrashLogCenterByBOOLBlock _Nonnull)byHasStartedSession;

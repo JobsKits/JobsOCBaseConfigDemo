@@ -1,6 +1,8 @@
 # **iOS@OC**<font color=red>靶场项目</font>蓝皮书📘
 
-在「功能实验室」搜索「头像伸缩与历史轮播」，体验下拉逐渐放大、横向浏览、自动轮播及长按删除。组件由本地 `JobsOCAvatarHistory` Pod 提供。行为与验收见[头像伸缩与历史轮播](./项目相关报告.md/头像伸缩与历史轮播需求.md)及[资产盘点](./项目相关报告.md/App骨架功能盘点.md#avatar-history-demo-20261126)。
+在「功能实验室」搜索「联系人字母索引」。点按或拖动右侧居中的 A–Z / # 定位分组，点联系人头像或姓名显示提示。组件由本地 `JobsContactIndex` Pod 提供。 [资产盘点](./项目相关报告.md/App骨架功能盘点.md#contact-index-demo-20261128)
+
+在「功能实验室」搜索「下拉头像为轮播图」。点头像打开相册或照相。下拉展开后可横向浏览图片与视频，加载时转圈，右上角喇叭切换静音。含视频时手动翻页，纯图片可自动轮播。组件由本地 `JobsOCAvatarHistory` Pod 提供。 [交互要求](./项目相关报告.md/头像伸缩与历史轮播需求.md) · [资产盘点](./项目相关报告.md/App骨架功能盘点.md#avatar-history-demo-20261126)
 
 在「功能实验室」搜索「语音消息与倍速播放」，可播放预置语音、真实录音、点按轮换 1×／2×／3×／5×、拖动波形定位，并从列表左滑删除本次录音。组件由本地 `JobsOCVoicePlayback` Pod 提供。详见[语音 Demo](./项目相关报告.md/语音消息与倍速播放需求.md)。
 
@@ -16,7 +18,9 @@ App骨架资产（启动、导航、菜单、搜索、侧栏、分组、悬浮�
 
 设置中的“返回首页时收缩分组”默认开启并保存在UserDefaults；仅具体Demo返回首页时收缩，关闭后优先保留原展开与滚动位置，不被旧“回顶部并刷新”清空。设置／搜索／世界时钟返回不触发收缩，手动展开收缩仍可用。开屏实际呈现期间浮钟隐藏并停止接收触摸，真实结束且首页可交互后恢复，原全屏拖动范围不变。首页时间Timer按每首页实例唯一标识注册，避免开屏暂停或销毁干扰另一首页；验证阶段与待验矩阵见骨架盘点。
 
-首页展开“数据库”可直达两组演示。第一组“原生数据库”提供 Core Data 本地数据库示例，第二组“第三方数据库”依次提供 FMDB、Realm、WCDB 示例。Core Data 示例已接入原有 `JobsOCBaseConfigDemo.xcdatamodeld` 的 `User(name, age)` 与实际 [**SQLite**](https://www.sqlite.org/) 存储，使用 `CoreDataVC` 手动添加、编辑、删除和确认清空；进入页面不再自动插入 Alice／Bob。写入立即保存、失败回滚，重载可重试；保留原容器默认存储路径及历史数据，沿用全局语言／主题、本地数据库图标和完整空态。本页不请求业务API或网络图片，源码及分项验证见[Core Data专项资产](./项目相关报告.md/App骨架功能盘点.md#coredata-assets)，运行验收以该表所列范围为准。
+首页展开“数据库”可直达两组演示。第一组“原生数据库”提供 Core Data 本地数据库示例，第二组“第三方数据库”依次提供 FMDB、Realm、WCDB 和 [**ObjectBox**](https://objectbox.io/) 示例。Core Data 示例已接入原有 `JobsOCBaseConfigDemo.xcdatamodeld` 的 `User(name, age)` 与实际 [**SQLite**](https://www.sqlite.org/) 存储，使用 `CoreDataVC` 手动添加、编辑、删除和确认清空；进入页面不再自动插入 Alice／Bob。写入立即保存、失败回滚，重载可重试；保留原容器默认存储路径及历史数据，沿用全局语言／主题、本地数据库图标和完整空态。本页不请求业务API或网络图片，源码及分项验证见[Core Data专项资产](./项目相关报告.md/App骨架功能盘点.md#coredata-assets)，运行验收以该表所列范围为准。
+
+ObjectBox 示例可新增、查询、选中后编辑或删除姓名和年龄，重置只清除输入和选中状态。数据独立保存到应用沙盒的 `Library/Application Support/objectbox-demo`，由本地 `JobsObjectBox` Pod 的 Swift 桥调用 ObjectBox SDK。可编辑源码、模型及验证状态见 [ObjectBox 资产盘点](./项目相关报告.md/App骨架功能盘点.md#objectbox-demo-20261127)。
 
 本工程的[iPhone 真机与 iOS 模拟器自动巡检教程](./ScriptsByPods/自动化测试相关脚本/【MacOS】🧪iOS自动巡检.command/README.md)位于自己的 `ScriptsByPods/自动化测试相关脚本`；只操作本工程已安装的 App，报告保存在该脚本包内。开发辅助入口见[ScriptsByPods/自动化测试相关脚本 说明](./ScriptsByPods/自动化测试相关脚本/README.md)。
 
@@ -12966,7 +12970,7 @@ flowchart TD
 | 网络请求、接口加解密 | 是 / 各 Demo 分别核实 | `业务逻辑/Common/网络请求/`、AFNetworking / YTKNetwork / ZBNetworking 及 Jobs 包装；加解密能力不等于所有请求已启用 |
 | SSL Pinning / 证书绑定 | 有策略扩展，默认启用状态待核实 | `AFSecurityPolicyExtra` 或主工程对应扩展；证书资源、域名与环境应逐接口复核 |
 | 鉴权 / 密钥存储 | 有登录与 Keychain 能力；生产 OAuth / JWT 未统一声明 | JobsAppDoor、JobsKeychainHelper / JobsLocker；不公开 APIKey 文件内容 |
-| 本地持久化与数据库 | 是 | Core Data、Realm、FMDB / JQFMDB 与 WCDB 演示。第三方版本见依赖声明；迁移策略按各数据库示例，不宣称统一生产迁移链 |
+| 本地持久化与数据库 | 是 | Core Data、Realm、FMDB / JQFMDB、WCDB 与 ObjectBox 演示。第三方版本见依赖声明；迁移策略按各数据库示例，不宣称统一生产迁移链 |
 | 图片 / 视频缓存 | 是 | SDWebImage、YYImage、播放器与缓存封装；缓存时效按对应模块配置 |
 | 蓝牙 / 通知 / 定位 | 是 / 以各 Demo 为边界 | `Demo@JobsBluetooth`、通知 Demo、系统定位相关封装；能力可见不代表硬件和推送证书验证通过 |
 | 相机相册 / 录音录像 | 是 | HXPhotoPickerObjC、JPImageresizerView、JobsOCVideoRecorder / JobsOCAudioRecorder 对应 Demo |

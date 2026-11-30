@@ -6,8 +6,10 @@
 //
 
 #import "JobsOCAvatarHistoryView.h"
-#import <AVFoundation/AVFoundation.h>
+#import <AudioToolbox/AudioToolbox.h>
 #import <Masonry/Masonry.h>
+#import <ZFPlayer/ZFAVPlayerManager.h>
+#import <ZFPlayer/ZFPlayerController.h>
 
 #if __has_include(<JobsOCTimer/JobsOCTimer.h>)
 #import <JobsOCTimer/JobsOCTimer.h>
@@ -44,12 +46,22 @@ static const CGFloat JobsAvatarCollapseScroll = 72;
 @property (nonatomic, copy) NSArray<JobsOCAvatarHistoryItem *> *items;
 @property (nonatomic, strong, nullable) JobsOCAvatarHistoryItem *currentItem;
 @property (nonatomic) BOOL usesSeparateCurrent;
-@property (nonatomic, strong, nullable) AVPlayer *player;
-@property (nonatomic, strong, nullable) AVPlayerLayer *playerLayer;
+@property (nonatomic, strong, nullable) ZFPlayerController *player;
 @property (nonatomic, copy, nullable) NSURL *playingURL;
+@property (nonatomic, copy, nullable) NSURL *videoSourceURL;
+@property (nonatomic, strong, nullable) NSObject *preparationToken;
+@property (nonatomic, copy, nullable) dispatch_block_t cancelPreparation;
+@property (nonatomic) BOOL preparationFailed;
+@property (nonatomic) SystemSoundID expansionSound;
+@property (nonatomic, strong) UIImpactFeedbackGenerator *expansionFeedback;
 @property (nonatomic, strong) UIView *avatarSurface;
 @property (nonatomic, strong) UIImageView *imageView;
 @property (nonatomic, strong) UIButton *avatarButton;
+@property (nonatomic, strong) UIButton *videoSoundButton;
+@property (nonatomic, strong) UIStackView *downloadBox;
+@property (nonatomic, strong) UILabel *downloadLabel;
+@property (nonatomic, strong) UIProgressView *downloadProgress;
+@property (nonatomic, strong) UIActivityIndicatorView *bufferActivity;
 @property (nonatomic, strong) UIPageControl *pageControl;
 @property (nonatomic, strong) UILongPressGestureRecognizer *longPress;
 @property (nonatomic, strong) UISwipeGestureRecognizer *swipeLeft;
@@ -62,6 +74,7 @@ static const CGFloat JobsAvatarCollapseScroll = 72;
 @property (nonatomic, readwrite) NSInteger selectedPage;
 @property (nonatomic) BOOL updatingTableHeader;
 @property (nonatomic) BOOL touchingAvatar;
+@property (nonatomic, readwrite) BOOL containsVideo;
 @property (nonatomic) CGFloat laidOutWidth;
 
 @end
@@ -73,6 +86,7 @@ static const CGFloat JobsAvatarCollapseScroll = 72;
     if (self) {
         _placeholder = placeholder;
         _items = @[];
+        _automaticPagingEnabled = YES;
         [self buildContent];
         NSNotificationCenter *center = NSNotificationCenter.defaultCenter;
         [center addObserver:self selector:@selector(applicationActivityChanged:)
@@ -87,7 +101,13 @@ static const CGFloat JobsAvatarCollapseScroll = 72;
 
 - (void)dealloc {
     [_timer stop];
-    [_player pause];
+    [_player stop];
+    if (_cancelPreparation) {
+        _cancelPreparation();
+    }
+    if (_expansionSound) {
+        AudioServicesDisposeSystemSoundID(_expansionSound);
+    }
     [NSNotificationCenter.defaultCenter removeObserver:self];
 }
 
@@ -122,6 +142,24 @@ static const CGFloat JobsAvatarCollapseScroll = 72;
     [self.avatarButton mas_makeConstraints:^(MASConstraintMaker *make) {
         make.edges.equalTo(self.avatarSurface);
     }];
+    [self.avatarSurface addSubview:self.videoSoundButton];
+    [self.videoSoundButton mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(self.avatarSurface).offset(12);
+        make.trailing.equalTo(self.avatarSurface).offset(-12);
+        make.width.height.mas_equalTo(44);
+    }];
+    [self buildVideoProgress];
+    self.bufferActivity = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleLarge];
+    self.bufferActivity.color = UIColor.whiteColor;
+    self.bufferActivity.backgroundColor = [UIColor.blackColor colorWithAlphaComponent:0.7];
+    self.bufferActivity.layer.cornerRadius = 12;
+    self.bufferActivity.accessibilityIdentifier = @"jobs.avatarHistory.buffering";
+    self.bufferActivity.userInteractionEnabled = NO;
+    [self.avatarSurface addSubview:self.bufferActivity];
+    [self.bufferActivity mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.center.equalTo(self.avatarSurface);
+        make.width.height.mas_equalTo(48);
+    }];
 
     self.pageControl = UIPageControl.alloc.init;
     self.pageControl.accessibilityIdentifier = @"jobs.avatarHistory.pages";
@@ -147,6 +185,50 @@ static const CGFloat JobsAvatarCollapseScroll = 72;
     [self applyProgress:0 pull:0];
 }
 
+- (void)buildVideoProgress {
+    self.downloadLabel = UILabel.alloc.init;
+    self.downloadLabel.textAlignment = NSTextAlignmentCenter;
+    self.downloadLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleFootnote];
+    self.downloadLabel.textColor = UIColor.whiteColor;
+    self.downloadLabel.numberOfLines = 0;
+    self.downloadProgress = [UIProgressView.alloc initWithProgressViewStyle:UIProgressViewStyleDefault];
+    self.downloadProgress.progressTintColor = UIColor.whiteColor;
+    self.downloadBox = [UIStackView.alloc initWithArrangedSubviews:@[
+        self.downloadLabel, self.downloadProgress
+    ]];
+    self.downloadBox.axis = UILayoutConstraintAxisVertical;
+    self.downloadBox.spacing = 8;
+    self.downloadBox.layoutMarginsRelativeArrangement = YES;
+    self.downloadBox.directionalLayoutMargins = NSDirectionalEdgeInsetsMake(10, 12, 10, 12);
+    self.downloadBox.backgroundColor = [UIColor.blackColor colorWithAlphaComponent:0.85];
+    self.downloadBox.layer.cornerRadius = 12;
+    self.downloadBox.userInteractionEnabled = NO;
+    self.downloadBox.hidden = YES;
+    self.downloadLabel.accessibilityIdentifier = @"jobs.avatarHistory.downloadProgress";
+    [self.avatarSurface addSubview:self.downloadBox];
+    [self.downloadBox mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.centerX.equalTo(self.avatarSurface);
+        make.top.equalTo(self.avatarSurface.mas_centerY).offset(32);
+        make.width.mas_equalTo(156);
+    }];
+}
+
+- (UIButton *)videoSoundButton {
+    if (!_videoSoundButton) {
+        _videoSoundButton = [UIButton buttonWithType:UIButtonTypeSystem];
+        _videoSoundButton.accessibilityIdentifier = @"jobs.avatarHistory.videoSound";
+        [_videoSoundButton addTarget:self action:@selector(toggleVideoAudio) forControlEvents:UIControlEventTouchUpInside];
+    }
+    return _videoSoundButton;
+}
+
+- (UIImpactFeedbackGenerator *)expansionFeedback {
+    if (!_expansionFeedback) {
+        _expansionFeedback = [UIImpactFeedbackGenerator.alloc initWithStyle:UIImpactFeedbackStyleLight];
+    }
+    return _expansionFeedback;
+}
+
 - (void)attachToTableView:(UITableView *)tableView {
     NSParameterAssert(tableView.tableHeaderView == nil || tableView.tableHeaderView == self);
     NSParameterAssert(self.tableView == nil || self.tableView == tableView);
@@ -156,7 +238,6 @@ static const CGFloat JobsAvatarCollapseScroll = 72;
 
 - (void)layoutSubviews {
     [super layoutSubviews];
-    self.playerLayer.frame = self.imageView.bounds;
     CGFloat width = [self availableWidth];
     if (width == self.laidOutWidth || self.updatingTableHeader) {
         return;
@@ -179,6 +260,13 @@ static const CGFloat JobsAvatarCollapseScroll = 72;
         previous = self.items[self.selectedPage].identifier;
     }
     self.items = [items copy];
+    self.containsVideo = self.usesSeparateCurrent && self.currentItem.videoURL != nil;
+    if (!self.containsVideo) {
+        self.containsVideo = [items indexOfObjectPassingTest:^BOOL(
+            JobsOCAvatarHistoryItem *item, NSUInteger index, BOOL *stop) {
+            return item.videoURL != nil;
+        }] != NSNotFound;
+    }
     self.selectedPage = MIN(self.selectedPage, MAX(0, (NSInteger)items.count - 1));
     if (previous.length > 0) {
         NSUInteger index = [items indexOfObjectPassingTest:^BOOL(JobsOCAvatarHistoryItem *item, NSUInteger idx, BOOL *stop) {
@@ -219,8 +307,13 @@ static const CGFloat JobsAvatarCollapseScroll = 72;
         }
         [self applyProgress:1 pull:0];
     } else {
+        CGFloat maximumPull = [self expansionPull];
         CGFloat pull = MAX(0, -displacement);
-        CGFloat progress = self.items.count == 0 ? 0 : MIN(1, pull / [self expansionPull]);
+        // Cap the header geometry while UIKit owns the pan and release velocity.
+        CGFloat progress = self.items.count == 0 ? 0 : MIN(1, pull / maximumPull);
+        if (table.panGestureRecognizer.state == UIGestureRecognizerStateBegan && self.items.count > 0) {
+            [self.expansionFeedback prepare];
+        }
         [self applyProgress:progress pull:pull];
     }
     [self updateTimer];
@@ -228,11 +321,12 @@ static const CGFloat JobsAvatarCollapseScroll = 72;
 
 - (void)tableViewWillEndDraggingWithTargetOffset:(CGPoint *)targetContentOffset {
     UITableView *table = self.tableView;
-    if (!table || self.isExpanded || self.items.count == 0) {
+    if (!table || !targetContentOffset || self.isExpanded || self.items.count == 0 ||
+        self.isInteractionSuspended || table.panGestureRecognizer.state == UIGestureRecognizerStateCancelled) {
         return;
     }
     CGFloat pull = -(table.contentOffset.y + table.adjustedContentInset.top);
-    if (pull < [self expansionPull]) {
+    if (pull + 0.5 < [self expansionPull]) {
         return;
     }
     self.expanded = YES;
@@ -241,6 +335,10 @@ static const CGFloat JobsAvatarCollapseScroll = 72;
     [self applyProgress:1 pull:0];
     [self showSelectedImage:NO];
     targetContentOffset->y = -table.adjustedContentInset.top;
+    [self.expansionFeedback impactOccurred];
+    if (self.expansionSound) {
+        AudioServicesPlaySystemSound(self.expansionSound);
+    }
     [self updateTimer];
 }
 
@@ -303,15 +401,41 @@ static const CGFloat JobsAvatarCollapseScroll = 72;
 
 - (void)updateControls {
     BOOL canBrowse = self.isExpanded && self.items.count > 1;
-    self.pageControl.hidden = !canBrowse;
     self.pageControl.numberOfPages = (NSInteger)self.items.count;
     self.pageControl.currentPage = self.selectedPage;
+    self.pageControl.hidden = !canBrowse;
     self.swipeLeft.enabled = canBrowse;
     self.swipeRight.enabled = canBrowse;
     self.longPress.enabled = self.isExpanded && self.items.count > 0;
     self.avatarButton.accessibilityLabel = self.accessibilityLabel ?: @"Avatar";
     self.avatarButton.accessibilityValue = self.isExpanded && self.items.count > 0
         ? [NSString stringWithFormat:@"%ld / %lu", (long)self.selectedPage + 1, (unsigned long)self.items.count] : nil;
+    [self updateVideoSoundButton];
+}
+
+- (void)updateVideoSoundButton {
+    self.videoSoundButton.hidden = !self.isExpanded || self.player == nil;
+    if (self.videoSoundButton.hidden) {
+        return;
+    }
+    BOOL muted = self.player.currentPlayerManager.isMuted;
+    UIButtonConfiguration *configuration = UIButtonConfiguration.filledButtonConfiguration;
+    configuration.cornerStyle = UIButtonConfigurationCornerStyleCapsule;
+    configuration.baseBackgroundColor = UIColor.blackColor;
+    configuration.baseForegroundColor = UIColor.whiteColor;
+    configuration.image = [UIImage systemImageNamed:muted ? @"speaker.slash.fill" : @"speaker.wave.2.fill"];
+    self.videoSoundButton.configuration = configuration;
+    self.videoSoundButton.accessibilityLabel = muted
+        ? NSLocalizedString(@"Unmute avatar video", nil) : NSLocalizedString(@"Mute avatar video", nil);
+}
+
+- (void)toggleVideoAudio {
+    if (!self.isExpanded || !self.player || !self.isPlaybackActive || self.isInteractionSuspended) {
+        return;
+    }
+    id<ZFPlayerMediaPlayback> manager = self.player.currentPlayerManager;
+    manager.muted = !manager.isMuted;
+    [self updateVideoSoundButton];
 }
 
 - (JobsOCAvatarHistoryItem *)visibleItem {
@@ -324,11 +448,11 @@ static const CGFloat JobsAvatarCollapseScroll = 72;
 - (void)showSelectedImage:(BOOL)animated {
     JobsOCAvatarHistoryItem *item = [self visibleItem];
     UIImage *image = item.image ?: self.placeholder;
-    NSArray<UIImage *> *frames = image.images;
+    NSArray<UIImage *> *frames = self.isExpanded && item.videoURL ? nil : image.images;
     [self.imageView stopAnimating];
     self.imageView.animationImages = frames;
     self.imageView.animationDuration = image.duration;
-    UIImage *poster = frames.firstObject ?: image;
+    UIImage *poster = image.images.firstObject ?: image;
     if (animated && !UIAccessibilityIsReduceMotionEnabled()) {
         [UIView transitionWithView:self.imageView duration:0.22
                            options:UIViewAnimationOptionTransitionCrossDissolve | UIViewAnimationOptionAllowUserInteraction
@@ -338,54 +462,153 @@ static const CGFloat JobsAvatarCollapseScroll = 72;
     } else {
         self.imageView.image = poster;
     }
-    [self showVideoAtURL:self.isExpanded ? item.videoURL : nil];
+    NSURL *source = self.isExpanded ? item.videoURL : nil;
+    if (self.videoSourceURL != source && ![self.videoSourceURL isEqual:source]) {
+        [self stopPreparingVideo];
+        self.videoSourceURL = source;
+        self.preparationFailed = NO;
+        [self showVideoAtURL:self.prepareVideo ? nil : source];
+    }
     [self updateControls];
+}
+
+- (void)updateDownloadProgress:(double)fraction {
+    NSString *title = self.videoLoadingTitle ?: NSLocalizedString(@"Downloading", nil);
+    BOOL hasFraction = fraction >= 0;
+    self.downloadBox.hidden = NO;
+    self.downloadProgress.hidden = !hasFraction;
+    [self updateBufferActivity];
+    if (hasFraction) {
+        self.downloadProgress.progress = MIN(fraction, 1);
+        self.downloadLabel.text = [NSString stringWithFormat:@"%@ %ld%%", title,
+            (long)lround(self.downloadProgress.progress * 100)];
+    } else {
+        self.downloadLabel.text = title;
+    }
+}
+
+- (void)stopPreparingVideo {
+    self.preparationToken = nil;
+    dispatch_block_t cancel = self.cancelPreparation;
+    self.cancelPreparation = nil;
+    if (cancel) {
+        cancel();
+    }
+    self.downloadBox.hidden = YES;
+    [self updateBufferActivity];
+}
+
+- (void)prepareVisibleVideo {
+    if (!self.prepareVideo || !self.videoSourceURL || self.player ||
+        self.preparationToken || self.preparationFailed) {
+        return;
+    }
+    NSObject *token = NSObject.new;
+    self.preparationToken = token;
+    [self updateDownloadProgress:-1];
+    __weak typeof(self) weakSelf = self;
+    self.cancelPreparation = self.prepareVideo(self.videoSourceURL, ^(double fraction) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            typeof(self) owner = weakSelf;
+            if (owner.preparationToken == token) {
+                [owner updateDownloadProgress:fraction];
+            }
+        });
+    }, ^(NSURL *localURL) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            typeof(self) owner = weakSelf;
+            if (owner.preparationToken != token) {
+                return;
+            }
+            owner.cancelPreparation = nil;
+            [owner stopPreparingVideo];
+            owner.preparationFailed = !localURL.isFileURL;
+            [owner showVideoAtURL:localURL];
+            [owner updateVideoSoundButton];
+            [owner updateMedia];
+        });
+    });
 }
 
 - (void)showVideoAtURL:(NSURL *)url {
     if (url && [url isEqual:self.playingURL]) {
         return;
     }
-    if (self.player.currentItem) {
-        [NSNotificationCenter.defaultCenter removeObserver:self name:AVPlayerItemDidPlayToEndTimeNotification
-                                                   object:self.player.currentItem];
-    }
-    [self.player pause];
-    [self.playerLayer removeFromSuperlayer];
+    ZFPlayerController *previous = self.player;
     self.player = nil;
-    self.playerLayer = nil;
+    [previous stop];
+    [self.bufferActivity stopAnimating];
     self.playingURL = nil;
     if (!url.isFileURL) {
         return;
     }
     self.playingURL = url;
-    self.player = [AVPlayer playerWithURL:url];
-    self.player.muted = YES;
-    self.playerLayer = [AVPlayerLayer playerLayerWithPlayer:self.player];
-    self.playerLayer.videoGravity = AVLayerVideoGravityResizeAspectFill;
-    self.playerLayer.frame = self.imageView.bounds;
-    [self.imageView.layer addSublayer:self.playerLayer];
-    [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(videoFinished:)
-                                               name:AVPlayerItemDidPlayToEndTimeNotification object:self.player.currentItem];
+    ZFAVPlayerManager *manager = [[ZFAVPlayerManager alloc] init];
+    manager.shouldAutoPlay = NO;
+    manager.muted = YES;
+    manager.scalingMode = ZFPlayerScalingModeAspectFill;
+    ZFPlayerController *player = [[ZFPlayerController alloc] initWithPlayerManager:manager containerView:self.imageView];
+    self.player = player;
+    player.customAudioSession = YES;
+    player.pauseWhenAppResignActive = NO;
+    player.disableGestureTypes = ZFPlayerDisableGestureTypesAll;
+    __weak typeof(self) weakSelf = self;
+    player.playerLoadStateChanged = ^(id<ZFPlayerMediaPlayback> asset, __unused ZFPlayerLoadState state) {
+        JobsOCAvatarHistoryView *owner = weakSelf;
+        if (owner.player.currentPlayerManager == asset) {
+            [owner updateBufferActivity];
+        }
+    };
+    player.playerPlayFailed = ^(id<ZFPlayerMediaPlayback> asset, __unused id error) {
+        JobsOCAvatarHistoryView *owner = weakSelf;
+        if (owner.player.currentPlayerManager == asset) {
+            [owner.bufferActivity stopAnimating];
+        }
+    };
+    player.playerDidToEnd = ^(id<ZFPlayerMediaPlayback> asset) {
+        JobsOCAvatarHistoryView *owner = weakSelf;
+        if (owner.player.currentPlayerManager == asset && owner.isExpanded && [owner canDisplayMedia]) {
+            [asset replay];
+        }
+    };
+    player.assetURL = url;
 }
 
-- (void)videoFinished:(NSNotification *)notification {
-    if (notification.object == self.player.currentItem) {
-        [self.player seekToTime:kCMTimeZero];
-        [self updateMedia];
+- (BOOL)canDisplayMedia {
+    return self.isPlaybackActive && !self.isInteractionSuspended && self.window != nil &&
+        UIApplication.sharedApplication.applicationState == UIApplicationStateActive && !UIAccessibilityIsReduceMotionEnabled();
+}
+
+- (void)updateBufferActivity {
+    id<ZFPlayerMediaPlayback> manager = self.player.currentPlayerManager;
+    if ([self canDisplayMedia] && self.isExpanded && (self.preparationToken ||
+        (manager.loadState & (ZFPlayerLoadStatePrepare | ZFPlayerLoadStateStalled)) != 0)) {
+        [self.bufferActivity startAnimating];
+    } else {
+        [self.bufferActivity stopAnimating];
     }
 }
 
 - (void)updateMedia {
-    BOOL visible = self.isExpanded && self.isPlaybackActive && !self.isInteractionSuspended && self.window != nil &&
-        UIApplication.sharedApplication.applicationState == UIApplicationStateActive && !UIAccessibilityIsReduceMotionEnabled();
+    BOOL visible = [self canDisplayMedia];
+    if (visible && self.isExpanded) {
+        [self prepareVisibleVideo];
+        [self.player.currentPlayerManager play];
+    } else {
+        [self stopPreparingVideo];
+        id<ZFPlayerMediaPlayback> manager = self.player.currentPlayerManager;
+        [manager pause];
+        if (manager && !manager.isMuted) {
+            manager.muted = YES;
+            [self updateVideoSoundButton];
+        }
+    }
+    [self updateBufferActivity];
     if (visible) {
-        [self.player play];
         if (self.imageView.animationImages.count > 1 && !self.imageView.isAnimating) {
             [self.imageView startAnimating];
         }
     } else {
-        [self.player pause];
         [self.imageView stopAnimating];
     }
 }
@@ -444,19 +667,67 @@ static const CGFloat JobsAvatarCollapseScroll = 72;
     [self updateTimer];
 }
 
+- (void)setAutomaticPagingEnabled:(BOOL)automaticPagingEnabled {
+    _automaticPagingEnabled = automaticPagingEnabled;
+    [self updateTimer];
+}
+
+- (void)setExpansionSoundURL:(NSURL *)expansionSoundURL {
+    if ([_expansionSoundURL isEqual:expansionSoundURL]) {
+        return;
+    }
+    _expansionSoundURL = [expansionSoundURL copy];
+    if (_expansionSound) {
+        AudioServicesDisposeSystemSoundID(_expansionSound);
+        _expansionSound = 0;
+    }
+    if (expansionSoundURL.isFileURL) {
+        SystemSoundID sound = 0;
+        if (AudioServicesCreateSystemSoundID((__bridge CFURLRef)expansionSoundURL, &sound) == kAudioServicesNoError) {
+            _expansionSound = sound;
+        }
+    }
+}
+
 - (void)applicationActivityChanged:(NSNotification *)notification {
     if ([notification.name isEqualToString:UIApplicationWillResignActiveNotification]) {
         [self stopTimer];
-        [self.player pause];
+        [self stopPreparingVideo];
+        [self.player.currentPlayerManager pause];
+        self.player.currentPlayerManager.muted = YES;
+        [self updateVideoSoundButton];
+        [self.bufferActivity stopAnimating];
         [self.imageView stopAnimating];
         return;
     }
     [self updateTimer];
 }
 
+- (void)showMediaSourceSheetFrom:(UIViewController *)presenter
+                   libraryTitle:(NSString *)libraryTitle
+                    cameraTitle:(NSString *)cameraTitle
+                    cancelTitle:(NSString *)cancelTitle
+                      selection:(void (^)(JobsOCMediaSource source))selection {
+    __weak typeof(self) weakSelf = self;
+    BOOL presented = [JobsOCMediaSourceSheetViewController presentFrom:presenter
+                                                         libraryTitle:libraryTitle
+                                                          cameraTitle:cameraTitle
+                                                          cancelTitle:cancelTitle
+                                                            selection:^(JobsOCMediaSource source) {
+        if (source == JobsOCMediaSourceCancel) {
+            weakSelf.interactionSuspended = NO;
+        }
+        selection(source);
+    }];
+    if (presented) {
+        self.interactionSuspended = YES;
+    }
+}
+
 - (BOOL)canPlay {
     UITableView *table = self.tableView;
-    return self.isExpanded && self.items.count > 1 && self.isPlaybackActive &&
+    return self.isAutomaticPagingEnabled && !self.containsVideo &&
+        self.isExpanded && self.items.count > 1 && self.isPlaybackActive &&
         !self.isInteractionSuspended && !self.touchingAvatar && self.window != nil && table != nil &&
         UIApplication.sharedApplication.applicationState == UIApplicationStateActive &&
         !UIAccessibilityIsReduceMotionEnabled() && !table.isDragging && !table.isDecelerating &&

@@ -1329,11 +1329,41 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
                 .jobsResetBtnBgCor(JobsClearColor)
                 .onClickBy(^(UIButton *sender) {
                     @jobs_strongify(self)
-                    self.clearHistory();
+                    [self confirmClearHistory];
                 });
         });
     }
     return _clearHistoryButton;
+}
+
+- (void)confirmClearHistory {
+    UIResponder *responder = self;
+    while (responder && ![responder isKindOfClass:UIViewController.class]) {
+        responder = responder.nextResponder;
+    }
+    UIViewController *presenter = (UIViewController *)responder;
+    if (!presenter || presenter.presentedViewController) {
+        return;
+    }
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"搜索历史".jobsTr()
+                                                                   message:nil
+                                                            preferredStyle:UIAlertControllerStyleAlert];
+    __weak typeof(self) weakSelf = self;
+    UIAlertAction *clear = [UIAlertAction actionWithTitle:(self.config.clearHistoryButtonTitle ?: @"清空").jobsTr()
+                                                   style:UIAlertActionStyleDestructive
+                                                 handler:^(__unused UIAlertAction *action) {
+        JobsOCSearcherView *owner = weakSelf;
+        if (owner) {
+            owner.clearHistory();
+        }
+    }];
+    UIAlertAction *cancel = [UIAlertAction actionWithTitle:@"取消".jobsTr()
+                                                    style:UIAlertActionStyleDefault
+                                                  handler:nil];
+    [alert addAction:clear];
+    [alert addAction:cancel];
+    alert.preferredAction = cancel;
+    [presenter presentViewController:alert animated:YES completion:nil];
 }
 
 -(UIView *)searchIconContainerView{

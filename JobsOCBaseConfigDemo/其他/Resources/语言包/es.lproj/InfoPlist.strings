@@ -2,7 +2,7 @@
 "CFBundleDisplayName" = "OCDemo";
 "NSPhotoLibraryUsageDescription" = "El acceso a la fototeca permite guardar los vídeos grabados.";
 "NSBluetoothAlwaysUsageDescription" = "Permite buscar dispositivos BLE cercanos, conectarse e intercambiar datos con ellos.";
-"NSCameraUsageDescription" = "La cámara permite detectar superficies reales, colocar modelos de RA y grabar vídeos.";
+"NSCameraUsageDescription" = "La cámara permite detectar superficies reales, colocar modelos de RA y grabar vídeos. La cámara también se usa para tomar fotos de perfil.";
 "NSBluetoothPeripheralUsageDescription" = "Permite acceder a dispositivos BLE cercanos en versiones antiguas del sistema.";
 "NSPhotoLibraryAddUsageDescription" = "Permite añadir capturas de pantalla, imágenes o vídeos a la fototeca.";
 "NSMicrophoneUsageDescription" = "El micrófono permite grabar y gestionar archivos de audio locales.";

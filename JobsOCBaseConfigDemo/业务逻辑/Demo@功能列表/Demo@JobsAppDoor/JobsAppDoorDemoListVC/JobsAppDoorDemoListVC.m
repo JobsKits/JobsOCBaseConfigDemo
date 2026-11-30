@@ -8,6 +8,118 @@
 #import "JobsAppDoorDemoListVC.h"
 #import "../../../Commons/App工具类/JobsOCDemoGroupedListLayout.h"
 
+#import "../../Demo@双端功能对齐/JobsSwiftParityDemoBaseVC/JobsSwiftParityDemoBaseVC.h"
+
+@interface JobsAuthCardDemoVC : JobsSwiftParityDemoBaseVC <UIGestureRecognizerDelegate>
+@property (nonatomic, strong) JobsAuthCardView *authCard;
+@property (nonatomic, strong) UIScrollView *formScroll;
+@end
+
+@implementation JobsAuthCardDemoVC
+
+- (JobsRetStrByVoidBlock)demoNavigationTitle {
+    return ^NSString *{
+        return @"认证卡片".jobsTr();
+    };
+}
+
+- (jobsByVoidBlock)configureDemo {
+    __weak typeof(self) weakSelf = self;
+    return ^{
+        [weakSelf installAuthenticationCard];
+    };
+}
+
+- (void)installAuthenticationCard {
+    self.parityScrollView.byRemove();
+    self.formScroll = UIScrollView.alloc.init;
+    self.formScroll.scrollEnabled = NO;
+    [self.view addSubview:self.formScroll];
+    [self.formScroll mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(self.gk_navigationBar.mas_bottom);
+        make.left.right.equalTo(self.view);
+        make.bottom.equalTo(self.view.mas_safeAreaLayoutGuideBottom);
+    }];
+    self.authCard = JobsAuthCardView.alloc.init;
+    self.authCard.minimumRegistrationPasswordLength = 4;
+    NSString *key = @"JobsAuthCardDemo.successfulUsername";
+    self.authCard.suggestedUsername = [NSUserDefaults.standardUserDefaults stringForKey:key];
+    __weak typeof(self) weakSelf = self;
+    self.authCard.onSubmit = ^(JobsAuthCardMode mode, NSString *username, __unused NSString *password, __unused BOOL remember) {
+        if (mode == JobsAuthCardModeLogin) {
+            [NSUserDefaults.standardUserDefaults setObject:username forKey:key];
+            weakSelf.authCard.suggestedUsername = username;
+        }
+        [weakSelf.authCard showFeedback:@"本地校验通过".jobsTr() isError:NO];
+    };
+    [self.formScroll addSubview:self.authCard];
+    [self.authCard mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.centerX.equalTo(self.formScroll);
+        make.width.equalTo(self.formScroll).offset(-32).priority(999);
+        make.width.lessThanOrEqualTo(@420);
+        make.top.equalTo(self.formScroll).offset(16);
+        make.bottom.equalTo(self.formScroll).offset(-16);
+    }];
+    UITapGestureRecognizer *dismiss = [UITapGestureRecognizer.alloc initWithTarget:self action:@selector(dismissFormKeyboard)];
+    dismiss.delegate = self;
+    dismiss.cancelsTouchesInView = NO;
+    [self.formScroll addGestureRecognizer:dismiss];
+    [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(formKeyboardChanged:)
+                                               name:UIKeyboardWillChangeFrameNotification object:nil];
+    [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(formFieldFocused:)
+                                               name:UITextFieldTextDidBeginEditingNotification object:nil];
+}
+
+- (void)dismissFormKeyboard {
+    [self.view endEditing:YES];
+}
+
+- (BOOL)gestureRecognizer:(UIGestureRecognizer *)gesture shouldReceiveTouch:(UITouch *)touch {
+    return ![touch.view isDescendantOfView:self.authCard];
+}
+
+- (void)formKeyboardChanged:(NSNotification *)notification {
+    if (!self.view.window) {
+        return;
+    }
+    CGRect frame = [notification.userInfo[UIKeyboardFrameEndUserInfoKey] CGRectValue];
+    CGRect keyboard = [self.formScroll convertRect:frame fromView:nil];
+    CGFloat overlap = CGRectGetHeight(CGRectIntersection(self.formScroll.bounds, keyboard));
+    UIEdgeInsets insets = self.formScroll.contentInset;
+    insets.bottom = overlap;
+    NSTimeInterval duration = [notification.userInfo[UIKeyboardAnimationDurationUserInfoKey] doubleValue];
+    [UIView animateWithDuration:duration animations:^{
+        self.formScroll.contentInset = insets;
+        if (overlap > 0) {
+            [self showFocusedField:self.authCard.focusedField];
+        } else {
+            self.formScroll.contentOffset = CGPointZero;
+        }
+    }];
+}
+
+- (void)formFieldFocused:(NSNotification *)notification {
+    UITextField *field = notification.object;
+    if (self.formScroll.contentInset.bottom > 0 && [field isDescendantOfView:self.authCard]) {
+        [self showFocusedField:field];
+    }
+}
+
+- (void)showFocusedField:(UITextField *)field {
+    if (!field) {
+        return;
+    }
+    CGRect frame = [field convertRect:field.bounds toView:self.formScroll];
+    [self.formScroll scrollRectToVisible:CGRectInset(frame, 0, -12) animated:NO];
+}
+
+- (void)dealloc {
+    [NSNotificationCenter.defaultCenter removeObserver:self];
+}
+
+@end
+
+
 @interface JobsAppDoorDemoListVC ()
 
 Prop_strong()UITableView *demoTableView;
@@ -164,6 +276,10 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
         JobsAppDoorConfig *style2Config = JobsAppDoorConfig.fullConfig();
         style2Config.registerConfig.byGraphicCaptchaConfig(JobsAppDoorGraphicCaptchaConfig.allCharactersConfig());
         _demoArr = @[
+            [self demoViewModelWithTitle:@"认证卡片"
+                                subTitle:@"登录、注册、找回密码"
+                                     cls:JobsAuthCardDemoVC.class
+                           requestParams:nil],
             [self demoViewModelWithTitle:@"JobsAppDoor-1"
                                 subTitle:@"登录注册的第一种表现形式"
                                      cls:JobsAppDoorVC.class

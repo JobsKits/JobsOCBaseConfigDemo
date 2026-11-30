@@ -86,7 +86,7 @@ JobsKey(JobsTableViewEmptyDataReloadingKey)
                 self.addSubview(view)
                     .addSubview(UIButton.initByButtonModel(model ? : jobsMakeButtonModel(^(__kindof UIButtonModel * _Nullable data) {
                         data.byTitle(@"No Datas".jobsTr())
-                            .byTitleCor(JobsWhiteColor)
+                            .byTitleCor(JobsLabelColor)
                             .byTitleFont(bayonRegular(JobsWidth(30)))
                             .byNormalImage(@"暂无数据".img)
                             .byBaseBackgroundColor(JobsClearColor.colorWithAlphaComponentBy(0));

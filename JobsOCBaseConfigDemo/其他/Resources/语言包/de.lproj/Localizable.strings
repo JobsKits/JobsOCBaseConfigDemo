@@ -1825,3 +1825,28 @@
 "使用示例头像" = "Beispielbild verwenden";
 "删除头像" = "Profilbild löschen";
 "更换头像" = "Profilbild ändern";
+
+"姓名不能为空" = "Der Name darf nicht leer sein.";
+"年龄不合法" = "Ungültiges Alter.";
+"删除失败" = "Löschen fehlgeschlagen.";
+
+"联系人字母索引" = "Alphabetischer Kontaktindex";
+"按姓名分组，滑动右侧字母快速定位" = "Kontakte nach Namen gruppieren und rechts zum Buchstaben wischen";
+
+"下拉头像为轮播图" = "Zum Anzeigen der Avatare nach unten ziehen";
+"相册" = "Fotomediathek";
+"照相" = "Foto aufnehmen";
+"设备无法使用摄像头" = "Die Kamera ist auf diesem Gerät nicht verfügbar.";
+"请在设置中允许访问相机" = "Erlaube den Kamerazugriff in den Einstellungen.";
+"读取媒体失败" = "Die Mediendatei konnte nicht gelesen werden.";
+
+"一般站内信消息" = "Normale Posteingangsnachrichten";
+"进阶系统消息页面" = "Erweiterte Systemnachrichten";
+"取消置顶" = "Lösen";
+"详情" = "Details";
+"分享" = "Teilen";
+"复制内容" = "Inhalt kopieren";
+"复制全部" = "Alles kopieren";
+
+"测试数据" = "Testdaten";
+"真实日志" = "Tatsächliche Protokolle";

@@ -2,7 +2,7 @@
 "CFBundleDisplayName" = "OCDemo";
 "NSPhotoLibraryUsageDescription" = "Access your photo library to save recorded videos.";
 "NSBluetoothAlwaysUsageDescription" = "Scan, connect to, and exchange data with nearby Bluetooth LE devices.";
-"NSCameraUsageDescription" = "Access the camera to detect real surfaces, place AR models, and record video.";
+"NSCameraUsageDescription" = "Access the camera to detect real surfaces, place AR models, and record video. The camera is also used to take profile photos.";
 "NSBluetoothPeripheralUsageDescription" = "Access nearby Bluetooth LE devices on older iOS versions.";
 "NSPhotoLibraryAddUsageDescription" = "Save screenshots, images, or videos to your photo library.";
 "NSMicrophoneUsageDescription" = "Access the microphone to record and manage local audio.";

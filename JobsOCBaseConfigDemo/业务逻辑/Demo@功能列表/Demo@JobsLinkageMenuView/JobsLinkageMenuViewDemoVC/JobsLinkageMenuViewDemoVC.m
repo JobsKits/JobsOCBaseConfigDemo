@@ -7,6 +7,14 @@
 
 #import "JobsLinkageMenuViewDemoVC.h"
 
+static UIColor *JobsLinkageAccentColor(void) {
+    return JobsThemeCenter.shared.isDarkMode ? HEXCOLOR(0xFFC58E) : HEXCOLOR(0x853C00);
+}
+
+static UIColor *JobsLinkageSelectionColor(void) {
+    return JobsThemeCenter.shared.isDarkMode ? HEXCOLOR(0x482D1B) : HEXCOLOR(0xFFF1DF);
+}
+
 @interface JobsLinkageMenuDemoContentView : UIView
 
 -(instancetype)initWithSectionTitle:(NSString *)sectionTitle
@@ -18,49 +26,35 @@
 
     NSString *_sectionTitle;
     NSString *_menuTitle;
-    NSMutableArray<UIView *> *_cards;
-    NSMutableArray<UILabel *> *_iconLabels;
-    NSMutableArray<UILabel *> *_titleLabels;
-    NSMutableArray<UILabel *> *_subtitleLabels;
 }
 
 -(instancetype)initWithSectionTitle:(NSString *)sectionTitle
                           menuTitle:(NSString *)menuTitle{
-    if (self = [super initWithFrame:CGRectZero]) {
+    if ((self = [super initWithFrame:CGRectZero])) {
         _sectionTitle = sectionTitle;
         _menuTitle = menuTitle;
-        _cards = NSMutableArray.array;
-        _iconLabels = NSMutableArray.array;
-        _titleLabels = NSMutableArray.array;
-        _subtitleLabels = NSMutableArray.array;
         self.byBgColor(JobsSecondarySystemBackgroundColor);
-        for (NSInteger i = 0; i < 5; i++) {
-            UIView *card = self.cardAtIndex(i);
-            [_cards addObject:card];
-            card.addOn(self);
+        UIScrollView *scrollView = jobsMakeScrollView(^(__kindof UIScrollView *scroll) {
+            scroll.byContentInsetAdjustmentBehavior(UIScrollViewContentInsetAdjustmentNever)
+                .addOn(self);
+        });
+        [scrollView mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.edges.equalTo(self);
+        }];
+        UIStackView *stack = jobsMakeStackView(^(UIStackView *cards) {
+            cards.byAxis(UILayoutConstraintAxisVertical)
+                .bySpacing(10)
+                .addOn(scrollView);
+        });
+        [stack mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.edges.equalTo(scrollView).insets(UIEdgeInsetsMake(12, 12, 12, 12));
+            make.width.equalTo(scrollView.mas_width).offset(-24);
+        }];
+        for (NSInteger index = 0; index < 5; index++) {
+            stack.byAddArrangedSubview(self.cardAtIndex(index));
         }
-    };return self;
-}
-
--(void)layoutSubviews{
-    jobsByVoidBlock action = ((jobsByVoidBlock (*)(__typeof__(self), SEL))JobsBlockInstanceMethodIMP(JobsLinkageMenuDemoContentView.class, @selector(jobsLayoutSubviews)))(self, @selector(jobsLayoutSubviews));
-    if (action) action();
-}
-
--(jobsByVoidBlock _Nonnull)jobsLayoutSubviews{
-    @jobs_weakify(self)
-    return ^{
-        @jobs_strongify(self)
-        if (!self) return;
-        [super layoutSubviews];
-        CGFloat cardX = JobsWidth(16);
-        CGFloat cardW = MAX(0, CGRectGetWidth(self.bounds) - cardX * 2);
-        CGFloat y = JobsWidth(16);
-        for (UIView *card in self->_cards) {
-            card.byFrame(CGRectMake(cardX, y, cardW, JobsWidth(96)));
-            y += JobsWidth(112);
-        }
-    };
+    }
+    return self;
 }
 
 -(JobsRetViewByNSIntegerBlock _Nonnull)cardAtIndex{
@@ -68,62 +62,58 @@
     return ^UIView *(NSInteger index){
         @jobs_strongify(self)
         if (!self) return nil;
-        UIView *card = jobsMakeView(^(__kindof UIView * _Nullable view) {
-            view.byBgColor(JobsTertiarySystemBackgroundColor);
+        BOOL dark = JobsThemeCenter.shared.isDarkMode;
+        UIView *card = jobsMakeView(^(__kindof UIView *view) {
+            view.byBgColor(dark ? HEXCOLOR(0x302639) : HEXCOLOR(0xF4ECFA))
+                .byLayer(^(__kindof CALayer *layer) {
+                    layer.byCornerRadius(16);
+                });
         });
-        card.byLayer(^(__kindof CALayer * _Nullable layer) {
-            layer
-                .byCornerRadius(JobsWidth(12))
-                .byShadowColor(UIColor.blackColor.CGColor)
-                .byShadowOpacity(0.15)
-                .byShadowOffset(CGSizeMake(0, 3))
-                .byShadowRadius(6);
-        });
-        UILabel *iconLabel = jobsMakeLabel(^(__kindof UILabel * _Nullable label) {
-            label
-                .byText(@"✉")
-                .byTextCor(UIColor.whiteColor)
-                .byFont(UIFontBoldSystemFontOfSize(34))
+        UILabel *iconLabel = jobsMakeLabel(^(__kindof UILabel *label) {
+            label.byText(@"✉")
+                .byTextCor(JobsLinkageAccentColor())
+                .byFont(UIFontBoldSystemFontOfSize(20))
                 .byTextAlignment(NSTextAlignmentCenter)
-                .byBgColor(UIColor.systemOrangeColor)
-                .byLayer(^(__kindof CALayer * _Nullable layer) {
-                    layer
-                        .byCornerRadius(JobsWidth(8))
+                .byBgColor(JobsLinkageSelectionColor())
+                .byLayer(^(__kindof CALayer *layer) {
+                    layer.byCornerRadius(9)
                         .byMasksToBounds(YES);
                 })
                 .addOn(card);
         });
-        [self->_iconLabels addObject:iconLabel];
-        UILabel *titleLabel = jobsMakeLabel(^(__kindof UILabel * _Nullable label) {
-            label
-                .byText([NSString stringWithFormat:@"%@ - %@ 活动 %ld", self->_sectionTitle, self->_menuTitle, (long)index + 1])
-                .byTextCor(UIColor.labelColor)
-                .byFont(UIFontBoldSystemFontOfSize(18))
-                .byNumberOfLines(2)
+        UILabel *titleLabel = jobsMakeLabel(^(__kindof UILabel *label) {
+            label.byText([NSString stringWithFormat:@"%@ - %@ %@ %ld", self->_sectionTitle, self->_menuTitle,
+                          @"活动".jobsTr(), (long)index + 1])
+                .byTextCor(JobsLabelColor)
+                .byFont([UIFont preferredFontForTextStyle:UIFontTextStyleHeadline])
+                .byAdjustsFontForContentSizeCategory(YES)
+                .byNumberOfLines(0)
+                .byLineBreakMode(NSLineBreakByWordWrapping);
+        });
+        UILabel *subtitleLabel = jobsMakeLabel(^(__kindof UILabel *label) {
+            label.byText(@"神秘彩金等你来拿".jobsTr())
+                .byTextCor(dark ? HEXCOLOR(0xD0C4D8) : HEXCOLOR(0x594B65))
+                .byFont([UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline])
+                .byAdjustsFontForContentSizeCategory(YES)
+                .byNumberOfLines(0)
+                .byLineBreakMode(NSLineBreakByWordWrapping);
+        });
+        UIStackView *labels = jobsMakeStackView(^(UIStackView *stack) {
+            stack.byAxis(UILayoutConstraintAxisVertical)
+                .bySpacing(5)
+                .byAddArrangedSubview(titleLabel)
+                .byAddArrangedSubview(subtitleLabel)
                 .addOn(card);
         });
-        [self->_titleLabels addObject:titleLabel];
-        UILabel *subtitleLabel = jobsMakeLabel(^(__kindof UILabel * _Nullable label) {
-            label
-                .byText(@"神秘彩金等你来拿".jobsTr())
-                .byTextCor(JobsSecondaryLabelColor)
-                .byFont(UIFontSystemFontOfSize(15))
-                .addOn(card);
-        });
-        [self->_subtitleLabels addObject:subtitleLabel];
         [iconLabel mas_makeConstraints:^(MASConstraintMaker *make) {
-            make.left.equalTo(card).offset(JobsWidth(16));
+            make.leading.equalTo(card).offset(12);
             make.centerY.equalTo(card);
-            make.size.mas_equalTo(CGSizeMake(JobsWidth(58), JobsWidth(58)));
+            make.size.mas_equalTo(CGSizeMake(36, 36));
         }];
-        [titleLabel mas_makeConstraints:^(MASConstraintMaker *make) {
-            make.left.equalTo(iconLabel.mas_right).offset(JobsWidth(16));
-            make.right.equalTo(card).offset(-JobsWidth(14));
-            make.top.equalTo(card).offset(JobsWidth(20));
-        }];
-        [subtitleLabel mas_makeConstraints:^(MASConstraintMaker *make) {
-            make.left.right.equalTo(titleLabel);
-            make.top.equalTo(titleLabel.mas_bottom).offset(JobsWidth(6));
+        [labels mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.leading.equalTo(iconLabel.mas_trailing).offset(10);
+            make.trailing.equalTo(card).inset(12);
+            make.top.bottom.equalTo(card).inset(12);
         }];
         return card;
     };
@@ -226,12 +216,13 @@ Prop_strong()NSArray<NSString *> *menuTitles;
         config.byBOTTOMVIEW_HEIGHT(JobsWidth(56));
         config.byLINEVIEW_WIDTH(1);
         config.byANIMATION_TIME(0.22);
+        CGFloat availableWidth = CGRectGetWidth(self.view.bounds);
         if (self.modeControl.jobs_selectedSegmentIndex() == 0) {
             config.byMENU_WIDTH(JobsWidth(96));
         } else if (self.modeControl.jobs_selectedSegmentIndex() == 1) {
-            config.byCONTENT_WIDTH(JobsWidth(260));
+            config.byCONTENT_WIDTH(MIN(JobsWidth(260), MAX(JobsWidth(120), availableWidth - 89)));
         } else {
-            config.byMENU_RATIO(0.26);
+            config.byMENU_RATIO(availableWidth > 176 ? MAX(0.26, 88 / availableWidth) : 0.26);
         }
         @jobs_weakify(self)
         config.noContentClickBlock = ^(id payloadObj) {
@@ -251,6 +242,8 @@ Prop_strong()NSArray<NSString *> *menuTitles;
                                                             btnConfig:self.buttonModel
                                                 linkageMenuViewConfig:config];
         self.linkageView
+            .bySelectTextColor(JobsLinkageAccentColor())
+            .bySelectViewColor(JobsLinkageAccentColor())
             .byBgColor(JobsSecondarySystemBackgroundColor)
             .addOn(self.view);
         [self.linkageView mas_makeConstraints:^(MASConstraintMaker *make) {
@@ -262,12 +255,12 @@ Prop_strong()NSArray<NSString *> *menuTitles;
 }
 
 -(UIButtonModel *)buttonModel{
-    NSArray<UIImage *> *normalImages = self.imageArrayWithColor(JobsSecondaryLabelColor);
+    NSArray<UIImage *> *normalImages = self.imageArrayWithColor(JobsLabelColor);
     NSArray<UIImage *> *normalBackgrounds = self.imageArrayWithColor(JobsTertiarySystemBackgroundColor);
-    NSArray<UIImage *> *selectedBackgrounds = self.imageArrayWithColor(RGBA_COLOR(255, 0.94 * 255.0, 0.84 * 255.0, 1));
+    NSArray<UIImage *> *selectedBackgrounds = self.imageArrayWithColor(JobsLinkageSelectionColor());
     NSMutableArray<UIView *> *contents = NSMutableArray.array;
     for (NSInteger i = 0; i < self.menuTitles.count - 1; i++) {
-        [contents addObject:[[JobsLinkageMenuDemoContentView alloc] initWithSectionTitle:@"活动"
+        [contents addObject:[[JobsLinkageMenuDemoContentView alloc] initWithSectionTitle:@"活动".jobsTr()
                                                                                menuTitle:self.menuTitles[i]]];
     };return jobsMakeButtonModel(^(__kindof UIButtonModel * _Nullable data) {
         data.byNormal_titles(self.menuTitles)
@@ -275,8 +268,8 @@ Prop_strong()NSArray<NSString *> *menuTitles;
             .byNormal_backgroundImages(normalBackgrounds)
             .bySelected_backgroundImages(selectedBackgrounds)
             .byImagePaddings(@[@4, @4, @4, @4, @4, @4, @4, @4])
-            .byTitleCor(JobsSecondaryLabelColor)
-            .bySelectedTitleCor(UIColor.systemOrangeColor)
+            .byTitleCor(JobsLabelColor)
+            .bySelectedTitleCor(JobsLinkageAccentColor())
             .byData(contents)
             .byImagePlacement(NSDirectionalRectEdgeTop);
     });
@@ -342,13 +335,15 @@ Prop_strong()NSArray<NSString *> *menuTitles;
         _callbackLabel = jobsMakeLabel(^(__kindof UILabel * _Nullable label) {
             label
                 .byText(@"当前菜单：日常.1".jobsTr())
-                .byTextCor(JobsSecondaryLabelColor)
-                .byFont(UIFontSystemFontOfSize(13))
+                .byTextCor(JobsLabelColor)
+                .byFont([UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline])
+                .byAdjustsFontForContentSizeCategory(YES)
+                .byNumberOfLines(0)
+                .byLineBreakMode(NSLineBreakByWordWrapping)
                 .addOn(self.view)
                 .byAdd(^(MASConstraintMaker *make) {
                     make.left.right.equalTo(self.view).inset(JobsWidth(16));
                     make.top.equalTo(self.modeControl.mas_bottom).offset(JobsWidth(8));
-                    make.height.mas_equalTo(JobsWidth(20));
                 });
         });
     };return _callbackLabel;

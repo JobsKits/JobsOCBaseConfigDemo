@@ -361,11 +361,15 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		0F8ABA7105684BB9AE67D7FA /* JobsOCWidgetShared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = JobsOCWidgetShared;
 			sourceTree = "<group>";
 		};
 		339D118F3B6C9408C88A7CA7 /* ScriptsByPods */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = ScriptsByPods;
 			sourceTree = "<group>";
 		};
@@ -387,6 +391,8 @@
 		};
 		F71515152026111500000001 /* 项目相关报告.md */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = "项目相关报告.md";
 			sourceTree = "<group>";
 		};
@@ -2363,12 +2369,8 @@
 			);
 			inputFileListPaths = (
 			);
-			inputPaths = (
-			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -2469,12 +2471,8 @@
 			);
 			inputFileListPaths = (
 			);
-			inputPaths = (
-			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -2656,7 +2654,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = OCDemo;
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "用于扫描、连接并与附近的 BLE 设备交换数据。";
 				INFOPLIST_KEY_NSBluetoothPeripheralUsageDescription = "用于兼容旧系统访问附近的 BLE 设备。";
-				INFOPLIST_KEY_NSCameraUsageDescription = "需要访问相机以拍照识别文字、检测真实平面、放置 AR 模型及录制视频。";
+				INFOPLIST_KEY_NSCameraUsageDescription = "需要访问相机以拍照识别文字、检测真实平面、放置 AR 模型及录制视频。相机也用于拍摄头像。";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "需要访问麦克风以录制和管理本地音频。";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "需要添加截图、图片或视频到相册。";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "需要访问相册以保存录制视频。";
@@ -2708,7 +2706,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = OCDemo;
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "用于扫描、连接并与附近的 BLE 设备交换数据。";
 				INFOPLIST_KEY_NSBluetoothPeripheralUsageDescription = "用于兼容旧系统访问附近的 BLE 设备。";
-				INFOPLIST_KEY_NSCameraUsageDescription = "需要访问相机以拍照识别文字、检测真实平面、放置 AR 模型及录制视频。";
+				INFOPLIST_KEY_NSCameraUsageDescription = "需要访问相机以拍照识别文字、检测真实平面、放置 AR 模型及录制视频。相机也用于拍摄头像。";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "需要访问麦克风以录制和管理本地音频。";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "需要添加截图、图片或视频到相册。";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "需要访问相册以保存录制视频。";
