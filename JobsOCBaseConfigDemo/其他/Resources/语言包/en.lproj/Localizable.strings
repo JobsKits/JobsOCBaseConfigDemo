@@ -1913,3 +1913,13 @@
 
 "测试数据" = "Test records";
 "真实日志" = "Actual logs";
+
+"九宫格" = "Media Grid";
+"UIKit 的九宫格" = "UIKit Media Grid";
+"JobsAsyncUIKit 的九宫格" = "JobsAsyncUIKit Media Grid";
+"UIKit 与 JobsAsyncUIKit 媒体网格" = "UIKit and JobsAsyncUIKit media grids";
+"显示" = "Show";
+
+"从手机相册选择" = "Choose from Photo Library";
+"拍摄" = "Capture";
+"照片或视频" = "Photo or video";

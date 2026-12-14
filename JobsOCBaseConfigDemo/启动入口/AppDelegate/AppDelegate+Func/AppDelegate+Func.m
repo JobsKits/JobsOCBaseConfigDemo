@@ -11,6 +11,13 @@
 
 static char JobsOCLaunchOverlayKey;
 static NSString *const JobsOCSplashEnabledUserDefaultsKey = @"com.BSports.JobsOCSplashEnabledUserDefaultsKey";
+static NSString *const JobsOCSplashBundledVideoName = @"welcome_video";
+static NSString *const JobsOCSplashBundledVideoExtension = @"mp4";
+
+NSURL *JobsOCSplashBundledVideoURL(void) {
+    return [NSBundle.mainBundle URLForResource:JobsOCSplashBundledVideoName
+                                  withExtension:JobsOCSplashBundledVideoExtension];
+}
 
 static BOOL JobsOCSplashEnabled(void) {
     id value = [NSUserDefaults.standardUserDefaults objectForKey:JobsOCSplashEnabledUserDefaultsKey];
@@ -30,14 +37,14 @@ static JobsOCSplashConfiguration *JobsOCSplashConfigurationForNextLaunch(void) {
             return JobsOCSplashConfiguration.remoteImage([NSURL URLWithString:@"https://picsum.photos/1242/2688.jpg"]);
         /// 使用 App Bundle 内的视频开屏
         case JobsOCSplashContentTypeLocalVideo:
-            return [JobsOCSplashConfiguration localVideo:@"welcome_video"
-                                           fileExtension:@"mp4"
+            return [JobsOCSplashConfiguration localVideo:JobsOCSplashBundledVideoName
+                                           fileExtension:JobsOCSplashBundledVideoExtension
                                                   bundle:nil];
         /// 使用远程视频开屏
         case JobsOCSplashContentTypeRemoteVideo:
             return [JobsOCSplashConfiguration remoteVideo:[NSURL URLWithString:@"https://media.w3.org/2010/05/sintel/trailer.mp4"]
-                                        fallbackLocalVideo:@"welcome_video"
-                                              fileExtension:@"mp4"
+                                        fallbackLocalVideo:JobsOCSplashBundledVideoName
+                                              fileExtension:JobsOCSplashBundledVideoExtension
                                                      bundle:nil];
         /// 未知配置回退到本地静态图片
         default:
@@ -113,7 +120,6 @@ static JobsOCSplashConfiguration *JobsOCSplashConfigurationForNextLaunch(void) {
         self.makeReachabilityConfig();/// 网络环境监测
         self.YTKNetworkConfig();/// YTK网络框架的配置
         self.makeJobsDebugPanelConfig();
-        self.KTVHTTP();/// KTVHTTPCache
     };
 }
 #pragma mark —— 开屏广告
@@ -219,15 +225,6 @@ static JobsOCSplashConfiguration *JobsOCSplashConfigurationForNextLaunch(void) {
             ])
             .start();
 #endif
-    };
-}
-#pragma mark —— KTVHTTPCache
--(jobsByVoidBlock _Nonnull)KTVHTTP{
-    return ^(){
-        if ([KTVHTTPCache proxyIsRunning]) return;
-        NSError *error = nil;
-        BOOL isProxyStarted = [KTVHTTPCache proxyStart:&error];
-        if(!isProxyStarted) JobsLog(@"KTVHTTPCache proxyStart failed: %@", error ? error.description : @"unknown error")
     };
 }
 #pragma mark —— 欢迎引导页面

@@ -68,6 +68,8 @@
 
 > 本文以 `JobsOCBaseConfigDemo` 当前工程为样板，说明 Jobs [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 项目从宿主、启动、主工程基础层、资源、Widget 到验证工具的完整配置方案。凡与本文冲突时，以主工程当前实现、聚合头、`Podfile.deps`、`Podfile` 和 Xcode target 配置为准。
 
+- **JobsAsyncUIKit** 通过 Objective-C 主 App Target 源码接入。Masonry 管理原生宿主约束，后台处理文本、图片和图形，主线程校验任务后提交。模块与两个 Demo 的位置及测试入口见 [JobsAsyncUIKit 资产盘点](../../项目相关报告/App骨架功能盘点.md#jobsasyncuikit-assets)。
+
 - 权威源优先级：
 
   1. `OCBaseConfig/`、`JobsOCBaseCustomizeUIKitCore/` 与主工程 Jobs 自建能力的当前实现和聚合头。
@@ -491,7 +493,7 @@ _collectionView = jobsMakeCollectionView(^(__kindof UICollectionView * _Nullable
 │   └── 🔨Manual_Add_ThirdParty（按需引入）/
 ├── JobsOCWidgetExtension/                # WidgetKit Extension
 ├── JobsOCWidgetShared/                   # App 与扩展共用的 Objective-C 存储
-├── ScriptsByPods/                        # CocoaPods 与工程辅助脚本
+├── Scripts/ScriptsByPods/                        # CocoaPods 与工程辅助脚本
 ├── Podfile                               # 外部依赖安装策略和 Build Settings
 ├── Podfile.deps                          # 外部依赖声明
 ├── PodspecDependencyReport/              # 依赖分析生成物
@@ -775,7 +777,7 @@ JobsOCBaseConfigDemo/
 
 - `PodspecDependencyReport` 是 CocoaPods 依赖分析生成物，不手工编辑结论；主工程直接集成关系仍以 Xcode 工程和调用链为准。
 - 仓库存在 `.codegraph/` 时，理解符号、调用路径和改动影响优先使用 CodeGraph；索引不能替代编译器和测试。
-- `ScriptsByPods/` 已提供 CodeGraph 初始化 / 导出、Pod 边界审计、导入修复和 Xcode 依赖查询工具；按各脚本 README 使用。
+- `Scripts/ScriptsByPods/` 已提供 CodeGraph 初始化 / 导出、Pod 边界审计、导入修复和 Xcode 依赖查询工具；按各脚本 README 使用。
 - GitHub Actions 通过 workspace + App Scheme 构建 iOS Simulator，并独立生成 OC 协议关系图。
 - CI 与脚本不能写死个人证书、Cookie、Token 或本机缓存；可选增强缺失时要显式降级或给出可诊断错误。
 

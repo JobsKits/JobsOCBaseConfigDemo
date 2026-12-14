@@ -825,6 +825,9 @@ typedef __kindof UICollectionView *_Nullable(^JobsRetCollectionViewByCellForItem
 typedef __kindof UICollectionView *_Nullable(^JobsRetCollectionViewByDidSelectItemAtConfigBlock)(jobsCollectionViewDidSelectItemAtBlock _Nullable block);
 typedef __kindof UICollectionView *_Nullable(^JobsRetCollectionViewByMJRefreshConfigModelBlock)(MJRefreshConfigModel *_Nullable config);
 typedef __kindof UICollectionView *_Nullable(^JobsRetCollectionViewByClassAndSaltStrBlock)(Jobs_UITableViewHeaderFooterViewBlock_Arguments);
+typedef __kindof UICollectionView *_Nullable(^JobsRetCollectionViewByClassKindAndReuseIDBlock)(Class _Nonnull viewClass,
+                                                                                            NSString *_Nonnull kind,
+                                                                                            NSString *_Nonnull reuseID);
 #pragma mark —— 关于 UICollectionViewFlowLayout
 typedef __kindof UICollectionViewFlowLayout *_Nullable(^JobsRetCollectionViewFlowLayoutByVoidBlock)(void);
 typedef __kindof UICollectionViewFlowLayout *_Nullable(^JobsRetCollectionViewFlowLayoutByBOOLBlock)(BOOL data);

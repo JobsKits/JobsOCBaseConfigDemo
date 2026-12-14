@@ -41,13 +41,13 @@ jobs:
 
       - name: Verify workflow configuration
         timeout-minutes: 2
-        run: ruby .github/tests/WorkflowConfiguration/regression.rb
+        run: ruby Scripts/Tests/WorkflowConfiguration/regression.rb
 
       - name: Verify explicit source membership
         timeout-minutes: 2
         run: |
-          ruby .github/tests/ProjectMembership/regression.rb/regression.rb
-          ruby .github/tests/ProjectMembership/validate_membership.rb/validate_membership.rb
+          ruby Scripts/Tests/ProjectMembership/regression.rb/regression.rb
+          ruby Scripts/Tests/ProjectMembership/validate_membership.rb/validate_membership.rb
 
       - name: Select Xcode 27 SDK
         run: |
@@ -93,11 +93,11 @@ jobs:
       - name: Prepare test Simulator
         timeout-minutes: 10
         run: |
-          ruby .github/tests/SimulatorRuntime/selection_regression.rb
+          ruby Scripts/Tests/SimulatorRuntime/selection_regression.rb
           xcrun --sdk iphonesimulator --show-sdk-version > "${RUNNER_TEMP}/simulator-sdk-version.txt"
           xcrun simctl list runtimes -j > "${RUNNER_TEMP}/simulator-runtimes.json"
           xcrun simctl list devices available -j > "${RUNNER_TEMP}/simulator-devices.json"
-          ruby .github/tests/SimulatorRuntime/select_simulator.rb \
+          ruby Scripts/Tests/SimulatorRuntime/select_simulator.rb \
             "$(cat "${RUNNER_TEMP}/simulator-sdk-version.txt")" \
             "${RUNNER_TEMP}/simulator-runtimes.json" \
             "${RUNNER_TEMP}/simulator-devices.json" \
@@ -115,7 +115,7 @@ jobs:
         timeout-minutes: 30
         env:
           RUSTUP_TOOLCHAIN: '1.95.0'
-        run: /bin/zsh "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Scripts/BuildRustOCR.command" --non-interactive
+        run: /bin/zsh "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Scripts/BuildRustOCR.command" --non-interactive --ios-only
 
       - name: Install CocoaPods dependencies
         timeout-minutes: 20
@@ -127,13 +127,13 @@ jobs:
           {
             pod install --no-repo-update || pod install --repo-update
           } 2>&1 | tee "${RUNNER_TEMP}/BuildDiagnostics/pod-install.log"
-          ruby .github/tests/SimulatorPods/dependency_regression.rb --installed-root "${GITHUB_WORKSPACE}"
+          ruby Scripts/Tests/SimulatorPods/dependency_regression.rb --installed-root "${GITHUB_WORKSPACE}"
 
       - name: Record ReactiveObjC build configuration
         timeout-minutes: 5
         run: |
           diagnostics_dir="${RUNNER_TEMP}/BuildDiagnostics/ReactiveObjC"
-          ruby .github/tests/SimulatorPods/record_reactiveobjc.rb "${GITHUB_WORKSPACE}" "${diagnostics_dir}"
+          ruby Scripts/Tests/SimulatorPods/record_reactiveobjc.rb "${GITHUB_WORKSPACE}" "${diagnostics_dir}"
           xcodebuild -project Pods/Pods.xcodeproj -target ReactiveObjC \
             -configuration Debug -sdk iphonesimulator -showBuildSettings \
             > "${diagnostics_dir}/Debug-build-settings.log" 2>&1
@@ -159,14 +159,14 @@ jobs:
       - name: Verify integrated component configuration
         timeout-minutes: 10
         run: |
-          ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/integrated_mode_regression.rb/integrated_mode_regression.rb
-          ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/command_timeout_regression.rb/command_timeout_regression.rb
-          ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/source_fingerprint_regression.rb/source_fingerprint_regression.rb
+          ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/integrated_mode_regression.rb/integrated_mode_regression.rb
+          ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/command_timeout_regression.rb/command_timeout_regression.rb
+          ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/source_fingerprint_regression.rb/source_fingerprint_regression.rb
 
       - name: Run integrated component XCTest and production harnesses
         timeout-minutes: 200
         run: |
-          ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+          ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
             --phase tests --architecture "${SIMULATOR_ARCH}" \
             --build-timeout 4800 \
             --simulator "${JOBS_STABILITY_SIMULATOR}" \

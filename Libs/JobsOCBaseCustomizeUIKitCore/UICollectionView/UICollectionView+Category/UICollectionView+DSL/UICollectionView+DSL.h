@@ -22,6 +22,7 @@ NS_ASSUME_NONNULL_BEGIN
 -(JobsRetCollectionViewByFlowLayoutBlock _Nonnull)byCollectionViewFlowLayout;
 -(JobsRetCollectionViewByDelegateBlock _Nonnull)byDelegate;
 -(JobsRetCollectionViewByDataSourceBlock _Nonnull)byDataSource;
+-(JobsRetCollectionViewByClassKindAndReuseIDBlock _Nonnull)byRegisterSupplementaryView;
 -(JobsRetCollectionViewByIDBlock _Nonnull)byTarget;
 -(JobsRetCollectionViewByNumberOfSectionsConfigBlock _Nonnull)byNumberOfSections;
 -(JobsRetCollectionViewByNumberOfItemsInSectionConfigBlock _Nonnull)byNumberOfItemsInSection;

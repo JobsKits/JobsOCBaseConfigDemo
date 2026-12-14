@@ -378,6 +378,8 @@ Prop_copy(readwrite)NSArray <NSString *>*historySearches;
             .byAccessibilityIdentifier(self.identifierBy(@"submit"));
         self.cancelButton.jobsResetBtnTitle((self.config.cancelButtonTitle ?: @"取消").jobsTr())
             .jobsResetBtnTitleCor(action)
+            .jobsResetBtnBgCor(darkMode ? HEXCOLOR(0x273340) : HEXCOLOR(0xE7EDF4))
+            .jobsResetBtnCornerRadiusValue(9)
             .byAccessibilityIdentifier(self.identifierBy(@"cancel"));
         self.recommendTitleLabel.byText((self.config.recommendTitle.length ? self.config.recommendTitle : @"搜索推荐").jobsTr())
             .byTextCor(foreground);
@@ -1283,7 +1285,7 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
         @jobs_weakify(self)
         _cancelButton = jobsMakeButton(^(__kindof UIButton *button) {
             button.jobsResetBtnTitleFont(UIFontWeightRegularSize(16))
-                .jobsResetBtnBgCor(JobsClearColor)
+                .jobsResetBtnCornerRadiusValue(9)
                 .byContentEdgeInsets(UIEdgeInsetsMake(0, 8, 0, 8))
                 .onClickBy(^(UIButton *sender) {
                     @jobs_strongify(self)

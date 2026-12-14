@@ -7,8 +7,8 @@ on:
       - byPods
     paths:
       - Libs/JobsOCBaseCustomizeUIKitCore/BaseProtocol/**/*.h
-      - .github/tests/WorkflowConfiguration/**
-      - .github/scripts/generate_objc_protocol_graph.rb
+      - Scripts/Tests/WorkflowConfiguration/**
+      - Scripts/CI/generate_objc_protocol_graph.rb
       - .github/workflows/generate_oc_protocol_graph.yml
   pull_request:
     branches:
@@ -16,8 +16,8 @@ on:
       - byPods
     paths:
       - Libs/JobsOCBaseCustomizeUIKitCore/BaseProtocol/**/*.h
-      - .github/tests/WorkflowConfiguration/**
-      - .github/scripts/generate_objc_protocol_graph.rb
+      - Scripts/Tests/WorkflowConfiguration/**
+      - Scripts/CI/generate_objc_protocol_graph.rb
       - .github/workflows/generate_oc_protocol_graph.yml
   workflow_dispatch:
 
@@ -45,7 +45,7 @@ jobs:
 
       - name: Verify workflow configuration
         timeout-minutes: 2
-        run: ruby .github/tests/WorkflowConfiguration/regression.rb --graph-only
+        run: ruby Scripts/Tests/WorkflowConfiguration/regression.rb --graph-only
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -65,7 +65,7 @@ jobs:
         run: npm install --global @mermaid-js/mermaid-cli@11.15.0
 
       - name: Generate Mermaid source
-        run: ruby .github/scripts/generate_objc_protocol_graph.rb "${PROTOCOL_SOURCE_DIR}" "${GRAPH_MMD_PATH}"
+        run: ruby Scripts/CI/generate_objc_protocol_graph.rb "${PROTOCOL_SOURCE_DIR}" "${GRAPH_MMD_PATH}"
 
       - name: Render protocol graph image
         env:

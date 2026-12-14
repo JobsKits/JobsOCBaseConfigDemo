@@ -307,6 +307,28 @@ static inline void jobs_installTableViewDelegateMux(UITableView *tableView){
 
 @implementation UITableView (DSL)
 
+-(JobsRetTableViewByClsAndSaltStrBlock _Nonnull)byRegisterCellOnID{
+    @jobs_weakify(self)
+    return ^__kindof UITableView *_Nullable(Class _Nonnull cellClass, NSString *_Nullable reuseID) {
+        @jobs_strongify(self)
+        if (self && reuseID) {
+            [self registerClass:cellClass forCellReuseIdentifier:reuseID];
+        }
+        return self;
+    };
+}
+
+-(JobsRetTableViewByClsAndSaltStrBlock _Nonnull)byRegisterHeaderFooterOnID{
+    @jobs_weakify(self)
+    return ^__kindof UITableView *_Nullable(Class _Nonnull cellClass, NSString *_Nullable reuseID) {
+        @jobs_strongify(self)
+        if (self && reuseID) {
+            [self registerClass:cellClass forHeaderFooterViewReuseIdentifier:reuseID];
+        }
+        return self;
+    };
+}
+
 -(JobsRetTableViewByDataSourceBlock _Nonnull)byDataSource{
     @jobs_weakify(self)
     return ^__kindof UITableView * (id<UITableViewDataSource> _Nullable ds){

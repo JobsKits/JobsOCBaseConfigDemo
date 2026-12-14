@@ -71,6 +71,8 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+FOUNDATION_EXPORT NSURL * _Nullable JobsOCSplashBundledVideoURL(void);
+
 @interface AppDelegate (Func)
 <
 UNUserNotificationCenterDelegate

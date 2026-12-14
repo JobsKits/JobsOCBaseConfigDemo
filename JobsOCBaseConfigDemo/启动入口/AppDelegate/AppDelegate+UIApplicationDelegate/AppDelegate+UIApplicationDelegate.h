@@ -13,7 +13,7 @@
 #import "JobsDefines.h"
 #import "JobsOCDeviceGuardLaunchGate.h"
 #import "JobsOCWidgetSharedStore.h"
-#import "../../../业务逻辑/Demo@功能列表/Demo@Widget/Support/JobsWidgetCenterBridge.h"
+#import "../../../业务逻辑/Demo@功能列表/Section@系统能力与多媒体/Demo@Widget/Support/JobsWidgetCenterBridge.h"
 
 NS_ASSUME_NONNULL_BEGIN
 

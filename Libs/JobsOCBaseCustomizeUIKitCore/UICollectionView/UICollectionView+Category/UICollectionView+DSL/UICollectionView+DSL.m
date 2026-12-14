@@ -307,6 +307,15 @@ static inline void jobs_installCollectionViewDelegateMux(UICollectionView *colle
 
 @implementation UICollectionView (DSL)
 
+-(JobsRetCollectionViewByClassKindAndReuseIDBlock _Nonnull)byRegisterSupplementaryView{
+    @jobs_weakify(self)
+    return ^__kindof UICollectionView *_Nullable(Class _Nonnull viewClass, NSString *_Nonnull kind, NSString *_Nonnull reuseID) {
+        @jobs_strongify(self)
+        [self registerClass:viewClass forSupplementaryViewOfKind:kind withReuseIdentifier:reuseID];
+        return self;
+    };
+}
+
 /// 核心属性
 -(JobsRetCollectionViewByLayoutBlock _Nonnull)byCollectionViewLayout{
     @jobs_weakify(self)

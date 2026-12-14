@@ -17,9 +17,11 @@
 
 @property (nonatomic, copy) NSString *libraryTitle;
 @property (nonatomic, copy) NSString *cameraTitle;
+@property (nonatomic, copy, nullable) NSString *cameraSubtitle;
 @property (nonatomic, copy) NSString *cancelTitle;
 @property (nonatomic, copy) void (^selection)(JobsOCMediaSource source);
 @property (nonatomic, strong) UIControl *backdrop;
+@property (nonatomic, strong) UIView *sheetSurface;
 @property (nonatomic, strong) UIStackView *panel;
 
 @end
@@ -31,18 +33,31 @@
         cameraTitle:(NSString *)cameraTitle
         cancelTitle:(NSString *)cancelTitle
           selection:(void (^)(JobsOCMediaSource source))selection {
+    return [self presentFrom:presenter
+                libraryTitle:libraryTitle
+                 cameraTitle:cameraTitle
+              cameraSubtitle:nil
+                 cancelTitle:cancelTitle
+                   selection:selection];
+}
+
++ (BOOL)presentFrom:(UIViewController *)presenter
+       libraryTitle:(NSString *)libraryTitle
+        cameraTitle:(NSString *)cameraTitle
+     cameraSubtitle:(NSString * _Nullable)cameraSubtitle
+        cancelTitle:(NSString *)cancelTitle
+          selection:(void (^)(JobsOCMediaSource source))selection {
     if (!presenter.viewIfLoaded.window || presenter.presentedViewController) {
         return NO;
     }
     JobsOCMediaSourceSheetViewController *sheet = [[self alloc] init];
     sheet.libraryTitle = libraryTitle;
     sheet.cameraTitle = cameraTitle;
+    sheet.cameraSubtitle = cameraSubtitle;
     sheet.cancelTitle = cancelTitle;
     sheet.selection = selection;
     sheet.modalPresentationStyle = UIModalPresentationOverFullScreen;
-    sheet.modalTransitionStyle = UIAccessibilityIsReduceMotionEnabled()
-        ? UIModalTransitionStyleCrossDissolve : UIModalTransitionStyleCoverVertical;
-    [presenter presentViewController:sheet animated:YES completion:nil];
+    [presenter presentViewController:sheet animated:NO completion:nil];
     return YES;
 }
 
@@ -51,24 +66,63 @@
     self.view.backgroundColor = UIColor.clearColor;
     self.view.accessibilityViewIsModal = YES;
     [self.view addSubview:self.backdrop];
-    [self.view addSubview:self.panel];
+    // 面板与底部安全区作为同一表面移动，遮罩固定在全屏容器内。
+    self.sheetSurface = [[UIView alloc] init];
+    self.sheetSurface.alpha = 0;
+    [self.view addSubview:self.sheetSurface];
+    UIView *bottomFill = [[UIView alloc] init];
+    bottomFill.backgroundColor = [self rowColor];
+    [self.sheetSurface addSubview:bottomFill];
+    [self.sheetSurface addSubview:self.panel];
     [self.backdrop mas_makeConstraints:^(MASConstraintMaker *make) {
         make.edges.equalTo(self.view);
     }];
-    [self.panel mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.centerX.equalTo(self.view);
-        make.left.greaterThanOrEqualTo(self.view.mas_safeAreaLayoutGuideLeft).offset(16);
-        make.right.lessThanOrEqualTo(self.view.mas_safeAreaLayoutGuideRight).offset(-16);
-        make.bottom.equalTo(self.view.mas_safeAreaLayoutGuideBottom).offset(-12);
-        make.width.lessThanOrEqualTo(@460);
-        make.width.equalTo(self.view).offset(-32).priorityHigh();
+    [self.sheetSurface mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.bottom.equalTo(self.view);
     }];
+    [self.panel mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.left.right.equalTo(self.sheetSurface);
+        make.bottom.equalTo(self.view.mas_safeAreaLayoutGuideBottom);
+    }];
+    [bottomFill mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.bottom.equalTo(self.sheetSurface);
+        make.top.equalTo(self.panel.mas_bottom);
+    }];
+}
+
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+    if (!self.selection) {
+        return;
+    }
+    [self.view layoutIfNeeded];
+    BOOL reduceMotion = UIAccessibilityIsReduceMotionEnabled();
+    if (!reduceMotion) {
+        self.sheetSurface.transform = [self offscreenTransform];
+    }
+    [UIView animateWithDuration:reduceMotion ? 0 : 0.24
+                          delay:0
+                        options:UIViewAnimationOptionBeginFromCurrentState | UIViewAnimationOptionCurveEaseInOut
+                     animations:^{
+        self.backdrop.alpha = 1;
+        self.sheetSurface.alpha = 1;
+        self.sheetSurface.transform = CGAffineTransformIdentity;
+    } completion:^(BOOL finished) {
+        if (finished && self.selection) {
+            UIAccessibilityPostNotification(UIAccessibilityScreenChangedNotification, nil);
+        }
+    }];
+}
+
+- (CGAffineTransform)offscreenTransform {
+    return CGAffineTransformMakeTranslation(0, CGRectGetHeight(self.sheetSurface.bounds));
 }
 
 - (UIControl *)backdrop {
     if (!_backdrop) {
         _backdrop = [[UIControl alloc] init];
-        _backdrop.backgroundColor = [UIColor.blackColor colorWithAlphaComponent:0.44];
+        _backdrop.backgroundColor = [UIColor.blackColor colorWithAlphaComponent:0.48];
+        _backdrop.alpha = 0;
         _backdrop.accessibilityElementsHidden = YES;
         [_backdrop addTarget:self action:@selector(cancel) forControlEvents:UIControlEventTouchUpInside];
     }
@@ -77,58 +131,92 @@
 
 - (UIStackView *)panel {
     if (!_panel) {
-        UIButton *library = [self buttonWithTitle:self.libraryTitle symbol:@"photo.on.rectangle"
-                                           source:JobsOCMediaSourceLibrary identifier:@"jobs.mediaSource.library"];
-        UIButton *camera = [self buttonWithTitle:self.cameraTitle symbol:@"camera"
-                                          source:JobsOCMediaSourceCamera identifier:@"jobs.mediaSource.camera"];
-        UIButton *cancel = [self buttonWithTitle:self.cancelTitle symbol:nil
-                                          source:JobsOCMediaSourceCancel identifier:@"jobs.mediaSource.cancel"];
+        UIButton *camera = [self buttonWithTitle:[@"📷 " stringByAppendingString:self.cameraTitle]
+                                        subtitle:self.cameraSubtitle
+                                          source:JobsOCMediaSourceCamera
+                                      identifier:@"jobs.mediaSource.camera"];
+        UIButton *library = [self buttonWithTitle:self.libraryTitle
+                                         subtitle:nil
+                                           source:JobsOCMediaSourceLibrary
+                                       identifier:@"jobs.mediaSource.library"];
+        UIButton *cancel = [self buttonWithTitle:self.cancelTitle
+                                        subtitle:nil
+                                          source:JobsOCMediaSourceCancel
+                                      identifier:@"jobs.mediaSource.cancel"];
         UIView *separator = [[UIView alloc] init];
-        separator.backgroundColor = UIColor.separatorColor;
+        separator.backgroundColor = [self separatorColor];
         [separator mas_makeConstraints:^(MASConstraintMaker *make) {
-            make.height.mas_equalTo(1 / UIScreen.mainScreen.scale);
+            make.height.mas_equalTo(0.5);
         }];
-        UIStackView *sources = [[UIStackView alloc] initWithArrangedSubviews:@[library, separator, camera]];
+        UIStackView *sources = [[UIStackView alloc] initWithArrangedSubviews:@[camera, separator, library]];
         sources.axis = UILayoutConstraintAxisVertical;
-        sources.backgroundColor = UIColor.secondarySystemGroupedBackgroundColor;
-        sources.layer.cornerRadius = 18;
-        sources.clipsToBounds = YES;
 
         _panel = [[UIStackView alloc] initWithArrangedSubviews:@[sources, cancel]];
         _panel.axis = UILayoutConstraintAxisVertical;
-        _panel.spacing = 10;
+        _panel.spacing = 8;
+        _panel.backgroundColor = [self separatorColor];
+        _panel.layer.cornerRadius = 10;
+        _panel.layer.maskedCorners = kCALayerMinXMinYCorner | kCALayerMaxXMinYCorner;
+        _panel.clipsToBounds = YES;
         _panel.accessibilityIdentifier = @"jobs.mediaSource.sheet";
     }
     return _panel;
 }
 
 - (UIButton *)buttonWithTitle:(NSString *)title
-                       symbol:(nullable NSString *)symbol
-                       source:(JobsOCMediaSource)source
-                   identifier:(NSString *)identifier {
-    BOOL isCancel = source == JobsOCMediaSourceCancel;
-    UIButtonConfiguration *configuration = isCancel
-        ? UIButtonConfiguration.filledButtonConfiguration : UIButtonConfiguration.plainButtonConfiguration;
-    configuration.cornerStyle = UIButtonConfigurationCornerStyleLarge;
+                      subtitle:(nullable NSString *)subtitle
+                        source:(JobsOCMediaSource)source
+                    identifier:(NSString *)identifier {
+    UIButtonConfiguration *configuration = UIButtonConfiguration.plainButtonConfiguration;
     configuration.title = title;
+    configuration.subtitle = subtitle;
+    configuration.titleAlignment = UIButtonConfigurationTitleAlignmentCenter;
     configuration.titleLineBreakMode = NSLineBreakByWordWrapping;
-    configuration.contentInsets = NSDirectionalEdgeInsetsMake(16, 20, 16, 20);
-    configuration.baseForegroundColor = isCancel ? UIColor.whiteColor : UIColor.labelColor;
-    if (isCancel) {
-        configuration.baseBackgroundColor = [UIColor colorWithRed:0.72 green:0.11 blue:0.18 alpha:1];
-    } else {
-        configuration.image = [UIImage systemImageNamed:symbol];
-        configuration.imagePadding = 14;
-    }
+    configuration.subtitleLineBreakMode = NSLineBreakByWordWrapping;
+    configuration.titlePadding = 3;
+    configuration.contentInsets = NSDirectionalEdgeInsetsMake(10, 16, 10, 16);
+    configuration.baseForegroundColor = UIColor.whiteColor;
+    configuration.titleTextAttributesTransformer = ^NSDictionary<NSAttributedStringKey, id> *(NSDictionary<NSAttributedStringKey, id> *attributes) {
+        NSMutableDictionary *updated = attributes.mutableCopy;
+        updated[NSFontAttributeName] = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
+        return updated;
+    };
+    configuration.subtitleTextAttributesTransformer = ^NSDictionary<NSAttributedStringKey, id> *(NSDictionary<NSAttributedStringKey, id> *attributes) {
+        NSMutableDictionary *updated = attributes.mutableCopy;
+        updated[NSFontAttributeName] = [UIFont preferredFontForTextStyle:UIFontTextStyleFootnote];
+        updated[NSForegroundColorAttributeName] = [UIColor colorWithWhite:0.6 alpha:1];
+        return updated;
+    };
+    UIBackgroundConfiguration *background = UIBackgroundConfiguration.clearConfiguration;
+    background.backgroundColor = [self rowColor];
+    configuration.background = background;
 
     UIButton *button = [UIButton buttonWithType:UIButtonTypeSystem];
     button.configuration = configuration;
-    button.contentHorizontalAlignment = isCancel ? UIControlContentHorizontalAlignmentCenter
-                                                  : UIControlContentHorizontalAlignmentLeading;
+    button.contentHorizontalAlignment = UIControlContentHorizontalAlignmentCenter;
+    button.accessibilityLabel = title;
+    button.accessibilityValue = subtitle;
     button.tag = source;
     button.accessibilityIdentifier = identifier;
     [button addTarget:self action:@selector(selectSource:) forControlEvents:UIControlEventTouchUpInside];
+    CGFloat minHeight = 55;
+    if (source == JobsOCMediaSourceCancel) {
+        minHeight = 60;
+    } else if (subtitle.length) {
+        minHeight = 65;
+    }
+    [button mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.height.greaterThanOrEqualTo(@(minHeight));
+    }];
     return button;
+}
+
+- (UIColor *)rowColor {
+    return [UIColor colorWithWhite:42.0 / 255.0 alpha:1];
+}
+
+- (UIColor *)separatorColor {
+    return [UIColor colorWithWhite:30.0 / 255.0 alpha:1];
 }
 
 - (void)selectSource:(UIButton *)button {
@@ -150,8 +238,20 @@
         return;
     }
     self.selection = nil;
-    [self dismissViewControllerAnimated:YES completion:^{
-        selection(source);
+    BOOL reduceMotion = UIAccessibilityIsReduceMotionEnabled();
+    [UIView animateWithDuration:reduceMotion ? 0 : 0.22
+                          delay:0
+                        options:UIViewAnimationOptionBeginFromCurrentState | UIViewAnimationOptionCurveEaseInOut
+                     animations:^{
+        self.backdrop.alpha = 0;
+        self.sheetSurface.alpha = 0;
+        if (!reduceMotion) {
+            self.sheetSurface.transform = [self offscreenTransform];
+        }
+    } completion:^(BOOL finished) {
+        [self dismissViewControllerAnimated:NO completion:^{
+            selection(source);
+        }];
     }];
 }
 

@@ -1,0 +1,201 @@
+#!/usr/bin/env zsh
+# shell: zsh
+# 脚本自述：
+# - 脚本名称：ScriptsByAI
+# - 核心用途：从 JobsSkills 拉取当前工程的 Codex Skills。
+# - 影响范围：当前工程的 Skills、锁文件与本次日志。
+# - 运行提示：独立运行按回车确认，自动化入口传入 --yes。
+
+typeset -r skills_source=JobsKits/JobsSkills
+typeset -r script_dir="${0:A:h}"
+typeset -r project_root="${script_dir:h:h}"
+typeset -a skill_names=(jobs-github-actions jobs-git-repository jobs-markdown-docs jobs-macos-shell)
+typeset log_file='' sync_lock_descriptor=''
+typeset -i use_color=0 unattended=0
+
+detect_display() {
+  if [[ -t 1 && -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" ]]; then
+    use_color=1
+  fi
+}
+
+show_intro() {
+  if (( use_color )); then
+    printf '\033[1;31m%s\033[0m\n' 'ScriptsByAI · 项目级 Codex Skills'
+  else
+    printf '%s\n' 'ScriptsByAI · 项目级 Codex Skills'
+  fi
+  printf '%s\n' '从 GitHub 安装或更新当前工程使用的 Skills。'
+  printf '工程：%s\n来源：https://github.com/%s\n日志：本次执行完成时显示临时日志路径。\n' \
+    "$project_root" "$skills_source"
+}
+
+log_status() {
+  local symbol="$1" color="$2" message="$3"
+  if (( use_color )); then
+    printf '\033[%sm%s\033[0m %s\n' "$color" "$symbol" "$message" >&2
+  else
+    printf '%s %s\n' "$symbol" "$message" >&2
+  fi
+  if [[ -n "$log_file" ]]; then
+    printf '%s %s\n' "$symbol" "$message" >> "$log_file"
+  fi
+}
+
+fail() {
+  log_status '✖' 31 "$1"
+  exit "${2:-1}"
+}
+
+read_options() {
+  case "${1:-}" in
+    -h|--help)
+      printf '%s\n' '用法：ScriptsByAI [--yes]' '  --yes  供 CocoaPods 或其他自动化调用。'
+      exit 0
+      ;;
+    --yes) unattended=1 ;;
+    '') ;;
+    *) fail "无法识别的参数：$1" 2 ;;
+  esac
+  (( $# <= 1 )) || fail '用法：ScriptsByAI [--yes]' 2
+}
+
+load_skill_profile() {
+  setopt LOCAL_OPTIONS EXTENDED_GLOB
+  local name
+  [[ -r "$script_dir/Skills.list" ]] || fail '缺少工程 Skills.list。'
+  while IFS= read -r name || [[ -n "$name" ]]; do
+    [[ -z "$name" || "$name" == \#* ]] && continue
+    [[ "$name" == jobs-[a-z0-9-]## ]] || fail "Skills.list 中的名称无效：$name"
+    (( ${skill_names[(Ie)$name]} == 0 )) || fail "Skills.list 中的名称重复：$name"
+    skill_names+=("$name")
+  done < "$script_dir/Skills.list"
+}
+
+confirm_sync() {
+  local answer=''
+  printf '本次同步：%s\n' "${(j:、:)skill_names}"
+  (( unattended )) && return 0
+  [[ -t 0 && -t 1 ]] || fail '自动化运行请显式传入 --yes。' 2
+  if (( use_color )); then
+    printf '\033[1;31m%s\033[0m' '按回车同步，Ctrl+C 或输入其他内容取消。'
+  else
+    printf '%s' '按回车同步，Ctrl+C 或输入其他内容取消。'
+  fi
+  IFS= read -r answer || exit 130
+  [[ -z "$answer" ]] || exit 130
+}
+
+initialize_runtime() {
+  local log_dir="${TMPDIR:-/tmp}"
+  cd -- "$project_root" || fail '无法进入工程根目录。'
+  log_file="$(umask 077; mktemp "${log_dir%/}/jobs-ai-skills.XXXXXXXX")" || fail '无法建立临时日志。'
+}
+
+check_dependencies() {
+  local version result git_version
+  version="$(node -p 'process.versions.node' 2>> "$log_file")" ||
+    fail 'Node.js 无法运行，请安装 Node.js 22.20 或较新版本。'
+  if [[ "$version" != <->.<->.<-> ]] ||
+     (( ${version%%.*} < 22 )) ||
+     { [[ "$version" == 22.* ]] && (( ${${version#*.}%%.*} < 20 )); }; then
+    fail "Node.js $version 版本过低，当前 skills CLI 需要 22.20 或较新版本。"
+  fi
+  log_status '✔' 32 "Node.js $version"
+
+  version="$(command npx --version 2>> "$log_file")"
+  result=$?
+  (( result == 0 )) && [[ "$version" == <->.<->.<->* ]] ||
+    fail 'npx 无法执行版本检查，请修复当前 PATH 中的 npm/npx。' "$(( result ? result : 1 ))"
+  log_status '✔' 32 "npx $version"
+
+  version="$(command npx --yes skills@latest --version 2>> "$log_file")"
+  result=$?
+  if (( result != 0 )) || [[ "$version" != <->.<->.<->* ]]; then
+    fail 'skills CLI 无法启动，请检查日志中的 npm 下载或运行错误。' "$(( result ? result : 1 ))"
+  fi
+  log_status '✔' 32 "skills CLI $version"
+
+  git_version="$(git --version 2>> "$log_file")" || fail 'Git 无法运行，请检查 PATH。'
+  log_status '✔' 32 "$git_version"
+}
+
+lock_project() {
+  local name target lock_path="$project_root/.agents/.jobs-skills-sync.lock"
+  for target in .agents .agents/skills skills-lock.json; do
+    [[ ! -L "$target" ]] || fail "检测到符号链接，无法保证写入仅发生在项目内：$target"
+  done
+  for name in "${skill_names[@]}"; do
+    [[ ! -L ".agents/skills/$name" ]] || fail "检测到项目 Skill 符号链接：$name"
+  done
+  [[ ! -L "$lock_path" ]] || fail '项目同步锁不能是符号链接。'
+  mkdir -p -- .agents || fail '无法创建项目 .agents 目录。'
+  zmodload zsh/system || fail '无法加载 zsh/system 项目锁。'
+  (umask 077; : >> "$lock_path") || fail '无法创建项目同步锁。'
+  zsystem flock -t 0 -f sync_lock_descriptor "$lock_path" ||
+    fail '当前工程已有 Skills 同步任务，请等它完成后重试。'
+}
+
+sync_skills() {
+  local -a args=(add "$skills_source" --project --agent codex --yes --no-gitignore)
+  local -a stage_codes
+  local name
+  for name in "${skill_names[@]}"; do
+    args+=(--skill "$name")
+  done
+
+  log_status "➤" 34 "正在从 GitHub 同步 ${#skill_names} 项 Skills。首次运行可能需要几分钟。"
+  # 使用显式清单，首次安装与重复同步走同一个入口。
+  NO_COLOR=1 TERM=dumb command npx --yes skills@latest "${args[@]}" 2>&1 |
+    sed -E $'s/\033\\[[0-9;?]*[ -/]*[@-~]//g' |
+    tee -a "$log_file"
+  stage_codes=("${pipestatus[@]}")
+  (( stage_codes[1] == 0 )) || fail 'skills CLI 安装或更新失败。' "${stage_codes[1]}"
+  (( stage_codes[2] == 0 && stage_codes[3] == 0 )) || fail '无法完整写入同步日志。'
+}
+
+verify_install() {
+  node - "$skills_source" "${skill_names[@]}" <<'NODE' >> "$log_file" 2>&1
+const fs = require('node:fs');
+const [source, ...names] = process.argv.slice(2);
+const { skills } = JSON.parse(fs.readFileSync('skills-lock.json', 'utf8'));
+const sourceCommit = skills?.[names[0]]?.commit;
+for (const name of names) {
+  const entry = skills?.[name];
+  if (entry?.source !== source || entry.sourceType !== 'github' ||
+      !/^[0-9a-f]{40}$/i.test(entry.commit ?? '') ||
+      !fs.existsSync(`.agents/skills/${name}/SKILL.md`)) {
+    throw new Error(`缺少 GitHub 来源、锁定提交或 SKILL.md：${name}`);
+  }
+  if (entry.commit !== sourceCommit) {
+    throw new Error(`${name} 的提交与本批同步的其他 Skills 不一致：${entry.commit}`);
+  }
+  console.log(`${name} ${entry.commit}`);
+}
+NODE
+  (( $? == 0 )) || fail '安装结果核验失败，请检查日志。'
+  log_status '✔' 32 "已核对 ${#skill_names} 项项目级 Codex Skills。"
+}
+
+TRAPEXIT() {
+  local result=$?
+  if (( ZSH_SUBSHELL == 0 )) && [[ -n "$log_file" ]]; then
+    printf '退出码：%s；日志：%s\n' "$result" "$log_file" >&2
+  fi
+  return "$result"
+}
+
+main() {
+  detect_display                  # 判断是否启用终端行样式。
+  show_intro                      # 展示同步来源与工程范围。
+  read_options "$@"               # 识别独立或自动化入口。
+  load_skill_profile              # 合并公共 Skills 与工程清单。
+  confirm_sync                    # 确认后才检查工具或写入。
+  initialize_runtime              # 固定项目目录并准备私有日志。
+  check_dependencies              # 依次验证 Node.js、npx、skills 和 Git。
+  lock_project                    # 串行化同一项目的安装写入。
+  sync_skills                     # 从 GitHub 获取清单指定的最新内容。
+  verify_install                  # 核对入口文件和锁定提交。
+}
+
+main "$@"

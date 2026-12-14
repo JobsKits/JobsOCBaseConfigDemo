@@ -29,6 +29,28 @@
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
       shouldUseLaunchSchemeArgsEnv = "YES">
       <Testables>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "C55C797B2E16749000B56985"
+               BuildableName = "JobsOCBaseConfigDemoTests.xctest"
+               BlueprintName = "JobsOCBaseConfigDemoTests"
+               ReferencedContainer = "container:JobsOCBaseConfigDemo.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "C55C79852E16749000B56985"
+               BuildableName = "JobsOCBaseConfigDemoUITests.xctest"
+               BlueprintName = "JobsOCBaseConfigDemoUITests"
+               ReferencedContainer = "container:JobsOCBaseConfigDemo.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction

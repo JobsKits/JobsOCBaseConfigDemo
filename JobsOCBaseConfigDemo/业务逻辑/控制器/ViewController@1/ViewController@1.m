@@ -18,22 +18,6 @@
 #import "UIViewController+BaseNavigationBar.h"
 #import "JobsViewPush.h"
 
-static NSUserDefaults *JobsOCCoverageRootDefaults(void) {
-#if DEBUG
-    if ([NSProcessInfo.processInfo.arguments containsObject:@"--jobs-coverage-route"]) {
-        static NSUserDefaults *defaults;
-        static dispatch_once_t onceToken;
-        dispatch_once(&onceToken, ^{
-            NSString *suite = [(NSBundle.mainBundle.bundleIdentifier ?: @"com.jobs.demo") stringByAppendingString:@".jobs.coverage.root"];
-            defaults = [NSUserDefaults.alloc initWithSuiteName:suite];
-            [defaults removePersistentDomainForName:suite];
-        });
-        return defaults;
-    }
-#endif
-    return NSUserDefaults.standardUserDefaults;
-}
-
 static UIImage *JobsOCDemoNavigationAppIcon(void){
     NSDictionary *icons = [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleIcons"];
     NSString *alternateName = UIApplication.sharedApplication.alternateIconName;
@@ -138,10 +122,11 @@ Prop_copy()NSString *suspendTimeTimerIdentifier;
 Prop_assign()CGRect suspendTimeAvailableBounds;
 Prop_assign()UIRectEdge suspendTimeDockEdges;
 Prop_assign()BOOL suspendTimeDragging;
+Prop_assign()BOOL suspendTimeDidMove;
+Prop_assign()CGPoint suspendTimePressStart;
 Prop_assign()CGPoint suspendTimeDragTouchOffset;
 Prop_strong()UIButton *suspendSpinBtn;
 Prop_strong()UIButton *suspendFuseBtn;
-Prop_strong()UIAlertController *suspendTimeVisibilityAlertController;
 /// Data
 Prop_strong()NSMutableArray <__kindof UITableViewCell *>*tbvCellMutArr;
 Prop_strong()NSMutableArray <UIViewModel *>*dataMutArr;
@@ -175,7 +160,6 @@ Prop_assign()JobsOCDemoListCellTextDisplayStrategy appliedCellTextDisplayStrateg
 -(jobsByJobsSideDrawerBlock _Nonnull)jobsSetDemoSideDrawer;
 -(jobsByViewBlock _Nonnull)jobsSetDemoSectionDragSnapshotView;
 -(jobsByIndexPathBlock _Nonnull)jobsSetDemoSectionDragIndexPath;
--(jobsByUIAlertControllerBlock _Nonnull)jobsSetSuspendTimeVisibilityAlertController;
 -(jobsByStrBlock _Nonnull)jobsSetSelectedCountryCodePlainText;
 -(jobsByNSAttributedStringBlock _Nonnull)jobsSetSelectedCountryCodeAttributedText;
 
@@ -189,7 +173,6 @@ Prop_assign()JobsOCDemoListCellTextDisplayStrategy appliedCellTextDisplayStrateg
 -(jobsByVoidBlock _Nonnull)pushWorldClock;
 -(jobsByBtnBlock _Nonnull)handleSuspendTimeLongPress;
 -(jobsByVoidBlock _Nonnull)dockSuspendTimeButton;
--(jobsByVoidBlock _Nonnull)showSuspendTimeButtonVisibilityAlert;
 -(JobsRetBOOLByVoidBlock _Nonnull)showsSuspendTimeButton;
 -(jobsByBOOLBlock _Nonnull)setShowsSuspendTimeButton;
 -(jobsByVoidBlock _Nonnull)refreshSuspendTimeButtonVisibility;
@@ -436,15 +419,6 @@ Prop_assign()JobsOCDemoListCellTextDisplayStrategy appliedCellTextDisplayStrateg
         @jobs_strongify(self)
         if (!self) return;
         self->_demoSectionDragIndexPath = indexPath;
-    };
-}
-
--(jobsByUIAlertControllerBlock _Nonnull)jobsSetSuspendTimeVisibilityAlertController{
-    @jobs_weakify(self)
-    return ^(UIAlertController *_Nullable alertController) {
-        @jobs_strongify(self)
-        if (!self) return;
-        self->_suspendTimeVisibilityAlertController = alertController;
     };
 }
 
@@ -828,33 +802,6 @@ Prop_assign()JobsOCDemoListCellTextDisplayStrategy appliedCellTextDisplayStrateg
     };
 }
 
--(jobsByVoidBlock _Nonnull)showSuspendTimeButtonVisibilityAlert{
-    @jobs_weakify(self)
-    return ^{
-        @jobs_strongify(self)
-        if (!self) return;
-        @jobs_weakify(self)
-        self.jobsSetSuspendTimeVisibilityAlertController(self.makeAlertControllerByAlertModel(jobsMakeAlertModel(^(__kindof JobsAlertModel * _Nullable data) {
-            data.byAlertControllerTitle(@"隐藏悬浮时间？".jobsTr())
-                .byMessage(@"隐藏后可在“设置”中重新开启。".jobsTr())
-                .byPreferredStyle(UIAlertControllerStyleAlert)
-                .byAlertActionTitle(@"隐藏".jobsTr())
-                .byAlertActionStyle(UIAlertActionStyleDestructive)
-                .byCancelAlertActionTitle(@"取消".jobsTr())
-                .byCancelAlertActionStyle(UIAlertActionStyleCancel)
-                .byAlertActionBlock(^(__unused UIAlertAction * _Nullable action) {
-                    @jobs_strongify(self)
-                    self.setShowsSuspendTimeButton(NO);
-                    self.refreshSuspendTimeButtonVisibility();
-                });
-        })));
-        /// 普通系统 Alert 不进入页面转场导航链路
-        [self presentViewController:self.suspendTimeVisibilityAlertController
-                           animated:YES
-                         completion:nil];
-    };
-}
-
 -(JobsRetBOOLByVoidBlock _Nonnull)showsSuspendTimeButton{
     @jobs_weakify(self)
     return ^BOOL{
@@ -1090,16 +1037,26 @@ Prop_assign()JobsOCDemoListCellTextDisplayStrategy appliedCellTextDisplayStrateg
         }
         UILongPressGestureRecognizer *gesture = JobsOCDemoSuspendLongPressGesture(button);
         CGPoint location = [gesture locationInView:self.view];
+        // 记录整次手势是否越过阈值，拖回起点也不能当成原地长按。
+        if (self->_suspendTimeDragging && !self->_suspendTimeDidMove) {
+            self->_suspendTimeDidMove = hypot(location.x - self->_suspendTimePressStart.x,
+                                              location.y - self->_suspendTimePressStart.y) >= 8;
+        }
         switch (gesture.state) {
             /// 长按成立后才开始移动，普通拖划不改变时钟位置。
             case UIGestureRecognizerStateBegan:
                 self->_suspendTimeDragging = YES;
-                self->_suspendTimeDockEdges = UIRectEdgeNone;
+                self->_suspendTimePressStart = location;
+                self->_suspendTimeDidMove = NO;
                 self->_suspendTimeDragTouchOffset = CGPointMake(location.x - CGRectGetMinX(button.frame),
                                                                location.y - CGRectGetMinY(button.frame));
                 break;
             /// 使用实际内容尺寸约束可见区域。
             case UIGestureRecognizerStateChanged:{
+                if (!self->_suspendTimeDidMove) {
+                    break;
+                }
+                self->_suspendTimeDockEdges = UIRectEdgeNone;
                 CGRect bounds = UIEdgeInsetsInsetRect(self.view.bounds, self.view.safeAreaInsets);
                 CGSize size = button.bounds.size;
                 CGFloat maxX = MAX(CGRectGetMinX(bounds), CGRectGetMaxX(bounds) - size.width);
@@ -1109,13 +1066,21 @@ Prop_assign()JobsOCDemoListCellTextDisplayStrategy appliedCellTextDisplayStrateg
                 button.byFrame(CGRectMake(x, y, size.width, size.height));
                 break;
             }
-            /// 释放或取消沿用原四边就近吸附。
             case UIGestureRecognizerStateEnded:
             case UIGestureRecognizerStateCancelled:
             case UIGestureRecognizerStateFailed:
                 if (self->_suspendTimeDragging) {
                     self->_suspendTimeDragging = NO;
-                    self.dockSuspendTimeButton();
+                    if (self->_suspendTimeDidMove) {
+                        self.dockSuspendTimeButton();
+                    } else if (gesture.state == UIGestureRecognizerStateEnded &&
+                               self.homeInteractive &&
+                               !self.homeSplashVisible &&
+                               !self.demoSearchEnabled &&
+                               !self.demoSideMenuOpen) {
+                        self.setShowsSuspendTimeButton(NO);
+                        self.refreshSuspendTimeButtonVisibility();
+                    }
                 }
                 break;
             /// 尚未识别长按时保持原位。
@@ -1761,7 +1726,7 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
             .jobsResetBtnTitle(@"当前时间".jobsTr())
             .jobsResetBtnTitleFont(self.suspendTimeTitleFont())
             .jobsResetBtnTitleCor(JobsWhiteColor)
-            .jobsResetBtnBgCor(HEXCOLOR(0x1565C0))
+            .jobsResetBtnBgCor(JobsThemeColor(JobsThemeColorKeyFloatingControl))
             .jobsResetBtnCornerRadiusValue(10)
             .onClickBy(^(__unused UIButton *x) {
                 @jobs_strongify(self)
@@ -1797,7 +1762,7 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
                 }
                 JobsOCDemoSuspendLongPressGesture(button)
                     .byMinimumPressDuration(.5)
-                    .byAllowableMovement(CGFLOAT_MAX)
+                    .byAllowableMovement(8)
                     .byCancelsTouchesInView(YES);
                 button.panRcognize.byEnabled(NO);
             })
@@ -2315,7 +2280,7 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
         if (!self) {
             return nil;
         }
-        return self.demoListDarkModeEnabled() ? RGB_COLOR(35, 44, 40) : RGB_COLOR(232, 239, 235);
+        return JobsThemeColor(JobsThemeColorKeyMenuSurface);
     };
 }
 
@@ -2369,7 +2334,7 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
         BOOL darkMode = self.demoListDarkModeEnabled();
         UIColor *backgroundColor = self.demoListNavigationBackgroundColor();
         UIColor *titleColor = self.demoListPrimaryTextColor();
-        UIColor *selectedColor = darkMode ? HEXCOLOR(0x8BC4EB) : HEXCOLOR(0x185FAF);
+        UIColor *selectedColor = JobsThemeColor(JobsThemeColorKeySelectedTab);
         UITabBarAppearance *appearance = jobsMakeTabBarAppearance(^(__kindof UITabBarAppearance * _Nullable appearance) {
             appearance
                 .byConfigureWithOpaqueBackground()
@@ -3170,6 +3135,12 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
         NSString *subTitle = viewModel.subTextModel.attributedTitle.string ?: viewModel.subTextModel.text ?: @"";
         NSString *clsName = viewModel.cls ? NSStringFromClass(viewModel.cls) : @"";
         NSString *key = [NSString stringWithFormat:@"%@ %@ %@",title,subTitle,clsName];
+        if (viewModel.cls == JobsOCMediaGridMenuVC.class) {
+            return @"基础功能与导航容器".jobsTr();
+        }
+        if (viewModel.cls == JobsAsyncUIKitDemoVC.class) {
+            return @"业务模块与页面".jobsTr();
+        }
         if ([clsName hasPrefix:@"JXCategory"]) {
             return @"JXCategoryView";
         }
@@ -3842,7 +3813,7 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
             .byPageBackgroundColor(self.demoListPageBackgroundColor())
             .byTextColor(self.demoListPrimaryTextColor())
             .bySecondaryTextColor(self.demoListPrimaryTextColor().colorWithAlphaComponentBy(0.65))
-            .byAccentColor(JobsThemeCenter.shared.darkMode ? HEXCOLOR(0x8BC4EB) : HEXCOLOR(0x195E83))
+            .byAccentColor(JobsThemeColor(JobsThemeColorKeyActionText))
             .bySearchTextDidChangeBlock(^(NSString *query) {
                 @jobs_strongify(self)
                 if (!self || !self.demoSearchEnabled)
@@ -4697,6 +4668,16 @@ static UIImage *JobsOCDemoRowIconNamed(NSString *name){
 //                model.subTitle = @"byFaceBook".jobsTr();
 //                model.cls = TextureDemoVC.class;
 //            })))
+            .add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
+                model.byTitle(@"JobsAsyncUIKit")
+                     .bySubTitle(@"异步控件全配置与朋友圈".jobsTr())
+                     .byCls(JobsAsyncUIKitDemoVC.class);
+            })))
+            .add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
+                model.byTitle(@"九宫格".jobsTr())
+                     .bySubTitle(@"UIKit 与 JobsAsyncUIKit 媒体网格".jobsTr())
+                     .byCls(JobsOCMediaGridMenuVC.class);
+            })))
             .add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
                 model.byTitle(@"本地推送通知".jobsTr())
                      .bySubTitle(@"本地推送通知".jobsTr())

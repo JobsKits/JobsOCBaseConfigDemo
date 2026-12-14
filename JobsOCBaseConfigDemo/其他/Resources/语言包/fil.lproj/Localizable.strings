@@ -1895,3 +1895,13 @@
 
 "测试数据" = "Mga rekord ng pagsubok";
 "真实日志" = "Mga aktuwal na log";
+
+"九宫格" = "Grid ng media";
+"UIKit 的九宫格" = "Grid ng UIKit";
+"JobsAsyncUIKit 的九宫格" = "Grid ng JobsAsyncUIKit";
+"UIKit 与 JobsAsyncUIKit 媒体网格" = "Mga grid ng media ng UIKit at JobsAsyncUIKit";
+"显示" = "Ipakita";
+
+"从手机相册选择" = "Pumili mula sa Photo Library";
+"拍摄" = "Kumuha";
+"照片或视频" = "Larawan o video";
