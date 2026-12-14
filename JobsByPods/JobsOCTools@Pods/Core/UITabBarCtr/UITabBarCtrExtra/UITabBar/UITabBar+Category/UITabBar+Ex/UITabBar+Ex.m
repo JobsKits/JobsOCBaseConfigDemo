@@ -27,7 +27,13 @@
     // lottieName 存在才对LOTAnimationView及其相关控件进行创建
     LOTAnimationView *lottieView = nil;
     if (isValue(lottieName) && lottieName) {
-        lottieView = [LOTAnimationView animationNamed:lottieName];
+#if defined(SWIFTPM_MODULE_BUNDLE)
+        NSString *resourceName = [lottieName componentsSeparatedByString:@"."].firstObject;
+        if ([SWIFTPM_MODULE_BUNDLE URLForResource:resourceName withExtension:@"json"]) {
+            lottieView = [LOTAnimationView animationNamed:lottieName inBundle:SWIFTPM_MODULE_BUNDLE];
+        }
+#endif
+        lottieView = lottieView ?: [LOTAnimationView animationNamed:lottieName];
         lottieView.addOn(self);
         lottieView.byUserInteractionEnabled(NO);
         lottieView.byContentMode(UIViewContentModeScaleAspectFit);

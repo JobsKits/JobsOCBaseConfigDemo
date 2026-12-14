@@ -97,18 +97,18 @@ jobs:
 
       - name: Prepare CI disk ownership
         timeout-minutes: 5
-        run: ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_stability_ci_disk.rb/jobs_stability_ci_disk.rb --ci prepare
+        run: ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_stability_ci_disk.rb/jobs_stability_ci_disk.rb --ci prepare
 
       - name: Build Rust OCR from source
         timeout-minutes: 30
         env:
           RUSTUP_TOOLCHAIN: '1.95.0'
           JOBS_OCR_CACHE_DIR: ${{ runner.temp }}/JobsOCRSourceCache-${{ github.run_id }}-${{ github.run_attempt }}
-        run: /bin/zsh "JobsByPods/JobsRustOCR@Pods/Scripts/BuildRustOCR.command" --non-interactive
+        run: /bin/zsh "JobsByPods/JobsRustOCR@Pods/Scripts/BuildRustOCR.command" --non-interactive --ios-only
 
       - name: Reclaim exported OCR source cache
         timeout-minutes: 5
-        run: ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_stability_ci_disk.rb/jobs_stability_ci_disk.rb --ci rust
+        run: ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_stability_ci_disk.rb/jobs_stability_ci_disk.rb --ci rust --ios-only
 
       - name: Install CocoaPods dependencies
         timeout-minutes: 30
@@ -141,13 +141,13 @@ jobs:
       - name: Verify configuration and result guards
         timeout-minutes: 10
         run: |
-          ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_audit.rb/Tests/run_regression.rb/run_regression.rb
-          ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/source_fingerprint_regression.rb/source_fingerprint_regression.rb
-          ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/test_phase_regression.rb/test_phase_regression.rb
-          ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/readme_results_regression.rb/readme_results_regression.rb
-          ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/command_timeout_regression.rb/command_timeout_regression.rb
-          ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/host_entitlements_regression.rb/host_entitlements_regression.rb
-          ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/pod_batch_regression.rb/pod_batch_regression.rb
+          ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_audit.rb/Tests/run_regression.rb/run_regression.rb
+          ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/source_fingerprint_regression.rb/source_fingerprint_regression.rb
+          ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/test_phase_regression.rb/test_phase_regression.rb
+          ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/readme_results_regression.rb/readme_results_regression.rb
+          ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/command_timeout_regression.rb/command_timeout_regression.rb
+          ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/host_entitlements_regression.rb/host_entitlements_regression.rb
+          ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/pod_batch_regression.rb/pod_batch_regression.rb
           ruby JobsByPods/ZFPlayerExtra@Pods/Tests/public_ipv6_compat_regression.rb
 
       - name: Record ReactiveObjC build configuration
@@ -163,7 +163,7 @@ jobs:
         id: owned_pods_build
         timeout-minutes: 120
         run: |
-          ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+          ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
             --phase pods --batch-pods --build-timeout 3300 \
             --architecture arm64 --output "${RUNNER_TEMP}/JobsOCStability"
 
@@ -177,7 +177,7 @@ jobs:
       - name: Run each Pod regression suite
         timeout-minutes: 180
         run: |
-          ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+          ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
             --phase tests --separate-test-builds \
             --build-timeout 1800 --test-timeout 600 \
             --architecture arm64 --simulator "${SIMULATOR_ID}" --output "${RUNNER_TEMP}/JobsOCStability"
@@ -185,7 +185,7 @@ jobs:
       - name: Audit built Keychain test host
         timeout-minutes: 10
         run: |
-          ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/host_entitlements_regression.rb/host_entitlements_regression.rb \
+          ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/host_entitlements_regression.rb/host_entitlements_regression.rb \
             "${RUNNER_TEMP}/JobsOCStability/Products/Debug-iphonesimulator/AppHost-JobsBaseUI-Unit-Tests.app/AppHost-JobsBaseUI-Unit-Tests"
 
       - name: Checkpoint completed test records
@@ -214,12 +214,12 @@ jobs:
 
       - name: Reclaim completed ApplicationTests intermediates
         timeout-minutes: 5
-        run: ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_stability_ci_disk.rb/jobs_stability_ci_disk.rb --ci tests
+        run: ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_stability_ci_disk.rb/jobs_stability_ci_disk.rb --ci tests
 
       - name: Build Simulator app
         timeout-minutes: 125
         run: |
-          ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+          ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
             --phase app --build-timeout 3600 \
             --architecture arm64 --output "${RUNNER_TEMP}/JobsOCStability"
 
@@ -250,7 +250,7 @@ jobs:
 
       - name: Reclaim completed main App intermediates
         timeout-minutes: 5
-        run: ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_stability_ci_disk.rb/jobs_stability_ci_disk.rb --ci app
+        run: ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_stability_ci_disk.rb/jobs_stability_ci_disk.rb --ci app
 
       - name: Package Simulator app
         id: package

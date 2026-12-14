@@ -138,7 +138,14 @@ Prop_strong()NSMutableArray <NSString *>*dataMutArr;
             }else{
                 imageName = [NSString stringWithFormat:@"启动页_%ld",i];
             }
-            [imageView sd_setImageWithURL:[NSURL URLWithString:self.dataMutArr[i]] placeholderImage:imageName.img];
+            UIImage *placeholderImage = nil;
+#if defined(SWIFTPM_MODULE_BUNDLE)
+            placeholderImage = [UIImage imageNamed:imageName
+                                           inBundle:SWIFTPM_MODULE_BUNDLE
+                      compatibleWithTraitCollection:nil];
+#endif
+            [imageView sd_setImageWithURL:[NSURL URLWithString:self.dataMutArr[i]]
+                        placeholderImage:placeholderImage ?: imageName.img];
         }
     };
 }

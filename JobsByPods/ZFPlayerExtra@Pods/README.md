@@ -228,7 +228,7 @@ pod install --no-repo-update
 | `Core/` | 11 | 10 | 公共入口与核心实现；公开 / 私有头由 podspec 指定 |
 | `Support/`（无目录） | 0 | 0 | 仅供当前 Pod 内部实现，按实际 subspec / private header 映射 |
 | `Resource/`（无目录） | 0 | 0 | 非代码资源；按 resources / resource_bundles 和排除规则安装 |
-| `Tests/` | 1 | 0 | 只由独立测试目标或回归 harness 使用，不进入生产 source_files |
+| `Tests/` | 3 | 2 | 只由独立测试目标或回归 harness 使用，不进入生产 source_files |
 
 `Core` 的物理目录不等于所有头文件均公开；`Support` 和测试 fixture 不作为 App 或其它 Pod 的稳定消费入口。根聚合头与 `public_header_files` 是外部引用依据。
 
@@ -236,7 +236,7 @@ pod install --no-repo-update
 
 ## <span id="jobs-toc-heading-23" data-jobs-toc="v2">十二、本轮单元验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-历史批次的 Debug / Release 单 Pod 编译证据保留；公开 IPv6 兼容的首轮热缓存通过不能证明冷模块构建，本批已补独立空缓存的原始／旧转发头失败对照和修正后冷热回归，完整宿主构建以本批提交对应的远端回执为准。本 Pod 无独立 Stability 回归；整体历史记录见根 [JobsByPods升级实施与编译验证.md](<../../项目相关报告/JobsByPods升级实施与编译验证.md>)。生产源码、测试源码、资源与工程配置的指纹一致且命令真实退出成功，才可复用对应验证记录。
+历史批次的 Debug / Release 单 Pod 编译证据保留；公开 IPv6 兼容的首轮热缓存通过不能证明冷模块构建，本批已补独立空缓存的原始／旧转发头失败对照和修正后冷热回归，完整宿主构建以本批提交对应的远端回执为准。本 Pod 已配置独立 Stability 测试；整体历史记录见根 [JobsByPods升级实施与编译验证.md](<../../项目相关报告/JobsByPods升级实施与编译验证.md>)。生产源码、测试源码、资源与工程配置的指纹一致且命令真实退出成功，才可复用对应验证记录。
 
 该 Pod 维持既有内核，纳入统一逐 Pod 和主工程编译；没有以新增代码数量作为升级验收依据。
 
@@ -244,17 +244,17 @@ pod install --no-repo-update
 
 ```shell
 cd ../..
-ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
   --phase pods --pod ZFPlayerExtra
 ```
 
-当前没有 `Stability` test_spec；单独 Pod 的编译覆盖不能等同于行为测试通过，集成场景由宿主验收。
+`Stability` 测试入口为 `ZFPlayerExtra-Unit-Stability`。在工作区选择该 scheme 后运行 Test。
 
 运行前应已安装工程依赖；runner 的 `--phase pods` 默认分别编译 Debug / Release，`--phase tests` 默认运行 Debug（JobsOCSnowflake 默认 Debug / Release），并将命令、源码指纹、日志和退出码保存到工程 `work/JobsPodsStability/`。如需固定输出目录，使用 runner 的 `--output`。
 
 **Xcode 27 的公开 IPv6 入口兼容**
 
-锁定的 [ZFPlayer 4.1.4](https://github.com/renzifeng/ZFPlayer/blob/4.1.4/ZFPlayer/Classes/Core/ZFReachabilityManager.m) 的 Reachability 实现与 [AFNetworking 4.0.1](https://github.com/AFNetworking/AFNetworking/tree/4.0.1/AFNetworking) 的 Reachability／HTTPSessionManager 实现均直接导入 `netinet6/in6.h`。宿主 [Podfile](../../Podfile) 的 `configure_apple_public_ipv6_header` 仅为 `ZFPlayer`、`AFNetworking` 两个 target 的 Debug／Release 前置 [宿主公开 IPv6 兼容头](../../ScriptsByPods/Compatibility/AppleSDK/netinet6/in6.h)，路径从 `PODS_ROOT` 相对解析，不影响其它 target 的 modules、诊断或原搜索路径。
+锁定的 [ZFPlayer 4.1.4](https://github.com/renzifeng/ZFPlayer/blob/4.1.4/ZFPlayer/Classes/Core/ZFReachabilityManager.m) 的 Reachability 实现与 [AFNetworking 4.0.1](https://github.com/AFNetworking/AFNetworking/tree/4.0.1/AFNetworking) 的 Reachability／HTTPSessionManager 实现均直接导入 `netinet6/in6.h`。宿主 [Podfile](../../Podfile) 的 `configure_apple_public_ipv6_header` 仅为 `ZFPlayer`、`AFNetworking` 两个 target 的 Debug／Release 前置 [宿主公开 IPv6 兼容头](../../Scripts/ScriptsByPods/Compatibility/AppleSDK/netinet6/in6.h)，路径从 `PODS_ROOT` 相对解析，不影响其它 target 的 modules、诊断或原搜索路径。
 
 兼容头已原字节移至宿主构建支持目录，不再由本 Pod 的 `preserve_paths` 保存；两个扩展 Pod 互不依赖。冷构建 Darwin 时，SDK 的公开头自身会包含 `netinet6/in6.h`；该上下文通过 `include_next` 保留 SDK 内部声明链，外部调用仍走公开 `netinet/in.h`。共用头的新增和内容变更均参与源码指纹。旧的 ZF 私头删除方法及其安装调用已移除，正常安装也不再因这一兼容点改写第三方源；历史忽略的 Pods 状态不由本轮回滚。
 

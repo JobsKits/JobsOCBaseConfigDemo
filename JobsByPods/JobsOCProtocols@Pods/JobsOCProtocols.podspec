@@ -53,4 +53,9 @@ JobsOCProtocols provides shared protocol definitions.
       'CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES' => 'YES'
     }
   )
+  spec.test_spec 'Stability' do |test_spec|
+    test_spec.source_files = 'Tests/**/*.{h,m}'
+    test_spec.frameworks = 'XCTest'
+    test_spec.requires_app_host = true
+  end
 end

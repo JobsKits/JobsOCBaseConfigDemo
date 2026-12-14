@@ -220,6 +220,8 @@ JobsCustomTabBarVC *tabBarController = [JobsCustomTabBarVC.alloc initWithConfigu
 
 ## <span id="jobs-toc-heading-13" data-jobs-toc="v2">七、资源说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
+Swift Package 构建从模块资源包读取引导页占位图、数字按钮背景和内置的底栏 Lottie 动画。自定义底栏动画仍可从宿主读取。
+
 - 当前 `Resource` 目录包含 74 个资源文件。
 - podspec 通过 `JobsOCToolsCore` resource bundle 递归声明图片、JSON、plist、bundle、xib、storyboard、字体、音视频和 `xcprivacy` 等资源；新增资源时继续放入真实 `Resource` 目录并复核 bundle 映射。
 
@@ -346,14 +348,14 @@ pod install --no-repo-update
 
 ```shell
 cd ../..
-ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
   --phase pods --pod JobsOCTools
 ```
 
 当前 podspec 显式提供 `Stability` test_spec。`Tests/` 与测试 fixture 只进入测试目标；真实行为断言通过后再回填结果。指定可用模拟器 UDID：
 
 ```shell
-ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
   --phase tests --pod JobsOCTools --simulator '<UDID>'
 ```
 

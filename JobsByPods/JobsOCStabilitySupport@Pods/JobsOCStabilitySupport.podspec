@@ -18,4 +18,9 @@ Pod::Spec.new do |spec|
 
   JobsPodspecKitForJobsOCStabilitySupport.apply_standard_exclude_files(spec)
   JobsPodspecKitForJobsOCStabilitySupport.apply_standard_xcconfig(spec)
+
+  spec.test_spec 'Stability' do |test_spec|
+    test_spec.source_files = 'Tests/**/*.{h,m}'
+    test_spec.frameworks = 'XCTest'
+  end
 end

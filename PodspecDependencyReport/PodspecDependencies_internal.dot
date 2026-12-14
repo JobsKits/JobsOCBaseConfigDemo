@@ -22,6 +22,7 @@ digraph PodspecDependencies {
   "JobsAppDoor";
   "JobsAppIconRibbon";
   "JobsAppTools";
+  "JobsAsyncUIKit";
   "JobsBasePopupView";
   "JobsBaseUI";
   "JobsBioKit";
@@ -32,6 +33,7 @@ digraph PodspecDependencies {
   "JobsCallBackBlockDSL";
   "JobsClass";
   "JobsClockView";
+  "JobsContactIndex";
   "JobsCountdownBtn";
   "JobsCryptography";
   "JobsCustomView";
@@ -62,16 +64,21 @@ digraph PodspecDependencies {
   "JobsNavigationTransitionMgr";
   "JobsNetWorkTools";
   "JobsOCAudioRecorder";
+  "JobsOCAvatarHistory";
   "JobsOCCalendar";
   "JobsOCComment";
   "JobsOCCountryCodeCtrl";
   "JobsOCDSL";
   "JobsOCDefs";
   "JobsOCDeviceGuard";
+  "JobsOCEditableList";
   "JobsOCExcel";
   "JobsOCGraphicCaptcha";
   "JobsOCKeyboardMgr";
+  "JobsOCListCellContextMenu";
+  "JobsOCListCellSwipeActions";
   "JobsOCMarkdown";
+  "JobsOCMediaSourceSheet";
   "JobsOCNumberStepper";
   "JobsOCOpen";
   "JobsOCPatch";
@@ -88,7 +95,9 @@ digraph PodspecDependencies {
   "JobsOCTools";
   "JobsOCUILabelScrolling";
   "JobsOCVideoRecorder";
+  "JobsOCVoicePlayback";
   "JobsOCWebSocket";
+  "JobsObjectBox";
   "JobsPresentTransitionMgr";
   "JobsProgressBar";
   "JobsRandomUtils";
@@ -493,6 +502,8 @@ digraph PodspecDependencies {
   "JobsOCAudioRecorder" -> "JobsOCDSL";
   "JobsOCAudioRecorder" -> "JobsOCDefs";
   "JobsOCAudioRecorder" -> "JobsOCTimer";
+  "JobsOCAvatarHistory" -> "JobsOCMediaSourceSheet";
+  "JobsOCAvatarHistory" -> "JobsOCTimer";
   "JobsOCCalendar" -> "JobsBlock";
   "JobsOCCalendar" -> "JobsMakes";
   "JobsOCCalendar" -> "JobsOCDSL";
@@ -524,6 +535,8 @@ digraph PodspecDependencies {
   "JobsOCDefs" -> "XYColorOC";
   "JobsOCDeviceGuard" -> "JobsBlock";
   "JobsOCDeviceGuard" -> "JobsOCDefs";
+  "JobsOCEditableList" -> "JobsOCListCellContextMenu";
+  "JobsOCEditableList" -> "JobsOCListCellSwipeActions";
   "JobsOCExcel" -> "JobsBaseUI";
   "JobsOCExcel" -> "JobsBlock";
   "JobsOCExcel" -> "JobsMakes";
@@ -655,6 +668,8 @@ digraph PodspecDependencies {
   "JobsOCVideoRecorder" -> "JobsOCDSL";
   "JobsOCVideoRecorder" -> "JobsOCDefs";
   "JobsOCVideoRecorder" -> "TKPermissionKit";
+  "JobsOCVoicePlayback" -> "JobsBaseUI";
+  "JobsOCVoicePlayback" -> "JobsMakes";
   "JobsOCWebSocket" -> "JobsBlock";
   "JobsOCWebSocket" -> "JobsOCDefs";
   "JobsOCWebSocket" -> "SRWebSocketExtra";

@@ -7,6 +7,9 @@
 
 #ifndef JobsDefineSysEnums_h
 #define JobsDefineSysEnums_h
+
+#import <Foundation/NSObjCRuntime.h>
+
 #pragma mark —— 系统相关
 /// 系统相关@当前对象类型
 #ifndef MyEnums_h

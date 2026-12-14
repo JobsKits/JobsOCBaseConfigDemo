@@ -7,6 +7,9 @@
 
 #ifndef JobsDefineActivityEnums_h
 #define JobsDefineActivityEnums_h
+
+#import <Foundation/NSObjCRuntime.h>
+
 #pragma mark —— 🎡活动相关
 /// 奖励发放
 #ifndef REWARDDISTRIBUTIONTYPE

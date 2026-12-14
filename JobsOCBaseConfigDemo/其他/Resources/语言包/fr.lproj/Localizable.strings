@@ -1850,3 +1850,13 @@
 
 "测试数据" = "Données de test";
 "真实日志" = "Journaux réels";
+
+"九宫格" = "Grille multimédia";
+"UIKit 的九宫格" = "Grille UIKit";
+"JobsAsyncUIKit 的九宫格" = "Grille JobsAsyncUIKit";
+"UIKit 与 JobsAsyncUIKit 媒体网格" = "Grilles multimédias UIKit et JobsAsyncUIKit";
+"显示" = "Afficher";
+
+"从手机相册选择" = "Choisir dans la photothèque";
+"拍摄" = "Capturer";
+"照片或视频" = "Photo ou vidéo";

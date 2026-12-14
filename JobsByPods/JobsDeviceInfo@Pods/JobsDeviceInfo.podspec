@@ -74,4 +74,9 @@ JobsDeviceInfo contains Objective-C device information, identifier, system info,
     }
   )
 
+  spec.test_spec 'Stability' do |test_spec|
+    test_spec.source_files = 'Tests/**/*.{h,m}'
+    test_spec.frameworks = 'XCTest'
+    test_spec.requires_app_host = true
+  end
 end

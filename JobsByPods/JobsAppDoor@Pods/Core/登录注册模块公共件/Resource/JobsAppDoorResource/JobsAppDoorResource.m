@@ -16,6 +16,9 @@
 @end
 
 NSBundle *JobsAppDoorResourceBundle(void){
+#if defined(SWIFTPM_MODULE_BUNDLE)
+    return SWIFTPM_MODULE_BUNDLE;
+#else
     static NSBundle *resourceBundle = nil;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
@@ -30,7 +33,9 @@ NSBundle *JobsAppDoorResourceBundle(void){
             if (resourceBundle) break;
         }
         if (!resourceBundle) resourceBundle = classBundle;
-    });return resourceBundle;
+    });
+    return resourceBundle;
+#endif
 }
 
 UIImage *_Nullable JobsAppDoorImageNamed(NSString *_Nullable imageName){

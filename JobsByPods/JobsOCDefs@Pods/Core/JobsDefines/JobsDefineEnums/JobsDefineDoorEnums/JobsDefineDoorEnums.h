@@ -7,6 +7,9 @@
 
 #ifndef JobsDefineDoorEnums_h
 #define JobsDefineDoorEnums_h
+
+#import <Foundation/NSObjCRuntime.h>
+
 #pragma mark —— 入口相关
 /// 入口@模式
 #ifndef CURRENT_PAGE_ENUM_DEFINED

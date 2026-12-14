@@ -3,12 +3,13 @@ ENV['COCOAPODS_DISABLE_STATS'] = 'true'
 
 require 'fileutils'
 require 'pathname'
+require 'rbconfig'
 require 'securerandom'
 require 'shellwords'
 
 jobs_pod_install_guard_path = File.join(
   __dir__,
-  'ScriptsByPods',
+  'Scripts/ScriptsByPods',
   'Cocoapods相关脚本',
   '【MacOS】📦Pod Install离线保护.command',
   'jobs_pod_install_offline_guard.rb', 'jobs_pod_install_offline_guard.rb'
@@ -16,11 +17,36 @@ jobs_pod_install_guard_path = File.join(
 require jobs_pod_install_guard_path
 JobsPodInstallOfflineGuard.guard!(__dir__)
 
+def generate_jobs_spm_manifests
+  spm_generator = File.join(__dir__, 'Scripts/ScriptsByPods', 'jobs_podspec_to_spm.rb', 'jobs_podspec_to_spm.rb')
+  begin
+    if !File.file?(spm_generator)
+      warn "[JobsSPM] 找不到生成器，继续 pod install：#{spm_generator}"
+    elsif !system(RbConfig.ruby, spm_generator, chdir: __dir__)
+      warn '[JobsSPM] 本地 Swift Package 清单生成失败，继续 pod install。'
+    end
+  rescue SystemCallError => error
+    warn "[JobsSPM] 生成器启动失败，继续 pod install：#{error.message}"
+  end
+end
+
+# 安装启动时先用当前沙盒生成清单。成功退出时再读取这次安装的锁文件。
+if JobsPodInstallOfflineGuard.pod_install_command?
+  generate_jobs_spm_manifests
+  at_exit do
+    install_error = $!
+    if install_error.nil? || (install_error.is_a?(SystemExit) && install_error.success?)
+      generate_jobs_spm_manifests
+    end
+  end
+end
+
+
 # ⚠️ 与 post_install 保持一致
 platform :ios, '16.6'
 
 # 同步准备当前安装进程的网络链路，让选源和后续源码下载继承同一配置。
-jobs_pod_network_dir = File.join(__dir__, 'ScriptsByPods', 'Cocoapods相关脚本', '【MacOS】🌐CocoaPods网络适配.command')
+jobs_pod_network_dir = File.join(__dir__, 'Scripts/ScriptsByPods', 'Cocoapods相关脚本', '【MacOS】🌐CocoaPods网络适配.command')
 jobs_pod_network_path = File.join(jobs_pod_network_dir, 'jobs_cocoapods_network.rb', 'jobs_cocoapods_network.rb')
 begin
   if File.file?(jobs_pod_network_path)
@@ -53,7 +79,7 @@ end
 # 源选择必须同步完成，才能影响本次依赖解析。
 jobs_specs_source_path = File.join(
   __dir__,
-  'ScriptsByPods',
+  'Scripts/ScriptsByPods',
   'Cocoapods相关脚本',
   '【MacOS】🌐CocoaPods源自动选择.command',
   'jobs_cocoapods_source.rb', 'jobs_cocoapods_source.rb'
@@ -93,7 +119,7 @@ def scripts_by_pods_script_path(script_name)
   else
     'Cocoapods相关脚本'
   end
-  File.expand_path(File.join(__dir__, 'ScriptsByPods', category, script_name, script_name))
+  File.expand_path(File.join(__dir__, 'Scripts/ScriptsByPods', category, script_name, script_name))
 end
 
 def jobs_pod_install_pure_mode?
@@ -112,8 +138,23 @@ def skip_optional_podfile_enhancement(label)
   true
 end
 
+# CocoaPods 写入工作区后同步恢复 PIF 会话。
+def recover_xcode_pif_after_pod_install!
+  script_name = '【MacOS】🧹恢复Xcode PIF构建会话.command'
+  script_path = scripts_by_pods_script_path(script_name)
+  unless File.file?(script_path)
+    raise Pod::Informative, "[PIF] 找不到恢复脚本：#{script_path}"
+  end
+
+  command = ['/bin/zsh', script_path, '--pod-install-hook', '--project-root', __dir__]
+  return if system(*command, chdir: __dir__)
+
+  raise Pod::Informative, "[PIF] 工程已集成，但 PIF 恢复失败，CocoaPods 尚未完成收尾。处理后请重新运行 pod install。\n" \
+                          "如需单独恢复和验证 PIF，可运行：#{Shellwords.join(command)}"
+end
+
 # 统一执行 pod install 后置脚本；纯净模式和子脚本失败都不阻断安装结果。
-def run_pod_install_post_scripts
+def run_pod_install_post_scripts(pif_recovered: false)
   return if skip_optional_podfile_enhancement('PodInstallPostScripts')
 
   script_name = '【MacOS】📦Pod Install离线保护.command'
@@ -128,7 +169,11 @@ def run_pod_install_post_scripts
     arguments << '--check-only'
   end
   succeeded = system(
-    { 'JOBS_POD_INSTALL_HOOK' => '1', 'JOBS_POD_INSTALL_INTERACTION' => JobsPodInstallOfflineGuard.interaction_mode },
+    {
+      'JOBS_POD_INSTALL_HOOK' => '1',
+      'JOBS_POD_INSTALL_INTERACTION' => JobsPodInstallOfflineGuard.interaction_mode,
+      'JOBS_POD_INSTALL_PIF_RECOVERED' => pif_recovered ? '1' : nil
+    },
     '/bin/zsh',
     *arguments,
     chdir: __dir__
@@ -260,7 +305,7 @@ end
 def configure_apple_public_ipv6_header(target)
   return unless %w[ZFPlayer AFNetworking].include?(target.name)
 
-  compatibility = '$(PODS_ROOT)/../ScriptsByPods/Compatibility/AppleSDK'
+  compatibility = '$(PODS_ROOT)/../Scripts/ScriptsByPods/Compatibility/AppleSDK'
   target.build_configurations.each do |config|
     existing = config.build_settings.fetch('HEADER_SEARCH_PATHS', '$(inherited)')
     paths = existing.is_a?(Array) ? existing.dup : Shellwords.split(existing.to_s)
@@ -637,5 +682,6 @@ end
 post_integrate do |installer|
   protect_jobs_host_privacy_manifest
   patch_pods_project_podfile_references(installer)
-  run_pod_install_post_scripts
+  recover_xcode_pif_after_pod_install! unless installer.update
+  run_pod_install_post_scripts(pif_recovered: !installer.update)
 end

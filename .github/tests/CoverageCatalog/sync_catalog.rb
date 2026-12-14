@@ -12,11 +12,12 @@ require 'tmpdir'
 
 # 只维护当前巡检输入快照；文档清单直接复用实际打包器，业务动作和断言不生成或删减。
 class JobsCoverageCatalog
-  COVERAGE = 'ScriptsByPods/自动化测试相关脚本/【MacOS】🧪iOS自动巡检.command/Coverage'.freeze
+  POD_SCRIPTS = 'Scripts/ScriptsByPods'.freeze
+  COVERAGE = File.join(POD_SCRIPTS, '自动化测试相关脚本/【MacOS】🧪iOS自动巡检.command/Coverage').freeze
   DOCUMENT_CLASS = 'JobsOCMarkdownDocumentDemoVC'.freeze
   DOCUMENT_PREFIX = (DOCUMENT_CLASS + '.').freeze
   SOURCE_KEYS = %w[source implementationSource headerSource documentPath registrationSources].freeze
-  PATH_PREFIX = %r{\A(?:JobsOCBaseConfigDemo|Libs|JobsLibs|JobsByPods|ScriptsByPods|ScriptsByDevTools|OCDoc\.md|\.github|\.jobs-markdown-toc|\.agents)/}.freeze
+  PATH_PREFIX = %r{\A(?:JobsOCBaseConfigDemo|Libs|JobsLibs|JobsByPods|Scripts|ScriptsByPods|ScriptsByDevTools|OCDoc\.md|\.github|\.jobs-markdown-toc|\.agents)/}.freeze
 
   def initialize(root)
     @root = File.realpath(root)
@@ -48,15 +49,16 @@ class JobsCoverageCatalog
     path = path.sub(%r{\AJobsOCBaseConfigDemo/启动配置/AppDelegate & SceneDelegate/SceneDelegate/}, 'JobsOCBaseConfigDemo/入口/SceneDelegate/')
     path = path.sub(%r{\AJobsOCBaseConfigDemo/启动配置/JobsAppIconRibbon/}, 'Libs/构建工具/JobsAppIconRibbon/')
     path = path.sub(%r{\ALibs/构建工具/JobsAppIconRibbon@Pods/}, 'JobsByPods/JobsAppIconRibbon@Pods/')
-    path = path.sub(%r{\AScriptsByDevTools/}, 'ScriptsByPods/自动化测试相关脚本/')
-    if path.match?(%r{\AScriptsByPods/[^/]+(?:/|\z)})
-      name = path.split('/')[1]
+    path = path.sub(%r{\AScriptsByDevTools/}, "#{POD_SCRIPTS}/自动化测试相关脚本/")
+    path = path.sub(%r{\AScriptsByPods/}, "#{POD_SCRIPTS}/")
+    if path.start_with?("#{POD_SCRIPTS}/")
+      name = path.delete_prefix("#{POD_SCRIPTS}/").split('/').first
       unless %w[自动化测试相关脚本 Cocoapods相关脚本].include?(name) || File.exist?(File.join(@root, path))
         found = %w[自动化测试相关脚本 Cocoapods相关脚本].select do |category|
-          File.exist?(File.join(@root, 'ScriptsByPods', category, name))
+          name && File.exist?(File.join(@root, POD_SCRIPTS, category, name))
         end
         raise "脚本归档位置不唯一：#{value}" if found.size > 1
-        path = path.sub('ScriptsByPods/', "ScriptsByPods/#{found.first}/") if found.size == 1
+        path = path.sub("#{POD_SCRIPTS}/", "#{POD_SCRIPTS}/#{found.first}/") if found.size == 1
       end
     end
     {

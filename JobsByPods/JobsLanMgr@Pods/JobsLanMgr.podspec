@@ -118,4 +118,9 @@ including NSString, NSBundle, NSObject categories, and other support classes.
 
   spec.resource_bundles = (spec.attributes_hash['resource_bundles'] || {}).merge('JobsLanMgrPrivacy' => ['Resource/PrivacyInfo.xcprivacy'])
 
+  spec.test_spec 'Stability' do |test_spec|
+    test_spec.source_files = 'Tests/**/*.{h,m}'
+    test_spec.frameworks = 'XCTest'
+    test_spec.requires_app_host = true
+  end
 end

@@ -90,4 +90,9 @@ This provides the base This object used by Jobs Objective-C projects.
 
   JobsPodspecKitForThis.apply_standard_xcconfig(spec)
 
+  spec.test_spec 'Stability' do |test_spec|
+    test_spec.source_files = 'Tests/**/*.{h,m}'
+    test_spec.frameworks = 'XCTest'
+    test_spec.requires_app_host = true
+  end
 end

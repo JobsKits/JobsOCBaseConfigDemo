@@ -7,10 +7,359 @@
 
 #import "JobsOCBaseConfigDemoTests.h"
 
+#if __has_include(<JobsOCMediaSourceSheet/JobsOCMediaSourceSheet.h>)
+#import <JobsOCMediaSourceSheet/JobsOCMediaSourceSheet.h>
+#else
+#import "../JobsOCBaseConfigDemo/业务逻辑/Common/JobsOCMediaSourceSheet/JobsOCMediaSourceSheetViewController/JobsOCMediaSourceSheetViewController.h"
+#endif
+
+#if __has_include(<JobsOCUILabelScrolling/JobsOCUILabelScrolling.h>)
+#import <JobsOCUILabelScrolling/JobsOCUILabelScrolling.h>
+#else
+#import "JobsOCUILabelScrolling.h"
+#endif
+
 // 用途：实现自动化测试；验证宿主 Bundle、计时器前后台与手动暂停、开屏、手势页、下拉选择及蓝牙页面的基础回归。
 // 运行：在 Xcode 的 JobsOCBaseConfigDemoTests 测试 Target 执行，或由现有 CI 调用；不编入主 App。
 
+static NSData *JobsMomentRenderedPixels(UIView *label) {
+    id contents = label.layer.sublayers.firstObject.contents;
+    if (!contents || CFGetTypeID((__bridge CFTypeRef)contents) != CGImageGetTypeID()) {
+        return nil;
+    }
+    CGImageRef image = (__bridge CGImageRef)contents;
+    return CFBridgingRelease(CGDataProviderCopyData(CGImageGetDataProvider(image)));
+}
+
 @implementation JobsOCBaseConfigDemoTests
+
+- (void)testMediaSourceSheetFadesBackdropInPlaceWhilePanelSlides {
+    UIWindowScene *scene = nil;
+    for (UIScene *candidate in UIApplication.sharedApplication.connectedScenes) {
+        if ([candidate isKindOfClass:UIWindowScene.class] &&
+            candidate.activationState == UISceneActivationStateForegroundActive) {
+            scene = (UIWindowScene *)candidate;
+            break;
+        }
+    }
+    XCTAssertNotNil(scene);
+    if (!scene) {
+        return;
+    }
+
+    UIWindow *previousWindow = scene.keyWindow;
+    UIWindow *window = [[UIWindow alloc] initWithWindowScene:scene];
+    UIViewController *presenter = [[UIViewController alloc] init];
+    window.rootViewController = presenter;
+    [window makeKeyAndVisible];
+    @try {
+        for (NSNumber *option in @[@(JobsOCMediaSourceCancel), @(JobsOCMediaSourceCamera)]) {
+            JobsOCMediaSource expected = option.integerValue;
+            XCTestExpectation *selection = [self expectationWithDescription:@"选择回调在面板完全关闭后执行"];
+            selection.assertForOverFulfill = YES;
+            BOOL presented = [JobsOCMediaSourceSheetViewController presentFrom:presenter
+                                                                  libraryTitle:@"相册"
+                                                                   cameraTitle:@"拍摄"
+                                                                   cancelTitle:@"取消"
+                                                                     selection:^(JobsOCMediaSource source) {
+                XCTAssertEqual(source, expected);
+                XCTAssertNil(presenter.presentedViewController);
+                [selection fulfill];
+            }];
+            XCTAssertTrue(presented);
+            UIViewController *sheet = presenter.presentedViewController;
+            XCTAssertNotNil(sheet);
+            if (!sheet) {
+                [selection fulfill];
+                return;
+            }
+            UIControl *backdrop = [sheet valueForKey:@"backdrop"];
+            UIView *surface = [sheet valueForKey:@"sheetSurface"];
+            XCTAssertEqual(backdrop.superview, sheet.view);
+            XCTAssertEqual(surface.superview, sheet.view);
+            if (!UIAccessibilityIsReduceMotionEnabled()) {
+                [self assertBackdrop:backdrop fadesWhileSurfaceMoves:surface];
+                NSPredicate *settled = [NSPredicate predicateWithBlock:^BOOL(id object, NSDictionary *bindings) {
+                    CALayer *layer = surface.layer.presentationLayer;
+                    return layer && fabs(layer.affineTransform.ty) < 0.5;
+                }];
+                XCTNSPredicateExpectation *entrance = [[XCTNSPredicateExpectation alloc] initWithPredicate:settled object:surface];
+                XCTAssertEqual([XCTWaiter waitForExpectations:@[entrance] timeout:1], XCTWaiterResultCompleted);
+            }
+            [sheet.view layoutIfNeeded];
+            [self assertBackdropFrame:backdrop.frame matchesViewport:sheet.view.bounds];
+
+            if (expected == JobsOCMediaSourceCancel) {
+                [backdrop sendActionsForControlEvents:UIControlEventTouchUpInside];
+            } else {
+                UIStackView *panel = [sheet valueForKey:@"panel"];
+                UIStackView *sources = (UIStackView *)panel.arrangedSubviews.firstObject;
+                UIButton *camera = (UIButton *)sources.arrangedSubviews.firstObject;
+                XCTAssertEqualObjects(camera.accessibilityIdentifier, @"jobs.mediaSource.camera");
+                [camera sendActionsForControlEvents:UIControlEventTouchUpInside];
+            }
+            if (!UIAccessibilityIsReduceMotionEnabled()) {
+                [self assertBackdrop:backdrop fadesWhileSurfaceMoves:surface];
+            }
+            XCTAssertEqual([XCTWaiter waitForExpectations:@[selection] timeout:2], XCTWaiterResultCompleted);
+        }
+    } @finally {
+        window.hidden = YES;
+        [previousWindow makeKeyWindow];
+    }
+}
+
+- (void)assertBackdrop:(UIControl *)backdrop fadesWhileSurfaceMoves:(UIView *)surface {
+    CFTimeInterval deadline = CACurrentMediaTime() + 0.6;
+    while (CACurrentMediaTime() < deadline) {
+        CALayer *backdropLayer = backdrop.layer.presentationLayer;
+        CALayer *viewportLayer = backdrop.superview.layer.presentationLayer;
+        CALayer *surfaceLayer = surface.layer.presentationLayer;
+        if (backdropLayer && viewportLayer && surfaceLayer) {
+            CGFloat offset = surfaceLayer.affineTransform.ty;
+            if (backdropLayer.opacity > 0.07 && backdropLayer.opacity < 0.93 &&
+                offset > 1 && offset < CGRectGetHeight(surface.bounds) - 1) {
+                [self assertBackdropFrame:backdropLayer.frame matchesViewport:viewportLayer.bounds];
+                XCTAssertTrue(CGAffineTransformIsIdentity(backdropLayer.affineTransform));
+                return;
+            }
+        }
+        [NSRunLoop.mainRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.008]];
+    }
+    XCTFail(@"遮罩应当原地渐变，只有底部面板发生位移");
+}
+
+- (void)assertBackdropFrame:(CGRect)backdropFrame matchesViewport:(CGRect)viewport {
+    NSString *frames = [NSString stringWithFormat:@"遮罩 %@，视窗 %@",
+                        NSStringFromCGRect(backdropFrame), NSStringFromCGRect(viewport)];
+    XCTAssertEqualWithAccuracy(CGRectGetMinX(backdropFrame), CGRectGetMinX(viewport), 0.5, @"%@", frames);
+    XCTAssertEqualWithAccuracy(CGRectGetMinY(backdropFrame), CGRectGetMinY(viewport), 0.5, @"%@", frames);
+    XCTAssertEqualWithAccuracy(CGRectGetWidth(backdropFrame), CGRectGetWidth(viewport), 0.5, @"%@", frames);
+    XCTAssertEqualWithAccuracy(CGRectGetHeight(backdropFrame), CGRectGetHeight(viewport), 0.5, @"%@", frames);
+}
+
+- (void)testHomeProgressRowsKeepTheirFixedIconAndPlayInTheTitle {
+    Class groupClass = NSClassFromString(@"JobsOCRootFoldTableCell");
+    Class modelClass = NSClassFromString(@"UIViewModel");
+    Class progressCellClass = NSClassFromString(@"JobsOCRootProgressDemoItemCell");
+    XCTAssertNotNil(groupClass);
+    XCTAssertNotNil(modelClass);
+    XCTAssertNotNil(progressCellClass);
+    if (!groupClass || !modelClass || !progressCellClass) {
+        return;
+    }
+    UITableViewCell<UITableViewDataSource> *group = [[groupClass alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nil];
+    NSString *longTitle = @"自定义进度条（进度值、前进方向与持续循环的充电动效）";
+    NSArray <NSString *>*classes = @[@"JobsProgressVC", @"JobsSysProgressDemoVC", @"JobsProgressDemoVC", @"JobsAsyncUIKitDemoVC"];
+    NSMutableArray *models = NSMutableArray.array;
+    for (NSString *name in classes) {
+        NSObject *model = [modelClass new];
+        NSString *title = [name isEqualToString:@"JobsProgressDemoVC"] ? [@"🔋 " stringByAppendingString:longTitle] : name;
+        Class demoClass = NSClassFromString(name);
+        XCTAssertNotNil(demoClass);
+        [model setValue:demoClass forKey:@"cls"];
+        [[model valueForKey:@"textModel"] setValue:title forKey:@"text"];
+        [models addObject:model];
+    }
+    [group setValue:models forKey:@"items"];
+
+    UITableView *table = [[UITableView alloc] initWithFrame:CGRectMake(0, 0, 250, 220) style:UITableViewStylePlain];
+    NSMutableArray <NSData *>*iconData = NSMutableArray.array;
+    for (NSUInteger index = 0; index < models.count; index++) {
+        UITableViewCell *cell = [group tableView:table cellForRowAtIndexPath:[NSIndexPath indexPathForRow:index inSection:0]];
+        cell.frame = CGRectMake(0, 0, 250, 50);
+        [cell setNeedsLayout];
+        [cell layoutIfNeeded];
+        XCTAssertNotNil(cell.imageView.image);
+        XCTAssertEqual(cell.imageView.image.renderingMode, UIImageRenderingModeAlwaysTemplate);
+        if (index == 3) {
+            XCTAssertFalse([cell isKindOfClass:progressCellClass]);
+            continue;
+        }
+        XCTAssertTrue([cell isKindOfClass:progressCellClass]);
+        if (![cell isKindOfClass:progressCellClass]) {
+            continue;
+        }
+        UIView *animation = [cell valueForKey:@"chargingAnimation"];
+        CGRect animationFrame = animation.frame;
+        CGRect titleFrame = cell.textLabel.frame;
+        CGRect iconFrame = cell.imageView.frame;
+        XCTAssertLessThan(CGRectGetMaxX(iconFrame), CGRectGetMinX(animationFrame));
+        XCTAssertLessThan(CGRectGetMaxX(animationFrame), CGRectGetMinX(titleFrame));
+        XCTAssertEqualWithAccuracy(CGRectGetMidY(animationFrame), CGRectGetMidY(titleFrame), 0.5);
+        XCTAssertTrue(CGRectContainsRect(cell.contentView.bounds, animationFrame));
+        XCTAssertEqual(animation.subviews.count, 3);
+        for (UIView *segment in animation.subviews) {
+            XCTAssertTrue(CGRectContainsRect(animation.bounds, segment.frame));
+        }
+        [cell setNeedsLayout];
+        [cell layoutIfNeeded];
+        XCTAssertTrue(CGRectEqualToRect(titleFrame, cell.textLabel.frame));
+        XCTAssertTrue(CGRectEqualToRect(animationFrame, animation.frame));
+        UIImage *icon = cell.imageView.image;
+        NSData *pixels = UIImagePNGRepresentation(icon);
+        XCTAssertNotNil(pixels);
+        if (pixels) {
+            XCTAssertFalse([iconData containsObject:pixels]);
+            [iconData addObject:pixels];
+        }
+        NSInteger phases[] = {0, 1, 2, 0};
+        for (NSUInteger sample = 0; sample < 4; sample++) {
+            NSInteger phase = phases[sample];
+            void (*update)(id, SEL, NSInteger) = (void *)objc_msgSend;
+            update(cell, NSSelectorFromString(@"updateChargingPhase:"), phase);
+            NSUInteger lit = 0;
+            for (UIView *segment in animation.subviews) {
+                if (CGColorGetAlpha(segment.backgroundColor.CGColor) > 0.9) {
+                    lit++;
+                }
+            }
+            XCTAssertEqual(lit, UIAccessibilityIsReduceMotionEnabled() ? 3 : phase + 1);
+        }
+        XCTAssertTrue(CGRectEqualToRect(animationFrame, animation.frame));
+        XCTAssertTrue(CGRectEqualToRect(iconFrame, cell.imageView.frame));
+        XCTAssertEqualObjects(cell.imageView.image, icon);
+        if (index == 2) {
+            XCTAssertEqualObjects(cell.textLabel.text, longTitle);
+        }
+    }
+}
+
+- (void)testHomeDemoTitleAndLeadingIconUseIndependentViews {
+    Class groupClass = NSClassFromString(@"JobsOCRootFoldTableCell");
+    Class modelClass = NSClassFromString(@"UIViewModel");
+    XCTAssertNotNil(groupClass);
+    XCTAssertNotNil(modelClass);
+    if (!groupClass || !modelClass) {
+        return;
+    }
+
+    UITableViewCell<UITableViewDataSource> *group = [[groupClass alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nil];
+    NSString *longTitle = @"手写板｜本地保存编码、字迹恢复与未保存离开确认";
+    NSString *emojiTitle = [@"👩🏽‍💻 " stringByAppendingString:longTitle];
+    NSObject *emojiModel = [modelClass new];
+    NSObject *plainModel = [modelClass new];
+    [[emojiModel valueForKey:@"textModel"] setValue:emojiTitle forKey:@"text"];
+    [[plainModel valueForKey:@"textModel"] setValue:longTitle forKey:@"text"];
+    [plainModel setValue:NSClassFromString(@"JobsAsyncUIKitDemoVC") forKey:@"cls"];
+    [group setValue:@[emojiModel, plainModel] forKey:@"items"];
+
+    UITableView *table = [[UITableView alloc] initWithFrame:CGRectMake(0, 0, 320, 100)
+                                                    style:UITableViewStylePlain];
+    UITableViewCell *emojiCell = [group tableView:table cellForRowAtIndexPath:[NSIndexPath indexPathForRow:0 inSection:0]];
+    UITableViewCell *plainCell = [group tableView:table cellForRowAtIndexPath:[NSIndexPath indexPathForRow:1 inSection:0]];
+    NSArray <UITableViewCell *>*cells = @[emojiCell, plainCell];
+    for (UITableViewCell *cell in cells) {
+        cell.frame = CGRectMake(0, 0, 320, 50);
+        [cell setNeedsLayout];
+        [cell layoutIfNeeded];
+        XCTAssertEqualObjects(cell.textLabel.text, longTitle);
+        XCTAssertNotNil(cell.imageView.image);
+        XCTAssertTrue(CGSizeEqualToSize(cell.imageView.image.size, CGSizeMake(22, 22)));
+        XCTAssertLessThan(CGRectGetMidX(cell.imageView.frame), CGRectGetMinX(cell.textLabel.frame));
+    }
+    XCTAssertEqualObjects([[emojiModel valueForKey:@"textModel"] valueForKey:@"text"], emojiTitle);
+    XCTAssertEqual(emojiCell.imageView.image.renderingMode, UIImageRenderingModeAlwaysOriginal);
+    XCTAssertEqual(plainCell.imageView.image.renderingMode, UIImageRenderingModeAlwaysTemplate);
+    XCTAssertEqualWithAccuracy(CGRectGetMidX(emojiCell.imageView.frame), CGRectGetMidX(plainCell.imageView.frame), 0.5);
+    XCTAssertEqualWithAccuracy(CGRectGetMinX(emojiCell.textLabel.frame), CGRectGetMinX(plainCell.textLabel.frame), 0.5);
+
+    UILabel *label = emojiCell.textLabel;
+    CGRect initialIconFrame = emojiCell.imageView.frame;
+    UIImage *initialIcon = emojiCell.imageView.image;
+    JobsLabelScrollConfiguration *configuration = JobsLabelScrollConfiguration.continuousConfiguration();
+    configuration.byStartDelay(0)
+        .bySpeed(60)
+        .byTimerType(JobsTimerTypeGCD)
+        .byRespectsReduceMotion(NO);
+    label.byTextScroll(configuration);
+    label.byStartTextScroll();
+    Class scrollLayerClass = NSClassFromString(@"JobsCoreTextScrollLayer");
+    NSPredicate *textMoved = [NSPredicate predicateWithBlock:^BOOL(UILabel *movingLabel, NSDictionary *bindings) {
+        for (CALayer *viewport in movingLabel.layer.sublayers) {
+            for (CALayer *layer in viewport.sublayers) {
+                if ([layer isKindOfClass:scrollLayerClass] && layer.affineTransform.tx < -1) {
+                    return YES;
+                }
+            }
+        }
+        return NO;
+    }];
+    XCTNSPredicateExpectation *movement = [[XCTNSPredicateExpectation alloc] initWithPredicate:textMoved object:label];
+    XCTAssertEqual([XCTWaiter waitForExpectations:@[movement] timeout:3], XCTWaiterResultCompleted);
+    XCTAssertTrue(CGRectEqualToRect(emojiCell.imageView.frame, initialIconFrame));
+    XCTAssertEqualObjects(emojiCell.imageView.image, initialIcon);
+    label.byStopTextScroll();
+}
+
+- (void)testMomentsAuthorAndBodyRerenderWithTheme {
+    Class postClass = NSClassFromString(@"JobsAsyncUIKitMomentPost");
+    Class cellClass = NSClassFromString(@"JobsAsyncUIKitMomentCell");
+    XCTAssertNotNil(postClass);
+    XCTAssertNotNil(cellClass);
+    if (!postClass || !cellClass) {
+        return;
+    }
+    id (*samplePost)(Class, SEL, NSUInteger) = (void *)objc_msgSend;
+    id post = samplePost(postClass, NSSelectorFromString(@"sampleWithIndex:"), 2);
+    UITableViewCell *cell = [[cellClass alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nil];
+    cell.frame = CGRectMake(0, 0, 360, 180);
+    void (*configureCell)(UITableViewCell *, SEL, id, NSArray *) = (void *)objc_msgSend;
+    configureCell(cell, NSSelectorFromString(@"configureWithPost:mediaItems:"), post, @[]);
+    [cell layoutIfNeeded];
+
+    UIView *author = [cell valueForKey:@"authorLabel"];
+    UIView *body = [cell valueForKey:@"bodyLabel"];
+    XCTAssertEqualObjects(author.accessibilityIdentifier, @"jobs.asyncUIKit.moments.author.3");
+    XCTAssertEqualObjects(body.accessibilityIdentifier, @"jobs.asyncUIKit.moments.body.3");
+    XCTAssertEqualObjects([author valueForKey:@"text"], @"👩🏽‍💻 周远");
+
+    JobsThemeCenter *center = JobsThemeCenter.shared;
+    JobsThemeStyle originalStyle = center.currentStyle;
+    BOOL originalFollowingSystem = center.followingSystem;
+    NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
+    NSDictionary *originalDefaults = @{
+        @"JobsTheme.currentStyle": [defaults objectForKey:@"JobsTheme.currentStyle"] ?: NSNull.null,
+        @"JobsTheme.followingSystem": [defaults objectForKey:@"JobsTheme.followingSystem"] ?: NSNull.null
+    };
+    @try {
+        NSData *previousAuthor;
+        NSData *previousBody;
+        for (JobsThemeStyle style in @[JobsThemeStyleLight, JobsThemeStyleDark, JobsThemeStyleLight]) {
+            center.setStyle(style);
+            [author layoutIfNeeded];
+            [body layoutIfNeeded];
+            UIColor *expected = center.resolvedColorForKey(JobsThemeColorKeyTextPrimary);
+            XCTAssertEqualObjects([author valueForKey:@"textColor"], expected);
+            XCTAssertEqualObjects([body valueForKey:@"textColor"], expected);
+
+            NSPredicate *rerendered = [NSPredicate predicateWithBlock:^BOOL(id unused, NSDictionary *bindings) {
+                NSData *authorPixels = JobsMomentRenderedPixels(author);
+                NSData *bodyPixels = JobsMomentRenderedPixels(body);
+                return authorPixels.length > 0 && bodyPixels.length > 0
+                    && ![authorPixels isEqualToData:previousAuthor]
+                    && ![bodyPixels isEqualToData:previousBody];
+            }];
+            XCTNSPredicateExpectation *changed = [[XCTNSPredicateExpectation alloc] initWithPredicate:rerendered object:cell];
+            XCTAssertEqual([XCTWaiter waitForExpectations:@[changed] timeout:5], XCTWaiterResultCompleted);
+            previousAuthor = JobsMomentRenderedPixels(author);
+            previousBody = JobsMomentRenderedPixels(body);
+        }
+    } @finally {
+        center.setStyle(originalStyle);
+        if (originalFollowingSystem) {
+            [center followSystem];
+        }
+        for (NSString *key in originalDefaults) {
+            id value = originalDefaults[key];
+            if (value == NSNull.null) {
+                [defaults removeObjectForKey:key];
+            } else {
+                [defaults setObject:value forKey:key];
+            }
+        }
+    }
+}
 
 -(void)setUp {
     jobsByVoidBlock action = ((jobsByVoidBlock (*)(__typeof__(self), SEL))JobsBlockInstanceMethodIMP(JobsOCBaseConfigDemoTests.class, @selector(jobsSetUp)))(self, @selector(jobsSetUp));

@@ -11,6 +11,9 @@
 
 + (JobsRetNSBundleByVoidBlock _Nonnull)resourceBundle {
     return ^NSBundle *{
+#if defined(SWIFTPM_MODULE_BUNDLE)
+        return SWIFTPM_MODULE_BUNDLE;
+#else
         NSBundle *classBundle = [NSBundle bundleForClass:self];
         NSURL *bundleURL = [classBundle URLForResource:@"JobsGestureLockResources" withExtension:@"bundle"];
         if (bundleURL) {
@@ -21,7 +24,9 @@
         if (mainBundleURL) {
             NSBundle *bundle = [NSBundle bundleWithURL:mainBundleURL];
             if (bundle) return bundle;
-        };return classBundle ?: NSBundle.mainBundle;
+        }
+        return classBundle ?: NSBundle.mainBundle;
+#endif
     };
 }
 

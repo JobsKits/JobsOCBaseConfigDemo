@@ -6,6 +6,7 @@
 //
 
 #import "UITabBar+TLAnimation.h"
+#import <JobsByOCPods/NSMutableArray+Extra.h>
 #import <JobsOCDSL/UITabBar+DSL.h>
 
 @implementation UITabBar (TLAnimation)

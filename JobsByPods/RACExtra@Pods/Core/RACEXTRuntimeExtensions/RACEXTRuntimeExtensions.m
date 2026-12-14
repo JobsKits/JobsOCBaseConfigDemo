@@ -7,6 +7,8 @@
 
 #import "RACEXTRuntimeExtensions.h"
 
+#if !defined(SWIFT_PACKAGE)
+
 rac_propertyAttributes *rac_copyPropertyAttributes (objc_property_t property) {
     const char * const attrString = property_getAttributes(property);
     if (!attrString) {
@@ -174,3 +176,5 @@ Method rac_getImmediateInstanceMethod (Class aClass, SEL aSelector) {
     free(methods);
     return foundMethod;
 }
+
+#endif /* SWIFT_PACKAGE */

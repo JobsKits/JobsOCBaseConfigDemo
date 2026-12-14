@@ -81,4 +81,9 @@ UIKit maker callbacks and UIView animation / transition signatures are centraliz
   spec.exclude_files = Array(spec.attributes_hash['exclude_files']) + ['Resource/icon.png']
   spec.preserve_paths = Array(spec.attributes_hash['preserve_paths']) + ['Resource/icon.png']
 
+  spec.test_spec 'Stability' do |test_spec|
+    test_spec.source_files = 'Tests/**/*.{h,m}'
+    test_spec.frameworks = 'XCTest'
+    test_spec.requires_app_host = true
+  end
 end

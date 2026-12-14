@@ -1,0 +1,21 @@
+# <span id="前言">JobsAvatarInitials</span>
+
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
+
+[toc]
+
+---
+
+## 一、<span id="behavior">头像文字和底色</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+去掉昵称首尾空白后，取第一个完整字符。英文字母显示大写，保留汉字、数字、旗帜和组合 Emoji。大写转换会产生多个字符时显示原字符。空昵称显示 `#`。
+
+先对完整昵称做 Unicode NFKC 归一化，再以 `en_US_POSIX` 转小写，对 UTF-8 字节计算 32 位 FNV-1a。哈希映射到十种固定底色，空昵称取第十色。调用方可显示白字，并按界面配置头像尺寸与圆角。
+
+## 二、<span id="integration">工程接入</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+在宿主 `Podfile.deps` 声明 `pod 'JobsAvatarInitials', :path => './JobsByPods/JobsAvatarInitials@Pods', :testspecs => ['Stability']`。导入 `<JobsAvatarInitials/JobsAvatarInitials.h>` 后，使用 `textForName:` 和 `backgroundColorForName:`。
+
+安装依赖后，运行 `JobsAvatarInitials-Unit-Stability` XCTest target。 [测试源码](./Tests/JobsAvatarInitialsTests.m)
+
+<a id="🔚" href="#前言">返回首页</a>

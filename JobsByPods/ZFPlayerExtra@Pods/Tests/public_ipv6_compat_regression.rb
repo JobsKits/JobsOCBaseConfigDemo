@@ -21,7 +21,7 @@ check = lambda do |condition, message|
 end
 config = Struct.new(:build_settings)
 target = Struct.new(:name, :build_configurations)
-compatibility = '$(PODS_ROOT)/../ScriptsByPods/Compatibility/AppleSDK'
+compatibility = '$(PODS_ROOT)/../Scripts/ScriptsByPods/Compatibility/AppleSDK'
 debug = config.new({ 'CLANG_ENABLE_MODULES' => 'YES', 'OTHER_CFLAGS' => '$(inherited) -Werror' })
 release = config.new({ 'HEADER_SEARCH_PATHS' => '$(inherited) "a path with spaces"' })
 selected = target.new('ZFPlayer', [debug, release])
@@ -54,8 +54,8 @@ Dir.mktmpdir('jobs-ipv6-source-unchanged-') do |fixture|
 end
 eval(production, TOPLEVEL_BINDING, podfile)
 
-require File.join(root, 'ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_stability_sources.rb/jobs_stability_sources.rb')
-relative = 'ScriptsByPods/Compatibility/AppleSDK/netinet6/in6.h'
+require File.join(root, 'Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_stability_sources.rb/jobs_stability_sources.rb')
+relative = 'Scripts/ScriptsByPods/Compatibility/AppleSDK/netinet6/in6.h'
 check.call(JobsStabilitySources.paths(root).include?(File.join(root, relative)), 'Compatibility header is outside source freeze inputs')
 Dir.mktmpdir('jobs-zf-source-freeze-') do |fixture|
   header = File.join(fixture, relative)
@@ -104,7 +104,7 @@ Dir.mktmpdir('jobs-zf-cold-modules-') do |fixture|
   check.call(!success && output.match?(/private header|do not include netinet6\/in6\.h/), 'Original private-header negative control did not fail as expected')
   success, output, = compile.call('previous', File.dirname(previous), '-O0', true)
   check.call(!success && output.include?("incomplete type 'struct in6_addr'"), 'Public-only shim no longer reproduces the cold Darwin failure')
-  compatibility_path = File.join(root, 'ScriptsByPods/Compatibility/AppleSDK')
+  compatibility_path = File.join(root, 'Scripts/ScriptsByPods/Compatibility/AppleSDK')
   { 'Debug' => '-O0', 'Release' => '-Os' }.each do |configuration, optimization|
     { 'pch-first' => true, 'public-first' => false }.each do |order, prefix|
       label = "#{configuration}-#{order}"

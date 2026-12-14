@@ -62,6 +62,8 @@ JobsIconfont@Pods
 - `Resource` 只保存框架内置资源和治理清单，不由业务层直接读取。
 - URL、Unicode、字体内部名称、资源 bundle 查找和 SDWebImage 配置均为私有实现。
 
+Swift Package 构建通过模块资源包注册内置 TTF，并按同一位置加载组件资源。CocoaPods 构建继续读取 `JobsIconfontAssets.bundle`。
+
 ## <span id="jobs-toc-heading-4" data-jobs-toc="v2">四、依赖与引用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 直接依赖 `SDWebImage`，统一由 `JobsIconfontManager` 管理请求、缓存和取消。
@@ -157,14 +159,14 @@ JobsIconfont@Pods
 
 ```shell
 cd ../..
-ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
   --phase pods --pod JobsIconfont
 ```
 
 当前 podspec 显式提供 `Stability` test_spec。`Tests/` 与测试 fixture 只进入测试目标；真实行为断言通过后再回填结果。指定可用模拟器 UDID：
 
 ```shell
-ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
   --phase tests --pod JobsIconfont --simulator '<UDID>'
 ```
 

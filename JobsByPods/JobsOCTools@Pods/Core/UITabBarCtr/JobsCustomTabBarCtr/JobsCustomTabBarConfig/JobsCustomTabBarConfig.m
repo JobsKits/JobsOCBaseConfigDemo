@@ -6,6 +6,8 @@
 //
 
 #import "JobsCustomTabBarConfig.h"
+#import <JobsByOCPods/NSMutableArray+Extra.h>
+#import <JobsMakes/JobsMakes.h>
 
 @interface JobsCustomTabBarConfig ()
 

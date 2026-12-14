@@ -6,6 +6,7 @@
 //
 
 #import "SoundBtn.h"
+#import <AudioToolbox/AudioToolbox.h>
 #import <JobsBaseUI/NSObject+Extra.h>
 #import <JobsBaseUI/UIControl+XY.h>
 
@@ -23,7 +24,19 @@
 
 - (void)touchesBegan:(NSSet *)touches
            withEvent:(UIEvent*)event{
+#if defined(SWIFTPM_MODULE_BUNDLE)
+    NSURL *soundURL = [SWIFTPM_MODULE_BUNDLE URLForResource:@"Sound" withExtension:@"wav"];
+    SystemSoundID soundID;
+    if (soundURL && AudioServicesCreateSystemSoundID((__bridge CFURLRef)soundURL, &soundID) == noErr) {
+        AudioServicesPlaySystemSoundWithCompletion(soundID, ^{
+            AudioServicesDisposeSystemSoundID(soundID);
+        });
+    } else {
+        self.playSoundEffect(@"Sound.wav");
+    }
+#else
     self.playSoundEffect(@"Sound.wav");
+#endif
     [super touchesBegan:touches
               withEvent:event];
 }

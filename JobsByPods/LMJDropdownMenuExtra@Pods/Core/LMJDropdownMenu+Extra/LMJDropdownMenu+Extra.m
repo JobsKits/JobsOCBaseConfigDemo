@@ -19,9 +19,15 @@
     @jobs_weakify(self)
     return ^__kindof UIButton *{
         @jobs_strongify(self)
-        if (!self) return nil;
-        Ivar ivar = class_getInstanceVariable(LMJDropdownMenu.class, "mainBtn");
-        return ivar ? object_getIvar(self, ivar) : nil;
+        if (!self) {
+            return nil;
+        }
+        Ivar ivar = class_getInstanceVariable(LMJDropdownMenu.class, "_mainBtn");
+        if (!ivar) {
+            ivar = class_getInstanceVariable(LMJDropdownMenu.class, "mainBtn");
+        }
+        id button = ivar ? object_getIvar(self, ivar) : nil;
+        return [button isKindOfClass:UIButton.class] ? button : nil;
     };
 }
 
@@ -31,6 +37,9 @@
         @jobs_strongify(self)
         if (!self) return;
         UIButton *btn = self.great();
+        if (!btn) {
+            return;
+        }
         btn.byImage(@"空白图".img);
         if (@available(iOS 15.0, *)) {
             UIButtonConfiguration *config = btn.configuration ?: UIButtonConfiguration.plainButtonConfiguration;

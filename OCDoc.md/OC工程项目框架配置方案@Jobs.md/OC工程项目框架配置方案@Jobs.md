@@ -68,6 +68,8 @@
 
 > 本文以 `JobsOCBaseConfigDemo@ByPods` 当前工程为样板，说明 Jobs [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 项目从宿主、启动、本地 Pod、资源、Widget 到验证工具的完整配置方案。凡与本文冲突时，以 Jobs 自建 Pod 当前实现、`*.podspec`、`Podfile.deps`、`Podfile` 和 Xcode target 配置为准。
 
+- **JobsAsyncUIKit** 通过 Objective-C 本地 Pod接入。Masonry 管理原生宿主约束，后台处理文本、图片和图形，主线程校验任务后提交。模块与两个 Demo 的位置及测试入口见 [JobsAsyncUIKit 资产盘点](../../项目相关报告.md/App骨架功能盘点.md#jobsasyncuikit-assets)。
+
 - 权威源优先级：
 
   1. `JobsByPods/` 下 Jobs 自建 Pod 的实现、公开头和 `*.podspec`。
@@ -476,7 +478,7 @@ _collectionView = jobsMakeCollectionView(^(__kindof UICollectionView * _Nullable
 │   └── ManualByOCPods@Pods/          # 手工第三方隔离区，不按 Jobs 源码维护
 ├── JobsOCWidgetExtension/            # WidgetKit Extension
 ├── JobsOCWidgetShared/               # App 与扩展共用的 Objective-C 存储
-├── ScriptsByPods/                    # Podfile 可选调用的工程脚本
+├── Scripts/ScriptsByPods/                    # Podfile 可选调用的工程脚本
 ├── Podfile                           # 安装策略、Build Settings 与安装钩子
 ├── Podfile.deps                      # 外部依赖和本地 Pod 声明
 ├── PodspecDependencyReport/          # 自动生成的 Pod 依赖报告
@@ -486,7 +488,7 @@ _collectionView = jobsMakeCollectionView(^(__kindof UICollectionView * _Nullable
 
 - 主业务继续按控制器、Common 和独立功能 Demo 组织；稳定、可复用且边界清晰的能力再下沉本地 Pod。
 - 一个类型或一组成套文件用同名目录收口；控制器不夹带独立 Model、Cell、View 和工具类。
-- `ScriptsByPods/` 中脚本是工程辅助，不应成为业务运行时的隐式依赖。
+- `Scripts/ScriptsByPods/` 中脚本是工程辅助，不应成为业务运行时的隐式依赖。
 
 ### <span id="jobs-toc-heading-23" data-jobs-toc="v2">7.3、分层关系 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -801,7 +803,7 @@ JobsByPods/FeatureName@Pods/
 
 - `PodspecDependencyReport` 由安装后流程生成 Markdown、图形和循环依赖分析；它是生成物，不手工编辑结论。
 - 仓库存在 `.codegraph/` 时，理解符号、调用路径和改动影响优先使用 CodeGraph；索引不能替代编译器和测试。
-- `ScriptsByPods/` 已提供 CodeGraph 初始化 / 导出、Pod 边界审计、导入修复和 Xcode 依赖查询工具；按各脚本 README 使用。
+- `Scripts/ScriptsByPods/` 已提供 CodeGraph 初始化 / 导出、Pod 边界审计、导入修复和 Xcode 依赖查询工具；按各脚本 README 使用。
 - GitHub Actions 通过 workspace + App Scheme 构建 iOS Simulator，并独立生成 OC 协议关系图。
 - CI 与脚本不能写死个人证书、Cookie、Token 或本机缓存；可选增强缺失时要显式降级或给出可诊断错误。
 

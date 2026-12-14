@@ -6,6 +6,9 @@
 //
 
 #import "UIButton+UI.h"
+#import <JobsBaseUI/UIGestureRecognizer+Extra.h>
+#import <JobsLinkageMenuView/UIButton+SimplyMake.h>
+#import <JobsLinkageMenuView/UIButton+TextView.h>
 
 /**
  NSLineBreakByWordWrapping：这是默认的换行模式，会在单词边界换行。适用于希望保留单词完整性的场合。例如，如果单词太长而无法放入当前行，那么该单词将移动到下一行。

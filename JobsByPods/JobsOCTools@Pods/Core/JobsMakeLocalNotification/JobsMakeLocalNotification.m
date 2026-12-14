@@ -6,6 +6,7 @@
 //
 
 #import "JobsMakeLocalNotification.h"
+#import <JobsOCDSL/JobsSystemAPIDSLSupplement.h>
 
 @interface JobsMakeLocalNotification ()
 

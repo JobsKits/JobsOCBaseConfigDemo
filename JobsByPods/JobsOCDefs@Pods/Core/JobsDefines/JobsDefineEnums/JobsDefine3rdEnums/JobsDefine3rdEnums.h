@@ -7,6 +7,9 @@
 
 #ifndef JobsDefine3rdEnums_h
 #define JobsDefine3rdEnums_h
+
+#import <Foundation/NSObjCRuntime.h>
+
 #pragma mark —— 3rd相关
 /// WGradientProgress
 #ifndef WGradientProgressType_h

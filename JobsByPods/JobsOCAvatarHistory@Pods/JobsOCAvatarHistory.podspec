@@ -16,4 +16,10 @@ Pod::Spec.new do |spec|
   spec.dependency 'JobsOCMediaSourceSheet'
   spec.dependency 'Masonry'
   spec.dependency 'ZFPlayer/AVPlayer'
+
+  spec.test_spec 'Stability' do |test_spec|
+    test_spec.source_files = 'Tests/**/*.{h,m}'
+    test_spec.frameworks = 'XCTest'
+    test_spec.requires_app_host = true
+  end
 end

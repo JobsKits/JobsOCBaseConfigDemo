@@ -9,6 +9,7 @@
 
 @interface JobsUserHeaderDataViewForHeaderInSection ()
 
+Prop_strong(nullable)UIViewModel *viewModel;
 Prop_strong()UILabel *titleLab;
 
 @end

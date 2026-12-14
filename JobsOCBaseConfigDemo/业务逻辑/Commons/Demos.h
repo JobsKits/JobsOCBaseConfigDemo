@@ -100,6 +100,8 @@
 #import "CtrlClipboardCueVC.h"
 
 //#import "TextureDemoVC.h"
+#import "JobsAsyncUIKitDemoVC.h"
+#import "JobsOCMediaGridMenuVC.h"
 #import "LocalNotificationsVC.h"
 #import "ExcelVC.h"
 #import "JobsOCExcelDemoVC.h"

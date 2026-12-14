@@ -1,0 +1,1102 @@
+{
+  "object" : {
+    "artifacts" : [
+      {
+        "kind" : {
+          "xcframework" : {
+
+          }
+        },
+        "packageRef" : {
+          "identity" : "gtcaptcha4",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/GTCaptcha4",
+          "name" : "GTCaptcha4"
+        },
+        "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/GTCaptcha4/Binaries/GTCaptcha4.xcframework",
+        "source" : {
+          "type" : "local"
+        },
+        "targetName" : "GTCaptcha4"
+      },
+      {
+        "kind" : {
+          "xcframework" : {
+
+          }
+        },
+        "packageRef" : {
+          "identity" : "jobsrustocr@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsRustOCR@Pods",
+          "name" : "JobsRustOCR"
+        },
+        "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework",
+        "source" : {
+          "type" : "local"
+        },
+        "targetName" : "JobsOCRCore"
+      },
+      {
+        "kind" : {
+          "xcframework" : {
+
+          }
+        },
+        "packageRef" : {
+          "identity" : "objectbox",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/ObjectBox",
+          "name" : "ObjectBox"
+        },
+        "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/ObjectBox/Binaries/ObjectBox.xcframework",
+        "source" : {
+          "type" : "local"
+        },
+        "targetName" : "ObjectBox"
+      }
+    ],
+    "dependencies" : [
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "afnetworking",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/AFNetworking",
+          "name" : "AFNetworking"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/AFNetworking"
+        },
+        "subpath" : "afnetworking"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "afsecuritypolicyextra@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/AFSecurityPolicyExtra@Pods",
+          "name" : "AFSecurityPolicyExtra"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/AFSecurityPolicyExtra@Pods"
+        },
+        "subpath" : "afsecuritypolicyextra@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "brpickerview",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/ManualByOCPods@Pods/BRPickerView",
+          "name" : "BRPickerView"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/ManualByOCPods@Pods/BRPickerView"
+        },
+        "subpath" : "brpickerview"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "brpickerviewextra@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/BRPickerViewExtra@Pods",
+          "name" : "BRPickerViewExtra"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/BRPickerViewExtra@Pods"
+        },
+        "subpath" : "brpickerviewextra@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "fdfullscreenpopgesture@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/FDFullscreenPopGesture@Pods",
+          "name" : "FDFullscreenPopGesture"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/FDFullscreenPopGesture@Pods"
+        },
+        "subpath" : "fdfullscreenpopgesture@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "fmdatabaseextra@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/FMDatabaseExtra@Pods",
+          "name" : "FMDatabaseExtra"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/FMDatabaseExtra@Pods"
+        },
+        "subpath" : "fmdatabaseextra@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "fmdb",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/FMDB",
+          "name" : "FMDB"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/FMDB"
+        },
+        "subpath" : "fmdb"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "fscalendar",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/FSCalendar",
+          "name" : "FSCalendar"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/FSCalendar"
+        },
+        "subpath" : "fscalendar"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "fscalendarextra@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/FSCalendarExtra@Pods",
+          "name" : "FSCalendarExtra"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/FSCalendarExtra@Pods"
+        },
+        "subpath" : "fscalendarextra@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "gknavigationbar",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/GKNavigationBar",
+          "name" : "GKNavigationBar"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/GKNavigationBar"
+        },
+        "subpath" : "gknavigationbar"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "gtcaptcha4",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/GTCaptcha4",
+          "name" : "GTCaptcha4"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/GTCaptcha4"
+        },
+        "subpath" : "gtcaptcha4"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "htmldocumentextra@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/HTMLDocumentExtra@Pods",
+          "name" : "HTMLDocumentExtra"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/HTMLDocumentExtra@Pods"
+        },
+        "subpath" : "htmldocumentextra@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "htmlreader",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/HTMLReader",
+          "name" : "HTMLReader"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/HTMLReader"
+        },
+        "subpath" : "htmlreader"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "hxphotomanagerextra@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/HXPhotoManagerExtra@Pods",
+          "name" : "HXPhotoManagerExtra"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/HXPhotoManagerExtra@Pods"
+        },
+        "subpath" : "hxphotomanagerextra@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "hxphotopickerobjc",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/HXPhotoPickerObjC",
+          "name" : "HXPhotoPickerObjC"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/HXPhotoPickerObjC"
+        },
+        "subpath" : "hxphotopickerobjc"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "hxphotoviewextra@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/HXPhotoViewExtra@Pods",
+          "name" : "HXPhotoViewExtra"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/HXPhotoViewExtra@Pods"
+        },
+        "subpath" : "hxphotoviewextra@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "iqkeyboardmanager",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/IQKeyboardManager",
+          "name" : "IQKeyboardManager"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/IQKeyboardManager"
+        },
+        "subpath" : "iqkeyboardmanager"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "iqkeyboardmanagerextra@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/IQKeyboardManagerExtra@Pods",
+          "name" : "IQKeyboardManagerExtra"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/IQKeyboardManagerExtra@Pods"
+        },
+        "subpath" : "iqkeyboardmanagerextra@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsasyncuikit@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsAsyncUIKit@Pods",
+          "name" : "JobsAsyncUIKit"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsAsyncUIKit@Pods"
+        },
+        "subpath" : "jobsasyncuikit@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsavatarinitials@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsAvatarInitials@Pods",
+          "name" : "JobsAvatarInitials"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsAvatarInitials@Pods"
+        },
+        "subpath" : "jobsavatarinitials@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsbiokit@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsBioKit@Pods",
+          "name" : "JobsBioKit"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsBioKit@Pods"
+        },
+        "subpath" : "jobsbiokit@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsblock@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsBlock@Pods",
+          "name" : "JobsBlock"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsBlock@Pods"
+        },
+        "subpath" : "jobsblock@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsbluetooth@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsBluetooth@Pods",
+          "name" : "JobsBluetooth"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsBluetooth@Pods"
+        },
+        "subpath" : "jobsbluetooth@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobscallbackblockdsl@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsCallBackBlockDSL@Pods",
+          "name" : "JobsCallBackBlockDSL"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsCallBackBlockDSL@Pods"
+        },
+        "subpath" : "jobscallbackblockdsl@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsclass@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsClass@Pods",
+          "name" : "JobsClass"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsClass@Pods"
+        },
+        "subpath" : "jobsclass@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobscontactindex@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsContactIndex@Pods",
+          "name" : "JobsContactIndex"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsContactIndex@Pods"
+        },
+        "subpath" : "jobscontactindex@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsgetwindow@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsGetWindow@Pods",
+          "name" : "JobsGetWindow"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsGetWindow@Pods"
+        },
+        "subpath" : "jobsgetwindow@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsiconfont@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsIconfont@Pods",
+          "name" : "JobsIconfont"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsIconfont@Pods"
+        },
+        "subpath" : "jobsiconfont@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobslanmgr@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsLanMgr@Pods",
+          "name" : "JobsLanMgr"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsLanMgr@Pods"
+        },
+        "subpath" : "jobslanmgr@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsloadingimage@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsLoadingImage@Pods",
+          "name" : "JobsLoadingImage"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsLoadingImage@Pods"
+        },
+        "subpath" : "jobsloadingimage@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobslocker@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsLocker@Pods",
+          "name" : "JobsLocker"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsLocker@Pods"
+        },
+        "subpath" : "jobslocker@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsmakes@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsMakes@Pods",
+          "name" : "JobsMakes"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsMakes@Pods"
+        },
+        "subpath" : "jobsmakes@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsmodel@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsModel@Pods",
+          "name" : "JobsModel"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsModel@Pods"
+        },
+        "subpath" : "jobsmodel@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsmodeldsl@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsModelDSL@Pods",
+          "name" : "JobsModelDSL"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsModelDSL@Pods"
+        },
+        "subpath" : "jobsmodeldsl@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsnetworktools@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsNetWorkTools@Pods",
+          "name" : "JobsNetWorkTools"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsNetWorkTools@Pods"
+        },
+        "subpath" : "jobsnetworktools@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsobjectbox@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsObjectBox@Pods",
+          "name" : "JobsObjectBox"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsObjectBox@Pods"
+        },
+        "subpath" : "jobsobjectbox@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsocdefs@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCDefs@Pods",
+          "name" : "JobsOCDefs"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCDefs@Pods"
+        },
+        "subpath" : "jobsocdefs@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsocdeviceguard@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCDeviceGuard@Pods",
+          "name" : "JobsOCDeviceGuard"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCDeviceGuard@Pods"
+        },
+        "subpath" : "jobsocdeviceguard@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsoceditablelist@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCEditableList@Pods",
+          "name" : "JobsOCEditableList"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCEditableList@Pods"
+        },
+        "subpath" : "jobsoceditablelist@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsocgraphiccaptcha@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCGraphicCaptcha@Pods",
+          "name" : "JobsOCGraphicCaptcha"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCGraphicCaptcha@Pods"
+        },
+        "subpath" : "jobsocgraphiccaptcha@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsoclistcellcontextmenu@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCListCellContextMenu@Pods",
+          "name" : "JobsOCListCellContextMenu"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCListCellContextMenu@Pods"
+        },
+        "subpath" : "jobsoclistcellcontextmenu@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsoclistcellswipeactions@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCListCellSwipeActions@Pods",
+          "name" : "JobsOCListCellSwipeActions"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCListCellSwipeActions@Pods"
+        },
+        "subpath" : "jobsoclistcellswipeactions@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsocmediasourcesheet@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCMediaSourceSheet@Pods",
+          "name" : "JobsOCMediaSourceSheet"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCMediaSourceSheet@Pods"
+        },
+        "subpath" : "jobsocmediasourcesheet@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsocpatch@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCPatch@Pods",
+          "name" : "JobsOCPatch"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCPatch@Pods"
+        },
+        "subpath" : "jobsocpatch@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsocprotocols@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCProtocols@Pods",
+          "name" : "JobsOCProtocols"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCProtocols@Pods"
+        },
+        "subpath" : "jobsocprotocols@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsocruntimekits@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCRuntimeKits@Pods",
+          "name" : "JobsOCRuntimeKits"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCRuntimeKits@Pods"
+        },
+        "subpath" : "jobsocruntimekits@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsocsnowflake@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCSnowflake@Pods",
+          "name" : "JobsOCSnowflake"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCSnowflake@Pods"
+        },
+        "subpath" : "jobsocsnowflake@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsocstabilitysupport@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCStabilitySupport@Pods",
+          "name" : "JobsOCStabilitySupport"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCStabilitySupport@Pods"
+        },
+        "subpath" : "jobsocstabilitysupport@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsoctimer@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCTimer@Pods",
+          "name" : "JobsOCTimer"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCTimer@Pods"
+        },
+        "subpath" : "jobsoctimer@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsoctimermgr@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCTimerMgr@Pods",
+          "name" : "JobsOCTimerMgr"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCTimerMgr@Pods"
+        },
+        "subpath" : "jobsoctimermgr@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsocwebsocket@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCWebSocket@Pods",
+          "name" : "JobsOCWebSocket"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsOCWebSocket@Pods"
+        },
+        "subpath" : "jobsocwebsocket@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsrandomutils@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsRandomUtils@Pods",
+          "name" : "JobsRandomUtils"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsRandomUtils@Pods"
+        },
+        "subpath" : "jobsrandomutils@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsrustocr@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsRustOCR@Pods",
+          "name" : "JobsRustOCR"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsRustOCR@Pods"
+        },
+        "subpath" : "jobsrustocr@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "jobsstringutils@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsStringUtils@Pods",
+          "name" : "JobsStringUtils"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/JobsStringUtils@Pods"
+        },
+        "subpath" : "jobsstringutils@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "masonry",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/Masonry",
+          "name" : "Masonry"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/Masonry"
+        },
+        "subpath" : "masonry"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "mgswipetablecell",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/MGSwipeTableCell",
+          "name" : "MGSwipeTableCell"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/MGSwipeTableCell"
+        },
+        "subpath" : "mgswipetablecell"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "mgswipetablecellextra@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/MGSwipeTableCellExtra@Pods",
+          "name" : "MGSwipeTableCellExtra"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/MGSwipeTableCellExtra@Pods"
+        },
+        "subpath" : "mgswipetablecellextra@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "mjextension",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/MJExtension",
+          "name" : "MJExtension"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/MJExtension"
+        },
+        "subpath" : "mjextension"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "objectbox",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/ObjectBox",
+          "name" : "ObjectBox"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/ObjectBox"
+        },
+        "subpath" : "objectbox"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "racextra@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/RACExtra@Pods",
+          "name" : "RACExtra"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/RACExtra@Pods"
+        },
+        "subpath" : "racextra@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "reachability",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/Reachability",
+          "name" : "Reachability"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/Reachability"
+        },
+        "subpath" : "reachability"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "reachabilityextra@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/ReachabilityExtra@Pods",
+          "name" : "ReachabilityExtra"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/ReachabilityExtra@Pods"
+        },
+        "subpath" : "reachabilityextra@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "reactiveobjc",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/ReactiveObjC",
+          "name" : "ReactiveObjC"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/ReactiveObjC"
+        },
+        "subpath" : "reactiveobjc"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "sdwebimage",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/SDWebImage",
+          "name" : "SDWebImage"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/SDWebImage"
+        },
+        "subpath" : "sdwebimage"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "socketrocket",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/SocketRocket",
+          "name" : "SocketRocket"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/SocketRocket"
+        },
+        "subpath" : "socketrocket"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "spalertcontroller",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/SPAlertController",
+          "name" : "SPAlertController"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/SPAlertController"
+        },
+        "subpath" : "spalertcontroller"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "srwebsocketextra@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/SRWebSocketExtra@Pods",
+          "name" : "SRWebSocketExtra"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/SRWebSocketExtra@Pods"
+        },
+        "subpath" : "srwebsocketextra@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "sztextview",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/SZTextView",
+          "name" : "SZTextView"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/SZTextView"
+        },
+        "subpath" : "sztextview"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "sztextviewextra@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/SZTextViewExtra@Pods",
+          "name" : "SZTextViewExtra"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/SZTextViewExtra@Pods"
+        },
+        "subpath" : "sztextviewextra@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "this@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/This@Pods",
+          "name" : "This"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/This@Pods"
+        },
+        "subpath" : "this@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "whtoast",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/WHToast",
+          "name" : "WHToast"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/WHToast"
+        },
+        "subpath" : "whtoast"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "whtoastextra@pods",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/WHToastExtra@Pods",
+          "name" : "WHToastExtra"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/JobsByPods/WHToastExtra@Pods"
+        },
+        "subpath" : "whtoastextra@pods"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "xycoloroc",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/XYColorOC",
+          "name" : "XYColorOC"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/XYColorOC"
+        },
+        "subpath" : "xycoloroc"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "ytknetwork",
+          "kind" : "fileSystem",
+          "location" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/YTKNetwork",
+          "name" : "YTKNetwork"
+        },
+        "state" : {
+          "name" : "fileSystem",
+          "path" : "/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods/SPMSupport/Dependencies/YTKNetwork"
+        },
+        "subpath" : "ytknetwork"
+      }
+    ],
+    "prebuilts" : [
+
+    ]
+  },
+  "version" : 7
+}

@@ -12,6 +12,9 @@
 
 +(JobsRetNSBundleByVoidBlock _Nonnull)runtimeBundle{
     return ^NSBundle *{
+#if defined(SWIFTPM_MODULE_BUNDLE)
+        return SWIFTPM_MODULE_BUNDLE;
+#else
         NSString *name = @"JobsOCMarkdownResources";
         NSArray <NSBundle *>*candidates = @[
             NSBundle.mainBundle,
@@ -21,7 +24,9 @@
             NSURL *url = [candidate URLForResource:name withExtension:@"bundle"];
             NSBundle *bundle = url ? [NSBundle bundleWithURL:url] : nil;
             if (bundle) return bundle;
-        };return nil;
+        }
+        return nil;
+#endif
     };
 }
 

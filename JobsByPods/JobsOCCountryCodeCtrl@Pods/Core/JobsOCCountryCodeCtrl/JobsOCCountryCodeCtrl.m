@@ -274,6 +274,9 @@ JobsKey(JobsJobsOCCountryCodeCtrlModernTraitsRegistrationKey)
                 @"AppDoorTaiwanBlueSkyWhiteSun"
             ];
             NSArray <NSBundle *>*bundles = @[
+#if defined(SWIFTPM_MODULE_BUNDLE)
+                SWIFTPM_MODULE_BUNDLE,
+#endif
                 [NSBundle bundleForClass:self.class],
                 NSBundle.mainBundle
             ];
@@ -357,6 +360,9 @@ JobsKey(JobsJobsOCCountryCodeCtrlModernTraitsRegistrationKey)
         @jobs_strongify(self)
         if (!self) return nil;
         NSArray <NSBundle *>*bundles = @[
+#if defined(SWIFTPM_MODULE_BUNDLE)
+            SWIFTPM_MODULE_BUNDLE,
+#endif
             [NSBundle bundleForClass:self.class],
             NSBundle.mainBundle
         ];

@@ -149,7 +149,10 @@
 
 /// Check the drawn input geometry, beyond accessibility and text storage values.
 -(void)testSearcherLaysOutVisibleNativeInput{
-    JobsOCSearcherView *view = [JobsOCSearcherView.alloc initWithConfig:JobsOCSearcherConfig.defaultConfig().byPersistsHistory(NO)];
+    JobsOCSearcherConfig *configuration = JobsOCSearcherConfig.defaultConfig()
+        .byPersistsHistory(NO)
+        .byShowsCancelButton(YES);
+    JobsOCSearcherView *view = [JobsOCSearcherView.alloc initWithConfig:configuration];
     view.byQuery(@"UIKit", NO).byFrame(CGRectMake(0, 0, 420, 700));
     [view setNeedsLayout];
     [view layoutIfNeeded];
@@ -166,6 +169,19 @@
     XCTAssertGreaterThan(field.font.pointSize, 12);
     XCTAssertGreaterThan(field.alpha, 0.9);
     XCTAssertFalse(field.hidden);
+    UIButton *cancelButton = nil;
+    for (UIView *subview in view.subviews) {
+        if ([subview isKindOfClass:UIButton.class] && [subview.accessibilityIdentifier isEqualToString:@"jobs.searcher.cancel"]) {
+            cancelButton = (UIButton *)subview;
+            break;
+        }
+    }
+    XCTAssertNotNil(cancelButton);
+    XCTAssertFalse(cancelButton.hidden);
+    UIColor *background = cancelButton.configuration.background.backgroundColor ?: cancelButton.backgroundColor;
+    XCTAssertNotNil(background);
+    XCTAssertGreaterThan(CGColorGetAlpha([background resolvedColorWithTraitCollection:view.traitCollection].CGColor), 0);
+    XCTAssertGreaterThan(MAX(cancelButton.layer.cornerRadius, cancelButton.configuration.background.cornerRadius), 0);
     UIImage *image = JobsRenderImage(view.bounds.size, YES, 1, ^(CGContextRef context) {
         [view.layer renderInContext:context];
     });

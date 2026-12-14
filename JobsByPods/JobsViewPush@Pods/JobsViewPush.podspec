@@ -38,4 +38,9 @@ system-like timing, interactive dismissal and background-tap dismissal.
   JobsPodspecKitForJobsViewPush.apply_standard_exclude_files(spec)
   JobsPodspecKitForJobsViewPush.apply_standard_xcconfig(spec)
 
+  spec.test_spec 'Stability' do |test_spec|
+    test_spec.source_files = 'Tests/**/*.{h,m}'
+    test_spec.frameworks = 'XCTest'
+    test_spec.requires_app_host = true
+  end
 end

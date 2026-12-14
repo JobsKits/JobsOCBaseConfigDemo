@@ -58,4 +58,9 @@ methods for popup views, toast presentation, filtration views, and custom views.
 
   JobsPodspecKitForTFPopupExtra.apply_standard_xcconfig(spec)
 
+  spec.test_spec 'Stability' do |test_spec|
+    test_spec.source_files = 'Tests/**/*.{h,m}'
+    test_spec.frameworks = 'XCTest'
+    test_spec.requires_app_host = true
+  end
 end

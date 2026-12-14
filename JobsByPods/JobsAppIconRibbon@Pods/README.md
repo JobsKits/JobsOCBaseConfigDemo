@@ -9,21 +9,22 @@
 
 - [🔥 前言](#jobs-toc-heading-1)
 - [一、快速使用](#jobs-toc-heading-2)
-- [二、配置项](#jobs-toc-heading-3)
-- [三、自定义环境](#jobs-toc-heading-4)
-- [四、生成规则](#jobs-toc-heading-5)
-- [五、目录与职责](#jobs-toc-heading-6)
-- [六、手动验证](#jobs-toc-heading-7)
-- [七、常见问题](#jobs-toc-heading-8)
-- [八、风险边界](#jobs-toc-heading-9)
-- [九、架构脉络与关键设计](#jobs-toc-heading-10)
-  - [9.1、设计目的与职责划分](#jobs-toc-heading-11)
-  - [9.2、运行脉络](#jobs-toc-heading-12)
-  - [9.3、关键设计与边界](#jobs-toc-heading-13)
-  - [9.4、阅读与重建顺序](#jobs-toc-heading-14)
-- [十、生成安全与失败保留](#jobs-toc-heading-15)
-- [十一、目录计数与安装边界](#jobs-toc-heading-16)
-- [十二、本轮单元验证](#jobs-toc-heading-17)
+  - [1.1、用 Swift Package Manager 运行图标工具](#jobs-toc-heading-3)
+- [二、配置项](#jobs-toc-heading-4)
+- [三、自定义环境](#jobs-toc-heading-5)
+- [四、生成规则](#jobs-toc-heading-6)
+- [五、目录与职责](#jobs-toc-heading-7)
+- [六、手动验证](#jobs-toc-heading-8)
+- [七、常见问题](#jobs-toc-heading-9)
+- [八、风险边界](#jobs-toc-heading-10)
+- [九、架构脉络与关键设计](#jobs-toc-heading-11)
+  - [9.1、设计目的与职责划分](#jobs-toc-heading-12)
+  - [9.2、运行脉络](#jobs-toc-heading-13)
+  - [9.3、关键设计与边界](#jobs-toc-heading-14)
+  - [9.4、阅读与重建顺序](#jobs-toc-heading-15)
+- [十、生成安全与失败保留](#jobs-toc-heading-16)
+- [十一、目录计数与安装边界](#jobs-toc-heading-17)
+- [十二、本轮单元验证](#jobs-toc-heading-18)
 
 </details>
 <!-- jobs-toc:end -->
@@ -81,7 +82,20 @@
 
 本宿主由 Pod 的 Xcode 构建阶段传入 `JOBS_APP_ICON_RIBBON_IN_PLACE=1`，同步在已有的 `Assets.xcassets` 生成当前配置的 `JobsAppIconRibbon-$(CONFIGURATION).appiconset`。该 catalog 由 Xcode 同步目录加入主 App 的 Resources，清理 DerivedData 后也能正常解析。原图和其它资源保持原样，绶带图标目录由 Git 忽略。
 
-## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、配置项 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-3" data-jobs-toc="v2">1.1、用 Swift Package Manager 运行图标工具 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+从工程根目录调用本地包的 macOS 可执行产品，可以生成指定构建配置的绶带图标。
+
+```shell
+xcrun swift run --package-path './JobsByPods/JobsAppIconRibbon@Pods' \
+  jobs-app-icon-ribbon --project-root "$PWD" \
+  --config './JobsByPods/JobsAppIconRibbon@Pods/JobsAppIconRibbon.config' \
+  --configuration Debug
+```
+
+用 `Release` 或宿主的自定义配置名替换 `Debug` 即可生成其它图标。需要在 Xcode 构建中自动生成时，由 App Target 在资源编译前调用图标工具。
+
+## <span id="jobs-toc-heading-4" data-jobs-toc="v2">二、配置项 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 配置项 | 默认值 | 说明 |
 | --- | --- | --- |
@@ -95,7 +109,7 @@
 | `FONT_NAME` | `HelveticaNeue-Bold` | macOS 字体名称，找不到时使用系统粗体 |
 | `FONT_SIZE_RATIO` | `0.105` | 字号占图标边长的比例，有限且 `0 < ratio <= 1` |
 
-## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、自定义环境 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-5" data-jobs-toc="v2">三、自定义环境 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 以 `UAT` 为例，在配置文件中增加：
 
@@ -111,7 +125,7 @@ JobsAppIconRibbon-UAT
 
 非 Debug、Release 的 Configuration 会读取 `TEXT_<大写环境名>`。其中非字母数字字符转换为下划线，例如 `Pre-Release` 对应 `TEXT_PRE_RELEASE`。
 
-## <span id="jobs-toc-heading-5" data-jobs-toc="v2">四、生成规则 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-6" data-jobs-toc="v2">四、生成规则 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 流程图见[架构脉络与关键设计](#jobs-architecture-diagram-1)。
 
@@ -125,7 +139,7 @@ JobsAppIconRibbon-UAT
   **/JobsAppIconRibbon-*.appiconset/
   ```
 
-## <span id="jobs-toc-heading-6" data-jobs-toc="v2">五、目录与职责 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-7" data-jobs-toc="v2">五、目录与职责 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```text
 JobsAppIconRibbon@Pods/
@@ -144,7 +158,7 @@ JobsAppIconRibbon@Pods/
 - `Scripts/JobsAppIconRibbonGenerator.swift`：使用 macOS 图像能力生成派生图标。
 - 本模块的 `./JobsAppIconRibbon.config`：项目级样式和路径配置。
 
-## <span id="jobs-toc-heading-7" data-jobs-toc="v2">六、手动验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-8" data-jobs-toc="v2">六、手动验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 正常使用时直接通过 [**Xcode**](https://developer.apple.com/xcode) 构建。需要独立验证脚本时，在项目根目录执行：
 
@@ -157,7 +171,7 @@ zsh './JobsByPods/JobsAppIconRibbon@Pods/Scripts/JobsAppIconRibbon.sh'
 
 日志位于系统临时目录中的 `JobsAppIconRibbon.log`。
 
-## <span id="jobs-toc-heading-8" data-jobs-toc="v2">七、常见问题 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-9" data-jobs-toc="v2">七、常见问题 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 找不到配置文件：确认本模块目录存在 `JobsAppIconRibbon.config`。
 - 找不到源图标：确认 `SOURCE_APPICONSET` 是项目根目录下的相对路径，并包含 `Contents.json`。
@@ -165,7 +179,7 @@ zsh './JobsByPods/JobsAppIconRibbon@Pods/Scripts/JobsAppIconRibbon.sh'
 - 字体未生效：`FONT_NAME` 必须是 macOS 可识别的字体名称；不可用时会回退到系统粗体。
 - 绶带重复叠加：不要把 `SOURCE_APPICONSET` 指向 `JobsAppIconRibbon-*` 派生目录。
 
-## <span id="jobs-toc-heading-9" data-jobs-toc="v2">八、风险边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-10" data-jobs-toc="v2">八、风险边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 模块只重建当前环境对应的派生 `.appiconset`，不会覆盖原始 AppIcon。
 - 派生目录属于构建产物，不建议提交 Git。
@@ -174,15 +188,15 @@ zsh './JobsByPods/JobsAppIconRibbon@Pods/Scripts/JobsAppIconRibbon.sh'
 
 <a id="jobs-architecture"></a>
 
-## <span id="jobs-toc-heading-10" data-jobs-toc="v2">九、架构脉络与关键设计 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-11" data-jobs-toc="v2">九、架构脉络与关键设计 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 本节用于用中文快速理解组件，并为按框架重建提供入口；关注职责、运行关系和关键边界，不要求逐行复刻。
 
-### <span id="jobs-toc-heading-11" data-jobs-toc="v2">9.1、设计目的与职责划分 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-12" data-jobs-toc="v2">9.1、设计目的与职责划分 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 这是构建期图标派生工具，不是运行时 UI 控件。构建配置与样式参数交给 [**Swift**](https://www.swift.org/) 生成器，生成器在原始 AppIcon 图片上绘制环境绶带，输出独立的派生 appiconset 供当前构建使用。
 
-### <span id="jobs-toc-heading-12" data-jobs-toc="v2">9.2、运行脉络 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-13" data-jobs-toc="v2">9.2、运行脉络 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 读取原始 AppIcon 与环境配置 → 解析颜色/字体/文案 → 对图标绘制绶带 → 输出派生资源集 → 构建使用派生图标名。
 
@@ -198,13 +212,13 @@ flowchart LR
     D --> E[Xcode 编译 AppIcon]
 ```
 
-### <span id="jobs-toc-heading-13" data-jobs-toc="v2">9.3、关键设计与边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-14" data-jobs-toc="v2">9.3、关键设计与边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 原始图标不被覆盖；SOURCE_APPICONSET 不应指回已派生目录，否则可能重复叠加。
 - 构建环境与运行时环境不同，修改图标后需要重新构建才能体现在桌面。
 - 字体不可用时存在回退，派生目录属于构建产物；是否给正式包加绶带由项目配置决定。
 
-### <span id="jobs-toc-heading-14" data-jobs-toc="v2">9.4、阅读与重建顺序 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-15" data-jobs-toc="v2">9.4、阅读与重建顺序 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 先看 podspec/构建入口与配置参数，再看 Scripts 中的 options、configuration、render；无需重建一套 App 内图标切换界面。
 
@@ -214,7 +228,7 @@ flowchart LR
 
 依赖与编译入口：[JobsAppIconRibbon.podspec](<./JobsAppIconRibbon.podspec>)。源码范围、资源及可选 subspec 以这里的声明为准；辅助脚本动态补充的依赖不在上述摘录中展开。
 
-## <span id="jobs-toc-heading-15" data-jobs-toc="v2">十、生成安全与失败保留 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-16" data-jobs-toc="v2">十、生成安全与失败保留 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 `OUTPUT_NAME_PREFIX` 只接受 ASCII 字母、数字、`_` 和 `-`；`FONT_SIZE_RATIO` 必须是有限数且满足 `0 < ratio <= 1`。非法配置在写入派生目录前失败，Configuration 中不安全的名称字符会归一化为 `-`。
 
@@ -226,7 +240,7 @@ flowchart LR
 
 回归覆盖完整派生 catalog、其它资源字节一致、失败时保留已有产物、源／符号链接别名拒绝、真实 zsh 构建入口的两种目录模式，以及同一配置的真机和模拟器并发首次生成。
 
-## <span id="jobs-toc-heading-16" data-jobs-toc="v2">十一、目录计数与安装边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-17" data-jobs-toc="v2">十一、目录计数与安装边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 计数递归扫描当前目录内的普通文件，排除 `.DS_Store` / `._*`；源码与头文件计入 `.h`、`.m`、`.mm`、`.c`、`.cc`、`.cpp`、`.hpp`、`.swift`。资源目录中的目录、资源编译结果和文件大小不计入文件数，文件存在不代表必然打包。
 
@@ -239,7 +253,7 @@ flowchart LR
 
 `Core` 的物理目录不等于所有头文件均公开；`Support` 和测试 fixture 不作为 App 或其它 Pod 的稳定消费入口。根聚合头与 `public_header_files` 是外部引用依据。
 
-## <span id="jobs-toc-heading-17" data-jobs-toc="v2">十二、本轮单元验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-18" data-jobs-toc="v2">十二、本轮单元验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 历史批次的 Debug / Release 单 Pod 编译与 macOS 回归证据保留；本批生产生成器／构建入口回归及隔离 Xcode Debug／Release 派生资源编译已通过，完整宿主构建以本批提交对应的远端回执为准。本 Pod 无独立 Stability 回归；整体历史记录见根 [JobsByPods升级实施与编译验证.md](<../../项目相关报告/JobsByPods升级实施与编译验证.md>)。生产源码、测试源码、资源与工程配置的指纹一致且命令真实退出成功，才可复用对应验证记录。
 
@@ -249,7 +263,7 @@ flowchart LR
 
 ```shell
 cd ../..
-ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
   --phase pods --pod JobsAppIconRibbon
 ```
 

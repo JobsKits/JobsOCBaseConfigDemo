@@ -38,7 +38,12 @@ JobsKey(_img)
 -(UIImage *)img{
     UIImage *image = Jobs_getAssociatedObject(_img);
     if (!image) {
-        image = @"WhiteRightArrow".img;
+#if defined(SWIFTPM_MODULE_BUNDLE)
+        image = [UIImage imageNamed:@"WhiteRightArrow"
+                            inBundle:SWIFTPM_MODULE_BUNDLE
+       compatibleWithTraitCollection:nil];
+#endif
+        image = image ?: @"WhiteRightArrow".img;
         Jobs_setAssociatedRETAIN_NONATOMIC(_img, image)
     };return image;
 }

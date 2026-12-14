@@ -1,5 +1,11 @@
 # **iOS@OC**<font color=red>靶场项目</font>蓝皮书📘
 
+在「功能实验室」搜索 `JobsAsyncUIKit`。从「控件全配置」点按分组标题可收起或展开该组，点按控件可打开独立示例。目录中的「异步绘制诊断」展示异步文本、图片、图形和任务状态。「朋友圈」用离线内容演示列表测量、媒体预览、点赞与评论。此工程以 Objective-C 本地 Pod 集成。[模块说明](./JobsByPods/JobsAsyncUIKit@Pods/README.md) · [资产盘点](./项目相关报告.md/App骨架功能盘点.md#jobsasyncuikit-assets)
+
+进入「基础功能与导航容器 → 九宫格」，选择「UIKit 的九宫格」或「JobsAsyncUIKit 的九宫格」，可独立体验增删、换位和混合媒体全屏分页。[UIKit 九宫格](./JobsByPods/JobsMediaGrid@Pods/README.md) · [JobsAsyncUIKit 九宫格](./JobsByPods/JobsAsyncMediaGrid@Pods/README.md)
+
+图文草稿编辑、可编辑九宫格与头像伸缩 Demo 共用底部资源来源面板。支持照片和视频的入口显示「📷 拍摄」「照片或视频」「从手机相册选择」及独立的「取消」。开关面板时，全屏遮罩在原位淡入淡出，只有底部面板上下滑动。
+
 在「功能实验室」搜索「联系人字母索引」。点按或拖动右侧居中的 A–Z / # 定位分组，点联系人头像或姓名显示提示。组件由本地 `JobsContactIndex` Pod 提供。 [资产盘点](./项目相关报告.md/App骨架功能盘点.md#contact-index-demo-20261128)
 
 在「功能实验室」搜索「下拉头像为轮播图」。点头像打开相册或照相。下拉展开后可横向浏览图片与视频，加载时转圈，右上角喇叭切换静音。含视频时手动翻页，纯图片可自动轮播。组件由本地 `JobsOCAvatarHistory` Pod 提供。 [交互要求](./项目相关报告.md/头像伸缩与历史轮播需求.md) · [资产盘点](./项目相关报告.md/App骨架功能盘点.md#avatar-history-demo-20261126)
@@ -14,7 +20,7 @@ App骨架资产（启动、导航、菜单、搜索、侧栏、分组、悬浮�
 
 独立设置页右上留空，点按「主题切换」按白天 → 黑夜 → 跟随系统 → 白天循环。普通 Demo 保留三态快捷菜单。主题沿用原偏好键，跟随系统时按真实 Scene 的外观刷新。当前实现与验证见 [App 骨架功能盘点](./项目相关报告.md/App骨架功能盘点.md)。
 
-首页统一“功能实验室”，保留项目来源副标题。深蓝#1565C0／白字悬浮时间（对比5.75:1）按本地化内容和字体缩放自适应，长按拖动并吸附四边，短按进入[世界时钟](<./JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/JobsOCWorldClockVC/README.md>)；设备时区置顶，全球按实时UTC偏移各列代表城市，保留日期／星期／秒值／UTC偏移／IANA与系统夏令时。原生“12小时制”开关默认关并独立记忆，明确AM／PM，只影响世界页，首页仍为24小时；页面活跃时每秒刷新，离开／后台停止。本轮两工程arm64构建、中文浅色物理手势／格式切换／滚动保持／重启恢复已验证，主链实测对应新final5／旧final3；末尾返回文案补线新final6／旧final4已构建，用户清理设备后已在新共享设备完成旧端中文返回文案与实际返回短回归。末尾纯颜色增量新final7／旧final5已构建，实际截图两端均为#1565C0。分项证据与待验范围见资产表SKEL-14／SKEL-28。当前时区使用顶部独立圆角强调卡片，大号时间随系统字号，城市／IANA／UTC偏移与日期星期完整保留；制式开关左标题随当前值显示“24小时制”或“12小时制”，默认24小时，开启明确AM／PM。
+首页统一“功能实验室”，保留项目来源副标题。深蓝#1565C0／白字悬浮时间（对比5.75:1）按本地化内容和字体缩放自适应，原地长按 0.5 秒后松手直接隐藏，可在「设置 → 悬浮时间」重新开启。长按拖动仍可吸附四边，短按进入标题居中的[世界时钟](<./JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/JobsOCWorldClockVC/README.md>)；设备时区置顶，全球按实时UTC偏移各列代表城市，保留日期／星期／秒值／UTC偏移／IANA与系统夏令时。原生“12小时制”开关默认关并独立记忆，明确AM／PM，只影响世界页，首页仍为24小时；页面活跃时每秒刷新，离开／后台停止。此前两工程arm64构建、中文浅色物理手势／格式切换／滚动保持／重启恢复已验证，主链实测对应新final5／旧final3；末尾返回文案补线新final6／旧final4已构建，用户清理设备后已在新共享设备完成旧端中文返回文案与实际返回短回归。末尾纯颜色增量新final7／旧final5已构建，实际截图两端均为#1565C0。分项证据与待验范围见资产表SKEL-14／SKEL-28。当前时区使用顶部独立圆角强调卡片，大号时间随系统字号，城市／IANA／UTC偏移与日期星期完整保留；制式开关左标题随当前值显示“24小时制”或“12小时制”，默认24小时，开启明确AM／PM。
 
 设置中的“返回首页时收缩分组”默认开启并保存在UserDefaults；仅具体Demo返回首页时收缩，关闭后优先保留原展开与滚动位置，不被旧“回顶部并刷新”清空。设置／搜索／世界时钟返回不触发收缩，手动展开收缩仍可用。开屏实际呈现期间浮钟隐藏并停止接收触摸，真实结束且首页可交互后恢复，原全屏拖动范围不变。首页时间Timer按每首页实例唯一标识注册，避免开屏暂停或销毁干扰另一首页；验证阶段与待验矩阵见骨架盘点。
 
@@ -22,9 +28,9 @@ App骨架资产（启动、导航、菜单、搜索、侧栏、分组、悬浮�
 
 ObjectBox 示例可新增、查询、选中后编辑或删除姓名和年龄，重置只清除输入和选中状态。数据独立保存到应用沙盒的 `Library/Application Support/objectbox-demo`，由本地 `JobsObjectBox` Pod 的 Swift 桥调用 ObjectBox SDK。可编辑源码、模型及验证状态见 [ObjectBox 资产盘点](./项目相关报告.md/App骨架功能盘点.md#objectbox-demo-20261127)。
 
-本工程的[iPhone 真机与 iOS 模拟器自动巡检教程](./ScriptsByPods/自动化测试相关脚本/【MacOS】🧪iOS自动巡检.command/README.md)位于自己的 `ScriptsByPods/自动化测试相关脚本`；只操作本工程已安装的 App，报告保存在该脚本包内。开发辅助入口见[ScriptsByPods/自动化测试相关脚本 说明](./ScriptsByPods/自动化测试相关脚本/README.md)。
+本工程的[iPhone 真机与 iOS 模拟器自动巡检教程](./Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】🧪iOS自动巡检.command/README.md)位于自己的 `Scripts/ScriptsByPods/自动化测试相关脚本`；只操作本工程已安装的 App，报告保存在该脚本包内。开发辅助入口见[Scripts/ScriptsByPods/自动化测试相关脚本 说明](./Scripts/ScriptsByPods/自动化测试相关脚本/README.md)。
 
-[Gitee 独立快照工具](./ScriptsByPods/自动化测试相关脚本/gitee_snapshot.command/README.md)保留 GitHub 的 `byPods` 完整历史，只向 Gitee 发布独立快照；推送 hook 从脚本自身位置解析工程根目录，兼容 Sourcetree 未设置语言环境及中文、空格路径，不需要修改系统语言或重新安装既有 hook。
+[Gitee 独立快照工具](./Scripts/ScriptsByPods/自动化测试相关脚本/gitee_snapshot.command/README.md)保留 GitHub 的 `byPods` 完整历史，只向 Gitee 发布独立快照；推送 hook 从脚本自身位置解析工程根目录，兼容 Sourcetree 未设置语言环境及中文、空格路径，不需要修改系统语言或重新安装既有 hook。
 
 - 确定性页面与手势清单见脚本包 `Coverage/routes.json`、`Flows.json`，源码映射见 `SourceAudit.json`。App 内 `Common/App工具类/测试支持/JobsOCCoverageGestureProbe` 仅在 Debug 且带巡检启动参数时观察原回调；组件触摸 fixture 单独标记，静态登记不表示设备已通过。根排序使用独立测试偏好域，编辑收键盘用例隔离既有发帖草稿，原 disabled 按钮不会被测试强制启用。
 
@@ -32,7 +38,7 @@ ObjectBox 示例可新增、查询、选中后编辑或删除姓名和年龄，�
 >
 > `main` 将基础能力集成主工程，`byPods` 将对应能力下沉本地 Pod；两种形态共用本文。2026-10-27 静态核验：首页具名路由目标 **117** 个、其它具名子目标 **14** 个，合并去重 **131** 个；源码行数、依赖数与 Git 历史按分支分别列出。入口映射口径、排除项和复核命令见[项目统计](#project-statistics)。
 
-老工程的公共源码统一放在根目录 `Libs/`，下辖 `JobsOCBaseCustomize3rdCore`、`JobsOCBaseCustomizeUIKitCore`、`JobsOCDSL`、`OCBaseConfig`、`PodsManual`、`🔨Manual_Add_ThirdParty（按需引入）`；新工程继续由本地 Pod 管理对应能力。旧绶带工具保留在 `Libs/构建工具/JobsAppIconRibbon/`；新绶带 Pod 与配置统一归入 `JobsByPods/JobsAppIconRibbon@Pods/`，新工程不保留 `Libs` 目录。两侧脚本统一在 `ScriptsByPods/自动化测试相关脚本` 与 `ScriptsByPods/Cocoapods相关脚本`，原开发工具并入前者。`JobsConfig.xcconfig`、`JobsOCBaseConfigDemo.entitlements` 和 [Info.plist 配置资料](./JobsOCBaseConfigDemo/其他/配置info.plist/README.md)归入主工程 `其他/`；实际 App 的 `Info.plist` 仍按 `INFOPLIST_FILE` 指定位置读取。
+老工程的公共源码统一放在根目录 `Libs/`，下辖 `JobsOCBaseCustomize3rdCore`、`JobsOCBaseCustomizeUIKitCore`、`JobsOCDSL`、`OCBaseConfig`、`PodsManual`、`🔨Manual_Add_ThirdParty（按需引入）`；新工程继续由本地 Pod 管理对应能力。旧绶带工具保留在 `Libs/构建工具/JobsAppIconRibbon/`；新绶带 Pod 与配置统一归入 `JobsByPods/JobsAppIconRibbon@Pods/`，新工程不保留 `Libs` 目录。两侧脚本统一在 `Scripts/ScriptsByPods/自动化测试相关脚本` 与 `Scripts/ScriptsByPods/Cocoapods相关脚本`，原开发工具并入前者。`JobsConfig.xcconfig`、`JobsOCBaseConfigDemo.entitlements` 和 [Info.plist 配置资料](./JobsOCBaseConfigDemo/其他/配置info.plist/README.md)归入主工程 `其他/`；实际 App 的 `Info.plist` 仍按 `INFOPLIST_FILE` 指定位置读取。
 
 <p align="left">
   <a><img src="https://img.shields.io/badge/pod-1.17.0_snapshot-brightgreen" alt="CocoaPods"/></a>
@@ -569,7 +575,7 @@ JobsIconfont 只暴露语义资源，远程地址、字体名称与 Unicode 均�
 让 Mac 和 iPhone 连入同一个可互访的 Wi‑Fi，从本工程根目录启动服务。
 
 ```sh
-"./tools/【MacOS】websocket_chat.command/【MacOS】websocket_chat.command"
+"./Scripts/【MacOS】websocket_chat.command/【MacOS】websocket_chat.command"
 ```
 
 启动器会体检已有的 Dart 环境。找不到可用 SDK 时，确认后才下载官方独立 SDK、校验并安装到当前用户目录。默认使用 `8765`，接入可配置地址的客户端时也可在命令末尾指定其他端口。macOS 上，新实例接管同端口经核实的本工具旧实例，其他占用会报告冲突。[Dart](https://dart.dev/)
@@ -578,7 +584,7 @@ JobsIconfont 只暴露语义资源，远程地址、字体名称与 Unicode 均�
 
 - 手机输入 `hello from iPhone` 并点「发送」，Mac 终端应显示 `[手机] hello from iPhone`。
 - Mac 终端输入 `hello from Mac` 并回车，手机日志应显示 `← hello from Mac`。
-- 手机点「断开」结束当前连接。关闭运行终端或按 `Ctrl+C` 停止服务。[启动器与排查说明](./tools/【MacOS】websocket_chat.command/README.md)
+- 手机点「断开」结束当前连接。关闭运行终端或按 `Ctrl+C` 停止服务。[启动器与排查说明](./Scripts/【MacOS】websocket_chat.command/README.md)
 
 ### <span id="jobs-toc-heading-9" data-jobs-toc="v2">2.5、完整能力模块清单 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -622,44 +628,47 @@ JobsIconfont 只暴露语义资源，远程地址、字体名称与 Unicode 均�
 
 [Podfile.deps](./Podfile.deps) 中的 `WCDB.objc` 最低兼容版本为 2.1.16，这个版本修复了 Xcode 26.4 的编译问题。[Podfile](./Podfile) 的 `pre_install` 将 FMDB 生成为独立动态框架，由该框架链接系统 SQLite。`post_install` 在 CocoaPods 生成的 App xcconfig 中移除宿主的系统 SQLite 链接项，让 App 内的 WCDB 使用随附的 SQLCipher。两段内联配置随安装同步执行，基础模式也会执行，配置错误由 CocoaPods 报告。
 
-下列可选网络适配、报告与辅助任务说明适用于未设置跳过开关的普通终端安装，或本手动入口选择 `YES` 的完整模式；本入口默认基础模式跳过这些增强，Podfile 必需的内联工程配置继续执行。
+网络探测、依赖报告和可选辅助任务适用于未设置跳过开关的普通终端安装，或本手动入口选择 `YES` 的完整模式。基础模式跳过可选增强，仍通过 Podfile 生成本地 Swift Package 清单并执行必要的工程配置。
 
-[CocoaPods 网络适配包](<./ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods网络适配.command/README.md>)在公共 Specs 选源前同步加载 `jobs_cocoapods_network.rb`：真实 `pod install` / `pod update` 优先验证明确指定的 `JOBS_POD_PROXY_URL`，否则测试当前 Git 链路；当前链路不可用时，再测试系统已启用的 HTTP / HTTPS / SOCKS 代理。通过验证的代理环境由本次 Specs 探测、Git / curl 与 CocoaPods 后续下载继承，进程退出恢复；不安装代理、不扫描端口、不修改全局 Git 或系统设置。默认单轮探测最多 6 秒，`JOBS_POD_NETWORK_ADAPT=0` 可关闭代理探测。
+[CocoaPods 网络适配包](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods网络适配.command/README.md>)在公共 Specs 选源前同步加载 `jobs_cocoapods_network.rb`：真实 `pod install` / `pod update` 优先验证明确指定的 `JOBS_POD_PROXY_URL`，否则测试当前 Git 链路；当前链路不可用时，再测试系统已启用的 HTTP / HTTPS / SOCKS 代理。通过验证的代理环境由本次 Specs 探测、Git / curl 与 CocoaPods 后续下载继承，进程退出恢复；不安装代理、不扫描端口、不修改全局 Git 或系统设置。默认单轮探测最多 6 秒，`JOBS_POD_NETWORK_ADAPT=0` 可关闭代理探测。
 
 同包的 `jobs_cocoapods_download_fallback.rb` 仅在真实安装入口注册已核验 `AMPopTip 4.12.0` 发布请求的官方 codeload 精确提交回退；原 Git 下载发生网络失败时才启用，不改版本、第三方 podspec 或锁文件。其他依赖保留原下载器并继承本次网络环境；未知仓库 / 版本、分支、认证或校验错误不使用归档回退，`JOBS_POD_GITHUB_ARCHIVE_FALLBACK=0` 可关闭。没有可用链路时只告警并继续原安装，不能据此视为下载成功。归档兼容验证基线为 CocoaPods 1.17.0 / downloader 2.1，其他内部 API 跳过该增强。摘要进入安装终端与手动安装入口日志；独立诊断摘要写入系统临时目录中的 `jobs-cocoapods-network.log`，不输出代理凭据。
 
-公共 Specs 由 [CocoaPods 源自动选择模块](<./ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods源自动选择.command/README.md>)单独管理。Podfile 顶部同步加载 `jobs_cocoapods_source.rb` 并在 `source` 声明前完成真实 podspec GET 与 Git 连接测试；`pod install` / `pod update` 均按当前网络选源。可用 `JOBS_SPECS_SOURCE=cdn` / `git` 固定本次来源，默认 `auto`；每条候选线路完整测试默认最多 8 秒，可用 `JOBS_SPECS_PROBE_TIMEOUT` 调整。
+公共 Specs 由 [CocoaPods 源自动选择模块](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods源自动选择.command/README.md>)单独管理。Podfile 顶部同步加载 `jobs_cocoapods_source.rb` 并在 `source` 声明前完成真实 podspec GET 与 Git 连接测试；`pod install` / `pod update` 均按当前网络选源。可用 `JOBS_SPECS_SOURCE=cdn` / `git` 固定本次来源，默认 `auto`；每条候选线路完整测试默认最多 8 秒，可用 `JOBS_SPECS_PROBE_TIMEOUT` 调整。
 
-适配器只在当前进程映射锁文件公共源，保留锁定版本、校验和及私有源；不删除 Pods / 锁文件，不自动升级或二次安装。两条线路均失败时尝试锁文件源、已有缓存或默认 CDN，脚本异常时告警并继续 CocoaPods 自身流程，<font color=red>**不能保证离线安装成功。**</font>迁移时保留 `ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods网络适配.command/`、`ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods源自动选择.command/` 两个整包与 Podfile 的加载代码。两个模块缺失或初始化异常均告警并继续，查询命令不触发网络适配或归档回退；未执行真实安装或构建，隔离验证不能替代受限网络下的最终安装验收。
+适配器只在当前进程映射锁文件公共源，保留锁定版本、校验和及私有源；不删除 Pods / 锁文件，不自动升级或二次安装。两条线路均失败时尝试锁文件源、已有缓存或默认 CDN，脚本异常时告警并继续 CocoaPods 自身流程，<font color=red>**不能保证离线安装成功。**</font>迁移时保留 `Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods网络适配.command/`、`Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods源自动选择.command/` 两个整包与 Podfile 的加载代码。两个模块缺失或初始化异常均告警并继续，查询命令不触发网络适配或归档回退；未执行真实安装或构建，隔离验证不能替代受限网络下的最终安装验收。
 
-[Podfile](./Podfile) 顶部加载 `./ScriptsByPods/Cocoapods相关脚本/【MacOS】📦Pod Install离线保护.command/jobs_pod_install_offline_guard.rb/jobs_pod_install_offline_guard.rb`，在依赖解析前同步运行同包调度器的 `--preflight`；`post_integrate` 同步运行 `--post-integrate`。两阶段都继承当前终端，依次展示自述、等待确认并显示真实结果。详见[本地脚本保护说明](<./ScriptsByPods/Cocoapods相关脚本/【MacOS】📦Pod Install离线保护.command/README.md>)。
+[Podfile](./Podfile) 顶部加载 `./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】📦Pod Install离线保护.command/jobs_pod_install_offline_guard.rb/jobs_pod_install_offline_guard.rb`，在依赖解析前同步运行同包调度器的 `--preflight`；`post_integrate` 同步运行 `--post-integrate`。前置报告和 CodeGraph 沿用终端确认。终端、Finder 右键 Pod Install 和 Xcode Behaviors 共用 Podfile 收尾。工作区集成完成后自动解锁，无须再次确认。纯净模式、跳过可选任务及无交互终端都照常执行。遇到活动构建时最多等待 30 秒，空闲后自动继续。等待超时或恢复失败时，安装返回非零并显示诊断。详见[本地脚本保护说明](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】📦Pod Install离线保护.command/README.md>)。
 
 | 时机 | 挂载脚本 / 入口 | 实际行为、交互与产物 |
 | --- | --- | --- |
-| `pod install` / `pod update` 读取 Podfile 时，公共 Specs 选源前 | [CocoaPods 网络适配](<./ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods网络适配.command/README.md>)同步探测并注册归档回退 | 验证当前链路与已有代理，供本次下载继承；只有已审发布请求可在 Git 网络失败后回退官方归档，不写独立持久配置 |
-| `pod install` / `pod update` 读取 Podfile 时，`source` 声明前 | [CocoaPods 源自动选择](<./ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods源自动选择.command/README.md>)同步测速 | 测试当前网络并决定本次公共 Specs 源；结果与理由写入系统临时日志 |
-| `pod install` 读取 Podfile 时，依赖解析前 | `--preflight` → [查询工程依赖关系](<./ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/README.md>) | 自述后回车确认；保留 Homebrew 自检 / 更新和 Graphviz 安装 / 升级选择，回车跳过普通安装或更新、输入任意字符执行；扫描本地 podspec，更新 `./PodspecDependencyReport/` 下的报告与关系图，并选择是否打开产物 |
+| `pod install` 启动及成功退出 | [本地 Swift Package 清单生成](./Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/README.md) | 基础、完整和无交互安装均同步运行。启动读取现有沙盒，成功退出后根据本次锁文件刷新本地适配包、单库清单和根汇总包。摘要写入安装终端，生成失败仅告警 |
+| `pod install` / `pod update` 读取 Podfile 时，公共 Specs 选源前 | [CocoaPods 网络适配](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods网络适配.command/README.md>)同步探测并注册归档回退 | 验证当前链路与已有代理，供本次下载继承；只有已审发布请求可在 Git 网络失败后回退官方归档，不写独立持久配置 |
+| `pod install` / `pod update` 读取 Podfile 时，`source` 声明前 | [CocoaPods 源自动选择](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods源自动选择.command/README.md>)同步测速 | 测试当前网络并决定本次公共 Specs 源；结果与理由写入系统临时日志 |
+| `pod install` 读取 Podfile 时，依赖解析前 | `--preflight` → [查询工程依赖关系](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/README.md>) | 自述后回车确认；保留 Homebrew 自检 / 更新和 Graphviz 安装 / 升级选择，回车跳过普通安装或更新、输入任意字符执行；扫描本地 podspec，更新 `./PodspecDependencyReport/` 下的报告与关系图，并选择是否打开产物 |
 | 工程集成完成后，`post_integrate` | [Podfile](./Podfile) 的 `protect_jobs_host_privacy_manifest` | 基础与完整模式均同步校验主 App 的 [隐私清单](./JobsOCBaseConfigDemo/启动配置/PrivacyInfo.xcprivacy)，并在宿主 Pods 资源脚本末尾维护唯一恢复段。构建时在 Pods 复制资源后将宿主清单复制回 App，归档安装时同步恢复安装目录。宿主资源脚本存在但清单缺失时，安装钩子或构建脚本向当前日志报错并中止 |
-| 工程集成完成后，`post_integrate` | `--post-integrate` → [恢复 PIF 构建会话](<./ScriptsByPods/自动化测试相关脚本/【MacOS】🧹恢复Xcode PIF构建会话.command/README.md>) | 展示影响后输入精确大写 `YES` 才恢复；有活动构建则跳过，无活动构建时结束当前用户的空闲服务，再用工作空间列表命令重建会话 |
-| PIF 流程结束后，同一前台收尾 | [CodeGraph 初始化脚本](./ScriptsByPods/自动化测试相关脚本/【MacOS】codegraph_init.command/【MacOS】codegraph_init.command) | 完整工具链体检、经确认补齐缺失组件、建立 / 更新代码地图并导出 Markdown；等待结束并显示真实状态，工程锁避免并发更新 |
+| `pod install` 集成完成后，`post_integrate` | [恢复 PIF 构建会话](<./Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】🧹恢复Xcode PIF构建会话.command/README.md>) 的 `--pod-install-hook` | 遇到活动构建时最多等待 30 秒。空闲后同步回收当前用户在所选 Xcode 中的空闲 GUI 构建服务，并用 `xcodebuild -list` 验证工作区。等待超时或恢复失败时安装返回非零，诊断写入系统临时目录 |
+| PIF 流程结束后，同一前台收尾 | [CodeGraph 初始化脚本](./Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】codegraph_init.command/【MacOS】codegraph_init.command) | 完整工具链体检、经确认补齐缺失组件、建立 / 更新代码地图并导出 Markdown；等待结束并显示真实状态，工程锁避免并发更新 |
 
 通用辅助脚本由 `JOBS_POD_INSTALL_INTERACTION` 选择模式：
 
 | 值 | 行为 |
 | --- | --- |
 | `interactive`（默认） | 保留终端自述和业务确认；没有 TTY 时明确跳过辅助写任务，管道中的回车 / `YES` 不算授权 |
-| `check-only` | 只读检查，不安装、不生成依赖报告、不恢复 PIF、不建图或导出；兼容 `JOBS_POD_INSTALL_POST_SCRIPTS_CHECK_ONLY=1` |
+| `check-only` | 只读检查，不安装、不生成依赖报告、不建图或导出；兼容 `JOBS_POD_INSTALL_POST_SCRIPTS_CHECK_ONLY=1` |
 | `skip` | 跳过前置和收尾辅助任务 |
 
-`JOBS_POD_INSTALL_HOOK`、`JOBS_SKIP_README` 和 `CODEGRAPH_AUTO_INIT` 只描述调用上下文，不能代替用户确认。自动定位工程省去重复拖入路径，仍需确认后才写入。回车、取消和输入结束按各子脚本的提示处理；<font color=red>**PIF 恢复始终要求精确 `YES`。**</font>
+`JOBS_POD_INSTALL_HOOK`、`JOBS_SKIP_README` 和 `CODEGRAPH_AUTO_INIT` 描述可选脚本的调用上下文。依赖报告和 CodeGraph 保留各自的回车确认、取消和输入结束处理。
+
+手动选择工程时，拖入路径提示的 `←` 返回自述；Homebrew 安装位置页的 `←` 返回安装确认。返回会放弃当前页输入。 Homebrew 尚未安装时，安装位置页按 `←` 返回安装确认页，安装确认页按 `←` 返回自述。 复用已有 Homebrew 时，首次软件源更新选择也可以返回自述。已发现旧索引需要全量重建时，可在精确 `YES` 提示按 `←` 返回地图更新选择。已经尝试增量同步后出现的失败确认沿用恢复流程。
 
 CodeGraph 完整体检覆盖系统 Shell / curl / Git / CLT、Brew 版本 / 配置 / doctor、Node.js 实际执行及 npm 配置、SQLite、CLI 子命令、隔离样例建图，以及目标状态 JSON 的工程路径和索引完整性。Homebrew 没有该官方 CodeGraph 对应 formula；缺失或损坏的 Node/npm 优先经确认用 Brew 的 `node@24` 补齐，CLI 从官方 npm 包 `@colbymchenry/codegraph` 安装到用户独立前缀，操作前展示来源。已有健康工具复用，地图更新 / 旧索引重建与导出遵循子脚本提示，产物为 `./.codegraph/codegraph.db` 和 `./.codegraph/codegraph.md/`。
 
-CodeGraph 状态 JSON 在终端按字段分行并以两个空格缩进，原始 JSON 保留于系统临时目录的 `codegraph_init.<工程摘要>.log`。目标索引完整且通过校验时，`index.filesWithParseErrors` 大于零会显示解析告警，之后仍可按提示选择导出。索引未完成、仍有待处理变更或状态校验失败时，本次地图流程报错并停止导出。详见[CodeGraph 初始化说明](./ScriptsByPods/自动化测试相关脚本/【MacOS】codegraph_init.command/README.md)。
+CodeGraph 状态 JSON 在终端按字段分行并以两个空格缩进，原始 JSON 保留于系统临时目录的 `codegraph_init.<工程摘要>.log`。目标索引完整且通过校验时，`index.filesWithParseErrors` 大于零会显示解析告警，之后仍可按提示选择导出。索引未完成、仍有待处理变更或状态校验失败时，本次地图流程报错并停止导出。详见[CodeGraph 初始化说明](./Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】codegraph_init.command/README.md)。
 
 默认不强制离线。显式 `JOBS_POD_INSTALL_OFFLINE=1` 或调度器 `--offline` 才禁止辅助脚本安装 / 升级工具；`CODEGRAPH_ALLOW_INSTALL=0` 单独禁止 CodeGraph 安装。已有工具仍可经确认生成报告或更新地图；<font color=red>**这些开关不保证 CocoaPods 本身完全离线。**</font>`JOBS_SKIP_CODEGRAPH=1` 跳过地图，重复更新由 `.codegraph/.jobs-update.lock` 工程锁控制。
 
-所有辅助任务在前台完成并汇总。子任务失败会继续其余辅助任务、明确告警并返回调度失败状态，Podfile 保留 CocoaPods 自身的安装结果；<font color=red>**不能用安装成功代替报告 / PIF / 地图成功。**</font>PIF 不删除 `Pods`、锁文件、工作空间或 `DerivedData`。网络适配与公共 Specs 选源仍按原顺序同步执行，不受辅助脚本交互开关替代。
+所有辅助任务在前台完成并汇总。子任务失败会继续其余辅助任务、明确告警并返回调度失败状态，Podfile 保留 CocoaPods 自身的安装结果；<font color=red>**辅助报告及地图按各自的结果验收。**</font>PIF 不删除 `Pods`、锁文件、工作空间或 `DerivedData`。网络适配与公共 Specs 选源仍按原顺序同步执行，不受辅助脚本交互开关替代。
 
 `post_install` 还会执行 Podfile 内的构建配置与兼容性修补；`post_integrate` 同步维护 Pods 工程根组中的 [Podfile](./Podfile) / [Podfile.deps](./Podfile.deps) 引用，两者相邻置顶，以 [**Ruby**](https://www.ruby-lang.org) 红钻图标及文件引用标识显示并打开真实文件，不加入任何 Build Phase。引用维护使用 `xcodeproj` 重开已保存工程、查重并分配唯一 UUID；写入前临时备份 `project.pbxproj`，保存后立即重开检查根对象、根 UUID、唯一引用、排列及真实路径，失败恢复备份并在安装输出中告警，结束后清理临时备份，不生成额外报告。这是 Podfile 内联同步逻辑，迁移时保留工程根目录的两份文件与 `Pods/Pods.xcodeproj` 的相对层级。
 
@@ -667,7 +676,7 @@ CodeGraph 状态 JSON 在终端按字段分行并以两个空格缩进，原始 
 
 **构建阶段与构建后动作**
 
-新工程 `post_install` 的 `configure_apple_public_ipv6_header` 仅为锁版 `ZFPlayer`、`AFNetworking` 两个 target 前置 [宿主公开 IPv6 兼容头](./ScriptsByPods/Compatibility/AppleSDK/netinet6/in6.h)，保留 modules、诊断与其它 target 配置；同一原字节头由中性构建支持目录维护，两个扩展 Pod 互不依赖，新增／内容变更均参与源码冻结。此兼容点的旧 ZF 源码改写方法及安装调用已移除，不回滚本机历史 Pods 状态；其它既有 vendor patch 未在本轮执行或扩审。配置及验证边界见 [ZFPlayerExtra](./JobsByPods/ZFPlayerExtra@Pods/README.md) 和 [AFSecurityPolicyExtra](./JobsByPods/AFSecurityPolicyExtra@Pods/README.md)。重新安装依赖后生效，旧工程现有编译合同未因此改变。
+新工程 `post_install` 的 `configure_apple_public_ipv6_header` 仅为锁版 `ZFPlayer`、`AFNetworking` 两个 target 前置 [宿主公开 IPv6 兼容头](./Scripts/ScriptsByPods/Compatibility/AppleSDK/netinet6/in6.h)，保留 modules、诊断与其它 target 配置；同一原字节头由中性构建支持目录维护，两个扩展 Pod 互不依赖，新增／内容变更均参与源码冻结。此兼容点的旧 ZF 源码改写方法及安装调用已移除，不回滚本机历史 Pods 状态；其它既有 vendor patch 未在本轮执行或扩审。配置及验证边界见 [ZFPlayerExtra](./JobsByPods/ZFPlayerExtra@Pods/README.md) 和 [AFSecurityPolicyExtra](./JobsByPods/AFSecurityPolicyExtra@Pods/README.md)。重新安装依赖后生效，旧工程现有编译合同未因此改变。
 
 挂载位置可直接查看[主工程 Build Phases](./JobsOCBaseConfigDemo.xcodeproj/project.pbxproj)和[共享 Scheme](./JobsOCBaseConfigDemo.xcodeproj/xcshareddata/xcschemes/JobsOCBaseConfigDemo.xcscheme)。
 
@@ -675,10 +684,10 @@ CodeGraph 状态 JSON 在终端按字段分行并以两个空格缩进，原始 
 | --- | --- | --- |
 | 构建中：`Package Markdown Documents` | 对应工程的 `JobsMarkdownPackager.rb` | 将项目文档与相对资源打入 App 内的 `JobsMarkdownDocuments.bundle`，供 Markdown Demo 离线阅读；图片仅允许主工程 `其他/libs/` 或自建本地 Pod 内资源，第三方排除优先，正文和非图片附件保留；本地 Pod 形态由 Pod 脚本挂载，直接集成形态由主工程 Build Phase 挂载 |
 | 环境绶带生成 | 新工程 `JobsByPods/JobsAppIconRibbon@Pods/JobsAppIconRibbon.config`。老工程 `Libs/构建工具/JobsAppIconRibbon/JobsAppIconRibbon.config` | 两侧都在 `JobsOCBaseConfigDemo/其他/Resources/图片资源文件/xcassets/Assets.xcassets` 内的原始 `AppIcon.appiconset` 旁生成当前配置的绶带图标，主 App 编译同一个资源目录。新工程由 Pod 构建阶段同步执行，老工程由主 App Build Phase 同步执行。原图与其它资源保持原样，生成文件纳入 Git 忽略。失败会阻断构建，日志为系统临时目录的 `JobsAppIconRibbon.log`。 |
-| 主 App 最后一个 Build Phase：`Save Build IPA` | [save_device_ipa_after_build.command](./ScriptsByPods/自动化测试相关脚本/save_device_ipa_after_build.command/save_device_ipa_after_build.command) / [使用说明](./ScriptsByPods/自动化测试相关脚本/save_device_ipa_after_build.command/README.md) | 真机生成 `./build/真机.ipa`，模拟器生成 `./build/模拟器.ipa`；打包成功后先清空 build 全部内容，只保留本次包 |
+| 主 App 最后一个 Build Phase：`Save Build IPA` | [save_device_ipa_after_build.command](./Scripts/ScriptsByPods/自动化测试相关脚本/save_device_ipa_after_build.command/save_device_ipa_after_build.command) / [使用说明](./Scripts/ScriptsByPods/自动化测试相关脚本/save_device_ipa_after_build.command/README.md) | 真机生成 `./build/真机.ipa`，模拟器生成 `./build/模拟器.ipa`；打包成功后先清空 build 全部内容，只保留本次包 |
 | Scheme Build 开始 / 结束 | `XBT Build Timer Start / End` → 外部 `xbt-build-hook.sh start / end` | 记录开始、结束时间和耗时；写入用户目录下的 `.xcode-build-timer/state/` 状态及历史日志 |
 
-主 App 最后一个 Build Phase `Save Build IPA` 调用 [save_device_ipa_after_build.command](./ScriptsByPods/自动化测试相关脚本/save_device_ipa_after_build.command/save_device_ipa_after_build.command)，脚本与 `README.md` 位于同名 `.command` 目录。每次 iOS App 构建都会执行，Xcode 内无须手动确认。按设备平台保存以下产物：
+主 App 最后一个 Build Phase `Save Build IPA` 调用 [save_device_ipa_after_build.command](./Scripts/ScriptsByPods/自动化测试相关脚本/save_device_ipa_after_build.command/save_device_ipa_after_build.command)，脚本与 `README.md` 位于同名 `.command` 目录。每次 iOS App 构建都会执行，Xcode 内无须手动确认。按设备平台保存以下产物：
 
 | 构建平台 | 本次唯一产物 |
 | --- | --- |
@@ -717,7 +726,7 @@ CocoaPods 生成的 `[CP] Check Pods Manifest.lock`、`[CP] Embed Pods Framework
 
 ### <span id="jobs-toc-heading-11" data-jobs-toc="v2">2.7、Jobs 自维护组件稳定性与编译门禁 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-自动化测试能力按新旧工程现有实现取并集，保留完整用例、断言、fixture、报告和失败门禁；差异仅限本地 Pod 下沉与主工程直接集成。本地 Pod 的测试规格、应用测试与生产 harness 统一由 [验收入口](./ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/README.md)盘点和执行，主工程集成形态采用相同验收合同。清单与静态断言不代表已跑过 XCTest；真实退出码、源码指纹、配置审计与 `.xcresult` 由当次执行生成，未完成的运行不记录为通过。
+自动化测试能力按新旧工程现有实现取并集，保留完整用例、断言、fixture、报告和失败门禁；差异仅限本地 Pod 下沉与主工程直接集成。本地 Pod 的测试规格、应用测试与生产 harness 统一由 [验收入口](./Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/README.md)盘点和执行，主工程集成形态采用相同验收合同。清单与静态断言不代表已跑过 XCTest；真实退出码、源码指纹、配置审计与 `.xcresult` 由当次执行生成，未完成的运行不记录为通过。
 
 本地 Pods 形态按 Pod 单元编译后再构建主工程；直接集成形态按主工程源码、资源、Build Phases 与 target membership 验证。两种形态都要保留源码指纹、完整命令、退出码与 XCTest 产物，验证入口和报告以当前工程的 `ScriptsByPods`、稳定性报告和可运行 Demo 为准。
 
@@ -727,23 +736,23 @@ CocoaPods 生成的 `[CP] Check Pods Manifest.lock`、`[CP] Embed Pods Framework
 
 ### <span id="jobs-toc-heading-12" data-jobs-toc="v2">2.8、Xcode 手动运行 Pod Install <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-在 `Xcode → Behaviors → 🫘当前工程 · Pod Install` 手动启动[本工程通用入口与完整用法](<./ScriptsByPods/Cocoapods相关脚本/【MacOS@Xcode】🫘当前工程Pod Install.command/README.md>)。脚本与说明保存在 `./ScriptsByPods/Cocoapods相关脚本/【MacOS@Xcode】🫘当前工程Pod Install.command/`，随 `ScriptsByPods` 一起复制，不依赖工程外脚本库。各工程保留相同实现与同一菜单名称，不新增工程专属行为；Xcode 中仅作文件展示，不为该入口增加 App target、Build Phase 或 Scheme 自动动作。
+在 `Xcode → Behaviors → 🫘当前工程 · Pod Install` 手动启动[本工程通用入口与完整用法](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS@Xcode】🫘当前工程Pod Install.command/README.md>)。脚本与说明保存在 `./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS@Xcode】🫘当前工程Pod Install.command/`，随 `ScriptsByPods` 一起复制，不依赖工程外脚本库。各工程保留相同实现与同一菜单名称，不新增工程专属行为；Xcode 中仅作文件展示，不为该入口增加 App target、Build Phase 或 Scheme 自动动作。
 
 Xcode 导航中的 `ScriptsByPods` 使用蓝色文件系统同步文件夹，下辖蓝色的 `自动化测试相关脚本`、`Cocoapods相关脚本`，目录内容随磁盘同步。它们仅用于导航展示，不加入 App target 的编译或资源打包；原有脚本挂载与 Behavior 兼容路径保持有效。
 
 脚本优先读取 Xcode 本次调用的 `XcodeWorkspacePath`，再读取 `XcodeProjectPath`；在当前工程及仓库边界内的祖先目录寻找最近的 `Podfile`，不遍历其它子工程。没有工程上下文或找不到 `Podfile` 时停止；`Pods`、`.swiftpm` 生成工程及明确声明为非 iOS 的 Podfile 会被拒绝。动态 Ruby DSL 不会在确认前执行或求值，未知平台仍须核对终端展示的目标。
 
-终端显示精确工程与 Podfile 路径，**直接空回车：基础安装；精确输入大写 `YES` 后回车：完整流程**。其它输入、Ctrl+C 或输入结束（EOF）均取消；选择从真实终端的 `/dev/tty` 读取，确认前不运行 `pod` 或写安装日志。基础模式只运行 `pod install`，不先运行 `pod --version`，跳过附加网络 / 选源探测、源码归档回退、依赖报告、PIF / CodeGraph 及本工程其它可选辅助脚本；正常依赖声明、`post_install` 内联工程配置和工程集成仍由 Podfile 执行，不代表无钩子或离线安装。完整模式保留原有 `pod --version` 检查与安装流程，辅助任务继续按目标 Podfile 的配置、既有环境开关及各自确认执行；`YES` 不代替子脚本的危险操作确认。
+终端显示精确工程与 Podfile 路径，**直接回车启动基础安装，精确输入大写 `YES` 后回车启动完整流程。两种模式均会自动解锁 PIF。**其它输入、Ctrl+C 或输入结束（EOF）均取消；选择从真实终端的 `/dev/tty` 读取，确认前不运行 `pod` 或写安装日志。基础模式只运行 `pod install`，不先运行 `pod --version`，跳过附加网络 / 选源探测、源码归档回退、依赖报告、CodeGraph 及本工程其它可选辅助脚本；正常依赖声明、`post_install` 内联工程配置和工程集成仍由 Podfile 执行，不代表无钩子或离线安装。完整模式保留原有 `pod --version` 检查与安装流程，辅助任务继续按目标 Podfile 的配置、既有环境开关及各自确认执行；`YES` 不代替子脚本的危险操作确认。
 
 两种模式均可能下载依赖、更新 `Pods/`、`Podfile.lock` 和工作空间，保留完整输出与真实退出码。基础模式只为本次 `pod install` 子进程设置 `JOBS_POD_INSTALL_PURE=1`、`JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS=1`、`JOBS_POD_NETWORK_ADAPT=0` 和 `JOBS_POD_GITHUB_ARCHIVE_FALLBACK=0`；完整模式不注入这四项，不强制覆盖用户已有的禁用设置。入口不修改全局或父终端环境；确认后在系统临时目录建立独立 `jobs-xcode-pod-install.log.*`，多个工程互不覆盖。Xcode 成功打开终端仅代表入口已启动。
 
-Behaviors 属于 Xcode 用户设置，本机安装行为的 `Run` 路径登记为工程相对路径 `ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/【MacOS@Xcode】🫘当前工程Pod Install.command`。Xcode 从当前工作区所在目录定位本地入口；本组四工程的工作区均在工程根目录，切换工程、移动或改名工程后继续使用同一菜单，无需重选绝对路径。换电脑首次仍需登记这项用户级 Behavior，设置不会随工程自动携带；手工使用 `Choose Script…` 可能改写为绝对路径，需保留上述相对值。终端可显式传入 `--xcode-path`，加 `--check` 只读核对定位，不运行 `pod`、不写日志或工程文件；完整配置与参数见包内说明。
+Behaviors 属于 Xcode 用户设置，本机安装行为的 `Run` 路径登记为工程相对路径 `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/【MacOS@Xcode】🫘当前工程Pod Install.command`。Xcode 从当前工作区所在目录定位本地入口；本组四工程的工作区均在工程根目录，切换工程、移动或改名工程后继续使用同一菜单，无需重选绝对路径。换电脑首次仍需登记这项用户级 Behavior，设置不会随工程自动携带；手工使用 `Choose Script…` 可能改写为绝对路径，需保留上述相对值。终端可显式传入 `--xcode-path`，加 `--check` 只读核对定位，不运行 `pod`、不写日志或工程文件；完整配置与参数见包内说明。
 
-OC 两侧的 Pod Install 和 Pod Update 脚本包位于 `ScriptsByPods/Cocoapods相关脚本/`。`ScriptsByPods` 根目录的两个同名相对符号链接分别指向对应脚本包，供四工程共用的 Behaviors 定位。复制或移动工程时一并保留分类目录与符号链接。
+本工程的实现位于 `Scripts/ScriptsByPods/Cocoapods相关脚本/`。共用 Xcode Behaviors 通过 `Scripts/ScriptsByPods/` 中的两个入口运行本工程实现。复制或移动工程时一并携带这两个目录。
 
 **Pod Update 对应入口**
 
-[当前工程 Pod Update](<./ScriptsByPods/Cocoapods相关脚本/【MacOS@Xcode】🫘当前工程Pod Update.command/README.md>)与 Pod Install 并列保存在 `ScriptsByPods/Cocoapods相关脚本/【MacOS@Xcode】🫘当前工程Pod Update.command/`，内含自包含脚本及 README，随工程整体复制。空回车仅执行基础 `pod update`，精确输入大写 `YES` 才检查 `pod --version` 并走目标 Podfile 对 update 的现有完整流程；其它输入、EOF 或 Ctrl+C 取消。它不指定 Pod 名称，会按 Podfile 允许范围重新解析全部依赖，可能更新 `Pods/`、`Podfile.lock` 和工作空间。
+[当前工程 Pod Update](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS@Xcode】🫘当前工程Pod Update.command/README.md>)与 Pod Install 并列保存在 `Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS@Xcode】🫘当前工程Pod Update.command/`，内含自包含脚本及 README，随工程整体复制。空回车仅执行基础 `pod update`，精确输入大写 `YES` 才检查 `pod --version` 并走目标 Podfile 对 update 的现有完整流程；其它输入、EOF 或 Ctrl+C 取消。它不指定 Pod 名称，会按 Podfile 允许范围重新解析全部依赖，可能更新 `Pods/`、`Podfile.lock` 和工作空间。
 
 基础更新复用上述四个进程级跳过开关，保留必要依赖声明与工程配置；完整更新保留已有环境开关、实际 update 钩子及子脚本确认，不强制触发仅限 install 的前置任务。入口不加入 App target、Podfile 钩子或构建动作；独立日志为系统临时目录的 `jobs-xcode-pod-update.log.*`，保留真实退出码。可用 `--check --xcode-path` 只读定位。
 
@@ -751,7 +760,7 @@ OC 两侧的 Pod Install 和 Pod Update 脚本包位于 `ScriptsByPods/Cocoapods
 
 安装和更新入口仅临时调整当前终端会话配色，结束时按保存值精确恢复；颜色响应分段或短时延迟不影响正常恢复。检测到后续改色时保留这些项；恢复失败另报具体阶段或颜色项及原因，并保留手工恢复入口。`pod` 的退出码与配色保护分别提示：`pod` 成功但配色恢复失败时，整个入口仍返回非零，此时无需因配色警告重复安装。
 
-本机已在 `Xcode → Behaviors → 🫘当前工程 · Pod Update` 接入更新入口，与现有 Pod Install 行为并列；`Run` 使用工程相对路径 `ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【MacOS@Xcode】🫘当前工程Pod Update.command`。更新脚本与工程展示引用随工程提供，用户级 Behaviors 不会由工程自动部署，换电脑首次仍需登记；完整登记和终端用法见包内 README。
+本机已在 `Xcode → Behaviors → 🫘当前工程 · Pod Update` 接入更新入口，与现有 Pod Install 行为并列；`Run` 使用工程相对路径 `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【MacOS@Xcode】🫘当前工程Pod Update.command`。更新脚本与工程展示引用随工程提供，用户级 Behaviors 不会由工程自动部署，换电脑首次仍需登记；完整登记和终端用法见包内 README。
 
 ### <span id="jobs-toc-heading-13" data-jobs-toc="v2">2.9、GitHub Actions 模拟器构建 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -767,9 +776,9 @@ OC 两侧的 Pod Install 和 Pod Update 脚本包位于 `ScriptsByPods/Cocoapods
 
 CI 安装步骤固定 `JOBS_SPECS_SOURCE=cdn`，避免失败重试转为克隆整个 Specs Git 仓库；只向当前安装进程及其子进程追加 Git 的 `http.version=HTTP/1.1`，保留已有进程配置，不改本机或系统全局设置。
 
-`byPods` 的 Pod 阶段通过[门禁脚本](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/byPods/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/README.md)的 `--batch-pods` 生成仅含 110 个自建 Pod target 的专用 workspace / Scheme，在 Debug、Release 各执行一次构建，由 Xcode 合并共享依赖；framework 与 aggregate / 头文件 target 保持原始语义，不使用 `-alltargets`，不改变资源依赖、测试宿主与主 App 的独立验收。CI 每配置最多 55 分钟，两个配置仍共用原有的 120 分钟步骤时限；本地未加开关时仍逐 Pod 构建。失败或超时停止后续配置，源码、安装模式与架构门禁继续生效。
+`byPods` 的 Pod 阶段通过[门禁脚本](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/byPods/Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/README.md)的 `--batch-pods` 生成仅含 110 个自建 Pod target 的专用 workspace / Scheme，在 Debug、Release 各执行一次构建，由 Xcode 合并共享依赖；framework 与 aggregate / 头文件 target 保持原始语义，不使用 `-alltargets`，不改变资源依赖、测试宿主与主 App 的独立验收。CI 每配置最多 55 分钟，两个配置仍共用原有的 120 分钟步骤时限；本地未加开关时仍逐 Pod 构建。失败或超时停止后续配置，源码、安装模式与架构门禁继续生效。
 
-批次进程独立记录整批命令、退出状态和耗时；每 Pod 结果仅引用该批次的成员身份与共享日志，耗时为 null，不声称独立执行或独立耗时。`OwnedPodsBatch/` 的成员 manifest、Scheme 与 workspace 连同构建日志上传；缓存和 README 回填同时核对这些文件证据，组件 XCTest 结论仍来自独立真实测试结果。[批量夹具](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/byPods/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/pod_batch_regression.rb/pod_batch_regression.rb)不调用真实构建或安装，实际耗时与全流程通过结果以云端运行证据为准。
+批次进程独立记录整批命令、退出状态和耗时；每 Pod 结果仅引用该批次的成员身份与共享日志，耗时为 null，不声称独立执行或独立耗时。`OwnedPodsBatch/` 的成员 manifest、Scheme 与 workspace 连同构建日志上传；缓存和 README 回填同时核对这些文件证据，组件 XCTest 结论仍来自独立真实测试结果。[批量夹具](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/byPods/Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/pod_batch_regression.rb/pod_batch_regression.rb)不调用真实构建或安装，实际耗时与全流程通过结果以云端运行证据为准。
 
 Pod 编译前后通过[只读诊断脚本](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/byPods/.github/tests/SimulatorPods/record_reactiveobjc.rb)分别留存 runner 实际生成的 Pods 工程、ReactiveObjC 配置、宏头路径及指纹，编译前另记录 Xcode 展开后的 Debug build settings；两个诊断目录和该目标编译时产生的 response files、header maps、虚拟文件映射随验证记录上传，用于区分源码缺失、搜索路径、路径遮蔽和构建期间的文件变化，不改写 Pods 或供应商文件。
 
@@ -5904,6 +5913,8 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {
 
 ### <span id="jobs-toc-heading-120" data-jobs-toc="v2">35、统一注册全局的 `UICollectionViewCell` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
+列表配置可在同一条 DSL 链中调用 `byRegisterCellOnID`、`byRegisterHeaderFooterOnID` 和 `byRegisterSupplementaryView`，再用 `byAccessibilityIdentifier` 设置固定无障碍标识。使用自定义复用 ID 时，数据源沿用注册时传入的字符串。
+
 * 不注册相对应当`UICollectionViewCell`相关子类，使用时会崩溃
 
 * 系统注册`UICollectionViewCell`相关子类，是利用字符串作为桥梁进行操作
@@ -6131,6 +6142,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {
 - Demo 根列表支持拖拽调整普通分组顺序；“其他”作为兜底分组始终固定在列表末尾，不参与拖拽，也不会因历史持久化顺序恢复到中间。
 - Demo 根列表搜索栏使用独立的蓝色“取消”按钮关闭搜索，不复用 `UISearchBar` 内置取消控件；输入框背景、文字、占位符、图标和边框统一读取 `JobsThemeCenter` 语义色。历史单条记录通过左滑“删除”，不额外占用透明附件区域；“清空”用于整批删除。
 - Demo 根列表的二级入口统一使用 `50pt` 固定行高；主标题和副标题由“设置 → 列表主/副标题”统一选择一般裁切、省略号、缩小字体、连续跑马灯或左右来回滚动，短文仍走 UILabel 原生绘制，深浅色下与同层普通 Label 保持同色。设置中的开屏内容、应用语言和列表文字策略均以一级 Cell 展示当前值，点击展开缩进的二级选项后再点选。Swift / OC 的 Label 分组统一覆盖动效数字、四种定尺寸文字策略、UILabel 与 UIButton.titleLabel 表现列表、可交互自定义 Label、圆点文本和文字旋转。
+- 首页、置顶和搜索结果的 Demo 行共用固定宽度的左侧图标列。标题带前置 Emoji 时用彩色 Emoji，纯文字标题用功能图标。进度类入口左侧使用专用功能图标，主标题行独立展示三格循环充电动效。长主标题和副标题只在右侧文字区滚动。
 - Demo 侧栏“最近使用”替换收藏占位；首页／搜索／最近列表实际打开 Demo 时按稳定标识保存最近30项，去重前插、重启恢复、忽略失效注册项，返回仍保留最近来源；空态保留图文和重新加载入口。源码与验证见[资产盘点](./项目相关报告/App骨架功能盘点.md)。
 - 抽屉收起与目标页面推入在同一轮交互中启动，由抽屉组件统一管理位移和遮罩，不等待固定延时；关闭过程防止重复跳转。
 - 根列表左侧抽屉使用不带分组外边距的平铺列表，菜单标题保留原字号并在窄屏自动换行；容器背景、文字、图标、右箭头和选中背景，以及左上角侧滑菜单图标与右上角功能菜单图标，均使用当前主题语义色；可点击的二级 Cell 与功能菜单 Cell 使用主题语义选中背景，功能菜单使用浅 `#E8EFEB`／深 `#232C28` 的圆角表面、独立柔和阴影壳与无分隔线内容，最小112pt宽、48pt行、8pt内边距／圆角；将真实按钮转换到首页坐标后按右缘定位，随主题和布局更新。首页左右图像按钮源码已配置随语言切换的“打开侧栏”／“更多”无障碍名称与稳定标识，菜单三项已配置独立行与编号标识；最终包实际AX读取仍未完整暴露，见资产盘点中的待核记录。
@@ -12829,7 +12841,7 @@ cell.contentView.layerBy(jobsMakeLocationModel(^(__kindof JobsLocationModel * _N
 | 演示与业务源码 | `JobsOCBaseConfigDemo/业务逻辑/` | `JobsOCBaseConfigDemo/业务逻辑/` |
 | 自研基座 | 主工程内 `OCBaseConfig/`、`JobsMakes/`、`JobsOCDSL/`、系统与第三方扩展等 | `JobsByPods/*@Pods/` 中的非 `ManualBy` 模块 |
 | 外部依赖 | `Pods/`、`PodsManual/`、手工第三方及 `JobsByPods/ManualByOCPods@Pods/` | `Pods/`、`JobsByPods/ManualByOCPods@Pods/` 及供应商源码 |
-| 工程与脚本 | `JobsOCBaseConfigDemo.xcworkspace`、`JobsOCBaseConfigDemo.xcodeproj/`、`ScriptsByPods/`、`ScriptsByPods/自动化测试相关脚本/` | 同名工程与脚本目录；本地组件测试由独立门禁管理 |
+| 工程与脚本 | `JobsOCBaseConfigDemo.xcworkspace`、`JobsOCBaseConfigDemo.xcodeproj/`、`Scripts/ScriptsByPods/`、`Scripts/ScriptsByPods/自动化测试相关脚本/` | 同名工程与脚本目录；本地组件测试由独立门禁管理 |
 
 本项目的两种形态共用 [GitHub 仓库](https://github.com/JobsKits/JobsOCBaseConfigDemo)，分别使用 `main`、`byPods` 分支；[Gitee 仓库](https://gitee.com/JobsGo/JobsOCBaseConfigDemo) 使用同名远端分支。`byPods` 的 Gitee 发布源为既有 `Gitee@snapshot` 链，文件树对齐不要求提交号或历史相同，不能把快照提交数作为开发活跃度。当前 OC 根目录均无 `.gitmodules`，不为本地 Pod 虚构私有 Git 子库；外层 `JobsBaseConfig` 才将 `main` 工作树登记为子模块，登记路径与仓名是不同概念。
 
@@ -12843,7 +12855,7 @@ cell.contentView.layerBy(jobsMakeLocationModel(^(__kindof JobsLocationModel * _N
 | 构建工具 | [**Xcode**](https://developer.apple.com/xcode/) / iOS SDK | CI 显式选择 Xcode **26**，SDK 跟随所选安装；具体小版本未固定 | [模拟器工作流](./.github/workflows/build_simulator_app.yml)；主工程 `SDKROOT = iphoneos` |
 | 最低系统 | 主 App / Podfile | 两边主 App target 均为 iOS **16.6**；工程级默认 `main` **17.2**、`byPods` **26.4**，其它 target 需独立核对覆盖值 | [Podfile](./Podfile) 与工程 target，不再以旧徽章 17.5 作为最低要求；最终以实际 target 展开值为准 |
 | 包管理 | [**CocoaPods**](https://cocoapods.org/) | 两边本地锁文件记录 **1.17.0** | `Podfile.lock` 在磁盘存在，但 `git ls-files Podfile.lock` 两边均为空，**未纳入当前索引** |
-| 脚本解释器 | [**Ruby**](https://www.ruby-lang.org/) / 系统 zsh | Podfile、Podspec 与门禁用 Ruby；版本未由 Gemfile.lock 统一固定；Shell 入口按文件解释器运行 | `Podfile`、`Podfile.deps`、`ScriptsByPods/`、`ScriptsByPods/自动化测试相关脚本/` |
+| 脚本解释器 | [**Ruby**](https://www.ruby-lang.org/) / 系统 zsh | Podfile、Podspec 与门禁用 Ruby；版本未由 Gemfile.lock 统一固定；Shell 入口按文件解释器运行 | `Podfile`、`Podfile.deps`、`Scripts/ScriptsByPods/`、`Scripts/ScriptsByPods/自动化测试相关脚本/` |
 | 跨端容器 | [**Flutter**](https://flutter.dev/) | 通过 `pod 'Flutter'` 接入；锁内 Pod 版本不等于 Flutter SDK 版本 | Flutter SDK 精确版本需核对实际容器工程 / 安装记录，当前 OC 统计不猜测 |
 
 ### <span id="jobs-toc-heading-231" data-jobs-toc="v2">7.3、建库与提交历史 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -13269,7 +13281,7 @@ xcodebuild \
   test
 
 # 仅 byPods，完整门禁会构建 Pod、执行回归并构建 App；细节先读该目录 README。
-ruby ./ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+ruby ./Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
   --configuration Debug \
   --architecture arm64 \
   --simulator SIMULATOR_UDID
@@ -13279,7 +13291,7 @@ ruby ./ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/j
 | --- | --- |
 | dev / test / prod | Debug 环境切换示例在 `Demo@JobsDebugPanel` 与 JobsDebugPanel 内；业务 URL 通过对应请求层配置。没有一份全仓统一生效的 dev/test/prod 服务端配置，逐个 Demo 核对，Release 不带调试切换入口 |
 | 无服务端 / 离线预览 | 组件和本地资源 Demo 可用于离线演示；调试面板请求失败保留本地演示数据。远程视频、验证码等仍受外部服务可用性影响，不宣称全仓离线完整可用 |
-| CocoaPods 无法拉取 | 先看 `ScriptsByPods/` 的源选择、网络适配与离线保护说明；不要删除现有 Pods / 锁快照试错，也不要修改供应商源码 |
+| CocoaPods 无法拉取 | 先看 `Scripts/ScriptsByPods/` 的源选择、网络适配与离线保护说明；不要删除现有 Pods / 锁快照试错，也不要修改供应商源码 |
 | 模拟器与真机媒体库 | `byPods` 的 CI 使用 `JOBS_SIMULATOR_ONLY=1` 排除仅真机切片的 IJK；模式变化需按既有说明重装依赖，模拟器结果不代表真机 IJK 可用 |
 | 缺权限、白屏或功能不可用 | 核对主 App / 扩展的 Info.plist、隐私清单、系统权限、模拟器硬件支持与外部服务配置；不能只看 Demo 列表有入口 |
 | `RACmetamacros.h` 等头文件问题 | 对照前文 ReactiveObjC 搜索路径 / Header Map 配置与 CI 诊断，不复制宏头覆盖第三方 |

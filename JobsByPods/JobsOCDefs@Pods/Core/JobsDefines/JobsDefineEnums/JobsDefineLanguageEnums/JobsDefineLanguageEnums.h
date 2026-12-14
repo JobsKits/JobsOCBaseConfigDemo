@@ -7,6 +7,9 @@
 
 #ifndef JobsDefineLanguageEnums_h
 #define JobsDefineLanguageEnums_h
+
+#import <Foundation/NSObjCRuntime.h>
+
 #pragma mark —— 💬语言相关
 /// 系统支持语言
 #ifndef APP_LANGUAGE_ENUM_DEFINED

@@ -59,8 +59,12 @@
 +(jobsByStrBlock _Nonnull)jobsToastLoadingMsg{
     return ^(NSString *_Nullable errMsg) {
         dispatch_async(dispatch_get_main_queue(), ^{
-            NSString *path = @"toastLoading.gif".jobsPathForResourceWithFullName();
-            NSData *data = [NSData dataWithContentsOfFile:path];
+            NSString *path = nil;
+#if defined(SWIFTPM_MODULE_BUNDLE)
+            path = [SWIFTPM_MODULE_BUNDLE pathForResource:@"toastLoading" ofType:@"gif"];
+#endif
+            path = path ?: @"toastLoading.gif".jobsPathForResourceWithFullName();
+            NSData *data = path.length ? [NSData dataWithContentsOfFile:path] : nil;
             UIImage *image = [UIImage sd_imageWithGIFData:data];
             [WHToast showImage:image
                        message:errMsg

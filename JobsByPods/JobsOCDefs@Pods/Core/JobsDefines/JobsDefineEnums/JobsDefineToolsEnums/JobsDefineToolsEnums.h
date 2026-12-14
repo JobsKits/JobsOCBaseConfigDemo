@@ -7,6 +7,9 @@
 
 #ifndef JobsDefineToolsEnums_h
 #define JobsDefineToolsEnums_h
+
+#import <Foundation/NSObjCRuntime.h>
+
 #pragma mark —— 🔧工具
 #ifndef JOBS_APP_DOOR_BG_TYPE_ENUM_DEFINED
 #define JOBS_APP_DOOR_BG_TYPE_ENUM_DEFINED

@@ -223,7 +223,7 @@ pod install --no-repo-update
 | `Core/` | 4 | 4 | 公共入口与核心实现；公开 / 私有头由 podspec 指定 |
 | `Support/` | 6 | 6 | 仅供当前 Pod 内部实现，按实际 subspec / private header 映射 |
 | `Resource/` | 1 | 0 | 非代码资源；按 resources / resource_bundles 和排除规则安装 |
-| `Tests/`（无目录） | 0 | 0 | 只由独立测试目标或回归 harness 使用，不进入生产 source_files |
+| `Tests/` | 2 | 2 | 只由独立测试目标或回归 harness 使用，不进入生产 source_files |
 
 `Core` 的物理目录不等于所有头文件均公开；`Support` 和测试 fixture 不作为 App 或其它 Pod 的稳定消费入口。根聚合头与 `public_header_files` 是外部引用依据。
 
@@ -241,7 +241,7 @@ pod install --no-repo-update
 
 ## <span id="jobs-toc-heading-23" data-jobs-toc="v2">十三、本轮单元验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-当前结果：**Debug / Release 单 Pod 编译已完成；本 Pod 无独立 Stability 回归；整体验收记录见根 [JobsByPods升级实施与编译验证.md](<../../项目相关报告/JobsByPods升级实施与编译验证.md>)**。生产源码、测试源码、资源与工程配置的指纹一致且命令真实退出成功，才可复用对应验证记录。
+当前结果：**Debug / Release 单 Pod 编译已完成；本 Pod 已配置独立 Stability 测试；整体验收记录见根 [JobsByPods升级实施与编译验证.md](<../../项目相关报告/JobsByPods升级实施与编译验证.md>)**。生产源码、测试源码、资源与工程配置的指纹一致且命令真实退出成功，才可复用对应验证记录。
 
 生产行为与边界按上述核心契约验收；逐 Pod 编译与独立行为回归分别记录结果。
 
@@ -249,13 +249,13 @@ pod install --no-repo-update
 
 ```shell
 cd ../..
-ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
   --phase pods --pod JobsLanMgr
 ```
 
 LanMgr 的 Foundation setter / getter 允许后台访问，language 和 bundle 使用同一同步锁；UI 更新的主线程保证由 JobsByOCPods 的 `appLanguageAtAppLanguageBy` 通知入口提供。该入口的真实后台通知 / 并发读写 / 当前宿主 bundle 与缺 key 回退验证复用 [ByPods 现有 fixture](<../JobsByOCPods@Pods/Tests/JobsUIKitRegistrationTests/JobsUIKitRegistrationTests.m>)，无需新增 Pod 依赖或语言替身。验证结果见本 README 统一验收记录；没有受控 `.lproj` 资源及系统语言条件时，不把普通 bundle fallback 声称为完整 regional locale 证明。
 
-当前没有 `Stability` test_spec；单独 Pod 的编译覆盖不能等同于行为测试通过，集成场景由宿主验收。
+`Stability` 测试入口为 `JobsLanMgr-Unit-Stability`。在工作区选择该 scheme 后运行 Test。
 
 运行前应已安装工程依赖；runner 的 `--phase pods` 默认分别编译 Debug / Release，`--phase tests` 默认运行 Debug（JobsOCSnowflake 默认 Debug / Release），并将命令、源码指纹、日志和退出码保存到工程 `work/JobsPodsStability/`。如需固定输出目录，使用 runner 的 `--output`。
 

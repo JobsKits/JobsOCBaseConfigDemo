@@ -238,14 +238,14 @@ pod install --no-repo-update
 
 ```shell
 cd ../..
-ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
   --phase pods --pod JobsBitsMonitor
 ```
 
 当前 podspec 显式提供 `Stability` test_spec。[独立 XCTest](<./Tests/JobsBitsMonitorStabilityTests/JobsBitsMonitorStabilityTests.m>) 真实构造普通与富文本 Label，等待实际定时刷新，移除第一个后确认其 controller / label / monitor 释放、已有 timer 取消、取消前捕获的原生 NSTimer 无效和迟到 tick 安全，第二个继续刷新；另对两个风格分别进行 100 轮真实 controller 持有 / 释放验证。测试只通过 KVC 检查当前私有 monitor 的身份和已创建 timer 终态，不替换采样器、语言管理或 UI 基类。此内核生命周期回归不冒充 100 次可见页面 push/pop、present/dismiss 集成压力测试。
 
 ```shell
-ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
   --phase tests --pod JobsBitsMonitor --simulator '<UDID>'
 ```
 

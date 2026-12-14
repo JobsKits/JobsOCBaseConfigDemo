@@ -6,6 +6,8 @@
 //
 
 #import "LZTabBarController.h"
+#import <JobsByOCPods/NSMutableArray+Extra.h>
+#import <JobsByOCPods/UIViewController+Extra.h>
 
 @interface LZTabBarController ()
 

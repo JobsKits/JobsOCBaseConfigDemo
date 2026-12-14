@@ -7,6 +7,9 @@
 
 #ifndef JobsDefineMsgEnums_h
 #define JobsDefineMsgEnums_h
+
+#import <Foundation/NSObjCRuntime.h>
+
 #pragma mark —— ✉️消息相关
 /// 站内信类型
 #ifndef FM_INBOX_TYPE_ENUM_DEFINED

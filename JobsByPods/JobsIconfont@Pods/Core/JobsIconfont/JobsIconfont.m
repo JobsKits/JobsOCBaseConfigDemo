@@ -534,6 +534,9 @@ static const void *JobsIconfontRequestIdentityKey = &JobsIconfontRequestIdentity
     return ^NSBundle *{
         @jobs_strongify(self)
         if (!self) return nil;
+#if defined(SWIFTPM_MODULE_BUNDLE)
+        return SWIFTPM_MODULE_BUNDLE;
+#else
         NSBundle *ownerBundle = [NSBundle bundleForClass:JobsIconfontBundleToken.class];
         NSArray <NSBundle *>*bundles = @[ownerBundle,NSBundle.mainBundle];
         for (NSBundle *bundle in bundles) {
@@ -541,7 +544,9 @@ static const void *JobsIconfontRequestIdentityKey = &JobsIconfontRequestIdentity
                                               ofType:@"bundle"];
             NSBundle *resourceBundle = path.length ? [NSBundle bundleWithPath:path] : nil;
             if (resourceBundle) return resourceBundle;
-        };return ownerBundle;
+        }
+        return ownerBundle;
+#endif
     };
 }
 

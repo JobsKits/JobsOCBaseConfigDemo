@@ -1850,3 +1850,13 @@
 
 "测试数据" = "测试数据";
 "真实日志" = "真实日志";
+
+"九宫格" = "九宫格";
+"UIKit 的九宫格" = "UIKit 的九宫格";
+"JobsAsyncUIKit 的九宫格" = "JobsAsyncUIKit 的九宫格";
+"UIKit 与 JobsAsyncUIKit 媒体网格" = "UIKit 与 JobsAsyncUIKit 媒体网格";
+"显示" = "显示";
+
+"从手机相册选择" = "从手机相册选择";
+"拍摄" = "拍摄";
+"照片或视频" = "照片或视频";

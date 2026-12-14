@@ -6,6 +6,10 @@
 //
 
 #import "ImageCodeView.h"
+#import <JobsByOCPods/NSMutableArray+Extra.h>
+#import <JobsByOCPods/NSObject+Algorithm.h>
+#import <JobsByOCPods/UIGestureRecognizer+Extra.h>
+#import <JobsByOCPods/UIView+Extra.h>
 
 #define CODE_LENGTH 4
 

@@ -66,8 +66,8 @@ NS_INLINE __kindof UIButton *_Nonnull jobsMakeBaseButton(jobsByBtnBlock _Nonnull
     if ([BaseButton respondsToSelector:@selector(jobsInit)]) {
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Warc-performSelector-leaks"
-        id (*msgSend)(id, SEL) = (id (*)(id, SEL))objc_msgSend;
-        id factoryObj = msgSend(BaseButton.class, @selector(jobsInit));
+        id (*invokeButtonFactory)(id, SEL) = (id (*)(id, SEL))objc_msgSend;
+        id factoryObj = invokeButtonFactory(BaseButton.class, @selector(jobsInit));
 #pragma clang diagnostic pop
         if ([factoryObj isKindOfClass:BaseButton.class]) {
             data = (BaseButton *)factoryObj;

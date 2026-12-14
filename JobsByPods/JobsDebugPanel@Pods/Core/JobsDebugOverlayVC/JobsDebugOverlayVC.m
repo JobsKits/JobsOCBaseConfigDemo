@@ -188,10 +188,20 @@ Prop_assign()BOOL dragging;
 -(UIButton *)button {
     if (!_button) {
         @jobs_weakify(self)
-        NSBundle *owner = [NSBundle bundleForClass:self.class];
-        NSURL *bundleURL = [owner URLForResource:@"JobsDebugPanelResources" withExtension:@"bundle"];
-        NSBundle *resources = bundleURL ? [NSBundle bundleWithURL:bundleURL] : NSBundle.mainBundle;
-        UIImage *image = [UIImage imageNamed:@"JobsDebugPanelButton" inBundle:resources compatibleWithTraitCollection:nil];
+        UIImage *image = nil;
+#if defined(SWIFTPM_MODULE_BUNDLE)
+        image = [UIImage imageNamed:@"JobsDebugPanelButton"
+                           inBundle:SWIFTPM_MODULE_BUNDLE
+      compatibleWithTraitCollection:nil];
+#endif
+        if (!image) {
+            NSBundle *owner = [NSBundle bundleForClass:self.class];
+            NSURL *bundleURL = [owner URLForResource:@"JobsDebugPanelResources" withExtension:@"bundle"];
+            NSBundle *resources = bundleURL ? [NSBundle bundleWithURL:bundleURL] : NSBundle.mainBundle;
+            image = [UIImage imageNamed:@"JobsDebugPanelButton"
+                                inBundle:resources
+           compatibleWithTraitCollection:nil];
+        }
         _button = BaseButton.jobsInit()
             .jobsResetBtnBgImage(image)
             .jobsResetBtnCornerRadiusValue(28)

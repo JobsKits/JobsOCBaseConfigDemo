@@ -40,11 +40,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 NS_ASSUME_NONNULL_END
 
-NS_INLINE __kindof UIAlertController *_Nonnull JobsMakeAlertControllerBy(JobsAlertModel *_Nonnull model){
-    return [UIAlertController alertControllerWithTitle:model.alertControllerTitle
-                                               message:model.message
-                                        preferredStyle:model.preferredStyle];
-}
 /**
  
      self.getCurrentViewController.comingToPresentVC(self.makeAlertControllerByAlertModel(jobsMakeAlertModel(^(JobsAlertModel * _Nullable data) {

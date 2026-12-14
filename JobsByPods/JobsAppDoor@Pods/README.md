@@ -51,6 +51,8 @@
 
 两套模板都是全屏认证页面，默认不安装系统或 GK 导航栏，也不显示导航标题和左上角返回按钮。
 
+Swift Package 构建通过模块资源包加载认证图片、Asset Catalog 和背景视频。CocoaPods 构建继续使用 `JobsAppDoorResources.bundle`。
+
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、默认注册规则 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 `JobsAppDoorConfig.defaultConfig` 只展示注册的三个基础字段：
@@ -266,7 +268,7 @@ flowchart LR
 
 ```shell
 cd ../..
-ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
   --phase pods --pod JobsAppDoor
 ```
 

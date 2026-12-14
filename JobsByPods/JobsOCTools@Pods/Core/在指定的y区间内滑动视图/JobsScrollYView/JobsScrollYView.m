@@ -6,6 +6,7 @@
 //
 
 #import "JobsScrollYView.h"
+#import <JobsByOCPods/NSObject+Notification.h>
 
 @interface JobsScrollYView ()
 <

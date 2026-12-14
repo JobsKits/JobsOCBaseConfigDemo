@@ -59,6 +59,7 @@ typedef NS_ENUM(NSInteger, JobsOCDemoListCellTextDisplayStrategy) {
     JobsOCDemoListCellTextDisplayStrategyPingPong
 };
 
+FOUNDATION_EXPORT NSUserDefaults *JobsOCCoverageRootDefaults(void);
 FOUNDATION_EXPORT JobsOCDemoListCellTextDisplayStrategy JobsOCCurrentDemoListCellTextDisplayStrategy(void);
 FOUNDATION_EXPORT void JobsOCSetDemoListCellTextDisplayStrategy(JobsOCDemoListCellTextDisplayStrategy strategy);
 

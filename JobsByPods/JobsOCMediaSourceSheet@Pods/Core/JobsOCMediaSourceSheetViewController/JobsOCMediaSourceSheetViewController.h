@@ -23,6 +23,13 @@ typedef NS_ENUM(NSInteger, JobsOCMediaSource) {
         cancelTitle:(NSString *)cancelTitle
           selection:(void (^)(JobsOCMediaSource source))selection;
 
++ (BOOL)presentFrom:(UIViewController *)presenter
+       libraryTitle:(NSString *)libraryTitle
+        cameraTitle:(NSString *)cameraTitle
+     cameraSubtitle:(nullable NSString *)cameraSubtitle
+        cancelTitle:(NSString *)cancelTitle
+          selection:(void (^)(JobsOCMediaSource source))selection;
+
 @end
 
 NS_ASSUME_NONNULL_END

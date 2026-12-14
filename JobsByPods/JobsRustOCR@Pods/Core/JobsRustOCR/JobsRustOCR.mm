@@ -29,7 +29,13 @@ static dispatch_queue_t JobsOCRWorkerQueue(void) {
 }
 
 static NSBundle *JobsOCRResources(void) {
-    NSArray<NSBundle *> *candidates = @[[NSBundle bundleForClass:JobsRustOCR.class], NSBundle.mainBundle];
+    NSArray<NSBundle *> *candidates = @[
+#if defined(SWIFTPM_MODULE_BUNDLE)
+        SWIFTPM_MODULE_BUNDLE,
+#endif
+        [NSBundle bundleForClass:JobsRustOCR.class],
+        NSBundle.mainBundle,
+    ];
     for (NSBundle *candidate in candidates) {
         NSURL *url = [candidate URLForResource:@"JobsRustOCRResources" withExtension:@"bundle"];
         NSBundle *bundle = url ? [NSBundle bundleWithURL:url] : nil;

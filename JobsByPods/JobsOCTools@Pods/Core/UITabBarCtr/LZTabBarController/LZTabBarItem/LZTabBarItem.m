@@ -6,6 +6,8 @@
 //
 
 #import "LZTabBarItem.h"
+#import <JobsByOCPods/UIGestureRecognizer+Extra.h>
+#import <JobsByOCPods/UIView+Extra.h>
 
 static NSInteger defaultTag = 100000;
 

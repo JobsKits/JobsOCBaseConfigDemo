@@ -19,4 +19,6 @@
 - 展开区域无圆角。条目可带 `UIImage` 动画帧或由宿主管理的本地视频 URL，视频由 ZFPlayer 的 AVPlayer 子规格播放，默认静音循环。准备或缓冲时在中间转圈，右上角可切换音频。退出、切页、折叠或失焦时暂停媒体。
 - 示例入口见[头像伸缩与历史轮播](../../项目相关报告.md/头像伸缩与历史轮播需求.md)。
 
+`Stability` 测试入口为 `JobsOCAvatarHistory-Unit-Stability`。在工作区选择该 scheme 后运行 Test。
+
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

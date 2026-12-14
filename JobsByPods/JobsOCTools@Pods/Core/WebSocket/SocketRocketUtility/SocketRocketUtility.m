@@ -6,6 +6,10 @@
 //
 
 #import "SocketRocketUtility.h"
+#import <JobsByOCPods/NSString+Conversion.h>
+#import <JobsByOCPods/NSString+URL.h>
+#import <JobsByOCPods/NSURLRequest+Extra.h>
+#import <SRWebSocketExtra/SRWebSocket+Extra.h>
 
 @implementation SRWebSocket (JobsSocketRocketUtilityDSL)
 

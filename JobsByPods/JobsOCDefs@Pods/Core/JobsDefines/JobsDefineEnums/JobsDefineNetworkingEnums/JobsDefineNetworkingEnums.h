@@ -7,6 +7,9 @@
 
 #ifndef JobsDefineNetworkingEnums_h
 #define JobsDefineNetworkingEnums_h
+
+#import <Foundation/NSObjCRuntime.h>
+
 #pragma mark —— 网络相关
 /// 网络相关@环境
 #ifndef JOBS_NETWORKING_ENVIR_ENUM_DEFINED

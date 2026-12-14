@@ -63,5 +63,9 @@ Its UIKit makers include menu, context-menu, nib, image and bar-button-item fact
   ]
   spec.header_dir = 'JobsMakes'
 
-
+  spec.test_spec 'Stability' do |test_spec|
+    test_spec.source_files = 'Tests/**/*.{h,m}'
+    test_spec.frameworks = 'XCTest'
+    test_spec.requires_app_host = true
+  end
 end

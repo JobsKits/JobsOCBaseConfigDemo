@@ -15,6 +15,23 @@ static NSString *const JobsOCDemoListReturnToTopAndRefreshUserDefaultsKey = @"co
 static NSString *const JobsOCDemoSuspendTimeButtonVisibleUserDefaultsKey = @"com.jobs.demoList.showsSuspendTimeButton";
 static NSString *const JobsOCDemoListCellTextDisplayStrategyUserDefaultsKey = @"com.jobs.demoList.cellTextDisplayStrategy";
 
+// 首页和设置共享同一份可见性偏好，UI 测试使用独立存储。
+NSUserDefaults *JobsOCCoverageRootDefaults(void) {
+#if DEBUG
+    if ([NSProcessInfo.processInfo.arguments containsObject:@"--jobs-coverage-route"]) {
+        static NSUserDefaults *defaults;
+        static dispatch_once_t onceToken;
+        dispatch_once(&onceToken, ^{
+            NSString *suite = [(NSBundle.mainBundle.bundleIdentifier ?: @"com.jobs.demo") stringByAppendingString:@".jobs.coverage.root"];
+            defaults = [NSUserDefaults.alloc initWithSuiteName:suite];
+            [defaults removePersistentDomainForName:suite];
+        });
+        return defaults;
+    }
+#endif
+    return NSUserDefaults.standardUserDefaults;
+}
+
 JobsOCDemoListCellTextDisplayStrategy JobsOCCurrentDemoListCellTextDisplayStrategy(void) {
     id value = [NSUserDefaults.standardUserDefaults objectForKey:JobsOCDemoListCellTextDisplayStrategyUserDefaultsKey];
     if (!value) return JobsOCDemoListCellTextDisplayStrategyContinuous;
@@ -422,7 +439,7 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
     return ^BOOL{
         @jobs_strongify(self)
         if (!self) return (BOOL){0};
-        id value = [NSUserDefaults.standardUserDefaults objectForKey:JobsOCDemoSuspendTimeButtonVisibleUserDefaultsKey];
+        id value = [JobsOCCoverageRootDefaults() objectForKey:JobsOCDemoSuspendTimeButtonVisibleUserDefaultsKey];
         return value ? [value boolValue] : YES;
     };
 }
@@ -432,9 +449,9 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
     return ^(BOOL showsSuspendTimeButton){
         @jobs_strongify(self)
         if (!self) return;
-        [NSUserDefaults.standardUserDefaults setBool:showsSuspendTimeButton
-                                              forKey:JobsOCDemoSuspendTimeButtonVisibleUserDefaultsKey];
-        [NSUserDefaults.standardUserDefaults synchronize];
+        [JobsOCCoverageRootDefaults() setBool:showsSuspendTimeButton
+                                       forKey:JobsOCDemoSuspendTimeButtonVisibleUserDefaultsKey];
+        [JobsOCCoverageRootDefaults() synchronize];
     };
 }
 
@@ -463,7 +480,7 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
         self.applyDemoListTabBarInterfaceStyle();
         if (self->_tableView) {
             // 使用实色，让不同配件样式的系统分隔线呈现同一颜色。
-            UIColor *separatorColor = self.demoListDarkModeEnabled() ? HEXCOLOR(0x38383A) : HEXCOLOR(0xE4E4E4);
+            UIColor *separatorColor = JobsThemeColor(JobsThemeColorKeyOpaqueSeparator);
             self->_tableView.bySeparatorColor(separatorColor);
             [self->_tableView reloadData];
         }

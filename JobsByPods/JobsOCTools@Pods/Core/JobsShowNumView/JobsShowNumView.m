@@ -94,9 +94,16 @@ static dispatch_once_t static_showNumViewOnceToken;
                 .byOffsetXForEach((self.thisViewSize.width - model.jobsLeft - model.jobsRight - btnSize.width * temp.count) / (temp.count - 1));
         });
         MakeDataNull
+        UIImage *buttonBackground = nil;
+#if defined(SWIFTPM_MODULE_BUNDLE)
+        buttonBackground = [UIImage imageNamed:@"JobsShowNum"
+                                       inBundle:SWIFTPM_MODULE_BUNDLE
+                  compatibleWithTraitCollection:nil];
+#endif
+        buttonBackground = buttonBackground ?: @"JobsShowNum".img;
         for (NSString *string in temp) {
             UIButton *btn = UIButton.jobsInit()
-            .jobsResetBtnBgImage(@"JobsShowNum".img)
+            .jobsResetBtnBgImage(buttonBackground)
             .jobsResetBtnTitle(string.jobsTr())
             .jobsResetBtnTitleFont(UIFontWeightBoldSize(40))
             .jobsResetBtnTitleCor(HEXCOLOR(0xAE8330))

@@ -45,4 +45,9 @@ JobsFuseAnimation provides chainable Objective-C UIView animations and a protoco
 
   JobsPodspecKitForJobsFuseAnimation.apply_standard_exclude_files(spec)
   JobsPodspecKitForJobsFuseAnimation.apply_standard_xcconfig(spec)
+  spec.test_spec 'Stability' do |test_spec|
+    test_spec.source_files = 'Tests/**/*.{h,m}'
+    test_spec.frameworks = 'XCTest'
+    test_spec.requires_app_host = true
+  end
 end

@@ -166,6 +166,8 @@ JobsByOCPods@Pods/
 
 ## <span id="jobs-toc-heading-14" data-jobs-toc="v2">七、资源说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
+Swift Package 构建优先从模块资源包读取列表右箭头图标，宿主图标查找仍可用。
+
 - 当前目录扫描到资源类文件 14 个，`Resource` 目录文件 14 个。
 - podspec 资源声明如下：
 
@@ -300,7 +302,7 @@ pod install --no-repo-update
 
 ```shell
 cd ../..
-ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
   --phase pods --pod JobsByOCPods
 ```
 
@@ -311,7 +313,7 @@ ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/job
 同一测试类直接调用生产 plist 读取 Block，覆盖 `nil`、空串、非字符串、不存在的随机文件名，并复用运行 bundle 的合法 `Info.plist`；先确认真实文件及非空字典存在，再核对读取结果，不把缺失 fixture 的 `nil == nil` 当作成功。
 
 ```shell
-ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
   --phase tests --pod JobsByOCPods --simulator '<UDID>'
 ```
 

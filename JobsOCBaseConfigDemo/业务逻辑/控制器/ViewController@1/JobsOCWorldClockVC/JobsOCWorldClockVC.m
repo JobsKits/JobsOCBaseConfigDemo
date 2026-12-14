@@ -100,6 +100,20 @@ Prop_assign()BOOL uses12Hours;
     self.reloadPresentation();
 }
 
+-(void)viewDidLayoutSubviews{
+    [super viewDidLayoutSubviews];
+    // 为较宽的一侧对称留白，防止长返回文案把导航标题推离页面中线。
+    UINavigationItem *item = self.gk_navigationItem;
+    CGFloat left = CGRectGetWidth(item.leftBarButtonItem.customView.bounds);
+    CGFloat right = CGRectGetWidth(item.rightBarButtonItem.customView.bounds);
+    UIEdgeInsets safe = self.view.safeAreaInsets;
+    CGFloat inset = MAX(safe.left, safe.right) + MAX(44, MAX(left, right)) + 32;
+    CGFloat width = MAX(44, CGRectGetWidth(self.view.bounds) - 2 * inset);
+    if (self.navigationTitleLabel.preferredMaxLayoutWidth != width) {
+        self.navigationTitleLabel.byPreferredMaxLayoutWidth(width);
+    }
+}
+
 -(void)viewDidAppear:(BOOL)animated{
     [super viewDidAppear:animated];
     self.byGKNavTitleView(self.navigationTitleLabel);
@@ -257,7 +271,6 @@ Prop_assign()BOOL uses12Hours;
                 .byTextAlignment(NSTextAlignmentCenter)
                 .byNumberOfLines(2)
                 .byLineBreakMode(NSLineBreakByWordWrapping)
-                .byFrame(CGRectMake(0, 0, MIN(232, MAX(44, CGRectGetWidth(self.view.bounds) - 144)), 44))
                 .byAccessibilityElement(YES)
                 .byAccessibilityIdentifier(@"jobs.worldClock.title");
         });
@@ -399,10 +412,9 @@ Prop_assign()BOOL uses12Hours;
     NSString *date = [self.dateFormatter stringFromDate:self.currentDate];
     NSString *detail = [NSString stringWithFormat:@"%@\n%@ · %@", date, self.offsetText([row[@"offset"] integerValue]), zone.name];
     if (current) {
-        BOOL dark = JobsThemeCenter.shared.isDarkMode;
-        UIColor *foreground = dark ? RGB_COLOR(212, 255, 241) : RGB_COLOR(0, 77, 64);
-        UIColor *secondary = dark ? RGB_COLOR(170, 219, 201) : RGB_COLOR(21, 99, 82);
-        self.currentCard.byBgColor(dark ? RGB_COLOR(14, 61, 51) : RGB_COLOR(137, 249, 218));
+        UIColor *foreground = JobsThemeColor(JobsThemeColorKeyOnEmphasizedCard);
+        UIColor *secondary = JobsThemeColor(JobsThemeColorKeyOnEmphasizedCardSecondary);
+        self.currentCard.byBgColor(JobsThemeColor(JobsThemeColorKeyEmphasizedCard));
         self.currentTitle.byText(@"设备当前时区".jobsTr()).byTextCor(foreground)
             .byFont([UIFontMetrics.defaultMetrics scaledFontForFont:UIFontWeightRegularSize(20)]);
         self.currentZone.byText([NSString stringWithFormat:@"%@ · %@\n%@", city,

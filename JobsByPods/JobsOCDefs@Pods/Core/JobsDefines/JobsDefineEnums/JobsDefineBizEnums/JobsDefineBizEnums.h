@@ -7,6 +7,9 @@
 
 #ifndef JobsDefineBizEnums_h
 #define JobsDefineBizEnums_h
+
+#import <Foundation/NSObjCRuntime.h>
+
 #pragma mark —— 业务相关
 /// 平台维护状态
 #ifndef JOBS_APP_STATUS_ENUM_DEFINED

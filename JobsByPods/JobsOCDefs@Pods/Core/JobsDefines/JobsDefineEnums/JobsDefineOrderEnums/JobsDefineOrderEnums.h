@@ -7,6 +7,9 @@
 
 #ifndef JobsDefineOrderEnums_h
 #define JobsDefineOrderEnums_h
+
+#import <Foundation/NSObjCRuntime.h>
+
 #pragma mark —— 订单相关
 /// 支付类型
 #ifndef JOBS_PAY_TYPE_ENUM_DEFINED

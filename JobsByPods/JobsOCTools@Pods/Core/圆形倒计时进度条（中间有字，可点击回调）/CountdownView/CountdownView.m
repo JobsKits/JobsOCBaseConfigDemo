@@ -6,9 +6,12 @@
 //
 
 #import "CountdownView.h"
+#import <JobsByOCPods/UIGestureRecognizer+Extra.h>
+#import <JobsByOCPods/UIView+Extra.h>
 
 @interface CountdownView ()
 
+Prop_strong()UILabel *label;
 Prop_strong()CAShapeLayer *shapeLayer;
 Prop_strong()CABasicAnimation *animation;
 

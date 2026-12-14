@@ -11,4 +11,9 @@ Pod::Spec.new do |spec|
   spec.source_files        = ['JobsOCListCellContextMenu.h', 'Core/**/*.{h,m}']
   spec.public_header_files = ['JobsOCListCellContextMenu.h', 'Core/**/*.h']
   spec.frameworks          = ['UIKit']
+  spec.test_spec 'Stability' do |test_spec|
+    test_spec.source_files = 'Tests/**/*.{h,m}'
+    test_spec.frameworks = 'XCTest'
+    test_spec.requires_app_host = true
+  end
 end

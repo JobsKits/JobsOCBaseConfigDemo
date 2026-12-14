@@ -1,0 +1,82 @@
+{
+  "_dependencies": {
+    "JobsBlock": [
+      "GKNavigationBar",
+      "Texture",
+      "YTKNetwork",
+      "ZFPlayer/AVPlayer"
+    ],
+    "RACExtra": [
+      "ReactiveObjC"
+    ]
+  },
+  "AFNetworking": {
+    "url": "https://github.com/AFNetworking/AFNetworking.git",
+    "product": "AFNetworking",
+    "version": "4.0.1",
+    "ios": "9.0"
+  },
+  "FMDB": {
+    "url": "https://github.com/ccgus/fmdb.git",
+    "product": "FMDB",
+    "version": "2.7.12"
+  },
+  "GKNavigationBar": {
+    "url": "https://github.com/QuintGao/GKNavigationBar.git",
+    "product": "GKNavigationBar",
+    "version": "1.9.7",
+    "ios": "9.0"
+  },
+  "JPImageresizerView": {
+    "url": "https://github.com/Rogue24/JPImageresizerView.git",
+    "product": "JPImageresizerView",
+    "version": "1.14.1",
+    "ios": "12.0"
+  },
+  "JXCategoryView": {
+    "url": "https://github.com/pujiaxin33/JXCategoryView.git",
+    "product": "JXCategoryView",
+    "version": "1.6.8",
+    "ios": "9.0"
+  },
+  "JXPagingView/Pager": {
+    "url": "https://github.com/pujiaxin33/JXPagingView.git",
+    "product": "JXPagingView",
+    "version": "2.1.3",
+    "ios": "8.0"
+  },
+  "MGSwipeTableCell": {
+    "url": "https://github.com/mortimerGoro/MGSwipeTableCell.git",
+    "product": "MGSwipeTableCell",
+    "version": "1.6.14",
+    "ios": "9.0"
+  },
+  "MJExtension": {
+    "url": "https://github.com/CoderMJLee/MJExtension.git",
+    "product": "MJExtension",
+    "version": "3.4.2"
+  },
+  "MJRefresh": {
+    "url": "https://github.com/CoderMJLee/MJRefresh.git",
+    "product": "MJRefresh",
+    "version": "3.7.9"
+  },
+  "ObjectBox": {
+    "url": "https://github.com/objectbox/objectbox-swift-spm.git",
+    "product": "ObjectBox.xcframework",
+    "version": "5.3.0",
+    "ios": "15.0"
+  },
+  "Reachability": {
+    "url": "https://github.com/tonymillion/Reachability.git",
+    "product": "Reachability",
+    "version": "3.7.7",
+    "ios": "9.0"
+  },
+  "SDWebImage": {
+    "url": "https://github.com/SDWebImage/SDWebImage.git",
+    "product": "SDWebImage",
+    "version": "5.21.7",
+    "ios": "9.0"
+  }
+}

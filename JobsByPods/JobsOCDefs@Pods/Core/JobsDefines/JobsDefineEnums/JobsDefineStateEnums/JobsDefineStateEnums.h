@@ -7,6 +7,9 @@
 
 #ifndef JobsDefineStateEnums_h
 #define JobsDefineStateEnums_h
+
+#import <Foundation/NSObjCRuntime.h>
+
 #pragma mark —— 状态相关
 /// 开关状态
 #ifndef JOBS_SWITCH_TYPE_ENUM_DEFINED

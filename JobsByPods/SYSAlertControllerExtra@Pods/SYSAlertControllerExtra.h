@@ -8,7 +8,6 @@
 #ifndef SYSAlertControllerExtra_h
 #define SYSAlertControllerExtra_h
 
-#import "NSString+Extra.h"
 #import "NSObject+SYSAlertController.h"
 
 #endif /* SYSAlertControllerExtra_h */

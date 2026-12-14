@@ -6,6 +6,8 @@
 //
 
 #import "XDTextBtnView.h"
+#import <JobsByOCPods/UIButton+SimplyMake.h>
+#import <JobsByOCPods/UIButton+UIControlState.h>
 
 @interface XDTextBtnView ()
 

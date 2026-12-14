@@ -38,7 +38,13 @@ NS_ASSUME_NONNULL_END
 
 NS_INLINE __kindof FSCalendar *_Nonnull jobsMakeFSCalendar(jobsByFSCalendarBlock _Nonnull block){
     FSCalendar *data = [FSCalendar.alloc initWithFrame:CGRectZero];
-    if (block) block(data);
+    /// The bundled calendar also accesses this lazy view when it is released before being displayed.
+    if ([data respondsToSelector:@selector(collectionView)]) {
+        [data performSelector:@selector(collectionView)];
+    }
+    if (block) {
+        block(data);
+    }
     return data;
 }
 #endif /* JOBS_HEADER_GUARD_FSCALENDAR_EXTRA_6F08E3F5D9 */

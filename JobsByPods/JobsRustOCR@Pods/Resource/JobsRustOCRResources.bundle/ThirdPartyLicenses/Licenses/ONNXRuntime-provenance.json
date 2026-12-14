@@ -4,6 +4,12 @@
   "sha256": "f7100a992d2a8135168c8afd831e6a58b465349101982aa58b3e11d36e600b54",
   "bytes": 52138597,
   "checksum_source": "https://github.com/microsoft/onnxruntime-swift-package-manager/blob/main/Package.swift",
+  "ios_nuget": {
+    "package": "https://www.nuget.org/packages/Microsoft.ML.OnnxRuntime/1.24.2",
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.24.2/microsoft.ml.onnxruntime.1.24.2.nupkg",
+    "sha256": "782564d3d68e87269ea1812cc94710ad06fe014faf093f01a6f89d0bd58719d3",
+    "framework_path": "runtimes/ios/native/onnxruntime.xcframework.zip"
+  },
   "platforms_verified": [
     "iOS arm64 static archive",
     "iOS simulator arm64/x86_64 static archive",

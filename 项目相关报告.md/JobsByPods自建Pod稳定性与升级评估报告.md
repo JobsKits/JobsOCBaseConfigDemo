@@ -407,7 +407,7 @@ UI 组件的查询、网络和业务状态可归宿主，不能因组件自身�
 | Ruby 语法 | 218 个自建 .podspec / .rb 全部 ruby -c 成功 | 配置语法有效，不等于 ObjC/Swift 构建通过 |
 | CocoaPods 求值 | 1.17.0 下 109 个 Specification.from_file 成功，658 内部根边、0 环 | 当前声明能解析；未执行 pod install / spec lint / 依赖下载 |
 | FileAccessor | 3,035 个源码匹配、1,149 个 public header、每 Pod 内 basename 冲突 0 | 实际配置的匹配结果；不能替代 module map / linker / 宿主验证 |
-| 边界审计 | `ruby ScriptsByPods/Cocoapods相关脚本/pod_boundary_audit.rb/pod_boundary_audit.rb --dry-run`：改文件 0 / 改 import 0 | 只取得后续核查候选，未自动重排 Core/Support |
+| 边界审计 | `ruby Scripts/ScriptsByPods/Cocoapods相关脚本/pod_boundary_audit.rb/pod_boundary_audit.rb --dry-run`：改文件 0 / 改 import 0 | 只取得后续核查候选，未自动重排 Core/Support |
 | 原随机函数片段 | clang -fsanitize=undefined -O0：两处 signed overflow、一处 division by zero | 复现原算法边界 UB；默认 recover exit 0 不表示通过 |
 | Foundation 控制流 harness | `rollback_return=0` | 验证 finally 覆盖 catch 返回；没有连接 SQLite/FMDatabase |
 | Snowflake 算术推演 | 875 ms 被截断，固定秒 4,097 次仅 4,096 个唯一编码 | 验证数学触发条件；未运行原 Pod 的并发生成 |

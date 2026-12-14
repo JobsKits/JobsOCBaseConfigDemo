@@ -169,137 +169,141 @@ def database
 end
 
 def byJobsDo
-  pod 'JobsOCStabilitySupport',         :path => './JobsByPods/JobsOCStabilitySupport@Pods'
+  pod 'JobsOCStabilitySupport',      :path => './JobsByPods/JobsOCStabilitySupport@Pods',                       :testspecs => ['Stability']
 #  pod 'JobsBlock', :git => 'https://github.com/JobsKits/JobsBlock.git' ,:tag => '1.0.1'
   # 本地 Pods（统一挂载管理）
   if File.file?(File.join(__dir__, 'JobsByPods/JobsRustOCR@Pods/JobsRustOCR.podspec')) &&
      File.directory?(File.join(__dir__, 'JobsByPods/JobsRustOCR@Pods/Frameworks/JobsOCRCore.xcframework'))
-    pod 'JobsRustOCR',                  :path => './JobsByPods/JobsRustOCR@Pods'
+    pod 'JobsRustOCR',               :path => './JobsByPods/JobsRustOCR@Pods',                                  :testspecs => ['Stability']
   end
-  pod 'JobsAppIconRibbon',              :path => './JobsByPods/JobsAppIconRibbon@Pods'
-  pod 'This',                           :path => './JobsByPods/This@Pods'
-  pod 'JobsAPIs',                       :path => './JobsByPods/JobsAPIs@Pods',                    :testspecs => ['Stability']
-  pod 'JobsMakes',                      :path => './JobsByPods/JobsMakes@Pods', :modular_headers => true
-  pod 'JobsBlock',                      :path => './JobsByPods/JobsBlock@Pods'
-  pod 'JobsClass',                      :path => './JobsByPods/JobsClass@Pods',                   :testspecs => ['Stability']
-  pod 'JobsModel',                      :path => './JobsByPods/JobsModel@Pods',                   :testspecs => ['Stability']
-  pod 'JobsDebug',                      :path => './JobsByPods/JobsDebug@Pods',                   :testspecs => ['Stability']
-  pod 'JobsDebugPanel',                 :path => './JobsByPods/JobsDebugPanel@Pods', :configurations => ['Debug']
-  pod 'JobsLanMgr',                     :path => './JobsByPods/JobsLanMgr@Pods'
-  pod 'JobsObjectBox',                  :path => './JobsByPods/JobsObjectBox@Pods'
-  pod 'JobsBaseUI',                     :path => './JobsByPods/JobsBaseUI@Pods',                  :testspecs => ['Stability']
-  pod 'JobsLocker',                     :path => './JobsByPods/JobsLocker@Pods'
-  pod 'JobsBioKit',                     :path => './JobsByPods/JobsBioKit@Pods',                  :testspecs => ['Stability']
-  pod 'JobsOCDefs',                     :path => './JobsByPods/JobsOCDefs@Pods'
-  pod 'JobsNavBar',                     :path => './JobsByPods/JobsNavBar@Pods'
-  pod 'JobsOCOpen',                     :path => './JobsByPods/JobsOCOpen@Pods'
-  pod 'JobsWallet',                     :path => './JobsByPods/JobsWallet@Pods'
-  pod 'JobsSuspend',                    :path => './JobsByPods/JobsSuspend@Pods',                 :testspecs => ['Stability']
-  pod 'JobsOCTimer',                    :path => './JobsByPods/JobsOCTimer@Pods'
-  pod 'JobsOCAvatarHistory',            :path => './JobsByPods/JobsOCAvatarHistory@Pods'
-  pod 'JobsOCMediaSourceSheet',         :path => './JobsByPods/JobsOCMediaSourceSheet@Pods'
-  pod 'JobsImageRotation',              :path => './JobsByPods/JobsImageRotation@Pods',           :testspecs => ['Stability']
-  pod 'JobsOCUILabelScrolling',         :path => './JobsByPods/JobsOCUILabelScrolling@Pods',      :testspecs => ['Stability']
-  pod 'JobsOCVoicePlayback',           :path => './JobsByPods/JobsOCVoicePlayback@Pods'
-  pod 'JobsContactIndex',              :path => './JobsByPods/JobsContactIndex@Pods'
-  pod 'JobsOCEditableList',            :path => './JobsByPods/JobsOCEditableList@Pods'
-  pod 'JobsOCListCellSwipeActions',    :path => './JobsByPods/JobsOCListCellSwipeActions@Pods'
-  pod 'JobsOCListCellContextMenu',      :path => './JobsByPods/JobsOCListCellContextMenu@Pods'
-  pod 'JobsOCAudioRecorder',            :path => './JobsByPods/JobsOCAudioRecorder@Pods',         :testspecs => ['Stability']
-  pod 'JobsOCPatch',                    :path => './JobsByPods/JobsOCPatch@Pods',                 :testspecs => ['Stability']
-  pod 'JobsByOCPods',                   :path => './JobsByPods/JobsByOCPods@Pods',                :testspecs => ['Stability']
-  pod 'JobsHotLabel',                   :path => './JobsByPods/JobsHotLabel@Pods'
-  pod 'JobsViewPush',                   :path => './JobsByPods/JobsViewPush@Pods'
-  pod 'JobsOCSplash',                   :path => './JobsByPods/JobsOCSplash@Pods',                :testspecs => ['Stability']
-  pod 'JobsOCDeviceGuard',              :path => './JobsByPods/JobsOCDeviceGuard@Pods',           :testspecs => ['Stability']
-  pod 'JobsOCComment',                  :path => './JobsByPods/JobsOCComment@Pods'
-  pod 'JobsGetWindow',                  :path => './JobsByPods/JobsGetWindow@Pods',               :testspecs => ['Stability']
-  pod 'JobsTabBarCtrl',                 :path => './JobsByPods/JobsTabBarCtrl@Pods'
-  pod 'JobsOCSearcher',                 :path => './JobsByPods/JobsOCSearcher@Pods',              :testspecs => ['Stability']
-  pod 'JobsOCMarkdown',                 :path => './JobsByPods/JobsOCMarkdown@Pods',              :testspecs => ['Stability']
-  pod 'JobsDeviceInfo',                 :path => './JobsByPods/JobsDeviceInfo@Pods'
-  pod 'JobsOCRefresher',                :path => './JobsByPods/JobsOCRefresher@Pods',             :testspecs => ['Stability']
-  pod 'JobsGestureLock',                :path => './JobsByPods/JobsGestureLock@Pods'
-  pod 'JobsBitsMonitor',                :path => './JobsByPods/JobsBitsMonitor@Pods',             :testspecs => ['Stability']
-  pod 'JobsOCSkeletonView',             :path => './JobsByPods/JobsOCSkeletonView@Pods',          :testspecs => ['Stability']
-  pod 'JobsOCProtocols',                :path => './JobsByPods/JobsOCProtocols@Pods'
-  pod 'JobsOCSnowflake',                :path => './JobsByPods/JobsOCSnowflake@Pods',             :testspecs => ['Stability']
-  pod 'JobsCountdownBtn',               :path => './JobsByPods/JobsCountdownBtn@Pods'
-  pod 'JobsLoadingImage',               :path => './JobsByPods/JobsLoadingImage@Pods'
-  pod 'JobsIconfont',                   :path => './JobsByPods/JobsIconfont@Pods',                :testspecs => ['Stability']
-  pod 'JobsCryptography',               :path => './JobsByPods/JobsCryptography@Pods',            :testspecs => ['Stability']
-  pod 'JobsOCKeyboardMgr',              :path => './JobsByPods/JobsOCKeyboardMgr@Pods',           :testspecs => ['Stability']
-  pod 'JobsViewNavigator',              :path => './JobsByPods/JobsViewNavigator@Pods'
-  pod 'JobsOCRuntimeKits',              :path => './JobsByPods/JobsOCRuntimeKits@Pods',           :testspecs => ['Stability']
-  pod 'JobsFuseAnimation',              :path => './JobsByPods/JobsFuseAnimation@Pods'
-  pod 'JobsOCNumberStepper',            :path => './JobsByPods/JobsOCNumberStepper@Pods',         :testspecs => ['Stability']
-  pod 'JobsOCGraphicCaptcha',           :path => './JobsByPods/JobsOCGraphicCaptcha@Pods'
-  pod 'JobsAppDoor',                    :path => './JobsByPods/JobsAppDoor@Pods'
-  pod 'JobsOCVideoRecorder',            :path => './JobsByPods/JobsOCVideoRecorder@Pods',         :testspecs => ['Stability']
-  pod 'JobsMonitorNetwoking',           :path => './JobsByPods/JobsMonitorNetwoking@Pods'
-  pod 'JobsBluetooth',                  :path => './JobsByPods/JobsBluetooth@Pods',               :testspecs => ['Stability']
-  pod 'FileFolderHandleTool',           :path => './JobsByPods/FileFolderHandleTool@Pods',        :testspecs => ['Stability']
-  pod 'JobsLuckyEnvelopeRain',          :path => './JobsByPods/JobsLuckyEnvelopeRain@Pods'
-  pod 'JobsOCCountryCodeCtrl',          :path => './JobsByPods/JobsOCCountryCodeCtrl@Pods'
-  pod 'FDFullscreenPopGesture',         :path => './JobsByPods/FDFullscreenPopGesture@Pods'
+  pod 'JobsAppIconRibbon',           :path => './JobsByPods/JobsAppIconRibbon@Pods'
+  pod 'This',                        :path => './JobsByPods/This@Pods',                                         :testspecs => ['Stability']
+  pod 'JobsAPIs',                    :path => './JobsByPods/JobsAPIs@Pods',                                     :testspecs => ['Stability']
+  pod 'JobsMakes',                   :path => './JobsByPods/JobsMakes@Pods', :modular_headers => true,          :testspecs => ['Stability']
+  pod 'JobsBlock',                   :path => './JobsByPods/JobsBlock@Pods',                                    :testspecs => ['Stability']
+  pod 'JobsClass',                   :path => './JobsByPods/JobsClass@Pods',                                    :testspecs => ['Stability']
+  pod 'JobsModel',                   :path => './JobsByPods/JobsModel@Pods',                                    :testspecs => ['Stability']
+  pod 'JobsDebug',                   :path => './JobsByPods/JobsDebug@Pods',                                    :testspecs => ['Stability']
+  pod 'JobsDebugPanel',              :path => './JobsByPods/JobsDebugPanel@Pods', :configurations => ['Debug'], :testspecs => ['Stability']
+  pod 'JobsLanMgr',                  :path => './JobsByPods/JobsLanMgr@Pods',                                   :testspecs => ['Stability']
+  pod 'JobsObjectBox',               :path => './JobsByPods/JobsObjectBox@Pods',                                :testspecs => ['Stability']
+  pod 'JobsBaseUI',                  :path => './JobsByPods/JobsBaseUI@Pods',                                   :testspecs => ['Stability']
+  pod 'JobsLocker',                  :path => './JobsByPods/JobsLocker@Pods',                                   :testspecs => ['Stability']
+  pod 'JobsBioKit',                  :path => './JobsByPods/JobsBioKit@Pods',                                   :testspecs => ['Stability']
+  pod 'JobsOCDefs',                  :path => './JobsByPods/JobsOCDefs@Pods',                                   :testspecs => ['Stability']
+  pod 'JobsNavBar',                  :path => './JobsByPods/JobsNavBar@Pods',                                   :testspecs => ['Stability']
+  pod 'JobsOCOpen',                  :path => './JobsByPods/JobsOCOpen@Pods',                                   :testspecs => ['Stability']
+  pod 'JobsWallet',                  :path => './JobsByPods/JobsWallet@Pods',                                   :testspecs => ['Stability']
+  pod 'JobsSuspend',                 :path => './JobsByPods/JobsSuspend@Pods',                                  :testspecs => ['Stability']
+  pod 'JobsOCTimer',                 :path => './JobsByPods/JobsOCTimer@Pods',                                  :testspecs => ['Stability']
+  pod 'JobsOCAvatarHistory',         :path => './JobsByPods/JobsOCAvatarHistory@Pods',                          :testspecs => ['Stability']
+  pod 'JobsOCMediaSourceSheet',      :path => './JobsByPods/JobsOCMediaSourceSheet@Pods',                       :testspecs => ['Stability']
+  pod 'JobsImageRotation',           :path => './JobsByPods/JobsImageRotation@Pods',                            :testspecs => ['Stability']
+  pod 'JobsOCUILabelScrolling',      :path => './JobsByPods/JobsOCUILabelScrolling@Pods',                       :testspecs => ['Stability']
+  pod 'JobsOCVoicePlayback',         :path => './JobsByPods/JobsOCVoicePlayback@Pods',                          :testspecs => ['Stability']
+  pod 'JobsAvatarInitials',          :path => './JobsByPods/JobsAvatarInitials@Pods',                           :testspecs => ['Stability']
+  pod 'JobsContactIndex',            :path => './JobsByPods/JobsContactIndex@Pods',                             :testspecs => ['Stability']
+  pod 'JobsOCEditableList',          :path => './JobsByPods/JobsOCEditableList@Pods',                           :testspecs => ['Stability']
+  pod 'JobsAsyncUIKit',              :path => './JobsByPods/JobsAsyncUIKit@Pods',                               :testspecs => ['Stability']
+  pod 'JobsMediaGrid',               :path => './JobsByPods/JobsMediaGrid@Pods',                                :testspecs => ['Stability']
+  pod 'JobsAsyncMediaGrid',          :path => './JobsByPods/JobsAsyncMediaGrid@Pods',                           :testspecs => ['Stability']
+  pod 'JobsOCListCellSwipeActions',  :path => './JobsByPods/JobsOCListCellSwipeActions@Pods',                   :testspecs => ['Stability']
+  pod 'JobsOCListCellContextMenu',   :path => './JobsByPods/JobsOCListCellContextMenu@Pods',                    :testspecs => ['Stability']
+  pod 'JobsOCAudioRecorder',         :path => './JobsByPods/JobsOCAudioRecorder@Pods',                          :testspecs => ['Stability']
+  pod 'JobsOCPatch',                 :path => './JobsByPods/JobsOCPatch@Pods',                                  :testspecs => ['Stability']
+  pod 'JobsByOCPods',                :path => './JobsByPods/JobsByOCPods@Pods',                                 :testspecs => ['Stability']
+  pod 'JobsHotLabel',                :path => './JobsByPods/JobsHotLabel@Pods',                                 :testspecs => ['Stability']
+  pod 'JobsViewPush',                :path => './JobsByPods/JobsViewPush@Pods',                                 :testspecs => ['Stability']
+  pod 'JobsOCSplash',                :path => './JobsByPods/JobsOCSplash@Pods',                                 :testspecs => ['Stability']
+  pod 'JobsOCDeviceGuard',           :path => './JobsByPods/JobsOCDeviceGuard@Pods',                            :testspecs => ['Stability']
+  pod 'JobsOCComment',               :path => './JobsByPods/JobsOCComment@Pods',                                :testspecs => ['Stability']
+  pod 'JobsGetWindow',               :path => './JobsByPods/JobsGetWindow@Pods',                                :testspecs => ['Stability']
+  pod 'JobsTabBarCtrl',              :path => './JobsByPods/JobsTabBarCtrl@Pods',                               :testspecs => ['Stability']
+  pod 'JobsOCSearcher',              :path => './JobsByPods/JobsOCSearcher@Pods',                               :testspecs => ['Stability']
+  pod 'JobsOCMarkdown',              :path => './JobsByPods/JobsOCMarkdown@Pods',                               :testspecs => ['Stability']
+  pod 'JobsDeviceInfo',              :path => './JobsByPods/JobsDeviceInfo@Pods',                               :testspecs => ['Stability']
+  pod 'JobsOCRefresher',             :path => './JobsByPods/JobsOCRefresher@Pods',                              :testspecs => ['Stability']
+  pod 'JobsGestureLock',             :path => './JobsByPods/JobsGestureLock@Pods',                              :testspecs => ['Stability']
+  pod 'JobsBitsMonitor',             :path => './JobsByPods/JobsBitsMonitor@Pods',                              :testspecs => ['Stability']
+  pod 'JobsOCSkeletonView',          :path => './JobsByPods/JobsOCSkeletonView@Pods',                           :testspecs => ['Stability']
+  pod 'JobsOCProtocols',             :path => './JobsByPods/JobsOCProtocols@Pods',                              :testspecs => ['Stability']
+  pod 'JobsOCSnowflake',             :path => './JobsByPods/JobsOCSnowflake@Pods',                              :testspecs => ['Stability']
+  pod 'JobsCountdownBtn',            :path => './JobsByPods/JobsCountdownBtn@Pods',                             :testspecs => ['Stability']
+  pod 'JobsLoadingImage',            :path => './JobsByPods/JobsLoadingImage@Pods',                             :testspecs => ['Stability']
+  pod 'JobsIconfont',                :path => './JobsByPods/JobsIconfont@Pods',                                 :testspecs => ['Stability']
+  pod 'JobsCryptography',            :path => './JobsByPods/JobsCryptography@Pods',                             :testspecs => ['Stability']
+  pod 'JobsOCKeyboardMgr',           :path => './JobsByPods/JobsOCKeyboardMgr@Pods',                            :testspecs => ['Stability']
+  pod 'JobsViewNavigator',           :path => './JobsByPods/JobsViewNavigator@Pods',                            :testspecs => ['Stability']
+  pod 'JobsOCRuntimeKits',           :path => './JobsByPods/JobsOCRuntimeKits@Pods',                            :testspecs => ['Stability']
+  pod 'JobsFuseAnimation',           :path => './JobsByPods/JobsFuseAnimation@Pods',                            :testspecs => ['Stability']
+  pod 'JobsOCNumberStepper',         :path => './JobsByPods/JobsOCNumberStepper@Pods',                          :testspecs => ['Stability']
+  pod 'JobsOCGraphicCaptcha',        :path => './JobsByPods/JobsOCGraphicCaptcha@Pods',                         :testspecs => ['Stability']
+  pod 'JobsAppDoor',                 :path => './JobsByPods/JobsAppDoor@Pods',                                  :testspecs => ['Stability']
+  pod 'JobsOCVideoRecorder',         :path => './JobsByPods/JobsOCVideoRecorder@Pods',                          :testspecs => ['Stability']
+  pod 'JobsMonitorNetwoking',        :path => './JobsByPods/JobsMonitorNetwoking@Pods',                         :testspecs => ['Stability']
+  pod 'JobsBluetooth',               :path => './JobsByPods/JobsBluetooth@Pods',                                :testspecs => ['Stability']
+  pod 'FileFolderHandleTool',        :path => './JobsByPods/FileFolderHandleTool@Pods',                         :testspecs => ['Stability']
+  pod 'JobsLuckyEnvelopeRain',       :path => './JobsByPods/JobsLuckyEnvelopeRain@Pods',                        :testspecs => ['Stability']
+  pod 'JobsOCCountryCodeCtrl',       :path => './JobsByPods/JobsOCCountryCodeCtrl@Pods',                        :testspecs => ['Stability']
+  pod 'FDFullscreenPopGesture',      :path => './JobsByPods/FDFullscreenPopGesture@Pods',                       :testspecs => ['Stability']
 
-  pod 'JobsMenuView',                   :path => './JobsByPods/JobsMenuView@Pods'
-  pod 'JobsClockView',                  :path => './JobsByPods/JobsClockView@Pods',               :testspecs => ['Stability']
-  pod 'JobsScreenCapture',              :path => './JobsByPods/JobsScreenCapture@Pods'
-  pod 'JobsOCWebSocket',                :path => './JobsByPods/JobsOCWebSocket@Pods',             :testspecs => ['Stability']
-  pod 'JobsCustomView',                 :path => './JobsByPods/JobsCustomView@Pods'
-  pod 'JobsMarqueeView',                :path => './JobsByPods/JobsMarqueeView@Pods',             :testspecs => ['Stability']
-  pod 'JobsBasePopupView',              :path => './JobsByPods/JobsBasePopupView@Pods'
-  pod 'JobsFiltrationView',             :path => './JobsByPods/JobsFiltrationView@Pods'
-  pod 'JobsImageNumberView',            :path => './JobsByPods/JobsImageNumberView@Pods',         :testspecs => ['Stability']
-  pod 'JobsLinkageMenuView',            :path => './JobsByPods/JobsLinkageMenuView@Pods'
-  pod 'JobsDropDownListView',           :path => './JobsByPods/JobsDropDownListView@Pods'
-  pod 'JobsProgressBar',                :path => './JobsByPods/JobsProgressBar@Pods',             :testspecs => ['Stability']
-  pod 'JobsUploadingProgressView',      :path => './JobsByPods/JobsUploadingProgressView@Pods',   :testspecs => ['Stability']
+  pod 'JobsMenuView',                :path => './JobsByPods/JobsMenuView@Pods',                                 :testspecs => ['Stability']
+  pod 'JobsClockView',               :path => './JobsByPods/JobsClockView@Pods',                                :testspecs => ['Stability']
+  pod 'JobsScreenCapture',           :path => './JobsByPods/JobsScreenCapture@Pods',                            :testspecs => ['Stability']
+  pod 'JobsOCWebSocket',             :path => './JobsByPods/JobsOCWebSocket@Pods',                              :testspecs => ['Stability']
+  pod 'JobsCustomView',              :path => './JobsByPods/JobsCustomView@Pods',                               :testspecs => ['Stability']
+  pod 'JobsMarqueeView',             :path => './JobsByPods/JobsMarqueeView@Pods',                              :testspecs => ['Stability']
+  pod 'JobsBasePopupView',           :path => './JobsByPods/JobsBasePopupView@Pods',                            :testspecs => ['Stability']
+  pod 'JobsFiltrationView',          :path => './JobsByPods/JobsFiltrationView@Pods',                           :testspecs => ['Stability']
+  pod 'JobsImageNumberView',         :path => './JobsByPods/JobsImageNumberView@Pods',                          :testspecs => ['Stability']
+  pod 'JobsLinkageMenuView',         :path => './JobsByPods/JobsLinkageMenuView@Pods',                          :testspecs => ['Stability']
+  pod 'JobsDropDownListView',        :path => './JobsByPods/JobsDropDownListView@Pods',                         :testspecs => ['Stability']
+  pod 'JobsProgressBar',             :path => './JobsByPods/JobsProgressBar@Pods',                              :testspecs => ['Stability']
+  pod 'JobsUploadingProgressView',   :path => './JobsByPods/JobsUploadingProgressView@Pods',                    :testspecs => ['Stability']
 
-  pod 'JobsOCDSL',                      :path => './JobsByPods/JobsOCDSL@Pods',                   :testspecs => ['Stability']
-  pod 'JobsModelDSL',                   :path => './JobsByPods/JobsModelDSL@Pods'
-  pod 'UIBaseTextFieldDSL',             :path => './JobsByPods/UIBaseTextFieldDSL@Pods',          :testspecs => ['Stability']
-  pod 'JobsCallBackBlockDSL',           :path => './JobsByPods/JobsCallBackBlockDSL@Pods',        :testspecs => ['Stability']
+  pod 'JobsOCDSL',                   :path => './JobsByPods/JobsOCDSL@Pods',                                    :testspecs => ['Stability']
+  pod 'JobsModelDSL',                :path => './JobsByPods/JobsModelDSL@Pods',                                 :testspecs => ['Stability']
+  pod 'UIBaseTextFieldDSL',          :path => './JobsByPods/UIBaseTextFieldDSL@Pods',                           :testspecs => ['Stability']
+  pod 'JobsCallBackBlockDSL',        :path => './JobsByPods/JobsCallBackBlockDSL@Pods',                         :testspecs => ['Stability']
 
-  pod 'JobsOCTools',                    :path => './JobsByPods/JobsOCTools@Pods',                 :testspecs => ['Stability']
-  pod 'JobsAppTools',                   :path => './JobsByPods/JobsAppTools@Pods',                :testspecs => ['Stability']
-  pod 'JobsNetWorkTools',               :path => './JobsByPods/JobsNetWorkTools@Pods',            :testspecs => ['Stability']
+  pod 'JobsOCTools',                 :path => './JobsByPods/JobsOCTools@Pods',                                  :testspecs => ['Stability']
+  pod 'JobsAppTools',                :path => './JobsByPods/JobsAppTools@Pods',                                 :testspecs => ['Stability']
+  pod 'JobsNetWorkTools',            :path => './JobsByPods/JobsNetWorkTools@Pods',                             :testspecs => ['Stability']
 
-  pod 'JobsOCTimerMgr',                 :path => './JobsByPods/JobsOCTimerMgr@Pods',              :testspecs => ['Stability']
-  pod 'JobsPresentTransitionMgr',       :path => './JobsByPods/JobsPresentTransitionMgr@Pods'
-  pod 'JobsNavigationTransitionMgr',    :path => './JobsByPods/JobsNavigationTransitionMgr@Pods', :testspecs => ['Stability']
+  pod 'JobsOCTimerMgr',              :path => './JobsByPods/JobsOCTimerMgr@Pods',                               :testspecs => ['Stability']
+  pod 'JobsPresentTransitionMgr',    :path => './JobsByPods/JobsPresentTransitionMgr@Pods',                     :testspecs => ['Stability']
+  pod 'JobsNavigationTransitionMgr', :path => './JobsByPods/JobsNavigationTransitionMgr@Pods',                  :testspecs => ['Stability']
 
-  pod 'JobsTimeUtils',                  :path => './JobsByPods/JobsTimeUtils@Pods',               :testspecs => ['Stability']
-  pod 'JobsRandomUtils',                :path => './JobsByPods/JobsRandomUtils@Pods',             :testspecs => ['Stability']
-  pod 'JobsStringUtils',                :path => './JobsByPods/JobsStringUtils@Pods',             :testspecs => ['Stability']
-  pod 'JobsRichTextUtils',              :path => './JobsByPods/JobsRichTextUtils@Pods',           :testspecs => ['Stability']
+  pod 'JobsTimeUtils',               :path => './JobsByPods/JobsTimeUtils@Pods',                                :testspecs => ['Stability']
+  pod 'JobsRandomUtils',             :path => './JobsByPods/JobsRandomUtils@Pods',                              :testspecs => ['Stability']
+  pod 'JobsStringUtils',             :path => './JobsByPods/JobsStringUtils@Pods',                              :testspecs => ['Stability']
+  pod 'JobsRichTextUtils',           :path => './JobsByPods/JobsRichTextUtils@Pods',                            :testspecs => ['Stability']
 
-  pod 'RACExtra',                       :path => './JobsByPods/RACExtra@Pods'
-  pod 'WHToastExtra',                   :path => './JobsByPods/WHToastExtra@Pods'
-  pod 'TFPopupExtra',                   :path => './JobsByPods/TFPopupExtra@Pods'
-  pod 'JobsOCCalendar',                 :path => './JobsByPods/JobsOCCalendar@Pods'
-  pod 'JobsOCExcel',                    :path => './JobsByPods/JobsOCExcel@Pods',                 :testspecs => ['Stability']
-  pod 'ZMJCellExtra',                   :path => './JobsByPods/ZMJCellExtra@Pods'
-  pod 'ZFPlayerExtra',                  :path => './JobsByPods/ZFPlayerExtra@Pods'
-  pod 'MJRefreshExtra',                 :path => './JobsByPods/MJRefreshExtra@Pods',              :testspecs => ['Stability']
-  pod 'YTKNetworkExtra',                :path => './JobsByPods/YTKNetworkExtra@Pods'
-  pod 'FMDatabaseExtra',                :path => './JobsByPods/FMDatabaseExtra@Pods',             :testspecs => ['Stability']
-  pod 'FSCalendarExtra',                :path => './JobsByPods/FSCalendarExtra@Pods'
-  pod 'SZTextViewExtra',                :path => './JobsByPods/SZTextViewExtra@Pods'
-  pod 'HXPhotoViewExtra',               :path => './JobsByPods/HXPhotoViewExtra@Pods'
-  pod 'SRWebSocketExtra',               :path => './JobsByPods/SRWebSocketExtra@Pods'
-  pod 'BRPickerViewExtra',              :path => './JobsByPods/BRPickerViewExtra@Pods'
-  pod 'HTMLDocumentExtra',              :path => './JobsByPods/HTMLDocumentExtra@Pods'
-  pod 'ReachabilityExtra',              :path => './JobsByPods/ReachabilityExtra@Pods'
-  pod 'HXPhotoManagerExtra',            :path => './JobsByPods/HXPhotoManagerExtra@Pods'
-  pod 'JXCategoryViewExtra',            :path => './JobsByPods/JXCategoryViewExtra@Pods'
-  pod 'LMJDropdownMenuExtra',           :path => './JobsByPods/LMJDropdownMenuExtra@Pods'
-  pod 'AFSecurityPolicyExtra',          :path => './JobsByPods/AFSecurityPolicyExtra@Pods'
-  pod 'MGSwipeTableCellExtra',          :path => './JobsByPods/MGSwipeTableCellExtra@Pods'
-  pod 'IQKeyboardManagerExtra',         :path => './JobsByPods/IQKeyboardManagerExtra@Pods'
-  pod 'SYSAlertControllerExtra',        :path => './JobsByPods/SYSAlertControllerExtra@Pods'
-  pod 'GKCustomNavigationBarExtra',     :path => './JobsByPods/GKCustomNavigationBarExtra@Pods'
+  pod 'RACExtra',                    :path => './JobsByPods/RACExtra@Pods',                                     :testspecs => ['Stability']
+  pod 'WHToastExtra',                :path => './JobsByPods/WHToastExtra@Pods',                                 :testspecs => ['Stability']
+  pod 'TFPopupExtra',                :path => './JobsByPods/TFPopupExtra@Pods',                                 :testspecs => ['Stability']
+  pod 'JobsOCCalendar',              :path => './JobsByPods/JobsOCCalendar@Pods',                               :testspecs => ['Stability']
+  pod 'JobsOCExcel',                 :path => './JobsByPods/JobsOCExcel@Pods',                                  :testspecs => ['Stability']
+  pod 'ZMJCellExtra',                :path => './JobsByPods/ZMJCellExtra@Pods',                                 :testspecs => ['Stability']
+  pod 'ZFPlayerExtra',               :path => './JobsByPods/ZFPlayerExtra@Pods',                                :testspecs => ['Stability']
+  pod 'MJRefreshExtra',              :path => './JobsByPods/MJRefreshExtra@Pods',                               :testspecs => ['Stability']
+  pod 'YTKNetworkExtra',             :path => './JobsByPods/YTKNetworkExtra@Pods',                              :testspecs => ['Stability']
+  pod 'FMDatabaseExtra',             :path => './JobsByPods/FMDatabaseExtra@Pods',                              :testspecs => ['Stability']
+  pod 'FSCalendarExtra',             :path => './JobsByPods/FSCalendarExtra@Pods',                              :testspecs => ['Stability']
+  pod 'SZTextViewExtra',             :path => './JobsByPods/SZTextViewExtra@Pods',                              :testspecs => ['Stability']
+  pod 'HXPhotoViewExtra',            :path => './JobsByPods/HXPhotoViewExtra@Pods',                             :testspecs => ['Stability']
+  pod 'SRWebSocketExtra',            :path => './JobsByPods/SRWebSocketExtra@Pods',                             :testspecs => ['Stability']
+  pod 'BRPickerViewExtra',           :path => './JobsByPods/BRPickerViewExtra@Pods',                            :testspecs => ['Stability']
+  pod 'HTMLDocumentExtra',           :path => './JobsByPods/HTMLDocumentExtra@Pods',                            :testspecs => ['Stability']
+  pod 'ReachabilityExtra',           :path => './JobsByPods/ReachabilityExtra@Pods',                            :testspecs => ['Stability']
+  pod 'HXPhotoManagerExtra',         :path => './JobsByPods/HXPhotoManagerExtra@Pods',                          :testspecs => ['Stability']
+  pod 'JXCategoryViewExtra',         :path => './JobsByPods/JXCategoryViewExtra@Pods',                          :testspecs => ['Stability']
+  pod 'LMJDropdownMenuExtra',        :path => './JobsByPods/LMJDropdownMenuExtra@Pods',                         :testspecs => ['Stability']
+  pod 'AFSecurityPolicyExtra',       :path => './JobsByPods/AFSecurityPolicyExtra@Pods',                        :testspecs => ['Stability']
+  pod 'MGSwipeTableCellExtra',       :path => './JobsByPods/MGSwipeTableCellExtra@Pods',                        :testspecs => ['Stability']
+  pod 'IQKeyboardManagerExtra',      :path => './JobsByPods/IQKeyboardManagerExtra@Pods',                       :testspecs => ['Stability']
+  pod 'SYSAlertControllerExtra',     :path => './JobsByPods/SYSAlertControllerExtra@Pods',                      :testspecs => ['Stability']
+  pod 'GKCustomNavigationBarExtra',  :path => './JobsByPods/GKCustomNavigationBarExtra@Pods',                   :testspecs => ['Stability']
 
   # 外援Pod本地化
   pod 'YYKits',                         :path => './JobsByPods/ManualByOCPods@Pods/YYKits'

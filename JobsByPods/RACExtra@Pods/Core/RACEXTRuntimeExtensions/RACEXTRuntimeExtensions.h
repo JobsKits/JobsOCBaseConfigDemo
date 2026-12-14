@@ -8,6 +8,10 @@
 #ifndef JOBS_HEADER_GUARD_RACEXTRUNTIMEEXTENSIONS_5FD8408C39
 #define JOBS_HEADER_GUARD_RACEXTRUNTIMEEXTENSIONS_5FD8408C39
 
+#if defined(SWIFT_PACKAGE)
+#import <ReactiveObjC/RACEXTRuntimeExtensions.h>
+#else
+
 #import <objc/message.h>
 #import <objc/runtime.h>
 #import <ctype.h>
@@ -115,4 +119,6 @@ Method rac_getImmediateInstanceMethod (Class aClass, SEL aSelector);
  * obtaining information from \a property.
  */
 rac_propertyAttributes *rac_copyPropertyAttributes (objc_property_t property);
+
+#endif /* SWIFT_PACKAGE */
 #endif /* JOBS_HEADER_GUARD_RACEXTRUNTIMEEXTENSIONS_5FD8408C39 */

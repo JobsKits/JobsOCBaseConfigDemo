@@ -57,4 +57,9 @@ It also centralizes system-font construction, including arbitrary UIFontWeight v
 
   spec.resource_bundles = (spec.attributes_hash['resource_bundles'] || {}).merge('JobsOCDefsPrivacy' => ['Resource/PrivacyInfo.xcprivacy'])
 
+  spec.test_spec 'Stability' do |test_spec|
+    test_spec.source_files = 'Tests/**/*.{h,m}'
+    test_spec.frameworks = 'XCTest'
+    test_spec.requires_app_host = true
+  end
 end

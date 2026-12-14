@@ -1850,3 +1850,13 @@
 
 "测试数据" = "Testdaten";
 "真实日志" = "Tatsächliche Protokolle";
+
+"九宫格" = "Medienraster";
+"UIKit 的九宫格" = "UIKit-Medienraster";
+"JobsAsyncUIKit 的九宫格" = "JobsAsyncUIKit-Medienraster";
+"UIKit 与 JobsAsyncUIKit 媒体网格" = "Medienraster mit UIKit und JobsAsyncUIKit";
+"显示" = "Anzeigen";
+
+"从手机相册选择" = "Aus der Fotomediathek auswählen";
+"拍摄" = "Aufnehmen";
+"照片或视频" = "Foto oder Video";

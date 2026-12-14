@@ -44,6 +44,12 @@ Prop_copy()jobsByAlertActionBlock cancelAlertActionBlock;
 
 NS_ASSUME_NONNULL_END
 
+NS_INLINE __kindof UIAlertController *_Nonnull JobsMakeAlertControllerBy(JobsAlertModel *_Nonnull model){
+    return [UIAlertController alertControllerWithTitle:model.alertControllerTitle
+                                               message:model.message
+                                        preferredStyle:model.preferredStyle];
+}
+
 NS_INLINE __kindof JobsAlertModel *_Nonnull jobsMakeAlertModel(jobsByAlertModelBlock _Nonnull block){
     JobsAlertModel *data = JobsAlertModel.alloc.init;
     if (block) block(data);

@@ -89,6 +89,8 @@ JobsOCSplashConfiguration *configuration = [JobsOCSplashConfiguration localImage
 - `Resource/*.lproj`：跳过按钮文案。
 - `JobsPodspecKit.rb`：本地 podspec 基座。
 
+Swift Package 构建从模块资源包选择 `en`、`zh-Hans` 和 `zh-Hant` 本地化。CocoaPods 构建继续使用 `JobsOCSplashResources.bundle`。
+
 ## <span id="jobs-toc-heading-6" data-jobs-toc="v2">五、验证方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```shell
@@ -201,14 +203,14 @@ flowchart TD
 
 ```shell
 cd ../..
-ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
   --phase pods --pod JobsOCSplash
 ```
 
 当前 podspec 显式提供 `Stability` test_spec。`Tests/` 与测试 fixture 只进入测试目标；真实行为断言通过后再回填结果。指定可用模拟器 UDID：
 
 ```shell
-ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
   --phase tests --pod JobsOCSplash --simulator '<UDID>'
 ```
 

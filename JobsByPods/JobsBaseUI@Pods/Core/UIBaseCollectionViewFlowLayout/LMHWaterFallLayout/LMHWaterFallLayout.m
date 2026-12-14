@@ -197,18 +197,10 @@ Prop_assign()CGFloat contentHeight;
     @jobs_weakify(self)
     return ^CGSize{
         @jobs_strongify(self)
-        if (!self) return (CGSize){0};
-    //    CGFloat maxColumnHeight = [self.columnHeights[0] doubleValue];
-    //    for (int i = 0; i < LMHDefaultColunmCount; i++) {
-    //
-    //        // 取得第i列的高度
-    //        CGFloat columnHeight = [self.columnHeights[i] doubleValue];
-    //
-    //        if (maxColumnHeight < columnHeight) {
-    //            maxColumnHeight = columnHeight;
-    //        }
-    //
-    //    };return CGSizeMake(0, self.contentHeight + self.edgeInsets.bottom);
+        if (!self) {
+            return CGSizeZero;
+        }
+        return CGSizeMake(0, self.contentHeight + self.edgeInsets().bottom);
     };
 }
 #pragma mark —— lazyLoad

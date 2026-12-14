@@ -6,6 +6,7 @@
 //
 
 #import "LongPressToDeleteImageView.h"
+#import <JobsByOCPods/NSMutableArray+Extra.h>
 
 #define angelToRandian(x) ((x)/180.0 * M_PI)
 

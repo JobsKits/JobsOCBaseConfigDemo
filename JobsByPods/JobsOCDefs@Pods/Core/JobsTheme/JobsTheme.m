@@ -21,6 +21,15 @@ JobsThemeColorKey const JobsThemeColorKeyTextSecondary = @"text.secondary";
 JobsThemeColorKey const JobsThemeColorKeyTextTertiary = @"text.tertiary";
 JobsThemeColorKey const JobsThemeColorKeyTextQuaternary = @"text.quaternary";
 JobsThemeColorKey const JobsThemeColorKeyTextPlaceholder = @"text.placeholder";
+JobsThemeColorKey const JobsThemeColorKeyEmphasizedCard = @"background.emphasizedCard";
+JobsThemeColorKey const JobsThemeColorKeyOnEmphasizedCard = @"text.onEmphasizedCard";
+JobsThemeColorKey const JobsThemeColorKeyOnEmphasizedCardSecondary = @"text.onEmphasizedCard.secondary";
+JobsThemeColorKey const JobsThemeColorKeyFloatingControl = @"background.floatingControl";
+JobsThemeColorKey const JobsThemeColorKeyMenuSurface = @"background.menu";
+JobsThemeColorKey const JobsThemeColorKeyActionText = @"text.action";
+JobsThemeColorKey const JobsThemeColorKeyFoldCard = @"background.foldCard";
+JobsThemeColorKey const JobsThemeColorKeySelectedTab = @"text.selectedTab";
+JobsThemeColorKey const JobsThemeColorKeyOpaqueSeparator = @"separator.opaque";
 
 JobsThemeImageKey const JobsThemeImageKeyThemeToggle = @"theme.toggle";
 NSNotificationName const JobsThemeDidChangeNotification = @"JobsThemeDidChangeNotification";
@@ -470,7 +479,13 @@ static void JobsThemeSwizzle(Class cls, SEL originalSelector, SEL swizzledSelect
             [key isEqualToString:JobsThemeColorKeyBackgroundGrouped]) {
             return dark ? UIColor.blackColor : UIColor.whiteColor;
         }
-        if ([key isEqualToString:JobsThemeColorKeyBackgroundSecondary] ||
+        if ([key isEqualToString:JobsThemeColorKeyFloatingControl]) {
+            return [UIColor colorWithRed:21 / 255.0 green:101 / 255.0 blue:192 / 255.0 alpha:1];
+        }
+        if ([key isEqualToString:JobsThemeColorKeyEmphasizedCard] ||
+            [key isEqualToString:JobsThemeColorKeyMenuSurface] ||
+            [key isEqualToString:JobsThemeColorKeyFoldCard] ||
+            [key isEqualToString:JobsThemeColorKeyBackgroundSecondary] ||
             [key isEqualToString:JobsThemeColorKeyBackgroundGroupedSecondary]) {
             return dark
                 ? [UIColor colorWithRed:28 / 255.0 green:28 / 255.0 blue:30 / 255.0 alpha:1]
@@ -486,8 +501,14 @@ static void JobsThemeSwizzle(Class cls, SEL originalSelector, SEL swizzledSelect
                 ? [UIColor colorWithRed:44 / 255.0 green:44 / 255.0 blue:46 / 255.0 alpha:1]
                 : [UIColor colorWithRed:242 / 255.0 green:242 / 255.0 blue:247 / 255.0 alpha:1];
         }
-        if ([key isEqualToString:JobsThemeColorKeyTextPrimary]) {
+        if ([key isEqualToString:JobsThemeColorKeyTextPrimary] ||
+            [key isEqualToString:JobsThemeColorKeyActionText] ||
+            [key isEqualToString:JobsThemeColorKeySelectedTab] ||
+            [key isEqualToString:JobsThemeColorKeyOnEmphasizedCard]) {
             return dark ? UIColor.whiteColor : UIColor.blackColor;
+        }
+        if ([key isEqualToString:JobsThemeColorKeyOpaqueSeparator]) {
+            return dark ? [UIColor colorWithWhite:0.22 alpha:1] : [UIColor colorWithWhite:0.89 alpha:1];
         }
         CGFloat alpha = 0.6;
         if ([key isEqualToString:JobsThemeColorKeyTextTertiary] ||

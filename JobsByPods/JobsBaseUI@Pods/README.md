@@ -184,6 +184,8 @@ JobsBaseUI@Pods/
 
 ## <span id="jobs-toc-heading-13" data-jobs-toc="v2">七、资源说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
+Swift Package 构建从模块资源包读取删除按钮图标和点击音效。CocoaPods 构建继续沿用宿主资源查找。
+
 - 当前目录扫描到资源类文件 18 个，`Resource` 目录文件 18 个。
 - podspec 资源声明如下：
 
@@ -279,7 +281,7 @@ pod install --no-repo-update
 
 [Mac 解档内核回归](<./Tests/run_regression.rb>) 用 `ruby Tests/run_regression.rb` 直接编译原始生产 `.m`，验证基础类型、嵌套容器白名单和非法类集合；它不访问系统 Keychain，不替代上面的真实账户 smoke。真实 smoke 跳过时必须记为跳过，不能计为通过。
 
-本工程的 [统一验收入口](<../../ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb>) 为 JobsBaseUI Simulator 测试宿主使用 ad-hoc 签名和宿主自己的 Keychain access group；实际检查签名和展开后的 entitlement，要求所有用例通过且零跳过。直接使用无签名 XCTest 命令可能得到 `errSecMissingEntitlement`，请通过该入口执行本模块系统回归；生产 Helper 的 query 保持系统默认 access group。
+本工程的 [统一验收入口](<../../Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb>) 为 JobsBaseUI Simulator 测试宿主使用 ad-hoc 签名和宿主自己的 Keychain access group；实际检查签名和展开后的 entitlement，要求所有用例通过且零跳过。直接使用无签名 XCTest 命令可能得到 `errSecMissingEntitlement`，请通过该入口执行本模块系统回归；生产 Helper 的 query 保持系统默认 access group。
 
 ## <span id="jobs-toc-heading-23" data-jobs-toc="v2">十三、目录计数与安装边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -318,14 +320,14 @@ pod install --no-repo-update
 
 ```shell
 cd ../..
-ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
   --phase pods --pod JobsBaseUI
 ```
 
 当前 podspec 显式提供 `Stability` test_spec。`Tests/` 与测试 fixture 只进入测试目标；真实行为断言通过后再回填结果。指定可用模拟器 UDID：
 
 ```shell
-ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
   --phase tests --pod JobsBaseUI --simulator '<UDID>'
 ```
 

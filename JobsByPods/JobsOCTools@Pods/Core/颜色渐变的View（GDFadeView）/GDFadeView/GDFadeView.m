@@ -6,6 +6,7 @@
 //
 
 #import "GDFadeView.h"
+#import <JobsByOCPods/NSMutableArray+Extra.h>
 
 @interface GDFadeView ()
 

@@ -7,6 +7,9 @@
 
 #ifndef JobsDefineCALayerEnums_h
 #define JobsDefineCALayerEnums_h
+
+#import <Foundation/NSObjCRuntime.h>
+
 #pragma mark —— CALayer
 /// CALayer@反转方向
 #ifndef AnimReverDirection_h

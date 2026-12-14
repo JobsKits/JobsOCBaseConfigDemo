@@ -7,6 +7,9 @@
 
 #ifndef JobsDefineUsrEnums_h
 #define JobsDefineUsrEnums_h
+
+#import <Foundation/NSObjCRuntime.h>
+
 #pragma mark —— 账户
 /// 用户@账户类型
 #ifndef AccountStyle_DEFINED

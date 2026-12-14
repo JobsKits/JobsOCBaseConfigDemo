@@ -243,7 +243,9 @@ def verify_disk_lifecycle(workflow)
     'Reclaim completed ApplicationTests intermediates' => 'tests', 'Reclaim completed main App intermediates' => 'app'
   }.each do |name, phase|
     step = steps.find { |s| s['name'] == name }
-    check(Shellwords.split(step.fetch('run')) == ['ruby', helper, '--ci', phase], "Unreviewed disk cleanup command: #{name}")
+    expected = ['ruby', helper, '--ci', phase]
+    expected << '--ios-only' if phase == 'rust'
+    check(Shellwords.split(step.fetch('run')) == expected, "Unreviewed disk cleanup command: #{name}")
     check(step['if'].nil? && step.fetch('timeout-minutes') == 5, "Disk cleanup must run only after success within budget: #{name}")
   end
   cache = steps.find { |s| s['name'] == 'Build Rust OCR from source' }.fetch('env').fetch('JOBS_OCR_CACHE_DIR')
@@ -264,7 +266,7 @@ end
 
 # 正向运行真实清理器的隔离夹具；负向变异验证时序/范围/上传合同的拒绝路径。
 def verify_disk_regressions(root, workflow)
-  require File.join(root, 'ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_stability_ci_disk.rb/jobs_stability_ci_disk')
+  require File.join(root, 'Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_stability_ci_disk.rb/jobs_stability_ci_disk')
   JobsStabilityCIDisk.verify_trust!(root)
   verify_disk_lifecycle(workflow)
   script = File.join(root, JobsStabilityCIDisk::TEST)
@@ -272,6 +274,7 @@ def verify_disk_regressions(root, workflow)
   check(status.success?, "CI disk real filesystem regression failed: #{output}")
   puts output.lines.grep(/^PASS/)
   mutations = {
+    'lost matching iOS-only Rust cleanup' => lambda { |s| s.find { |v| v['name'] == 'Reclaim exported OCR source cache' }['run'] = "ruby #{JobsStabilityCIDisk::HELPER} --ci rust" },
     'missing ownership' => lambda { |s| s.reject! { |v| v['name'] == 'Prepare CI disk ownership' } },
     'shared Rust cache' => lambda { |s| s.find { |v| v['name'] == 'Build Rust OCR from source' }['env']['JOBS_OCR_CACHE_DIR'] = '/tmp/shared' },
     'cleanup Products' => lambda { |s| s.find { |v| v['name'] == 'Reclaim completed main App intermediates' }['run'] = 'rm -rf "$RUNNER_TEMP/JobsOCStability/Products"' },

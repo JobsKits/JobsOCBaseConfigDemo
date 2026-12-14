@@ -7,6 +7,9 @@
 
 #ifndef JobsDefineDirectionEnums_h
 #define JobsDefineDirectionEnums_h
+
+#import <Foundation/NSObjCRuntime.h>
+
 #pragma mark —— 🧭方向相关
 /// banner滚动方向
 #ifndef JHT_BANNER_VIEW_ORIENTATION_ENUM_DEFINED

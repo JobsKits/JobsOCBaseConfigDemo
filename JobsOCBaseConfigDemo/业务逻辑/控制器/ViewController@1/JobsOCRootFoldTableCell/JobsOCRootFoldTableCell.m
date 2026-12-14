@@ -7,13 +7,15 @@
 
 #import "JobsOCRootFoldTableCell.h"
 #import "JobsOCDemoListSettingsVC.h"
+#import "JobsOCRootProgressDemoItemCell/JobsOCRootProgressDemoItemCell.h"
 #import "../../../Commons/App工具类/测试支持/JobsOCCoverageGestureProbe/JobsOCCoverageGestureProbe.h"
 
 NSString *const JobsOCRootFoldTableCellReuseIdentifier = @"JobsOCRootFoldTableCell";
 static NSString *const JobsOCRootFoldInnerCellReuseIdentifier = @"JobsOCRootFoldInnerCell";
+static NSString *const JobsOCRootProgressDemoItemReuseIdentifier = @"JobsOCRootProgressDemoItemCell";
 static NSString *const JobsOCDemoIconFallbackSymbolName = @"questionmark.app";
 static NSTimeInterval const JobsOCChargingProgressInterval = 0.45;
-static CGFloat const JobsOCAnimatedTitleIconSize = 22;
+static CGFloat const JobsOCDemoListIconSize = 22;
 static CGFloat const JobsOCSectionMinimumHeaderHeight = 64;
 static CGFloat const JobsOCSectionNumberDiameter = 22;
 static CGFloat const JobsOCSectionNumberTitleSpacing = 8;
@@ -23,6 +25,48 @@ static CGFloat const JobsOCSectionChevronWidth = 16;
 static CGFloat const JobsOCSectionChevronSpacing = 10;
 static CGFloat const JobsOCSectionCountSpacing = 8;
 static CGFloat const JobsOCDatabaseGroupHeadingHeight = 28;
+
+static NSString *JobsOCDemoTitleLeadingEmoji(NSString *title) {
+    if (!title.length) {
+        return nil;
+    }
+    NSString *first = [title substringWithRange:[title rangeOfComposedCharacterSequenceAtIndex:0]];
+    if ([first containsString:@"\uFE0E"]) {
+        return nil;
+    }
+    BOOL emojiPresentation = [first rangeOfString:@"\\p{Emoji_Presentation}" options:NSRegularExpressionSearch].location != NSNotFound;
+    BOOL explicitEmoji = [first containsString:@"\uFE0F"] || [first containsString:@"\u20E3"];
+    BOOL emoji = emojiPresentation || (explicitEmoji && [first rangeOfString:@"\\p{Emoji}" options:NSRegularExpressionSearch].location != NSNotFound);
+    return emoji ? first : nil;
+}
+
+/// 用同一画布尺寸保留系统 Cell 的固定图标列。
+static UIImage *JobsOCDemoListIcon(UIImage *image, NSString *emoji) {
+    CGFloat side = JobsOCDemoListIconSize;
+    CGSize canvas = CGSizeMake(side, side);
+    if (emoji.length) {
+        NSDictionary *attributes = @{NSFontAttributeName: JobsFontRegular(18)};
+        CGSize glyphSize = [emoji sizeWithAttributes:attributes];
+        CGPoint origin = CGPointMake((side - glyphSize.width) / 2, (side - glyphSize.height) / 2);
+        UIImage *icon = JobsRenderImage(canvas, NO, 0, ^(__unused CGContextRef context) {
+            [emoji drawAtPoint:origin withAttributes:attributes];
+        });
+        return [icon imageWithRenderingMode:UIImageRenderingModeAlwaysOriginal];
+    }
+    CGFloat longestSide = MAX(image.size.width, image.size.height);
+    UIImage *icon = JobsRenderImage(canvas, NO, 0, ^(__unused CGContextRef context) {
+        if (longestSide > 0) {
+            CGFloat factor = side / longestSide;
+            CGSize fittedSize = CGSizeMake(image.size.width * factor, image.size.height * factor);
+            CGRect rect = CGRectMake((side - fittedSize.width) / 2,
+                                     (side - fittedSize.height) / 2,
+                                     fittedSize.width,
+                                     fittedSize.height);
+            [[image imageWithRenderingMode:UIImageRenderingModeAlwaysOriginal] drawInRect:rect];
+        }
+    });
+    return [icon imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+}
 
 @interface JobsOCRootFoldTableCell ()
 
@@ -55,15 +99,15 @@ Prop_assign()NSInteger chargingProgressPhase;
 -(JobsRetBOOLByUIViewModelBlock _Nonnull)isClockViewModel;
 -(jobsByVoidBlock _Nonnull)prepareChargingProgressTimerIfNeeded;
 -(jobsByVoidBlock _Nonnull)syncChargingProgressTimerState;
--(jobsByVoidBlock _Nonnull)refreshVisibleChargingProgressTitle;
+-(jobsByVoidBlock _Nonnull)refreshVisibleChargingProgressIcon;
 -(void)highlightMatchesInLabel:(UILabel *)label
                 attributedText:(NSAttributedString *_Nullable)attributedText;
 -(jobsByVoidBlock _Nonnull)syncVisibleInnerTextScrollingState;
 -(jobsByLabelBlock _Nonnull)applyTextDisplayStrategyToLabel;
 -(jobsByTableViewCellBlock _Nonnull)syncTextScrollingStateForCell;
 -(jobsByVoidBlock _Nonnull)stopVisibleInnerTextScrolling;
--(void)installAnimatedTitleIconByViewModel:(UIViewModel *)viewModel
-                                    inCell:(UITableViewCell *)cell;
+-(void)installAnimatedTitleIconInCell:(UITableViewCell *)cell
+                              visible:(BOOL)visible;
 -(jobsByTableViewCellBlock _Nonnull)removeAnimatedTitleIconsFromCell;
 -(JobsRetJobsClockIconViewByUITableViewCellBlock _Nonnull)clockIconInCell;
 -(jobsByTableViewCellBlock _Nonnull)syncAnimatedTitleIconStateForCell;
@@ -379,7 +423,7 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
     return ^{
         @jobs_strongify(self)
         if (!self) return;
-        self.cardView.byBgColor(JobsThemeCenter.shared.isDarkMode ? RGB_COLOR(25, 27, 32) : JobsSecondarySystemBackgroundColor);
+        self.cardView.byBgColor(JobsThemeColor(JobsThemeColorKeyFoldCard));
         self.titleLab.byTextCor(JobsLabelColor);
         self.itemCountLab.byTextCor(JobsLabelColor);
         UIColor *sectionNumberColor = [UIColor.systemBlueColor resolvedColorWithTraitCollection:self.traitCollection];
@@ -433,21 +477,6 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
     };
 }
 
--(JobsRetNSStringByUIViewModelBlock _Nonnull)displayTextByViewModel{
-    @jobs_weakify(self)
-    return ^NSString *(UIViewModel * viewModel){
-        @jobs_strongify(self)
-        if (!self) return nil;
-        NSString *text = self.textByViewModel(viewModel);
-        if (self.isClockViewModel(viewModel)) {
-            return [NSString stringWithFormat:@"　 %@", text];
-        }
-        if (!self.isChargingProgressViewModel(viewModel)) return text;
-        NSArray <NSString *>*states = @[@"🟩⬜⬜", @"🟩🟩⬜", @"🟩🟩🟩"];
-        return [NSString stringWithFormat:@"%@ %@", states[self.chargingProgressPhase], text];
-    };
-}
-
 -(JobsRetBOOLByVoidBlock _Nonnull)containsChargingProgressItem{
     @jobs_weakify(self)
     return ^BOOL{
@@ -484,7 +513,7 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
                 .byOnTick(^(CGFloat time) {
                     @jobs_strongify(self)
                     self.byChargingProgressPhase((self.chargingProgressPhase + 1) % 3);
-                    self.refreshVisibleChargingProgressTitle();
+                    self.refreshVisibleChargingProgressIcon();
                 });
         });
         self.chargingProgressTimer.start();
@@ -506,22 +535,15 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
     };
 }
 
--(jobsByVoidBlock _Nonnull)refreshVisibleChargingProgressTitle{
+-(jobsByVoidBlock _Nonnull)refreshVisibleChargingProgressIcon{
     @jobs_weakify(self)
     return ^{
         @jobs_strongify(self)
         if (!self) return;
-        for (NSIndexPath *indexPath in self.innerTableView.indexPathsForVisibleRows) {
-            NSUInteger itemIndex = [self itemIndexForInnerIndexPath:indexPath];
-            if (itemIndex == NSNotFound) {
-                continue;
+        for (UITableViewCell *cell in self.innerTableView.visibleCells) {
+            if ([cell isKindOfClass:JobsOCRootProgressDemoItemCell.class]) {
+                [(JobsOCRootProgressDemoItemCell *)cell updateChargingPhase:self.chargingProgressPhase];
             }
-            UIViewModel *viewModel = self.items[itemIndex];
-            if (!self.isChargingProgressViewModel(viewModel)) continue;
-            UILabel *titleLabel = [self.innerTableView cellForRowAtIndexPath:indexPath].textLabel;
-            titleLabel.byText(self.displayTextByViewModel(viewModel));
-            [self highlightMatchesInLabel:titleLabel attributedText:nil];
-            titleLabel.byReloadTextScroll();
         }
     };
 }
@@ -629,10 +651,12 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
     };
 }
 
--(void)installAnimatedTitleIconByViewModel:(UIViewModel *)viewModel
-                                    inCell:(UITableViewCell *)cell{
+-(void)installAnimatedTitleIconInCell:(UITableViewCell *)cell
+                              visible:(BOOL)visible{
     self.removeAnimatedTitleIconsFromCell(cell);
-    if (!self.isClockViewModel(viewModel)) return;
+    if (!visible) {
+        return;
+    }
     JobsClockIconView *clockIcon =
         [[JobsClockIconView alloc] initWithDirection:JobsImageRotationDirectionClockwise
                                             interval:JobsClockIconViewDefaultInterval];
@@ -640,9 +664,8 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
         .byTintColor(JobsSecondaryLabelColor)
         .addOn(cell.contentView)
         .byAdd(^(MASConstraintMaker *make) {
-            make.left.centerY.equalTo(cell.textLabel);
-            make.size.mas_equalTo(CGSizeMake(JobsOCAnimatedTitleIconSize,
-                                             JobsOCAnimatedTitleIconSize));
+            make.center.equalTo(cell.imageView);
+            make.size.mas_equalTo(CGSizeMake(JobsOCDemoListIconSize, JobsOCDemoListIconSize));
         });
     self.syncAnimatedTitleIconStateForCell(cell);
 }
@@ -796,6 +819,8 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
                 @"JobsOCSkeletonViewDemoVC": @"wave.3.right",
                 @"JobsOCExcelDemoVC": @"rectangle.grid.3x2.fill",
                 @"JobsOCMarkdownDocumentsDemoVC": @"book.closed.fill",
+                @"JobsAsyncUIKitDemoVC": @"square.stack.3d.up",
+                @"JobsIMShowVC": @"bubble.left.and.text.bubble.right",
                 @"JobsHandwritingDemoVC": @"pencil.tip.crop.circle",
                 @"ExcelVC": @"tablecells",
                 @"JXCategoryViewVerticalShowVC": @"rectangle.split.1x2",
@@ -1303,13 +1328,17 @@ heightForRowAtIndexPath:(NSIndexPath *)indexPath{
 
 - (__kindof UITableViewCell *)tableView:(UITableView *)tableView
                   cellForRowAtIndexPath:(NSIndexPath *)indexPath{
-    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:JobsOCRootFoldInnerCellReuseIdentifier];
-    if (!cell) {
-        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle
-                                      reuseIdentifier:JobsOCRootFoldInnerCellReuseIdentifier];
-    }
     NSUInteger itemIndex = [self itemIndexForInnerIndexPath:indexPath];
-    if (itemIndex == NSNotFound) {
+    UIViewModel *viewModel = itemIndex == NSNotFound ? nil : self.items[itemIndex];
+    BOOL animatesCharging = viewModel && self.isChargingProgressViewModel(viewModel);
+    NSString *reuseIdentifier = animatesCharging ? JobsOCRootProgressDemoItemReuseIdentifier : JobsOCRootFoldInnerCellReuseIdentifier;
+    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:reuseIdentifier];
+    if (!cell) {
+        Class cellClass = animatesCharging ? JobsOCRootProgressDemoItemCell.class : UITableViewCell.class;
+        cell = [[cellClass alloc] initWithStyle:UITableViewCellStyleSubtitle
+                               reuseIdentifier:reuseIdentifier];
+    }
+    if (!viewModel) {
         self.removeAnimatedTitleIconsFromCell(cell);
         cell.textLabel.byText(nil);
         cell.detailTextLabel
@@ -1320,23 +1349,34 @@ heightForRowAtIndexPath:(NSIndexPath *)indexPath{
         cell.byAccessoryType(UITableViewCellAccessoryNone);
         return cell;
     }
-    UIViewModel *viewModel = self.items[itemIndex];
     if (JobsOCCoverageGestureProbeEnabled()) {
         cell.accessibilityIdentifier = viewModel.cls
             ? [@"jobs.coverage.root.item." stringByAppendingString:NSStringFromClass(viewModel.cls)] : nil;
     }
     NSAttributedString *subAttributedText = self.subAttributedTextByViewModel(viewModel);
+    NSCharacterSet *whitespace = NSCharacterSet.whitespaceAndNewlineCharacterSet;
+    NSString *title = [self.textByViewModel(viewModel) stringByTrimmingCharactersInSet:whitespace];
+    NSString *emoji = JobsOCDemoTitleLeadingEmoji(title);
+    BOOL animatesClockIcon = !emoji.length && self.isClockViewModel(viewModel);
+    if (emoji.length) {
+        title = [[title substringFromIndex:emoji.length] stringByTrimmingCharactersInSet:whitespace];
+    }
+    NSString *leadingEmoji = animatesCharging ? nil : emoji;
+    UIImage *icon = leadingEmoji.length
+        ? JobsOCDemoListIcon(nil, leadingEmoji)
+        : JobsOCDemoListIcon(self.demoIconImageByViewModel(viewModel), nil);
     cell.textLabel
-        .byText(self.displayTextByViewModel(viewModel))
+        .byText(title)
         .byFont(JobsOCRootFoldTableCell.innerTitleFont());
     cell.detailTextLabel
         .byFont(JobsOCRootFoldTableCell.innerSubTitleFont());
     cell.byAccessoryView(nil);
     cell.imageView
-        .byImage(self.demoIconImageByViewModel(viewModel))
+        .byImage(icon)
         .byHighlightedImage(nil)
         .byContentMode(UIViewContentModeScaleAspectFit)
-        .byTintColor(JobsSecondaryLabelColor);
+        .byTintColor(JobsSecondaryLabelColor)
+        .byAlpha(animatesClockIcon ? 0 : 1);
     if (subAttributedText.length) {
         NSMutableAttributedString *themedSubAttributedText = subAttributedText.mutableCopy;
         [themedSubAttributedText addAttribute:NSForegroundColorAttributeName
@@ -1374,8 +1414,11 @@ heightForRowAtIndexPath:(NSIndexPath *)indexPath{
             contentView.byBgColor(JobsClearColor);
         })
         .byBgColor(JobsClearColor);
-    [self installAnimatedTitleIconByViewModel:viewModel
-                                      inCell:cell];
+    [self installAnimatedTitleIconInCell:cell
+                                  visible:animatesClockIcon];
+    if (animatesCharging) {
+        [(JobsOCRootProgressDemoItemCell *)cell updateChargingPhase:self.chargingProgressPhase];
+    }
     self.syncTextScrollingStateForCell(cell);
     return cell;
 }

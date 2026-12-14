@@ -49,10 +49,14 @@
 
 +(JobsRetNSBundleByVoidBlock _Nonnull)resourceBundle {
     return ^NSBundle *{
+#if defined(SWIFTPM_MODULE_BUNDLE)
+        return SWIFTPM_MODULE_BUNDLE;
+#else
         NSBundle *sourceBundle = [NSBundle bundleForClass:JobsOCSplashBundleToken.class];
         NSURL *url = [sourceBundle URLForResource:@"JobsOCSplashResources" withExtension:@"bundle"];
         NSBundle *bundle = url ? [NSBundle bundleWithURL:url] : nil;
         return bundle ?: sourceBundle;
+#endif
     };
 }
 

@@ -7,6 +7,9 @@
 
 #ifndef JobsDefineTimeEnums_h
 #define JobsDefineTimeEnums_h
+
+#import <Foundation/NSObjCRuntime.h>
+
 #pragma mark —— 时间相关
 /// 时间相关@查询时间类型
 #ifndef JOBS_QUERY_TIME_TYPE_DEFINED

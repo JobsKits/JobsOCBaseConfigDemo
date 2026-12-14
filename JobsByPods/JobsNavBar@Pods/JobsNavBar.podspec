@@ -83,4 +83,10 @@ navigation bar view support and related configuration models for Jobs projects.
 
   JobsPodspecKitForJobsNavBar.apply_standard_xcconfig(spec)
 
+  spec.test_spec 'Stability' do |test_spec|
+    test_spec.source_files = 'Tests/**/*.{h,m}'
+    test_spec.frameworks = 'XCTest'
+    test_spec.requires_app_host = true
+    test_spec.dependency 'JobsBaseUI'
+  end
 end

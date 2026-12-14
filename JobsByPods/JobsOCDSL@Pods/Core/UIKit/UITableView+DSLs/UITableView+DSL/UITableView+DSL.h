@@ -27,6 +27,8 @@ NS_ASSUME_NONNULL_BEGIN
 @interface UITableView (DSL)
 
 -(JobsRetTableViewByDataSourceBlock _Nonnull)byDataSource;
+-(JobsRetTableViewByClsAndSaltStrBlock _Nonnull)byRegisterCellOnID;
+-(JobsRetTableViewByClsAndSaltStrBlock _Nonnull)byRegisterHeaderFooterOnID;
 -(JobsRetTableViewByDelegateBlock _Nonnull)byDelegate;
 -(JobsRetTableViewByIDBlock _Nonnull)byTarget;
 -(JobsRetTableViewByDataSourcePrefetchingBlock _Nonnull)byPrefetchDataSource;

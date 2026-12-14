@@ -128,9 +128,16 @@ Prop_strong()CAKeyframeAnimation *anim;
 #pragma mark —— lazyLoad
 - (UIImageView *)iconBtn {
     if (!_iconBtn) {
+        UIImage *deleteImage = nil;
+#if defined(SWIFTPM_MODULE_BUNDLE)
+        deleteImage = [UIImage imageNamed:@"del_Photo"
+                                 inBundle:SWIFTPM_MODULE_BUNDLE
+            compatibleWithTraitCollection:nil];
+#endif
+        deleteImage = deleteImage ?: @"del_Photo".img;
         _iconBtn = jobsMakeImageView(^(__kindof UIImageView * _Nullable imageView) {
             imageView
-                .byImage(@"del_Photo".img)
+                .byImage(deleteImage)
                 .byAbleRespose(YES)
                 .byUserInteractionEnabled(YES)
                 .byAddGestureRecognizer(self.iconBtnTap)

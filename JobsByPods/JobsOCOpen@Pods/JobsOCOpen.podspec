@@ -66,4 +66,9 @@ JobsOCOpen ports JobsSwiftOpen to Objective-C and provides in-app web opening, e
     }
   )
 
+  spec.test_spec 'Stability' do |test_spec|
+    test_spec.source_files = 'Tests/**/*.{h,m}'
+    test_spec.frameworks = 'XCTest'
+    test_spec.requires_app_host = true
+  end
 end

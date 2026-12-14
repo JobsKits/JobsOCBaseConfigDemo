@@ -91,6 +91,8 @@ JobsGestureLock@Pods/
 - `README.md` 是当前文件，负责说明用途、边界、依赖、资源和风险。
 - 若目录中存在 `JobsPodspecKit.rb`，说明该 Pod 使用 Jobs 本地 podspec 基座动态映射 `Support`。
 
+Swift Package 构建从模块资源包读取手势头像与状态图片。CocoaPods 构建继续沿用组件与宿主资源包的查找顺序。
+
 ## <span id="jobs-toc-heading-5" data-jobs-toc="v2">四、`Core` / `Support` 边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - `Core` 当前包含 12 个文件，其中源码 / 头文件 12 个；按 Jobs 规范，它是 `JobsGestureLock` 对外公开 API 和核心实现的边界。
@@ -257,7 +259,7 @@ pod install --no-repo-update
 
 ```shell
 cd ../..
-ruby ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
   --phase pods --pod JobsGestureLock
 ```
 

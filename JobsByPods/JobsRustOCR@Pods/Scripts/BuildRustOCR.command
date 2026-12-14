@@ -544,6 +544,7 @@ ASSUME_YES=0
 CHECK_ONLY=0
 OFFLINE=0
 ARM64_ONLY=0
+IOS_ONLY=0
 FORCE_BUILD=0
 HELP_ONLY=0
 USE_COLOR=0
@@ -641,14 +642,16 @@ show_intro_and_authorize() {
             --check-only) CHECK_ONLY=1 ;;
             --offline) OFFLINE=1 ;;
             --arm64-only) ARM64_ONLY=1 ;;
+            --ios-only) IOS_ONLY=1 ;;
             --force) FORCE_BUILD=1 ;;
             --help|-h) HELP_ONLY=1 ;;
             *) printf '未知参数：%s\n' "$argument" >&2; return 2 ;;
         esac
     done
     if (( HELP_ONLY )); then
-        printf '%s\n' '用法：/bin/zsh Scripts/BuildRustOCR.command [--yes] [--check-only] [--offline] [--arm64-only] [--force]'
+        printf '%s\n' '用法：/bin/zsh Scripts/BuildRustOCR.command [--yes] [--check-only] [--offline] [--arm64-only] [--ios-only] [--force]'
         printf '%s\n' '默认五目标；--arm64-only仅三个ARM64平台slice；--check-only不下载、不安装、不构建。'
+        printf '%s\n' '--ios-only 使用同版 Microsoft NuGet 静态库，生成 iOS 真机和模拟器框架。'
         printf '%s\n' '缓存：JOBS_OCR_CACHE_DIR；可复用JOBS_OCR_ORT_ARCHIVE与JOBS_OCR_CARGO_TARGET_DIR。'
         return 10
     fi
@@ -679,8 +682,13 @@ initialize_runtime() {
     LOG_FILE="$(umask 077; mktemp "${TMPDIR:-/tmp}/JobsOCR-SourceBuild.XXXXXXXX")" || return 1
     trap 'exit 130' INT
     trap 'exit 143' TERM
-    BUILD_TARGETS=(aarch64-apple-darwin aarch64-apple-ios aarch64-apple-ios-sim)
-    (( ARM64_ONLY )) || BUILD_TARGETS+=(x86_64-apple-darwin x86_64-apple-ios)
+    if (( IOS_ONLY )); then
+        BUILD_TARGETS=(aarch64-apple-ios aarch64-apple-ios-sim)
+        (( ARM64_ONLY )) || BUILD_TARGETS+=(x86_64-apple-ios)
+    else
+        BUILD_TARGETS=(aarch64-apple-darwin aarch64-apple-ios aarch64-apple-ios-sim)
+        (( ARM64_ONLY )) || BUILD_TARGETS+=(x86_64-apple-darwin x86_64-apple-ios)
+    fi
     log_message INFO "SDK：$SDK_ROOT"
     log_message INFO "源码：$SOURCE_ROOT"
     log_message INFO "缓存：$CACHE_ROOT；日志：$LOG_FILE"
@@ -725,6 +733,10 @@ verify_inputs() {
     for tool in xcrun xcodebuild curl shasum plutil ditto; do
         command -v "$tool" >/dev/null || { fail "缺少工具：$tool"; return 1; }
     done
+    if (( IOS_ONLY )) && ! command -v unzip >/dev/null; then
+        fail '缺少用于提取 NuGet 软件包的 unzip。'
+        return 1
+    fi
     xcrun --find libtool >/dev/null || return 1
     xcrun --sdk iphoneos --show-sdk-path >/dev/null || return 1
     xcrun --sdk iphonesimulator --show-sdk-path >/dev/null || return 1
@@ -773,25 +785,51 @@ read_ort_manifest() {
         fail 'ONNX Runtime 清单的稳定版本、官方归档地址或 SHA256 无效。'
         return 1
     fi
+    if (( IOS_ONLY )); then
+        ORT_URL="$(/usr/bin/plutil -extract ios_nuget.url raw -o - "$manifest")" &&
+        ORT_SHA="$(/usr/bin/plutil -extract ios_nuget.sha256 raw -o - "$manifest")" ||
+            { fail '无法读取 Microsoft NuGet 软件包的地址或 SHA256。'; return 1; }
+        if [[ "$ORT_URL" != "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/$ORT_VERSION/microsoft.ml.onnxruntime.$ORT_VERSION.nupkg" ||
+              ! "$ORT_SHA" =~ '^[0-9a-f]{64}$' ]]; then
+            fail 'Microsoft NuGet 软件包的版本、地址或 SHA256 无效。'
+            return 1
+        fi
+    fi
 }
 
+# 按已校验归档的发布格式提取运行时、公开头和许可。
+extract_ort_archive() {
+    if (( ! IOS_ONLY )); then
+        run_logged ditto -x -k "$ORT_ARCHIVE" "$ORT_ROOT"
+        return $?
+    fi
+    local framework_zip="$STAGING_ROOT/onnxruntime.xcframework.zip"
+    unzip -p "$ORT_ARCHIVE" runtimes/ios/native/onnxruntime.xcframework.zip > "$framework_zip" || return 1
+    unzip -p "$ORT_ARCHIVE" LICENSE > "$ORT_ROOT/LICENSE" || return 1
+    run_logged ditto -x -k "$framework_zip" "$ORT_ROOT" || return 1
+    local headers="$ORT_ROOT/onnxruntime.xcframework/ios-arm64/onnxruntime.framework/Headers"
+    [[ -f "$headers/onnxruntime_c_api.h" ]] || { fail 'NuGet iOS 静态框架缺少公开 C 头。'; return 1; }
+    run_logged ditto "$headers" "$ORT_ROOT/Headers"
+}
+
+# 在解包前校验下载或本地提供的原始制品。
 prepare_runtime() {
-    ORT_ARCHIVE="${JOBS_OCR_ORT_ARCHIVE:-$CACHE_ROOT/pod-archive-onnxruntime-c-$ORT_VERSION.zip}"
+    ORT_ARCHIVE="${JOBS_OCR_ORT_ARCHIVE:-$CACHE_ROOT/${ORT_URL:t}}"
     [[ "$ORT_ARCHIVE" == /* ]] || ORT_ARCHIVE="$SDK_ROOT/$ORT_ARCHIVE"
     if [[ ! -f "$ORT_ARCHIVE" ]]; then
-        (( ! OFFLINE )) || { fail "离线模式缺少ORT原始ZIP：$ORT_ARCHIVE"; return 1; }
-        [[ -z "${JOBS_OCR_ORT_ARCHIVE:-}" ]] || { fail "指定的ORT ZIP不存在：$ORT_ARCHIVE"; return 1; }
+        (( ! OFFLINE )) || { fail "离线模式缺少ORT原始归档：$ORT_ARCHIVE"; return 1; }
+        [[ -z "${JOBS_OCR_ORT_ARCHIVE:-}" ]] || { fail "指定的ORT归档不存在：$ORT_ARCHIVE"; return 1; }
         show_source "Microsoft ONNX Runtime $ORT_VERSION（官方第三方二进制依赖）" "$ORT_URL" || return 1
         local download="$STAGING_ROOT/onnxruntime.partial"
-        run_logged curl --fail --location --retry 2 --connect-timeout 15 --max-time 600 "$ORT_URL" -o "$download" || return 1
-        [[ "$(sha256_of "$download")" == "$ORT_SHA" ]] || { fail '下载的ORT ZIP SHA256不符；保留下载证据，不解包。'; return 1; }
+        run_logged curl -q --fail --location --proto '=https' --proto-redir '=https' --retry 2 --connect-timeout 15 --max-time 600 "$ORT_URL" -o "$download" || return 1
+        [[ "$(sha256_of "$download")" == "$ORT_SHA" ]] || { fail '下载的ORT归档 SHA256不符；保留下载证据，不解包。'; return 1; }
         mv "$download" "$ORT_ARCHIVE" || return 1
     fi
-    [[ ! -L "$ORT_ARCHIVE" && "$(sha256_of "$ORT_ARCHIVE")" == "$ORT_SHA" ]] || { fail "ORT原始ZIP SHA256不符：$ORT_ARCHIVE"; return 1; }
+    [[ ! -L "$ORT_ARCHIVE" && "$(sha256_of "$ORT_ARCHIVE")" == "$ORT_SHA" ]] || { fail "ORT原始归档 SHA256不符：$ORT_ARCHIVE"; return 1; }
     ORT_ROOT="$STAGING_ROOT/onnxruntime"
     mkdir "$ORT_ROOT" || return 1
-    run_logged ditto -x -k "$ORT_ARCHIVE" "$ORT_ROOT" || return 1
-    [[ -f "$ORT_ROOT/LICENSE" && -d "$ORT_ROOT/Headers" ]] || { fail '已校验ORT归档布局不符合预期。'; return 1; }
+    extract_ort_archive || return 1
+    [[ -s "$ORT_ROOT/LICENSE" && -d "$ORT_ROOT/Headers" ]] || { fail '已校验ORT归档布局不符合预期。'; return 1; }
     log_message SUCCESS "已校验官方ORT $ORT_VERSION SHA256：$ORT_SHA"
 }
 
@@ -809,7 +847,9 @@ calculate_input_sha() {
 verify_generated_framework() {
     local framework="$1" platform expected arch library
     [[ -f "$framework/Info.plist" ]] || return 1
-    for platform in ios-arm64 ios-arm64_x86_64-simulator macos-arm64_x86_64; do
+    local -a platforms=(ios-arm64 ios-arm64_x86_64-simulator)
+    (( IOS_ONLY )) || platforms+=(macos-arm64_x86_64)
+    for platform in "${platforms[@]}"; do
         if (( ARM64_ONLY )); then
             [[ "$platform" == ios-arm64_x86_64-simulator ]] && platform=ios-arm64-simulator
             [[ "$platform" == macos-arm64_x86_64 ]] && platform=macos-arm64
@@ -883,25 +923,43 @@ merge_target() {
 }
 
 assemble_framework() {
-    mkdir -p "$STAGING_ROOT/Thin" "$STAGING_ROOT/Merged" "$STAGING_ROOT/Headers" "$STAGING_ROOT/Libraries/macos" "$STAGING_ROOT/Libraries/ios" "$STAGING_ROOT/Libraries/simulator" || return 1
+    mkdir -p "$STAGING_ROOT/Thin" "$STAGING_ROOT/Merged" "$STAGING_ROOT/Headers" "$STAGING_ROOT/Libraries/ios" "$STAGING_ROOT/Libraries/simulator" || return 1
     ditto "$ORT_ROOT/Headers" "$STAGING_ROOT/Headers" || return 1
     cp "$SOURCE_ROOT/include/JobsOCRCore.h" "$STAGING_ROOT/Headers/JobsOCRCore.h" || return 1
     local xcf="$ORT_ROOT/onnxruntime.xcframework"
-    merge_target aarch64-apple-darwin macos arm64 "$xcf/macos-arm64_x86_64/onnxruntime.framework/Versions/A/onnxruntime" || return 1
+    local ios_lib="$STAGING_ROOT/Libraries/ios/libJobsOCRCore.a"
+    local simulator_lib="$STAGING_ROOT/Libraries/simulator/libJobsOCRCore.a"
+    local headers="$STAGING_ROOT/Headers"
     merge_target aarch64-apple-ios ios arm64 "$xcf/ios-arm64/onnxruntime.framework/onnxruntime" || return 1
     merge_target aarch64-apple-ios-sim simulator arm64 "$xcf/ios-arm64_x86_64-simulator/onnxruntime.framework/onnxruntime" || return 1
     if (( ARM64_ONLY )); then
-        cp "$STAGING_ROOT/Merged/macos-arm64.a" "$STAGING_ROOT/Libraries/macos/libJobsOCRCore.a" || return 1
-        cp "$STAGING_ROOT/Merged/simulator-arm64.a" "$STAGING_ROOT/Libraries/simulator/libJobsOCRCore.a" || return 1
+        cp "$STAGING_ROOT/Merged/simulator-arm64.a" "$simulator_lib" || return 1
     else
-        merge_target x86_64-apple-darwin macos x86_64 "$xcf/macos-arm64_x86_64/onnxruntime.framework/Versions/A/onnxruntime" || return 1
         merge_target x86_64-apple-ios simulator x86_64 "$xcf/ios-arm64_x86_64-simulator/onnxruntime.framework/onnxruntime" || return 1
-        run_logged xcrun lipo -create "$STAGING_ROOT/Merged/macos-arm64.a" "$STAGING_ROOT/Merged/macos-x86_64.a" -output "$STAGING_ROOT/Libraries/macos/libJobsOCRCore.a" || return 1
-        run_logged xcrun lipo -create "$STAGING_ROOT/Merged/simulator-arm64.a" "$STAGING_ROOT/Merged/simulator-x86_64.a" -output "$STAGING_ROOT/Libraries/simulator/libJobsOCRCore.a" || return 1
+        run_logged xcrun lipo -create "$STAGING_ROOT/Merged/simulator-arm64.a" "$STAGING_ROOT/Merged/simulator-x86_64.a" -output "$simulator_lib" || return 1
     fi
-    cp "$STAGING_ROOT/Merged/ios-arm64.a" "$STAGING_ROOT/Libraries/ios/libJobsOCRCore.a" || return 1
-    run_logged xcodebuild -create-xcframework -library "$STAGING_ROOT/Libraries/macos/libJobsOCRCore.a" -headers "$STAGING_ROOT/Headers" -library "$STAGING_ROOT/Libraries/ios/libJobsOCRCore.a" -headers "$STAGING_ROOT/Headers" -library "$STAGING_ROOT/Libraries/simulator/libJobsOCRCore.a" -headers "$STAGING_ROOT/Headers" -output "$STAGING_ROOT/JobsOCRCore.xcframework" || return 1
+    cp "$STAGING_ROOT/Merged/ios-arm64.a" "$ios_lib" || return 1
+    local -a libraries=(-library "$ios_lib" -headers "$headers" -library "$simulator_lib" -headers "$headers")
+    if (( ! IOS_ONLY )); then
+        assemble_macos_library "$xcf" || return 1
+        libraries=(-library "$STAGING_ROOT/Libraries/macos/libJobsOCRCore.a" -headers "$headers" "${libraries[@]}")
+    fi
+    run_logged xcodebuild -create-xcframework "${libraries[@]}" -output "$STAGING_ROOT/JobsOCRCore.xcframework" || return 1
     verify_generated_framework "$STAGING_ROOT/JobsOCRCore.xcframework" || { fail '新生成XCFramework平台／头文件／架构检查失败。'; return 1; }
+}
+
+# 原生 MacOS 静态库继续使用 Apple Pod 归档的原有架构。
+assemble_macos_library() {
+    local runtime="$1/macos-arm64_x86_64/onnxruntime.framework/Versions/A/onnxruntime"
+    local library="$STAGING_ROOT/Libraries/macos/libJobsOCRCore.a"
+    mkdir -p "${library:h}" || return 1
+    merge_target aarch64-apple-darwin macos arm64 "$runtime" || return 1
+    if (( ARM64_ONLY )); then
+        cp "$STAGING_ROOT/Merged/macos-arm64.a" "$library"
+        return $?
+    fi
+    merge_target x86_64-apple-darwin macos x86_64 "$runtime" || return 1
+    run_logged xcrun lipo -create "$STAGING_ROOT/Merged/macos-arm64.a" "$STAGING_ROOT/Merged/macos-x86_64.a" -output "$library"
 }
 
 publish_framework() {
