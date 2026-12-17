@@ -61,6 +61,7 @@
 | JobsMarqueeView | 已生成库产品 | 最低 iOS 随依赖调整到 14.0 |
 | JobsMediaGrid | 已生成库产品 |  |
 | JobsMenuView | 已生成库产品 | 最低 iOS 随依赖调整到 14.0 |
+| JobsMobileDB | 已生成库产品 |  |
 | JobsModel | 已生成库产品 | 资源已声明；CocoaPods 命名 bundle 的运行时查找路径需要回归；最低 iOS 随依赖调整到 14.0 |
 | JobsModelDSL | 已生成库产品 | 最低 iOS 随依赖调整到 14.0 |
 | JobsMonitorNetwoking | 已生成库产品 | 资源已声明；CocoaPods 命名 bundle 的运行时查找路径需要回归；最低 iOS 随依赖调整到 14.0 |

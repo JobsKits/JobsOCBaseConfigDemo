@@ -584,7 +584,7 @@ show_script_intro_and_wait() {
   print -r -- "" | jobs_intro_style body
   print -r -- "【Pod Install 本地脚本保护】" | jobs_intro_style body
   print -r -- "用途：前台生成依赖报告；集成完成后逐项确认 PIF 恢复和 CodeGraph 更新。" | jobs_intro_style body
-  print -r -- "边界：安装、更新和恢复由各子脚本确认；--offline 禁止工具安装；不删除 Pods、锁文件、工作空间或 DerivedData。" | jobs_intro_style body
+  print -r -- "边界：确认生成依赖报告后自动补齐缺失或损坏的 dot，升级另行确认；--offline 禁止安装和修复；不删除 Pods、锁文件、工作空间或 DerivedData。" | jobs_intro_style body
   print -r -- "取消：按 Ctrl+C 退出；无终端时跳过，CI 请显式选择 check-only 或 skip。" | jobs_intro_style body
 
   parse_arguments "$@"
@@ -608,11 +608,14 @@ show_script_intro_and_wait() {
 
 # 写入普通日志并同步显示到终端。
 log_message() {
-  if (( CHECK_ONLY == 1 )); then
-    print -r -- "[$(/bin/date '+%Y-%m-%d %H:%M:%S')] $1"
-  else
-    print -r -- "[$(/bin/date '+%Y-%m-%d %H:%M:%S')] $1" | /usr/bin/tee -a "${LOG_FILE}"
+  local line="[$(/bin/date '+%Y-%m-%d %H:%M:%S')] $1"
+  (( CHECK_ONLY == 1 )) || print -r -- "$line" >> "$LOG_FILE" || return 1
+  if [[ -t 1 ]] && jobs_prompt_color_ready && [[ "$line" =~ '退出码=(-?[0-9]+)' ]]; then
+    local number="$match[1]" shade=$'\033[1;31m'
+    [[ "$number" != 0 ]] || shade=$'\033[1;32m'
+    line="${line/退出码=$number/退出码=$shade$number$'\033[0m'}"
   fi
+  print -r -- "$line"
 }
 
 # 写入警告并累计失败数，但不改变 pod install 结果。
@@ -640,10 +643,12 @@ validate_environment() {
   log_message "工程目录：${PROJECT_ROOT}"
   log_message "执行阶段：preflight=${RUN_PREFLIGHT}，post_integrate=${RUN_POST_INTEGRATE}，check_only=${CHECK_ONLY}。"
   if (( RUN_PREFLIGHT == 1 )); then
-    if (( OFFLINE_MODE == 1 )); then
+    if (( CHECK_ONLY == 1 )); then
+      log_message "前置任务策略：只检查报告脚本，不生成报告或维护工具。"
+    elif (( OFFLINE_MODE == 1 )); then
       log_message "前置任务策略：显式离线，仅复用本机已有工具，不安装或升级。"
     else
-      log_message "前置任务策略：保留报告子脚本的安装 / 升级选择；确认后才预检网络并执行维护。"
+      log_message "前置任务策略：确认生成报告后自动补齐 dot，升级仍可跳过。需要下载时先预检网络。"
     fi
   fi
 }
@@ -671,7 +676,7 @@ script_is_ready() {
   return 0
 }
 
-# 生成本地依赖报告，保留自述、工具安装及升级选择。
+# 报告子脚本确认后按需补齐 dot，升级仍单独选择。
 run_dependency_report() {
   local script_name="【MacOS】🔍查询Xcode工程依赖关系.command"
   local script_path="$(resolve_script_path "${script_name}")"
@@ -780,7 +785,7 @@ main() {
   show_script_intro_and_wait "$@" # 先显示用途，再解析模式并处理执行确认。
   initialize_runtime # 确认后再初始化日志和运行环境。
   validate_environment # 校验工程根目录和 Podfile。
-  run_preflight_tasks # 前台生成本地依赖报告并保留工具选择。
+  run_preflight_tasks # 确认后生成本地依赖报告并按需补齐 dot。
   run_post_integrate_tasks # 安装完成后依次确认 PIF 和地图操作。
   print_summary_and_return_status # 返回辅助任务状态，由 Podfile 保留安装结果。
 }

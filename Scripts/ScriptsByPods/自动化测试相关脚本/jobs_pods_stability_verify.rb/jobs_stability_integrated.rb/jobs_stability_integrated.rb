@@ -123,6 +123,10 @@ module JobsStabilityIntegrated
     'JobsOCBaseConfigDemoTests/JobsOCBaseConfigDemoTests.m' => {
       'class' => 'JobsOCBaseConfigDemoTests',
       'methods' => %w[
+        testMediaSourceSheetFadesBackdropInPlaceWhilePanelSlides
+        testHomeProgressRowsKeepTheirFixedIconAndPlayInTheTitle
+        testHomeDemoTitleAndLeadingIconUseIndependentViews
+        testMomentsAuthorAndBodyRerenderWithTheme
         testAppBundleCanBeLoaded
         testInfoPlistBundleIdentifierReadable
         testTimerResumesOnlyAfterAutomaticPause

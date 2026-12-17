@@ -727,6 +727,89 @@ show_source() {
     fi
 }
 
+# 仅解析公网出口地区，不输出或保存 IP。
+jobs_download_region() {
+  local trace code=0
+  JOBS_ROUTE_REGION="${JOBS_DOWNLOAD_REGION:-}"
+  if [ -z "$JOBS_ROUTE_REGION" ]; then
+    trace="$(curl -q -fsS --proto '=https' --connect-timeout 2 --max-time 3 --max-filesize 4096 \
+      https://www.cloudflare.com/cdn-cgi/trace 2>/dev/null)" || code=$?
+    [ "$code" -lt 128 ] || return "$code"
+    if [ "$code" -eq 0 ]; then
+      JOBS_ROUTE_REGION="$(printf '%s\n' "$trace" | LC_ALL=C awk '/^loc=/{n++; if ($0 ~ /^loc=[A-Z][A-Z]$/) c=substr($0,5)} END{if (n==1) print c}')"
+    fi
+  fi
+  case "$JOBS_ROUTE_REGION" in
+    CN|cn) JOBS_ROUTE_REGION=CN ;;
+    XX|T1|'') JOBS_ROUTE_REGION=unknown ;;
+    [A-Z][A-Z]|overseas|OVERSEAS) JOBS_ROUTE_REGION=overseas ;;
+    *) JOBS_ROUTE_REGION=unknown ;;
+  esac
+}
+# 只查询公网出口地区。包索引做小流量传输探测，失败不重放安装命令。
+jobs_package_source() {
+  local official="$1" mirror="$2" probe="$3" region
+  local origin rate best=0 code
+  JOBS_PACKAGE_SOURCE=''
+  command -v curl >/dev/null 2>&1 || return 0
+  jobs_download_region || return $?
+  region="$JOBS_ROUTE_REGION"
+  case "$region" in CN) set -- "$mirror" "$official" ;; *) set -- "$official" ;; esac
+  for origin in "$@"; do
+    code=0
+    rate="$( { curl -q -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 2 --max-time 4 \
+      --max-filesize 2097152 --speed-limit 32768 --speed-time 3 \
+      --write-out '\n%{http_code} %{size_download} %{speed_download} %{time_starttransfer}\n' \
+      "$origin/$probe" 2>/dev/null || printf '\nFAILED %s\n' "$?"; } | LC_ALL=C awk '
+        /^manifest-version[[:space:]]*=/ || /"name"[[:space:]]*:[[:space:]]*"serde"/ {valid=1}
+        END{if ($1=="FAILED") exit $2; if (valid && $1==200 && $2>0 && $3>0) print int(($2<16384 && $4<1) ? 65536 : $3)}')" || code=$?
+    [ "$code" -lt 128 ] || return "$code"
+    [ "$code" -eq 0 ] || continue
+    case "$rate" in ''|*[!0-9]*) continue ;; esac
+    if [ "$rate" -gt "$best" ]; then best="$rate"; JOBS_PACKAGE_SOURCE="$origin"; fi
+    if [ "$rate" -ge 32768 ]; then break; fi
+  done
+  if [ -n "$JOBS_PACKAGE_SOURCE" ] && [ -t 2 ] && jobs_prompt_color_ready; then
+    printf '下载出口 %s · \033[34;4m%s\033[0m\n' "$region" "$JOBS_PACKAGE_SOURCE" >&2
+  else
+    printf '下载出口 %s · %s\n' "$region" "${JOBS_PACKAGE_SOURCE:-未取得有效样本，沿用原配置}" >&2
+  fi
+}
+
+# Rustup / Cargo 的独立选源仅对本轮网络获取生效，绝不重放 target add 或 build。
+jobs_rust_can_route() {
+    (( ! CHECK_ONLY && ! OFFLINE )) || return 1
+    [[ -z "${CARGO_NET_OFFLINE+x}" ]] || return 1
+    local root config
+    for root in "${CARGO_HOME:-$HOME/.cargo}" "$PWD/.cargo" "$SOURCE_ROOT/.cargo"; do
+        for config in "$root/config" "$root/config.toml"; do
+            [[ ! -e "$config" && ! -L "$config" ]] || return 1
+        done
+    done
+    root="$PWD"
+    while [[ "$root" != / ]]; do
+        root="${root:h}"
+        [[ ! -e "$root/.cargo/config" && ! -e "$root/.cargo/config.toml" ]] || return 1
+    done
+}
+
+jobs_rustup_source() {
+    jobs_rust_can_route || return 0
+    [[ -z "${RUSTUP_DIST_SERVER+x}${RUSTUP_UPDATE_ROOT+x}${RUSTUP_DIST_ROOT+x}" ]] || return 0
+    jobs_package_source https://static.rust-lang.org https://rsproxy.cn dist/channel-rust-stable.toml || return $?
+    [[ "$JOBS_PACKAGE_SOURCE" != https://rsproxy.cn ]] || rustup_source=(env RUSTUP_DIST_SERVER="$JOBS_PACKAGE_SOURCE")
+}
+
+jobs_cargo_source() {
+    jobs_rust_can_route || return 0
+    [[ -z "${CARGO_REGISTRY_DEFAULT+x}${CARGO_REGISTRY_TOKEN+x}${CARGO_HTTP_PROXY+x}${CARGO_REGISTRIES_CRATES_IO_INDEX+x}${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+x}${CARGO_REGISTRIES_CRATES_IO_TOKEN+x}" ]] || return 0
+    jobs_package_source https://index.crates.io https://rsproxy.cn/index se/rd/serde || return $?
+    if [[ "$JOBS_PACKAGE_SOURCE" == https://rsproxy.cn/index ]]; then
+        cargo_flags+=(--config 'source.crates-io.replace-with="jobs-rsproxy"'
+                      --config 'source.jobs-rsproxy.registry="sparse+https://rsproxy.cn/index/"')
+    fi
+}
+
 verify_inputs() {
     [[ "$(uname -s)" == Darwin ]] || { fail 'Apple构建仅支持MacOS。'; return 1; }
     local tool
@@ -748,7 +831,8 @@ verify_inputs() {
     run_logged "$CARGO_BIN" --version || return 1
     [[ -f "$SOURCE_ROOT/Cargo.toml" && -f "$SOURCE_ROOT/Cargo.lock" && -f "$SOURCE_ROOT/src/lib.rs" && -f "$SOURCE_ROOT/include/JobsOCRCore.h" ]] || { fail 'Source/JobsOCR源码包不完整。'; return 1; }
     [[ -f "$SOURCE_ROOT/tests/core_contract.rs" && -f "$SOURCE_ROOT/tests/layout_contract.rs" && -f "$SOURCE_ROOT/tests/lm_contract.rs" ]] || { fail '源码包缺少可独立运行的测试。'; return 1; }
-    local target installed
+    local target installed routed=0
+    local -a rustup_source=()
     installed="$("$RUSTUP_BIN" target list --installed)" || return 1
     for target in "${BUILD_TARGETS[@]}"; do
         if ! print -r -- "$installed" | /usr/bin/grep -Fxq -- "$target"; then
@@ -756,8 +840,18 @@ verify_inputs() {
                 fail "缺少Rust目标：$target；运行 rustup target add $target 后重试。"
                 return 1
             fi
-            show_source "Rust目标 $target（rustup当前工具链）" 'https://static.rust-lang.org' || return 1
-            run_logged "$RUSTUP_BIN" target add "$target" || return 1
+            if (( ! routed )); then
+                jobs_rustup_source || return $?
+                routed=1
+            fi
+            if (( ${#rustup_source} )); then
+                show_source "Rust目标 $target（rustup当前工具链）" 'https://rsproxy.cn' || return 1
+            elif [[ -n "${RUSTUP_DIST_SERVER+x}${RUSTUP_DIST_ROOT+x}" ]]; then
+                log_message INFO "Rust目标 $target（沿用当前 rustup 源，隐藏自定义地址）"
+            else
+                show_source "Rust目标 $target（rustup当前工具链）" 'https://static.rust-lang.org' || return 1
+            fi
+            run_logged "${rustup_source[@]}" "$RUSTUP_BIN" target add "$target" || return 1
         fi
     done
     log_message SUCCESS "源码、工具链及目标检查通过：${(j:, :)BUILD_TARGETS}"
@@ -892,7 +986,11 @@ build_rust_targets() {
     local triple target_cache="${JOBS_OCR_CARGO_TARGET_DIR:-$CACHE_ROOT/cargo}"
     [[ "$target_cache" == /* ]] || target_cache="$SDK_ROOT/$target_cache"
     local -a cargo_flags=(--locked)
-    (( OFFLINE )) && cargo_flags+=(--offline)
+    if (( OFFLINE )); then
+        cargo_flags+=(--offline)
+    else
+        jobs_cargo_source || return $?
+    fi
     for triple in "${BUILD_TARGETS[@]}"; do
         log_message INFO "编译Jobs Rust源码：$triple"
         run_logged env CARGO_PROFILE_RELEASE_STRIP=false "$CARGO_BIN" build "${cargo_flags[@]}" --manifest-path "$SOURCE_ROOT/Cargo.toml" --target-dir "$target_cache" --release --lib --target "$triple" || return 1
@@ -987,7 +1085,16 @@ TRAPEXIT() {
         /bin/rm "$LOCK_DIR/owner"
         /bin/rmdir "$LOCK_DIR" 2>/dev/null
     fi
-    [[ -z "$LOG_FILE" ]] || printf '退出码：%s；日志：%s\n' "$result_code" "$LOG_FILE" >&2
+    jobs_visible_result="$result_code"
+    if [ -t 2 ] && [ -z "${NO_COLOR+x}" ] && [ "${TERM:-dumb}" != dumb ] &&
+       [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] &&
+       ! env | LC_ALL=C /usr/bin/grep -iqE '^(SOURCETREE|SOURCE_TREE)'; then
+      case "$jobs_visible_result" in
+        0) jobs_visible_result="$(printf '\033[1;32m0\033[0m')" ;;
+        *) jobs_visible_result="$(printf '\033[1;31m%s\033[0m' "$jobs_visible_result")" ;;
+      esac
+    fi
+    [[ -z "$LOG_FILE" ]] || printf '退出码：%s；日志：%s\n' "${jobs_visible_result}" "$LOG_FILE" >&2
     return "$result_code"
 }
 

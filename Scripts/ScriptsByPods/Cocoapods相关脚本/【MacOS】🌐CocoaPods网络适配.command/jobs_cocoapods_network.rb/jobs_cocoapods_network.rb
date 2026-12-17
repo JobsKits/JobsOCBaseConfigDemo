@@ -34,14 +34,28 @@ module JobsCocoaPodsNetwork
     end
 
     inherited = { kind: :inherited, environment: {} }
-    return remember_route(project_root, inherited) if usable?(runner, inherited, project_root, timeout)
+    started = monotonic_time
+    inherited_ok = usable?(runner, inherited, project_root, timeout)
+    duration = monotonic_time - started
+    return remember_route(project_root, inherited) if inherited_ok && duration < 3
 
-    routes = system_proxy_routes(timeout).reject { |route| route[:proxy] == explicit }
-    results = routes.map do |route|
-      Thread.new { [route, usable?(runner, route, project_root, timeout)] }
-    end.map(&:value)
-    selected = results.find { |_route, successful| successful }
-    return remember_route(project_root, selected.first) if selected
+    # 包括空值在内的显式网络设置不由自动探测替换。
+    pinned = ENV.key?('JOBS_POD_PROXY_URL') || PROXY_KEYS.any? { |key| ENV.key?(key) }
+    unless pinned
+      _, configured, timed_out = run_bounded({}, ['git', 'config', '--get-urlmatch', 'http.proxy', PROBE_URL], project_root, 1)
+      pinned = configured || timed_out
+    end
+    unless pinned
+      results = system_proxy_routes(timeout).map do |route|
+        Thread.new do
+          begin_time = monotonic_time
+          [route, monotonic_time - begin_time] if usable?(runner, route, project_root, timeout)
+        end
+      end.map(&:value).compact
+      selected = results.min_by(&:last)
+      return remember_route(project_root, selected.first) if selected && (!inherited_ok || selected.last < duration)
+    end
+    return remember_route(project_root, inherited) if inherited_ok
 
     log('当前链路和已配置代理均未通过 Git tag 探测；继续交给源码归档回退及 CocoaPods，不代表安装成功。')
     @results[project_root] = :unavailable

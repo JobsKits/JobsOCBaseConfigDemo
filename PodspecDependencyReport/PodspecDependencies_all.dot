@@ -33,7 +33,9 @@ digraph PodspecDependencies {
   "JobsAppDoor";
   "JobsAppIconRibbon";
   "JobsAppTools";
+  "JobsAsyncMediaGrid";
   "JobsAsyncUIKit";
+  "JobsAvatarInitials";
   "JobsBasePopupView";
   "JobsBaseUI";
   "JobsBioKit";
@@ -67,7 +69,9 @@ digraph PodspecDependencies {
   "JobsLuckyEnvelopeRain";
   "JobsMakes";
   "JobsMarqueeView";
+  "JobsMediaGrid";
   "JobsMenuView";
+  "JobsMobileDB";
   "JobsModel";
   "JobsModelDSL";
   "JobsMonitorNetwoking";
@@ -284,6 +288,8 @@ digraph PodspecDependencies {
   "JobsAppTools" -> "JobsOCDSL";
   "JobsAppTools" -> "JobsOCDefs";
   "JobsAppTools" -> "JobsOCProtocols";
+  "JobsAsyncMediaGrid" -> "JobsAsyncUIKit";
+  "JobsAsyncMediaGrid" -> "JobsMediaGrid";
   "JobsBasePopupView" -> "JobsAppTools";
   "JobsBasePopupView" -> "JobsBlock";
   "JobsBasePopupView" -> "JobsClass";
@@ -354,6 +360,7 @@ digraph PodspecDependencies {
   "JobsClockView" -> "JobsOCDefs";
   "JobsClockView" -> "JobsOCProtocols";
   "JobsClockView" -> "JobsOCTimer";
+  "JobsContactIndex" -> "JobsAvatarInitials";
   "JobsContactIndex" -> "Masonry";
   "JobsCountdownBtn" -> "JobsBlock";
   "JobsCountdownBtn" -> "JobsByOCPods";
@@ -520,6 +527,8 @@ digraph PodspecDependencies {
   "JobsMarqueeView" -> "JobsOCDefs";
   "JobsMarqueeView" -> "JobsOCTimerMgr";
   "JobsMarqueeView" -> "Masonry";
+  "JobsMediaGrid" -> "JobsOCDSL";
+  "JobsMediaGrid" -> "JobsOCMediaSourceSheet";
   "JobsMenuView" -> "JobsBlock";
   "JobsMenuView" -> "JobsByOCPods";
   "JobsMenuView" -> "JobsLinkageMenuView";

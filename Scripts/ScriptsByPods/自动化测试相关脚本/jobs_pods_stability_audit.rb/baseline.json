@@ -100,6 +100,9 @@
     "JobsRandomUtils",
     "JobsRichTextUtils",
     "JobsRustOCR",
+    "JobsAsyncMediaGrid",
+    "JobsMediaGrid",
+    "JobsMobileDB",
     "JobsScreenCapture",
     "JobsStringUtils",
     "JobsSuspend",
@@ -560,6 +563,11 @@
       "sha256": "0659eb2913eb35cc072435a79b48e68da01c0de1292b36841fec1aaa59997670",
       "normalized_sha256": "9ba2e89eb0beec06b770b319d027c0548861d851852e5efa5a2e2c51f80fc1d8",
       "reason": "JobsRustOCR 新增自有 Pod；helper 与已审阅 JobsOCDefs 仅模块名不同，完整归一化字节一致，无新增行为。"
+    },
+    "JobsByPods/JobsMobileDB@Pods/JobsPodspecKit.rb": {
+      "sha256": "72d2b26bfc2742f84103fe09d95c93130357474d765811f1c781f130f2c8a831",
+      "normalized_sha256": "9ba2e89eb0beec06b770b319d027c0548861d851852e5efa5a2e2c51f80fc1d8",
+      "reason": "复用 JobsRustOCR 的标准 helper，仅替换模块名，归一化内容一致。"
     },
     "JobsByPods/JobsScreenCapture@Pods/JobsPodspecKit.rb": {
       "sha256": "adeb92ae287e92057dc07d4ea318c6d02ef42ea416f357c73a83b8d400207a51",

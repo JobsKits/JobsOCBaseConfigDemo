@@ -1,0 +1,5 @@
+module JobsMobileDBCore {
+    header "jmdb_demo.h"
+    export *
+    link "c++"
+}

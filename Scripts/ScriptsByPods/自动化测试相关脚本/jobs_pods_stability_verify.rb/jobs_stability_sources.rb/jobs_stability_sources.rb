@@ -66,6 +66,8 @@ module JobsStabilitySources
     files += Dir.glob(File.join(root, 'Scripts/ScriptsByPods', '自动化测试相关脚本', 'jobs_pods_stability_{verify,audit}.rb', '**', '*.rb'))
     files += Dir.glob(File.join(root, 'Scripts/ScriptsByPods', 'Compatibility', '**', '*.{h,hpp}'))
     files += Dir.glob(File.join(root, 'Pods', 'Target Support Files', '**', '*.{xcconfig,pch,plist,sh,xcfilelist,modulemap,h,m}'))
+    # 仅跟踪数据库交付包，避免把其他 SDK 的静态库纳入每次校验。
+    files += Dir.glob(File.join(root, 'JobsByPods/JobsMobileDB@Pods/Frameworks/JobsMobileDBCore.xcframework', '**', '*.{a,modulemap,h,plist}'))
     generated = generated_icon_sets(root)
     files.uniq.sort.select do |path|
       File.file?(path) && generated.none? { |folder| path.start_with?(folder + '/') }

@@ -2,7 +2,41 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、OC新旧共同需求与资产矩阵](#matrix)
+  - [1.1、Widget 共享存储](#widget-shared-store)
+  - [1.2、下拉头像为轮播图](#avatar-history-demo-20261126)
+  - [1.3、语音消息与倍速播放](#voice-seek-demo-20261127)
+- [二、实现形态与已知差异](#shape)
+- [三、后续比对与验收](#verification)
+- [四、Core Data 专项接入资产](#coredata-assets)
+- [五、报告目录](#reports)
+- [当前时区卡片与制式标题合同（2026-11-16）](#jobs-toc-heading-10)
+- [首页返回、侧栏与开屏浮控增量](#home-return-sidebar-20261116)
+- [六、中英混排核心与源码状态](#mixed-script-source-20261117)
+- [应用间跳转与功能实验室图标](#app-jump-20261123)
+- [2026-11-24 原生 Demo 修复与数据库目录](#native-demo-fixes-20261124)
+- [Core Text、ARKit 与四项交互 Demo](#six-demo-interactions-20261124)
+- [2026-11-25 下拉列表、JX 与导航 Demo](#native-jx-navigation-20261125)
+- [2026-11-26 搜索历史与首页抽屉](#ios-search-drawer-20261126)
+- [2026-11-26 首页数据库分组与 WCDB](#database-home-20261126)
+- [2026-11-27 ObjectBox 数据库示例](#objectbox-demo-20261127)
+- [2026-11-26 Demo 首页菜单](#demo-menu-theme-20261126)
+- [语音消息与倍速播放](#voice-playback-demo-20261127)
+- [2026-11-27 开屏与 Demo 回归](#oc-demo-regression-20261127)
+- [崩溃日志分组和编辑](#crash-log-groups-20261129)
+- [冷启动与短视频本地缓存](#douyin-local-cache-startup)
+- [JobsAsyncUIKit Demo](#jobsasyncuikit-assets)
+  - [Swift Package 组件资源查找](#oc-spm-resource-lookup)
+- [七、离线消息恢复与确认去重](#jobs-mobile-db)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
@@ -11,6 +45,8 @@
 2026-12-12 已使用 iOS 27.2 模拟器运行生产色板。九个角色在两种外观下的 18 个 RGB 均与预期一致。载入缺少这些角色的旧主题包时，18 个回退色均可见。首页折叠卡、选中的 Tab 与设置实色分隔线统一从主题包取色。本轮验收覆盖独立主题组件，完整 App 页面尚待端到端验证。
 
 ## 🔥 <span id="前言">前言</span>
+
+**2026-12-15 · [Xcode 依赖管理](../Scripts/ScriptsByPods/README.md)**　`Pod Install` 和 `Pod Update` 默认回车执行基础模式，精确输入大写 `YES` 进入完整模式。选用官方 CDN 时，[Specs 适配器](<../Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods源自动选择.command/jobs_cocoapods_source.rb/jobs_cocoapods_source.rb>)在 HTTP/2 帧或流错误后，将同一 URL 的原生重试切到 HTTP/1.1。标记仅存于当前进程，不改变私有源和重试次数。工程定位、伪终端模式选择和请求回退已隔离验证，未执行完整依赖安装或更新。
 
 <span id="contact-index-demo-20261128">联系人字母索引</span>从「功能实验室」打开，列表从实际导航栏下方的安全区域开始。右侧 A–Z / # 以每项 14pt 居中排列，纵向空间不足时收缩。英文及中文姓名按首字母分组，数字和 Emoji 归入 `#`。行首圆形头像取姓名的第一个完整字符，保留汉字、数字和组合 Emoji。头像依归一化后的姓名计算底色，同名固定同色，白色字形可在浅色和深色主题中辨识。点头像或整行都会显示姓名提示，通过 `contactSelectionHandler` 接入后续业务。每次打开重新加载进程内样例。入口使用项目现有 iconfont 排序图标，组件由本地 `JobsContactIndex` Pod 提供。[Demo 宿主](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@业务模块与页面/Demo@联系人字母索引/JobsOCContactIndexDemoVC/JobsOCContactIndexDemoVC.m>)。
 
@@ -151,7 +187,7 @@ Rust OCR 独立 Demo 的输入、结果、SDK 装配、生命周期与验证状�
 本目录用于项目资产与审阅报告；根README保留为仓库入口，原有报告仅迁移并修正相对引用，不删减原文。其它源码旁README和OCDoc文档体系保留原位。
 
 
-## 当前时区卡片与制式标题合同（2026-11-16）
+## <span id="jobs-toc-heading-10" data-jobs-toc="v2">当前时区卡片与制式标题合同（2026-11-16）</span><!-- jobs-toc:heading-end -->
 
 用户明确要求原生世界页向Flutter学习：开关下方独立圆角当前时区卡片，以适配白天／黑夜的柔和强调底色、清晰主副文字和大号当前时间形成层级；卡内保留城市／IANA／UTC偏移、日期及星期，支持大字换行。全球列表仍在卡片之后。开关左侧标题反映已持久化的实际制式：ON为12小时制，OFF为24小时制，即时切换且十语完整。仅表现层增量，不改变偏好键、AM／PM、时区模型、生命周期、Demo注册或最近记录。
 
@@ -297,7 +333,7 @@ WebSocket 前一版通过 arm64 iOS Simulator Clang 类型检查与宿主 Info.p
 
 | 条目 | 当前入口、行为与状态 | 验证 | 源码 |
 | --- | --- | --- | --- |
-| 数据库分组 | 首页展开「数据库」直达五个示例。Core Data 在原生组，FMDB、Realm、WCDB 和 ObjectBox 依次在第三方组。搜索、置顶和最近使用继续消费独立 Demo 标识。 | iPhone 17 Pro／iOS 27.2 模拟器此前实测两个组、原四项顺序和 WCDB 点击直达。ObjectBox 验证见下节。 | [首页注册](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) · [组内列表](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/JobsOCRootFoldTableCell/JobsOCRootFoldTableCell.m>) |
+| 数据库分组 | 首页展开「数据库」直达六个示例。原生组为 [**Core Data**](https://developer.apple.com/documentation/coredata) 和 [**JobsMobileDB**](#jobs-mobile-db)，第三方组依次为 [**FMDB**](https://github.com/ccgus/fmdb)、[**Realm**](https://github.com/realm/realm-swift)、[**WCDB**](https://github.com/Tencent/wcdb)、[**ObjectBox**](https://objectbox.io/)。搜索、置顶和最近使用沿用各页面的类标识。 | 2026-12-15 按首页注册与分组代码核对。[**iOS**](https://developer.apple.com/ios/) 27.2 模拟器此前已核对原四项顺序和 [**WCDB**](https://github.com/Tencent/wcdb) 入口。另见[离线消息实测](#jobs-mobile-db)与[对象数据库实测](#objectbox-demo-20261127)。 | [首页注册](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) · [组内列表](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/JobsOCRootFoldTableCell/JobsOCRootFoldTableCell.m>) |
 | WCDB | 导航主标题 WCDB，简体中文副标题「腾讯微信二开：SQLite+SQLCipher」。点击数据库路径复制完整路径，并显示当前语言的复制成功提示。上排左侧「插入一行」与右侧「查询最近20条数据」等宽，下排「清空数据库」左右对齐上排外边缘。按钮和无边框打印台的背景、文字跟随 App 主题，操作状态和记录文案按当前语言显示。打开先显示等待操作。首次操作建表，插入成功立即展示该行数据库 ID、时间和文本。沙盒数据库 `Documents/demo_wcdb.sqlite` 独立持久化。 | Debug arm64 构建通过。iOS 27.2 模拟器实测中英文主副标题、按钮对齐、白天和黑夜、写入即回显、重启回读、清空和空结果。点按路径验证中英文复制提示，剪贴板逐字比对为数据库完整路径。12 个语言资源通过 `plutil`。真机待验。 | [页面](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据库/Demo@数据库/WCDB/ViewController/JobsWCDBDemoVC/JobsWCDBDemoVC.m>) · [WCDB 存储](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据库/Demo@数据库/WCDB/JobsWCDBDemoStore/JobsWCDBDemoStore.mm>) · [Podfile.deps](../Podfile.deps) |
 | FMDB／Realm | 沿用各自的演示方式、查询、记录和存储。列表底色与分隔线跟随主题。FMDB 从动态框架使用系统 SQLite，WCDB 使用随附 SQLCipher。 | 数据库依赖及主题绑定已静态核对。 | [FMDB](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据库/Demo@数据库/FMDB/ViewController/FMDB_VC/FMDB_VC.m>) · [Realm](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据库/Demo@数据库/Realm/ViewController/Realm_VC/Realm_VC.m>) |
 
@@ -437,6 +473,20 @@ Xcode 27.2、iPhone 17／iOS 27.2 已通过主 App 构建、独立 Pod 的 7 项
 **2026-12-12 Demo 源码归档。** 首页 13 个分组有对应的源码目录说明。已迁移 103 项自维护示例或配套源码，导航注册、条目顺序、默认值、持久化键和页面生命周期沿用原实现。[Section 源码目录](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/README.md>)。
 
 验证通过的检查包括 Xcode 工程文件解析、Section README 内的本地链接和文件路径。新的同步组目录和 331 个归档源码 target 成员已核对，新增说明文件排除在 App target 外。 此次验证范围为迁移后的源码与工程引用。
+
+## 七、<span id="jobs-mobile-db">离线消息恢复与确认去重</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+2026-12-15，[**JobsMobileDB**](<../JobsByPods/JobsMobileDB@Pods/README.md>) 0.1.0-dev 通过 [**CocoaPods**](https://cocoapods.org/) 本地模块接入，内置 [**SQLite**](https://www.sqlite.org/) 3.53.0。仅限明文样例，和应用其他数据库隔离。
+
+| 资产 | 入口与行为 | 源码或证据 |
+| --- | --- | --- |
+| 入口与显示 | 首页 → 数据库 → 原生数据库 → [**JobsMobileDB**](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据库/README.md#jobs-mobile-db>)。复用分组表格，点「测试账号」在 A、B 间切换。沿用宿主语言、主题语义色和动态字号 | [注册](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) · [页面](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据库/Demo@数据库/JobsMobileDB/JobsMobileDBDemoVC/JobsMobileDBDemoVC.m>) · [十语资源](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据库/Demo@数据库/JobsMobileDB/JobsMobileDBDemoVC/JobsMobileDBDemo.json>) |
+| 默认与持久化 | 每次进页面先读账号 A，新安装时为空。A、B 在应用私有目录 `Application Support/JobsMobileDBDemo` 各用独立文件。按编号倒序分页，每页 50 条。确认重置只清空当前账号的样例和待发队列 | [操作与确认](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据库/Demo@数据库/JobsMobileDB/JobsMobileDBDemoVC/JobsMobileDBDemoVC.m>) |
+| 线程与生命周期 | 在工作队列调用 `JMDBDemoExecute`，处理期间阻止重复触发。写入后关库重开核对，复制响应后调用 `jmdb_demo_release` 释放缓冲区。页面以弱引用接收主线程回调，销毁时注销通知 | [接口导入](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据库/Demo@数据库/JobsMobileDB/JobsMobileDBDemoVC/JobsMobileDBDemoVC.h>) · [调用与释放](<../JobsByPods/JobsMobileDB@Pods/Core/JMDBDemoBridge/JMDBDemoBridge.m>) |
+| 预期与实测 | 生成 1,000 条并离线发送一条。重启后总数 1,001，待发 1，已发送 0。重复确认两次后待发 0、已发送 1，总数不变。回滚后总数不变，翻至第 2 页，B 为空，切回 A 仍有 1,001 条，重置后清零 | [重启](./JobsMobileDB/cold.png) · [确认](./JobsMobileDB/ack.png) · [复现步骤](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据库/README.md#jobs-mobile-db>) |
+| 独立压测 | 在独立库生成 10,000 条，关库重开并核对。耗时包含数据库操作和核对，不含界面绘制。本轮为 57.25 ms，账号 A 仍显示 1,001 条。单轮数值仅供回归 | [压测](./JobsMobileDB/bench.png) · [页面实现](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据库/Demo@数据库/JobsMobileDB/JobsMobileDBDemoVC/JobsMobileDBDemoVC.m>) |
+
+[本地模块声明](../Podfile.deps)选择 [`Stability` 测试](<../JobsByPods/JobsMobileDB@Pods/Tests/JobsMobileDBStabilityTests/JobsMobileDBStabilityTests.m>)。主应用由[本地配置](<../JobsByPods/JobsMobileDB@Pods/JobsMobileDB.podspec>)链接 `JobsMobileDBCore.xcframework`。[首页测试](../JobsOCBaseConfigDemoUITests/JobsOCBaseConfigDemoUITests.m)从功能菜单搜索名称并打开页面。[**Xcode**](https://developer.apple.com/xcode/) 27.2（27B52），iPhone 17 Pro 模拟器，[**iOS**](https://developer.apple.com/ios/) 27.2（24B8117），arm64。调试构建后从首页完成[实测](./JobsMobileDB/实测记录.tsv)。本地模块的 Debug 和 Release 各通过两项测试，主工程 24 项单测通过。按 [**Git**](https://git-scm.com/) 路径独立检出后，模拟器专用安装通过 17 项依赖检查和 2,014 项源码成员检查。按工作流从源码构建识别库后，Debug 和 Release 应用均编译通过。原工作区有两处旧目录大小写与仓库记录不同，原地成员检查仍报错。详见[验证记录](./JobsMobileDB/验证记录.json)。远端工作流、真机、全部主题及语言组合待验。
 
 <a id="🔚" href="#前言">返回首页</a>
 

@@ -22,11 +22,12 @@
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、覆盖范围 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
+- 模拟官方慢速、镜像快速和第二轮避开原线路的重试，逐条检查首轮及重试请求。只有明确大陆出口时才允许访问大陆镜像。
 - 系统代理可用时优先使用，探测失败后回退当前链路。
-- 所有候选不可用时返回失败，不执行维护命令。
+- 系统代理预检失败时由当前链路执行一次实际请求。显式配置和当前链路不做额外 HEAD，实际传输错误原样返回。
 - 六种大小写显式代理变量，包括已设置为空字符串的配置，均不被自动选路覆盖。
 - 显式 Git 代理（包括按仓库路径匹配及空代理值）与 `no_proxy` / `NO_PROXY` 的保留；API 探测不套用 Git 专属代理；日志中的测试凭据脱敏。
-- 路由成功和失败结果均缓存，真实业务命令只执行一次，失败退出码原样传播；维护包装器及系统 / 用户安装器在预检失败时不进入真实下载。
+- 预检取消时保留退出码 130，不进入下载或安装。测试在 `sandbox-exec` 禁网沙盒中执行选路函数，拦截安装器、绝对路径 `curl` 与安装器的 Shell 调用。缺少沙盒或安装器调用方式变化时直接停止。
 - 代理仅注入子进程，父进程环境不变；非 HTTP 来源不进行不匹配的 HTTP 探测。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、运行方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

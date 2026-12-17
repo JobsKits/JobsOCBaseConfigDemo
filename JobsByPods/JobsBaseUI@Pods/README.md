@@ -1,15 +1,8 @@
 # `JobsBaseUI`
 
-Demo 主题入口通过 `JobsThemeCenter` 选择白天、黑夜或跟随系统；`JobsOCDefs` 根据主工程 JSON 数据包重放已登记的背景色、文字色和显式主题图片，并发布 `JobsThemeDidChangeNotification`，不遍历 Scene、Window 或控制器树。
+![Platform iOS](https://img.shields.io/badge/platform-iOS-2563eb) ![Type UI Library](https://img.shields.io/badge/type-UI%20Library-475569)
 
-<iframe
-  src="https://dragonir.github.io/3d/#/earth"
-  title="Jobs出品，必属精品"
-  width="100%"
-  height="400"
-  style="border:0; display:block;"
-  allowfullscreen>
-</iframe>
+![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 <!-- jobs-toc:start -->
 <!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
@@ -43,6 +36,8 @@ Demo 主题入口通过 `JobsThemeCenter` 选择白天、黑夜或跟随系统�
 
 </details>
 <!-- jobs-toc:end -->
+
+Demo 主题入口通过 `JobsThemeCenter` 选择白天、黑夜或跟随系统；`JobsOCDefs` 根据主工程 JSON 数据包重放已登记的背景色、文字色和显式主题图片，并发布 `JobsThemeDidChangeNotification`，不遍历 Scene、Window 或控制器树。
 
 > 中文架构入口：[架构脉络与关键设计](#jobs-architecture)。
 

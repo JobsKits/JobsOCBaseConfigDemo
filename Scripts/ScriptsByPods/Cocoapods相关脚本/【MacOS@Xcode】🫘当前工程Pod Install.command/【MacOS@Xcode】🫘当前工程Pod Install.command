@@ -482,48 +482,12 @@ jobs_prompt_output() {
   fi
   return "$jobs_prompt_status"
 }
-# 增量清理日志控制码；没有换行的子进程提示也立即显示。
+# 同一渲染器服务终端和日志，保留子进程真实退出码。
 jobs_prompt_tee() {
-  local display_style=plain
-  if [ -t 1 ] && jobs_prompt_color_ready; then
-    display_style=original
-  fi
-
-  /usr/bin/perl -e '
-    use strict;
-    use warnings;
-    use IO::Handle;
-
-    my ($path, $style) = @ARGV;
-    open my $log, ">>", $path or die "$path: $!\n";
-    $log->autoflush(1);
-    STDOUT->autoflush(1);
-
-    my $pending = "";
-    while (1) {
-      my $size = sysread STDIN, my $chunk, 8192;
-      next if !defined($size) && $!{EINTR};
-      defined $size or die "read: $!\n";
-      last if $size == 0;
-
-      if ($style eq "original") {
-        print STDOUT $chunk or die "stdout: $!\n";
-      }
-      $pending .= $chunk;
-      $pending =~ s/\e(?:\[[0-?]*[ -\/]*[@-~]|\][^\a\e]*(?:\a|\e\\)|(?![\[\]])[ -\/]*[0-~])//g;
-      my $suffix = "";
-      if ($pending =~ s/(\e(?:\[[0-?]*[ -\/]*|\][^\a\e]*\e?|[ -\/]*)?)\z//) {
-        $suffix = $1;
-      }
-      print {$log} $pending or die "$path: $!\n";
-      if ($style eq "plain") {
-        print STDOUT $pending or die "stdout: $!\n";
-      }
-      $pending = $suffix;
-    }
-
-    close $log or die "$path: $!\n";
-  ' -- "$1" "$display_style"
+  local renderer="${SCRIPT_PATH:h:h:h}/jobs_pod_output.rb/jobs_pod_output.rb"
+  local -a options=(--log "$1")
+  [[ -z "${2:-}" ]] || options+=(--result "$2")
+  /usr/bin/ruby "$renderer" "${options[@]}"
 }
 # JOBS_INPUT_CHOICE_STYLE_END
 
@@ -539,7 +503,11 @@ INSTALL_MODE="simple"
 
 # 明确报错并停止，避免在未知工程中继续安装。
 fail() {
-  printf '[ERROR] %s\n' "$1" >&2
+  if [[ -t 2 ]] && jobs_prompt_color_ready; then
+    printf '\033[1;31m[ERROR] %s\033[0m\n' "$1" >&2
+  else
+    printf '[ERROR] %s\n' "$1" >&2
+  fi
   exit "${2:-1}"
 }
 # 展示手动入口与只读检查参数。
@@ -632,8 +600,8 @@ show_script_intro_and_wait() {
   print_intro_line title '🫘 当前工程 · Pod Install'
   print_intro_line body "1、Xcode 工程：$XCODE_PATH"
   print_intro_line body "2、Podfile 目录：$PROJECT_ROOT"
-  print_intro_line body '3、直接回车：安装依赖，集成完成后由 Podfile 自动恢复 Xcode PIF。'
-  print_intro_line body '4、输入大写 YES：按原完整流程安装，保留目标 Podfile 的辅助任务与交互。'
+  print_intro_line body '3、基础安装：安装依赖，跳过可选任务。两种模式均在集成后自动恢复 Xcode PIF。'
+  print_intro_line body '4、完整安装：先检查 CocoaPods 版本，保留 Podfile 的辅助任务和交互。'
   print_intro_line body '5、复用现有 CocoaPods；完整输出保存在系统临时目录，不修改全局环境。'
   if (( CHECK_ONLY )); then
     print_intro_line body '6、只读检查通过；未运行 pod、未写入日志或工程文件。'
@@ -641,13 +609,12 @@ show_script_intro_and_wait() {
   fi
   if [[ ! -t 0 ]]; then
     (( TERMINAL_HANDOFF == 0 )) || fail '终端没有可交互输入，已停止。' 64
-    print_intro_line body '6、正在打开 Terminal。回车安装并自动恢复 PIF，输入 YES 执行完整流程，Ctrl+C 取消。'
+    print_intro_line body '6、正在打开 Terminal，请在终端中选择模式。'
     open_terminal_and_run_script
     exit $?
   fi
-  jobs_prompt_output print_intro_line body '6、回车使用基础模式，精确输入 YES 启用可选流程。其它输入、Ctrl+C 或 EOF 均取消安装。'
   local install_confirmation=""
-  if ! IFS= read -r "install_confirmation?$(jobs_prompt_render '👉 回车安装并自动恢复 PIF，输入全大写 YES 加跑可选流程（Ctrl+C 取消）：')" < /dev/tty; then
+  if ! IFS= read -r "install_confirmation?$(jobs_prompt_render '👉 直接回车执行基础安装，输入全大写 YES 执行完整流程，其他输入、Ctrl+C 或 EOF 取消：')" < /dev/tty; then
     printf '\n%s\n' '[WARN] 未取得执行确认，已停止。' >&2
     exit 130
   fi
@@ -737,14 +704,25 @@ run_pod_install() {
   log '[INFO] 开始执行：pod install'
   local prompt_tty=0
   if [[ -t 0 && -t 1 ]] && jobs_prompt_color_ready; then prompt_tty=1; fi
-  /usr/bin/env "${pod_environment[@]}" "JOBS_XCODE_POD_PROMPT_TTY=$prompt_tty" "$POD_EXECUTABLE" install 2>&1 | jobs_prompt_tee "$LOG_FILE"
-  local -a install_codes=("${pipestatus[@]}")
+  local -x CP_STDOUT_SYNC=TRUE
+  local result_file skipped=0
+  local -a install_codes
+  result_file="$(/usr/bin/mktemp "${TMPDIR:-/tmp}/jobs-pod-result.XXXXXX")" || fail '无法准备本次结果记录。'
+  {
+    /usr/bin/env "${pod_environment[@]}" "JOBS_XCODE_POD_PROMPT_TTY=$prompt_tty" "$POD_EXECUTABLE" install 2>&1 | jobs_prompt_tee "$LOG_FILE" "$result_file"
+    install_codes=("${pipestatus[@]}")
+    [[ -s "$result_file" ]] && skipped=1
+  } always {
+    /bin/rm -f -- "$result_file"
+  }
   local install_exit="${install_codes[1]}"
   if (( install_codes[2] != 0 )); then
     printf '[ERROR] 安装日志写入失败：%s\n' "$LOG_FILE" >&2
     (( install_exit == 0 )) && install_exit=1
   fi
-  if (( install_exit == 0 )); then
+  if (( install_exit == 0 && skipped )); then
+    log '[SKIP] pod install 已完成，部分步骤已跳过，退出码：0。'
+  elif (( install_exit == 0 )); then
     log '[OK] pod install 已完成，退出码：0。'
   else
     log "[ERROR] pod install 失败，退出码：$install_exit。"

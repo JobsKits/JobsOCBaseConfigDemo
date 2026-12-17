@@ -20,7 +20,7 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-本包随 iOS 工程保存在 `ScriptsByPods` 内，主脚本与说明集中在同一目录。各工程使用相同的通用实现与一个名为 `🫘当前工程 · Pod Install` 的 Xcode Behavior，识别当前打开的工程并运行 `pod install`。选择菜单后打开 [**Terminal**](https://support.apple.com/guide/terminal/welcome/mac)，显示精确目标：空回车运行基础 `pod install`，精确输入大写 `YES` 后回车执行完整流程。两种模式均在集成完成后自动恢复 Xcode PIF 会话。其它输入、`Ctrl+C` 或输入结束（EOF）均取消。复制本工程及 `ScriptsByPods` 即包含入口，不需要取得工程外脚本库。
+本包随 iOS 工程保存在 `ScriptsByPods` 内，主脚本与说明集中在同一目录。各工程使用相同的通用实现与一个名为 `🫘当前工程 · Pod Install` 的 Xcode Behavior，识别当前打开的工程并运行 `pod install`。选择菜单后打开 [**Terminal**](https://support.apple.com/guide/terminal/welcome/mac)，先列出工程、Podfile 目录和两种模式的区别，只在末尾提示一次按键。**直接回车执行基础安装，输入全大写 `YES` 后回车执行完整流程**。两种模式均在集成完成后自动恢复 Xcode PIF 会话。其它输入、`Ctrl+C` 或输入结束（EOF）均取消。复制本工程及 `ScriptsByPods` 即包含入口，不需要取得工程外脚本库。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、功能与作用范围 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -74,14 +74,15 @@ OC 两侧的真实脚本包统一位于 `Scripts/ScriptsByPods/Cocoapods相关�
 ## <span id="jobs-toc-heading-5" data-jobs-toc="v2">四、日志与失败处理 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 每次确认后在系统临时目录创建权限受限的独立 `jobs-xcode-pod-install.log.*`，实际文件名在终端显示。不同窗口和工程的日志不互相覆盖；未确认或 `--check` 不创建安装日志。
-- 脚本自身提示由内置日志函数同步显示，并以纯文本写入本次日志，无需额外日志程序。
+- 彩色终端用红色加粗显示确认提示。带 `✔`、`✓`、`✅` 的成功行（含时间戳）以及 `Got dependencies!`、`Pod installation complete!` 等完成提示整行绿色加粗。
+- 最终结论按失败、跳过、成功的顺序判定，分别显示红色 `[ERROR]`、黄色 `[SKIP]`、绿色 `[OK]`，保留命令退出码。下载时行尾显示旋转指示，克隆时另起一行循环显示一至三个点。日志保留纯文本。迁移时保留 [终端输出说明](../../jobs_pod_output.rb/README.md) 中的同名脚本包。
 - 工程上下文缺失、路径不合法、没有邻近 Podfile、明确非 iOS 或 CocoaPods 不可用时报告原因并停止。没有 Podfile 时不会自动初始化、创建 Podfile 或搜索其它工程。
 - 打开 Terminal 成功仅表示入口转交成功；安装最终结果以终端和本次日志为准。完整模式的健康检查、安装或日志写入失败不会报告成功，安装命令的非零退出码向调用方保留。
 - 取消不会开始安装；安装中取消会中止本次流程，已经发生的 CocoaPods 或 Podfile 钩子修改不自动回滚。
 
 已按本机实际登记路径完成 `--check` 只读定位；该验证不代表真实依赖安装或工程构建已通过。
 
-需要按 Podfile 允许范围更新全部依赖时，使用并列的 [Pod Update 入口](<../【MacOS@Xcode】🫘当前工程Pod Update.command/README.md>)；两包各自自包含，本机更新入口已接入 `Xcode → Behaviors → 🫘当前工程 · Pod Update`；换电脑首次需登记相应用户级行为。
+需要按 Podfile 允许范围更新全部依赖时，使用并列的 [Pod Update 入口](<../【MacOS@Xcode】🫘当前工程Pod Update.command/README.md>)；两个入口共用工程内的输出脚本，本机更新入口已接入 `Xcode → Behaviors → 🫘当前工程 · Pod Update`；换电脑首次需登记相应用户级行为。
 
 [返回 ScriptsByPods 说明](../../README.md) · [返回工程说明](../../../../README.md)
 

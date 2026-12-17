@@ -1,6 +1,253 @@
 #!/bin/zsh
 # shell: zsh
-# 脚本自述：生成 Podspec 依赖报告和交互图，终端确认后才覆盖报告；工具安装及升级另行选择。
+# 脚本自述：生成 Podspec 依赖报告和交互图，终端确认后才覆盖报告；非离线模式自动补齐 dot，升级另行选择。
+
+# >>> Jobs Homebrew regional downloads >>>
+# 仅在已决定下载时查出口。响应只取地区码，不记录 IP。
+jobs_brew_region() {
+  local region="" trace=""
+  trace="$(/usr/bin/curl -q -fsS --proto '=https' --connect-timeout 2 --max-time 3 --max-filesize 4096 \
+    https://www.cloudflare.com/cdn-cgi/trace 2>/dev/null)" || trace=""
+  region="$(printf '%s\n' "$trace" | LC_ALL=C /usr/bin/awk '/^loc=/{n++; if ($0 ~ /^loc=[A-Z][A-Z]$/) code=substr($0,5)} END{if (n==1) print code}')"
+  case "$region" in XX|T1|'') printf '%s\n' unknown ;; *) printf '%s\n' "$region" ;; esac
+}
+
+# 保留用户环境和 brew.env 中的源、认证、代理与空值，不转发凭据。
+jobs_brew_pinned() {
+  local prefix="$1" cfg base="${XDG_CONFIG_HOME:-${HOMEBREW_XDG_CONFIG_HOME:-}}"
+  local keys='HOMEBREW_(API_DOMAIN|BOTTLE_DOMAIN|ARTIFACT_DOMAIN(_NO_FALLBACK)?|BREW_GIT_REMOTE|CORE_GIT_REMOTE|NO_INSTALL_FROM_API|CURLRC|CURL_PATH|CURL_SPEED_(TIME|LIMIT)|DOCKER_REGISTRY_(BASIC_AUTH_)?TOKEN|GITHUB_PACKAGES_AUTH)'
+  [ -z "${HOMEBREW_API_DOMAIN+x}\
+${HOMEBREW_BOTTLE_DOMAIN+x}\
+${HOMEBREW_ARTIFACT_DOMAIN+x}\
+${HOMEBREW_ARTIFACT_DOMAIN_NO_FALLBACK+x}\
+${HOMEBREW_CURLRC+x}\
+${HOMEBREW_CURL_PATH+x}\
+${HOMEBREW_DOCKER_REGISTRY_TOKEN+x}\
+${HOMEBREW_DOCKER_REGISTRY_BASIC_AUTH_TOKEN+x}\
+${HOMEBREW_GITHUB_PACKAGES_AUTH+x}\
+${HOMEBREW_BREW_GIT_REMOTE+x}\
+${HOMEBREW_CORE_GIT_REMOTE+x}\
+${HOMEBREW_NO_INSTALL_FROM_API+x}\
+${HOMEBREW_CURL_SPEED_TIME+x}\
+${HOMEBREW_CURL_SPEED_LIMIT+x}" ] || return 0
+  if [ -n "$base" ]; then base="$base/homebrew"; else base="$HOME/.homebrew"; fi
+  for cfg in /etc/homebrew/brew.env "$prefix/etc/homebrew/brew.env" "$base/brew.env"; do
+    [ -e "$cfg" ] || continue
+    [ -r "$cfg" ] || return 0
+    /usr/bin/grep -Eiq "^[[:space:]]*(export[[:space:]]+)?($keys|(http|https|all|no)_proxy)[[:space:]]*(=|$)" "$cfg" && return 0
+  done
+  return 1
+}
+
+# 只采信完整的首段与文件类型。探测样本不写入 Homebrew 缓存。
+jobs_brew_sample() {
+  local url="$1" family="$2" sample="$3" stats magic
+  shift 3
+  case "$url" in
+    https://ghcr.io/v2/homebrew/core/*) set -- -H 'Authorization: Bearer QQ==' ;;
+    *) set -- ;;
+  esac
+  stats="$(/usr/bin/curl -q -fsSL --proto '=https' --proto-redir '=https' "--$family" "$@" \
+    --connect-timeout 2 --max-time 4 --range 0-65535 --max-filesize 65536 \
+    -D "$sample.headers" -o "$sample" -w '%{http_code} %{size_download} %{speed_download}' "$url" 2>/dev/null)" || return 1
+  case "$stats" in '206 65536 '*) ;; *) return 1 ;; esac
+  LC_ALL=C /usr/bin/grep -Eiq '^content-range:[[:space:]]*bytes 0-65535/[0-9]+[[:space:]]*$' "$sample.headers" || return 1
+  magic="$(/usr/bin/od -An -tx1 -N2 "$sample" | /usr/bin/tr -d '[:space:]')"
+  case "$url/$magic" in *.json/7b*|*.json/5b*|*.tar.gz/1f8b|*/blobs/sha256:*/1f8b) ;; *) return 1 ;; esac
+  stats="${stats##* }"
+  printf '%s\n' "${stats%%.*}"
+}
+
+# 从当前 brew 解析的实际包名和摘要构造等价探测。未识别时仅验证 API。
+jobs_brew_object() {
+  local binary="$1" action="$2" item="" filename="" tag="" blob="" cached
+  local cache="${HOMEBREW_CACHE:-$HOME/Library/Caches/Homebrew}"
+  shift 2
+  for cached in "$cache"/api/internal/packages.*.jws.json; do
+    [ -f "$cached" ] || continue
+    cached="${cached##*/}"
+    case "$cached" in *[!a-zA-Z0-9._-]*) continue ;; esac
+    mirror_path="api/internal/$cached"
+    direct="https://formulae.brew.sh/$mirror_path"
+    break
+  done
+  case "$action" in install|upgrade|reinstall|fetch) ;; *) return 0 ;; esac
+  for item in "$@"; do
+    case "$item" in --cask|--build-from-source|-s) return 0 ;; -*) item=""; continue ;; *) break ;; esac
+  done
+  if [ -z "$item" ] && [ "$action" = upgrade ]; then
+    item="$("$binary" outdated --formula --quiet 2>/dev/null | /usr/bin/sed -n '1p')" || return 0
+  fi
+  item="${item#homebrew/core/}"
+  case "$item" in ''|-*|*[!a-zA-Z0-9_.@-]*) return 0 ;; esac
+  filename="$("$binary" --cache --formula "$item" 2>/dev/null)" || return 0
+  filename="${filename##*/}"
+  case "$filename" in *[!a-zA-Z0-9_.@-]*) return 0 ;; *--"$item"--*.bottle*.tar.gz) ;; *) return 0 ;; esac
+  filename="${filename#*--}"
+  tag="${filename%.bottle*}"
+  tag="${tag##*.}"
+  [ -x /usr/bin/jq ] || return 0
+  blob="$("$binary" info --formula --json=v2 "$item" 2>/dev/null | /usr/bin/jq -er --arg tag "$tag" --arg name "$item" '
+    .formulae[0] | select(.tap=="homebrew/core" and .name==$name) | .bottle.stable.files[$tag] |
+    select(.sha256 | test("^[a-f0-9]{64}$")) | select(.url==("https://ghcr.io/v2/homebrew/core/"+($name | gsub("@";"/"))+"/blobs/sha256:"+ .sha256)) | .url' 2>/dev/null)" || return 0
+  direct="$blob"
+  mirror_path="${item//@/%40}-${filename#*--}"
+}
+
+# 同一组 IPv4/IPv6 并行试取。仅明确大陆出口时探测境内镜像，重试也遵守地区限制。
+jobs_brew_routes() (
+  [ -z "${ZSH_VERSION:-}" ] || setopt LOCAL_OPTIONS NO_NOMATCH
+  local IFS=" " url=""
+  local binary="$1" prefix region group groups root family work speed best=0 pid pids="" n=0
+  local mirror_path=api/formula.jws.json direct=https://formulae.brew.sh/api/formula.jws.json
+  local tuna=https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles ustc=https://mirrors.ustc.edu.cn/homebrew-bottles
+  export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ANALYTICS=1 HOMEBREW_API_AUTO_UPDATE_SECS=86400
+  prefix="$("$binary" --prefix 2>/dev/null)" || return 1
+  case "$prefix" in /*) ;; *) return 1 ;; esac
+  if jobs_brew_pinned "$prefix"; then printf '%s\n' pinned; return 0; fi
+  for url in "$@"; do
+    case "$url" in
+      "$binary"|homebrew/core/*|homebrew/cask/*) ;;
+      */*|--dry-run|--help) printf '%s\n' pinned; return 0 ;;
+    esac
+  done
+  region="${JOBS_DOWNLOAD_REGION:-$(jobs_brew_region)}"
+  groups=direct
+  case "$region" in
+    CN|cn)
+      groups="mirror direct"
+      [ -z "${JOBS_BREW_AVOID:-}" ] && [ "${JOBS_BREW_RETRY_ROUND:-1}" = 1 ] || groups=all ;;
+  esac
+  jobs_brew_object "$@" || return 1
+  work="$(/usr/bin/mktemp -d "${TMPDIR:-/tmp}/jobs-brew-probe.XXXXXXXX")" || return 1
+  trap '/bin/rm -f -- "$work"/probe*; /bin/rmdir "$work" 2>/dev/null || :' EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  printf 'Homebrew 出口 %s，探测 %s\n' "$region" "$mirror_path" >&2
+  : > "$work/probe0.ok" || return 1
+  for group in $(printf '%s\n' "$groups"); do
+    pids=""
+    for root in official "$tuna" "$ustc"; do
+      case "$group/$root" in direct/https:*|mirror/official) continue ;; esac
+      [ "$groups" = direct ] || [ "$root" != "${JOBS_BREW_AVOID:-}" ] || continue
+      url="$root/$mirror_path"
+      [ "$root" != official ] || url="$direct"
+      for family in ipv4 ipv6; do
+        n=$((n+1))
+        (
+          speed="$(jobs_brew_sample "$url" "$family" "$work/probe$n")" || exit 0
+          case "$speed" in ''|*[!0-9]*|0) exit 0 ;; esac
+          printf '%s %s %s\n' "$speed" "$root" "$family" > "$work/probe$n.ok"
+        ) &
+        pids="$pids $!"
+      done
+    done
+    for pid in $(printf '%s\n' "$pids"); do wait "$pid" || :; done
+    best="$(/usr/bin/awk '($1>m){m=$1} END{printf "%.0f",m+0}' "$work"/probe*.ok 2>/dev/null)" || best=0
+    [ "$best" -lt 131072 ] || break
+    [ "$group" != mirror ] || printf 'Homebrew 首选线路不可用或低于 128 KiB/s，检测备用源。\n' >&2
+  done
+  [ "$best" -gt 0 ] || return 1
+  LC_ALL=C /usr/bin/sort -nr "$work"/probe*.ok
+)
+# 下载配置仅在这次调用有效。原执行器留在当前 Shell，保留停止标记和安装归属。
+jobs_brew_via_route() {
+  local jobs_routes="" jobs_family="" jobs_source="" jobs_bps="" jobs_rc="" jobs_result=0
+  local jobs_round="${JOBS_BREW_RETRY_ROUND:-1}" jobs_limit=32768 jobs_seconds=25
+  local -a jobs_invocation
+  jobs_invocation=("$@")
+  while [ "$#" -gt 0 ]; do
+    case "${1##*/}" in brew) break ;; esac
+    shift
+  done
+  case "${2:-}" in
+    update|upgrade|install|fetch|reinstall)
+      jobs_routes="$(jobs_brew_routes "$@")" || {
+        jobs_result=$?
+        case "$jobs_result" in 129|130|143) return "$jobs_result" ;; esac
+        printf '%s\n' 'Homebrew 未取得有效样本，沿用原下载配置。' >&2
+      }
+      ;;
+  esac
+  if [ -z "$jobs_routes" ] || [ "$jobs_routes" = pinned ]; then
+    "${jobs_invocation[@]}"
+    return $?
+  fi
+  case "$jobs_round" in ''|*[!0-9]*) jobs_round=1 ;; esac
+  if [ "$jobs_round" -ge 3 ] && [ "$((jobs_round%3))" -eq 0 ]; then
+    printf '%s\n' 'Homebrew 本轮使用原下载路径和默认速度限制。' >&2
+    "${jobs_invocation[@]}"
+    return $?
+  fi
+  if [ "$jobs_round" -gt 1 ]; then
+    jobs_limit=8192
+    jobs_seconds=45
+    case "$jobs_routes" in *$'\n'*) jobs_routes="${jobs_routes#*$'\n'}" ;; esac
+  fi
+  IFS=' ' read -r jobs_bps jobs_source jobs_family <<< "${jobs_routes%%$'\n'*}"
+  case "$jobs_source" in
+    https://mirrors.*)
+      local -x HOMEBREW_API_DOMAIN="$jobs_source/api"
+      case " $* " in *' --cask '*|*' update '*) ;; *) local -x HOMEBREW_BOTTLE_DOMAIN="$jobs_source" ;; esac
+      ;;
+  esac
+  printf 'Homebrew %s → %s (%s, %s KiB/s)\n' "$2" "$jobs_source" "$jobs_family" "$((jobs_bps/1024))" >&2
+  jobs_rc="$(/usr/bin/mktemp "${TMPDIR:-/tmp}/jobs-brew-curl.XXXXXXXX")" || return 1
+  if ! printf '%s\n' "--$jobs_family" '--connect-timeout 10' "--speed-time $jobs_seconds" "--speed-limit $jobs_limit" > "$jobs_rc"; then
+    /bin/rm -f -- "$jobs_rc"
+    return 1
+  fi
+  local -x HOMEBREW_CURLRC="$jobs_rc"
+  "${jobs_invocation[@]}" || jobs_result=$?
+  /bin/rm -f -- "$jobs_rc"
+  return "$jobs_result"
+}
+# 镜像安装器只在与独立官方内容逐字节一致后交给原安装路径。
+jobs_brew_installer() (
+  local download_status=0 dir official=https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh region
+  dir="$(/usr/bin/mktemp -d "${TMPDIR:-/tmp}/jobs-installer.XXXXXXXX")" || return 1
+  trap '/bin/rm -f -- "$dir/main" "$dir/mirror"; /bin/rmdir "$dir" 2>/dev/null || :' EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  region="${JOBS_DOWNLOAD_REGION:-$(jobs_brew_region)}"
+  set -- -q -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 5 --max-time 15 --speed-limit 8192 --speed-time 6
+  [ "$region" != cn ] || region=CN
+  if [ "$region" != CN ]; then
+    /usr/bin/curl "$@" "$official" -o "$dir/main" || {
+      download_status=$?
+      case "$download_status" in 129|130|143) return "$download_status" ;; esac
+      /bin/rm -f -- "$dir/main"
+    }
+    if [ "$download_status" -eq 0 ] && [ ! -s "$dir/main" ]; then
+      printf '%s\n' 'Homebrew 官方安装器响应为空，内容校验失败，未执行安装。' >&2
+      return 65
+    fi
+  fi
+  if [ ! -s "$dir/main" ]; then
+    if [ "$region" = CN ]; then
+      /usr/bin/curl "$@" https://mirrors.ustc.edu.cn/misc/brew-install.sh -o "$dir/mirror" || {
+        download_status=$?
+        case "$download_status" in 129|130|143) return "$download_status" ;; esac
+        /bin/rm -f -- "$dir/mirror"
+      }
+    fi
+    /usr/bin/curl "$@" -H 'Accept: application/vnd.github.raw+json' 'https://api.github.com/repos/Homebrew/install/contents/install.sh?ref=HEAD' -o "$dir/main" || {
+      download_status=$?
+      case "$download_status" in 129|130|143) return "$download_status" ;; esac
+      /usr/bin/curl "$@" "$official" -o "$dir/main" || return $?
+    }
+    if [ -s "$dir/mirror" ] && /usr/bin/cmp -s "$dir/main" "$dir/mirror"; then
+      /bin/mv "$dir/mirror" "$dir/main" || return 1
+      printf '%s\n' 'Homebrew 中科大安装器已通过官方内容核对。' >&2
+    fi
+  fi
+  if [ "$(/usr/bin/head -1 "$dir/main")" != '#!/bin/bash' ] || ! /bin/bash -n "$dir/main"; then
+    printf '%s\n' 'Homebrew 官方安装器内容校验失败，未执行安装。' >&2
+    return 65
+  fi
+  /bin/cat "$dir/main"
+)
+# <<< Jobs Homebrew regional downloads <<<
 
 # >>> Jobs terminal style protection v1 >>>
 # 临时保护当前终端配色，业务进程自行管理原有退出清理。
@@ -566,8 +813,13 @@ print_readme() {
   color_echo "2. 若自动检测不到，再让你拖入一个包含 Podfile 的目录。支持普通文件夹、Unix symlink、Finder 替身。" | jobs_intro_style body
   color_echo "3. 递归查找所有 *.podspec，并生成 Markdown 依赖报告，包含总览、0 上游依赖 Pod、外部依赖引用关系、双向明细和 Mermaid 图。" | jobs_intro_style body
   color_echo "4. 生成可搜索、可缩放、可拖拽的动态 HTML 依赖图，并内置 2D / 3D 视图切换。" | jobs_intro_style body
-  color_echo "5. 先检查 Homebrew / Graphviz；安装或升级直接回车跳过、非空输入执行；Homebrew 安装位置另行选择。" | jobs_intro_style body
-  color_echo "6. 确认维护后短时预检网络；保留显式代理，否则复用可用系统代理。仅影响本次维护子进程，退出即结束，不写系统 / Git / Shell 配置；选路可能改变流量出口。" | jobs_intro_style body
+  if is_truthy "${JOBS_POD_INSTALL_OFFLINE:-}" || [[ "$wait_mode" == skip ]]; then
+    color_echo "5. 仅复用本机可用的 dot，不安装、修复或升级工具。" | jobs_intro_style body
+  else
+    color_echo "5. 确认生成报告后，若 dot 缺失或无法生成 PNG，将通过 Homebrew 自动恢复链接、安装或修复 Graphviz 及所需依赖。" | jobs_intro_style body
+    color_echo "   Homebrew 安装和可选升级仍单独询问，回车跳过，输入任意字符后回车执行。" | jobs_intro_style body
+  fi
+  color_echo "6. 需要下载时先短时预检网络；保留显式代理，否则复用可用系统代理。仅影响本次维护子进程，退出即结束，不写系统 / Git / Shell 配置；选路可能改变流量出口。" | jobs_intro_style body
   warm_echo "" | jobs_intro_style body
   warm_echo "输出目录会创建在工程目录下：PodspecDependencyReport，新报告会覆盖旧数据。" | jobs_intro_style body
   info_echo "日志文件：$LOG_FILE" | jobs_intro_style body
@@ -809,7 +1061,7 @@ report_ask_to_run() {
     note_echo "当前没有可交互授权，已停止本次报告任务。"
     exit 0
   fi
-  jobs_prompt_output print -n -r -- "$1（直接回车跳过；任意非空输入后回车执行）："
+  jobs_prompt_output print -r -- "$1（直接回车跳过；任意非空输入后回车执行）："
   if ! read_config_line --stay; then
     note_echo "输入结束，已取消本次报告任务。"
     exit 0
@@ -1041,6 +1293,7 @@ jobs_brew_probe_route() {
     fi
     code="$("${command[@]}" "$target" 2>/dev/null)" || result=$?
   fi
+  case "$result" in 129|130|143) return "$result" ;; esac
   (( result == 0 )) && [[ "$code" =~ '^[1-5][0-9][0-9]$' && "$code" != 407 ]]
 }
 # 所有本次实际 HTTP 来源都通过才接受候选；每个候选最多探测一次。
@@ -1048,11 +1301,11 @@ jobs_brew_probe_all_sources() {
   local proxy="$1" target="" source_index=0
   for target in "${JOBS_BREW_NETWORK_PROBE_URLS[@]}"; do
     source_index=$((source_index + 1))
-    jobs_brew_probe_route "$proxy" "$target" "${JOBS_BREW_NETWORK_PROBE_GIT_URLS[$source_index]:-}" || return 1
+    jobs_brew_probe_route "$proxy" "$target" "${JOBS_BREW_NETWORK_PROBE_GIT_URLS[$source_index]:-}" || return $?
   done
   return 0
 }
-# 确认后的有界预检缓存结果；全失败时明确阻止本次维护，不重放真实业务。
+# HEAD 仅用于挑选系统代理，不能用某个官方主机的结果阻断已授权的镜像测速。
 jobs_brew_prepare_network() {
   local snapshot="" rows="" kind="" host="" port="" scheme="" proxy=""
   local -a candidates=()
@@ -1070,16 +1323,12 @@ jobs_brew_prepare_network() {
   fi
   local probe_source=""
   for probe_source in "${JOBS_BREW_NETWORK_PROBE_URLS[@]}"; do
-    jobs_brew_note "网络预检来源：${probe_source}（无凭据 HEAD，仅验证连接与 TLS）。"
+    jobs_brew_note "系统代理候选的预检来源：${probe_source}（无凭据 HEAD，仅验证连接与 TLS）。"
   done
   if jobs_brew_proxy_environment_is_explicit || jobs_brew_git_proxy_is_explicit; then
-    jobs_brew_note "保留显式代理或 Git 代理配置（包含显式空值）；只预检当前链路，不自动换路。"
-    if jobs_brew_probe_all_sources ""; then
-      JOBS_BREW_NETWORK_STATUS=0
-      return 0
-    fi
-    jobs_brew_note "网络预检失败；本次未执行 Homebrew 维护。检查既有代理或网络后重新运行。"
-    return 1
+    jobs_brew_note "保留显式代理或 Git 代理配置（包含显式空值），通过既有链路检查实际下载源。"
+    JOBS_BREW_NETWORK_STATUS=0
+    return 0
   fi
   snapshot="$(jobs_brew_system_proxy_snapshot 2>/dev/null)"
   if [[ -n "$snapshot" ]] && jobs_brew_collect_system_bypass "$snapshot"; then
@@ -1099,20 +1348,19 @@ jobs_brew_prepare_network() {
         JOBS_BREW_NETWORK_STATUS=0
         jobs_brew_note "已验证系统 ${kind} 代理；仅本次 Homebrew 及其子进程临时使用，退出即撤回，父环境及系统配置不变。"
         return 0
+      else
+        JOBS_BREW_NETWORK_STATUS=$?
+        case "$JOBS_BREW_NETWORK_STATUS" in 129|130|143) return "$JOBS_BREW_NETWORK_STATUS" ;; esac
       fi
     done <<< "$rows"
   fi
-  jobs_brew_note "系统代理未选中；短时预检当前链路，保留既有旁路与 TLS 校验。"
-  if jobs_brew_probe_all_sources ""; then
-    JOBS_BREW_NETWORK_STATUS=0
-    return 0
-  fi
-  jobs_brew_note "系统代理与当前链路均未通过网络预检；本次未执行 Homebrew 维护。恢复网络后重新运行。"
-  return 1
+  jobs_brew_note "系统代理未选中，沿用当前网络检查实际下载源，保留旁路与 TLS 校验。"
+  JOBS_BREW_NETWORK_STATUS=0
+  return 0
 }
 # 仅在目标子进程注入选定路由；保留原退出码，业务失败不自动重放。
 jobs_brew_run_network() {
-  jobs_brew_prepare_network || return 1
+  jobs_brew_prepare_network || return $?
   (
     if [[ -n "$JOBS_BREW_NETWORK_PROXY" ]]; then
       local count="${GIT_CONFIG_COUNT:-0}" variable=""
@@ -1128,7 +1376,10 @@ jobs_brew_run_network() {
       export "GIT_CONFIG_KEY_${count}=http.proxy" "GIT_CONFIG_VALUE_${count}=$JOBS_BREW_NETWORK_PROXY"
       export GIT_CONFIG_COUNT="$((count + 1))"
     fi
-    "$@"
+    case "${1:t}/${2:-}" in
+      brew/update|brew/install|brew/reinstall|brew/upgrade|brew/fetch) jobs_brew_via_route "$@" ;;
+      *) "$@" ;;
+    esac
   )
 }
 # <<< Jobs Homebrew network <<<
@@ -1182,7 +1433,7 @@ jobs_brew_choose_installation() {
   print -u2 -r -- "   这表示你准备向系统目录安装；官方安装器可能随后要求管理员密码，并自行验证权限。"
   jobs_prompt_output print -r -- "2、其它输入或直接回车：选择用户目录 ${JOBS_HOMEBREW_INSTALL_PREFIX:-$HOME/.local/homebrew}，不使用 sudo；有管理员权限也可选此路径。" >&2
   print -u2 -r -- "本步骤只选择路径，不收集或验证密码；选定路径失败就停止，不自动切换。按 Ctrl+C 取消整个任务。"
-  jobs_prompt_output print -u2 -n -r -- "➤ 安装路径选择（← 返回上一页配置）："
+  jobs_prompt_output print -u2 -r -- "➤ 安装路径选择（← 返回上一页配置）："
   local input_result=0
   read_config_line || input_result=$?
   (( input_result != 10 )) || return 10
@@ -1213,8 +1464,14 @@ jobs_brew_install_system() {
     jobs_brew_note "缺少 curl，无法获取官方安装器。"
     return 1
   fi
+  jobs_brew_prepare_network || return $?
   installer="$(mktemp "${TMPDIR:-/tmp}/jobs-homebrew-install.XXXXXX")" || return 1
-  if report_brew_run_network curl -fsSL --connect-timeout 10 --max-time 120 https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh -o "$installer"; then
+  if jobs_brew_run_network jobs_brew_installer > "$installer" || {
+    installer_result=$?
+    case "$installer_result" in 65|129|130|143) /bin/rm -f -- "$installer"; return "$installer_result" ;; esac
+    installer_result=0
+    report_brew_run_network curl -q -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 30 --speed-limit 8192 --speed-time 6 https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh -o "$installer"
+  }; then
     report_brew_run_network /bin/bash "$installer" || installer_result=$?
   else
     installer_result=1
@@ -1301,6 +1558,128 @@ jobs_brew_activate() {
   rehash
   HOMEBREW_NO_AUTO_UPDATE=1 "$JOBS_HOMEBREW_BIN" config >/dev/null || return 1
 }
+# >>> Jobs Homebrew keg link repair >>>
+# 等待可见的 Homebrew 锁持有者退出，实际写入仍由 Homebrew 自身加锁。
+jobs_brew_wait_for_keg_repair() {
+  local lock_dir="$1/var/homebrew/locks" log_status="$2" owners="" attempt=0 lsof_status=0
+  local -a lock_files=()
+  [[ -d "$lock_dir" ]] || return 0
+  for attempt in {1..10}; do
+    # 下载缓存锁不护卫已安装公式，公式、cask 和更新锁才参与等待。
+    lock_files=( "$lock_dir/"*.formula.lock(.N) "$lock_dir/"*.cask.lock(.N) "$lock_dir"/update(.N) )
+    (( ${#lock_files} > 0 )) || return 0
+    lsof_status=0
+    owners="$(/usr/sbin/lsof -t -- "${lock_files[@]}" 2>&1)" || lsof_status=$?
+    # 只有部分文件被打开时，lsof 仍可能返回 1 并列出 PID。
+    if (( lsof_status > 1 )) || [[ -n "$owners" && "${owners//$'\n'/}" != <-> ]]; then
+      "$log_status" '⚠ 无法核实 Homebrew 锁持有者，停止定向修复。'
+      return 1
+    fi
+    [[ -n "$owners" ]] || return 0
+    (( attempt != 1 )) || "$log_status" 'ℹ 正等待正在运行的 Homebrew 操作释放锁。'
+    /bin/sleep 1
+  done
+  "$log_status" '⚠ Homebrew 仍有操作持锁，本次未执行定向修复。'
+  return 1
+}
+# 只识别指向本公式下一个缺失版本目录的 Homebrew 正式记录。
+jobs_brew_missing_keg_target() {
+  local link="$1" rack="$2" target=""
+  [[ -L "$link" && ! -d "$link" ]] || return 0
+  target="$(/usr/bin/readlink "$link")" || return 1
+  [[ "$target" == /* ]] || target="${link:h}/$target"
+  target="${target:a}"
+  [[ ! -L "$rack" && "${target:h}" == "$rack" && ! -e "$target" && ! -L "$target" ]] || return 1
+  print -r -- "$target"
+}
+# 在已确认的维护范围内，使用 Homebrew 重装和核验精确的缺失版本。
+jobs_brew_preflight_keg_links() {
+  local brew_bin="$1" log_status="$2" run_brew="$3" scope="$4"
+  local prefix="" cellar="" dependencies="" link="" formula="" rack=""
+  local opt_record="" linked_record="" opt_target="" linked_target="" opt_check="" linked_check=""
+  local metadata="" name="" stable="" revision="" package_version="" keg="" existing=""
+  local -aU candidates=()
+  local -a expected_formulae=() installed_versions=()
+  prefix="$("$brew_bin" --prefix)" && cellar="$("$brew_bin" --cellar)" &&
+    [[ "$prefix" == /* && -d "$prefix" && "$cellar" == /* && -d "$cellar" ]] || {
+      "$log_status" '⚠ 无法确认 Homebrew 的 prefix 与 Cellar，停止维护。'
+      return 1
+    }
+  prefix="${prefix:a}"
+  cellar="${cellar:a}"
+  for link in "$prefix/opt/"*(@N) "$prefix/var/homebrew/linked/"*(@N); do
+    [[ -d "$link" ]] || candidates+=( "${link:t}" )
+  done
+  (( ${#candidates} > 0 )) || return 0
+  if [[ "$scope" != --all ]]; then
+    dependencies="$(HOMEBREW_NO_AUTO_UPDATE=1 "$brew_bin" deps --formula "$scope")" || {
+      "$log_status" "⚠ 无法核对 $scope 的 Homebrew 公式依赖，停止定向维护。"
+      return 1
+    }
+    expected_formulae=( "$scope" "${(@f)dependencies}" )
+  fi
+  for formula in "${candidates[@]}"; do
+    [[ "$scope" == --all || "${expected_formulae[(Ie)$formula]}" != 0 ]] || continue
+    [[ "$formula" =~ '^[a-z0-9][a-z0-9+_.@-]*$' ]] || {
+      "$log_status" "⚠ Homebrew 记录名称异常，停止定向修复：${(qq)formula}"
+      return 1
+    }
+    jobs_brew_wait_for_keg_repair "$prefix" "$log_status" || return 1
+    rack="$cellar/$formula"
+    opt_record="$prefix/opt/$formula"
+    linked_record="$prefix/var/homebrew/linked/$formula"
+    if ! opt_target="$(jobs_brew_missing_keg_target "$opt_record" "$rack")" ||
+       ! linked_target="$(jobs_brew_missing_keg_target "$linked_record" "$rack")" ||
+       [[ -n "$linked_target" && "$opt_target" != "$linked_target" ]]; then
+      "$log_status" "⚠ $formula 的 Homebrew 记录不一致，保留现场并停止维护。"
+      return 1
+    fi
+    [[ -n "$opt_target" ]] || continue
+    if [[ -e "$linked_record" ]]; then
+      "$log_status" "⚠ $formula 的公开链接仍指向现有安装，保留该版本并停止定向修复。"
+      return 1
+    fi
+    "$log_status" "⚠ Homebrew 活动版本目录缺失：$opt_record → $opt_target"
+    if ! metadata="$(HOMEBREW_NO_AUTO_UPDATE=1 "$brew_bin" info --json=v2 --formula "$formula")" ||
+       ! name="$(/usr/bin/plutil -extract formulae.0.name raw -expect string -o - - <<< "$metadata" 2>/dev/null)" ||
+       ! stable="$(/usr/bin/plutil -extract formulae.0.versions.stable raw -expect string -o - - <<< "$metadata" 2>/dev/null)" ||
+       ! revision="$(/usr/bin/plutil -extract formulae.0.revision raw -expect integer -o - - <<< "$metadata" 2>/dev/null)" ||
+       [[ "$name" != "$formula" || -z "$stable" || "$revision" != <-> ]]; then
+      "$log_status" "⚠ 无法核对 $formula 的官方稳定版本，保留安装记录。"
+      return 1
+    fi
+    package_version="$stable"
+    [[ "$revision" == 0 ]] || package_version="${stable}_$revision"
+    if [[ "$opt_target" != "$rack/$package_version" ]]; then
+      "$log_status" "⚠ $formula 缺失的是 ${opt_target:t}，Homebrew 当前提供 $package_version，保留安装记录。"
+      return 1
+    fi
+    if ! opt_check="$(jobs_brew_missing_keg_target "$opt_record" "$rack")" ||
+       ! linked_check="$(jobs_brew_missing_keg_target "$linked_record" "$rack")" ||
+       [[ "$opt_check" != "$opt_target" || "$linked_check" != "$linked_target" || -e "$linked_record" ]]; then
+      "$log_status" "⚠ $formula 的安装记录在检查期间已变化，请重新运行维护。"
+      return 1
+    fi
+    installed_versions=()
+    for keg in "$rack/"*(/N); do
+      [[ ! -L "$keg" && -f "$keg/INSTALL_RECEIPT.json" ]] || continue
+      installed_versions+=( "${keg:t}" )
+    done
+    existing="${(j:, :)installed_versions}"
+    "$log_status" "ℹ 来源：当前 Homebrew 的 $formula 公式，定向重装 $package_version 至 $opt_target。现有安装：${existing:-无有效安装记录}。"
+    HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1 \
+      "$run_brew" "$brew_bin" reinstall --formula "$formula" || return $?
+    if [[ ! -f "$opt_target/INSTALL_RECEIPT.json" || ! -L "$opt_record" || ! -d "$opt_record" ||
+          "${opt_record:A}" != "${opt_target:A}" ||
+          ( -n "$linked_target" && ( ! -L "$linked_record" || ! -d "$linked_record" ||
+                                     "${linked_record:A}" != "${opt_target:A}" ) ) ]]; then
+      "$log_status" "⚠ $formula 重装后活动版本或链接未通过核验，停止维护。"
+      return 1
+    fi
+    "$log_status" "✔ Homebrew 活动版本已恢复：$formula $package_version"
+  done
+}
+# <<< Jobs Homebrew keg link repair <<<
 # Homebrew 先验证现有安装，缺失时由用户选择安装及系统 / 用户路径。
 install_homebrew() {
   local installed_now=0
@@ -1350,54 +1729,133 @@ install_homebrew() {
   fi
   report_run_logged "$JOBS_HOMEBREW_BIN" --version
 }
-# 检查可选 Graphviz，所有安装及更新保留逐项选择，不吞掉命令失败。
+# 用最小图实际加载 Graphviz 渲染插件，并检验输出类型。
+report_graphviz_png_ok() {
+  local dot_bin="$1" png_file="" result=1
+  [[ -f "$dot_bin" && -x "$dot_bin" ]] || return 1
+  report_run_logged "$dot_bin" -V || return 1
+  png_file="$(/usr/bin/mktemp "${TMPDIR:-/tmp}/jobs-graphviz-health.XXXXXX")" || return 1
+  if print -r -- 'digraph { a -> b }' | report_run_logged "$dot_bin" -Tpng -o "$png_file" &&
+     [[ "$(/usr/bin/file -b --mime-type "$png_file")" == image/png ]]; then
+    result=0
+  fi
+  /bin/rm -f -- "$png_file"
+  return "$result"
+}
+# 记录通过 PNG 探针的路径，避免生成报告时再次命中故障 shim。
+report_find_dot() {
+  local candidate="" brew_bin=""
+  local -aU candidates
+  REPORT_DOT_BIN=""
+  candidates=( "${(@f)$(whence -pa dot 2>/dev/null)}" )
+  if [[ "${1:-}" == include-opt ]]; then
+    brew_bin="${JOBS_HOMEBREW_BIN:-$(whence -p brew 2>/dev/null)}"
+    if [[ -n "${JOBS_HOMEBREW_PREFIX:-}" ]]; then
+      candidates+=( "$JOBS_HOMEBREW_PREFIX/opt/graphviz/bin/dot" )
+    elif [[ "$brew_bin" == /*/bin/brew ]]; then
+      candidates+=( "${brew_bin:h:h}/opt/graphviz/bin/dot" )
+    fi
+  fi
+  for candidate in "${candidates[@]}"; do
+    if report_graphviz_png_ok "$candidate"; then
+      REPORT_DOT_BIN="$candidate"
+      return 0
+    fi
+  done
+  return 1
+}
+
+# 报告确认已包含补缺。只有可用的 Homebrew Graphviz 才询问升级。
+report_prepare_graphviz() {
+  local public_dot="$JOBS_HOMEBREW_PREFIX/bin/dot" opt_dot="$JOBS_HOMEBREW_PREFIX/opt/graphviz/bin/dot"
+  local operation="" result=0 missing_keg=0
+  local -x HOMEBREW_NO_AUTO_UPDATE=1
+  if report_find_dot; then
+    [[ "$REPORT_DOT_BIN" -ef "$public_dot" ]] || return 0
+    "$JOBS_HOMEBREW_BIN" list --versions graphviz >/dev/null 2>&1 || return 0
+    if ! report_ask_to_run "是否通过 Homebrew upgrade Graphviz（含相关依赖断链预检与修复）"; then
+      note_echo "已跳过 Graphviz upgrade。"
+      return 0
+    fi
+    operation=upgrade
+  else
+    note_echo "未找到能生成 PNG 的 dot，正在检查并自动补齐 Graphviz。"
+  fi
+
+  [[ -L "$JOBS_HOMEBREW_PREFIX/opt/graphviz" && ! -d "$JOBS_HOMEBREW_PREFIX/opt/graphviz" ]] && missing_keg=1
+  jobs_brew_preflight_keg_links "$JOBS_HOMEBREW_BIN" log report_brew_run_network graphviz || return $?
+  if [[ -z "$operation" ]]; then
+    # 依赖修复可能已恢复 dot。仅缺少公开链接时不下载或重装。
+    if report_graphviz_png_ok "$public_dot"; then
+      REPORT_DOT_BIN="$public_dot"
+      return 0
+    elif report_graphviz_png_ok "$opt_dot"; then
+      operation=link
+    elif (( missing_keg )); then
+      error_echo "Graphviz 活动版本修复后仍无法渲染 PNG，已停止重复安装。"
+      return 1
+    elif "$JOBS_HOMEBREW_BIN" list --versions graphviz >/dev/null 2>&1; then
+      operation=reinstall
+    else
+      operation=install
+    fi
+  fi
+
+  if [[ "$operation" == link ]]; then
+    note_echo "使用 Homebrew 恢复 Graphviz 命令链接 $public_dot，保留已有文件。"
+    report_run_logged "$JOBS_HOMEBREW_BIN" link --formula graphviz || result=$?
+  else
+    note_echo "通过 Homebrew 执行 $operation graphviz，安装前缀为 $JOBS_HOMEBREW_PREFIX，下载地址由 Homebrew 解析。"
+    HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1 \
+      report_brew_run_network "$JOBS_HOMEBREW_BIN" "$operation" graphviz || result=$?
+  fi
+  rehash
+  if (( result != 0 )); then
+    error_echo "Graphviz $operation 失败（退出码 $result）。"
+    return "$result"
+  fi
+  if ! report_graphviz_png_ok "$public_dot"; then
+    error_echo "Graphviz $operation 后未通过 PNG 渲染复检（$public_dot）。"
+    return 1
+  fi
+  REPORT_DOT_BIN="$public_dot"
+}
+
+# 离线和维护失败时只复用本地命令，保留维护退出码。
 ensure_graphviz() {
-  local operation="install"
   local brew_status=0
+  REPORT_DOT_BIN=""
   info_echo "检查 Graphviz..."
   if is_truthy "${JOBS_POD_INSTALL_OFFLINE:-}"; then
-    if command -v dot >/dev/null 2>&1 && report_run_logged dot -V; then
-      success_echo "离线模式复用本机 Graphviz：$(command -v dot)"
+    if report_find_dot include-opt; then
+      success_echo "离线模式复用本机 Graphviz：$REPORT_DOT_BIN"
     else
       warn_echo "离线模式未发现健康 dot，不安装工具；仍可生成 Markdown 和 HTML。"
     fi
     return 0
   fi
   install_homebrew || brew_status=$?
-  if (( brew_status == 2 )); then
-    warn_echo "Homebrew 未就绪；不安装或升级 Graphviz，继续生成 Markdown 和 HTML。"
-    return 0
+  if (( brew_status == 2 )) && [[ -z "${JOBS_HOMEBREW_BIN:-}" ]]; then
+    warn_echo "已跳过 Homebrew 安装，本次仅复用本机的 dot。"
+    report_find_dot include-opt || return 0
+    brew_status=0
+  elif (( brew_status != 0 )); then
+    error_echo "Homebrew 安装或维护未完成（退出码 $brew_status）；本次未继续安装 / 升级 Graphviz。"
+  else
+    # 只回传已检查的 Homebrew，Graphviz 的维护结果单独处理。
+    if [[ "${JOBS_POD_INSTALL_HOOK:-}" == 1 && "${JOBS_POD_BREW_RECEIPT_FD:-}" == 8 && -p /dev/fd/8 &&
+          "${JOBS_HOMEBREW_PREFIX:-}/bin/brew" -ef "$JOBS_HOMEBREW_BIN" ]]; then
+      print -ru8 -- "$JOBS_HOMEBREW_PREFIX/bin/brew"
+    fi
+    report_prepare_graphviz || brew_status=$?
   fi
   if (( brew_status != 0 )); then
-    error_echo "Homebrew 安装或维护未完成（退出码 $brew_status）；本次未继续安装 / 升级 Graphviz。"
-    if command -v dot >/dev/null 2>&1 && report_run_logged dot -V; then
-      success_echo "已有 Graphviz 仍可用，将继续用它生成 PNG；本次工具维护仍按失败返回。"
-    else
-      warn_echo "未发现健康 dot；仍生成 Markdown 和 HTML，PNG 可能跳过。"
+    if report_find_dot include-opt; then
+      success_echo "已有 Graphviz 仍可用，将使用 $REPORT_DOT_BIN 生成 PNG；本次工具维护仍按失败返回。"
     fi
     return "$brew_status"
   fi
-  if "$JOBS_HOMEBREW_BIN" list --versions graphviz >/dev/null 2>&1; then
-    operation="upgrade"
-  fi
-  if report_ask_to_run "是否通过 Homebrew ${operation} Graphviz"; then
-    note_echo "来源：Homebrew 官方 graphviz 公式；下载地址由 Homebrew 解析。"
-    if ! HOMEBREW_NO_AUTO_UPDATE=1 report_brew_run_network "$JOBS_HOMEBREW_BIN" "$operation" graphviz; then
-      error_echo "Graphviz ${operation} 失败，未将工具安装视为成功。"
-      return 1
-    fi
-    if ! command -v dot >/dev/null 2>&1 || ! report_run_logged dot -V; then
-      error_echo "Graphviz ${operation} 后复检失败。"
-      return 1
-    fi
-  else
-    note_echo "已跳过 Graphviz ${operation}。"
-  fi
-  if command -v dot >/dev/null 2>&1 && report_run_logged dot -V; then
-    success_echo "Graphviz 可用：$(command -v dot)"
-  else
-    warn_echo "未发现健康 dot，仍可生成 Markdown 和 HTML；PNG 图可能无法生成。"
-  fi
+  success_echo "Graphviz 可用：$REPORT_DOT_BIN"
 }
 
 # 创建固定报告目录，只覆盖生成文件，保留其它用户文件。
@@ -3265,7 +3723,7 @@ run_generator() {
 
   info_echo "开始扫描并生成依赖报告..."
 
-  /usr/bin/ruby "$generator" "$target_dir" "$report_dir" 2>&1 | tee -a "$LOG_FILE"
+  /usr/bin/ruby -EUTF-8 "$generator" "$target_dir" "$report_dir" 2>&1 | tee -a "$LOG_FILE"
   generator_results=( "${pipestatus[@]}" )
   generator_exit_code=${generator_results[1]}
   if (( generator_exit_code == 0 && generator_results[2] != 0 )); then
@@ -3282,7 +3740,7 @@ run_generator() {
   success_echo "依赖报告生成完成。"
 }
 
-# ✅ 如果系统可用 dot，则额外生成 Graphviz PNG 图片
+# 两张依赖图只使用本轮已验证的 dot。
 generate_graphviz_png() {
   local report_dir="$1"
   local dot_all="$report_dir/PodspecDependencies_all.dot"
@@ -3290,23 +3748,25 @@ generate_graphviz_png() {
   local png_all="$report_dir/PodspecDependencies_all.png"
   local png_internal="$report_dir/PodspecDependencies_internal.png"
 
-  if command -v dot >/dev/null 2>&1; then
+  if [[ -n "${REPORT_DOT_BIN:-}" ]]; then
     info_echo "开始生成 Graphviz PNG 图片..."
-    if ! report_run_logged dot -Tpng "$dot_all" -o "$png_all" || ! report_run_logged dot -Tpng "$dot_internal" -o "$png_internal"; then
+    if ! report_run_logged "$REPORT_DOT_BIN" -Tpng "$dot_all" -o "$png_all" || ! report_run_logged "$REPORT_DOT_BIN" -Tpng "$dot_internal" -o "$png_internal"; then
       error_echo "Graphviz PNG 生成失败；已生成的 Markdown / HTML 保留。"
       return 1
     fi
-    if [[ ! -s "$png_all" || ! -s "$png_internal" ]]; then
+    if [[ "$(/usr/bin/file -b --mime-type "$png_all")" != image/png ||
+            "$(/usr/bin/file -b --mime-type "$png_internal")" != image/png ]]; then
       error_echo "Graphviz 未生成完整 PNG 产物；已生成的 Markdown / HTML 保留。"
       return 1
     fi
 
     warm_echo ""
+    REPORT_PNG_GENERATED=1
     success_echo "已生成 Graphviz PNG："
     [[ -f "$png_all" ]] && color_echo "$png_all"
     [[ -f "$png_internal" ]] && color_echo "$png_internal"
   else
-    warn_echo "未检测到 dot 命令，跳过 PNG 生成。"
+    warn_echo "本次没有可用的 dot，未更新 PNG，仍可查看 Markdown 和 HTML。"
   fi
 }
 
@@ -3326,7 +3786,7 @@ open_outputs() {
 
   [[ -f "$html_file" ]] && open "$html_file"
   [[ -f "$md_file" ]] && open "$md_file"
-  [[ -f "$png_internal" ]] && open "$png_internal"
+  (( REPORT_PNG_GENERATED == 1 )) && [[ -f "$png_internal" ]] && open "$png_internal"
 
   warm_echo ""
   success_echo "报告已生成：$report_dir"
@@ -3338,6 +3798,10 @@ open_outputs() {
 # 先展示用途并确认，输入结束和无终端均不得开始写入。
 show_script_intro_and_wait() {
   print_banner
+  if is_truthy "${JOBS_POD_INSTALL_PURE:-}" || is_truthy "${JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS:-}"; then
+    print -r -- "已跳过可选依赖报告。"
+    exit 0
+  fi
   case "${JOBS_POD_INSTALL_INTERACTION:-interactive}" in
     skip) print -r -- "已显式跳过依赖报告。"; exit 0 ;;
     check-only)
@@ -3379,7 +3843,7 @@ generate_dependency_reports() {
   local target_dir="$SELECTED_TARGET_DIR"
   local report_dir=""
   local generator=""
-  local tool_status=0
+  local tool_status=0 REPORT_DOT_BIN="" REPORT_PNG_GENERATED=0
   ensure_graphviz || tool_status=$?
   if (( tool_status != 0 )); then
     warn_echo "工具安装 / 维护未完成；仍生成 Markdown 和 HTML，并按本机 dot 的真实可用性生成 PNG。"

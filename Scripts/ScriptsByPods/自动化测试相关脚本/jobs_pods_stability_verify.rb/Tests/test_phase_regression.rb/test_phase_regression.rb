@@ -491,7 +491,7 @@ Dir.mktmpdir('jobs-split-test-phase-') do |root|
   end
 end
 
-# 真正运行 Pod 模式入口；只把外部 Xcode/签名环境替为临时夹具，验证 20 例主工程阶段及报告合同。
+# 真正运行 Pod 模式入口；只把外部 Xcode/签名环境替为临时夹具，验证 24 例主工程阶段及报告合同。
 require_relative '../../jobs_stability_command.rb/jobs_stability_command'
 Dir.mktmpdir('jobs-application-phase-') do |root|
   scripts = File.join(root, 'Scripts/ScriptsByPods', '自动化测试相关脚本', 'jobs_pods_stability_verify.rb')
@@ -510,11 +510,11 @@ Dir.mktmpdir('jobs-application-phase-') do |root|
       APP = 'JobsOCBaseConfigDemo'
       TESTS = 'JobsOCBaseConfigDemoTests'
       def self.pod_application_tests(root)
-        raise 'fixture inventory mismatch' unless ENV.fetch('JOBS_APP_FIXTURE_INVENTORY', '20') == '20'
+        raise 'fixture inventory mismatch' unless ENV.fetch('JOBS_APP_FIXTURE_INVENTORY', '24') == '24'
         { 'name' => 'ApplicationTests', 'test_classes' => %w[JobsOCBaseConfigDemoTests JobsOCDeviceGuardLaunchTests],
-          'expected_test_count' => 20,
+          'expected_test_count' => 24,
           'test_inventory' => [
-            { 'source' => 'FixtureAppTests.m', 'class' => 'JobsOCBaseConfigDemoTests', 'methods' => (1..15).map { |n| "testFixture#{n}" } },
+            { 'source' => 'FixtureAppTests.m', 'class' => 'JobsOCBaseConfigDemoTests', 'methods' => (1..19).map { |n| "testFixture#{n}" } },
             { 'source' => 'FixtureGuardTests.m', 'class' => 'JobsOCDeviceGuardLaunchTests', 'methods' => (1..5).map { |n| "testGuard#{n}" } }
           ] }
       end
@@ -576,7 +576,7 @@ Dir.mktmpdir('jobs-application-phase-') do |root|
       exec /usr/bin/xcrun "$@"
     fi
     case "$*" in
-      *ApplicationTests*) fixture_total=${JOBS_APP_FIXTURE_TOTAL:-20}; fixture_skipped=${JOBS_APP_FIXTURE_SKIPPED:-0} ;;
+      *ApplicationTests*) fixture_total=${JOBS_APP_FIXTURE_TOTAL:-24}; fixture_skipped=${JOBS_APP_FIXTURE_SKIPPED:-0} ;;
       *) fixture_total=2; fixture_skipped=0 ;;
     esac
     fixture_passed=$((fixture_total - fixture_skipped))
@@ -584,9 +584,9 @@ Dir.mktmpdir('jobs-application-phase-') do |root|
   SHELL
   %w[xcodebuild xcrun].each { |name| File.chmod(0o755, File.join(tools, name)) }
   baseline = nil
-  [ ['valid', {}], ['missing-case', { 'JOBS_APP_FIXTURE_TOTAL' => '19' }],
+  [ ['valid', {}], ['missing-case', { 'JOBS_APP_FIXTURE_TOTAL' => '23' }],
     ['skipped-case', { 'JOBS_APP_FIXTURE_SKIPPED' => '1' }], ['bad-signature', { 'JOBS_APP_FIXTURE_HOST' => '0' }],
-    ['failed-preparation', { 'JOBS_APP_FIXTURE_PREP_FAIL' => '1' }], ['bad-inventory', { 'JOBS_APP_FIXTURE_INVENTORY' => '19' }], ['missing-configuration', { 'JOBS_APP_FIXTURE_CONFIGURATION' => '0' }], ['body-mutated', { 'JOBS_APP_FIXTURE_BODY_MUTATION' => '1', 'JOBS_APP_FIXTURE_SOURCE' => application_source }] ].each do |label, extra|
+    ['failed-preparation', { 'JOBS_APP_FIXTURE_PREP_FAIL' => '1' }], ['bad-inventory', { 'JOBS_APP_FIXTURE_INVENTORY' => '23' }], ['missing-configuration', { 'JOBS_APP_FIXTURE_CONFIGURATION' => '0' }], ['body-mutated', { 'JOBS_APP_FIXTURE_BODY_MUTATION' => '1', 'JOBS_APP_FIXTURE_SOURCE' => application_source }] ].each do |label, extra|
     output = File.join(root, 'work', label)
     File.write(application_source, File.read(application_source).sub('value = 2', 'value = 1'))
     trace = File.join(root, label + '.commands')
@@ -604,9 +604,9 @@ Dir.mktmpdir('jobs-application-phase-') do |root|
     record = JSON.parse(File.read(File.join(output, 'results.json')))
     rows = record.fetch('results').select { |row| row['name'] == 'ApplicationTests' }
     if label == 'valid'
-      assert.call(status.success?, "valid 20-case stage failed: #{message}")
+      assert.call(status.success?, "valid 24-case stage failed: #{message}")
       assert.call(rows.map { |row| row['kind'] } == %w[test_build test], 'application did not build then run actual test action')
-      assert.call(rows.all? { |row| row['signing_policy'] == 'simulator-adhoc-application-tests-v1' && row['expected_test_count'] == 20 }, 'application stage lost count/signing policy')
+      assert.call(rows.all? { |row| row['signing_policy'] == 'simulator-adhoc-application-tests-v1' && row['expected_test_count'] == 24 }, 'application stage lost count/signing policy')
       assert.call(rows.last['test_build_record']['process_pid'] == rows.first['process_pid'] && rows.last['host_signature']['valid'], 'application receipt lost actual preparation/signature evidence')
       arguments = File.readlines(trace).map { |line| JSON.parse(line) }.select { |args| args.include?('-workspace') }
       assert.call(arguments.map(&:last) == %w[build-for-testing test-without-building], 'application actions are not separate')
@@ -633,7 +633,7 @@ Dir.mktmpdir('jobs-application-phase-') do |root|
     fingerprint = baseline.fetch('source_fingerprint')
     errors = []
     require_application_tests(errors, baseline, fingerprint, root)
-    assert.call(errors.empty?, "valid 20-case real-receipt gate rejected: #{errors}")
+    assert.call(errors.empty?, "valid 24-case real-receipt gate rejected: #{errors}")
     %w[missing-result wrong-count wrong-policy missing-build missing-signature wrong-classes wrong-methods].each do |case_name|
       altered = Marshal.load(Marshal.dump(baseline))
       row = altered.fetch('results').find { |item| item.values_at('kind', 'name') == ['test', 'ApplicationTests'] }
@@ -650,7 +650,7 @@ Dir.mktmpdir('jobs-application-phase-') do |root|
       require_application_tests(errors, altered, fingerprint, root)
       assert.call(!errors.empty?, "invalid application report receipt accepted: #{case_name}")
     end
-    ENV['JOBS_APP_FIXTURE_TOTAL'] = '19'
+    ENV['JOBS_APP_FIXTURE_TOTAL'] = '23'
     errors = []
     require_application_tests(errors, baseline, fingerprint, root)
     assert.call(!errors.empty?, 'changed actual xcresult accepted')
@@ -686,8 +686,8 @@ Dir.mktmpdir('jobs-application-inventory-') do |root|
   end
   project.save
   inventory = JobsStabilityIntegrated.pod_application_tests(root)
-  assert.call(inventory.fetch('expected_test_count') == 20 && inventory.fetch('test_inventory').size == 2,
-    'real production membership did not yield exact 20-method inventory')
+  assert.call(inventory.fetch('expected_test_count') == 24 && inventory.fetch('test_inventory').size == 2,
+    'real production membership did not yield exact 24-method inventory')
   assert_rejected = lambda do |label, &operation|
     rejected = false
     begin
@@ -734,7 +734,7 @@ Dir.mktmpdir('jobs-application-inventory-') do |root|
   project.save
   assert.call(JobsStabilityIntegrated.installed_pod_application_configuration(root, %w[Debug Release]).fetch('configurations').size == 2,
     'test search override preserving inherited was rejected')
-  # 同一真实20方法库存下，方法体变化仍须使共享源码指纹失效。
+  # 同一真实24方法库存下，方法体变化仍须使共享源码指纹失效。
   body_path = originals.keys.first
   original_body = originals.fetch(body_path)
   body_before = JobsStabilitySources.fingerprint(root, 'fixture Xcode')

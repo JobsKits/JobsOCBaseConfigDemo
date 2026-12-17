@@ -27,6 +27,8 @@
 
 组件 XCTest 归入原 `JobsOCBaseConfigDemoTests`，生产实现仍由主应用承载。缺文件、重复登记、越界、数量变化、测试遗漏或测试误入主应用均须失败；清单不能代替实际 target 成员和真实测试结果。
 
+本地 Pod 工程按 `POD_APPLICATION_TESTS` 核对主应用两个测试类的 24 个方法。添加用例时同步[主流程测试](../Tests/test_phase_regression.rb/README.md)，保持方法名、数量和目标成员相符。
+
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、临时宿主与执行 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 验收在输出目录生成工程副本、workspace 和共享 Scheme，只替换副本的正常启动入口与测试宿主配置，避免启动普通业务服务；原工程和源码保持不变。宿主权限配置包含应用标识、Keychain 访问组和调试权限，实际产物仍须通过签名及 Mach-O 权限检查。

@@ -249,6 +249,15 @@ require 'timeout'
 # 运行：在本目录执行 ruby ./network_regression.rb；可用 JOBS_BREW_TEST_SCRIPT 指向待测脚本。
 # 边界：只 source 真实函数；系统代理、联网探测与业务命令均为夹具，不运行真实安装或更新。
 class JobsBrewNetworkRegressionTest < Minitest::Test
+  # 即使后续实现改用其他绝对路径，实际选路代码也只能在断网沙盒内执行。
+  ISOLATION = <<~'PROFILE'
+    (version 1)
+    (allow default)
+    (deny network*)
+    (deny process-exec (literal "/bin/bash") (literal "/usr/bin/sudo") (literal "/usr/bin/curl")
+      (literal "/opt/homebrew/bin/brew") (literal "/usr/local/bin/brew"))
+    (deny file-write* (subpath "/opt/homebrew") (subpath "/usr/local") (subpath "/Applications"))
+  PROFILE
   PACKAGE = File.expand_path('../..', __dir__)
   SCRIPT = ENV.fetch('JOBS_BREW_TEST_SCRIPT') { File.join(PACKAGE, File.basename(PACKAGE)) }
   PROXY_KEYS = %w[http_proxy https_proxy all_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY].freeze
@@ -277,7 +286,15 @@ class JobsBrewNetworkRegressionTest < Minitest::Test
     source = File.read(SCRIPT)
     raise "缺少网络函数：#{SCRIPT}" unless source.include?('jobs_brew_prepare_network()')
 
-    File.write(@library, source.sub(/\nmain "\$@"\s*\z/, "\n"))
+    # 安装器使用绝对路径，单靠 PATH 替身不能隔离下载和执行。
+    raise '缺少 sandbox-exec，停止回归' unless File.executable?('/usr/bin/sandbox-exec')
+    boundaries = ['jobs_brew_run_network jobs_brew_installer > "$installer"', '/bin/bash "$installer"']
+    unless boundaries.all? { |boundary| source.scan(boundary).length == 1 }
+      raise "安装器调用已变化，拒绝运行未隔离的测试：#{SCRIPT}"
+    end
+    source = source.sub('/bin/bash "$installer"', 'fixture_reject_installer "$installer"')
+    raise "无法隔离脚本主入口：#{SCRIPT}" unless source.sub!(/\nmain "\$@"\s*\z/, "\n")
+    File.write(@library, source)
     File.write(@snapshot, SNAPSHOT)
     @environment = {
       'HOME' => @temporary, 'TMPDIR' => @temporary, 'PATH' => '/usr/bin:/bin:/usr/sbin:/sbin',
@@ -288,6 +305,31 @@ class JobsBrewNetworkRegressionTest < Minitest::Test
 
   def teardown
     FileUtils.remove_entry(@temporary)
+  end
+
+  def test_slow_official_retry_never_adds_mainland_mirrors_outside_cn
+    %w[CN US HK MO TW unknown].each do |region|
+      clear_trace
+      output, result = shell(<<~'ZSH', 'JOBS_DOWNLOAD_REGION' => region)
+        fixture_brew() { print -r -- "$HOME"; }
+        jobs_brew_pinned() { return 1; }
+        jobs_brew_object() { return 0; }
+        jobs_brew_sample() {
+          print -r -- "request:$1" >> "$FIXTURE_TRACE"
+          case "$1" in *edu.cn/*) print 300000 ;; *) print 1024 ;; esac
+        }
+        jobs_brew_routes fixture_brew install fixture || exit 1
+        JOBS_BREW_AVOID=official JOBS_BREW_RETRY_ROUND=2 jobs_brew_routes fixture_brew install fixture
+      ZSH
+      assert result.success?, "#{region}: #{output}"
+      requests = events.grep(/^request:/)
+      if region == 'CN'
+        refute_empty requests
+        assert requests.all? { |url| url.include?('.edu.cn/') }, requests.inspect
+      else
+        assert_equal ['request:https://formulae.brew.sh/api/formula.jws.json'] * 4, requests, region
+      end
+    end
   end
 
   def test_healthy_system_proxy_is_preferred_and_parent_environment_is_untouched
@@ -311,30 +353,31 @@ class JobsBrewNetworkRegressionTest < Minitest::Test
     output, result = shell('jobs_brew_run_network fixture_command', 'FIXTURE_ROUTE_FAILURE' => 'proxy')
     assert result.success?, output
     assert probes.any? { |entry| entry.include?(SYSTEM_PROXY) }
-    assert probes.any? { |entry| entry.start_with?('probe:<current>|') }
+    refute probes.any? { |entry| entry.start_with?('probe:<current>|') }
     assert_equal 1, commands.length
     assert_equal '<unset>', state('command', 'https_proxy')
   end
 
-  def test_unavailable_routes_skip_business_and_return_failure
-    output, result = shell('jobs_brew_run_network fixture_command', 'FIXTURE_ROUTE_FAILURE' => 'all')
-    refute result.success?, output
+  def test_cancelled_probe_skips_business_and_returns_cancellation
+    output, result = shell('jobs_brew_run_network fixture_command', 'FIXTURE_ROUTE_FAILURE' => 'cancel')
+    assert_equal 130, result.exitstatus, output
     assert_empty commands
-    assert probes.any? { |entry| entry.start_with?('probe:<current>|') }
+    assert_equal 1, probes.length
   end
 
-  def test_route_failure_is_cached_without_retrying_or_running_commands
-    output, result = shell(<<~'ZSH', 'FIXTURE_ROUTE_FAILURE' => 'all')
+  def test_probe_cancellation_is_cached_without_retrying_or_running_commands
+    output, result = shell(<<~'ZSH', 'FIXTURE_ROUTE_FAILURE' => 'cancel')
       jobs_brew_prepare_network
       first_result=$?
       jobs_brew_prepare_network
       second_result=$?
-      [[ "$first_result" != 0 && "$second_result" != 0 ]] || exit 67
+      [[ "$first_result" == 130 && "$second_result" == 130 ]] || exit 67
       jobs_brew_run_network fixture_command
     ZSH
     refute result.success?, output
     assert_empty commands
-    assert_equal 1, probes.count { |entry| entry.start_with?('probe:<current>|') }
+    assert_equal 1, probes.length
+    assert_equal 130, result.exitstatus, output
   end
 
   def test_explicit_proxy_values_and_empty_proxy_variables_are_preserved
@@ -350,7 +393,7 @@ class JobsBrewNetworkRegressionTest < Minitest::Test
         assert_equal value, state('parent', key)
         assert_equal 'local.example', state('command', 'no_proxy')
         assert_equal 'UPPER.local', state('command', 'NO_PROXY')
-        assert probes.all? { |entry| entry.start_with?('probe:<current>|') }, probes.inspect
+        assert_empty probes
         refute_includes output, 'fixture-user'
         refute_includes output, 'fixture-password'
       end
@@ -364,16 +407,16 @@ class JobsBrewNetworkRegressionTest < Minitest::Test
     assert_equal 1, commands.length
     assert_equal '<unset>', state('command', 'http_proxy')
     assert_equal 'keep.example', state('command', 'NO_PROXY')
-    assert probes.all? { |entry| entry.start_with?('probe:<current>|') }, probes.inspect
+    assert_empty probes
   end
 
-  def test_failed_explicit_proxy_never_switches_routes_or_runs_business
+  def test_failed_explicit_proxy_propagates_transfer_error_without_probing_or_replay
     output, result = shell('jobs_brew_run_network fixture_command',
-                           'https_proxy' => 'http://explicit.invalid:8123', 'FIXTURE_ROUTE_FAILURE' => 'all')
-    refute result.success?, output
-    assert_empty commands
-    assert_equal 1, probes.length
-    assert probes.first.start_with?('probe:<current>|'), probes.inspect
+                           'https_proxy' => 'http://explicit.invalid:8123', 'FIXTURE_COMMAND_EXIT' => '28')
+    assert_equal 28, result.exitstatus, output
+    assert_equal 1, commands.length
+    assert_equal 'http://explicit.invalid:8123', state('command', 'https_proxy')
+    assert_empty probes
   end
 
   def test_business_failure_is_propagated_without_replay
@@ -398,7 +441,7 @@ class JobsBrewNetworkRegressionTest < Minitest::Test
     output, result = shell('jobs_brew_run_network fixture_command')
     assert result.success?, output
     assert_equal 1, commands.length
-    assert probes.all? { |entry| entry.start_with?('probe:<current>|') }
+    assert_empty probes
     assert_equal '<unset>', state('command', 'http_proxy')
   end
 
@@ -416,7 +459,7 @@ class JobsBrewNetworkRegressionTest < Minitest::Test
     File.write(@snapshot, SNAPSHOT.sub('127.0.0.0/8', '*github*'))
     output, result = shell('jobs_brew_run_network fixture_command')
     assert result.success?, output
-    assert probes.all? { |entry| entry.start_with?('probe:<current>|') }, probes.inspect
+    assert_empty probes
     assert_equal '<unset>', state('command', 'http_proxy')
   end
 
@@ -529,7 +572,7 @@ class JobsBrewNetworkRegressionTest < Minitest::Test
     host_wrapper = File.basename(SCRIPT).include?('codegraph_init') ? 'codegraph_brew_run_network' : 'report_brew_run_network'
     return unless File.read(SCRIPT).include?("#{host_wrapper}()")
 
-    output, result = shell(<<~ZSH, 'FIXTURE_ROUTE_FAILURE' => 'all')
+    output, result = shell(<<~ZSH, 'FIXTURE_ROUTE_FAILURE' => 'cancel')
       report_run_logged() { print -r -- logger:executed >> "$FIXTURE_TRACE"; "$@"; }
       codegraph_run_logged() { print -r -- logger:executed >> "$FIXTURE_TRACE"; "$@"; }
       #{host_wrapper} fixture_command
@@ -548,9 +591,11 @@ class JobsBrewNetworkRegressionTest < Minitest::Test
         curl() { print -r -- download:executed >> "$FIXTURE_TRACE"; return 99; }
         git() { [[ "$1" == --version ]] && print -r -- 'git fixture'; }
       ZSH
-      output, result = shell(fixture + installer, 'FIXTURE_ROUTE_FAILURE' => 'all')
+      output, result = shell(fixture + installer, 'FIXTURE_ROUTE_FAILURE' => 'cancel')
       refute result.success?, "#{installer}: #{output}"
+      refute_includes events, 'download:regional'
       refute_includes events, 'download:executed'
+      refute_includes events, 'installer:executed'
       refute_empty probes, "#{installer} did not use network preflight"
     end
   end
@@ -566,7 +611,7 @@ class JobsBrewNetworkRegressionTest < Minitest::Test
         fixture_record_state parent
       ZSH
       assert result.success?, output
-      assert probes.all? { |entry| entry.start_with?('probe:<current>|') }, probes.inspect
+      assert_empty probes
       assert_equal '<unset>', state('command', 'https_proxy')
       assert_equal '1', state('command', 'GIT_CONFIG_COUNT')
       assert_equal proxy, state('command', 'GIT_CONFIG_VALUE_0')
@@ -618,6 +663,11 @@ class JobsBrewNetworkRegressionTest < Minitest::Test
       refute result.success?, "#{installer}: #{output}"
       assert_equal expected, probes.map { |entry| entry.split('|', 2).last }, "#{installer}: #{probes.inspect}"
       assert_equal 1, events.count('download:executed')
+      if installer == 'jobs_brew_install_system'
+        assert_equal 1, events.count('download:regional')
+        assert_operator events.index(probes.last), :<, events.index('download:regional')
+      end
+      refute_includes events, 'installer:executed'
     end
   end
 
@@ -661,7 +711,12 @@ class JobsBrewNetworkRegressionTest < Minitest::Test
 
   def shell(body, environment = {})
     setup = <<~'ZSH'
+      function /usr/bin/curl() { return 97; }
+      function /bin/bash() { return 98; }
       source "$FIXTURE_LIBRARY"
+      jobs_brew_region() { print -r -- unknown; }
+      jobs_brew_installer() { print -r -- download:regional >> "$FIXTURE_TRACE"; return 99; }
+      fixture_reject_installer() { print -r -- installer:executed >> "$FIXTURE_TRACE"; return 98; }
       JOBS_BREW_NETWORK_READY=0
       JOBS_BREW_NETWORK_STATUS=1
       JOBS_BREW_NETWORK_PROXY=""
@@ -673,7 +728,7 @@ class JobsBrewNetworkRegressionTest < Minitest::Test
       jobs_brew_git_proxy_is_explicit() { [[ "${FIXTURE_GIT_EXPLICIT:-0}" == 1 ]]; }
       jobs_brew_probe_route() {
         print -r -- "probe:${1:-<current>}|$2" >> "$FIXTURE_TRACE"
-        [[ "${FIXTURE_ROUTE_FAILURE:-}" != all ]] || return 28
+        [[ "${FIXTURE_ROUTE_FAILURE:-}" != cancel ]] || return 130
         [[ "${FIXTURE_ROUTE_FAILURE:-}" != proxy || -z "$1" ]] || return 28
         return 0
       }
@@ -695,7 +750,8 @@ class JobsBrewNetworkRegressionTest < Minitest::Test
     ZSH
     output = error = result = nil
     Timeout.timeout(8) do
-      output, error, result = Open3.capture3(@environment.merge(environment), '/bin/zsh', '-f', '-c', setup + body,
+      output, error, result = Open3.capture3(@environment.merge(environment), '/usr/bin/sandbox-exec', '-p', ISOLATION,
+                                             '/bin/zsh', '-f', '-c', setup + body,
                                              unsetenv_others: true, chdir: @temporary)
     end
     [output + error, result]

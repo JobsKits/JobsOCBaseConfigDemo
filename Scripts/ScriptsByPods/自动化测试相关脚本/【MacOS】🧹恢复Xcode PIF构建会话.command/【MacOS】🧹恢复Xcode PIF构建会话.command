@@ -4,7 +4,7 @@
 # - 脚本名称：恢复 Xcode PIF 构建会话
 # - 核心用途：在 pod install 集成结束后，安全回收空闲的 Xcode 构建服务，并验证工作区依赖图可重新计算。
 # - 影响范围：仅当前用户的空闲 SWBBuildService / XCBBuildService；不关闭 Xcode，不删除 DerivedData。
-# - 运行提示：Podfile 自动调用，活动构建最多等 30 秒；独立运行需输入 YES，check-only 只诊断。
+# - 运行提示：安装钩子自动恢复，活动构建最多等 30 秒。交互恢复直接回车执行，非空输入取消。check-only 只诊断。
 
 # >>> Jobs terminal style protection v1 >>>
 # 临时保护当前终端配色，业务进程自行管理原有退出清理。
@@ -515,9 +515,9 @@ show_script_intro_and_wait() {
     exit 0
   fi
   print -r -- "即将仅向当前用户的空闲 Xcode 构建服务发送 TERM。" | jobs_intro_style body
-  jobs_prompt_output print -n -r -- "输入全大写 YES（区分大小写）继续："
+  jobs_prompt_output print -r -- "直接回车恢复 Xcode PIF 构建会话，输入任意字符后回车取消：" || exit 1
   local answer=""
-  if ! read -r answer || [[ "${answer}" != "YES" ]]; then
+  if ! IFS= read -r answer || [[ -n "${answer}" ]]; then
     print -r -- "已取消，未修改任何进程。" | jobs_intro_style body
     exit 0
   fi

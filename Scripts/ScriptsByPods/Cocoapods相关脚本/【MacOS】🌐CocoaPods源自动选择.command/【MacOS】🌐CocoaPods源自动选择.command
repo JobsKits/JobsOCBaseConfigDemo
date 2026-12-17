@@ -452,6 +452,8 @@ jobs_prompt_tee() {
 
 typeset -gr CDN_URL='https://cdn.cocoapods.org/'
 typeset -gr GIT_URL='https://github.com/CocoaPods/Specs.git'
+typeset -gr TUNA_URL='https://mirrors.tuna.tsinghua.edu.cn/git/CocoaPods/Specs.git'
+typeset -g SPECS_REGION=unknown
 typeset -g SCRIPT_PATH=''
 typeset -g SCRIPT_DIR=''
 typeset -g SCRIPT_BASENAME=''
@@ -499,7 +501,7 @@ show_script_intro_and_wait() {
     [[ "$entry_arg" == --podfile-hook ]] && hook_entry=1
     [[ "$entry_arg" == --help || "$entry_arg" == -h ]] && help_entry=1
   done
-  INTRO_TEXT=$'【CocoaPods 源自动选择】\n1、用途：同时读取 CDN 与 GitHub 上的相同 podspec，GitHub 额外验证 Git 协议。\n2、边界：只读网络探测；仅写临时文件与日志，不改 Podfile、Podfile.lock、Pods 或全局代理。\n3、策略：比较成功请求的耗时；都失败时沿用调用方锁定源或默认 CDN，交回 CocoaPods 尝试缓存。\n4、限制：小文件与 ls-remote 成功不保证整个 Specs 大仓库能够克隆成功。\n5、日志：默认写系统临时目录下带工程路径摘要的独立日志，可用 JOBS_SPECS_LOG_PATH 指定。\n6、取消：独立运行按回车开始，Ctrl+C 取消；--podfile-hook 由 Podfile 同步无交互调用。'
+  INTRO_TEXT=$'【CocoaPods 源自动选择】\n1、用途：同时读取 CDN 与 GitHub 上的相同 podspec，GitHub 额外验证 Git 协议。\n2、边界：只读网络探测；仅写临时文件与日志，不改 Podfile、Podfile.lock、Pods 或全局代理。\n3、策略：大陆优先已核验的本地清华镜像和 CDN，境外或地区未知时仅在官方 CDN 和 GitHub 之间选路。都失败时沿用调用方锁定源或默认 CDN，交回 CocoaPods 尝试缓存。\n4、限制：小文件与 ls-remote 成功不保证整个 Specs 大仓库能够克隆成功。\n5、日志：默认写系统临时目录下带工程路径摘要的独立日志，可用 JOBS_SPECS_LOG_PATH 指定。\n6、取消：独立运行按回车开始，Ctrl+C 取消；--podfile-hook 由 Podfile 同步无交互调用。'
   local intro_row=''
   local row_number=0
   for intro_row in "${(@f)INTRO_TEXT}"; do
@@ -535,7 +537,16 @@ show_script_intro_and_wait() {
 # 同步记录纯文本业务日志与诊断，保留 stdout 给调用方读取唯一 URL。
 log_message() {
   local message="[$(/bin/date '+%Y-%m-%d %H:%M:%S')] $1"
-  print -r -- "$message" >&2
+  local visible="$message" code='' tone=31 styled=''
+  if [[ -t 2 && -n "${TERM:-}" && "$TERM" != dumb && ${+NO_COLOR} == 0 &&
+        "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 &&
+        "$message" =~ '退出码：([0-9]+)' ]]; then
+    code="$match[1]"
+    [[ "$code" != 0 ]] || tone=32
+    styled=$'\e['"${tone}m$code"$'\e[0m'
+    visible="${message/退出码：$code/退出码：$styled}"
+  fi
+  print -r -- "$visible" >&2
   print -r -- "$message" >> "$LOG_FILE"
 }
 # 确认后初始化路径与项目独立日志。
@@ -702,7 +713,7 @@ probe_podspec() {
     return 1
   fi
   "$CURL_BIN" -q --silent --show-error --fail --location \
-    --connect-timeout "$CONNECT_TIMEOUT" \
+    --proto '=https' --proto-redir '=https' --max-filesize 4194304 --connect-timeout "$CONNECT_TIMEOUT" \
     --max-time "$PROBE_TIMEOUT" \
     --output "$WORK_DIR/$candidate.podspec.json" \
     --write-out '%{time_total}' \
@@ -726,7 +737,18 @@ probe_podspec() {
 # 检查 GitHub 的同一样本与 Git 协议，保留已有 Git 配置并禁止交互式凭据提示。
 probe_candidate() {
   local candidate="$1"
-  if [[ "$candidate" == cdn ]]; then
+  if [[ "$candidate" == tuna ]]; then
+    # 此候选须已登记且本地样本通过 Ruby 校验。只测 Git ref，不把它当成正文吞吐。
+    zmodload zsh/datetime || return 1
+    local -F 6 started=$EPOCHREALTIME
+    [[ -n "$GIT_BIN" ]] || return 1
+    GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/usr/bin/false GCM_INTERACTIVE=never \
+      "$GIT_BIN" -c credential.interactive=false ls-remote --exit-code "$TUNA_URL" HEAD \
+      > "$WORK_DIR/tuna.head" 2> "$WORK_DIR/tuna.protocol.error" || return 1
+    /usr/bin/grep -Eq '^([0-9a-fA-F]{40}|[0-9a-fA-F]{64})[[:space:]]+HEAD$' "$WORK_DIR/tuna.head" || return 1
+    local -F 6 elapsed=$(( EPOCHREALTIME - started ))
+    print -r -- "$elapsed" > "$WORK_DIR/tuna.time"
+  elif [[ "$candidate" == cdn ]]; then
     probe_podspec cdn "${CDN_URL}${SAMPLE_PATH}" || return 1
   else
     probe_podspec git "https://raw.githubusercontent.com/CocoaPods/Specs/master/${SAMPLE_PATH}" || return 1
@@ -802,8 +824,16 @@ discover_sample_path() {
   done
   return 1
 }
-# 同时探测两个候选，不让前一项失败的等待时间串行累加。
+# 本地镜像可读只代表已登记，仍需确认当前公网出口。
+tuna_allowed() {
+  [[ "$SOURCE_MODE" == auto && "$SPECS_REGION" == CN && "${JOBS_SPECS_TUNA_READY:-0}" == 1 ]]
+}
+# 并发探测本次允许的候选，避免依次等待超时。
 probe_sources() {
+  if tuna_allowed; then
+    run_bounded_candidate tuna &
+    PROBE_PIDS+=("$!")
+  fi
   run_bounded_candidate cdn &
   PROBE_PIDS+=("$!")
   run_bounded_candidate git &
@@ -846,7 +876,10 @@ select_source() {
   elif [[ -f "$WORK_DIR/cdn.result" && -f "$WORK_DIR/git.result" ]]; then
     cdn_duration="$(< "$WORK_DIR/cdn.result")"
     git_duration="$(< "$WORK_DIR/git.result")"
-    if (( git_duration < cdn_duration * 0.85 )); then
+    if [[ "$SPECS_REGION" == CN ]] && (( cdn_duration < 3 )); then
+      SELECTED_URL="$CDN_URL"
+      log_message '✔ 大陆出口优先复用可用 CDN，避免仅凭小样本冷克隆 GitHub Specs。'
+    elif (( git_duration < cdn_duration * 0.85 )); then
       SELECTED_URL="$GIT_URL"
       log_message '✔ GitHub 相同样本下载明显更快且 Git 协议可用，本次选择 Git 源。'
     else
@@ -863,11 +896,21 @@ select_source() {
     SELECTED_URL="$FALLBACK_URL"
     log_message "⚠ 两种源均未通过网络探测；回退 $FALLBACK_URL，交回 CocoaPods 尝试已有缓存。此结果不代表网络恢复。"
   fi
+  if tuna_allowed && [[ -s "$WORK_DIR/tuna.result" ]]; then
+    local -F mirror_time="$(< "$WORK_DIR/tuna.result")"
+    if [[ -s "$WORK_DIR/git.result" ]] && ! /usr/bin/cmp -s "$WORK_DIR/git.head" "$WORK_DIR/tuna.head"; then
+      log_message '⚠ 清华与 GitHub HEAD 不一致，跳过镜像。'
+    elif (( mirror_time < 3 )); then
+      SELECTED_URL="$TUNA_URL"
+      log_message "✔ 复用已登记的清华 Specs，Git HEAD 查询 ${mirror_time}s。"
+    fi
+  fi
   log_message 'ℹ GitHub 小文件与 ls-remote 探测无法保证整个 Specs 仓库克隆成功；本模块不执行 clone 或自动安装重试。'
 }
 # 仅向 stdout 输出允许的一个 URL，便于 Podfile 安全同步读取。
 emit_selected_source() {
-  if ! is_specs_url "$SELECTED_URL"; then
+  if ! is_specs_url "$SELECTED_URL" &&
+     { [[ "$SELECTED_URL" != "$TUNA_URL" ]] || ! tuna_allowed; }; then
     log_message '✖ 内部选源结果不在官方源白名单中。'
     exit 2
   fi
@@ -879,6 +922,22 @@ run_selection_workflow() {
   trap cleanup_runtime EXIT
   trap 'handle_signal INT' INT
   trap 'handle_signal TERM' TERM
+  if [[ "$SOURCE_MODE" == auto ]]; then
+    SPECS_REGION="${JOBS_DOWNLOAD_REGION:-}"
+    if [[ -z "$SPECS_REGION" ]]; then
+      SPECS_REGION="$(
+        setopt PIPE_FAIL
+        /usr/bin/curl -q -fsS --max-time 3 --max-filesize 4096 https://www.cloudflare.com/cdn-cgi/trace 2>/dev/null |
+          LC_ALL=C /usr/bin/awk '/^loc=/ {n++; if ($0 ~ /^loc=[A-Z][A-Z]$/) code=substr($0,5)} END {if (n==1) print code}'
+      )" || SPECS_REGION=unknown
+    fi
+    case "$SPECS_REGION" in
+      CN|cn) SPECS_REGION=CN; log_message 'ℹ 大陆出口，优先核验已有清华镜像和 CDN。' ;;
+      XX|T1) SPECS_REGION=unknown ;;
+      [A-Z][A-Z]) log_message 'ℹ 境外出口仅探测官方 CDN 和 GitHub Specs。' ;;
+      *) SPECS_REGION=unknown ;;
+    esac
+  fi
   create_probe_workspace # 为本次网络请求创建可安全回收的专属目录。
   if [[ -n "$SAMPLE_PATH" ]] || discover_sample_path; then
     validate_sample_path

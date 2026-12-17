@@ -54,7 +54,7 @@ Stability 测试显式使用 `<Pod>-Unit-Stability` scheme：仅含头文件的 
 
 CI 从审阅过的 Pod 清单和各 Pod 的 `Stability` test_spec 核对必跑项目。构建脚本 JobsAppIconRibbon 运行自己的 Ruby 回归。未生成 JobsOCRCore.xcframework 的本地安装会略过 JobsRustOCR，定向验证该 Pod 需要先构建 SDK。
 
-主工程 ApplicationTests 在逐 Pod 矩阵前按真实 Target 校验 2 份源码、2 个类和 20 个方法；缺失、未知或重复成员均立即失败。清单包含原 17 例及新增 3 例主题测试，后续实际编译、运行与报告复核共享这份精确清单，仍要求全部执行、零失败零跳过。共享源码指纹包含真实 JobsOCBaseConfigDemoTests 目录；方法名不变而实现体或头文件改变，以及新增测试源，同样使缓存失效，并触发运行中的源码冻结门禁。`--audit-only` 同样执行库存门禁。正式测试 Target 通过 Podfile.deps 的 inherit! :search_paths 使用 CocoaPods 生成的独立测试 xcconfig，未新增 Pod；安装后、逐 Pod 编译前校验 Debug／Release 的有效搜索路径。audit-only 只允许配置文件尚未安装，不允许引用错误的配置。
+主工程 ApplicationTests 在逐 Pod 矩阵前按真实 Target 校验 2 份源码、2 个类和 24 个方法；缺失、未知或重复成员均立即失败。清单覆盖媒体选择面板、首页进度和图标布局、朋友圈主题切换等 19 项应用测试及 5 项启动检查，后续实际编译、运行与报告复核共享这份精确清单，仍要求全部执行、零失败零跳过。共享源码指纹包含真实 JobsOCBaseConfigDemoTests 目录；方法名不变而实现体或头文件改变，以及新增测试源，同样使缓存失效，并触发运行中的源码冻结门禁。`--audit-only` 同样执行库存门禁。正式测试 Target 通过 Podfile.deps 的 inherit! :search_paths 使用 CocoaPods 生成的独立测试 xcconfig，未新增 Pod；安装后、逐 Pod 编译前校验 Debug／Release 的有效搜索路径。audit-only 只允许配置文件尚未安装，不允许引用错误的配置。
 
 XCTest 还核验真实 `.xcresult` 摘要，记录执行、通过、失败与跳过数量；命令退出为 0，但没有执行用例、全跳过、存在失败或无法解析结果时，仍判定验证失败。
 

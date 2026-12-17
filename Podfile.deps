@@ -179,6 +179,7 @@ def byJobsDo
   pod 'JobsAppIconRibbon',           :path => './JobsByPods/JobsAppIconRibbon@Pods'
   pod 'This',                        :path => './JobsByPods/This@Pods',                                         :testspecs => ['Stability']
   pod 'JobsAPIs',                    :path => './JobsByPods/JobsAPIs@Pods',                                     :testspecs => ['Stability']
+  pod 'JobsMobileDB',                :path => './JobsByPods/JobsMobileDB@Pods',                                 :testspecs => ['Stability']
   pod 'JobsMakes',                   :path => './JobsByPods/JobsMakes@Pods', :modular_headers => true,          :testspecs => ['Stability']
   pod 'JobsBlock',                   :path => './JobsByPods/JobsBlock@Pods',                                    :testspecs => ['Stability']
   pod 'JobsClass',                   :path => './JobsByPods/JobsClass@Pods',                                    :testspecs => ['Stability']

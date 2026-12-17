@@ -831,6 +831,7 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
                 @"FMDB_VC": @"cylinder",
                 @"Realm_VC": @"externaldrive",
                 @"JobsWCDBDemoVC": @"cylinder.split.1x2",
+                @"JobsMobileDBDemoVC": @"externaldrive.badge.checkmark",
                 @"JobsObjectBoxDemoVC": @"shippingbox",
                 @"PointLabTestVC": @"list.bullet",
                 @"WidgetVC": @"apps.iphone",
@@ -1161,8 +1162,16 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
     self.byPinnedSectionStyle(NO);
     self.byItems(sectionModel.dataMutArr.copy ?: @[]);
     _showsDatabaseGroups = [sectionModel.title isEqualToString:@"数据库".jobsTr()];
-    _nativeDatabaseRowCount = _showsDatabaseGroups &&
-        [NSStringFromClass(self.items.firstObject.cls) isEqualToString:@"CoreDataVC"] ? 1 : 0;
+    _nativeDatabaseRowCount = 0;
+    if (_showsDatabaseGroups) {
+        for (UIViewModel *item in self.items) {
+            NSString *name = NSStringFromClass(item.cls);
+            if (![name isEqualToString:@"CoreDataVC"] && ![name isEqualToString:@"JobsMobileDBDemoVC"]) {
+                break;
+            }
+            _nativeDatabaseRowCount++;
+        }
+    }
     if (JobsOCCoverageGestureProbeEnabled()) {
         Class firstClass = self.items.firstObject.cls;
         self.headerView.accessibilityIdentifier = firstClass

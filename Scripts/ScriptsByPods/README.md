@@ -19,6 +19,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+安装与更新共用 [终端输出说明](jobs_pod_output.rb/README.md) 中的 `jobs_pod_output.rb`。移动工程时保留同名目录，项目根目录终端、Xcode、Sourcetree 与 Finder 入口均可使用它。
+
 本目录统一管理自动化测试、开发工具和 [**CocoaPods**](https://cocoapods.org/) 生命周期辅助脚本；自动执行以工程根目录 [Podfile](../../Podfile) 的实际挂载为准，目录中存在脚本不代表它会自动运行。
 
 每个自维护脚本都由同名（含扩展名）目录包装，目录内保存真实脚本与对应 README。Shell 入口使用 `【MacOS】`，Xcode Behavior 专用入口使用 `【MacOS@Xcode】`；Ruby 辅助模块与回归脚本保留 `.rb` 名称，不添加系统宿主前缀。复制时保留完整目录和相对依赖。

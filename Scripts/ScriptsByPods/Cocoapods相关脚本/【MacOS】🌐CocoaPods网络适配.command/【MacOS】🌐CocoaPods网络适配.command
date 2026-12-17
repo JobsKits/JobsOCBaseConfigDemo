@@ -470,7 +470,7 @@ intro_line() {
 # 先说明只读边界，确认前不创建日志或发送网络请求。
 show_script_intro_and_wait() {
   intro_line title 'CocoaPods 网络适配诊断'
-  intro_line body '1、测试 AMPopTip 的真实 Git tag 查询，并尝试机器上已配置、已启用的代理。'
+  intro_line body '1、验证 AMPopTip 的真实 Git tag。超过 3 秒或失败且未指定代理时，比较机器上已启用的代理。'
   intro_line body '2、只影响诊断子进程；不启动 pod install，不修改全局 Git、系统代理或依赖文件。'
   intro_line body '3、摘要写入系统临时目录的 jobs-cocoapods-network.log，不写代理地址或认证信息；按 Ctrl+C 可取消。'
   if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then

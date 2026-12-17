@@ -28,6 +28,10 @@
 
 - `JOBS_POD_INSTALL_PURE` 或 `JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS` 任一启用时，`JobsCocoaPodsSource.apply!` 强制使用 `probe: false`：不调用同包 Shell、不执行网络测速，保留本地公共源配置和锁文件处理；显式传入 `probe: true` 也不能覆盖此开关。Xcode 通用入口的基础模式自动设置这两个开关，完整模式保留用户已有配置。此约定不等于 CocoaPods 本身离线。
 
+- 选择官方 CDN 时，`install_trunk_fallback!` 只在 `pod install` 和 `pod update` 期间挂到 `Pod::TrunkSource`。基础模式跳过测速，仍保留[同一 URL 的 HTTP/1.1 重试](../README.md)。
+
+- 自动选源仅在确认中国大陆出口后探测已登记且样本匹配的清华镜像。境外和地区未知时，仅在官方 CDN 与 GitHub Specs 之间选择。显式指定的 `cdn` 或 `git` 保持不变。
+
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、运行与验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 在本目录执行：
