@@ -4,6 +4,305 @@
 # - 核心用途：双击安装Cocoapods。
 # - 影响范围：本机开发工具或用户环境配置；脚本所在工程或指定目标中的文件。
 # - 运行提示：先阅读自述并按回车确认，按 Ctrl+C 取消。
+# >>> Jobs Homebrew regional downloads >>>
+# 仅在已决定下载时查出口。响应只取地区码，不记录 IP。
+jobs_brew_region() {
+  local region="" trace=""
+  trace="$(/usr/bin/curl -q -fsS --proto '=https' --connect-timeout 2 --max-time 3 --max-filesize 4096 \
+    https://www.cloudflare.com/cdn-cgi/trace 2>/dev/null)" || trace=""
+  region="$(printf '%s\n' "$trace" | LC_ALL=C /usr/bin/awk '/^loc=/{n++; if ($0 ~ /^loc=[A-Z][A-Z]$/) code=substr($0,5)} END{if (n==1) print code}')"
+  case "$region" in XX|T1|'') printf '%s\n' unknown ;; *) printf '%s\n' "$region" ;; esac
+}
+
+# >>> Jobs RubyGems regional downloads >>>
+# 只对默认公共源做有限采样，定制源、凭证和显式空值交还原工具。
+jobs_gem_source() (
+  local gem_command="$1" region="" sources="" cfg="" url="" stats="" rate=0 best=0 selected="" sample=""
+  local upstream=https://rubygems.org/ mirror=https://mirrors.tuna.tsinghua.edu.cn/rubygems/
+  [ -z "${RUBYGEMS_HOST+x}${GEMRC+x}${GEM_HOST_API_KEY+x}${BUNDLE_GEMFILE+x}" ] || return 0
+  for cfg in /etc/gemrc "$HOME/.gemrc" "${XDG_CONFIG_HOME:-$HOME/.config}/gem/gemrc"; do
+    [ ! -e "$cfg" ] || return 0
+  done
+  sources="$("$gem_command" sources --list 2>/dev/null)" || return 0
+  [ "$(printf '%s\n' "$sources" | /usr/bin/awk '/:\/\//{print $1}')" = "$upstream" ] || return 0
+  sample="$(/usr/bin/mktemp "${TMPDIR:-/tmp}/jobs-gem.XXXXXXXX")" || return 1
+  trap '/bin/rm -f -- "$sample"' EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  region="${JOBS_DOWNLOAD_REGION:-$(jobs_brew_region)}"
+  case "$region" in CN|cn) set -- "$mirror" "$upstream" ;; *) set -- "$upstream" ;; esac
+  for url in "$@"; do
+    stats="$(/usr/bin/curl -q -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 2 --max-time 4 \
+      --range 0-32767 --max-filesize 32768 -o "$sample" -w '%{http_code} %{size_download} %{speed_download}' \
+      "${url}specs.4.8.gz" 2>/dev/null)" || {
+        rate=$?
+        case "$rate" in 129|130|143) return "$rate" ;; esac
+        continue
+      }
+    case "$stats" in '206 32768 '*) ;; *) continue ;; esac
+    [ "$(/usr/bin/od -An -tx1 -N2 "$sample" | /usr/bin/tr -d '[:space:]')" = 1f8b ] || continue
+    rate="${stats##* }"; rate="${rate%%.*}"
+    case "$rate" in ''|*[!0-9]*) continue ;; esac
+    if [ "$rate" -gt "$best" ]; then best="$rate"; selected="$url"; fi
+    [ "$best" -lt 131072 ] || break
+  done
+  if [ -n "$selected" ]; then
+    printf 'RubyGems %s → %s（%s KiB/s）\n' "$region" "$selected" "$((best/1024))" >&2
+    printf '%s\n' "$selected"
+  fi
+)
+jobs_gem_via_route() {
+  local jobs_gem_selected=""
+  jobs_gem_selected="$(jobs_gem_source "$1")" || return $?
+  shift
+  [ -z "$jobs_gem_selected" ] || set -- "$@" --clear-sources --source "$jobs_gem_selected"
+  "$@"
+}
+# <<< Jobs RubyGems regional downloads <<<
+
+
+# 保留用户环境和 brew.env 中的源、认证、代理与空值，不转发凭据。
+jobs_brew_pinned() {
+  local prefix="$1" cfg base="${XDG_CONFIG_HOME:-${HOMEBREW_XDG_CONFIG_HOME:-}}"
+  local keys='HOMEBREW_(API_DOMAIN|BOTTLE_DOMAIN|ARTIFACT_DOMAIN(_NO_FALLBACK)?|BREW_GIT_REMOTE|CORE_GIT_REMOTE|NO_INSTALL_FROM_API|CURLRC|CURL_PATH|CURL_SPEED_(TIME|LIMIT)|DOCKER_REGISTRY_(BASIC_AUTH_)?TOKEN|GITHUB_PACKAGES_AUTH)'
+  [ -z "${HOMEBREW_API_DOMAIN+x}\
+${HOMEBREW_BOTTLE_DOMAIN+x}\
+${HOMEBREW_ARTIFACT_DOMAIN+x}\
+${HOMEBREW_ARTIFACT_DOMAIN_NO_FALLBACK+x}\
+${HOMEBREW_CURLRC+x}\
+${HOMEBREW_CURL_PATH+x}\
+${HOMEBREW_DOCKER_REGISTRY_TOKEN+x}\
+${HOMEBREW_DOCKER_REGISTRY_BASIC_AUTH_TOKEN+x}\
+${HOMEBREW_GITHUB_PACKAGES_AUTH+x}\
+${HOMEBREW_BREW_GIT_REMOTE+x}\
+${HOMEBREW_CORE_GIT_REMOTE+x}\
+${HOMEBREW_NO_INSTALL_FROM_API+x}\
+${HOMEBREW_CURL_SPEED_TIME+x}\
+${HOMEBREW_CURL_SPEED_LIMIT+x}" ] || return 0
+  if [ -n "$base" ]; then base="$base/homebrew"; else base="$HOME/.homebrew"; fi
+  for cfg in /etc/homebrew/brew.env "$prefix/etc/homebrew/brew.env" "$base/brew.env"; do
+    [ -e "$cfg" ] || continue
+    [ -r "$cfg" ] || return 0
+    /usr/bin/grep -Eiq "^[[:space:]]*(export[[:space:]]+)?($keys|(http|https|all|no)_proxy)[[:space:]]*(=|$)" "$cfg" && return 0
+  done
+  return 1
+}
+
+# 只采信完整的首段与文件类型。探测样本不写入 Homebrew 缓存。
+jobs_brew_sample() {
+  local url="$1" family="$2" sample="$3" stats magic
+  shift 3
+  case "$url" in
+    https://ghcr.io/v2/homebrew/core/*) set -- -H 'Authorization: Bearer QQ==' ;;
+    *) set -- ;;
+  esac
+  stats="$(/usr/bin/curl -q -fsSL --proto '=https' --proto-redir '=https' "--$family" "$@" \
+    --connect-timeout 2 --max-time 4 --range 0-65535 --max-filesize 65536 \
+    -D "$sample.headers" -o "$sample" -w '%{http_code} %{size_download} %{speed_download}' "$url" 2>/dev/null)" || return 1
+  case "$stats" in '206 65536 '*) ;; *) return 1 ;; esac
+  LC_ALL=C /usr/bin/grep -Eiq '^content-range:[[:space:]]*bytes 0-65535/[0-9]+[[:space:]]*$' "$sample.headers" || return 1
+  magic="$(/usr/bin/od -An -tx1 -N2 "$sample" | /usr/bin/tr -d '[:space:]')"
+  case "$url/$magic" in *.json/7b*|*.json/5b*|*.tar.gz/1f8b|*/blobs/sha256:*/1f8b) ;; *) return 1 ;; esac
+  stats="${stats##* }"
+  printf '%s\n' "${stats%%.*}"
+}
+
+# 从当前 brew 解析的实际包名和摘要构造等价探测。未识别时仅验证 API。
+jobs_brew_object() {
+  local binary="$1" action="$2" item="" filename="" tag="" blob="" cached
+  local cache="${HOMEBREW_CACHE:-$HOME/Library/Caches/Homebrew}"
+  shift 2
+  for cached in "$cache"/api/internal/packages.*.jws.json; do
+    [ -f "$cached" ] || continue
+    cached="${cached##*/}"
+    case "$cached" in *[!a-zA-Z0-9._-]*) continue ;; esac
+    mirror_path="api/internal/$cached"
+    direct="https://formulae.brew.sh/$mirror_path"
+    break
+  done
+  case "$action" in install|upgrade|reinstall|fetch) ;; *) return 0 ;; esac
+  for item in "$@"; do
+    case "$item" in --cask|--build-from-source|-s) return 0 ;; -*) item=""; continue ;; *) break ;; esac
+  done
+  if [ -z "$item" ] && [ "$action" = upgrade ]; then
+    item="$("$binary" outdated --formula --quiet 2>/dev/null | /usr/bin/sed -n '1p')" || return 0
+  fi
+  item="${item#homebrew/core/}"
+  case "$item" in ''|-*|*[!a-zA-Z0-9_.@-]*) return 0 ;; esac
+  filename="$("$binary" --cache --formula "$item" 2>/dev/null)" || return 0
+  filename="${filename##*/}"
+  case "$filename" in *[!a-zA-Z0-9_.@-]*) return 0 ;; *--"$item"--*.bottle*.tar.gz) ;; *) return 0 ;; esac
+  filename="${filename#*--}"
+  tag="${filename%.bottle*}"
+  tag="${tag##*.}"
+  [ -x /usr/bin/jq ] || return 0
+  blob="$("$binary" info --formula --json=v2 "$item" 2>/dev/null | /usr/bin/jq -er --arg tag "$tag" --arg name "$item" '
+    .formulae[0] | select(.tap=="homebrew/core" and .name==$name) | .bottle.stable.files[$tag] |
+    select(.sha256 | test("^[a-f0-9]{64}$")) | select(.url==("https://ghcr.io/v2/homebrew/core/"+($name | gsub("@";"/"))+"/blobs/sha256:"+ .sha256)) | .url' 2>/dev/null)" || return 0
+  direct="$blob"
+  mirror_path="${item//@/%40}-${filename#*--}"
+}
+
+# 同一组 IPv4/IPv6 并行试取。仅明确大陆出口时探测境内镜像，重试也遵守地区限制。
+jobs_brew_routes() (
+  [ -z "${ZSH_VERSION:-}" ] || setopt LOCAL_OPTIONS NO_NOMATCH
+  local IFS=" " url=""
+  local binary="$1" prefix region group groups root family work speed best=0 pid pids="" n=0
+  local mirror_path=api/formula.jws.json direct=https://formulae.brew.sh/api/formula.jws.json
+  local tuna=https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles ustc=https://mirrors.ustc.edu.cn/homebrew-bottles
+  export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ANALYTICS=1 HOMEBREW_API_AUTO_UPDATE_SECS=86400
+  prefix="$("$binary" --prefix 2>/dev/null)" || return 1
+  case "$prefix" in /*) ;; *) return 1 ;; esac
+  if jobs_brew_pinned "$prefix"; then printf '%s\n' pinned; return 0; fi
+  for url in "$@"; do
+    case "$url" in
+      "$binary"|homebrew/core/*|homebrew/cask/*) ;;
+      */*|--dry-run|--help) printf '%s\n' pinned; return 0 ;;
+    esac
+  done
+  region="${JOBS_DOWNLOAD_REGION:-$(jobs_brew_region)}"
+  groups=direct
+  case "$region" in
+    CN|cn)
+      groups="mirror direct"
+      [ -z "${JOBS_BREW_AVOID:-}" ] && [ "${JOBS_BREW_RETRY_ROUND:-1}" = 1 ] || groups=all ;;
+  esac
+  jobs_brew_object "$@" || return 1
+  work="$(/usr/bin/mktemp -d "${TMPDIR:-/tmp}/jobs-brew-probe.XXXXXXXX")" || return 1
+  trap '/bin/rm -f -- "$work"/probe*; /bin/rmdir "$work" 2>/dev/null || :' EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  printf 'Homebrew 出口 %s，探测 %s\n' "$region" "$mirror_path" >&2
+  : > "$work/probe0.ok" || return 1
+  for group in $(printf '%s\n' "$groups"); do
+    pids=""
+    for root in official "$tuna" "$ustc"; do
+      case "$group/$root" in direct/https:*|mirror/official) continue ;; esac
+      [ "$groups" = direct ] || [ "$root" != "${JOBS_BREW_AVOID:-}" ] || continue
+      url="$root/$mirror_path"
+      [ "$root" != official ] || url="$direct"
+      for family in ipv4 ipv6; do
+        n=$((n+1))
+        (
+          speed="$(jobs_brew_sample "$url" "$family" "$work/probe$n")" || exit 0
+          case "$speed" in ''|*[!0-9]*|0) exit 0 ;; esac
+          printf '%s %s %s\n' "$speed" "$root" "$family" > "$work/probe$n.ok"
+        ) &
+        pids="$pids $!"
+      done
+    done
+    for pid in $(printf '%s\n' "$pids"); do wait "$pid" || :; done
+    best="$(/usr/bin/awk '($1>m){m=$1} END{printf "%.0f",m+0}' "$work"/probe*.ok 2>/dev/null)" || best=0
+    [ "$best" -lt 131072 ] || break
+    [ "$group" != mirror ] || printf 'Homebrew 首选线路不可用或低于 128 KiB/s，检测备用源。\n' >&2
+  done
+  [ "$best" -gt 0 ] || return 1
+  LC_ALL=C /usr/bin/sort -nr "$work"/probe*.ok
+)
+# 下载配置仅在这次调用有效。原执行器留在当前 Shell，保留停止标记和安装归属。
+jobs_brew_via_route() {
+  local jobs_routes="" jobs_family="" jobs_source="" jobs_bps="" jobs_rc="" jobs_result=0
+  local jobs_round="${JOBS_BREW_RETRY_ROUND:-1}" jobs_limit=32768 jobs_seconds=25
+  local -a jobs_invocation
+  jobs_invocation=("$@")
+  while [ "$#" -gt 0 ]; do
+    case "${1##*/}" in brew) break ;; esac
+    shift
+  done
+  case "${2:-}" in
+    update|upgrade|install|fetch|reinstall)
+      jobs_routes="$(jobs_brew_routes "$@")" || {
+        jobs_result=$?
+        case "$jobs_result" in 129|130|143) return "$jobs_result" ;; esac
+        printf '%s\n' 'Homebrew 未取得有效样本，沿用原下载配置。' >&2
+      }
+      ;;
+  esac
+  if [ -z "$jobs_routes" ] || [ "$jobs_routes" = pinned ]; then
+    "${jobs_invocation[@]}"
+    return $?
+  fi
+  case "$jobs_round" in ''|*[!0-9]*) jobs_round=1 ;; esac
+  if [ "$jobs_round" -ge 3 ] && [ "$((jobs_round%3))" -eq 0 ]; then
+    printf '%s\n' 'Homebrew 本轮使用原下载路径和默认速度限制。' >&2
+    "${jobs_invocation[@]}"
+    return $?
+  fi
+  if [ "$jobs_round" -gt 1 ]; then
+    jobs_limit=8192
+    jobs_seconds=45
+    case "$jobs_routes" in *$'\n'*) jobs_routes="${jobs_routes#*$'\n'}" ;; esac
+  fi
+  IFS=' ' read -r jobs_bps jobs_source jobs_family <<< "${jobs_routes%%$'\n'*}"
+  case "$jobs_source" in
+    https://mirrors.*)
+      local -x HOMEBREW_API_DOMAIN="$jobs_source/api"
+      case " $* " in *' --cask '*|*' update '*) ;; *) local -x HOMEBREW_BOTTLE_DOMAIN="$jobs_source" ;; esac
+      ;;
+  esac
+  printf 'Homebrew %s → %s (%s, %s KiB/s)\n' "$2" "$jobs_source" "$jobs_family" "$((jobs_bps/1024))" >&2
+  jobs_rc="$(/usr/bin/mktemp "${TMPDIR:-/tmp}/jobs-brew-curl.XXXXXXXX")" || return 1
+  if ! printf '%s\n' "--$jobs_family" '--connect-timeout 10' "--speed-time $jobs_seconds" "--speed-limit $jobs_limit" > "$jobs_rc"; then
+    /bin/rm -f -- "$jobs_rc"
+    return 1
+  fi
+  local -x HOMEBREW_CURLRC="$jobs_rc"
+  "${jobs_invocation[@]}" || jobs_result=$?
+  /bin/rm -f -- "$jobs_rc"
+  return "$jobs_result"
+}
+# 镜像安装器只在与独立官方内容逐字节一致后交给原安装路径。
+jobs_brew_installer() (
+  local download_status=0 dir official=https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh region
+  dir="$(/usr/bin/mktemp -d "${TMPDIR:-/tmp}/jobs-installer.XXXXXXXX")" || return 1
+  trap '/bin/rm -f -- "$dir/main" "$dir/mirror"; /bin/rmdir "$dir" 2>/dev/null || :' EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  region="${JOBS_DOWNLOAD_REGION:-$(jobs_brew_region)}"
+  set -- -q -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 5 --max-time 15 --speed-limit 8192 --speed-time 6
+  [ "$region" != cn ] || region=CN
+  if [ "$region" != CN ]; then
+    /usr/bin/curl "$@" "$official" -o "$dir/main" || {
+      download_status=$?
+      case "$download_status" in 129|130|143) return "$download_status" ;; esac
+      /bin/rm -f -- "$dir/main"
+    }
+    if [ "$download_status" -eq 0 ] && [ ! -s "$dir/main" ]; then
+      printf '%s\n' 'Homebrew 官方安装器响应为空，内容校验失败，未执行安装。' >&2
+      return 65
+    fi
+  fi
+  if [ ! -s "$dir/main" ]; then
+    if [ "$region" = CN ]; then
+      /usr/bin/curl "$@" https://mirrors.ustc.edu.cn/misc/brew-install.sh -o "$dir/mirror" || {
+        download_status=$?
+        case "$download_status" in 129|130|143) return "$download_status" ;; esac
+        /bin/rm -f -- "$dir/mirror"
+      }
+    fi
+    /usr/bin/curl "$@" -H 'Accept: application/vnd.github.raw+json' 'https://api.github.com/repos/Homebrew/install/contents/install.sh?ref=HEAD' -o "$dir/main" || {
+      download_status=$?
+      case "$download_status" in 129|130|143) return "$download_status" ;; esac
+      /usr/bin/curl "$@" "$official" -o "$dir/main" || return $?
+    }
+    if [ -s "$dir/mirror" ] && /usr/bin/cmp -s "$dir/main" "$dir/mirror"; then
+      /bin/mv "$dir/mirror" "$dir/main" || return 1
+      printf '%s\n' 'Homebrew 中科大安装器已通过官方内容核对。' >&2
+    fi
+  fi
+  if [ "$(/usr/bin/head -1 "$dir/main")" != '#!/bin/bash' ] || ! /bin/bash -n "$dir/main"; then
+    printf '%s\n' 'Homebrew 官方安装器内容校验失败，未执行安装。' >&2
+    return 65
+  fi
+  /bin/cat "$dir/main"
+)
+jobs_brew_launch_installer() {
+  local installer_text
+  installer_text="$(jobs_brew_installer)" || return $?
+  "$@" /bin/bash -c "$installer_text"
+}
+# <<< Jobs Homebrew regional downloads <<<
+
 # >>> Jobs terminal style protection v1 >>>
 # 临时保护当前终端配色，业务进程自行管理原有退出清理。
 jobs_terminal_style_run() {
@@ -614,14 +913,14 @@ install_homebrew() {
   ensure_command curl "请先确保系统可访问网络，并允许 Terminal 使用网络。"
 
   if [[ "$arch" == "arm64" ]]; then
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" || {
+    jobs_brew_launch_installer || {
       error_echo "❌ Homebrew 安装失败（arm64）"
       pause_to_exit
       exit 1
     }
     brew_bin="/opt/homebrew/bin/brew"
   else
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" || {
+    jobs_brew_launch_installer || {
       error_echo "❌ Homebrew 安装失败（x86_64）"
       pause_to_exit
       exit 1
@@ -656,7 +955,7 @@ install_fzf() {
 
   if ! command -v fzf &>/dev/null; then
     note_echo "📦 未检测到 fzf，正在通过 Homebrew 安装..."
-    brew install fzf || { error_echo "❌ fzf 安装失败"; pause_to_exit; exit 1; }
+    jobs_brew_via_route brew install fzf || { error_echo "❌ fzf 安装失败"; pause_to_exit; exit 1; }
     success_echo "✅ fzf 安装成功：$(fzf --version 2>/dev/null || echo 'unknown')"
     return 0
   fi
@@ -664,7 +963,7 @@ install_fzf() {
   # 已安装：是否升级（回车跳过，任意字符升级）
   if confirm_upgrade "fzf"; then
     info_echo "⏳ 正在升级 fzf..."
-    brew upgrade fzf || { error_echo "❌ fzf 升级失败"; return 1; }
+    jobs_brew_via_route brew upgrade fzf || { error_echo "❌ fzf 升级失败"; return 1; }
     brew cleanup || { warn_echo "⚠️ brew cleanup 执行时有警告"; }
     success_echo "✅ fzf 已升级到最新版本：$(fzf --version 2>/dev/null || echo 'unknown')"
   else
@@ -680,7 +979,7 @@ ensure_brew_ruby() {
     success_echo "✅ Homebrew Ruby 已安装"
   else
     note_echo "💎 未检测到 Homebrew Ruby，正在安装..."
-    brew install ruby || { error_echo "❌ Ruby 安装失败"; pause_to_exit; exit 1; }
+    jobs_brew_via_route brew install ruby || { error_echo "❌ Ruby 安装失败"; pause_to_exit; exit 1; }
     success_echo "✅ Ruby 安装成功"
   fi
 
@@ -695,42 +994,7 @@ ensure_brew_ruby() {
   info_echo "Gem : $(gem -v 2>/dev/null || echo 'not found')"
 }
 
-# ================================== RubyGems 源（可选） ==================================
-is_in_china() {
-  ensure_command curl "无法访问网络，跳过根据 IP 判断。" || return 1
-
-  local json
-  json=$(curl -s --max-time 3 https://ipinfo.io || true)
-  [[ -z "$json" ]] && return 1
-
-  if command -v jq &>/dev/null; then
-    local country
-    country=$(echo "$json" | jq -r '.country' 2>/dev/null || true)
-    [[ "$country" == "CN" ]] && return 0 || return 1
-  fi
-
-  # 无 jq：用简单 grep 兜底
-  echo "$json" | grep -q '"country"[[:space:]]*:[[:space:]]*"CN"'
-}
-
-set_gem_source() {
-  command -v gem &>/dev/null || { warn_echo "⚠️ gem 不可用，跳过 RubyGems 源设置"; return 0; }
-
-  if is_in_china; then
-    gem sources --remove https://rubygems.org/ 2>/dev/null || true
-    gem sources --add https://gems.ruby-china.com/ 2>/dev/null || true
-    note_echo "🇨🇳 检测到可能在中国网络环境：已切换 RubyGems 源为 ruby-china"
-  else
-    gem sources --remove https://gems.ruby-china.com/ 2>/dev/null || true
-    gem sources --add https://rubygems.org/ 2>/dev/null || true
-    note_echo "🌐 使用官方 RubyGems 源"
-  fi
-
-  info_echo "📦 当前 RubyGems 源列表："
-  gem sources -l | tee -a "$LOG_FILE" || true
-}
-
-# ================================== CocoaPods 安装 ==================================
+# ================================== 当前命令使用自适应 RubyGems 源 ==================================
 install_cocoapods() {
   ensure_command brew "Homebrew 不可用，无法安装 CocoaPods。"
 
@@ -740,13 +1004,12 @@ install_cocoapods() {
   fi
 
   note_echo "📦 正在通过 Homebrew 安装 CocoaPods（推荐/最稳）..."
-  brew install cocoapods || {
+  jobs_brew_via_route brew install cocoapods || {
     warn_echo "⚠️ brew 安装 CocoaPods 失败，尝试改用 gem 安装（使用 Homebrew Ruby）"
 
     ensure_brew_ruby
-    set_gem_source
 
-    gem install cocoapods -N || { error_echo "❌ gem 安装 CocoaPods 失败"; pause_to_exit; exit 1; }
+    jobs_gem_via_route gem gem install cocoapods -N || { error_echo "❌ gem 安装 CocoaPods 失败"; pause_to_exit; exit 1; }
   }
 
   if ! command -v pod &>/dev/null; then

@@ -26,11 +26,11 @@
     "Libs/JobsOCBaseCustomizeUIKitCore/UIButton/UIButton+Category/UIButtonMake/UIButton+TextView/UIButton+TextView.m",
     "Libs/OCBaseConfig/JobsMixFunc/JobsNavigationTransitionMgr/JobsNavigationTransitionMgrHeader.h",
     "Libs/OCBaseConfig/JobsMixFunc/JobsClockView/JobsClockViewHeader.h",
-    "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@钟/JobsClockDemoVC/JobsClockDemoVC.m",
+    "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@Timer/Demo@钟/JobsClockDemoVC/JobsClockDemoVC.m",
     "Libs/JobsOCBaseCustomizeUIKitCore/NSObject/NSObject+Category/NSObject+Extra/NSObject+Extra.m",
     "Libs/JobsOCBaseCustomizeUIKitCore/UIView/UIView+Category/UIView+Gesture/UIView+Gesture.m",
     "Libs/JobsOCDSL/UIKit/UIView+DSLs/UIView+Gesture/UIView+Gesture/UIView+Gesture.m",
-    "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@本地通知/ViewController/LocalNotificationsVC.m"
+    "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@本地通知/ViewController/LocalNotificationsVC.m"
   ],
   "untouched_legacy_sources": [
     "Libs/PodsManual/FMDatabase+Manager",
@@ -264,7 +264,7 @@
     ]
   },
   "ui_notifications_observation_sync": {
-    "source": "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@本地通知/ViewController/LocalNotificationsVC.m",
+    "source": "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@本地通知/ViewController/LocalNotificationsVC.m",
     "scope": "Jobs自有.m补同源DEBUG观察接线；admin头与现有真实长按手势/业务逻辑不改",
     "identifier": "jobs.coverage.longPress.LocalNotificationsVC.btn",
     "callbacks": [

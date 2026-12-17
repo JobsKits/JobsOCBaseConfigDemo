@@ -12,7 +12,7 @@
 "./Scripts/tools/【MacOS】websocket_chat.command/【MacOS】websocket_chat.command"
 ```
 
-按回车后，脚本通过运行版本命令检查已有的 Dart SDK。找不到可用 SDK 时，输入大写 `YES` 才会下载并校验官方稳定版独立 SDK，安装到 `~/Library/Application Support/JobsWebSocketChat/SDKs/`。直接回车可取消。该目录中的健康 SDK 可被其他工程的联调工具复用。[Dart SDK 下载说明](https://dart.dev/get-dart/archive)
+按回车后，脚本通过运行版本命令检查已有的 Dart SDK。找不到可用 SDK 时，输入大写 `YES` 才会下载并校验官方稳定版独立 SDK，安装到 `~/Library/Application Support/JobsWebSocketChat/SDKs/`。仅中国大陆出口优先使用 CFUG 归档，版本和 SHA-256 来自官方。境外和地区未知时只在官方地址间重试，连续 20 秒低于 64 KiB/s 时尝试备用线路。直接回车可取消。该目录中的健康 SDK 可被其他工程的联调工具复用。[Dart SDK 下载说明](https://dart.dev/get-dart/archive)
 
 ## 二、手机和终端互发消息
 

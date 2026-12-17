@@ -3180,6 +3180,7 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
             return @"Timer".jobsTr();
         }
         if (viewModel.cls == CoreDataVC.class ||
+            viewModel.cls == JobsMobileDBDemoVC.class ||
             viewModel.cls == FMDB_VC.class ||
             viewModel.cls == Realm_VC.class ||
             viewModel.cls == JobsWCDBDemoVC.class ||
@@ -4269,6 +4270,11 @@ static UIImage *JobsOCDemoRowIconNamed(NSString *name){
                      .bySubTitle(@"User 模型定义姓名与年龄，SQLite 文件保存实际记录。本页仅演示本地持久化。".jobsTr())
                      .byCls(CoreDataVC.class);
             })).byImage(JobsOCDemoRowIconNamed(@"CoreDataDatabaseIcon")));
+            data.add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
+                model.byTitle(@"JobsMobileDB")
+                     .bySubTitle(@"SQLite · WAL")
+                     .byCls(JobsMobileDBDemoVC.class);
+            })));
             data.add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
                 model.byTitle(@"FMDB示例".jobsTr())
                      .bySubTitle(@"增删查改".jobsTr())

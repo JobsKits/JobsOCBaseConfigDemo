@@ -26,6 +26,8 @@ build/
 # Build products
 *.a
 !lib.a
+!/Frameworks/JobsMobileDB.xcframework/ios-arm64/libJobsMobileDB.a
+!/Frameworks/JobsMobileDB.xcframework/ios-arm64_x86_64-simulator/libJobsMobileDB.a
 *.o
 *.lo
 *.la

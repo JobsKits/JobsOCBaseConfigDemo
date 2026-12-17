@@ -25,6 +25,8 @@
 
 实际安装仍执行 `pod install`，无需换日常命令；[Podfile](../../../../Podfile) 会先同步准备当前安装进程的网络环境，再执行原有公共源选择。脚本包缺失或初始化异常只告警，继续原 CocoaPods 流程。
 
+Git 引用探测达到 3 秒或失败时，若未指定代理，才并发比较系统已启用的代理。保留显式代理及空值。已审核的 GitHub 归档回退连续 12 秒低于 16 KiB/s 时停止，交回原 Git 错误。
+
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、目录与挂载 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 文件 | 职责 |
@@ -40,11 +42,11 @@ Podfile 在现有本地任务保护模块之后、公共 Specs 选择之前同�
 
 1、设置了 `JOBS_POD_PROXY_URL` 时，先验证这个明确的代理；未设置或不可用时，测试当前进程原有环境与 Git 配置。
 
-2、当前链路不可用时，通过 macOS `scutil --proxy` 读取已经启用的 HTTPS / HTTP / SOCKS 手工代理，去重后并发测试。HTTPS 系统代理按 HTTP CONNECT 处理，SOCKS 使用 `socks5h` 交由代理解析 DNS。不执行 PAC、不扫描端口、不猜代理地址，也不安装代理软件。
+2、原链路缓慢或不可用且没有固定代理时，通过 macOS `scutil --proxy` 读取已经启用的 HTTPS / HTTP / SOCKS 手工代理，去重后并发测试。HTTPS 系统代理按 HTTP CONNECT 处理，SOCKS 使用 `socks5h` 交由代理解析 DNS。不执行 PAC、不扫描端口、不猜代理地址，也不安装代理软件。
 
 3、每条候选用真实 `git ls-remote` 查询 `andreamazz/AMPopTip` 的 `4.12.0` tag，并校验对象 ID 与引用名。默认每轮最多 `6` 秒，系统候选共用一轮并发等待；显式代理、原链路、系统候选最多三轮，读取系统配置另限时 `1` 秒。使用独立进程组，超时终止 Git 及其传输子进程。
 
-4、优先复用已验证的原链路。选中代理时，临时设置当前 Ruby 进程的代理环境变量，Git 另追加 GitHub URL 范围的 `GIT_CONFIG_COUNT` 配置，保留此前的配置项与 `NO_PROXY`。后续 Git、curl 和 CocoaPods HTTP 请求继承本次环境；Ruby 进程退出时恢复本模块覆盖的变量。不写全局 Git、系统代理或 shell profile。
+4、优先复用 3 秒内验证通过的原链路。选中代理时，临时设置当前 Ruby 进程的代理环境变量，Git 另追加 GitHub URL 范围的 `GIT_CONFIG_COUNT` 配置，保留此前的配置项与 `NO_PROXY`。后续 Git、curl 和 CocoaPods HTTP 请求继承本次环境；Ruby 进程退出时恢复本模块覆盖的变量。不写全局 Git、系统代理或 shell profile。
 
 Git 的临时代理配置限定 GitHub URL 范围；curl / CocoaPods 的环境代理作用于当前安装进程及其子进程，不能像 Git 配置一样按仓库精细限定。全部候选失败时，保留原环境并告警，继续归档回退及正常安装；这不表示网络已经恢复。
 

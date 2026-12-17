@@ -317,6 +317,20 @@ class IntegratedModeRegression < Minitest::Test
     assert_manifest_rejected(/文件不存在/)
   end
 
+  def test_rejects_stale_production_path_after_file_moves
+    build_fixture
+    old_path = @manifest['components'].first.fetch('production_sources').first
+    new_path = 'Libs/Section@Timer/Production.m'
+    FileUtils.mkdir_p(File.join(@root, File.dirname(new_path)))
+    File.rename(File.join(@root, old_path), File.join(@root, new_path))
+    assert_manifest_rejected(/文件不存在：#{Regexp.escape(old_path)}/)
+
+    @manifest['components'].first['production_sources'] = [new_path]
+    save_manifest
+    registered = JobsStabilityIntegrated.read_manifest(@root)
+    assert_equal [new_path], registered['components'].first['production_sources']
+  end
+
   def test_rejects_parent_traversal_even_when_file_exists
     build_fixture
     File.write(File.join(@temporary, 'Outside.m'), '@implementation Outside @end')

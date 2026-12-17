@@ -319,7 +319,11 @@ class JobsCocoaPodsPodfileIntegrationTest < Minitest::Test
     boundary = lines.index { |line| line.match?(/^\s*install!\s+['"]cocoapods['"]/) }
     raise '未找到 Podfile install! 边界，拒绝执行完整 Podfile' unless boundary
 
-    @podfile_prefix = lines.take(boundary).join
+    # 仅隔离真实终端输出接管，网络挂载仍执行原 Podfile 前置段。
+    @podfile_prefix = lines.take(boundary).reject do |line|
+      line.match?(%r{\Arequire_relative 'Scripts/ScriptsByPods/jobs_pod_output\.rb/jobs_pod_output\.rb'\s*\z}) ||
+        line.strip == 'JobsPodOutput.attach!'
+    end.join
   end
 
   def test_install_prepares_network_and_archive_before_specs

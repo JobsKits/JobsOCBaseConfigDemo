@@ -25,6 +25,8 @@
 
 测速只决定本次安装使用哪个公共 Specs 源。Podfile 会先同步调用独立的 [CocoaPods 网络适配包](<../【MacOS】🌐CocoaPods网络适配.command/README.md>)，实测当前 Git 链路与已有代理，让本包的探测和后续源码下载继承同一本次环境；仅已核验的 AMPopTip 4.12.0 发布请求可在 Git 网络失败后回退官方归档。其余下载保留 CocoaPods 原行为，选源成功仍不代表所有依赖下载成功。
 
+自动选源时，大陆出口优先使用本机已登记且样本匹配的[清华 Specs 镜像](https://mirrors.tuna.tsinghua.edu.cn/help/CocoaPods/)和可用 CDN。境外和地区未知时，只比较官方 CDN 与 GitHub。即使官方超时或不可用，也不会自动探测本机已登记的大陆镜像。指定 `cdn` 或 `git` 时保持指定源。地区探测最多 3 秒，仅从 Cloudflare trace 读取地区码。清华镜像仅在已缓存指定版本的有效 podspec 且远端 HEAD 可用时参与，GitHub HEAD 同时可核验却不一致时跳过镜像。不会主动添加镜像仓库。
+
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、目录与挂载 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 文件 | 职责 |
@@ -50,10 +52,10 @@ Podfile 加载的 Ruby 适配器识别 `JOBS_POD_INSTALL_PURE` 和 `JOBS_POD_INS
 
 | 测试结果 | 自动选择 |
 | --- | --- |
-| 仅一条线路可用 | 选择可用线路。 |
-| 两条线路均可用，Git podspec GET 耗时比 CDN 少超过 15% | 选择 Git Specs。 |
+| 仅一条官方线路可用且无合格镜像 | 选择可用线路。 |
+| 地区优先规则未命中且两条官方线路均可用，Git podspec GET 耗时比 CDN 少超过 15% | 选择 Git Specs。 |
 | 两条线路均可用，耗时差异在 15% 内或 CDN 更快 | 选择 CDN。 |
-| 两条线路均失败 | 原锁文件使用 Git 且本地 Git Specs 缓存含有效样本时回用 Git，否则回退 CDN；日志明确说明没有通过网络测试。 |
+| 两条官方线路和合格镜像均失败 | 原锁文件使用 Git 且本地 Git Specs 缓存含有效样本时回用 Git，否则回退 CDN；日志明确说明没有通过网络测试。 |
 
 两条候选线路并行测试，每条线路的完整测试受同一超时限制，Git 的 GET 与 `ls-remote` 共用这段时间。响应必须是完整 JSON，且 Pod 名称、版本与样本一致；空响应、HTML 和其它普通 JSON 不计为可用。
 
@@ -81,7 +83,7 @@ pod install
 
 | 环境变量 | 默认值 / 用途 |
 | --- | --- |
-| `JOBS_POD_INSTALL_PURE` / `JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS` | 默认未设置；任一启用时 Ruby 适配器只处理本地配置与锁文件，不调用测速脚本。 |
+| `JOBS_POD_INSTALL_PURE` / `JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS` | 默认未设置；任一启用时跳过测速脚本，保留公共源映射和 CDN 请求重试。 |
 | `JOBS_SPECS_SOURCE` | `auto`，依据实测选择；`cdn` / `git` 固定本次来源，仍执行测试并报告结果。 |
 | `JOBS_SPECS_PROBE_TIMEOUT` | `8`，每条候选线路完整测试的最长等待秒数，可配置整数 `1`～`30`。 |
 | `JOBS_SPECS_CONNECT_TIMEOUT` | `2`，HTTP 连接超时秒数，可配置整数 `1`～`30`，实际不超过候选线路总超时。 |
@@ -101,6 +103,12 @@ JOBS_SPECS_SOURCE=cdn \
 `--no-repo-update` 不跳过选源测试，也不保证完全离线；缺少的 Specs 或源码仍可能需要网络。
 
 ## <span id="jobs-toc-heading-5" data-jobs-toc="v2">四、锁文件与失败边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+基础模式跳过测速。基础和完整模式的 `pod install` / `pod update` 均保留下述下载回退。
+
+下载官方 `trunk` 的索引或 podspec 时，首次 GET 保留 HTTP/2。遇到帧或流错误且没有 HTTP 响应时，适配器只在本次进程记录失败的 URL。CocoaPods 再次请求该 URL 时，适配器改用 HTTP/1.1 新连接并保留 `If-None-Match`。收到 HTTP 响应即清除标记，重定向目标按独立 URL 处理。超时、证书错误、HTTP 状态码和私有源均沿用原处理。
+
+回退提示写入标准错误，随 Xcode 入口的本次安装或更新日志保存。适配器不增加重试次数，不改全局配置。若没有剩余重试机会，CocoaPods 会直接报告失败。当前版本缺少对应队列接口时，适配器告警并保留原下载流程。
 
 选源适配器仅在当前 CocoaPods 进程中，把 `Podfile.lock` 的公共 `SPEC REPOS` 别名映射到本次所选源，保留 Pod 版本、校验和与私有源。磁盘锁文件仍只由 CocoaPods 成功安装时正常写出；模块不主动删除 `Pods` 或 `Podfile.lock`，不自动执行 `pod update` 升级，也不自动换源启动第二次安装。
 

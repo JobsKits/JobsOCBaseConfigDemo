@@ -289,6 +289,41 @@ class JobsCodeGraphInteractionTest < Minitest::Test
     assert_includes output, 'confirmed'
   end
 
+  # 模拟 Xcode 合并日志。先读到完整提示行再按回车，防止 vared 重绘时把问题擦掉。
+  def test_xcode_prompts_finish_their_own_line_before_input
+    body = <<~'ZSH'
+      setopt pipefail
+      {
+        show_script_intro_and_wait
+        codegraph_ask_to_run '是否更新 Homebrew 软件源' '' --allow-back && exit 2
+        codegraph_ask_to_run '是否升级 Node/npm' && exit 3
+        codegraph_ask_to_run '是否更新 CodeGraph' && exit 4
+        codegraph_ask_to_run '是否初始化 / 更新当前工程代码地图' --run-on-enter || exit 5
+        codegraph_ask_to_run '是否导出报告' && exit 6
+        print -r -- 'choices-complete'
+      } 2>&1 | /bin/cat
+    ZSH
+    questions = ['按回车继续', '是否更新 Homebrew', '是否升级 Node/npm', '是否更新 CodeGraph',
+                 '是否初始化 / 更新当前工程代码地图', '是否导出报告']
+    [nil, '1'].each do |plain|
+      env = { 'TERM' => 'xterm-256color', 'NO_COLOR' => plain, 'PLAIN_OUTPUT' => nil,
+              'JOBS_XCODE_POD_PROMPT_TTY' => '1' }
+      output, status = shell(body, environment: env) do |reader, writer, log|
+        questions.each do |question|
+          line = reader.each_line.find do |text|
+            log << text
+            text.include?(question)
+          end
+          refute_nil line, "未显示#{question}"
+          assert_match(/回车.*：(?:\e\[0m)?\r?\n\z/, line)
+          writer.write("\r")
+        end
+      end
+      assert status.success?, output
+      assert_includes output, 'choices-complete'
+    end
+  end
+
   def test_regular_operation_return_skips_and_nonempty_input_runs
     output, status = shell('codegraph_ask_to_run 安装测试 && print -r -- EXECUTED', input: "\n")
     refute status.success?, output
@@ -416,7 +451,7 @@ class JobsCodeGraphInteractionTest < Minitest::Test
                   'pendingChanges' => { 'added' => 0, 'modified' => 0, 'removed' => 0 })
   end
 
-  def shell(body, input: nil, environment: {})
+  def shell(body, input: nil, environment: {}, &interaction)
     setup = <<~'ZSH'
       source "$FIXTURE_LIBRARY"
       CODEGRAPH_LOG_FILE="$TMPDIR/workflow.log"
@@ -425,7 +460,7 @@ class JobsCodeGraphInteractionTest < Minitest::Test
       CODEGRAPH_BIN=fixture-codegraph
     ZSH
     env = @environment.merge(environment)
-    if input.nil?
+    if input.nil? && interaction.nil?
       output, error, status = Open3.capture3(env, '/bin/zsh', '-f', '-c', setup + body)
       return [output + error, status]
     end
@@ -435,7 +470,7 @@ class JobsCodeGraphInteractionTest < Minitest::Test
     Timeout.timeout(15) do
       PTY.spawn(env, '/bin/zsh', '-f', '-c', setup + body) do |reader, writer, pid|
         child = pid
-        writer.write(input)
+        interaction ? interaction.call(reader, writer, output) : writer.write(input)
         begin
           output << reader.read
         rescue Errno::EIO

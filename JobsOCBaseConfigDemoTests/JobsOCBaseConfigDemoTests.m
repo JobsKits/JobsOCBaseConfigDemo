@@ -79,12 +79,7 @@ static NSData *JobsMomentRenderedPixels(UIView *label) {
             XCTAssertEqual(surface.superview, sheet.view);
             if (!UIAccessibilityIsReduceMotionEnabled()) {
                 [self assertBackdrop:backdrop fadesWhileSurfaceMoves:surface];
-                NSPredicate *settled = [NSPredicate predicateWithBlock:^BOOL(id object, NSDictionary *bindings) {
-                    CALayer *layer = surface.layer.presentationLayer;
-                    return layer && fabs(layer.affineTransform.ty) < 0.5;
-                }];
-                XCTNSPredicateExpectation *entrance = [[XCTNSPredicateExpectation alloc] initWithPredicate:settled object:surface];
-                XCTAssertEqual([XCTWaiter waitForExpectations:@[entrance] timeout:1], XCTWaiterResultCompleted);
+                [self assertSheetEntranceCompleted:surface];
             }
             [sheet.view layoutIfNeeded];
             [self assertBackdropFrame:backdrop.frame matchesViewport:sheet.view.bounds];
@@ -127,6 +122,19 @@ static NSData *JobsMomentRenderedPixels(UIView *label) {
         [NSRunLoop.mainRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.008]];
     }
     XCTFail(@"遮罩应当原地渐变，只有底部面板发生位移");
+}
+
+- (void)assertSheetEntranceCompleted:(UIView *)surface {
+    // 沿用动画中段的采样间隔，避免谓词的下一次轮询落在一秒期限之外。
+    CFTimeInterval deadline = CACurrentMediaTime() + 1;
+    while (CACurrentMediaTime() < deadline) {
+        CALayer *layer = surface.layer.presentationLayer;
+        if (layer && fabs(layer.affineTransform.ty) < 0.5) {
+            return;
+        }
+        [NSRunLoop.mainRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.008]];
+    }
+    XCTFail(@"底部面板应在一秒内完成入场并回到原位");
 }
 
 - (void)assertBackdropFrame:(CGRect)backdropFrame matchesViewport:(CGRect)viewport {
@@ -292,7 +300,20 @@ static NSData *JobsMomentRenderedPixels(UIView *label) {
     label.byStopTextScroll();
 }
 
+- (JobsThemeCenter *)configuredThemeCenter {
+    // 集成测试宿主跳过业务 AppDelegate，创建视图前加载正式主题资源。
+    JobsThemeCenter *center = JobsThemeCenter.shared;
+    NSError *error = nil;
+    BOOL configured = [center configureWithResource:@"JobsThemeResources"
+                                    fileExtension:@"json"
+                                           bundle:NSBundle.mainBundle
+                                            error:&error];
+    XCTAssertTrue(configured, @"主题资源加载失败，%@", error);
+    return center;
+}
+
 - (void)testMomentsAuthorAndBodyRerenderWithTheme {
+    JobsThemeCenter *center = [self configuredThemeCenter];
     Class postClass = NSClassFromString(@"JobsAsyncUIKitMomentPost");
     Class cellClass = NSClassFromString(@"JobsAsyncUIKitMomentCell");
     XCTAssertNotNil(postClass);
@@ -314,7 +335,6 @@ static NSData *JobsMomentRenderedPixels(UIView *label) {
     XCTAssertEqualObjects(body.accessibilityIdentifier, @"jobs.asyncUIKit.moments.body.3");
     XCTAssertEqualObjects([author valueForKey:@"text"], @"👩🏽‍💻 周远");
 
-    JobsThemeCenter *center = JobsThemeCenter.shared;
     JobsThemeStyle originalStyle = center.currentStyle;
     BOOL originalFollowingSystem = center.followingSystem;
     NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
@@ -327,6 +347,7 @@ static NSData *JobsMomentRenderedPixels(UIView *label) {
         NSData *previousBody;
         for (JobsThemeStyle style in @[JobsThemeStyleLight, JobsThemeStyleDark, JobsThemeStyleLight]) {
             center.setStyle(style);
+            XCTAssertEqualObjects(center.effectiveStyle, style);
             [author layoutIfNeeded];
             [body layoutIfNeeded];
             UIColor *expected = center.resolvedColorForKey(JobsThemeColorKeyTextPrimary);
@@ -718,6 +739,7 @@ static NSData *JobsMomentRenderedPixels(UIView *label) {
     return ^{
         @jobs_strongify(self)
         if (!self) return;
+        JobsThemeCenter *center = [self configuredThemeCenter];
         UIViewController *controller = [NSClassFromString(@"JobsBluetoothDemoVC") new];
         UINavigationController *navigation = [[UINavigationController alloc] initWithRootViewController:controller];
         [navigation loadViewIfNeeded];
@@ -725,7 +747,6 @@ static NSData *JobsMomentRenderedPixels(UIView *label) {
         UITableView *table = [controller valueForKey:@"tableView"];
         UITableViewCell *cell = [table.dataSource tableView:table cellForRowAtIndexPath:
             [NSIndexPath indexPathForRow:0 inSection:0]];
-        JobsThemeCenter *center = JobsThemeCenter.shared;
         JobsThemeStyle originalStyle = center.currentStyle;
         BOOL originalFollowingSystem = center.followingSystem;
         NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
@@ -736,6 +757,7 @@ static NSData *JobsMomentRenderedPixels(UIView *label) {
         @try {
             for (JobsThemeStyle style in @[JobsThemeStyleLight, JobsThemeStyleDark, JobsThemeStyleLight]) {
                 center.setStyle(style);
+                XCTAssertEqualObjects(center.effectiveStyle, style);
                 XCTAssertEqualObjects(cell.backgroundColor, center.resolvedColorForKey(JobsThemeColorKeyBackgroundGroupedSecondary));
                 XCTAssertEqualObjects(cell.textLabel.textColor, center.resolvedColorForKey(JobsThemeColorKeyTextPrimary));
                 XCTAssertEqualObjects(cell.detailTextLabel.textColor, center.resolvedColorForKey(JobsThemeColorKeyTextSecondary));

@@ -243,7 +243,7 @@ require 'fileutils'
 require 'rbconfig'
 require_relative '../../update_readme_results.rb/update_readme_results'
 
-# 用途：验证派生图标不污染源码指纹，而原始图标、配置和生成器变更会使构建缓存失效。
+# 用途：区分派生图标与真实输入，核验源码、图标配置和数据库交付包的指纹。
 # 运行：终端用 ruby 执行本文件，或由现有 CI 调用；属于脚本回归，不加入主 App 或 XCTest Target。
 
 checks = 0
@@ -367,4 +367,30 @@ Dir.mktmpdir('jobs-application-test-sources-') do |root|
   File.delete(added)
   assert.call(source_fingerprint(root, 'fixture Xcode') == body_changed, 'removing the added test source did not restore its prior content identity')
 end
+
+Dir.mktmpdir('jobs-mobile-db-fingerprint-') do |root|
+  package = File.join(root, 'Frameworks/JobsMobileDB.xcframework')
+  inputs = [File.join(package, 'Info.plist')]
+  %w[ios-arm64 ios-arm64_x86_64-simulator].each do |slice|
+    headers = File.join(package, slice, 'Headers')
+    FileUtils.mkdir_p(headers)
+    inputs << File.join(package, slice, 'libJobsMobileDB.a')
+    inputs << File.join(headers, 'module.modulemap') << File.join(headers, 'jmdb_demo.h')
+  end
+  inputs.each { |path| File.binwrite(path, 'original') }
+  other = File.join(File.dirname(package), 'Unrelated.xcframework')
+  FileUtils.mkdir_p(other)
+  File.binwrite(File.join(other, 'libOther.a'), 'unrelated')
+  assert.call(source_paths(root) == inputs.sort, 'unexpected database package input set')
+  before = source_fingerprint(root, 'fixture Xcode')
+  inputs.each do |path|
+    File.binwrite(path, 'modified')
+    assert.call(source_fingerprint(root, 'fixture Xcode') != before, "content change missed: #{path}")
+    File.unlink(path)
+    assert.call(source_fingerprint(root, 'fixture Xcode') != before, "missing input ignored: #{path}")
+    File.binwrite(path, 'original')
+    assert.call(source_fingerprint(root, 'fixture Xcode') == before, "restored input differs: #{path}")
+  end
+end
+
 puts "PASS: #{checks} source fingerprint checks"

@@ -152,7 +152,7 @@ module JobsCocoaPodsDownloadFallback
       denied = /authentication|could not read username|repository not found|remote branch .*not found|couldn't find remote ref|not our ref|reference is not a tree|unknown revision|pathspec .*did not match|requested url returned error:\s*(?:401|403|404)|http\s+(?:401|403|404)|checksum|certificate (?:verify failed|has expired)|ssl certificate problem|invalid object|index-pack|unpack-objects/i
       return false if message.match?(denied)
 
-      message.match?(/failed to connect to .+ port \d+|could not resolve (?:host|proxy)|connection (?:timed out|refused|reset)|operation timed out|ssl_connect|tls connect error|gnutls_handshake|ssl_error_(?:syscall|zero_return)|tls connection was non-properly terminated|http\/2 stream .*(?:not closed cleanly|cancel)|empty reply from server/i)
+      message.match?(/failed to connect to .+ port \d+|could not resolve (?:host|proxy)|connection (?:timed out|refused|reset)|operation timed out|operation too slow|ssl_connect|tls connect error|gnutls_handshake|ssl_error_(?:syscall|zero_return)|tls connection was non-properly terminated|http\/2 stream .*(?:not closed cleanly|cancel)|empty reply from server/i)
     end
 
     # 先在独立临时目录下载和验证；失败时保留原 Git 目标与原错误对象。
@@ -231,6 +231,7 @@ module JobsCocoaPodsDownloadFallback
           curl! ['--disable', '--fail', '--location', '--max-redirs', '0',
                  '--output', full_filename, url, '--create-dirs',
                  '--connect-timeout', CONNECT_TIMEOUT.to_s, '--max-time', DOWNLOAD_TIMEOUT.to_s,
+                 '--speed-limit', '16384', '--speed-time', '12',
                  '--retry', '0', '--proto', '=https', '--proto-redir', '=https',
                  '--user-agent', Pod::Downloader::Http.user_agent_string]
         end

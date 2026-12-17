@@ -1,60 +1,21 @@
 # **iOS@OC**<font color=red>靶场项目</font>蓝皮书📘
 
-在「功能实验室」搜索 `JobsAsyncUIKit`。从「控件全配置」点按分组标题可收起或展开该组，点按控件可打开独立示例。目录中的「异步绘制诊断」展示异步文本、图片、图形和任务状态。「朋友圈」用离线内容演示列表测量、媒体预览、点赞与评论。组件和示例都直接编入 Objective-C 主 App Target。 [模块说明](./Libs/OCBaseConfig/JobsMixFunc/JobsAsyncUIKit/README.md) · [资产盘点](./项目相关报告/App骨架功能盘点.md#jobsasyncuikit-assets)
-
-进入「基础功能与导航容器 → 九宫格」，选择「UIKit 的九宫格」或「JobsAsyncUIKit 的九宫格」，可独立体验增删、换位和混合媒体全屏分页。[UIKit 九宫格](./Libs/OCBaseConfig/JobsMixFunc/JobsMediaGrid/README.md) · [JobsAsyncUIKit 九宫格](./Libs/OCBaseConfig/JobsMixFunc/JobsAsyncMediaGrid/README.md)
-
-图文草稿编辑、可编辑九宫格与头像伸缩 Demo 共用底部资源来源面板。支持照片和视频的入口显示「📷 拍摄」「照片或视频」「从手机相册选择」及独立的「取消」。开关面板时，全屏遮罩在原位淡入淡出，只有底部面板上下滑动。
-
-在「功能实验室」搜索「联系人字母索引」。点按或拖动右侧居中的 A–Z / # 定位分组，点联系人头像或姓名显示提示。组件直接编入主 App target。 [资产盘点](./项目相关报告/App骨架功能盘点.md#contact-index-demo-20261128)
-
-在「功能实验室」搜索「下拉头像为轮播图」。点头像打开相册或照相。下拉展开后可横向浏览图片与视频，加载时转圈，右上角喇叭切换静音。含视频时手动翻页，纯图片可自动轮播。组件直接编入主 App target。 [交互要求](./项目相关报告/头像伸缩与历史轮播需求.md) · [资产盘点](./项目相关报告/App骨架功能盘点.md#avatar-history-demo-20261126)
-
-在「功能实验室」搜索「语音消息与倍速播放」，可播放预置语音、真实录音、点按轮换 1×／2×／3×／5×、拖动波形定位，并从列表左滑删除本次录音。组件直接编入主 App target。详见[语音 Demo](./项目相关报告/语音消息与倍速播放需求.md)。
-
-OCR 自建核心按源码交付，入口为 [Source/JobsOCR](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Source/JobsOCR/README.md>)；首次使用及修改源码后运行 [本地构建器](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Scripts/README.md>)，再执行原有依赖安装和 App 构建。自建 `libJobsOCRCore.a` 只在本机生成，不提交到仓库；第三方运行时及模型来源、参数和验证见[源码交付盘点](<./项目相关报告/RustOCR集成/README.md#source-delivery>)。
-
-App骨架资产（启动、导航、菜单、搜索、侧栏、分组、悬浮控件与设置）见[App骨架功能盘点](./项目相关报告/App骨架功能盘点.md)；项目报告统一归入 `项目相关报告/`，根 `README.md` 保留为仓库入口。
-
-首页“数据、网络与文本 → Rust 离线 OCR”提供独立图片识别 Demo，调用共享 Rust 核心，含内置样本、相册与拍照输入、紧凑开始／取消、整页滚动的文字／JSON结果和快捷复制。新 OC 通过 `JobsByPods/JobsRustOCR@Pods` 集成，旧 OC 在同一主 xcodeproj 内以原生静态库 target `JobsRustOCRLegacy` 单独编译桥接（隔离旧 C-only 前缀头），不新增 Pod；核心灵感及模型来源为 [**Indra OCR**](https://github.com/datalab-to/indra)，详细依赖、能力和当前验证边界见 [Rust OCR 集成资产盘点](./项目相关报告/RustOCR集成/README.md)。
-
-独立设置页右上留空，点按「主题切换」按白天 → 黑夜 → 跟随系统 → 白天循环。普通 Demo 保留三态快捷菜单。主题沿用原偏好键，跟随系统时按真实 Scene 的外观刷新。当前实现与验证见 [App 骨架功能盘点](./项目相关报告/App骨架功能盘点.md)。
-
-首页统一“功能实验室”，保留项目来源副标题。深蓝#1565C0／白字悬浮时间（对比5.75:1）按本地化内容和字体缩放自适应，原地长按 0.5 秒后松手直接隐藏，可在「设置 → 悬浮时间」重新开启。长按拖动仍可吸附四边，短按进入标题居中的[世界时钟](<./JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/JobsOCWorldClockVC/README.md>)；设备时区置顶，全球按实时UTC偏移各列代表城市，保留日期／星期／秒值／UTC偏移／IANA与系统夏令时。原生“12小时制”开关默认关并独立记忆，明确AM／PM，只影响世界页，首页仍为24小时；页面活跃时每秒刷新，离开／后台停止。此前两工程arm64构建、中文浅色物理手势／格式切换／滚动保持／重启恢复已验证，主链实测对应新final5／旧final3；末尾返回文案补线新final6／旧final4已构建，用户清理设备后已在新共享设备完成旧端中文返回文案与实际返回短回归。末尾纯颜色增量新final7／旧final5已构建，实际截图两端均为#1565C0。分项证据与待验范围见资产表SKEL-14／SKEL-28。当前时区使用顶部独立圆角强调卡片，大号时间随系统字号，城市／IANA／UTC偏移与日期星期完整保留；制式开关左标题随当前值显示“24小时制”或“12小时制”，默认24小时，开启明确AM／PM。
-
-设置中的“返回首页时收缩分组”默认开启并保存在UserDefaults；仅具体Demo返回首页时收缩，关闭后优先保留原展开与滚动位置，不被旧“回顶部并刷新”清空。设置／搜索／世界时钟返回不触发收缩，手动展开收缩仍可用。开屏实际呈现期间浮钟隐藏并停止接收触摸，真实结束且首页可交互后恢复，原全屏拖动范围不变。首页时间Timer按每首页实例唯一标识注册，避免开屏暂停或销毁干扰另一首页；验证阶段与待验矩阵见骨架盘点。
-
-首页展开“数据库”可直达两组演示。第一组“原生数据库”提供 Core Data 本地数据库示例，第二组“第三方数据库”依次提供 FMDB、Realm、WCDB、ObjectBox 示例。Core Data 示例已接入原有 `JobsOCBaseConfigDemo.xcdatamodeld` 的 `User(name, age)` 与实际 [**SQLite**](https://www.sqlite.org/) 存储，使用 `CoreDataVC` 手动添加、编辑、删除和确认清空；进入页面不再自动插入 Alice／Bob。写入立即保存、失败回滚，重载可重试；保留原容器默认存储路径及历史数据，沿用全局语言／主题、本地数据库图标和完整空态。本页不请求业务API或网络图片，源码及分项验证见[Core Data专项资产](./项目相关报告/App骨架功能盘点.md#coredata-assets)，运行验收以该表所列范围为准。
-
-本工程的[iPhone 真机与 iOS 模拟器自动巡检教程](./Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】🧪iOS自动巡检.command/README.md)位于自己的 `Scripts/ScriptsByPods/自动化测试相关脚本`；只操作本工程已安装的 App，报告保存在该脚本包内。开发辅助入口见[Scripts/ScriptsByPods/自动化测试相关脚本 说明](./Scripts/ScriptsByPods/自动化测试相关脚本/README.md)。
-
-- 确定性页面与手势清单见脚本包 `Coverage/routes.json`、`Flows.json`，源码映射见 `SourceAudit.json`。App 内 `Common/App工具类/测试支持/JobsOCCoverageGestureProbe` 仅在 Debug 且带巡检启动参数时观察原回调；组件触摸 fixture 单独标记，静态登记不表示设备已通过。根排序使用独立测试偏好域，编辑收键盘用例隔离既有发帖草稿，原 disabled 按钮不会被测试强制启用。
-
-> **项目定位**：面向 iOS 开发者的 Objective-C 工程母版、基础能力库与可运行 Demo 靶场；用于复用工程基座、验证交互和查阅实践。**状态**：持续维护与实验，维护者 **Jobs / JobsKits**；不代表全部示例已完成产品化验收。
->
-> `main` 将基础能力集成主工程，`byPods` 将对应能力下沉本地 Pod；两种形态共用本文。2026-10-27 静态核验：首页具名路由目标 **117** 个、其它具名子目标 **14** 个，合并去重 **131** 个；源码行数、依赖数与 Git 历史按分支分别列出。入口映射口径、排除项和复核命令见[项目统计](#project-statistics)。
-
-老工程的公共源码统一放在根目录 `Libs/`，下辖 `JobsOCBaseCustomize3rdCore`、`JobsOCBaseCustomizeUIKitCore`、`JobsOCDSL`、`OCBaseConfig`、`PodsManual`、`🔨Manual_Add_ThirdParty（按需引入）`；新工程继续由本地 Pod 管理对应能力。旧绶带工具保留在 `Libs/构建工具/JobsAppIconRibbon/`；新绶带 Pod 与配置统一归入 `JobsByPods/JobsAppIconRibbon@Pods/`，新工程不保留 `Libs` 目录。两侧脚本统一在 `Scripts/ScriptsByPods/自动化测试相关脚本` 与 `Scripts/ScriptsByPods/Cocoapods相关脚本`，原开发工具并入前者。`JobsConfig.xcconfig`、`JobsOCBaseConfigDemo.entitlements` 和 [Info.plist 配置资料](./JobsOCBaseConfigDemo/其他/配置info.plist/README.md)归入主工程 `其他/`；实际 App 的 `Info.plist` 仍按 `INFOPLIST_FILE` 指定位置读取。
-
-<p align="left">
-  <a><img src="https://img.shields.io/badge/pod-1.17.0_snapshot-brightgreen" alt="CocoaPods"/></a>
-  <a><img src="https://img.shields.io/badge/OC-orange" alt="Objective-C"/></a>
-  <a><img src="https://img.shields.io/badge/Xcode-27_CI-blue" alt="Xcode"/></a>
-  <a><img src="https://img.shields.io/badge/iOS-16.6+-critical" alt="iOS"/></a>
-  <a href="https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/workflows/build_simulator_app.yml?query=branch%3Amain"><img src="https://img.shields.io/github/actions/workflow/status/JobsKits/JobsOCBaseConfigDemo/build_simulator_app.yml?branch=main&amp;label=build%20main" alt="Build main"/></a>
-  <a href="https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/workflows/build_simulator_app.yml?query=branch%3AbyPods"><img src="https://img.shields.io/github/actions/workflow/status/JobsKits/JobsOCBaseConfigDemo/build_simulator_app.yml?branch=byPods&amp;label=build%20byPods" alt="Build byPods"/></a>
-  <a><img src="https://img.shields.io/github/languages/top/JobsKits/JobsOCBaseConfigDemo?color=blueviolet" alt="Top Language"/></a>
-  <a href="https://github.com/JobsKits/JobsOCBaseConfigDemo/stargazers"><img src="https://img.shields.io/github/stars/JobsKits/JobsOCBaseConfigDemo?style=flat-square&color=yellow" alt="Stars"/></a>
-  <a href="https://github.com/JobsKits/JobsOCBaseConfigDemo/network"><img src="https://img.shields.io/github/forks/JobsKits/JobsOCBaseConfigDemo?style=flat-square&color=blue" alt="Forks"/></a>
-  <a href="https://github.com/JobsKits/JobsOCBaseConfigDemo/watchers"><img src="https://img.shields.io/github/watchers/JobsKits/JobsOCBaseConfigDemo?style=flat-square&color=orange" alt="Watchers"/></a>
-  <a href="https://github.com/JobsKits/JobsOCBaseConfigDemo"><img src="https://img.shields.io/github/license/JobsKits/JobsOCBaseConfigDemo?style=flat&color=success" alt="License"/></a>
-  <a><img src="https://img.shields.io/github/issues/JobsKits/JobsOCBaseConfigDemo?color=important" alt="Issues"/></a>
-  <a><img src="https://img.shields.io/github/v/release/JobsKits/JobsOCBaseConfigDemo?display_name=tag&sort=semver&color=9cf" alt="Release"/></a>
-  <a><img src="https://img.shields.io/github/last-commit/JobsKits/JobsOCBaseConfigDemo?color=ff69b4" alt="Last Commit"/></a>
-  <a><img src="https://img.shields.io/github/downloads/JobsKits/JobsOCBaseConfigDemo/total?color=informational" alt="Downloads"/></a>
-  <a><img src="https://img.shields.io/github/issues-pr/JobsKits/JobsOCBaseConfigDemo?color=blueviolet" alt="Pull Requests"/></a>
-  <a><img src="https://img.shields.io/github/languages/code-size/JobsKits/JobsOCBaseConfigDemo" alt="Code Size"/></a>
-</p>
+[![Objective-C · UIKit](https://img.shields.io/badge/Objective--C-UIKit-2267b2?logo=apple&logoColor=white)](./JobsOCBaseConfigDemo.xcodeproj/project.pbxproj)
+[![主 App 最低 iOS 版本](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsOCBaseConfigDemo/main/Podfile&search=platform%20%3Aios%2C%20%27%28%5B0-9.%5D%2B%29%27&replace=%241%2B&label=iOS&color=0369a1)](./Podfile)
+[![CI 默认 Xcode](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsOCBaseConfigDemo/main/.github/workflows/build_simulator_app.yml&search=runs-on%3A%20xcode-%28%5B0-9%5D%2B%29&replace=%241&label=Xcode%20CI&color=1666ac&logo=xcode&logoColor=white)](./.github/workflows/build_simulator_app.yml)
+[![deps · CocoaPods](https://img.shields.io/badge/deps-CocoaPods-9b3b3b?logo=cocoapods&logoColor=white)](./Gemfile)
+[![构建 · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsOCBaseConfigDemo/build_simulator_app.yml?branch=main&label=main&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/workflows/build_simulator_app.yml?query=branch%3Amain)
+[![构建 · byPods](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsOCBaseConfigDemo/build_simulator_app.yml?branch=byPods&label=byPods&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/workflows/build_simulator_app.yml?query=branch%3AbyPods)
+[![Graph · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsOCBaseConfigDemo/generate_oc_protocol_graph.yml?branch=main&label=Graph&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/workflows/generate_oc_protocol_graph.yml?query=branch%3Amain)<br>
+[![GitHub Stars](https://img.shields.io/github/stars/JobsKits/JobsOCBaseConfigDemo?style=flat&logo=github&logoColor=white&color=a66c00)](https://github.com/JobsKits/JobsOCBaseConfigDemo)
+[![GitHub Forks](https://img.shields.io/github/forks/JobsKits/JobsOCBaseConfigDemo?style=flat&color=2563a9)](https://github.com/JobsKits/JobsOCBaseConfigDemo/forks)
+[![GitHub Watchers](https://img.shields.io/github/watchers/JobsKits/JobsOCBaseConfigDemo?style=flat&color=0f766e)](https://github.com/JobsKits/JobsOCBaseConfigDemo)
+[![未关闭的 Issue](https://img.shields.io/github/issues/JobsKits/JobsOCBaseConfigDemo?color=c05621)](https://github.com/JobsKits/JobsOCBaseConfigDemo/issues)
+[![开放的 PR](https://img.shields.io/github/issues-pr/JobsKits/JobsOCBaseConfigDemo?label=PRs&color=6554b9)](https://github.com/JobsKits/JobsOCBaseConfigDemo/pulls)
+[![最近提交](https://img.shields.io/github/last-commit/JobsKits/JobsOCBaseConfigDemo?color=b43671)](https://github.com/JobsKits/JobsOCBaseConfigDemo/commits/main/)
+[![GitHub 按代码字节统计的主要语言占比](https://img.shields.io/github/languages/top/JobsKits/JobsOCBaseConfigDemo?color=0f766e)](https://github.com/JobsKits/JobsOCBaseConfigDemo)
+[![GitHub 统计的代码大小](https://img.shields.io/github/languages/code-size/JobsKits/JobsOCBaseConfigDemo?color=0369a1)](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main)
+[![许可证](https://img.shields.io/github/license/JobsKits/JobsOCBaseConfigDemo?color=31783f)](./LICENSE)
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
@@ -306,6 +267,46 @@ App骨架资产（启动、导航、菜单、搜索、侧栏、分组、悬浮�
 <!-- jobs-toc:end -->
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
+
+在「功能实验室」搜索 `JobsAsyncUIKit`。从「控件全配置」点按分组标题可收起或展开该组，点按控件可打开独立示例。目录中的「异步绘制诊断」展示异步文本、图片、图形和任务状态。「朋友圈」用离线内容演示列表测量、媒体预览、点赞与评论。组件和示例都直接编入 Objective-C 主 App Target。 [模块说明](./Libs/OCBaseConfig/JobsMixFunc/JobsAsyncUIKit/README.md) · [资产盘点](./项目相关报告/App骨架功能盘点.md#jobsasyncuikit-assets)
+
+进入「基础功能与导航容器 → 九宫格」，选择「UIKit 的九宫格」或「JobsAsyncUIKit 的九宫格」，可独立体验增删、换位和混合媒体全屏分页。[UIKit 九宫格](./Libs/OCBaseConfig/JobsMixFunc/JobsMediaGrid/README.md) · [JobsAsyncUIKit 九宫格](./Libs/OCBaseConfig/JobsMixFunc/JobsAsyncMediaGrid/README.md)
+
+图文草稿编辑、可编辑九宫格与头像伸缩 Demo 共用底部资源来源面板。支持照片和视频的入口显示「📷 拍摄」「照片或视频」「从手机相册选择」及独立的「取消」。开关面板时，全屏遮罩在原位淡入淡出，只有底部面板上下滑动。
+
+在「功能实验室」搜索「联系人字母索引」。点按或拖动右侧居中的 A–Z / # 定位分组，点联系人头像或姓名显示提示。组件直接编入主 App target。 [资产盘点](./项目相关报告/App骨架功能盘点.md#contact-index-demo-20261128)
+
+在「功能实验室」搜索「下拉头像为轮播图」。点头像打开相册或照相。下拉展开后可横向浏览图片与视频，加载时转圈，右上角喇叭切换静音。含视频时手动翻页，纯图片可自动轮播。组件直接编入主 App target。 [交互要求](./项目相关报告/头像伸缩与历史轮播需求.md) · [资产盘点](./项目相关报告/App骨架功能盘点.md#avatar-history-demo-20261126)
+
+在「功能实验室」搜索「语音消息与倍速播放」，可播放预置语音、真实录音、点按轮换 1×／2×／3×／5×、拖动波形定位，并从列表左滑删除本次录音。组件直接编入主 App target。详见[语音 Demo](./项目相关报告/语音消息与倍速播放需求.md)。
+
+OCR 自建核心按源码交付，入口为 [Source/JobsOCR](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Source/JobsOCR/README.md>)；首次使用及修改源码后运行 [本地构建器](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Scripts/README.md>)，再执行原有依赖安装和 App 构建。自建 `libJobsOCRCore.a` 只在本机生成，不提交到仓库；第三方运行时及模型来源、参数和验证见[源码交付盘点](<./项目相关报告/RustOCR集成/README.md#source-delivery>)。
+
+App骨架资产（启动、导航、菜单、搜索、侧栏、分组、悬浮控件与设置）见[App骨架功能盘点](./项目相关报告/App骨架功能盘点.md)；项目报告统一归入 `项目相关报告/`，根 `README.md` 保留为仓库入口。
+
+首页“数据、网络与文本 → Rust 离线 OCR”提供独立图片识别 Demo，调用共享 Rust 核心，含内置样本、相册与拍照输入、紧凑开始／取消、整页滚动的文字／JSON结果和快捷复制。新 OC 通过 `JobsByPods/JobsRustOCR@Pods` 集成，旧 OC 在同一主 xcodeproj 内以原生静态库 target `JobsRustOCRLegacy` 单独编译桥接（隔离旧 C-only 前缀头），不新增 Pod；核心灵感及模型来源为 [**Indra OCR**](https://github.com/datalab-to/indra)，详细依赖、能力和当前验证边界见 [Rust OCR 集成资产盘点](./项目相关报告/RustOCR集成/README.md)。
+
+独立设置页右上留空，点按「主题切换」按白天 → 黑夜 → 跟随系统 → 白天循环。普通 Demo 保留三态快捷菜单。主题沿用原偏好键，跟随系统时按真实 Scene 的外观刷新。当前实现与验证见 [App 骨架功能盘点](./项目相关报告/App骨架功能盘点.md)。
+
+首页统一“功能实验室”，保留项目来源副标题。深蓝#1565C0／白字悬浮时间（对比5.75:1）按本地化内容和字体缩放自适应，原地长按 0.5 秒后松手直接隐藏，可在「设置 → 悬浮时间」重新开启。长按拖动仍可吸附四边，短按进入标题居中的[世界时钟](<./JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/JobsOCWorldClockVC/README.md>)；设备时区置顶，全球按实时UTC偏移各列代表城市，保留日期／星期／秒值／UTC偏移／IANA与系统夏令时。原生“12小时制”开关默认关并独立记忆，明确AM／PM，只影响世界页，首页仍为24小时；页面活跃时每秒刷新，离开／后台停止。此前两工程arm64构建、中文浅色物理手势／格式切换／滚动保持／重启恢复已验证，主链实测对应新final5／旧final3；末尾返回文案补线新final6／旧final4已构建，用户清理设备后已在新共享设备完成旧端中文返回文案与实际返回短回归。末尾纯颜色增量新final7／旧final5已构建，实际截图两端均为#1565C0。分项证据与待验范围见资产表SKEL-14／SKEL-28。当前时区使用顶部独立圆角强调卡片，大号时间随系统字号，城市／IANA／UTC偏移与日期星期完整保留；制式开关左标题随当前值显示“24小时制”或“12小时制”，默认24小时，开启明确AM／PM。
+
+设置中的“返回首页时收缩分组”默认开启并保存在UserDefaults；仅具体Demo返回首页时收缩，关闭后优先保留原展开与滚动位置，不被旧“回顶部并刷新”清空。设置／搜索／世界时钟返回不触发收缩，手动展开收缩仍可用。开屏实际呈现期间浮钟隐藏并停止接收触摸，真实结束且首页可交互后恢复，原全屏拖动范围不变。首页时间Timer按每首页实例唯一标识注册，避免开屏暂停或销毁干扰另一首页；验证阶段与待验矩阵见骨架盘点。
+
+首页「数据库」有两个分组。「原生数据库」提供 [**Core Data**](https://developer.apple.com/documentation/coredata) 与 [**JobsMobileDB**](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据库/README.md>)。「第三方数据库」依次提供 [**FMDB**](https://github.com/ccgus/fmdb)、[**Realm**](https://github.com/realm/realm-swift)、[**WCDB**](https://github.com/Tencent/wcdb)、[**ObjectBox**](https://objectbox.io/)。
+
+[**JobsMobileDB**](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据库/README.md>) 0.1.0-dev 由[主工程](<./Frameworks/JobsMobileDB.xcframework>)直接链接，只保存明文测试数据。先生成 1,000 条消息，再离线发送一条。退出应用并重新进入，待发应为 1。点「重复确认两次」后，待发降为 0，已发送变为 1，消息总数保持 1,001。[查看验证记录](./项目相关报告/App骨架功能盘点.md#jobs-mobile-db)
+
+[**Core Data**](https://developer.apple.com/documentation/coredata) 示例使用原有 `JobsOCBaseConfigDemo.xcdatamodeld` 的 `User(name, age)` 和 [**SQLite**](https://www.sqlite.org/) 存储。在 `CoreDataVC` 中可手动添加、编辑、删除和确认清空用户。进入页面时不自动插入 Alice 和 Bob。写入后立即保存，失败时回滚，加载失败可重试。沿用默认存储路径、历史数据、全局语言和主题，保留本地数据库图标及空态提示。页面不请求业务接口或网络图片，源码和实测范围见[专项资产](./项目相关报告/App骨架功能盘点.md#coredata-assets)。
+
+本工程的[iPhone 真机与 iOS 模拟器自动巡检教程](./Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】🧪iOS自动巡检.command/README.md)位于自己的 `Scripts/ScriptsByPods/自动化测试相关脚本`；只操作本工程已安装的 App，报告保存在该脚本包内。开发辅助入口见[Scripts/ScriptsByPods/自动化测试相关脚本 说明](./Scripts/ScriptsByPods/自动化测试相关脚本/README.md)。
+
+- 确定性页面与手势清单见脚本包 `Coverage/routes.json`、`Flows.json`，源码映射见 `SourceAudit.json`。App 内 `Common/App工具类/测试支持/JobsOCCoverageGestureProbe` 仅在 Debug 且带巡检启动参数时观察原回调；组件触摸 fixture 单独标记，静态登记不表示设备已通过。根排序使用独立测试偏好域，编辑收键盘用例隔离既有发帖草稿，原 disabled 按钮不会被测试强制启用。
+
+> **项目定位**：面向 iOS 开发者的 Objective-C 工程母版、基础能力库与可运行 Demo 靶场；用于复用工程基座、验证交互和查阅实践。**状态**：持续维护与实验，维护者 **Jobs / JobsKits**；不代表全部示例已完成产品化验收。
+>
+> 2026-12-15 按目标类去重，首页有 **129** 个具名路由目标，另有 **14** 个子目标，合计 **143** 个。统计包括 `JobsMobileDBDemoVC`。复核命令、排除项和分支数据见[项目统计](#project-statistics)。
+
+老工程的公共源码统一放在根目录 `Libs/`，下辖 `JobsOCBaseCustomize3rdCore`、`JobsOCBaseCustomizeUIKitCore`、`JobsOCDSL`、`OCBaseConfig`、`PodsManual`、`🔨Manual_Add_ThirdParty（按需引入）`；新工程继续由本地 Pod 管理对应能力。旧绶带工具保留在 `Libs/构建工具/JobsAppIconRibbon/`；新绶带 Pod 与配置统一归入 `JobsByPods/JobsAppIconRibbon@Pods/`，新工程不保留 `Libs` 目录。两侧脚本统一在 `Scripts/ScriptsByPods/自动化测试相关脚本` 与 `Scripts/ScriptsByPods/Cocoapods相关脚本`，原开发工具并入前者。`JobsConfig.xcconfig`、`JobsOCBaseConfigDemo.entitlements` 和 [Info.plist 配置资料](./JobsOCBaseConfigDemo/其他/配置info.plist/README.md)归入主工程 `其他/`；实际 App 的 `Info.plist` 仍按 `INFOPLIST_FILE` 指定位置读取。
 
 > 文档物理行数：12885 行（2026-10-24，含代码示例、空行与图表源码；以 `wc -l README.md` 复核）。
 
@@ -585,16 +586,16 @@ JobsIconfont 只暴露语义资源，远程地址、字体名称与 Unicode 均�
 ### <span id="jobs-toc-heading-9" data-jobs-toc="v2">2.5、完整能力模块清单 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 <details>
-<summary><b>展开查看 108 个本地能力模块</b></summary>
+<summary><b>展开查看 125 个本地能力模块</b></summary>
 
-> 清单覆盖 Jobs 核心能力与 `Extra` 适配层；手工托管的上游第三方源码不计入自主能力清单。
+> 2026-12-15 按[模块清单脚本](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/byPods/Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_stability_sources.rb/jobs_stability_sources.rb)的 `JobsStabilitySources.podspec_paths` 枚举，按模块名去重。包括 Jobs 核心能力、演示桥接和 `Extra` 适配层，不含手工托管、供应商目录或安装产物。此处记录能力归属，实际编译目标以本次构建的清单为准。
 
 | 分类 | 模块 |
 | --- | --- |
 | 基础 / DSL / Model | `This`、`JobsClass`、`JobsOCDefs`、`JobsBlock`、`JobsOCProtocols`、`JobsModel`、`JobsMakes`、`JobsOCDSL`、`JobsModelDSL`、`JobsCallBackBlockDSL`、`UIBaseTextFieldDSL`、`JobsByOCPods`、`JobsBaseUI`、`JobsGetWindow`、`JobsLocker` |
-| UI / 导航 / 交互 | `JobsNavBar`、`JobsTabBarCtrl`、`JobsViewNavigator`、`JobsViewPush`、`FDFullscreenPopGesture`、`JobsNavigationTransitionMgr`、`JobsPresentTransitionMgr`、`JobsSuspend`、`JobsBasePopupView`、`JobsCustomView`、`JobsMenuView`、`JobsDropDownListView`、`JobsFiltrationView`、`JobsLinkageMenuView`、`JobsWallet`、`JobsHotLabel`、`JobsImageNumberView`、`JobsOCNumberStepper`、`JobsClockView`、`JobsImageRotation`、`JobsMarqueeView`、`JobsProgressBar`、`JobsUploadingProgressView`、`JobsLoadingImage`、`JobsIconfont`、`JobsLuckyEnvelopeRain`、`JobsGestureLock`、`JobsCountdownBtn` |
-| 业务 / 媒体 / 系统能力 | `JobsAppDoor`、`JobsOCSplash`、`JobsOCRefresher`、`JobsFuseAnimation`、`JobsOCExcel`、`JobsOCMarkdown`、`JobsOCUILabelScrolling`、`JobsScreenCapture`、`JobsOCDeviceGuard`、`JobsOCAudioRecorder`、`JobsOCVideoRecorder`、`JobsBluetooth`、`JobsOCGraphicCaptcha`、`JobsOCSkeletonView`、`JobsOCKeyboardMgr`、`JobsOCCalendar`、`JobsOCCountryCodeCtrl`、`JobsOCSearcher`、`JobsOCComment`、`JobsBioKit` |
-| 数据 / 服务 / 工程工具 | `JobsAPIs`、`JobsNetWorkTools`、`JobsMonitorNetwoking`、`JobsBitsMonitor`、`JobsOCWebSocket`、`JobsCryptography`、`JobsOCRuntimeKits`、`JobsOCPatch`、`JobsOCOpen`、`JobsOCSnowflake`、`JobsOCTimer`、`JobsOCTimerMgr`、`JobsTimeUtils`、`JobsRandomUtils`、`JobsStringUtils`、`JobsRichTextUtils`、`FileFolderHandleTool`、`JobsDeviceInfo`、`JobsLanMgr`、`JobsAppTools`、`JobsOCTools`、`JobsDebug`、`JobsDebugPanel`、`JobsAppIconRibbon` |
+| UI / 导航 / 交互 | `JobsNavBar`、`JobsTabBarCtrl`、`JobsViewNavigator`、`JobsViewPush`、`FDFullscreenPopGesture`、`JobsNavigationTransitionMgr`、`JobsPresentTransitionMgr`、`JobsSuspend`、`JobsBasePopupView`、`JobsCustomView`、`JobsMenuView`、`JobsDropDownListView`、`JobsFiltrationView`、`JobsLinkageMenuView`、`JobsWallet`、`JobsHotLabel`、`JobsImageNumberView`、`JobsOCNumberStepper`、`JobsClockView`、`JobsImageRotation`、`JobsMarqueeView`、`JobsProgressBar`、`JobsUploadingProgressView`、`JobsLoadingImage`、`JobsIconfont`、`JobsLuckyEnvelopeRain`、`JobsGestureLock`、`JobsCountdownBtn`、`JobsAsyncMediaGrid`、`JobsAsyncUIKit`、`JobsAvatarInitials`、`JobsContactIndex`、`JobsMediaGrid`、`JobsOCAvatarHistory`、`JobsOCEditableList`、`JobsOCListCellContextMenu`、`JobsOCListCellSwipeActions`、`JobsOCMediaSourceSheet` |
+| 业务 / 媒体 / 系统能力 | `JobsAppDoor`、`JobsOCSplash`、`JobsOCRefresher`、`JobsFuseAnimation`、`JobsOCExcel`、`JobsOCMarkdown`、`JobsOCUILabelScrolling`、`JobsScreenCapture`、`JobsOCDeviceGuard`、`JobsOCAudioRecorder`、`JobsOCVideoRecorder`、`JobsBluetooth`、`JobsOCGraphicCaptcha`、`JobsOCSkeletonView`、`JobsOCKeyboardMgr`、`JobsOCCalendar`、`JobsOCCountryCodeCtrl`、`JobsOCSearcher`、`JobsOCComment`、`JobsBioKit`、`JobsOCVoicePlayback`、`JobsRustOCR` |
+| 数据 / 服务 / 工程工具 | `JobsAPIs`、`JobsNetWorkTools`、`JobsMonitorNetwoking`、`JobsBitsMonitor`、`JobsOCWebSocket`、`JobsCryptography`、`JobsOCRuntimeKits`、`JobsOCPatch`、`JobsOCOpen`、`JobsOCSnowflake`、`JobsOCTimer`、`JobsOCTimerMgr`、`JobsTimeUtils`、`JobsRandomUtils`、`JobsStringUtils`、`JobsRichTextUtils`、`FileFolderHandleTool`、`JobsDeviceInfo`、`JobsLanMgr`、`JobsAppTools`、`JobsOCTools`、`JobsDebug`、`JobsDebugPanel`、`JobsAppIconRibbon`、`JobsMobileDB`、`JobsObjectBox`、`JobsOCStabilitySupport` |
 | 第三方增量适配层 | `AFSecurityPolicyExtra`、`BRPickerViewExtra`、`FMDatabaseExtra`、`FSCalendarExtra`、`GKCustomNavigationBarExtra`、`HTMLDocumentExtra`、`HXPhotoManagerExtra`、`HXPhotoViewExtra`、`IQKeyboardManagerExtra`、`JXCategoryViewExtra`、`LMJDropdownMenuExtra`、`MGSwipeTableCellExtra`、`MJRefreshExtra`、`RACExtra`、`ReachabilityExtra`、`SRWebSocketExtra`、`SYSAlertControllerExtra`、`SZTextViewExtra`、`TFPopupExtra`、`WHToastExtra`、`YTKNetworkExtra`、`ZFPlayerExtra`、`ZMJCellExtra` |
 
 - `JobsGestureLock` 由本地 Pod 管理；现成控制器以 `BaseViewController` 为页面基座，`JobsSettingGestureVC` 直接复用统一的 `viewModel`、导航与主题契约，并以“手势解锁”为标题提供与 Swift 一致的设置 / 验证切换、56pt 语义色九宫格、跨点补点、状态反馈和清除重来入口。
@@ -634,6 +635,10 @@ JobsIconfont 只暴露语义资源，远程地址、字体名称与 Unicode 均�
 
 公共 Specs 由 [CocoaPods 源自动选择模块](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods源自动选择.command/README.md>)单独管理。Podfile 顶部同步加载 `jobs_cocoapods_source.rb` 并在 `source` 声明前完成真实 podspec GET 与 Git 连接测试；`pod install` / `pod update` 均按当前网络选源。可用 `JOBS_SPECS_SOURCE=cdn` / `git` 固定本次来源，默认 `auto`；每条候选线路完整测试默认最多 8 秒，可用 `JOBS_SPECS_PROBE_TIMEOUT` 调整。
 
+自动选源时，大陆出口优先使用本机已登记且样本匹配的[清华 Specs 镜像](https://mirrors.tuna.tsinghua.edu.cn/help/CocoaPods/)和可用 CDN。境外和地区未知时，只比较官方 CDN 与 GitHub。即使官方超时或不可用，也不会自动探测本机已登记的大陆镜像。指定 `cdn` 或 `git` 时保持指定源。Git 引用探测达到 3 秒或失败时，若未指定代理，才并发比较系统已启用的代理。保留显式代理及空值。已审核的 GitHub 归档回退连续 12 秒低于 16 KiB/s 时停止，交回原 Git 错误。
+
+选择官方 CDN 时，`Pod Install` 和 `Pod Update` 的基础、完整两种模式都支持请求级回退。若 `trunk` 下载规格遇到 HTTP/2 帧或流错误，CocoaPods 下次重试同一 URL 时改用 HTTP/1.1 新连接。终端和本次命令日志显示 `[Jobs Specs]` 提示。重试次数、私有源和锁文件校验沿用原规则，不重复执行安装或更新。
+
 适配器只在当前进程映射锁文件公共源，保留锁定版本、校验和及私有源；不删除 Pods / 锁文件，不自动升级或二次安装。两条线路均失败时尝试锁文件源、已有缓存或默认 CDN，脚本异常时告警并继续 CocoaPods 自身流程，<font color=red>**不能保证离线安装成功。**</font>迁移时保留 `Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods网络适配.command/`、`Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods源自动选择.command/` 两个整包与 Podfile 的加载代码。两个模块缺失或初始化异常均告警并继续，查询命令不触发网络适配或归档回退；未执行真实安装或构建，隔离验证不能替代受限网络下的最终安装验收。
 
 [Podfile](./Podfile) 顶部加载 `./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】📦Pod Install离线保护.command/jobs_pod_install_offline_guard.rb/jobs_pod_install_offline_guard.rb`，在依赖解析前同步运行同包调度器的 `--preflight`；`post_integrate` 同步运行 `--post-integrate`。前置报告和 CodeGraph 沿用终端确认。终端、Finder 右键 Pod Install 和 Xcode Behaviors 共用 Podfile 收尾。工作区集成完成后自动解锁，无须再次确认。纯净模式、跳过可选任务及无交互终端都照常执行。遇到活动构建时最多等待 30 秒，空闲后自动继续。等待超时或恢复失败时，安装返回非零并显示诊断。详见[本地脚本保护说明](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】📦Pod Install离线保护.command/README.md>)。
@@ -642,7 +647,7 @@ JobsIconfont 只暴露语义资源，远程地址、字体名称与 Unicode 均�
 | --- | --- | --- |
 | `pod install` / `pod update` 读取 Podfile 时，公共 Specs 选源前 | [CocoaPods 网络适配](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods网络适配.command/README.md>)同步探测并注册归档回退 | 验证当前链路与已有代理，供本次下载继承；只有已审发布请求可在 Git 网络失败后回退官方归档，不写独立持久配置 |
 | `pod install` / `pod update` 读取 Podfile 时，`source` 声明前 | [CocoaPods 源自动选择](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods源自动选择.command/README.md>)同步测速 | 测试当前网络并决定本次公共 Specs 源；结果与理由写入系统临时日志 |
-| `pod install` 读取 Podfile 时，依赖解析前 | `--preflight` → [查询工程依赖关系](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/README.md>) | 自述后回车确认。Homebrew 全局维护及 Graphviz 安装 / 升级各自确认，回车跳过，输入任意字符后回车执行。获准维护前预检对应公式的活动版本，复检 Graphviz 是否能渲染 PNG。报告与关系图更新到 `./PodspecDependencyReport/`，生成后可选择打开 |
+| `pod install` 读取 Podfile 时，依赖解析前 | `--preflight` → [查询工程依赖关系](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/README.md>) | 回车确认后用 `dot` 试绘 PNG。在线且 [**Homebrew**](https://brew.sh/) 可用时，自动补装或修复 [**Graphviz**](https://graphviz.org/)。扫描本地 podspec，更新 `./PodspecDependencyReport/` 中的报告与关系图，可选择打开产物 |
 | `pod install` 集成完成后，`post_integrate` | [恢复 PIF 构建会话](<./Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】🧹恢复Xcode PIF构建会话.command/README.md>) 的 `--pod-install-hook` | 遇到活动构建时最多等待 30 秒。空闲后同步回收当前用户在所选 Xcode 中的空闲 GUI 构建服务，并用 `xcodebuild -list` 验证工作区。等待超时或恢复失败时安装返回非零，诊断写入系统临时目录 |
 | PIF 流程结束后，同一前台收尾 | [CodeGraph 初始化脚本](./Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】codegraph_init.command/【MacOS】codegraph_init.command) | 完整工具链体检、经确认补齐缺失组件、建立 / 更新代码地图并导出 Markdown；等待结束并显示真实状态，工程锁避免并发更新 |
 
@@ -656,13 +661,17 @@ JobsIconfont 只暴露语义资源，远程地址、字体名称与 Unicode 均�
 
 `JOBS_POD_INSTALL_HOOK`、`JOBS_SKIP_README` 和 `CODEGRAPH_AUTO_INIT` 描述可选脚本的调用上下文。依赖报告和 CodeGraph 保留各自的回车确认、取消和输入结束处理。
 
+依赖报告会复用能渲染 PNG 的 `dot`。在线时，缺少 Graphviz 会自动执行 `brew install graphviz`，已安装但未链接时优先执行 `brew link --formula graphviz`，不覆盖已有文件。安装损坏时先核查公式及依赖的活动版本，必要时定向重装并复检。安装 Homebrew、执行全局维护和升级已通过检查的 Homebrew 版 Graphviz 均单独询问，回车跳过，非空输入后回车执行。跳过升级不影响补装或修复。离线时只复用现有工具。维护失败会告警，仍生成 [**Markdown**](https://markdown.cn) 和 HTML，继续执行 `pod install`。
+
 手动选择工程时，拖入路径提示的 `←` 返回自述；Homebrew 安装位置页的 `←` 返回安装确认。返回会放弃当前页输入。 Homebrew 尚未安装时，安装位置页按 `←` 返回安装确认页，安装确认页按 `←` 返回自述。 复用已有 Homebrew 时，首次软件源更新选择也可以返回自述。已发现旧索引需要全量重建时，可在精确 `YES` 提示按 `←` 返回地图更新选择。已经尝试增量同步后出现的失败确认沿用恢复流程。
 
 终端里的确认、输入和选择提示统一显示为红色粗体，提示结束立即复位。Xcode 的 Pod Install / Update 包装器在真实彩色终端中运行时，被接入日志管道的辅助脚本直接向终端显示交互提示。重定向输出、`TERM` 为空或 `dumb`、设置 `NO_COLOR`（含空值）、Sourcetree 或纯文本模式时显示原文。日志保留纯文本，确认按键、默认值和任务流程沿用上表。
 
-老 OC 的依赖报告在确认全局维护后，先执行 `brew update`，再检查全部活动公式记录，核验通过后执行全局 `brew upgrade`。只确认 Graphviz 维护时，范围为 Graphviz 及其公式依赖。CodeGraph 仅在确认 Brew 安装、重装或升级 Node 时检查对应 Node 公式及依赖，单独的 `brew update` 沿用原刷新流程。修复和复检结果写入各自的脚本日志，回车跳过、只读、显式离线和纯净模式均不会启动断链修复。
+老 OC 的依赖报告在确认全局维护后，先执行 `brew update`，再检查全部活动公式记录，核验通过后执行全局 `brew upgrade`。单独维护 Graphviz 时只检查该公式及其依赖。CodeGraph 仅在确认 Brew 安装、重装或升级 Node 时检查对应 Node 公式及依赖，单独的 `brew update` 沿用原刷新流程。修复和复检结果写入各自的脚本日志。只读、显式离线和纯净模式均不会启动断链修复。
 
-检查使用当前 Homebrew 的实际前缀与 Cellar。发现活动版本目录缺失时，最多等待可见的 Homebrew 公式、cask 或更新锁约 `10s`（独立下载锁继续并行），重新核对失效链接和公式版本。缺失版本必须与 Homebrew 当前稳定发行包（含 revision）一致，才尝试定向重装一次并核验版本目录及链接。定向重装阶段保留现有旧版本，停用隐式清理和下游包联动维护。若已安装的 Graphviz 未公开链接，且其 `opt` 中的 `dot` 能渲染最小 PNG，脚本用 Homebrew 恢复公开链接，再用公开路径复检 PNG。维护失败按现有辅助任务策略告警，报告仍尝试生成 Markdown 和 HTML，健康的 `dot` 仍可生成 PNG。
+检查使用当前 Homebrew 的实际前缀与 Cellar。发现活动版本目录缺失时，最多等待可见的 Homebrew 公式、cask 或更新锁约 `10s`（独立下载锁继续并行），重新核对失效链接和公式版本。缺失版本必须与 Homebrew 当前稳定发行包（含 revision）一致，才尝试定向重装一次并核验版本目录及链接。定向重装阶段保留现有旧版本，停用隐式清理和下游包联动维护。
+
+前置依赖报告确认 Homebrew 可用后，同一次 `pod install` 中的 CodeGraph 会复用检查结果，跳过重复的软件源更新询问。独立运行或未取得有效检查结果时，仍按原流程检查。
 
 CodeGraph 完整体检覆盖系统 Shell / curl / Git / CLT、Brew 版本 / 配置 / doctor、Node.js 实际执行及 npm 配置、SQLite、CLI 子命令、隔离样例建图，以及目标状态 JSON 的工程路径和索引完整性。Homebrew 没有该官方 CodeGraph 对应 formula；缺失或损坏的 Node/npm 优先经确认用 Brew 的 `node@24` 补齐，CLI 从官方 npm 包 `@colbymchenry/codegraph` 安装到用户独立前缀，操作前展示来源。已有健康工具复用，地图更新 / 旧索引重建与导出遵循子脚本提示，产物为 `./.codegraph/codegraph.db` 和 `./.codegraph/codegraph.md/`。
 
@@ -742,7 +751,9 @@ Xcode 导航中的 `ScriptsByPods` 使用蓝色文件系统同步文件夹，下
 
 脚本优先读取 Xcode 本次调用的 `XcodeWorkspacePath`，再读取 `XcodeProjectPath`；在当前工程及仓库边界内的祖先目录寻找最近的 `Podfile`，不遍历其它子工程。没有工程上下文或找不到 `Podfile` 时停止；`Pods`、`.swiftpm` 生成工程及明确声明为非 iOS 的 Podfile 会被拒绝。动态 Ruby DSL 不会在确认前执行或求值，未知平台仍须核对终端展示的目标。
 
-终端显示精确工程与 Podfile 路径，**直接回车启动基础安装，精确输入大写 `YES` 后回车启动完整流程。两种模式均会自动解锁 PIF。**其它输入、Ctrl+C 或输入结束（EOF）均取消；选择从真实终端的 `/dev/tty` 读取，确认前不运行 `pod` 或写安装日志。基础模式只运行 `pod install`，不先运行 `pod --version`，跳过附加网络 / 选源探测、源码归档回退、依赖报告、CodeGraph 及本工程其它可选辅助脚本；正常依赖声明、`post_install` 内联工程配置和工程集成仍由 Podfile 执行，不代表无钩子或离线安装。完整模式保留原有 `pod --version` 检查与安装流程，辅助任务继续按目标 Podfile 的配置、既有环境开关及各自确认执行；`YES` 不代替子脚本的危险操作确认。
+终端先列出工程、Podfile 路径和两种模式的差异，等你选择时只提示一次按键。**直接回车启动基础安装，精确输入大写 `YES` 后回车启动完整流程。两种模式均会自动解锁 PIF。**其它输入、Ctrl+C 或输入结束（EOF）均取消；选择从真实终端的 `/dev/tty` 读取，确认前不运行 `pod` 或写安装日志。基础模式只运行 `pod install`，不先运行 `pod --version`，跳过附加网络 / 选源探测、源码归档回退、依赖报告、CodeGraph 及本工程其它可选辅助脚本；正常依赖声明、`post_install` 内联工程配置和工程集成仍由 Podfile 执行，不代表无钩子或离线安装。完整模式保留原有 `pod --version` 检查与安装流程，辅助任务继续按目标 Podfile 的配置、既有环境开关及各自确认执行；`YES` 不代替子脚本的危险操作确认。
+
+在支持彩色的交互终端中，Pod Install 和 Pod Update 的确认提示为红色加粗，成功的步骤整行显示为绿色加粗。最终结论按失败、跳过、成功的顺序判定，分别显示红色 `[ERROR]`、黄色 `[SKIP]`、绿色 `[OK]`，保留命令退出码。终端用绿色下划线标出下载源和代理地址，警告与错误行也保留这个标记。「下载出口」后紧跟的地址使用蓝色下划线。手动终端、Xcode、Sourcetree 与 Finder 的显示和纯文本日志规则见[终端输出说明](./Scripts/ScriptsByPods/jobs_pod_output.rb/README.md)。
 
 两种模式均可能下载依赖、更新 `Pods/`、`Podfile.lock` 和工作空间，保留完整输出与真实退出码。基础模式只为本次 `pod install` 子进程设置 `JOBS_POD_INSTALL_PURE=1`、`JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS=1`、`JOBS_POD_NETWORK_ADAPT=0` 和 `JOBS_POD_GITHUB_ARCHIVE_FALLBACK=0`；完整模式不注入这四项，不强制覆盖用户已有的禁用设置。入口不修改全局或父终端环境；确认后在系统临时目录建立独立 `jobs-xcode-pod-install.log.*`，多个工程互不覆盖。Xcode 成功打开终端仅代表入口已启动。
 
@@ -753,6 +764,8 @@ Behaviors 属于 Xcode 用户设置，本机安装行为的 `Run` 路径登记�
 **Pod Update 对应入口**
 
 [当前工程 Pod Update](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS@Xcode】🫘当前工程Pod Update.command/README.md>)与 Pod Install 并列保存在 `Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS@Xcode】🫘当前工程Pod Update.command/`，内含自包含脚本及 README，随工程整体复制。空回车仅执行基础 `pod update`，精确输入大写 `YES` 才检查 `pod --version` 并走目标 Podfile 对 update 的现有完整流程；其它输入、EOF 或 Ctrl+C 取消。它不指定 Pod 名称，会按 Podfile 允许范围重新解析全部依赖，可能更新 `Pods/`、`Podfile.lock` 和工作空间。
+
+完整更新或单独运行脚本时，若出现「恢复 Xcode PIF 构建会话」提示，直接回车恢复，非空输入（含空格）或输入结束均取消本次恢复。依赖报告和 CodeGraph 的选项单独占一行，输入时提示仍然可见。CodeGraph 工具维护与报告导出默认跳过，项目建图默认执行，全量重建仍须输入 `YES`。
 
 基础更新复用上述四个进程级跳过开关，保留必要依赖声明与工程配置；完整更新保留已有环境开关、实际 update 钩子及子脚本确认，不强制触发仅限 install 的前置任务。入口不加入 App target、Podfile 钩子或构建动作；独立日志为系统临时目录的 `jobs-xcode-pod-update.log.*`，保留真实退出码。可用 `--check --xcode-path` 只读定位。
 
@@ -772,7 +785,7 @@ Behaviors 属于 Xcode 用户设置，本机安装行为的 `Run` 路径登记�
 
 `main` 安装依赖后按共享配置矩阵执行集成组件 XCTest 与生产 harness，再构建 Debug 主 App；`byPods` 保留各 Jobs 本地 Pod 的 Debug / Release 编译、各 Stability 组件及其所需配置的回归、macOS harness 与主 App Debug / Release 编译。两种形态的模拟器 job 均使用 `JOBS_SIMULATOR_ONLY=1`：安装时排除只有真机 arm64 slice 的 IJK，保留模拟器原有 AVPlayer / ControlView，测试覆盖不删减。本地默认不设置此变量，切换模式必须重新 `pod install`；CI 结果仅证明模拟器依赖图，模式与架构均写入结果身份，不代表真机 IJK 验收。配置回归先于耗时构建执行；宿主权限审计先运行 9 个独立 Mach-O 场景，Pod 测试成功后再显式验收当次临时 Products 目录中的 AppHost，指定产物缺失即失败。测试首错停止后续测试与 harness，日志保留真实 `ld:` 原因。本地 Pod 门禁保留完整命令、退出码与源码冻结校验。冻结范围只排除 `JobsAppIconRibbon.config` 实际指定的 Debug / Release 派生 appiconset，原始 AppIcon、配置与生成器仍参加校验。
 
-`byPods` 的 Pod 阶段通过[门禁脚本](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/byPods/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/README.md)的 `--batch-pods` 生成仅含 109 个自建 Pod target 的专用 workspace / Scheme，在 Debug、Release 各执行一次构建，由 Xcode 合并共享依赖；framework 与 aggregate / 头文件 target 保持原始语义，不使用 `-alltargets`，不改变资源依赖、测试宿主与主 App 的独立验收。CI 每配置最多 55 分钟，两个配置仍共用原有的 120 分钟步骤时限；本地未加开关时仍逐 Pod 构建。失败或超时停止后续配置，源码、安装模式与架构门禁继续生效。
+在 `byPods` 分支，[门禁脚本](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/byPods/Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb)的 `--batch-pods` 按[枚举结果](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/byPods/Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_stability_sources.rb/jobs_stability_sources.rb)和本次配置生成工作空间与方案。调试和发布配置各构建一次，由 [**Xcode**](https://developer.apple.com/xcode) 合并共享依赖。保留框架、聚合目标和头文件目标的原有类型，不使用 `-alltargets`。资源依赖、测试宿主与主应用仍分别验收。每个配置最多 55 分钟，共用 120 分钟的步骤上限。失败或超时停止后续配置，继续核对源码、安装模式与架构。本地未指定该选项时逐个构建。
 
 批次进程独立记录整批命令、退出状态和耗时；每 Pod 结果仅引用该批次的成员身份与共享日志，耗时为 null，不声称独立执行或独立耗时。`OwnedPodsBatch/` 的成员 manifest、Scheme 与 workspace 连同构建日志上传；缓存和 README 回填同时核对这些文件证据，组件 XCTest 结论仍来自独立真实测试结果。[批量夹具](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/byPods/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/pod_batch_regression.rb)不调用真实构建或安装，实际耗时与全流程通过结果以云端运行证据为准。
 
@@ -7788,6 +7801,8 @@ NSLog(@"%p %p %p %p" %p", m1, m2, m3, m4, m5);
 
 ### <span id="jobs-toc-heading-159" data-jobs-toc="v2">53、🗄️ 数据库 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
+[**JobsMobileDB**](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据库/README.md#jobs-mobile-db>) 0.1.0-dev 用于核对离线消息、确认去重和事务回滚。本工程在[主应用目标](<./JobsOCBaseConfigDemo.xcodeproj/project.pbxproj>)直接编译桥接源码，并静态链接 [`JobsMobileDB.xcframework`](<./Frameworks/JobsMobileDB.xcframework>)。此演示无需额外安装依赖。 [页面](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@数据库/JobsMobileDB/JobsMobileDBDemoVC/JobsMobileDBDemoVC.m>)在后台队列调用 [`JMDBDemoExecute`](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@数据库/JobsMobileDB/JMDBDemoBridge/JMDBDemoBridge.m>)。内置 [**SQLite**](https://www.sqlite.org/) 3.53.0，测试账号 A 与 B 分库保存。独立万条压测的耗时包含重开和核对，不能直接用于下表的性能排名。[查看验收范围](./项目相关报告/App骨架功能盘点.md#jobs-mobile-db)
+
 #### <span id="jobs-toc-heading-160" data-jobs-toc="v2">53.1、<font id=数据库高频IO对比>数据库抽象层与高频 I/O 对比</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 下面的方案大多可以完成普通增删改查，真正拉开差异的是连接 / Context 模型、事务边界、锁等待、对象物化、通知和迁移。表中的“高频 I/O”指消息、事件、缓存索引或同步任务持续读写同一份本地数据；没有统一设备、数据量、索引、事务大小和 Release 配置时，不把任何方案写成绝对速度冠军。
@@ -12867,7 +12882,7 @@ cell.contentView.layerBy(jobsMakeLocationModel(^(__kindof JobsLocationModel * _N
 | --- | --- | --- | --- |
 | 语言 | Objective-C / 混编 <u>[**Swift**](https://www.swift.org/)</u> | Objective-C 无独立包版本；主 target `SWIFT_VERSION = 6.0` | [工程配置](./JobsOCBaseConfigDemo.xcodeproj/project.pbxproj)；这是语言模式，不等于本机编译器版本 |
 | 构建工具 | [**Xcode**](https://developer.apple.com/xcode/) / iOS SDK | CI 显式选择 Xcode **26**，SDK 跟随所选安装；具体小版本未固定 | [模拟器工作流](./.github/workflows/build_simulator_app.yml)；主工程 `SDKROOT = iphoneos` |
-| 最低系统 | 主 App / Podfile | 两边主 App target 均为 iOS **16.6**；工程级默认 `main` **17.2**、`byPods` **26.4**，其它 target 需独立核对覆盖值 | [Podfile](./Podfile) 与工程 target，不再以旧徽章 17.5 作为最低要求；最终以实际 target 展开值为准 |
+| 最低系统 | 主 App / Podfile | 两边主 App target 均为 iOS **16.6**；工程级默认 `main` **17.2**、`byPods` **26.4**，其它 target 需独立核对覆盖值 | [Podfile](./Podfile) 与工程 target。页首 iOS 徽标读取 `main` 的 Podfile，最终以实际 target 展开值为准 |
 | 包管理 | [**CocoaPods**](https://cocoapods.org/) | 两边本地锁文件记录 **1.17.0** | `Podfile.lock` 在磁盘存在，但 `git ls-files Podfile.lock` 两边均为空，**未纳入当前索引** |
 | 脚本解释器 | [**Ruby**](https://www.ruby-lang.org/) / 系统 zsh | Podfile、Podspec 与门禁用 Ruby；版本未由 Gemfile.lock 统一固定；Shell 入口按文件解释器运行 | `Podfile`、`Podfile.deps`、`Scripts/ScriptsByPods/`、`Scripts/ScriptsByPods/自动化测试相关脚本/` |
 | 跨端容器 | [**Flutter**](https://flutter.dev/) | 通过 `pod 'Flutter'` 接入；锁内 Pod 版本不等于 Flutter SDK 版本 | Flutter SDK 精确版本需核对实际容器工程 / 安装记录，当前 OC 统计不猜测 |
@@ -12898,15 +12913,15 @@ git ls-files -- Podfile.lock
 
 ### <span id="jobs-toc-heading-232" data-jobs-toc="v2">7.4、页面、子页面与路由 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-计数单位选择**路由条目**，具体为业务目录 `.m` / `.mm` 中 `.byCls(具名类.class)` 的**目标类去重数**。相同目标的多个入口只算一项；`self.class`、变量 / 字符串动态解析、注释示例和未使用路由常量不算具名目标。根列表与子列表分别去重后求差，不把同一目标重复相加。路由数量于 **2026-11-24** 按当前工作区业务目录（含已落盘未提交源码）重新核对；数量表示静态注册规模，不是运行覆盖率。
+2026-12-15 按业务目录下 `.m` 和 `.mm` 的 `.byCls(具名类.class)` 统计静态路由，包含工作区内尚未提交的源码。同一目标类只计一次。先对首页目标去重，再统计首页以外的子目标，排除 `self.class`、变量、字符串动态解析、注释示例和未使用的路由常量。
 
 | 端 / 形态 | 具名页面目标合计 | 首页目标 | 额外子目标 | 具名路由目标 | 依据 |
 | --- | --- | --- | --- | --- | --- |
-| iOS `main` | **135** | **121** | **14** | **135** | `JobsOCBaseConfigDemo/业务逻辑/`；首页 `控制器/ViewController@1/ViewController@1.m` |
-| iOS `byPods` | **135** | **121** | **14** | **135** | 同名业务目录与首页文件；静态目标集合一致 |
+| [**iOS**](https://developer.apple.com/ios/) `main` | **143** | **129** | **14** | **143** | `JobsOCBaseConfigDemo/业务逻辑/` 中的[首页注册](<./JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>)及子入口 |
+| [**iOS**](https://developer.apple.com/ios/) `byPods` | **143** | **129** | **14** | **143** | 同名业务目录与首页文件，两边静态目标集合一致 |
 | Android / Web | 不适用 | 不适用 | 不适用 | 不适用 | 本仓交付 iOS 宿主；嵌入容器不等于独立端工程 |
 
-弹层、半屏、悬浮按钮与导航容器不按 UI 实例叠加；只有进入具名映射的控制器才计入。H5 / Flutter 容器若有独立具名入口则作为宿主目标计一次，不展开网页或 Dart 内部页面。直接 `push`、`present` 及组件内部动态子页没有统一注册清单，**未计入此项**，不得将 135 写成全量 UIViewController 数。额外子目标包括按钮图片方位、Excel / 甘特图、纵向菜单、转盘等子演示；同一控制器内部状态切换不另算一页。
+弹层、半屏、浮窗和导航容器只有注册具名路由时才计入。网页和 [**Flutter**](https://flutter.dev/) 容器按宿主入口计一次，不展开容器内页面。同一控制器内部切换状态不另计。直接 `push`、`present` 和组件内部创建的动态子页没有统一注册清单。这里的 143 个目标仅反映静态注册规模，不代表全部控制器数量或运行覆盖率。额外子目标包括按钮图片方位、电子表格、甘特图、纵向菜单和转盘等。
 
 在当前工程根目录复核两级具名目标（只读）：
 
@@ -12948,7 +12963,7 @@ PY
 
 ### <span id="jobs-toc-heading-234" data-jobs-toc="v2">7.6、模块依赖与核心流程 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-依据既有 `.codegraph/` 定位 `AppDelegate`、`SceneDelegate` 与 `ViewController_1`，再对照当前源码、`Podfile.deps`；图中路径相对各自项目根。**2026-10-19**，两种形态共享逻辑调用，物理归属见 7.1。
+依据既有 `.codegraph/` 定位 `AppDelegate`、`SceneDelegate` 与 `ViewController_1`，再对照当前源码、`Podfile.deps`；图中路径相对各自项目根。主流程基线为 2026-10-19，离线消息分支于 2026-12-15 按页面与调用接口核对。物理归属见 7.1。
 
 ```mermaid
 flowchart TD
@@ -12962,6 +12977,10 @@ flowchart TD
     Network --> Outside[["外部 API / 媒体与验证码服务"]]
     Demo --> OS[["系统边界：UIKit / Photos / AVFoundation / CoreBluetooth"]]
     Demo --> Store[("本地 Core Data / Realm / SQLite")]
+    Demo --> MobileDB["JobsMobileDBDemoVC"]
+    MobileDB --> MobileBridge["JMDBDemoExecute"]
+    MobileBridge --> DemoAPI["jmdb_demo_run / jmdb_demo_release"]
+    DemoAPI --> DemoStore[("JobsMobileDB · A / B 独立样例库")]
 ```
 
 ```mermaid

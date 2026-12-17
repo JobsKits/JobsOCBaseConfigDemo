@@ -243,7 +243,7 @@ end
 
 require 'tmpdir'
 require 'open3'
-source = File.read(JobsComponentStability.production_path('JobsOCBaseConfigDemo/业务逻辑/功能模块/录音与本地音频管理/Core/JobsOCAudioRecorder/JobsOCAudioRecorder.m'))
+source = File.read(JobsComponentStability.production_path('JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@补充资料与示例/录音与本地音频管理/Core/JobsOCAudioRecorder/JobsOCAudioRecorder.m'))
 def extract(source, signature)
   start = source.index(signature)
   opening = source.index('{', start)

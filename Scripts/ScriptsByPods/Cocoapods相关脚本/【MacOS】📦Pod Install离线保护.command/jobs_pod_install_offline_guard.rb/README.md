@@ -20,6 +20,8 @@
 
 在依赖解析前同步执行辅助任务，保留终端输入及 CocoaPods 原始结果。
 
+前置报告通过匿名管道的文件描述符 `8` 返回已验证的 `brew` 路径。挂载器只读取本次结果，后续脚本可通过 `JOBS_POD_CHECKED_BREW` 复用。每次进入挂载器先清除旧值，不读取上一次日志，也不向用户配置写入状态。
+
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、用途与依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 运行时：[**Ruby**](https://www.ruby-lang.org/)；不因在 macOS 执行而使用 `【MacOS】` 前缀。

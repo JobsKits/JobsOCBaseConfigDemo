@@ -8,6 +8,12 @@
 #ifndef JobsNetworkingHeader_h
 #define JobsNetworkingHeader_h
 
+#if __has_include(<JobsAPIs/JobsAPIs.h>)
+#import <JobsAPIs/JobsAPIs.h>
+#else
+#import "JobsAPIs.h"
+#endif
+
 #import "YTKNetworkApi.h"
 #import "ZBRequestManagerApi.h"
 

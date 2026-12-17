@@ -70,10 +70,12 @@
 ### <span id="jobs-toc-heading-6" data-jobs-toc="v2">2.3、Podfile 自动钩子 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 自动钩子通过 `JOBS_PROJECT_ROOT` 直接传入工程根目录，省去重复拖入路径；仍先显示自述并等待回车，自动定位不等于授权。
-- 生成报告后询问是否打开产物：直接回车保留文件但不打开，输入任意字符后才打开 HTML、Markdown 和已有 PNG。
-- 默认保留 Homebrew 自检 / 更新、Graphviz 安装 / 升级选择；普通安装和更新均为直接回车跳过、输入任意字符后回车执行。
+- 生成报告后可选择是否打开产物。直接回车只保留文件，输入任意字符后打开 HTML、Markdown 和本次生成的内部依赖 PNG。
+- 由 `pod install` 前置流程调用时，[**Homebrew**](https://brew.sh/) 检查通过后将可执行路径传回本次安装。跳过可选更新仍可复用，离线、跳过检查或维护失败不回传。
+- **回车确认生成报告后，脚本用 `dot` 试绘最小 PNG。** 直接复用能生成 PNG 的命令。若找不到可用的 `dot`，在线且 Homebrew 可用时自动补装或修复 Graphviz，无需另行确认。
+- 安装 Homebrew、执行全局维护和升级已通过检查的 Homebrew 版 Graphviz 均单独询问。在提示的下一行直接回车跳过，输入任意字符后回车执行。跳过升级不影响补装或修复。
 - 手动选择工程时，拖入路径提示的 `←` 返回自述；Homebrew 安装位置页的 `←` 返回安装确认。返回会放弃当前页输入。
-- 只有显式 `JOBS_POD_INSTALL_OFFLINE=1` 时才只复用本机已有的 `dot`，不安装或升级 Homebrew / Graphviz。
+- 设置 `JOBS_POD_INSTALL_OFFLINE=1` 后只复用本机能渲染 PNG 的 `dot`，不安装、链接、修复或升级工具。
 - `JOBS_POD_INSTALL_INTERACTION=check-only` 只检查工程路径，不生成报告或安装工具；`skip` 跳过。默认交互模式在无 TTY 或输入结束时停止写任务。
 
 ## <span id="jobs-toc-heading-7" data-jobs-toc="v2">三、产物说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -114,19 +116,24 @@
 ```mermaid
 flowchart TD
   A[双击或 Podfile 调用] --> Q{终端阅读自述并回车}
-  Q -->|无终端或取消| X[跳过写任务]
+  Q -->|取消、无终端、只读或跳过| X[跳过写任务]
   Q -->|确认| B{自动识别 Podfile}
-  B -->|成功| T[工具自检与安装升级选择]
+  B -->|成功| T{dot 能渲染 PNG 吗}
   B -->|失败| D[拖入工程目录]
   D --> T
-  T --> C[扫描 podspec]
+  T -->|能| U[复用已有命令，在线时可选升级]
+  T -->|不能| V{在线且 Homebrew 可用吗}
+  V -->|是| W[自动安装、恢复链接或修复后复检]
+  V -->|否| C[扫描 podspec]
+  U --> C
+  W -->|成功或告警后继续| C
   C --> E[解析依赖关系]
   E --> F[生成 Markdown 报告]
   E --> G[生成 Mermaid / DOT]
   E --> H[生成互动 HTML]
   H --> I[默认 2D 关系图]
   H --> J[新增 3D 空间图]
-  G --> K{本机存在 dot}
+  G --> K{有通过渲染检查的 dot 吗}
   K -->|是| L[生成 PNG]
   K -->|否| M[跳过 PNG]
 ```
@@ -136,13 +143,15 @@ flowchart TD
 - 工程目录必须直接包含 `Podfile`。
 - 工程内需要存在 `*.podspec` 文件，否则报告会提示未找到。
 - 脚本会使用系统自带 [**Ruby**](https://www.ruby-lang.org/) 解析依赖。
-- 如果需要 PNG 图，脚本会检查 [**Homebrew**](https://brew.sh/) 和 `graphviz`。
-- 已安装 [**Homebrew**](https://brew.sh/) 时，脚本不会默认升级，只有你输入任意字符后回车才会执行更新和自检。
+- PNG 需要 Graphviz 的 `dot`。脚本会检查实际渲染结果。在线且 Homebrew 可用时按以下情况处理。
+  - 未安装且没有可用的 `dot` 时，自动执行 `brew install graphviz`。
+  - 已安装但未链接时，先用 Homebrew 前缀下的 `opt/graphviz/bin/dot` 试绘。成功后执行 `brew link --formula graphviz`，不覆盖已有文件。链接失败仍报告维护失败，本次可用通过检查的绝对路径生成 PNG。
+  - 安装损坏时，先检查 Graphviz 及其依赖的活动版本。修复断链后仍无法渲染且确已安装时，执行 `brew reinstall graphviz`。维护后重新渲染最小 PNG，核实文件类型并用通过检查的路径生成报告。
+- 已有 Homebrew 会自动自检。全局维护需另行确认，依次执行 `brew update`、`brew upgrade`、`brew cleanup` 和 `brew doctor`。
 - Homebrew 缺失时先询问是否安装；同意后精确输入 `YES` 选择系统标准目录，其它输入选择当前用户目录。官方安装器自行处理实际授权；仅在当前脚本激活环境，不写 shell profile。
-- 确认全局 Homebrew 维护后，先刷新软件源，再检查当前 Homebrew 的全部活动公式记录，通过后执行全局升级。仅确认 Graphviz 安装 / 升级时，检查限定于 `graphviz` 及其公式依赖。回车跳过对应操作、只读模式、显式离线及跳过辅助脚本均不会启动断链修复。
+- 全局维护在刷新软件源后检查全部活动公式记录，通过后才执行全局升级。单独维护 Graphviz 时只检查 `graphviz` 及其公式依赖。
 - 遇到失效的活动版本链接时，最多等待可见的 Homebrew 公式、cask 或更新锁约 `10s`（独立下载锁继续并行），再核对链接归属、实际 Cellar 和版本。只有缺失版本匹配当前公式的稳定发行包（含 revision）时，才调用 Homebrew 定向重装一次并重新核对活动链接与安装目录。该次重装保留现有旧版本，停用隐式清理和下游包联动维护。记录不一致、版本不匹配、锁仍忙或重装失败时，终端和日志会显示原因。
-- Graphviz 已有安装且公开命令缺失时，先用该安装的 `opt` 路径渲染最小 PNG，成功后用 `brew link` 恢复公开命令。维护后用 Homebrew 公开路径的 `dot` 再渲染并验证 PNG。试跑本次 Graphviz 定向维护时，可先回车跳过全局 Homebrew 维护，再确认 Graphviz 提示。
-- 仅在你确认实际安装或更新后，才为本次 Homebrew 操作执行只读网络预检；回车跳过、只读检查或显式离线模式不进行该预检。
+- 自动补装、修复或已确认的维护需要下载时，先执行只读网络预检。跳过更新且无需下载、只读检查或显式离线时不探测。
 - 已有显式代理环境变量（包括空字符串）或生效的 [**Git**](https://git-scm.com/) 代理配置时保留原选择；否则动态读取已启用的系统 HTTPS / HTTP / SOCKS 代理，优先测试系统代理，失败再测试原网络链路。保留 `NO_PROXY` / `no_proxy` 和系统代理例外，不执行 PAC。
 - 维护既有 Homebrew 时，预检优先使用 `HOMEBREW_BREW_GIT_REMOTE`，否则读取现有 Brew 仓库的 `origin`，没有现有配置时使用官方 GitHub；API 来源使用 `HOMEBREW_API_DOMAIN` 或官方 `formulae.brew.sh`。操作前显示脱敏来源及所选链路。
 - Homebrew 引导安装单独预检实际入口：系统目录路线包含 `raw.githubusercontent.com` 官方安装器、上述 Brew Git 源及 API；用户目录路线包含 `api.github.com` 最新稳定发布接口及实际使用的 `github.com/Homebrew/brew.git`。安装完成后的维护重新按已安装 Homebrew 的实际来源选路，不沿用引导阶段的缓存。
@@ -151,7 +160,7 @@ flowchart TD
 - 选路仅向本次维护命令及子进程注入环境，退出即结束；不修改系统代理、Shell 启动文件、Git 配置或证书验证设置。
 - 系统代理例外按逗号拆分；常见域规则及 IPv4 末尾通配（例如 `127.*`）转换后，仅在维护子进程内与原 `NO_PROXY` / `no_proxy` 合并，保留用户原旁路。无法精确转换的通配逐一匹配本次来源主机，命中时保守沿用原链路，未命中则允许测试系统代理；不将 `*zhihu.com` 近似替换为 `.zhihu.com`。启用简单主机旁路且本次来源为简单主机时，同样沿用原链路。
 - 预检只覆盖本次 Brew 源和 API 主机；后续其它下载地址及完整系统代理 / PAC 规则不在预检保证内。
-- 预检均失败时不开始维护，返回失败并提示检查网络后重新运行。每条安装 / 更新命令只执行一次，不在失败后自动重放全局升级或清理；短预检成功不能保证后续 Git 传输、下载和构建一定成功，也不是实际命令的总时限。
+- 官方主机的 HEAD 结果仅用于筛选系统代理。没有可用系统代理时，沿用当前网络实测下载源。仅明确中国大陆出口时优先尝试可信镜像。其他地区及地区未知时只使用官方线路，超时或重试也不探测大陆镜像。显式代理和自定义下载源保持原样。每条安装 / 更新命令只执行一次，不在失败后自动重放全局升级或清理；短预检成功不能保证后续 Git 传输、下载和构建一定成功，也不是实际命令的总时限。
 
 ## <span id="jobs-toc-heading-11" data-jobs-toc="v2">七、风险说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -164,7 +173,7 @@ flowchart TD
 - 脚本不会主动修改你的 `Podfile`、`*.podspec` 或业务源码。
 - [**Homebrew**](https://brew.sh/) / `graphviz` 相关操作会在终端中提示，不会静默执行升级。
 - 显式离线模式不会安装或升级 [**Homebrew**](https://brew.sh/) / `graphviz`，缺少 `dot` 时直接跳过 PNG；Podfile 默认不强制进入离线模式。
-- 如果 `dot` 不存在，只影响 PNG 生成；`Markdown` 报告和互动 HTML 仍会生成。
+- 没有可用的 `dot` 时只跳过 PNG，仍生成 [**Markdown**](https://markdown.cn) 报告和互动 HTML。辅助任务失败时 `Podfile` 会告警并继续执行 `pod install`。
 - 已有 `dot` 但转换失败，或报告生成器失败时，会明确告警并返回辅助任务失败状态；不能把已开始生成当作全部产物成功。
 - Homebrew 维护结果与 `dot` 可用性分别报告：维护失败保留非零辅助退出码；已有健康 `dot` 仍可用于生成 PNG，产物成功不代表工具维护成功。
 
@@ -179,7 +188,7 @@ flowchart TD
 
 ## <span id="jobs-toc-heading-13" data-jobs-toc="v2">九、验证记录 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- 隔离回归：`ruby ./Tests/network_regression.rb/network_regression.rb` 验证选路、完整 Git 来源与引导安装来源、失败传播及子进程边界；`ruby ./Tests/interaction_test.rb/interaction_test.rb` 验证既有交互。使用假命令和临时目录，不执行真实联网、工具安装、`pod install` 或构建。
+- 隔离回归：`ruby ./Tests/network_regression.rb/network_regression.rb` 验证选路、完整 Git 来源与引导安装来源、失败传播及子进程边界；`ruby ./Tests/interaction_test.rb/interaction_test.rb` 覆盖自动安装、链接恢复、损坏重装、离线复用、可选升级及失败状态传递。使用假命令和临时目录，不执行真实联网、工具安装、`pod install` 或构建。
 
 - MacOS 本机静态检查：
 
@@ -198,5 +207,7 @@ flowchart TD
 - 3D 效果实现方式为原生 `canvas` + JavaScript 投影渲染，不依赖外部模型文件，也不依赖远程 JS CDN。
 
 **终端配色保护：** 独立运行时，在支持完整保存与恢复配色的交互终端中临时使用黑底白字及统一强调色；正常结束、失败或可捕获中断后恢复进入前的配色，不修改终端全局偏好或 Shell 启动配置。不支持完整保护、无交互终端、`NO_COLOR`、既有纯文本模式和 Sourcetree 场景不切换配色，并沿用纯文本输出约定。强制终止（如 `kill -9`）无法由脚本自身保证恢复，请使用运行时显示的独立恢复入口。
+
+Homebrew 下载按当前公网出口选源。仅中国大陆出口优先测试清华和中科大镜像。境外和地区未知时只测官方线路，低速或失败重试也不访问大陆镜像。跳过更新且无需下载时不探测。保留用户显式源，不改全局配置。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

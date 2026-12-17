@@ -23,6 +23,7 @@
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、覆盖范围 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 冻结组件和宿主的 XCTest 类、方法数量；拒绝版本错误、重复组件、重复类、归一化后重复源码和缺失文件。
+- 移动单个生产实现文件，确认旧清单能指出缺失的原路径，登记新路径后再核验通过。
 - 拒绝相对路径越界、源码与配套头文件软链接越界；注释和字符串不能冒充测试类或方法。
 - 验证同步组默认关闭时的成员白名单、默认开启时的文件与目录排除清单，检测测试遗漏及测试误入主应用。
 - 验证临时工程只替换正常 `main.m`，保留生产实现；原工程、源码和原签名输入逐字节不变，生成的编译输入必须是存在的绝对路径。
@@ -40,6 +41,6 @@ ruby ./integrated_mode_regression.rb
 
 依赖现有 [**Ruby**](https://www.ruby-lang.org/)、Minitest 和 `xcodeproj`，不会自动安装。模块通过脚本自身目录定位，从其它工作目录使用脚本绝对路径运行也可。夹具目录包含中文、空格及括号，结束后只清理本次创建的临时目录；失败返回非零状态。
 
-当前回归为 23 个场景、169 条断言。两侧 OC 工程保留同源回归包；主工程或 Pod 形态的实际构建与 XCTest 结果由各自验收入口记录。
+本工程当前回归包含 31 个场景、235 条断言。主工程或 Pod 形态的实际构建与 XCTest 结果由各自验收入口记录。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

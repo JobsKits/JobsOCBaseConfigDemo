@@ -254,6 +254,8 @@ class JobsCocoaPodsNetworkTest < Minitest::Test
   def setup
     @environment = ENV.to_hash
     Network.restore!
+    Network::PROXY_KEYS.each { |key| ENV.delete(key) }
+    ENV.update('GIT_CONFIG_GLOBAL' => File::NULL, 'GIT_CONFIG_NOSYSTEM' => '1')
     %w[JOBS_POD_PROXY_URL JOBS_POD_NETWORK_ADAPT JOBS_POD_NETWORK_PROBE_TIMEOUT JOB_POD_NETWORK_PROBE_TIMEOUT GIT_CONFIG_COUNT].each do |key|
       ENV.delete(key)
     end
@@ -419,6 +421,30 @@ class JobsCocoaPodsNetworkTest < Minitest::Test
       }
     CONFIG
     assert_equal [[:system_https, 'http://active.example:8080']], Network.parse_system_proxies(output)
+  end
+
+  def test_empty_proxy_or_configured_route_never_injects_a_system_proxy
+    %w[JOBS_POD_PROXY_URL HTTPS_PROXY].each do |key|
+      Network.restore!
+      ENV[key] = ''
+      with_stub(:system_proxy_routes, ->(_timeout) { flunk('explicit empty overridden') }) do
+        assert_equal :unavailable, run_apply(->(**_arguments) { false }).first
+      end
+      assert_equal '', ENV.delete(key)
+    end
+  end
+
+  def test_slow_but_working_route_can_switch_to_a_faster_verified_system_proxy
+    route = Network.proxy_route(:system_https, 'http://fixture.example:8080')
+    times = [0, 4, 4, 4.2]
+    with_stub(:system_proxy_routes, ->(_timeout) { [route] }) do
+      with_stub(:monotonic_time, -> { times.shift }) do
+        with_stub(:run_bounded, ->(*_args) { ['', false, false] }) do
+          assert_equal :proxy, run_apply(->(**_arguments) { true }).first
+        end
+      end
+    end
+    assert_equal 'http://fixture.example:8080', ENV['HTTPS_PROXY']
   end
 
   def test_failed_current_route_automatically_tries_configured_system_proxy

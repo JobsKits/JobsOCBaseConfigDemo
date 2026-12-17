@@ -25,7 +25,7 @@
 
 本目录为 [**CocoaPods**](https://cocoapods.org/) 提供两阶段前台脚本入口：依赖解析前确认并生成依赖报告，成功集成后按可选模式体检和更新 [**CodeGraph**](https://github.com/colbymchenry/codegraph)。
 
-默认保留真实终端输入：先显示内置自述并等待回车，再由子脚本分别确认工具安装 / 升级和地图更新。显式离线时禁止安装工具；没有可交互终端时明确跳过辅助写任务。CocoaPods 仍按原始语义完成依赖解析、下载与集成，并保留自己的成功或失败结果。
+终端先显示自述并等待回车。确认依赖报告后，在线模式会尝试自动补齐 `dot`，地图更新另行确认。离线时只复用已有工具，无交互终端时跳过辅助写任务。CocoaPods 继续解析、下载和集成依赖，保留自身退出状态。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、目录文件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -36,19 +36,19 @@
 
 ### <span id="jobs-toc-heading-4" data-jobs-toc="v2">2.1、依赖解析前：`--preflight` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-`Podfile` 被真实 `pod install` 加载后，同步执行 `--preflight`：
+`pod install` 读取 `Podfile` 时同步执行 `--preflight`。即使已自动识别工程路径，也要在终端回车确认。
 
-1、先显示自述并等待回车；已自动识别工程路径仍需确认。
-
-2、依赖报告保留 [**Homebrew**](https://brew.sh/) 自检 / 更新和 Graphviz 安装 / 升级选择，普通安装或更新均为回车跳过、输入任意字符后执行。
-
-3、生成 `PodspecDependencyReport` 后继续依赖解析；辅助任务失败会明确告警，但不短路 CocoaPods，也不替代其退出状态。
+- [依赖报告](<../【MacOS】🔍查询Xcode工程依赖关系.command/README.md>)用 `dot` 试绘 PNG。在线且 [**Homebrew**](https://brew.sh/) 可用时，缺少 [**Graphviz**](https://graphviz.org/) 会自动安装，已安装但未链接时优先恢复链接。安装损坏时检查公式及依赖的活动版本，必要时定向重装并复检。
+- 安装 Homebrew、执行全局维护和升级已通过检查的 Homebrew 版 Graphviz 均单独询问。回车跳过，输入任意字符后回车执行。跳过升级不影响补装或修复。
+- 工具维护失败时会告警，仍在工程的 `PodspecDependencyReport/` 生成 [**Markdown**](https://markdown.cn) 和 HTML。辅助任务失败不阻断依赖解析，也不替代 CocoaPods 的退出状态。
 
 ### <span id="jobs-toc-heading-5" data-jobs-toc="v2">2.2、集成完成后：`--post-integrate` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
+同一次 `pod install` 中，前置依赖报告已确认 Homebrew 可用时，后续脚本复用检查结果。跳过可选更新也可复用。跳过检查、检查失败或路径失效时保留原有检查。
+
 正常 `pod install` 由 Podfile 在 `post_integrate` 先完成 PIF 自动解锁，随后调用本入口处理可选的 CodeGraph 任务。独立运行本入口时，可另外诊断或手动恢复 PIF。
 
-- 独立运行时，PIF 脚本显示影响范围并要求精确输入大写 `YES`。
+- 完整更新或独立运行时，如出现 PIF 恢复提示，直接回车执行。非空输入（含空格）或输入结束均取消本次恢复。
 
 - 确认后检测当前用户是否存在活动 `xcodebuild` 或构建服务子进程，有活动构建时安全跳过。
 
@@ -95,9 +95,9 @@
 ./【MacOS】📦Pod\ Install离线保护.command --post-integrate --check-only
 ```
 
-不带 `--check-only` 执行时，先阅读自述并按回车继续；输入其它内容或输入结束则取消。具体业务由子脚本继续确认，PIF 恢复必须输入完整大写 `YES`。可用参数：
+不带 `--check-only` 执行时，先阅读自述并按回车继续；输入其它内容或输入结束则取消。后续操作由各子脚本分别提示。可用参数：
 
-- `--preflight`：只前台运行依赖报告并保留工具选择。
+- `--preflight` 仅在前台运行依赖报告，确认后按上述规则检查和补齐 `dot`。
 - `--post-integrate`：依次确认 Xcode PIF 会话恢复和 CodeGraph 体检 / 地图更新。
 - `--offline`：禁止辅助脚本安装或升级工具，保留已有工具和交互确认。
 - `--check-only`：只读检查，CodeGraph 同步执行 `--check-only` 完整体检，不安装、不建图、不导出。

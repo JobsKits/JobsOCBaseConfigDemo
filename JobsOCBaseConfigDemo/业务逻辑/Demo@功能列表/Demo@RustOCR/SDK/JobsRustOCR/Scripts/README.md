@@ -71,7 +71,7 @@ f7100a992d2a8135168c8afd831e6a58b465349101982aa58b3e11d36e600b54
 
 GitHub 的 iOS 构建使用 `--ios-only` 获取 Microsoft NuGet 的同版本静态库。脚本核对完整 `.nupkg` 的 SHA256 后提取 iOS 真机和模拟器切片，再从源码编译并合并 Jobs OCR 核心。默认 Apple 全平台构建使用上方的 CocoaPods 归档。 [Microsoft NuGet 发布页](https://www.nuget.org/packages/Microsoft.ML.OnnxRuntime/1.24.2)
 
-Cargo 依赖按 `Cargo.lock` 与 `--locked` 获取；离线模式使用 `--offline`。模型仍是 `Resource` 内的独立模型资产，许可与源码许可分别保留。
+Cargo 依赖按 `Cargo.lock` 与 `--locked` 获取；离线模式使用 `--offline`。缺少目标或开始编译时才为 Rustup 和 Cargo 探测公共源。大陆出口优先 [RsProxy](https://rsproxy.cn/)，境外和地区未知时只测官方源，低速时也不切换到大陆镜像。仅检查、离线、已有源或 Cargo 配置时保留原策略。脚本不写全局配置，不自动重放编译。模型仍是 `Resource` 内的独立模型资产，许可与源码许可分别保留。
 
 环境变量仅覆盖本次构建。`JOBS_OCR_CACHE_DIR` 选择缓存目录，`JOBS_OCR_ORT_ARCHIVE` 指定与构建模式和 SHA256 匹配的归档，`JOBS_OCR_CARGO_TARGET_DIR` 复用 Cargo 目标缓存。相对路径以 SDK 根解析。共享缓存以 `Build.lock` 互斥，遇到锁时保留现场并停止。构建输出显示本次日志 `JobsOCR-SourceBuild.*` 的实际路径。
 

@@ -984,7 +984,7 @@
       "test_methods": [
 
       ],
-      "destination_sha256": "cfca8cb8a95e225a8f390a8b8dcd51da19a354a2ce74fcdfee5a96a4313b1cf8"
+      "destination_sha256": "82e8c44499ea7e7691466d156bb495f4ebe6b669709d125dd5b199a04d2cf3b7"
     },
     {
       "source": "JobsByPods/JobsOCDSL@Pods/Tests/JobsOCDSLAnimatedNumberStabilityTests/JobsOCDSLAnimatedNumberStabilityTests.h",
@@ -1063,16 +1063,17 @@
     {
       "source": "JobsByPods/JobsOCExcel@Pods/Tests/JobsOCExcelStabilityTests/JobsOCExcelStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsOCExcel/JobsOCExcelStabilityTests/JobsOCExcelStabilityTests.m",
-      "source_sha256": "c5a376d01e1272f7c92d94b32793cf8c163198de54d501c934660e1999b16b04",
+      "source_sha256": "d59a6ed6228707491b88c74abbe3259606faf7efe7a3f16aa17cf92f405e4fa7",
       "adaptations": [
 
       ],
       "test_methods": [
         "testExcelLargeGridBoundsLiveViewsAndRebindsMissingCell",
+        "testExcelFrozenColumnsKeepTheScrollBoundaryAttached",
         "testExcelEmptyReloadButtonCallsHost"
       ],
-      "destination_sha256": "64b4cfca30bd0c7fa7e89c3c6d66df176c26c6efadce0cbb678b88435e042ae5",
-      "test_implementation_sha256": "e7fa4b582d43a7ad20bfcde62e59888f45f2479391defbffe7c5008d2a9885af",
+      "destination_sha256": "ad824067173e41b948b3ff05cdba55d7fbaaf6f3e537092398168c752f7a3d08",
+      "test_implementation_sha256": "e4bda7e7a6ae222b4682dddc6055abde57a9143efaca01d91316452170c9ee52",
       "test_implementation_unchanged": true
     },
     {
@@ -1268,7 +1269,7 @@
     {
       "source": "JobsByPods/JobsOCSearcher@Pods/Tests/JobsOCSearcherStabilityTests/JobsOCSearcherStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsOCSearcher/JobsOCSearcherStabilityTests/JobsOCSearcherStabilityTests.m",
-      "source_sha256": "6e056e276b8790ce9d7a595002624b4bdee63f213d519d8da747b27a130d7b95",
+      "source_sha256": "51fabe891d8a0d8e7b4f59d2291544f99d5464331491425407e7ca827737b7c3",
       "adaptations": [
 
       ],
@@ -1280,8 +1281,8 @@
         "testSearcherSameConfigReloadsCurrentLanguage",
         "testSearcherLaysOutVisibleNativeInput"
       ],
-      "destination_sha256": "6e056e276b8790ce9d7a595002624b4bdee63f213d519d8da747b27a130d7b95",
-      "test_implementation_sha256": "17cfd991e1f91dbcc1cd403cbf0cccbe1c68d743e7fea0e4038e11f70c573201",
+      "destination_sha256": "51fabe891d8a0d8e7b4f59d2291544f99d5464331491425407e7ca827737b7c3",
+      "test_implementation_sha256": "27e614ea00422d264c287e8d4c74f6c6793fc749b20482a236dda3e9b11d33f4",
       "test_implementation_unchanged": true
     },
     {
@@ -1920,7 +1921,7 @@
     "excluded_foreign_production": "AQToolkit/Jim Dovey NSData+CommonCrypto未复制；旧vendor原文保留"
   },
   "verification": {
-    "test_methods": 149,
+    "test_methods": 150,
     "test_implementations_unchanged": true,
     "macos_harnesses_passed": 10,
     "ios_xctest_executed": false,
@@ -2140,11 +2141,11 @@
         "sha256": "4e3c53e00bb8225e910f459bb6d2121d05bb35221f1aa665305eb13cbc180138"
       },
       {
-        "path": "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@钟/JobsClockDemoVC/JobsClockDemoVC.h",
+        "path": "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@Timer/Demo@钟/JobsClockDemoVC/JobsClockDemoVC.h",
         "sha256": "8f2be6ed2bc16f734a193f845d3dfbea6ac7c8ce02e4b8df4897181609806f10"
       },
       {
-        "path": "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@钟/JobsClockDemoVC/JobsClockDemoVC.m",
+        "path": "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@Timer/Demo@钟/JobsClockDemoVC/JobsClockDemoVC.m",
         "sha256": "f81b7c69184d0ad8f21df8ff87f6c3b10158f2cdea020a7eddbd03237ee3502b"
       }
     ],

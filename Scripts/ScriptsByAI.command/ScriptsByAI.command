@@ -33,7 +33,7 @@ show_intro() {
 log_status() {
   local symbol="$1" color="$2" message="$3"
   if (( use_color )); then
-    printf '\033[%sm%s\033[0m %s\n' "$color" "$symbol" "$message" >&2
+    printf '\033[1;%sm%s %s\033[0m\n' "$color" "$symbol" "$message" >&2
   else
     printf '%s %s\n' "$symbol" "$message" >&2
   fi
@@ -92,6 +92,67 @@ initialize_runtime() {
   log_file="$(umask 077; mktemp "${log_dir%/}/jobs-ai-skills.XXXXXXXX")" || fail '无法建立临时日志。'
 }
 
+# 仅解析公网出口地区，不输出或保存 IP。
+jobs_download_region() {
+  local trace code=0
+  JOBS_ROUTE_REGION="${JOBS_DOWNLOAD_REGION:-}"
+  if [ -z "$JOBS_ROUTE_REGION" ]; then
+    trace="$(curl -q -fsS --proto '=https' --connect-timeout 2 --max-time 3 --max-filesize 4096 \
+      https://www.cloudflare.com/cdn-cgi/trace 2>/dev/null)" || code=$?
+    [ "$code" -lt 128 ] || return "$code"
+    if [ "$code" -eq 0 ]; then
+      JOBS_ROUTE_REGION="$(printf '%s\n' "$trace" | LC_ALL=C awk '/^loc=/{n++; if ($0 ~ /^loc=[A-Z][A-Z]$/) c=substr($0,5)} END{if (n==1) print c}')"
+    fi
+  fi
+  case "$JOBS_ROUTE_REGION" in
+    CN|cn) JOBS_ROUTE_REGION=CN ;;
+    XX|T1|'') JOBS_ROUTE_REGION=unknown ;;
+    [A-Z][A-Z]|overseas|OVERSEAS) JOBS_ROUTE_REGION=overseas ;;
+    *) JOBS_ROUTE_REGION=unknown ;;
+  esac
+}
+# 只查询公网出口地区。包索引做小流量传输探测，失败不重放安装命令。
+jobs_package_source() {
+  local official="$1" mirror="$2" probe="$3" region
+  local origin rate best=0 code
+  JOBS_PACKAGE_SOURCE=''
+  command -v curl >/dev/null 2>&1 || return 0
+  jobs_download_region || return $?
+  region="$JOBS_ROUTE_REGION"
+  case "$region" in CN) set -- "$mirror" "$official" ;; *) set -- "$official" ;; esac
+  for origin in "$@"; do
+    code=0
+    rate="$( { curl -q -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 2 --max-time 4 \
+      --max-filesize 1048576 --speed-limit 32768 --speed-time 3 \
+      --write-out '\n%{http_code} %{size_download} %{speed_download} %{time_starttransfer}\n' \
+      "$origin/$probe" 2>/dev/null || printf '\nFAILED %s\n' "$?"; } | LC_ALL=C awk '
+        /"name"[[:space:]]*:/ || /<a [^>]*href=.*(whl|tar\.gz)/ || /^v[0-9]+\.[0-9]+\.[0-9]+/ {valid=1}
+        END{if ($1=="FAILED") exit $2; if (valid && $1==200 && $2>0 && $3>0) print int(($2<16384 && $4<1) ? 65536 : $3)}')" || code=$?
+    [ "$code" -lt 128 ] || return "$code"
+    [ "$code" -eq 0 ] || continue
+    case "$rate" in ''|*[!0-9]*) continue ;; esac
+    if [ "$rate" -gt "$best" ]; then best="$rate"; JOBS_PACKAGE_SOURCE="$origin"; fi
+    if [ "$rate" -ge 32768 ]; then break; fi
+  done
+  if [ -n "$JOBS_PACKAGE_SOURCE" ] && [ -t 2 ] && [ -z "${NO_COLOR+x}" ] && [ "${TERM:-dumb}" != dumb ] &&
+     [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] &&
+     ! env | LC_ALL=C grep -iE '^(SOURCETREE|SOURCE_TREE)' >/dev/null; then
+    printf '下载出口 %s · \033[34;4m%s\033[0m\n' "$region" "$JOBS_PACKAGE_SOURCE" >&2
+  else
+    printf '下载出口 %s · %s\n' "$region" "${JOBS_PACKAGE_SOURCE:-未取得有效样本，沿用原配置}" >&2
+  fi
+}
+# 显式源、认证和离线设置留给包管理器处理。当前进程只传递已验证的公开源。
+jobs_npm_source() {
+  local package="$1" npm_cli="${2:-npm}" settings
+  JOBS_PACKAGE_SOURCE=''
+  [ -z "${npm_config_registry+x}${NPM_CONFIG_REGISTRY+x}${YARN_NPM_REGISTRY_SERVER+x}${COREPACK_NPM_REGISTRY+x}${NPM_TOKEN+x}${NODE_AUTH_TOKEN+x}" ] || return 0
+  [ ! -f .yarnrc.yml ] && [ ! -f .yarnrc ] || return 0
+  settings="$("$npm_cli" config list 2>/dev/null)" || return 0
+  if printf '%s\n' "$settings" | LC_ALL=C grep -Ei '^[^;]*(registry|_auth|token|offline|proxy)[[:space:]]*=' >/dev/null; then return 0; fi
+  jobs_package_source https://registry.npmjs.org https://registry.npmmirror.com "$package/latest"
+}
+
 check_dependencies() {
   local version result git_version
   version="$(node -p 'process.versions.node' 2>> "$log_file")" ||
@@ -109,6 +170,8 @@ check_dependencies() {
     fail 'npx 无法执行版本检查，请修复当前 PATH 中的 npm/npx。' "$(( result ? result : 1 ))"
   log_status '✔' 32 "npx $version"
 
+  jobs_npm_source skills npm || return $?
+  [[ -z "$JOBS_PACKAGE_SOURCE" ]] || export npm_config_registry="$JOBS_PACKAGE_SOURCE/"
   version="$(command npx --yes skills@latest --version 2>> "$log_file")"
   result=$?
   if (( result != 0 )) || [[ "$version" != <->.<->.<->* ]]; then
@@ -136,6 +199,17 @@ lock_project() {
     fail '当前工程已有 Skills 同步任务，请等它完成后重试。'
 }
 
+# 克隆进度可能持续数分钟没有换行。实时折叠 CLI 动画，外层 Pod 终端负责最终展示。
+stream_skills_output() {
+  local renderer="$project_root/Scripts/ScriptsByPods/jobs_pod_output.rb/jobs_pod_output.rb"
+  if [[ -f "$renderer" && -x /usr/bin/ruby ]]; then
+    /usr/bin/ruby "$renderer" --log "$log_file"
+  else
+    setopt localoptions pipefail
+    sed -E $'s/\033\\[[0-9;?]*[ -/]*[@-~]//g' | tee -a "$log_file"
+  fi
+}
+
 sync_skills() {
   local -a args=(add "$skills_source" --project --agent codex --yes --no-gitignore)
   local -a stage_codes
@@ -147,11 +221,10 @@ sync_skills() {
   log_status "➤" 34 "正在从 GitHub 同步 ${#skill_names} 项 Skills。首次运行可能需要几分钟。"
   # 使用显式清单，首次安装与重复同步走同一个入口。
   NO_COLOR=1 TERM=dumb command npx --yes skills@latest "${args[@]}" 2>&1 |
-    sed -E $'s/\033\\[[0-9;?]*[ -/]*[@-~]//g' |
-    tee -a "$log_file"
+    stream_skills_output
   stage_codes=("${pipestatus[@]}")
   (( stage_codes[1] == 0 )) || fail 'skills CLI 安装或更新失败。' "${stage_codes[1]}"
-  (( stage_codes[2] == 0 && stage_codes[3] == 0 )) || fail '无法完整写入同步日志。'
+  (( stage_codes[2] == 0 )) || fail '无法完整写入同步日志。'
 }
 
 verify_install() {
@@ -180,7 +253,16 @@ NODE
 TRAPEXIT() {
   local result=$?
   if (( ZSH_SUBSHELL == 0 )) && [[ -n "$log_file" ]]; then
-    printf '退出码：%s；日志：%s\n' "$result" "$log_file" >&2
+    jobs_visible_result="$result"
+    if [ -t 2 ] && [ -z "${NO_COLOR+x}" ] && [ "${TERM:-dumb}" != dumb ] &&
+       [ "${PLAIN_OUTPUT:-0}" != 1 ] && [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ] &&
+       ! env | LC_ALL=C /usr/bin/grep -iqE '^(SOURCETREE|SOURCE_TREE)'; then
+      case "$jobs_visible_result" in
+        0) jobs_visible_result="$(printf '\033[1;32m0\033[0m')" ;;
+        *) jobs_visible_result="$(printf '\033[1;31m%s\033[0m' "$jobs_visible_result")" ;;
+      esac
+    fi
+    printf '退出码：%s；日志：%s\n' "${jobs_visible_result}" "$log_file" >&2
   fi
   return "$result"
 }

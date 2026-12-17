@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "149个测试方法实现与新工程逐字一致；10个macOS生产harness通过；iOS编译与XCTest待工作流验证",
+  "status": "145个组件测试方法及5个宿主测试方法；10个macOS生产harness通过；iOS编译与XCTest待工作流验证",
   "components": [
     {
       "name": "FMDatabaseExtra",
@@ -72,8 +72,8 @@
       "production_sources": [
         "JobsOCBaseConfigDemo/业务逻辑/Common/网络请求/App 的所有网络请求Api/YTKNetwork.API/JobsBaseApi/JobsBaseApi.h",
         "JobsOCBaseConfigDemo/业务逻辑/Common/网络请求/App 的所有网络请求Api/YTKNetwork.API/JobsBaseApi/JobsBaseApi.m",
-        "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@探究猿题库网络框架（YTKNetwork）/Api/UploadImageApi/UploadImageApi.h",
-        "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@探究猿题库网络框架（YTKNetwork）/Api/UploadImageApi/UploadImageApi.m"
+        "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@探究猿题库网络框架（YTKNetwork）/Api/UploadImageApi/UploadImageApi.h",
+        "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@探究猿题库网络框架（YTKNetwork）/Api/UploadImageApi/UploadImageApi.m"
       ],
       "resources": [
 
@@ -381,8 +381,8 @@
         "Libs/OCBaseConfig/JobsMixFunc/JobsClockView/JobsClockView/JobsClockView.m",
         "Libs/OCBaseConfig/JobsBlock/JobsBlockHeader.h",
         "Libs/OCBaseConfig/JobsBlock/Core/确定参数的Block/ReturnByCertainParametersBlock.h",
-        "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@钟/JobsClockDemoVC/JobsClockDemoVC.h",
-        "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@钟/JobsClockDemoVC/JobsClockDemoVC.m"
+        "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@Timer/Demo@钟/JobsClockDemoVC/JobsClockDemoVC.h",
+        "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@Timer/Demo@钟/JobsClockDemoVC/JobsClockDemoVC.m"
       ],
       "resources": [
 
@@ -593,7 +593,7 @@
       "expected_test_count": 1,
       "harness": null,
       "production_sources": [
-        "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@JobsTimer/JobsMarqueeView/JobsMarqueeView.h"
+        "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@Timer/Demo@JobsTimer/JobsMarqueeView/JobsMarqueeView.h"
       ],
       "resources": [
 
@@ -1349,8 +1349,8 @@
       "expected_test_count": 4,
       "harness": "Tests/ComponentStability/JobsOCAudioRecorder/run_regression.rb",
       "production_sources": [
-        "JobsOCBaseConfigDemo/业务逻辑/功能模块/录音与本地音频管理/Core/JobsOCAudioRecorder/JobsOCAudioRecorder.h",
-        "JobsOCBaseConfigDemo/业务逻辑/功能模块/录音与本地音频管理/Core/JobsOCAudioRecorder/JobsOCAudioRecorder.m"
+        "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@补充资料与示例/录音与本地音频管理/Core/JobsOCAudioRecorder/JobsOCAudioRecorder.h",
+        "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@补充资料与示例/录音与本地音频管理/Core/JobsOCAudioRecorder/JobsOCAudioRecorder.m"
       ],
       "resources": [
 
@@ -1432,7 +1432,7 @@
       "test_classes": [
         "JobsOCExcelStabilityTests"
       ],
-      "expected_test_count": 2,
+      "expected_test_count": 3,
       "harness": null,
       "production_sources": [
         "Libs/OCBaseConfig/JobsMixFunc/JobsOCExcel/JobsOCExcel.h"
@@ -1442,6 +1442,7 @@
       ],
       "source_test_methods": [
         "testExcelLargeGridBoundsLiveViewsAndRebindsMissingCell",
+        "testExcelFrozenColumnsKeepTheScrollBoundaryAttached",
         "testExcelEmptyReloadButtonCallsHost"
       ],
       "source_ownership": "Jobs自有测试；module import适配主工程集成，不减少断言"
@@ -2109,12 +2110,12 @@
     ],
     "expected_test_count": 5,
     "production_sources": [
-      "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@JobsDeviceGuardLaunch/JobsOCDeviceGuardBlockedVC/JobsOCDeviceGuardBlockedVC.h",
-      "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@JobsDeviceGuardLaunch/JobsOCDeviceGuardBlockedVC/JobsOCDeviceGuardBlockedVC.m",
-      "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@JobsDeviceGuardLaunch/JobsOCDeviceGuardLaunchGate/JobsOCDeviceGuardLaunchGate.m",
-      "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@JobsDeviceGuardLaunch/JobsOCDeviceGuardLaunchGate/JobsOCDeviceGuardLaunchGate.h",
-      "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@JobsDeviceGuardLaunch/JobsOCDeviceGuardLaunchDecision/JobsOCDeviceGuardLaunchDecision.m",
-      "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@JobsDeviceGuardLaunch/JobsOCDeviceGuardLaunchDecision/JobsOCDeviceGuardLaunchDecision.h"
+      "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@补充资料与示例/Demo@JobsDeviceGuardLaunch/JobsOCDeviceGuardBlockedVC/JobsOCDeviceGuardBlockedVC.h",
+      "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@补充资料与示例/Demo@JobsDeviceGuardLaunch/JobsOCDeviceGuardBlockedVC/JobsOCDeviceGuardBlockedVC.m",
+      "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@补充资料与示例/Demo@JobsDeviceGuardLaunch/JobsOCDeviceGuardLaunchGate/JobsOCDeviceGuardLaunchGate.m",
+      "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@补充资料与示例/Demo@JobsDeviceGuardLaunch/JobsOCDeviceGuardLaunchGate/JobsOCDeviceGuardLaunchGate.h",
+      "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@补充资料与示例/Demo@JobsDeviceGuardLaunch/JobsOCDeviceGuardLaunchDecision/JobsOCDeviceGuardLaunchDecision.m",
+      "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@补充资料与示例/Demo@JobsDeviceGuardLaunch/JobsOCDeviceGuardLaunchDecision/JobsOCDeviceGuardLaunchDecision.h"
     ]
   },
   "source_project": "oc-new",
@@ -2126,7 +2127,7 @@
     "$(PROJECT_DIR)/JobsOCBaseConfigDemo/**"
   ],
   "validation": {
-    "source_test_methods_unchanged": 149,
+    "source_test_methods_unchanged": 150,
     "macos_harness_passed": 10,
     "ios_xctest_executed": false,
     "ribbon_final_location_harness_passed": true,
@@ -2152,11 +2153,15 @@
   },
   "application_test_metadata": {
     "class": "JobsOCBaseConfigDemoTests",
-    "expected_test_count": 15,
+    "expected_test_count": 19,
     "test_sources": [
       "JobsOCBaseConfigDemoTests/JobsOCBaseConfigDemoTests.m"
     ],
     "test_methods": [
+      "testMediaSourceSheetFadesBackdropInPlaceWhilePanelSlides",
+      "testHomeProgressRowsKeepTheirFixedIconAndPlayInTheTitle",
+      "testHomeDemoTitleAndLeadingIconUseIndependentViews",
+      "testMomentsAuthorAndBodyRerenderWithTheme",
       "testAppBundleCanBeLoaded",
       "testInfoPlistBundleIdentifierReadable",
       "testTimerResumesOnlyAfterAutomaticPause",
@@ -2181,6 +2186,10 @@
       "testSettingGestureDemoLoadsWithJobsBaseControllerContract"
     ],
     "added_test_methods": [
+      "testMediaSourceSheetFadesBackdropInPlaceWhilePanelSlides",
+      "testHomeProgressRowsKeepTheirFixedIconAndPlayInTheTitle",
+      "testHomeDemoTitleAndLeadingIconUseIndependentViews",
+      "testMomentsAuthorAndBodyRerenderWithTheme",
       "testAppBundleCanBeLoaded",
       "testInfoPlistBundleIdentifierReadable",
       "testSplashOverlayDoesNotInstallNavigationUIAndCanSkipWhileRunning",
@@ -2206,7 +2215,7 @@
         "source": "JobsOCBaseConfigDemoTests/JobsOCBaseConfigDemoTests.m",
         "destination": "JobsOCBaseConfigDemoTests/JobsOCBaseConfigDemoTests.m",
         "source_sha256": "db8f03843cc9c7eb826f6f61e9c5b1616944dfdd886955eadb0f46c309337ae6",
-        "destination_sha256": "b46aee5825df9a539208783e5c3419c79a579b822ea8cec22cbad0ccc6df6973"
+        "destination_sha256": "29d68cac61885f463ebe5dc57d95e9c93b9e7191427fa15436c99b2e3ab6b9cd"
       }
     ],
     "adaptations": [

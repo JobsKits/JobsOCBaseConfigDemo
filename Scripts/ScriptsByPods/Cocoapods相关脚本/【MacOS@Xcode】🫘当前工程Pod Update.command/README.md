@@ -20,9 +20,9 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-本包与 [Pod Install 入口](<../【MacOS@Xcode】🫘当前工程Pod Install.command/README.md>)并列保存在 iOS 工程的 `Scripts/ScriptsByPods/` 中。真实脚本与本说明位于同名目录，脚本自包含，不调用 Pod Install 脚本或工程外脚本库。四工程使用相同实现，识别当前工程后运行不带 Pod 名称的 `pod update`。
+本包与 [Pod Install 入口](<../【MacOS@Xcode】🫘当前工程Pod Install.command/README.md>)并列保存在 iOS 工程的 `Scripts/ScriptsByPods/` 中。真实脚本与本说明位于同名目录，不调用 Pod Install 脚本或工程外脚本库。识别当前工程后运行不带 Pod 名称的 `pod update`。
 
-终端显示精确目标后，**直接空回车仅执行基础更新；精确输入大写 `YES` 后回车进入完整流程**。其它输入、`Ctrl+C` 或输入结束（EOF）均取消。`pod update` 会按 Podfile 允许的版本范围重新解析全部依赖，可能下载依赖并更新 `Pods/`、`Podfile.lock` 和工作空间；这与日常优先复用锁定版本的 `pod install` 不同。
+终端先列出工程、Podfile 目录和两种模式的区别，只在末尾提示一次按键。**直接回车执行基础更新，输入全大写 `YES` 后回车执行完整流程**。其它输入、`Ctrl+C` 或输入结束（EOF）均取消。`pod update` 会按 Podfile 允许的版本范围重新解析全部依赖，可能下载依赖并更新 `Pods/`、`Podfile.lock` 和工作空间；这与日常优先复用锁定版本的 `pod install` 不同。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、功能与作用范围 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -79,7 +79,8 @@ Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【Mac
 ## <span id="jobs-toc-heading-5" data-jobs-toc="v2">四、日志与失败处理 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 每次确认后在系统临时目录建立权限受限的独立 `jobs-xcode-pod-update.log.*`，实际位置随终端输出显示。未确认或只读检查时不创建日志；不同工程和重复运行不互相覆盖。
-- 脚本自身提示由内置日志函数同步显示，并以纯文本写入本次日志，无需额外日志程序。
+- 彩色终端用红色加粗显示确认提示。带 `✔`、`✓`、`✅` 的成功行（含时间戳）以及 `Got dependencies!`、`Pod installation complete!` 等完成提示整行绿色加粗。
+- 最终结论按失败、跳过、成功的顺序判定，分别显示红色 `[ERROR]`、黄色 `[SKIP]`、绿色 `[OK]`，保留命令退出码。下载时行尾显示旋转指示，克隆时另起一行循环显示一至三个点。日志保留纯文本。迁移时保留 [终端输出说明](../../jobs_pod_output.rb/README.md) 中的同名脚本包。
 - CocoaPods 缺失、完整模式健康检查失败、更新失败或日志不可写时停止并保留真实退出码；不为更新入口自动安装或升级工具链，不自动删除 Pods、锁文件或工作空间。
 - 打开 Terminal 成功只表示已转交入口，最终结果以终端和本次日志为准。更新中取消会中止当前流程，已经发生的依赖或 Podfile 修改不会自动回滚。
 

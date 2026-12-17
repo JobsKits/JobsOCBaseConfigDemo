@@ -35,6 +35,24 @@ static XCUIApplication *JobsLaunchDemoFromSearch(NSString *query, NSString *titl
     return app;
 }
 
+static void JobsCheckMobileDB(XCUIElement *list, NSString *chinese, NSString *english,
+                              NSInteger count, NSInteger pending, NSInteger sent) {
+    NSString *zh = [chinese stringByAppendingString:@" · 核对通过 · "];
+    NSString *en = [english stringByAppendingString:@" · Verified · "];
+    NSPredicate *verified = [NSPredicate predicateWithFormat:@"label BEGINSWITH %@ OR label BEGINSWITH %@", zh, en];
+    XCUIElement *status = [list.staticTexts matchingPredicate:verified].firstMatch;
+    XCTAssertTrue([status waitForExistenceWithTimeout:15], @"%@ 未完成或未通过核对", chinese);
+    NSString *format = [status.label hasPrefix:zh]
+        ? @"消息总数 %ld · 待发 %ld · 已发送 %ld"
+        : @"Messages %ld · Pending %ld · Sent %ld";
+    NSString *expected = [NSString stringWithFormat:format, (long)count, (long)pending, (long)sent];
+    NSPredicate *snapshot = [NSPredicate predicateWithFormat:@"label BEGINSWITH %@ AND label ENDSWITH %@",
+                                                          @"JobsMobileDB ", expected];
+    XCTAssertTrue([[list.staticTexts matchingPredicate:snapshot].firstMatch waitForExistenceWithTimeout:5],
+                  @"%@ 之后应显示 %@", chinese, expected);
+    NSLog(@"JobsMobileDB | %@ | %@", status.label, expected);
+}
+
 static XCUIApplication *JobsLaunchAsyncUIKitDemo(void) {
     return JobsLaunchDemoFromSearch(@"JobsAsyncUIKit", @"JobsAsyncUIKit");
 }
@@ -69,6 +87,50 @@ static CGRect JobsAsyncUIKitSnapshotFrame(id<XCUIElementSnapshot> element, NSStr
 - (void)setUp {
     [super setUp];
     self.continueAfterFailure = NO;
+}
+
+- (void)testJobsMobileDBFromHome {
+    XCUIApplication *app = JobsLaunchDemoFromSearch(@"JobsMobileDB", @"JobsMobileDB");
+    XCUIElement *list = app.tables[@"jmdb.list"];
+    JobsCheckMobileDB(list, @"读取状态", @"Refresh status", 0, 0, 0);
+    [list.cells[@"jmdb.seed"] tap];
+    JobsCheckMobileDB(list, @"生成 1,000 条消息", @"Create 1,000 messages", 1000, 0, 0);
+    [list.cells[@"jmdb.send"] tap];
+    JobsCheckMobileDB(list, @"离线发送一条", @"Send one offline", 1001, 1, 0);
+
+    // 退出进程后仍从首页进入，排除仅保存在页面内存里的待发状态。
+    [app terminate];
+    app = JobsLaunchDemoFromSearch(@"JobsMobileDB", @"JobsMobileDB");
+    list = app.tables[@"jmdb.list"];
+    JobsCheckMobileDB(list, @"读取状态", @"Refresh status", 1001, 1, 0);
+    JobsKeepAsyncUIKitScreenshot(self, @"JobsMobileDB-cold");
+    [list.cells[@"jmdb.reopen"] tap];
+    JobsCheckMobileDB(list, @"重开数据库", @"Reopen database", 1001, 1, 0);
+    [list.cells[@"jmdb.ack"] tap];
+    JobsCheckMobileDB(list, @"重复确认两次", @"Confirm twice", 1001, 0, 1);
+    JobsKeepAsyncUIKitScreenshot(self, @"JobsMobileDB-ack");
+    [list.cells[@"jmdb.rollback"] tap];
+    JobsCheckMobileDB(list, @"验证事务回滚", @"Verify rollback", 1001, 0, 1);
+    [list.cells[@"jmdb.bench"] tap];
+    JobsCheckMobileDB(list, @"独立压测 10,000 条", @"Benchmark 10,000 in a separate database", 1001, 0, 1);
+    JobsKeepAsyncUIKitScreenshot(self, @"JobsMobileDB-bench");
+
+    [list.cells[@"jmdb.next"] tap];
+    XCTAssertTrue([list.cells[@"jmdb.prev"] waitForExistenceWithTimeout:5]);
+    NSPredicate *secondPage = [NSPredicate predicateWithFormat:@"label ENDSWITH %@", @" · 2 / 21"];
+    XCTAssertTrue([[list.staticTexts matchingPredicate:secondPage].firstMatch waitForExistenceWithTimeout:5]);
+    [list.cells[@"jmdb.account"] tap];
+    JobsCheckMobileDB(list, @"读取状态", @"Refresh status", 0, 0, 0);
+    [list.cells[@"jmdb.account"] tap];
+    JobsCheckMobileDB(list, @"读取状态", @"Refresh status", 1001, 0, 1);
+
+    [list.cells[@"jmdb.reset"] tap];
+    NSPredicate *reset = [NSPredicate predicateWithFormat:@"label == %@ OR label == %@",
+                                                      @"重置当前账号", @"Reset this account"];
+    XCUIElement *confirm = [app.alerts.buttons matchingPredicate:reset].firstMatch;
+    XCTAssertTrue([confirm waitForExistenceWithTimeout:5]);
+    [confirm tap];
+    JobsCheckMobileDB(list, @"重置当前账号", @"Reset this account", 0, 0, 0);
 }
 
 - (void)testHomeClockDragOpenHideAndRestore {

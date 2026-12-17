@@ -28,4 +28,6 @@
 
 工程 Podfile在常规 `pod install` 集成完成后，以 `--yes` 调用同一脚本。Skills 失败会打印警告，不改变已成功的 Pod 安装结果。需要跳过自动同步时，设置 `JOBS_SKIP_AI_SKILLS=1`。
 
+支持颜色的终端用绿色单行显示克隆进度，末尾循环显示 `.`、`..`、`...` 和旋转指示符。已安装的各项 Skill 与核对成功的结果以绿色显示。`Scripts/ScriptsByPods/jobs_pod_output.rb/jobs_pod_output.rb` 负责合并重复动画，日志仅保留静态文本。
+
 同步结果写入当前工程的 `.agents/skills/`，实际提交号记录在 `skills-lock.json`。本脚本负责的 Skill 目录、锁文件和同步锁均由项目 Git 忽略。

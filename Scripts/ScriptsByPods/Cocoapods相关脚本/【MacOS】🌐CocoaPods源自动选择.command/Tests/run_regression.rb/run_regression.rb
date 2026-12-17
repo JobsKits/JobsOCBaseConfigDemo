@@ -245,6 +245,7 @@ require 'open3'
 require 'timeout'
 require 'json'
 require 'cocoapods'
+require 'typhoeus'
 require_relative '../../jobs_cocoapods_source.rb/jobs_cocoapods_source'
 
 # 用途：回归公共源选路、超时进程回收，以及 CocoaPods 锁定源关联和重复挂载。
@@ -311,7 +312,7 @@ module SpecsSourceRegression
       print -r -- 'git version 2.50.0'
       exit 0
     fi
-    print -r -- 'git-protocol' >> "$JOBS_TEST_EVENTS"
+    print -r -- "git-protocol $*" >> "$JOBS_TEST_EVENTS"
     case "${JOBS_TEST_GIT:-ok}" in
       fail|protocol_fail) exit 128 ;;
       hang) print -r -- "$$" > "$JOBS_TEST_GIT_PID"; exec /bin/sleep 30 ;;
@@ -349,6 +350,7 @@ module SpecsSourceRegression
       cleaned = ENV.keys.grep(/\AJOBS_SPECS_/).each_with_object({}) { |key, hash| hash[key] = nil }
       cleaned.merge(
         'PATH' => "#{@bin}:/usr/bin:/bin:/usr/sbin:/sbin",
+        'JOBS_DOWNLOAD_REGION' => 'unknown',
         'JOBS_SPECS_LOG_PATH' => File.join(@root, 'probe.log'),
         'JOBS_SPECS_PROBE_TIMEOUT' => '3',
         'JOBS_SPECS_CONNECT_TIMEOUT' => '1',
@@ -368,7 +370,7 @@ module SpecsSourceRegression
         Open3.capture3(environment(options), '/bin/zsh', SCRIPT, '--podfile-hook')
       end
       assert(status.success?, "脚本失败：#{status.exitstatus}\n#{stderr}")
-      assert([CDN, GIT].include?(stdout.strip), "stdout 被非 URL 内容污染：#{stdout.inspect}")
+      assert([CDN, GIT, JobsCocoaPodsSource::TUNA_URL].include?(stdout.strip), "stdout 被非 URL 内容污染：#{stdout.inspect}")
       [stdout.strip, stderr, File.read(File.join(@root, 'events'))]
     end
 
@@ -383,6 +385,20 @@ module SpecsSourceRegression
 
     # 覆盖成功、失败、劫持响应和 Git 协议挂起等实际风险。
     def network_checks
+      check('仅大陆自动复用已登记的清华镜像，境外和未知只探测官方源') do
+        ready = { 'JOBS_SPECS_TUNA_READY' => '1' }
+        mirror = 'https://mirrors.tuna.tsinghua.edu.cn/git/CocoaPods/Specs.git'
+        assert(probe(ready.merge('JOBS_DOWNLOAD_REGION' => 'CN')).first == mirror, '应复用清华镜像')
+        assert(probe(ready.merge('JOBS_DOWNLOAD_REGION' => 'US')).first == CDN, '应优先官方直连')
+        %w[US HK TW MO unknown XX T1].each do |region|
+          url, _, events = probe(ready.merge('JOBS_DOWNLOAD_REGION' => region, 'JOBS_TEST_CDN_TIME' => '4', 'JOBS_TEST_GIT_TIME' => '5'))
+          assert(url == CDN && !events.include?(mirror), "#{region} 低速时不应探测或使用清华镜像")
+        end
+        url, _, events = probe(ready.merge('JOBS_DOWNLOAD_REGION' => 'unknown', 'JOBS_TEST_CDN' => 'fail', 'JOBS_TEST_GIT' => 'fail'))
+        assert(url == CDN && !events.include?(mirror), '官方源全部失败仍应保留官方缓存策略')
+        assert(probe('JOBS_DOWNLOAD_REGION' => 'CN', 'JOBS_TEST_GIT_TIME' => '0.02').first == CDN, '无本地镜像应避免冷克隆')
+        assert(probe(ready.merge('JOBS_DOWNLOAD_REGION' => 'CN', 'JOBS_SPECS_SOURCE' => 'git')).first == GIT, '应保留显式 git')
+      end
       check('两边均测试，CDN 更快') do
         url, diagnostics, events = probe
         assert(url == CDN, '应选择 CDN')
@@ -563,6 +579,56 @@ module SpecsSourceRegression
       end
     end
 
+    # 让 CocoaPods 生成真实请求，拦住 Hydra 的网络执行，待回调全部注册后再交付响应。
+    def cdn_request(source, url, result = :ok)
+      hydra = Typhoeus::Hydra.new
+      def hydra.run; end
+      source.instance_variable_set(:@hydra, hydra)
+      source.send(:download_typhoeus_impl_async, url, '"spec-etag"')
+      request = hydra.queued_requests.fetch(0)
+      request.finish(Typhoeus::Response.new(response_code: result == :ok ? 200 : 0, return_code: result))
+      request.options
+    end
+
+    def cdn_retry_checks
+      original_name = $PROGRAM_NAME
+      original_arguments = ARGV.dup
+      $PROGRAM_NAME = 'pod'
+      ARGV.replace(['update'])
+      with_environment('JOBS_SPECS_SOURCE' => 'cdn', 'JOBS_POD_INSTALL_PURE' => '1') do
+        JobsCocoaPodsSource.apply!(Pod::Podfile.new {}, project_root: @root, run_probe: false)
+      end
+
+      trunk = Pod::TrunkSource.new(File.join(@root, 'trunk'))
+      url = CDN + 'Specs/e/b/4/NTESVerifyCode/3.8.7/NTESVerifyCode.podspec.json'
+      check('基础更新仅对 HTTP/2 帧错误的同一请求回退，保留条件头') do
+        first = cdn_request(trunk, url, :http2)
+        assert(first[:http_version] == :httpv2_0, '首次请求不应降级')
+        assert(cdn_request(trunk, CDN + 'all_pods.txt')[:http_version] == :httpv2_0, '其它 URL 被降级')
+        retried = cdn_request(trunk, url)
+        assert(retried[:http_version] == :httpv1_1 && retried[:fresh_connect], '未用 HTTP/1.1 新连接重试')
+        assert(retried[:method] == :get && retried[:headers]['If-None-Match'] == '"spec-etag"', 'GET 或 ETag 丢失')
+      end
+      check('重定向后仅对流错误回退，成功后仍按原协议请求') do
+        mirror = 'https://cdn.jsdelivr.net/cocoa/Specs/test.podspec.json'
+        cdn_request(trunk, mirror, 92)
+        assert(cdn_request(trunk, mirror)[:http_version] == :httpv1_1, '重定向后未处理流错误')
+        assert(cdn_request(trunk, mirror)[:http_version] == :httpv2_0, '成功后仍强制使用 HTTP/1.1')
+      end
+      check('超时和私有 CDN 沿用原协议') do
+        index = CDN + 'CocoaPods-version.yml'
+        cdn_request(trunk, index, :operation_timedout)
+        assert(cdn_request(trunk, index)[:http_version] == :httpv2_0, '超时被误判成 HTTP/2 帧错误')
+        private_source = Pod::CDNSource.new(File.join(@root, 'private'))
+        private_url = 'https://private.example/specs/all_pods.txt'
+        cdn_request(private_source, private_url, :http2)
+        assert(cdn_request(private_source, private_url)[:http_version] == :httpv2_0, '私有 CDN 被降级')
+      end
+    ensure
+      $PROGRAM_NAME = original_name
+      ARGV.replace(original_arguments)
+    end
+
     # 编排全部隔离验证。
     def run
       Dir.mktmpdir('jobs-specs-source-regression-') do |root|
@@ -570,6 +636,7 @@ module SpecsSourceRegression
         network_checks
         lock_checks
         adapter_checks
+        cdn_retry_checks
       end
       puts "#{@passed} checks passed; no pod install or real network commands executed."
     end

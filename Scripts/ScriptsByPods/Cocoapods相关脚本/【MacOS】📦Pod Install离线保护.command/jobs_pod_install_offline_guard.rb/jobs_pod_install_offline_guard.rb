@@ -75,15 +75,19 @@ module JobsPodInstallOfflineGuard
       arguments << '--check-only'
     end
 
-    succeeded = system(
-      {
-        'JOBS_POD_INSTALL_HOOK' => '1',
-        'JOBS_POD_INSTALL_INTERACTION' => interaction_mode
-      },
-      '/bin/zsh',
-      *arguments,
-      chdir: project_root
-    )
+    env = { 'JOBS_POD_INSTALL_HOOK' => '1', 'JOBS_POD_INSTALL_INTERACTION' => interaction_mode }
+    succeeded = IO.pipe do |reader, writer|
+      env['JOBS_POD_BREW_RECEIPT_FD'] = '8'
+      status = system(env, '/bin/zsh', *arguments, 8 => writer, chdir: project_root)
+      writer.close
+      # 只取本次前置检查传回的一行路径，不等待可能仍持有管道的孙进程。
+      result = reader.read_nonblock(4096, exception: false)
+      if result.is_a?(String) && result.match?(%r{\A/[^\r\n\0]+/bin/brew\n\z})
+        brew = result.chomp
+        ENV['JOBS_POD_CHECKED_BREW'] = brew if File.file?(brew) && File.executable?(brew)
+      end
+      status
+    end
     log('[PodInstallOfflineGuard] ⚠️ 前置辅助任务失败，继续 CocoaPods 原流程。') unless succeeded
   rescue StandardError => error
     log("[PodInstallOfflineGuard] ⚠️ 本地任务启动失败，继续 pod install：#{error.message}")
@@ -91,6 +95,7 @@ module JobsPodInstallOfflineGuard
 
   # Podfile 顶部调用入口。
   def guard!(project_root)
+    ENV.delete('JOBS_POD_CHECKED_BREW')
     return unless pod_install_command?
 
     start_preflight!(File.expand_path(project_root))

@@ -614,17 +614,103 @@ select_dart() {
     return 1
 }
 
-download_official_file() {
-    /usr/bin/curl --fail --silent --show-error --location --proto '=https' \
-        --proto-redir '=https' --retry 1 --connect-timeout 10 --max-time "$3" \
-        --output "$2" "$1"
+# 只在用户确认安装后查询地区。出口信息异常时仅保留官方地址。
+dart_download_region() {
+    local region="${JOBS_DOWNLOAD_REGION:-}"
+    if [[ -z "$region" ]]; then
+        region="$(
+            setopt PIPE_FAIL
+            /usr/bin/curl -q -fsS --connect-timeout 2 --max-time 3 --max-filesize 4096 \
+                https://www.cloudflare.com/cdn-cgi/trace 2>/dev/null |
+                LC_ALL=C /usr/bin/awk '/^loc=/ {n++; if ($0 ~ /^loc=[A-Z][A-Z]$/) code=substr($0,5)} END {if (n==1) print code}'
+        )" || region=''
+    fi
+    case "$region" in
+        CN|cn) print -r -- CN ;;
+        ''|XX|T1) print -r -- unknown ;;
+        [A-Z][A-Z]|overseas|OVERSEAS) print -r -- overseas ;;
+        *) print -r -- unknown ;;
+    esac
+}
+
+# 仅接受实际 ZIP 起始片段。跳转页的响应头不参与最终校验。
+probe_dart_archive() (
+    local url="$1" sample="$2" metrics='' result=0
+    ulimit -f 256
+    metrics="$(/usr/bin/curl -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 3 --max-time 8 \
+        --range 0-65535 --max-filesize 65536 --header 'Accept-Encoding: identity' --dump-header "$sample.headers" \
+        --output "$sample" --write-out '%{http_code} %{size_download} %{time_starttransfer} %{speed_download}' "$url")" || result=$?
+    (( result == 0 )) || return "$result"
+    [[ "$metrics" == '206 65536 '* && "$(/usr/bin/head -c 2 "$sample")" == PK ]] || return 1
+    LC_ALL=C /usr/bin/awk '
+        /^HTTP\// {ok=0}
+        tolower($1)=="content-range:" && $2=="bytes" && $3 ~ /^0-65535\/[0-9]+\r?$/ {
+            split($3, limits, "/"); ok=(limits[2]+0 > 65536)
+        }
+        END {exit !ok}' "$sample.headers" || return 1
+    local code size ttfb speed
+    read -r code size ttfb speed <<< "$metrics"
+    show '0;34' "Dart SDK 样本 64 KiB，首字节 ${ttfb} 秒，${speed} B/s。"
+)
+
+# 版本、架构和摘要由官方确定。只有大包使用镜像，校验成功后才会解包。
+download_dart_file() {
+    local url="$1" output="$2" kind="$3" sha="${4:-}" candidate='' result=0 delay=2 value=''
+    local -a urls options
+    while true; do
+        urls=("$url" "${url/storage.googleapis.com/storage-download.googleapis.com}")
+        # 自定义 curl 配置可能包含认证信息，仅交给原站。
+        if [[ -f "${CURL_HOME:-$HOME}/.curlrc" || -f "${XDG_CONFIG_HOME:-$HOME/.config}/curlrc" || -f "$HOME/.curlrc" ]]; then
+            urls=("$url")
+        elif [[ "$kind" == archive && "$region" == CN ]]; then
+            urls=("${url/storage.googleapis.com/storage.flutter-io.cn}" "${urls[@]}")
+        fi
+        for candidate in "${urls[@]}"; do
+            show_url "$candidate"
+            result=0
+            if [[ "$kind" == archive ]]; then
+                probe_dart_archive "$candidate" "$output.sample" || result=$?
+                options=(--speed-time 20 --speed-limit 65536)
+                if (( result == 0 )); then
+                    show '0;34' '正在下载 Dart SDK，连续 20 秒低于 64 KiB/s 时换源。'
+                    options+=(--progress-bar)
+                fi
+            else
+                options=(--silent --max-time 15 --max-filesize 8192)
+            fi
+            if (( result == 0 )); then
+                /usr/bin/curl --fail --show-error --location --proto '=https' --proto-redir '=https' \
+                    --connect-timeout 5 "${options[@]}" --output "$output" "$candidate" || result=$?
+            fi
+            case "$result" in
+                0) ;;
+                23|26|27|126|127|129|130|131|137|143) return "$result" ;;
+                *) show '33' "⚠ Dart 请求失败（$result），将重新选路。" >&2; continue ;;
+            esac
+            case "$kind" in
+                version)
+                    value="$(/usr/bin/plutil -extract version raw -o - "$output" 2>/dev/null)" || value=''
+                    [[ "$value" == <->.<->.<-> ]] && return 0 ;;
+                checksum)
+                    IFS=' ' read -r value _ < "$output"
+                    [[ "$value" =~ '^[a-fA-F0-9]{64}$' ]] && return 0 ;;
+                archive)
+                    value="$(/usr/bin/shasum -a 256 "$output")" || return 1
+                    [[ "${value%% *}" == "${sha:l}" ]] && return 0 ;;
+            esac
+            show '33' '⚠ Dart 版本信息或官方 SHA-256 校验失败，跳过该来源。' >&2
+        done
+        show '33' "⚠ 暂无可验证的下载来源，${delay} 秒后重试。按 Ctrl+C 取消。" >&2
+        /bin/sleep "$delay" || return 130
+        delay=$((delay < 15 ? delay * 2 : 30))
+        region="$(dart_download_region)"
+    done
 }
 
 install_dart_sdk() (
     umask 077
-    local architecture sdk_version archive_url expected_checksum actual_checksum
+    local architecture sdk_version archive_url expected_checksum region
     local stage='' final_dir
-    local checksum_pattern='^[a-fA-F0-9]{64}$'
 
     case "$(/usr/bin/uname -m)" in
         arm64) architecture=arm64 ;;
@@ -641,34 +727,16 @@ install_dart_sdk() (
     trap 'exit 143' TERM
     trap 'exit 129' HUP
 
-    show '1;31' '下载来源：Dart 官方稳定版仓库'
-    show_url "$archive_root/latest/VERSION"
-    download_official_file "$archive_root/latest/VERSION" "$stage/version.json" 30 || return 1
-    sdk_version=$(/usr/bin/plutil -extract version raw -o - "$stage/version.json") || return 1
-    if [[ $sdk_version != <->.<->.<-> ]]; then
-        show '1;31' '✖ 官方稳定版版本信息无法校验。' >&2
-        return 1
-    fi
-
+    region="$(dart_download_region)"
+    show '0;34' "Dart 下载出口地区 $region，正在核对官方稳定版。"
+    download_dart_file "$archive_root/latest/VERSION" "$stage/version.json" version || return $?
+    sdk_version="$(/usr/bin/plutil -extract version raw -o - "$stage/version.json")" || return 1
     final_dir="$sdk_store/dart-$sdk_version-$architecture.${stage##*.}"
     archive_url="$archive_root/$sdk_version/sdk/dartsdk-macos-$architecture-release.zip"
     show '0;34' "安装位置：$final_dir"
-    show_url "$archive_url"
-    download_official_file "$archive_url.sha256sum" "$stage/archive.sha256" 30 || return 1
+    download_dart_file "$archive_url.sha256sum" "$stage/archive.sha256" checksum || return $?
     IFS=' ' read -r expected_checksum _ < "$stage/archive.sha256"
-    if [[ ! $expected_checksum =~ $checksum_pattern ]]; then
-        show '1;31' '✖ Dart SDK 官方 SHA-256 格式无效。' >&2
-        return 1
-    fi
-
-    show '0;34' '正在下载 Dart SDK。'
-    download_official_file "$archive_url" "$stage/dart.zip" 600 || return 1
-    actual_checksum=$(/usr/bin/shasum -a 256 "$stage/dart.zip") || return 1
-    actual_checksum="${actual_checksum%% *}"
-    if [[ "${actual_checksum:l}" != "${expected_checksum:l}" ]]; then
-        show '1;31' '✖ Dart SDK SHA-256 校验失败。' >&2
-        return 1
-    fi
+    download_dart_file "$archive_url" "$stage/dart.zip" archive "$expected_checksum" || return $?
 
     /usr/bin/ditto -x -k "$stage/dart.zip" "$stage" || return 1
     if ! dart_version "$stage/dart-sdk/bin/dart" >/dev/null; then
@@ -685,14 +753,17 @@ check_environment() {
     if ! select_dart; then
         show '1;31' '✖ 未找到可运行的 Dart SDK 3 或更新版本。' >&2
         [[ $mode == run ]] || return 1
-        show '0;34' "可从 Dart 官方下载独立 SDK，保存到 $sdk_store。"
+        show '0;34' "独立 SDK 保存到 $sdk_store。大陆出口优先从 CFUG 镜像获取归档，版本与 SHA-256 均以官方为准。"
         show_url "$archive_root"
         show '1;31' '输入 YES 安装（区分大小写），直接回车取消：'
         if ! IFS= read -r answer || [[ $answer != YES ]]; then
             show '33' '⚠ 已取消安装，服务未启动。'
             return 1
         fi
-        if ! install_dart_sdk || ! select_dart; then
+        local result=0
+        install_dart_sdk || result=$?
+        case "$result" in 129|130|131|137|143) return "$result" ;; esac
+        if (( result != 0 )) || ! select_dart; then
             show '1;31' '✖ Dart SDK 安装或复检失败，服务未启动。' >&2
             return 1
         fi
