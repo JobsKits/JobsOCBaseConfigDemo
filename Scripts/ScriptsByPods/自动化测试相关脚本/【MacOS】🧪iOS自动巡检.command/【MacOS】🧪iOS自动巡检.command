@@ -465,13 +465,13 @@ typeset -g COVERAGE_TOOL="" COVERAGE_MANIFEST="" COVERAGE_DIGEST="" COVERAGE_MAP
 typeset -g COVERAGE_PROJECT="" COVERAGE_EVENTS="" COVERAGE_FILTER="" COVERAGE_ATTEMPT_FOLDER=""
 typeset -g RUNNER_START_TIMEOUT=180 RUNNER_HEARTBEAT_INTERVAL=30 RUNNER_MONITOR_INTERVAL=2 RUNNER_FINALIZATION_TIMEOUT=600
 
-# 以红色标题和蓝色正文展示自述，普通管道保持纯文本。
+# 以绿色标题与正文展示自述，普通管道保持纯文本。
 intro_line() {
   if [[ -t 1 && -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" ]]; then
     if [[ "$1" == title ]]; then
-      printf '\033[1;31m%s\033[0m\n' "$2"
+      printf '\033[1;32m%s\033[0m\n' "$2"
     else
-      printf '\033[0;34m%s\033[0m\n' "$2"
+      printf '\033[0;32m%s\033[0m\n' "$2"
     fi
   else
     print -r -- "$2"
@@ -480,12 +480,9 @@ intro_line() {
 # 首先说明实际操作范围；帮助只展示文本，其余入口先确认。
 show_script_intro_and_wait() {
   intro_line title '🧪 iOS 自动巡检｜当前工程'
-  intro_line body '• 支持 iPhone 真机与 iOS 模拟器；默认完整清单逐页面、流程和手势验证，补充探索另选。'
-  intro_line body '• iPhone 的 Automation Running 系统浮层意为“自动化正在运行”；同时按住音量加、音量减键可停止。'
-  intro_line body '• 先用 Xcode 在所选设备运行当前 App；真机自动读取工程签名配置，多个候选用菜单选择。'
-  intro_line body '• 会操作手机上的测试 App、改变数据并可能触发网络请求；只使用测试账号和测试数据。'
-  intro_line body '• 只构建本包 Runner；默认不更新 Apple 签名资产，不卸载 App 或清空设备。Ctrl+C 停止。'
-  intro_line body '• 结果：本包 Reports/；会话日志：系统临时目录/iOS自动巡检.随机值/session.log。'
+  intro_line body '先用 Xcode 在真机或模拟器运行 App。默认逐页巡检，可另选探索模式。'
+  intro_line body '会操作 App、修改数据并可能联网。请使用测试账号，默认只构建 Runner，不更新签名资产。'
+  intro_line body '报告在 Reports/，会话日志在系统临时目录。真机可同时按两个音量键停止。'
   if [[ "$#" == 1 && ( "$1" == --help || "$1" == -h ) ]]; then
     print -r -- '用法：双击本脚本，或 zsh 脚本路径 [参数]'
     print -r -- '参数：--check；--platform simulator|device；--device 模拟器UUID或真机UDID'
@@ -500,9 +497,12 @@ show_script_intro_and_wait() {
     print -r -- '✖ 请在终端或双击运行；无交互输入时不会执行巡检。' >&2
     exit 2
   fi
-  local confirmation=""
-  IFS= read -r "confirmation?$(jobs_prompt_render '回车继续；空格后回车取消（也可 Ctrl+C）：')" || exit 130
-  [[ -z "$confirmation" ]] || exit 130
+  local intro_input
+  while true; do
+    jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
 }
 # 确认后才初始化运行选项和本次私有日志。
 initialize_runtime() {

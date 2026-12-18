@@ -478,9 +478,9 @@ intro_line() {
   local message="$2"
   if [[ -t 2 && -n "${TERM:-}" && "${TERM:-}" != dumb && -z "${NO_COLOR+x}" ]]; then
     if [[ "$role" == title ]]; then
-      print -r -- $'\033[1;31m'"$message"$'\033[0m' >&2
+      print -r -- $'\033[1;32m'"$message"$'\033[0m' >&2
     else
-      print -r -- $'\033[0;34m'"$message"$'\033[0m' >&2
+      print -r -- $'\033[0;32m'"$message"$'\033[0m' >&2
     fi
   else
     print -r -- "$message" >&2
@@ -501,7 +501,7 @@ show_script_intro_and_wait() {
     [[ "$entry_arg" == --podfile-hook ]] && hook_entry=1
     [[ "$entry_arg" == --help || "$entry_arg" == -h ]] && help_entry=1
   done
-  INTRO_TEXT=$'【CocoaPods 源自动选择】\n1、用途：同时读取 CDN 与 GitHub 上的相同 podspec，GitHub 额外验证 Git 协议。\n2、边界：只读网络探测；仅写临时文件与日志，不改 Podfile、Podfile.lock、Pods 或全局代理。\n3、策略：大陆优先已核验的本地清华镜像和 CDN，境外或地区未知时仅在官方 CDN 和 GitHub 之间选路。都失败时沿用调用方锁定源或默认 CDN，交回 CocoaPods 尝试缓存。\n4、限制：小文件与 ls-remote 成功不保证整个 Specs 大仓库能够克隆成功。\n5、日志：默认写系统临时目录下带工程路径摘要的独立日志，可用 JOBS_SPECS_LOG_PATH 指定。\n6、取消：独立运行按回车开始，Ctrl+C 取消；--podfile-hook 由 Podfile 同步无交互调用。'
+  INTRO_TEXT=$'【CocoaPods 源自动选择】\n探测同一 podspec 和 Git 协议。大陆优先验证本地清华镜像与 CDN，其他地区比较官方源。\n只写临时文件和日志，不改工程或代理。探测失败交回 CocoaPods 尝试已锁定源或 CDN。\n日志默认在临时目录，可用 JOBS_SPECS_LOG_PATH 指定。--podfile-hook 无交互。'
   local intro_row=''
   local row_number=0
   for intro_row in "${(@f)INTRO_TEXT}"; do
@@ -523,16 +523,12 @@ show_script_intro_and_wait() {
     print -r -- '✖ 当前没有可交互输入；请在终端独立运行，或由 Podfile 使用 --podfile-hook 调用。' >&2
     exit 2
   fi
-  local answer=''
-  jobs_prompt_output print -n -r -- '👉 已了解用途与影响，按回车开始；按 Ctrl+C 取消：' >&2
-  if ! IFS= read -r answer; then
-    print -r -- '已取消，未创建日志或开始网络探测。' >&2
-    exit 2
-  fi
-  if [[ -n "$answer" ]]; then
-    print -r -- '已取消，未创建日志或开始网络探测。' >&2
-    exit 0
-  fi
+  local intro_input
+  while true; do
+    jobs_prompt_render '按回车继续，Ctrl+C 取消。' >&2
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
 }
 # 同步记录纯文本业务日志与诊断，保留 stdout 给调用方读取唯一 URL。
 log_message() {

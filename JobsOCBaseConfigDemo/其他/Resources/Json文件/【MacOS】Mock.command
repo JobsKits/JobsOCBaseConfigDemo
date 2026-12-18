@@ -1,5 +1,5 @@
 #!/bin/zsh
-# 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
+# 仅渲染自述：标题与正文使用绿色；非彩色终端输出纯文本。
 # >>> Jobs Homebrew regional downloads >>>
 # 仅在已决定下载时查出口。响应只取地区码，不记录 IP。
 jobs_brew_region() {
@@ -714,7 +714,7 @@ jobs_intro_style() {
       title = (!numbered && (role == "title" || heading))
       if (role == "auto" && !seen && !numbered) title = 1
       if ($0 !~ /^[[:space:]]*[=━─-]+[[:space:]]*$/) seen = 1
-      printf "%s%s%s\n", esc (title ? "[1;31m" : "[0;34m"), $0, esc "[0m"
+      printf "%s%s%s\n", esc (title ? "[1;32m" : "[0;32m"), $0, esc "[0m"
     }
   '
 }
@@ -1175,19 +1175,15 @@ open_json_in_browser() {
 # ================================== 自述说明 ==================================
 
 show_intro() {
-  print_divider
-  bold_echo "本脚本将执行以下流程：" | jobs_intro_style title
-  log "1. 自述说明，并等待你回车" | jobs_intro_style body | jobs_prompt_filter
-  log "2. 检查 Homebrew：没有就安装，有就可选升级" | jobs_intro_style body
-  log "3. 检查 python3：没有就安装，有就可选升级" | jobs_intro_style body
-  log "4. 检查 fzf：没有就安装，有就可选升级" | jobs_intro_style body
-  log "5. 切换到脚本所在目录" | jobs_intro_style body
-  log "6. 启动本地服务：http://${HOST}:${PORT}" | jobs_intro_style body
-  log "7. 用 fzf 选择一个 json 文件" | jobs_intro_style body
-  log "8. 浏览器自动打开对应地址（已处理空格/中文等 URL 编码）" | jobs_intro_style body
-  log "9. 服务保持运行，按 Ctrl + C 结束" | jobs_intro_style body
-  print_divider
-  pause_enter
+  bold_echo "JSON 模拟服务" | jobs_intro_style title
+  log "检查并按需安装 Homebrew、Python 和 fzf，选择工程 JSON 后打开浏览器。" | jobs_intro_style body
+  log "服务地址 http://${HOST}:${PORT}，按 Ctrl+C 停止。" | jobs_intro_style body
+  local intro_input
+  while true; do
+    jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
 }
 
 show_runtime_summary() {

@@ -459,9 +459,9 @@ intro_line() {
   local role="$1" message="$2"
   if [[ -t 1 && -n "${TERM:-}" && "${TERM:-}" != dumb && -z "${NO_COLOR+x}" ]]; then
     if [[ "$role" == title ]]; then
-      print -r -- $'\033[1;31m'"$message"$'\033[0m'
+      print -r -- $'\033[1;32m'"$message"$'\033[0m'
     else
-      print -r -- $'\033[0;34m'"$message"$'\033[0m'
+      print -r -- $'\033[0;32m'"$message"$'\033[0m'
     fi
   else
     print -r -- "$message"
@@ -482,9 +482,12 @@ show_script_intro_and_wait() {
     exit 2
   fi
   [[ -t 0 ]] || { print -u2 -r -- '请在可交互终端运行本诊断。'; exit 2; }
-  local answer=''
-  read -r "?$(jobs_prompt_render '👉 按回车开始只读诊断，输入其它内容取消：')" answer || exit 2
-  [[ -z "$answer" ]] || exit 0
+  local intro_input
+  while true; do
+    jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
 }
 # 确认后按脚本目录定位工程，兼容中文和空格路径。
 initialize_runtime() {

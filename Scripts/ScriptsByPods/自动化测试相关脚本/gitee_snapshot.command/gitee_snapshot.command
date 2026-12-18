@@ -482,18 +482,20 @@ show_script_intro_and_wait() {
   [[ "$MODE" == hook ]] && return 0
   local body="1、默认同步当前已提交文件；GitHub 原历史保留。\n2、默认快照名为 Gitee@snapshot；已有快照沿用当前名称，远端清理、源分支提交和推送由你操作。\n3、--install 安装本仓库钩子；--check 只读；Git 钩子自动执行。\n4、日志：$LOG_FILE；按 Ctrl+C 取消。"
   if [[ "$MODE" != hook && -t 1 && -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" ]]; then
-    printf '\033[1;31m%s\033[0m\n' "$title"
-    printf '\033[0;34m%b\033[0m\n' "$body"
+    printf '\033[1;32m%s\033[0m\n' "$title"
+    printf '\033[0;32m%b\033[0m\n' "$body"
   else
     print -r -- "$title"
     printf '%b\n' "$body"
   fi
   if [[ "$MODE" == refresh || "$MODE" == install ]]; then
     [[ -t 0 ]] || { print -u2 -- '错误：请在可交互终端运行；自动同步由 Git 钩子完成。'; exit 1; }
-    read -r "?$(jobs_prompt_render '已了解用途，按回车继续；按 Ctrl+C 取消：')" _ || {
-      print -u2 -- '已取消：没有读取到确认输入。'
-      exit 1
-    }
+    local intro_input
+    while true; do
+      jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+      IFS= read -r intro_input || exit 130
+      [[ -z "$intro_input" ]] && break
+    done
   fi
 }
 # 统一输出并追加诊断日志，只读检查不写日志。

@@ -634,6 +634,14 @@ jobs_prompt_output() {
 }
 # JOBS_INPUT_CHOICE_STYLE_END
 
+jobs_intro_text() {
+  if [[ -t 1 && -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" &&
+        "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]]; then
+    printf '\033[0;32m%s\033[0m\n' "$@"
+  else
+    printf '%s\n' "$@"
+  fi
+}
 show_intro_and_authorize() {
     local argument
     for argument in "$@"; do
@@ -657,19 +665,21 @@ show_intro_and_authorize() {
     fi
     if [[ -t 1 && -n "${TERM:-}" && "${TERM:-}" != dumb && -z "${NO_COLOR+x}" ]]; then
         USE_COLOR=1
-        printf '\033[1;31m%s\033[0m\n' 'Rust OCR 源码构建'
+        printf '\033[1;32m%s\033[0m\n' 'Rust OCR 源码构建'
     else
         printf '%s\n' 'Rust OCR 源码构建'
     fi
-    printf '%s\n' '用途：编译随SDK提供的Rust源码，生成当前SDK的Frameworks/JobsOCRCore.xcframework。'
-    printf '%s\n' '影响：写本SDK缓存与生成库；首次使用下载锁定的Cargo依赖和官方ORT，缺少的Rust目标通过rustup准备。'
-    printf '%s\n' '已有库先保留备份；不安装Pod、不改系统代理、不改Git索引或历史。日志在确认后显示。'
+    jobs_intro_text '用途：编译随SDK提供的Rust源码，生成当前SDK的Frameworks/JobsOCRCore.xcframework。'
+    jobs_intro_text '影响：写本SDK缓存与生成库；首次使用下载锁定的Cargo依赖和官方ORT，缺少的Rust目标通过rustup准备。'
+    jobs_intro_text '已有库先保留备份；不安装Pod、不改系统代理、不改Git索引或历史。日志在确认后显示。'
     (( ASSUME_YES )) && return 0
     [[ -t 0 && -t 1 ]] || { printf '%s\n' '无人值守运行必须显式传 --yes 或 --non-interactive。' >&2; return 2; }
-    local answer=""
-    jobs_prompt_output printf '%s' '按回车继续；输入任意字符后回车取消：'
-    IFS= read -r answer || return 130
-    [[ -z "$answer" ]] || return 10
+    local intro_input
+    while true; do
+      jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+      IFS= read -r intro_input || return 130
+      [[ -z "$intro_input" ]] && break
+    done
 }
 
 initialize_runtime() {

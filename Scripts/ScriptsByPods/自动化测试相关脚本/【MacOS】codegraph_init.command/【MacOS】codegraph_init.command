@@ -773,8 +773,11 @@ show_script_intro_and_wait() {
     case "$argument" in --check-only|--help|-h) return 0 ;; esac
   done
   [[ -t 0 ]] || { print -u2 -r -- '没有可交互输入，已跳过 CodeGraph 写任务；请在终端运行，或显式选择 check-only。'; exit 0; }
-  jobs_prompt_output print -r -- '👉 按回车继续 CodeGraph 体检，Ctrl+C 取消：' >&2
-  read_config_line --stay || exit 1
+  while true; do
+    jobs_prompt_render '按回车继续，Ctrl+C 取消。' >&2
+    read_config_line --stay || exit 130
+    [[ -z "$REPLY" ]] && break
+  done
 }
 # 逐项确认，项目建图可显式使用回车执行。输入结束不执行。
 codegraph_ask_to_run() {
@@ -1100,14 +1103,14 @@ export_codegraph_markdown() {
 print_summary() {
   codegraph_log "ℹ 流程结束：$PROJECT_ROOT/.codegraph；日志：$CODEGRAPH_LOG_FILE"
 }
-# 为自述提供红色标题、蓝色正文和纯文本降级。
+# 为自述提供绿色标题与正文和纯文本降级。
 codegraph_intro_line() {
   local role="$1" message="$2"
   if [[ -t 1 && -n "${TERM:-}" && "${TERM:-}" != dumb && -z "${NO_COLOR+x}" ]]; then
     if [[ "$role" == title ]]; then
-      printf '\033[1;31m%s\033[0m\n' "$message"
+      printf '\033[1;32m%s\033[0m\n' "$message"
     else
-      printf '\033[0;34m%s\033[0m\n' "$message"
+      printf '\033[0;32m%s\033[0m\n' "$message"
     fi
   else
     print -r -- "$message"

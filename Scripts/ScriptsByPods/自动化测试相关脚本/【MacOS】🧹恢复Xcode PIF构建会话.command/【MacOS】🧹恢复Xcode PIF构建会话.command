@@ -4,7 +4,7 @@
 # - 脚本名称：恢复 Xcode PIF 构建会话
 # - 核心用途：在 pod install 集成结束后，安全回收空闲的 Xcode 构建服务，并验证工作区依赖图可重新计算。
 # - 影响范围：仅当前用户的空闲 SWBBuildService / XCBBuildService；不关闭 Xcode，不删除 DerivedData。
-# - 运行提示：安装钩子自动恢复，活动构建最多等 30 秒。交互恢复直接回车执行，非空输入取消。check-only 只诊断。
+# - 运行提示：安装钩子自动恢复，活动构建最多等 30 秒。交互恢复仅按回车执行，其他输入重新等待。check-only 只诊断。
 
 # >>> Jobs terminal style protection v1 >>>
 # 临时保护当前终端配色，业务进程自行管理原有退出清理。
@@ -338,7 +338,7 @@ jobs_terminal_style_bootstrap() {
 jobs_terminal_style_bootstrap "$0" "$@"
 # <<< Jobs terminal style protection v1 <<<
 
-# 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
+# 仅渲染自述：标题与正文使用绿色；非彩色终端输出纯文本。
 jobs_intro_style() {
   local intro_color=0
   if [ -t 1 ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] &&
@@ -357,7 +357,7 @@ jobs_intro_style() {
       title = (!numbered && (role == "title" || heading))
       if (role == "auto" && !seen && !numbered) title = 1
       if ($0 !~ /^[[:space:]]*[=━─-]+[[:space:]]*$/) seen = 1
-      printf "%s%s%s\n", esc (title ? "[1;31m" : "[0;34m"), $0, esc "[0m"
+      printf "%s%s%s\n", esc (title ? "[1;32m" : "[0;32m"), $0, esc "[0m"
     }
   '
 }
@@ -515,12 +515,12 @@ show_script_intro_and_wait() {
     exit 0
   fi
   print -r -- "即将仅向当前用户的空闲 Xcode 构建服务发送 TERM。" | jobs_intro_style body
-  jobs_prompt_output print -r -- "直接回车恢复 Xcode PIF 构建会话，输入任意字符后回车取消：" || exit 1
-  local answer=""
-  if ! IFS= read -r answer || [[ -n "${answer}" ]]; then
-    print -r -- "已取消，未修改任何进程。" | jobs_intro_style body
-    exit 0
-  fi
+  local intro_input
+  while true; do
+    jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
 }
 
 # 输出脚本参数说明。

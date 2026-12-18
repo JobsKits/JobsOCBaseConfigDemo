@@ -340,7 +340,7 @@ jobs_terminal_style_bootstrap() {
 jobs_terminal_style_bootstrap "$0" "$@"
 # <<< Jobs terminal style protection v1 <<<
 
-# 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
+# 仅渲染自述：标题与正文使用绿色；非彩色终端输出纯文本。
 jobs_intro_style() {
   local intro_color=0
   if [ -t 1 ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] &&
@@ -359,7 +359,7 @@ jobs_intro_style() {
       title = (!numbered && (role == "title" || heading))
       if (role == "auto" && !seen && !numbered) title = 1
       if ($0 !~ /^[[:space:]]*[=━─-]+[[:space:]]*$/) seen = 1
-      printf "%s%s%s\n", esc (title ? "[1;31m" : "[0;34m"), $0, esc "[0m"
+      printf "%s%s%s\n", esc (title ? "[1;32m" : "[0;32m"), $0, esc "[0m"
     }
   '
 }
@@ -405,20 +405,8 @@ trap 'trap_err $LINENO "$BASH_COMMAND"' ERR
 
 # ================================== 自述 ==================================
 show_intro() {
-  cat <<'EOF' | jobs_intro_style auto
-📦==================================================
-                iOS IPA 打包助手
-==================================================
-• 多 Scheme：用 fzf 选择要打的 Scheme（自动过滤 Pods/Tests/Flutter Assemble）
-• 自动主工程 Scheme：优先用“与工程同名”的 Scheme，其次按常见主工程规则自动挑选
-• 工程定位：优先脚本所在目录；自动避开 Flutter Runner 壳工程
-• 强制真机：xcodebuild -destination generic/platform=iOS
-• 优先从 Build Settings 精确定位 .app；失败则自动从 DerivedData 回退匹配
-• 编译生成 .app 后，组装并导出为 .ipa 到指定目录（默认桌面）
-• 失败时自动 open 日志
-• 支持交互确认模式（--confirm）
-==================================================
-EOF
+  printf '%s\n' 'iOS IPA 打包 · 选择 Scheme，构建真机 App 并导出 IPA，默认保存到桌面。' \
+    '会重建脚本指定的 DerivedData，失败时打开日志。--confirm 可在构建前复核参数。' | jobs_intro_style auto
 }
 
 usage() {
@@ -890,6 +878,14 @@ main() {
   : > "$LOG_FILE"
   show_intro
   parse_args "$@"
+  if [[ -t 0 ]]; then
+    local intro_input
+    while true; do
+      jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+      IFS= read -r intro_input || exit 130
+      [[ -z "$intro_input" ]] && break
+    done
+  fi
 
   mkdir -p "$OUT_DIR" || open_log_and_exit "创建输出目录失败：$OUT_DIR"
   rm -rf "$DERIVED_DATA" >/dev/null 2>&1 || true

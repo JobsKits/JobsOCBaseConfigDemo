@@ -39,7 +39,7 @@ save_device_ipa_after_build.command/
 /bin/zsh './save_device_ipa_after_build.command'
 ```
 
-3、未识别到 Xcode 构建环境且没有可交互标准输入时，直接报错退出。自述标题红色加粗、正文蓝色常规；非彩色终端、`TERM=dumb`、`NO_COLOR`、`PLAIN_OUTPUT=1` 或 Sourcetree 纯文本标志下不输出颜色控制码。
+3、未识别到 Xcode 构建环境且没有可交互标准输入时，直接报错退出。自述标题和正文统一绿色；非彩色终端、`TERM=dumb`、`NO_COLOR`、`PLAIN_OUTPUT=1` 或 Sourcetree 纯文本标志下不输出颜色控制码。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、执行前检查与参数 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

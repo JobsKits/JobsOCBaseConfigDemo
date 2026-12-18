@@ -337,7 +337,7 @@ jobs_terminal_style_bootstrap() {
 jobs_terminal_style_bootstrap "$0" "$@"
 # <<< Jobs terminal style protection v1 <<<
 
-# 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
+# 仅渲染自述：标题与正文使用绿色；非彩色终端输出纯文本。
 # JOBS_INPUT_CHOICE_STYLE_BEGIN
 # 提示配色只用于交互终端，按实际输出流判断是否显示。
 jobs_prompt_color_ready() {
@@ -468,7 +468,7 @@ jobs_intro_style() {
       title = (!numbered && (role == "title" || heading))
       if (role == "auto" && !seen && !numbered) title = 1
       if ($0 !~ /^[[:space:]]*[=━─-]+[[:space:]]*$/) seen = 1
-      printf "%s%s%s\n", esc (title ? "[1;31m" : "[0;34m"), $0, esc "[0m"
+      printf "%s%s%s\n", esc (title ? "[1;32m" : "[0;32m"), $0, esc "[0m"
     }
   '
 }
@@ -526,18 +526,20 @@ strip_outer_quotes() {
 }
 # 打印运行时内置自述，并等待用户确认。
 show_script_intro_and_wait() {
-  print -r -- "============================== 脚本自述 ==============================" | jobs_intro_style title
   print -r -- "当前脚本：${SCRIPT_PATH}" | jobs_intro_style body
   print -r -- "核心用途：归档 JobsRandomUtils 的 iOS 真机与模拟器切片，并生成 XCFramework、ZIP 和 SHA-256。" | jobs_intro_style body
   print -r -- "影响范围：只写入仓库 build/XCFrameworkDemo 忽略目录，不修改工程配置或源码。" | jobs_intro_style body
   print -r -- "日志位置：${LOG_FILE}" | jobs_intro_style body
-  print -r -- "取消方式：按 Ctrl+C 终止；确认前不会执行归档或写入构建目录。" | jobs_intro_style body
-  print -r -- "=======================================================================" | jobs_intro_style title
   if [[ ! -t 0 ]]; then
     print -r -- "✖ 当前没有可交互输入，请在终端中运行本脚本。" | jobs_intro_style body
     return 1
   fi
-  read -r "?$(jobs_prompt_render "👉 已了解脚本用途与影响，按回车继续；按 Ctrl+C 取消：")" _
+  local intro_input
+  while true; do
+    jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
 }
 # 初始化日志、输出目录和本轮构建路径。
 initialize_runtime() {

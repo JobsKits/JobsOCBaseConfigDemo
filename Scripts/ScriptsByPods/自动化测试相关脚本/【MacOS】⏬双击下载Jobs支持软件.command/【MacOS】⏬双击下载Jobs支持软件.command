@@ -449,7 +449,7 @@ jobs_prompt_tee() {
 # JOBS_INPUT_CHOICE_STYLE_END
 
 JOBS_COMMAND_ENTRY_ARG0="$0"
-# 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
+# 仅渲染自述：标题与正文使用绿色；非彩色终端输出纯文本。
 jobs_intro_style() {
   local intro_color=0
   if [ -t 1 ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] &&
@@ -468,23 +468,23 @@ jobs_intro_style() {
       title = (!numbered && (role == "title" || heading))
       if (role == "auto" && !seen && !numbered) title = 1
       if ($0 !~ /^[[:space:]]*[=━─-]+[[:space:]]*$/) seen = 1
-      printf "%s%s%s\n", esc (title ? "[1;31m" : "[0;34m"), $0, esc "[0m"
+      printf "%s%s%s\n", esc (title ? "[1;32m" : "[0;32m"), $0, esc "[0m"
     }
   '
 }
 # 打印固定自述，确认后才进入原有脚本流程。
 show_script_intro_and_wait() {
-  printf '%s\n' '【MacOS】⏬双击下载Jobs支持软件.command' | jobs_intro_style title
-  printf '%s\n' '1、核心用途：双击下载Jobs支持软件。' | jobs_intro_style body
-  printf '%s\n' '2、影响范围：Git 工作区、子模块或仓库状态；脚本指定文件或缓存的删除 / 清理；脚本所在工程或指定目标中的文件；本机应用、模拟器或终端窗口。' | jobs_intro_style body
-  printf '%s\n' '3、运行策略：确认后执行原有流程；后续危险操作的确认保持原样。' | jobs_intro_style body
-  printf '%s\n' '4、取消方式：按 Ctrl+C 终止；确认前不执行真实业务。' | jobs_intro_style body
+  printf '%s\n' '从 https://github.com/JobsKits/JobsSoftware.MacOS.git 浅克隆至脚本旁的「JobsSoftware.MacOS」。若同名目录已存在，会先删除再下载。' | jobs_intro_style body
   if [ ! -t 0 ]; then
     printf '%s\n' '当前没有可交互输入，请在终端中重新运行。' >&2
     exit 1
   fi
-  jobs_prompt_output printf '%s' '已了解脚本用途与影响，按回车继续；按 Ctrl+C 取消：'
-  IFS= read -r jobs_intro_answer || exit 1
+  local intro_input
+  while true; do
+    jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
 }
 # 确认后执行原有业务，保留原来的参数、交互和退出策略。
 jobs_run_original_script() {

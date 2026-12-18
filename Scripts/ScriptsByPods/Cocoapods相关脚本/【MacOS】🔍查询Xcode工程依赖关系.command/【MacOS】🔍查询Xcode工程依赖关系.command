@@ -581,7 +581,7 @@ jobs_terminal_style_bootstrap() {
 jobs_terminal_style_bootstrap "$0" "$@"
 # <<< Jobs terminal style protection v1 <<<
 
-# 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
+# 仅渲染自述：标题与正文使用绿色；非彩色终端输出纯文本。
 # JOBS_INPUT_CHOICE_STYLE_BEGIN
 # 提示配色只用于交互终端，按实际输出流判断是否显示。
 jobs_prompt_color_ready() {
@@ -756,7 +756,7 @@ jobs_intro_style() {
       title = (!numbered && (role == "title" || heading))
       if (role == "auto" && !seen && !numbered) title = 1
       if ($0 !~ /^[[:space:]]*[=━─-]+[[:space:]]*$/) seen = 1
-      printf "%s%s%s\n", esc (title ? "[1;31m" : "[0;34m"), $0, esc "[0m"
+      printf "%s%s%s\n", esc (title ? "[1;32m" : "[0;32m"), $0, esc "[0m"
     }
   '
 }
@@ -808,30 +808,20 @@ print_banner() {
 print_readme() {
   local wait_mode="${1:-wait}"
 
-  note_echo "功能说明：" | jobs_intro_style title
-  color_echo "1. 优先检测脚本所在目录和上一层目录；若包含 Podfile，则直接作为分析目录。" | jobs_intro_style body
-  color_echo "2. 若自动检测不到，再让你拖入一个包含 Podfile 的目录。支持普通文件夹、Unix symlink、Finder 替身。" | jobs_intro_style body
-  color_echo "3. 递归查找所有 *.podspec，并生成 Markdown 依赖报告，包含总览、0 上游依赖 Pod、外部依赖引用关系、双向明细和 Mermaid 图。" | jobs_intro_style body
-  color_echo "4. 生成可搜索、可缩放、可拖拽的动态 HTML 依赖图，并内置 2D / 3D 视图切换。" | jobs_intro_style body
+  color_echo "从包含 Podfile 的工程扫描 podspec，生成 Markdown 报告和交互式 HTML 依赖图。" | jobs_intro_style body
+  warm_echo "新报告会覆盖工程内的 PodspecDependencyReport。日志：$LOG_FILE" | jobs_intro_style body
   if is_truthy "${JOBS_POD_INSTALL_OFFLINE:-}" || [[ "$wait_mode" == skip ]]; then
-    color_echo "5. 仅复用本机可用的 dot，不安装、修复或升级工具。" | jobs_intro_style body
+    color_echo "仅复用本机 dot，不安装、修复或升级工具。" | jobs_intro_style body
   else
-    color_echo "5. 确认生成报告后，若 dot 缺失或无法生成 PNG，将通过 Homebrew 自动恢复链接、安装或修复 Graphviz 及所需依赖。" | jobs_intro_style body
-    color_echo "   Homebrew 安装和可选升级仍单独询问，回车跳过，输入任意字符后回车执行。" | jobs_intro_style body
+    color_echo "需要时通过 Homebrew 安装或修复 Graphviz。Homebrew 安装和可选升级另行询问。" | jobs_intro_style body
+    color_echo "下载可能复用已设代理并改变流量出口，仅限本次子进程，退出即恢复。" | jobs_intro_style body
   fi
-  color_echo "6. 需要下载时先短时预检网络；保留显式代理，否则复用可用系统代理。仅影响本次维护子进程，退出即结束，不写系统 / Git / Shell 配置；选路可能改变流量出口。" | jobs_intro_style body
-  warm_echo "" | jobs_intro_style body
-  warm_echo "输出目录会创建在工程目录下：PodspecDependencyReport，新报告会覆盖旧数据。" | jobs_intro_style body
-  info_echo "日志文件：$LOG_FILE" | jobs_intro_style body
-  warm_echo "" | jobs_intro_style body
-
   if [[ "$wait_mode" == "wait" ]]; then
-    jobs_prompt_output bold_echo "准备好后按 Enter 继续..."
-    local answer=""
-    if ! read_config_line --stay || [[ -n "$REPLY" ]]; then
-      print -r -- "已取消，未生成报告。"
-      exit 0
-    fi
+    while true; do
+      jobs_prompt_render '按回车继续，Ctrl+C 取消。' >&2
+      read_config_line --stay || exit 130
+      [[ -z "$REPLY" ]] && break
+    done
   else
     note_echo "只读模式：不生成报告，不安装或更新工具。" | jobs_intro_style body
   fi

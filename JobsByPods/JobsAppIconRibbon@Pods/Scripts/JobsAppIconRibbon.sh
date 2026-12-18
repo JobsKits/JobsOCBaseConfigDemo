@@ -478,15 +478,26 @@ is_xcode_build_runtime() {
   [[ "${JOBS_APP_ICON_RIBBON_NONINTERACTIVE:-0}" == "1" ]] || [[ -n "${ACTION:-}" && -n "${BUILD_DIR:-}" ]]
 }
 # 打印内置自述，并仅在手动执行时等待确认。
+jobs_intro_text() {
+  if [[ -t 1 && -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" &&
+        "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]]; then
+    printf '\033[0;32m%s\033[0m\n' "$@"
+  else
+    printf '%s\n' "$@"
+  fi
+}
 show_script_intro_and_wait() {
-  log "======================== AppIcon 环境绶带 ========================"
-  log "核心用途：为 App 图标右上角生成当前打包环境绶带。"
-  log "安全边界：原始 AppIcon 不会被修改，只更新派生 appiconset。"
-  log "日志文件：${LOG_FILE}"
-  log "================================================================="
+  jobs_intro_text "核心用途：为 App 图标右上角生成当前打包环境绶带。"
+  jobs_intro_text "安全边界：原始 AppIcon 不会被修改，只更新派生 appiconset。"
+  jobs_intro_text "日志文件：${LOG_FILE}"
   is_xcode_build_runtime && return 0
   [[ -t 0 ]] || { log "✖ 当前没有可交互输入，请在终端中重新运行。"; return 1; }
-  read -r "?$(jobs_prompt_render "👉 已了解影响范围，按回车继续；按 Ctrl+C 取消：")" _
+  local intro_input
+  while true; do
+    jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
 }
 # 解析项目根目录、配置文件和当前构建环境。
 resolve_build_context() {

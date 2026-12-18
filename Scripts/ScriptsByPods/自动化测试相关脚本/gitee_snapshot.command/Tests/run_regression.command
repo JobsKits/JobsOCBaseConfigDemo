@@ -347,9 +347,9 @@ show_script_intro_and_wait() {
     local mode="${1:-}" title="Gitee 快照隔离回归" line body="1、仅在临时目录创建源码仓库与两个本地 bare 远端。\n2、验证 GitHub 保留源历史、Gitee 从独立根提交开始。\n3、临时目录和日志保留供复现；按 Ctrl+C 可取消。"
     body="${(g::)body}"
     if [[ -t 1 && -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" ]]; then
-        print -r -- $'\033[1;31m'"$title"$'\033[0m'
+        print -r -- $'\033[1;32m'"$title"$'\033[0m'
         for line in "${(@f)body}"; do
-            print -r -- $'\033[0;34m'"$line"$'\033[0m'
+            print -r -- $'\033[0;32m'"$line"$'\033[0m'
         done
     else
         print -r -- "$title"
@@ -360,7 +360,12 @@ show_script_intro_and_wait() {
         --run) [[ $# -eq 1 ]] || exit 2 ;;
         "")
             [[ $# -eq 0 && -t 0 ]] || { print -u2 -- "✖ 自动测试请显式传入 --run；手动运行需要终端。"; exit 2; }
-            read -r "?按回车运行隔离回归；按 Ctrl+C 取消：" _ || exit 1 ;;
+            local intro_input
+            while true; do
+              printf '%s' '按回车继续，Ctrl+C 取消。' >&2
+              IFS= read -r intro_input || exit 130
+              [[ -z "$intro_input" ]] && break
+            done ;;
         *) print -u2 -- "✖ 未知参数：$mode"; exit 2 ;;
     esac
 }

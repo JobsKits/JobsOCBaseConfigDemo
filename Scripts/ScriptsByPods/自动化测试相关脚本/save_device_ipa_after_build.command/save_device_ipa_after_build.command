@@ -457,13 +457,13 @@ typeset -g LOG_FILE=""
 typeset -g STAGING_ROOT=""
 typeset -g BUILD_KIND=""
 
-# 自述标题红色加粗、正文蓝色常规；无彩色终端时输出纯文本。
+# 自述标题与正文统一绿色；无彩色终端时输出纯文本。
 print_intro_line() {
   if [[ -t 1 && -n "${TERM:-}" && "${TERM:-}" != dumb && -z "${NO_COLOR+x}" && "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]]; then
     if [[ "$1" == title ]]; then
-      printf '\033[1;31m%s\033[0m\n' "$2"
+      printf '\033[1;32m%s\033[0m\n' "$2"
     else
-      printf '\033[0;34m%s\033[0m\n' "$2"
+      printf '\033[0;32m%s\033[0m\n' "$2"
     fi
   else
     printf '%s\n' "$2"
@@ -484,9 +484,12 @@ show_script_intro_and_wait() {
     print -r -- '✖ 未识别为 Xcode 构建环境且没有可交互输入，请从 Xcode 或终端运行。' >&2
     exit 1
   fi
-  if ! read -r "?$(jobs_prompt_render '👉 已了解用途和清理范围，按回车继续；按 Ctrl+C 取消：')" _; then
-    exit 130
-  fi
+  local intro_input
+  while true; do
+    jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
   typeset cleanup_confirmation=''
   if ! read -r "?$(jobs_prompt_render '⚠ 打包成功将清空 build/ 全部内容；输入全大写 YES（区分大小写）继续，其它输入取消：')" cleanup_confirmation; then
     exit 130
