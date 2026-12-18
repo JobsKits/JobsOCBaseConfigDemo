@@ -56,7 +56,7 @@
 /bin/zsh ./Scripts/BuildRustOCR.command --yes --force
 ```
 
-`--non-interactive` 与 `--yes` 等价。正常交互先展示范围，回车执行、非空输入取消，EOF 与 Ctrl+C 不作为授权。先运行构建入口，再执行 `pod install` 或 Xcode／Flutter 构建；不能依赖本地 `:path` Pod 的 `prepare_command`。
+`--non-interactive` 与 `--yes` 等价。正常交互先展示范围，按回车执行，非空输入时重新等待。EOF 与 Ctrl+C 不作为授权。先运行构建入口，再执行 `pod install` 或 Xcode／Flutter 构建；不能依赖本地 `:path` Pod 的 `prepare_command`。
 
 源码、构建器、目标集合及生成文件摘要一致时复用本地结果；修改源码后再次运行会重编。失败立即退出非零，保留日志及暂存现场，不用旧库伪装新源码构建成功。已有本地 XCFramework 发布前整体备份；脚本不删除用户原始库、不暂存、不提交、不推送、不重写历史。
 

@@ -334,7 +334,7 @@ jobs_terminal_style_bootstrap "$0" "$@"
 # <<< Jobs terminal style protection v1 <<<
 
 # ✅ 全局变量定义
-# 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
+# 仅渲染自述：标题与正文使用绿色；非彩色终端输出纯文本。
 # JOBS_INPUT_CHOICE_STYLE_BEGIN
 # 判断当前终端是否允许 ANSI 提示；所有交互仍从原输入通道读取。
 jobs_prompt_color_ready() {
@@ -431,7 +431,7 @@ jobs_intro_style() {
       title = (!numbered && (role == "title" || heading))
       if (role == "auto" && !seen && !numbered) title = 1
       if ($0 !~ /^[[:space:]]*[=━─-]+[[:space:]]*$/) seen = 1
-      printf "%s%s%s\n", esc (title ? "[1;31m" : "[0;34m"), $0, esc "[0m"
+      printf "%s%s%s\n", esc (title ? "[1;32m" : "[0;32m"), $0, esc "[0m"
     }
   '
 }
@@ -468,7 +468,12 @@ print_description() {
   note_echo "2️⃣ 自动定位 .xcodeproj 工程文件" | jobs_intro_style body
   note_echo "3️⃣ 修改 ENABLE_USER_SCRIPT_SANDBOXING = NO" | jobs_intro_style body
   echo "" | jobs_intro_style body
-  read "?$(jobs_prompt_render "👉 按下回车继续执行，或按 Ctrl+C 取消...")"
+  local intro_input
+  while true; do
+    jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
 }
 
 # ✅ 自动识别工程路径

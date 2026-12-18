@@ -558,9 +558,9 @@ validate_declared_platform() {
 print_intro_line() {
   if (( INTRO_COLOR )); then
     if [[ "$1" == title ]]; then
-      printf '\033[1;31m%s\033[0m\n' "$2"
+      printf '\033[1;32m%s\033[0m\n' "$2"
     else
-      printf '\033[0;34m%s\033[0m\n' "$2"
+      printf '\033[0;32m%s\033[0m\n' "$2"
     fi
   else
     printf '%s\n' "$2"

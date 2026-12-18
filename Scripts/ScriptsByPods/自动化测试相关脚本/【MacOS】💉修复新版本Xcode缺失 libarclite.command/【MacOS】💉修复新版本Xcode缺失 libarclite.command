@@ -1,5 +1,5 @@
 #!/bin/zsh
-# 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
+# 仅渲染自述：标题与正文使用绿色；非彩色终端输出纯文本。
 # >>> Jobs terminal style protection v1 >>>
 # 临时保护当前终端配色，业务进程自行管理原有退出清理。
 jobs_terminal_style_run() {
@@ -429,7 +429,7 @@ jobs_intro_style() {
       title = (!numbered && (role == "title" || heading))
       if (role == "auto" && !seen && !numbered) title = 1
       if ($0 !~ /^[[:space:]]*[=━─-]+[[:space:]]*$/) seen = 1
-      printf "%s%s%s\n", esc (title ? "[1;31m" : "[0;34m"), $0, esc "[0m"
+      printf "%s%s%s\n", esc (title ? "[1;32m" : "[0;32m"), $0, esc "[0m"
     }
   '
 }
@@ -471,28 +471,9 @@ print_readme() {
   fi
 
   cat <<EOF | jobs_intro_style auto
-============================================================
-这个脚本用于修复新版本 Xcode 缺失 libarclite 导致的链接失败问题。
-
-将执行的动作：
-  1) 下载仓库：
-     ${repo_url}
-  2) 下载到临时目录：
-     ${workdir}
-  3) 搜集 libarclite_*.a
-  4) 复制到 Xcode Toolchain 目录（模板）：
-     \$(xcode-select -p)/${TARGET_RELATIVE_PATH}
-  5) 本机真实路径：
-     ${abs_target_dir}
-
-执行完成后：
-- Finder 打开下载目录
-- Finder 打开最终生效的 arc 目录
-
-⚠️ 注意：
-- 该操作会修改 Xcode.app 内容
-- 需要 sudo 权限
-============================================================
+修复 Xcode 缺失的 libarclite 链接库
+从 $repo_url 下载到 $workdir，收集 libarclite_*.a。
+需用 sudo 写入 Xcode.app 的 $abs_target_dir，完成后在 Finder 打开源目录和目标目录。
 EOF
 }
 
@@ -502,7 +483,7 @@ wait_user_confirm() {
   log_warn "不想继续请直接关闭终端"
   while true; do
     jobs_prompt_output print -n -- "请按回车继续（仅回车有效）："
-    IFS= read -r input
+    IFS= read -r input || exit 130
     [[ -z "${input}" ]] && break
   done
   log_ok "用户已确认，继续执行"

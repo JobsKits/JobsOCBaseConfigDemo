@@ -76,7 +76,7 @@ MsgHandlingError(message: "unable to initiate PIF transfer session (operation in
 ./【MacOS】🧹恢复Xcode\ PIF构建会话.command
 ```
 
-独立运行或由 Pod 辅助流程交互调用时，脚本先显示影响范围与确认提示。直接回车恢复，输入任意字符后回车取消，空格也算输入。输入结束或无交互终端时跳过。`JOBS_POD_INSTALL_INTERACTION=check-only` 等同于只读诊断，`skip` 明确跳过。
+独立运行或由 Pod 辅助流程交互调用时，脚本先显示影响范围与确认提示。直接回车恢复，误输入文字或空格时重新等待空回车。输入结束或无交互终端时跳过。`JOBS_POD_INSTALL_INTERACTION=check-only` 等同于只读诊断，`skip` 明确跳过。
 
 可选参数：
 

@@ -95,7 +95,7 @@
 ./【MacOS】📦Pod\ Install离线保护.command --post-integrate --check-only
 ```
 
-不带 `--check-only` 执行时，先阅读自述并按回车继续；输入其它内容或输入结束则取消。后续操作由各子脚本分别提示。可用参数：
+不带 `--check-only` 执行时，阅读绿色自述后按回车继续，误输入时重新等待，输入结束则取消。后续操作由各子脚本分别提示。可用参数：
 
 - `--preflight` 仅在前台运行依赖报告，确认后按上述规则检查和补齐 `dot`。
 - `--post-integrate`：依次确认 Xcode PIF 会话恢复和 CodeGraph 体检 / 地图更新。

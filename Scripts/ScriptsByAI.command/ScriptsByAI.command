@@ -19,15 +19,16 @@ detect_display() {
   fi
 }
 
-show_intro() {
-  if (( use_color )); then
-    printf '\033[1;31m%s\033[0m\n' 'ScriptsByAI · 项目级 Codex Skills'
+jobs_intro_text() {
+  if [[ -t 1 && -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" &&
+        "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]]; then
+    printf '\033[0;32m%s\033[0m\n' "$@"
   else
-    printf '%s\n' 'ScriptsByAI · 项目级 Codex Skills'
+    printf '%s\n' "$@"
   fi
-  printf '%s\n' '从 GitHub 安装或更新当前工程使用的 Skills。'
-  printf '工程：%s\n来源：https://github.com/%s\n日志：本次执行完成时显示临时日志路径。\n' \
-    "$project_root" "$skills_source"
+}
+show_intro() {
+  jobs_intro_text 'ScriptsByAI · 安装或更新项目 Codex Skills' "工程：$project_root" "来源：https://github.com/$skills_source" '结束后显示临时日志路径。'
 }
 
 log_status() {
@@ -73,17 +74,15 @@ load_skill_profile() {
 }
 
 confirm_sync() {
-  local answer=''
-  printf '本次同步：%s\n' "${(j:、:)skill_names}"
+  jobs_intro_text "本次同步：${(j:、:)skill_names}"
   (( unattended )) && return 0
   [[ -t 0 && -t 1 ]] || fail '自动化运行请显式传入 --yes。' 2
-  if (( use_color )); then
-    printf '\033[1;31m%s\033[0m' '按回车同步，Ctrl+C 或输入其他内容取消。'
-  else
-    printf '%s' '按回车同步，Ctrl+C 或输入其他内容取消。'
-  fi
-  IFS= read -r answer || exit 130
-  [[ -z "$answer" ]] || exit 130
+  local intro_input
+  while true; do
+    printf '%s' '按回车继续，Ctrl+C 取消。' >&2
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
 }
 
 initialize_runtime() {

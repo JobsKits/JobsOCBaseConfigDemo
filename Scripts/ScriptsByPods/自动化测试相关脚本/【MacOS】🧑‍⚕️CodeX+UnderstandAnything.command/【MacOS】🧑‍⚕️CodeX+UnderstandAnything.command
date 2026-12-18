@@ -340,7 +340,7 @@ jobs_terminal_style_bootstrap() {
 jobs_terminal_style_bootstrap "$0" "$@"
 # <<< Jobs terminal style protection v1 <<<
 
-# 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
+# 仅渲染自述：标题与正文使用绿色；非彩色终端输出纯文本。
 # JOBS_INPUT_CHOICE_STYLE_BEGIN
 # 判断当前终端是否允许 ANSI 提示；所有交互仍从原输入通道读取。
 jobs_prompt_color_ready() {
@@ -437,7 +437,7 @@ jobs_intro_style() {
       title = (!numbered && (role == "title" || heading))
       if (role == "auto" && !seen && !numbered) title = 1
       if ($0 !~ /^[[:space:]]*[=━─-]+[[:space:]]*$/) seen = 1
-      printf "%s%s%s\n", esc (title ? "[1;31m" : "[0;34m"), $0, esc "[0m"
+      printf "%s%s%s\n", esc (title ? "[1;32m" : "[0;32m"), $0, esc "[0m"
     }
   '
 }
@@ -455,20 +455,22 @@ typeset -ga XCODE_ITEMS=()
 
 # 在任何落盘或联网动作前说明用途、影响和取消方式，避免双击误触。
 show_script_intro_and_wait() {
-  print -r -- "============================== 脚本内置自述 ==============================" | jobs_intro_style title
   print -r -- "脚本名称：${SCRIPT_BASENAME}" | jobs_intro_style title
   print -r -- "核心用途：体检 Codex 与 Understand Anything，并为指定 Xcode/iOS 工程准备代码图谱命令。" | jobs_intro_style body
   print -r -- "默认行为：不会自动安装、升级、生成图谱或启动 Codex；相关动作都会再次询问。" | jobs_intro_style body
   print -r -- "可能影响：用户确认后，可能下载官方安装脚本并更新用户级 Understand Anything Skills。" | jobs_intro_style body
   print -r -- "额度提醒：真正执行 /understand 时会消耗 Codex/AI 额度，本脚本不把它挂到 pod install。" | jobs_intro_style body
   print -r -- "日志位置：确认继续后，输出写入系统临时目录中的 ${SCRIPT_BASENAME}.log。" | jobs_intro_style body
-  print -r -- "取消方式：此时按 Ctrl+C 终止，不会进入后续业务。" | jobs_intro_style body
-  print -r -- "============================================================================" | jobs_intro_style title
   if [[ ! -t 0 ]]; then
     print -u2 -r -- "当前没有可交互终端，请双击脚本或在 Terminal 中运行。"
     exit 1
   fi
-  read -r "?$(jobs_prompt_render "👉 已了解脚本用途与影响，按回车继续；按 Ctrl+C 取消：")" _
+  local intro_input
+  while true; do
+    jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
 }
 
 # 在用户通过自述确认后再初始化严格选项与日志，避免确认前产生副作用。

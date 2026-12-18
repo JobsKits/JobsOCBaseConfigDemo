@@ -549,22 +549,23 @@ show_url() {
 show_script_intro_and_wait() {
     local mode="$1"
     local answer
-    show '1;31' 'WebSocket 局域网互聊'
-    show '0;34' '1、在电脑终端和同一 Wi-Fi 的手机 Demo 之间互发文字。'
-    show '0;34' '2、先体检 Dart。缺少可用 SDK 时，只有单独确认后才下载到本用户目录。'
-    show '0;34' '3、连接地址和消息显示在当前终端。按 Ctrl+C 停止服务。'
+    show '1;32' 'WebSocket 局域网互聊'
+    show '0;32' '1、在电脑终端和同一 Wi-Fi 的手机 Demo 之间互发文字。'
+    show '0;32' '2、先体检 Dart。缺少可用 SDK 时，只有单独确认后才下载到本用户目录。'
+    show '0;32' '3、连接地址和消息显示在当前终端。按 Ctrl+C 停止服务。'
 
     [[ $mode == run ]] || return 0
     if [[ ! -t 0 ]]; then
         show '1;31' '✖ 请在交互终端运行并按回车，或使用 --check 只做体检。' >&2
         return 64
     fi
-    show '1;31' '关闭此运行终端，服务将结束'
-    show '1;31' '按回车继续，按 Ctrl+C 取消。'
-    if ! IFS= read -r answer || [[ -n $answer ]]; then
-        show '33' '⚠ 已取消。'
-        return 1
-    fi
+    show '1;32' '关闭此运行终端，服务将结束'
+    local intro_input
+    while true; do
+      printf '%s' '按回车继续，Ctrl+C 取消。' >&2
+      IFS= read -r intro_input || return 130
+      [[ -z "$intro_input" ]] && break
+    done
 }
 
 usage() {

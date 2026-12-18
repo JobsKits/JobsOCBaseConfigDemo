@@ -82,7 +82,7 @@ save_device_ipa_after_build.command/
 ## <span id="jobs-toc-heading-5" data-jobs-toc="v2">四、日志与常见问题 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 确认后初始化系统临时目录中的 `save_device_ipa_after_build.log`，每次覆盖，并同步显示业务日志；构建入口可在 Xcode 构建日志查看。
-- 自述标题红色加粗，正文蓝色不加粗；非彩色终端、`TERM=dumb`、`NO_COLOR` 或构建日志使用纯文本。
+- 自述标题和正文统一绿色不加粗；非彩色终端、`TERM=dumb`、`NO_COLOR` 或构建日志使用纯文本。
 - App 不存在：先完成主 App 构建，并核对 `TARGET_BUILD_DIR` 与 `WRAPPER_NAME`。
 - 构建路径在 `build/` 内：把 DerivedData 和构建中间目录移到工程 `build/` 外，例如工程根目录的 `DerivedData/`。
 - 真机签名失败：检查签名身份、Team、描述文件与嵌套 App / Extension；脚本不能替代正式签名导出流程。

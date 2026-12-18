@@ -4,7 +4,7 @@
 # - 核心用途：启动JSON_SERVER。
 # - 影响范围：本机开发工具或用户环境配置；本机应用、模拟器或终端窗口。
 # - 运行提示：先阅读自述并按回车确认，按 Ctrl+C 取消。
-# 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
+# 仅渲染自述：标题与正文使用绿色；非彩色终端输出纯文本。
 # >>> Jobs Homebrew regional downloads >>>
 # 仅在已决定下载时查出口。响应只取地区码，不记录 IP。
 jobs_brew_region() {
@@ -686,23 +686,23 @@ jobs_intro_style() {
       title = (!numbered && (role == "title" || heading))
       if (role == "auto" && !seen && !numbered) title = 1
       if ($0 !~ /^[[:space:]]*[=━─-]+[[:space:]]*$/) seen = 1
-      printf "%s%s%s\n", esc (title ? "[1;31m" : "[0;34m"), $0, esc "[0m"
+      printf "%s%s%s\n", esc (title ? "[1;32m" : "[0;32m"), $0, esc "[0m"
     }
   '
 }
 # 打印固定自述，确认后才进入原有脚本流程。
 show_script_intro_and_wait() {
-  printf '%s\n' '【MacOS】启动JSON_SERVER.command' | jobs_intro_style title
-  printf '%s\n' '1、核心用途：启动JSON_SERVER。' | jobs_intro_style body
-  printf '%s\n' '2、影响范围：本机开发工具或用户环境配置；本机应用、模拟器或终端窗口。' | jobs_intro_style body
-  printf '%s\n' '3、运行策略：确认后执行原有流程；后续危险操作的确认保持原样。' | jobs_intro_style body
-  printf '%s\n' '4、取消方式：按 Ctrl+C 终止；确认前不执行真实业务。' | jobs_intro_style body
+  printf '%s\n' '检查 npm、fzf 和 json-server，按需安装。选择 JSON 数据后在本机 3000 端口提供服务。' | jobs_intro_style body
   if [ ! -t 0 ]; then
     printf '%s\n' '当前没有可交互输入，请在终端中重新运行。' >&2
     exit 1
   fi
-  jobs_prompt_output printf '%s' '已了解脚本用途与影响，按回车继续；按 Ctrl+C 取消：'
-  IFS= read -r jobs_intro_answer || exit 1
+  local intro_input
+  while true; do
+    jobs_prompt_output printf '%s' '按回车继续，Ctrl+C 取消。'
+    IFS= read -r intro_input || exit 130
+    [[ -z "$intro_input" ]] && break
+  done
 }
 # 确认后执行原有业务，保留原来的参数、交互和退出策略。
 jobs_run_original_script() {
