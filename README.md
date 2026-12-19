@@ -1,21 +1,6 @@
 # **iOS@OC**<font color=red>靶场项目</font>蓝皮书📘
 
-[![Objective-C · UIKit](https://img.shields.io/badge/Objective--C-UIKit-2267b2?logo=apple&logoColor=white)](./JobsOCBaseConfigDemo.xcodeproj/project.pbxproj)
-[![主 App 最低 iOS 版本](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsOCBaseConfigDemo/main/Podfile&search=platform%20%3Aios%2C%20%27%28%5B0-9.%5D%2B%29%27&replace=%241%2B&label=iOS&color=0369a1)](./Podfile)
-[![CI 默认 Xcode](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsOCBaseConfigDemo/main/.github/workflows/build_simulator_app.yml&search=runs-on%3A%20xcode-%28%5B0-9%5D%2B%29&replace=%241&label=Xcode%20CI&color=1666ac&logo=xcode&logoColor=white)](./.github/workflows/build_simulator_app.yml)
-[![deps · CocoaPods](https://img.shields.io/badge/deps-CocoaPods-9b3b3b?logo=cocoapods&logoColor=white)](./Gemfile)
-[![构建 · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsOCBaseConfigDemo/build_simulator_app.yml?branch=main&label=main&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/workflows/build_simulator_app.yml?query=branch%3Amain)
-[![构建 · byPods](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsOCBaseConfigDemo/build_simulator_app.yml?branch=byPods&label=byPods&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/workflows/build_simulator_app.yml?query=branch%3AbyPods)
-[![Graph · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsOCBaseConfigDemo/generate_oc_protocol_graph.yml?branch=main&label=Graph&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/workflows/generate_oc_protocol_graph.yml?query=branch%3Amain)<br>
-[![GitHub Stars](https://img.shields.io/github/stars/JobsKits/JobsOCBaseConfigDemo?style=flat&logo=github&logoColor=white&color=a66c00)](https://github.com/JobsKits/JobsOCBaseConfigDemo)
-[![GitHub Forks](https://img.shields.io/github/forks/JobsKits/JobsOCBaseConfigDemo?style=flat&color=2563a9)](https://github.com/JobsKits/JobsOCBaseConfigDemo/forks)
-[![GitHub Watchers](https://img.shields.io/github/watchers/JobsKits/JobsOCBaseConfigDemo?style=flat&color=0f766e)](https://github.com/JobsKits/JobsOCBaseConfigDemo)
-[![未关闭的 Issue](https://img.shields.io/github/issues/JobsKits/JobsOCBaseConfigDemo?color=c05621)](https://github.com/JobsKits/JobsOCBaseConfigDemo/issues)
-[![开放的 PR](https://img.shields.io/github/issues-pr/JobsKits/JobsOCBaseConfigDemo?label=PRs&color=6554b9)](https://github.com/JobsKits/JobsOCBaseConfigDemo/pulls)
-[![最近提交](https://img.shields.io/github/last-commit/JobsKits/JobsOCBaseConfigDemo?color=b43671)](https://github.com/JobsKits/JobsOCBaseConfigDemo/commits/main/)
-[![GitHub 按代码字节统计的主要语言占比](https://img.shields.io/github/languages/top/JobsKits/JobsOCBaseConfigDemo?color=0f766e)](https://github.com/JobsKits/JobsOCBaseConfigDemo)
-[![GitHub 统计的代码大小](https://img.shields.io/github/languages/code-size/JobsKits/JobsOCBaseConfigDemo?color=0369a1)](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main)
-[![许可证](https://img.shields.io/github/license/JobsKits/JobsOCBaseConfigDemo?color=31783f)](./LICENSE)
+[![Objective-C · UIKit](https://img.shields.io/badge/Objective--C-UIKit-2267b2?logo=apple&logoColor=white)](./JobsOCBaseConfigDemo.xcodeproj/project.pbxproj) [![主 App 最低 iOS 版本](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsOCBaseConfigDemo/main/Podfile&search=platform%20%3Aios%2C%20%27%28%5B0-9.%5D%2B%29%27&replace=%241%2B&label=iOS&color=0369a1)](./Podfile) [![CI 默认 Xcode](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsOCBaseConfigDemo/main/.github/workflows/build_simulator_app.yml&search=runs-on%3A%20xcode-%28%5B0-9%5D%2B%29&replace=%241&label=Xcode%20CI&color=1666ac&logo=xcode&logoColor=white)](./.github/workflows/build_simulator_app.yml) [![deps · CocoaPods](https://img.shields.io/badge/deps-CocoaPods-9b3b3b?logo=cocoapods&logoColor=white)](./Gemfile) [![构建 · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsOCBaseConfigDemo/build_simulator_app.yml?branch=main&label=main&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/workflows/build_simulator_app.yml?query=branch%3Amain) [![构建 · byPods](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsOCBaseConfigDemo/build_simulator_app.yml?branch=byPods&label=byPods&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/workflows/build_simulator_app.yml?query=branch%3AbyPods) [![Graph · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsOCBaseConfigDemo/generate_oc_protocol_graph.yml?branch=main&label=Graph&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/workflows/generate_oc_protocol_graph.yml?query=branch%3Amain) [![GitHub Stars](https://img.shields.io/github/stars/JobsKits/JobsOCBaseConfigDemo?style=flat&logo=github&logoColor=white&color=a66c00)](https://github.com/JobsKits/JobsOCBaseConfigDemo) [![GitHub Forks](https://img.shields.io/github/forks/JobsKits/JobsOCBaseConfigDemo?style=flat&color=2563a9)](https://github.com/JobsKits/JobsOCBaseConfigDemo/forks) [![GitHub Watchers](https://img.shields.io/github/watchers/JobsKits/JobsOCBaseConfigDemo?style=flat&color=0f766e)](https://github.com/JobsKits/JobsOCBaseConfigDemo) [![未关闭的 Issue](https://img.shields.io/github/issues/JobsKits/JobsOCBaseConfigDemo?color=c05621)](https://github.com/JobsKits/JobsOCBaseConfigDemo/issues) [![开放的 PR](https://img.shields.io/github/issues-pr/JobsKits/JobsOCBaseConfigDemo?label=PRs&color=6554b9)](https://github.com/JobsKits/JobsOCBaseConfigDemo/pulls) [![最近提交](https://img.shields.io/github/last-commit/JobsKits/JobsOCBaseConfigDemo?color=b43671)](https://github.com/JobsKits/JobsOCBaseConfigDemo/commits/main/) [![GitHub 按代码字节统计的主要语言占比](https://img.shields.io/github/languages/top/JobsKits/JobsOCBaseConfigDemo?color=0f766e)](https://github.com/JobsKits/JobsOCBaseConfigDemo) [![GitHub 统计的代码大小](https://img.shields.io/github/languages/code-size/JobsKits/JobsOCBaseConfigDemo?color=0369a1)](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main) [![许可证](https://img.shields.io/github/license/JobsKits/JobsOCBaseConfigDemo?color=31783f)](./LICENSE)
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
@@ -24,7 +9,7 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [🔥 前言](#jobs-toc-heading-1)
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
 - [一、🎯项目白皮书](#jobs-toc-heading-2)
 - [二、🌈特色一览](#jobs-toc-heading-3)
   - [2.1、统一工程基座](#jobs-toc-heading-4)
@@ -36,7 +21,7 @@
   - [2.6、安装与构建自动挂载脚本](#jobs-toc-heading-10)
   - [2.7、Jobs 自维护组件稳定性与编译门禁](#jobs-toc-heading-11)
   - [2.8、Xcode 手动运行 Pod Install](#jobs-toc-heading-12)
-  - [2.9、GitHub Actions 模拟器构建](#jobs-toc-heading-13)
+  - [2.9、模拟器构建配置与组件测试](#oc-build-details)
   - [2.10、iPhone Duo 与运行中窗口尺寸变化](#resizable-window-adaptation)
 - [三、🧨开发支持](#jobs-toc-heading-15)
   - [1、周边相关支持](#jobs-toc-heading-16)
@@ -90,213 +75,219 @@
     - [9.4、字符过滤](#jobs-toc-heading-64)
     - [9.5、禁止编辑](#jobs-toc-heading-65)
     - [9.6、阻止键盘弹起（而是转向其他的操作）](#jobs-toc-heading-66)
-  - [10、寻找系统关键变量](#jobs-toc-heading-67)
-  - [11、JobsTabBarCtrl-深层次自定义UITabbar](#jobs-toc-heading-68)
-  - [12、iOS横竖屏切换](#jobs-toc-heading-69)
-  - [13、🧰 全局工具箱](#jobs-toc-heading-70)
-  - [14、UIView 和 UIViewController](#jobs-toc-heading-71)
-    - [14.1、UIViewController的生命周期](#jobs-toc-heading-72)
-    - [14.2、UIView的生命周期](#jobs-toc-heading-73)
-  - [15、AppDelegate 和 SceneDelegate](#jobs-toc-heading-74)
-    - [15.1、SceneDelegate 多场景与窗口会话 Demo](#jobs-toc-heading-75)
-  - [16、\*\*UIScrollView \*\*的滚动生命周期](#jobs-toc-heading-76)
-  - [17、对象间传值比较（通知/Block/协议）](#jobs-toc-heading-77)
-    - [17.1、正向传值一般是通过初始化方法、属性等手段正向传入](#jobs-toc-heading-78)
-    - [17.2、一般重点关注对象的反向传值](#jobs-toc-heading-79)
-    - [17.3、总结](#jobs-toc-heading-80)
-  - [18、数据解析](#jobs-toc-heading-81)
-    - [18.1、对 json数据的解析](#jobs-toc-heading-82)
-    - [18.2、对图片URL数据的解析（对SDWebImage的二次封装）](#jobs-toc-heading-83)
-  - [19、水平菜单切换](#jobs-toc-heading-84)
-  - [20、竖形菜单方案](#jobs-toc-heading-85)
-    - [20.1、左边的目录是UITableView，右边的内容是UIView](#jobs-toc-heading-86)
-    - [20.2、左边的目录是UITableView，右边的内容是UIViewController](#jobs-toc-heading-87)
-  - [21、Excel方案：JobsExcelView](#jobs-toc-heading-88)
-  - [22、❄️雪花算法](#jobs-toc-heading-89)
-    - [22.1、什么是雪花算法？](#jobs-toc-heading-90)
-    - [22.2、雪花算法的特点](#jobs-toc-heading-91)
-    - [22.3、雪花算法的ID结构](#jobs-toc-heading-92)
-    - [22.4、雪花算法的工作原理](#jobs-toc-heading-93)
-    - [22.5、雪花算法的评价](#jobs-toc-heading-94)
-    - [22.6、雪花算法的使用场景](#jobs-toc-heading-95)
-    - [22.7、雪花算法的OC实现（及使用示例）](#jobs-toc-heading-96)
-  - [23、数据的归档和解档](#jobs-toc-heading-97)
-    - [23.1、数据的序列化](#jobs-toc-heading-98)
-    - [23.2、iOS.OC 的数据归档/解档](#jobs-toc-heading-99)
-  - [24、容器类的二次封装使用](#jobs-toc-heading-100)
-  - [25、📃协议属性的使用](#jobs-toc-heading-101)
-  - [26、Runtime 获取.m文件的属性（指针）](#jobs-toc-heading-102)
-  - [27、🪵架构相关](#jobs-toc-heading-103)
+    - [9.7、RAC监控输入框](#jobs-toc-heading-67)
+  - [10、寻找系统关键变量](#jobs-toc-heading-68)
+  - [11、JobsTabBarCtrl-深层次自定义UITabbar](#jobs-toc-heading-69)
+  - [12、iOS横竖屏切换](#jobs-toc-heading-70)
+  - [13、🧰 全局工具箱](#jobs-toc-heading-71)
+  - [14、UIView 和 UIViewController](#jobs-toc-heading-72)
+    - [14.1、UIViewController的生命周期](#jobs-toc-heading-73)
+    - [14.2、UIView的生命周期](#jobs-toc-heading-74)
+  - [15、AppDelegate 和 SceneDelegate](#jobs-toc-heading-75)
+    - [15.1、SceneDelegate 多场景与窗口会话 Demo](#jobs-toc-heading-76)
+  - [16、\*\*UIScrollView \*\*的滚动生命周期](#jobs-toc-heading-77)
+  - [17、对象间传值比较（通知/Block/协议）](#jobs-toc-heading-78)
+    - [17.1、正向传值一般是通过初始化方法、属性等手段正向传入](#jobs-toc-heading-79)
+    - [17.2、一般重点关注对象的反向传值](#jobs-toc-heading-80)
+    - [17.3、总结](#jobs-toc-heading-81)
+  - [18、数据解析](#jobs-toc-heading-82)
+    - [18.1、对 json数据的解析](#jobs-toc-heading-83)
+    - [18.2、对图片URL数据的解析（对SDWebImage的二次封装）](#jobs-toc-heading-84)
+  - [19、水平菜单切换](#jobs-toc-heading-85)
+  - [20、竖形菜单方案](#jobs-toc-heading-86)
+    - [20.1、左边的目录是UITableView，右边的内容是UIView](#jobs-toc-heading-87)
+    - [20.2、左边的目录是UITableView，右边的内容是UIViewController](#jobs-toc-heading-88)
+  - [21、Excel方案：JobsExcelView](#jobs-toc-heading-89)
+  - [22、❄️雪花算法](#jobs-toc-heading-90)
+    - [22.1、什么是雪花算法？](#jobs-toc-heading-91)
+    - [22.2、雪花算法的特点](#jobs-toc-heading-92)
+    - [22.3、雪花算法的ID结构](#jobs-toc-heading-93)
+    - [22.4、雪花算法的工作原理](#jobs-toc-heading-94)
+    - [22.5、雪花算法的评价](#jobs-toc-heading-95)
+    - [22.6、雪花算法的使用场景](#jobs-toc-heading-96)
+    - [22.7、雪花算法的OC实现（及使用示例）](#jobs-toc-heading-97)
+  - [23、数据的归档和解档](#jobs-toc-heading-98)
+    - [23.1、数据的序列化](#jobs-toc-heading-99)
+    - [23.2、iOS.OC 的数据归档/解档](#jobs-toc-heading-100)
+  - [24、容器类的二次封装使用](#jobs-toc-heading-101)
+  - [25、📃协议属性的使用](#jobs-toc-heading-102)
+  - [26、Runtime 获取.m文件的属性（指针）](#jobs-toc-heading-103)
+  - [27、🪵架构相关](#jobs-toc-heading-104)
     - [27.1、纯代码窗口与 UIScene 生命周期](#scene-lifecycle-migration)
-    - [27.2、Scene 事件迁移与验证](#jobs-toc-heading-105)
-  - [28、🔘 UIButton](#jobs-toc-heading-106)
-    - [28.1、转换为 UIBarButtonItem](#jobs-toc-heading-107)
-    - [28.2、普通按钮](#jobs-toc-heading-108)
-    - [28.3、⏰ 倒计时按钮的封装](#jobs-toc-heading-109)
-  - [29、系统的导航控制器](#jobs-toc-heading-110)
-  - [30、Masonry 的一些使用技巧](#jobs-toc-heading-111)
-  - [31、退出UIViewController的时候，需要做的操作](#jobs-toc-heading-112)
-  - [32、实例对象的weak化，避免循环引用](#jobs-toc-heading-113)
-  - [33、使用block，对@selector的替代封装，避免方法割裂](#jobs-toc-heading-114)
-    - [33.1、对按钮点击事件的使用](#jobs-toc-heading-115)
-    - [33.2、对通知的使用](#jobs-toc-heading-116)
-      - [33.2.1、发通知](#jobs-toc-heading-117)
-      - [33.2.2、接收通知](#jobs-toc-heading-118)
-  - [34、UIViewModel的使用](#jobs-toc-heading-119)
-  - [35、统一注册全局的 UICollectionViewCell](#jobs-toc-heading-120)
-  - [36、全局的弹出框](#jobs-toc-heading-121)
-    - [36.1、全局统一的提示弹出框](#jobs-toc-heading-122)
-    - [36.2、TFPopup](#jobs-toc-heading-123)
-  - [37、关于UIViewController的一些配置](#jobs-toc-heading-124)
-    - [37.1、BaseViewController](#jobs-toc-heading-125)
-    - [37.2、关于导航栏](#jobs-toc-heading-126)
-      - [37.2.1、GKNavigationBar](#jobs-toc-heading-127)
-      - [37.2.2、JobsNavBar](#jobs-toc-heading-128)
-    - [37.3、推控制器（已做防止多次Push误操作）](#jobs-toc-heading-129)
-    - [37.4、UIViewController转场动画的使用方法](#jobs-toc-heading-130)
-    - [37.5、悬浮视图](#jobs-toc-heading-131)
-    - [37.6、防止过多的presented模态推出UIViewController](#jobs-toc-heading-132)
-    - [37.7、给当前控制器包裹一层导航控制器（使其具备Push其他控制器的能力）](#jobs-toc-heading-133)
-    - [37.8、寻找当前控制器](#jobs-toc-heading-134)
-  - [38、KVC的封装](#jobs-toc-heading-135)
-  - [39、👂 键盘监听](#jobs-toc-heading-136)
-  - [40、iOS 状态栏颜色的修改](#jobs-toc-heading-137)
-    - [40.1、颜色的修改](#jobs-toc-heading-138)
-    - [40.2、状态栏的隐藏（默认显示）](#jobs-toc-heading-139)
-    - [40.3、状态栏高度的封装](#jobs-toc-heading-140)
-  - [41、对NSUserDefaults.standardUserDefaults 的二次封装](#jobs-toc-heading-141)
-    - [41.1、使用宏定义对NSUserDefaults.standardUserDefaults 的二次封装](#jobs-toc-heading-142)
-    - [41.2、以分类的形式对NSUserDefaults.standardUserDefaults 的二次封装](#jobs-toc-heading-143)
-  - [42、对小型本地化数据的读取（NSUserDefaults）](#jobs-toc-heading-144)
-  - [43、📺 视频播放器](#jobs-toc-heading-145)
-  - [44、动画相关](#jobs-toc-heading-146)
-  - [45、👋手势封装](#jobs-toc-heading-147)
-  - [46、富文本](#jobs-toc-heading-148)
-  - [47、⌚️时间戳的处理](#jobs-toc-heading-149)
-  - [48、字符串定义](#jobs-toc-heading-150)
-  - [49、万物回调](#jobs-toc-heading-151)
-  - [50、📷 系统相机相册调取](#jobs-toc-heading-152)
-  - [51、Objc单例](#jobs-toc-heading-153)
-    - [51.1、实现目标](#jobs-toc-heading-154)
-    - [51.2、实现方式](#jobs-toc-heading-155)
-    - [51.3、单例的销毁](#jobs-toc-heading-156)
-    - [51.4、注意事项](#jobs-toc-heading-157)
-  - [52、🔗 打开URL](#jobs-toc-heading-158)
-  - [53、🗄️ 数据库](#jobs-toc-heading-159)
-    - [53.1、数据库抽象层与高频 I/O 对比](#jobs-toc-heading-160)
-    - [53.2、具体高频 I/O 场景选型矩阵](#jobs-toc-heading-161)
-    - [53.3、高频 I/O 落地规则与实测口径](#jobs-toc-heading-162)
-  - [54、🫆指纹识别](#jobs-toc-heading-163)
-  - [55、UIScrollView](#jobs-toc-heading-164)
-  - [56、创建UICollectionView](#jobs-toc-heading-165)
-    - [56.1、关于UICollectionView](#jobs-toc-heading-166)
-    - [56.2、关于UICollectionViewFlowLayout](#jobs-toc-heading-167)
-    - [56.3、UICollectionView实现重叠的卡包效果](#jobs-toc-heading-168)
-    - [56.4、关于UICollectionView的注册机制](#jobs-toc-heading-169)
-    - [56.5、单选功能](#jobs-toc-heading-170)
-    - [56.6、UICollectionViewCell触发点击事件](#jobs-toc-heading-171)
-    - [56.7、一些用做基类的UICollectionViewCell](#jobs-toc-heading-172)
-    - [56.8、UICollectionView的完整调用](#jobs-toc-heading-173)
-    - [56.9、UICollectionView的 Masonry平替](#jobs-toc-heading-174)
-  - [57、创建UITableView](#jobs-toc-heading-175)
-    - [57.1、关于UITableView](#jobs-toc-heading-176)
-    - [57.2、关于UITableViewHeaderFooterView（viewForHeaderInSection）](#jobs-toc-heading-177)
-    - [57.3、锚定点击的控件下方（动画）出现的下拉菜单JobsDropDownListView](#jobs-toc-heading-178)
-  - [58、UITableViewCell](#jobs-toc-heading-179)
-  - [59、JobsStepView](#jobs-toc-heading-180)
-  - [60、关于UITabBarController](#jobs-toc-heading-181)
-    - [60.1、架构说明](#jobs-toc-heading-182)
-    - [60.2、自定义 UITabBarController](#jobs-toc-heading-183)
-  - [61、🔪切角](#jobs-toc-heading-184)
-  - [62、刷新控件](#jobs-toc-heading-185)
-    - [62.1、纵向的刷新 MJRefresh](#jobs-toc-heading-186)
-    - [62.2、水平方向的刷新 XZMRefresh](#jobs-toc-heading-187)
-  - [63、网络请求框架](#jobs-toc-heading-188)
-    - [63.2、ZBNetworking](#jobs-toc-heading-189)
-  - [64、数据容器 = 数组 + 字典 + 集合](#jobs-toc-heading-190)
-  - [65、第三方验证码](#jobs-toc-heading-191)
-    - [65.1、网易验证码的二次封装](#jobs-toc-heading-192)
-    - [65.2、极验验证码的二次封装](#jobs-toc-heading-193)
-  - [66、让 UIView像 UINavigationController一样支持 push 和 pop](#jobs-toc-heading-194)
-  - [67、轮播图 WMZBanner](#jobs-toc-heading-195)
-  - [68、自动布局](#jobs-toc-heading-196)
-    - [68.1、Masonry](#jobs-toc-heading-197)
-    - [68.2、SDAutoLayout](#jobs-toc-heading-198)
-  - [69、颜色透明度](#jobs-toc-heading-199)
-  - [70、数据模型的封装调用](#jobs-toc-heading-200)
-    - [70.1、封装系统Api（关注 JobsMakes.h）](#jobs-toc-heading-201)
-    - [70.2、封装自建Api（持续更新中...）](#jobs-toc-heading-202)
-    - [70.3、UIAlertController + UIAlertAction](#jobs-toc-heading-203)
-  - [71、PDF的处理](#jobs-toc-heading-204)
-  - [72、控制器自定义转场动画](#jobs-toc-heading-205)
-  - [73、Layer](#jobs-toc-heading-206)
-  - [74、响应链](#jobs-toc-heading-207)
-  - [75、推送](#jobs-toc-heading-208)
-  - [76、🖼️ 使用Color Set](#jobs-toc-heading-209)
-  - [77、📖 SDWebImage](#jobs-toc-heading-210)
-    - [77.1、SDAnimatedImage](#jobs-toc-heading-211)
-  - [78、延迟一段时间后去做事](#jobs-toc-heading-212)
-  - [79、JobsTimer](#jobs-toc-heading-213)
-    - [79.1、倒计时](#jobs-toc-heading-214)
-    - [79.2、正计时](#jobs-toc-heading-215)
-  - [80、按钮的点击事件追加](#jobs-toc-heading-216)
-  - [81、真机/模拟器区分](#jobs-toc-heading-217)
-- [五、FAQ](#jobs-toc-heading-218)
-  - [1、在Objective-C里面，主类有一个方法A，分类里面也有一个方法A，它们都是同名的，那么在执行的时候，是执行分类的还是主类的方法A ❓](#jobs-toc-heading-219)
-  - [2、如果在两个分类文件里面都写了同一个方法，在实际调用的时候执行谁 ❓](#jobs-toc-heading-220)
-  - [3、为什么在Masonry/SnapKit里面可以不用weak化的self❓](#jobs-toc-heading-221)
-  - [4、只有对不可变对象进行copy操作是指针复制（浅复制），其它情况都是内容复制（深复制）](#jobs-toc-heading-222)
-  - [5、在Objective-C里面，NSMutableArray属性用copy还是strong修饰❓](#jobs-toc-heading-223)
-  - [6、Objective-C为主混编一部分Swift，以及Swift为主混编一部分Objective-C，包体会变大吗❓](#jobs-toc-heading-224)
-- [六、TODO](#jobs-toc-heading-225)
-  - [1、急需解决](#jobs-toc-heading-226)
-  - [2、亟待解决](#jobs-toc-heading-227)
+    - [27.2、Scene 事件迁移与验证](#jobs-toc-heading-106)
+  - [28、🔘 UIButton](#jobs-toc-heading-107)
+    - [28.1、转换为 UIBarButtonItem](#jobs-toc-heading-108)
+    - [28.2、普通按钮](#oc-button-actions)
+    - [28.3、⏰ 倒计时按钮的封装](#jobs-toc-heading-110)
+  - [29、系统的导航控制器](#jobs-toc-heading-111)
+  - [30、Masonry 的一些使用技巧](#jobs-toc-heading-112)
+  - [31、退出UIViewController的时候，需要做的操作](#jobs-toc-heading-113)
+  - [32、实例对象的weak化，避免循环引用](#jobs-toc-heading-114)
+  - [33、使用block，对@selector的替代封装，避免方法割裂](#jobs-toc-heading-115)
+    - [33.1、对按钮点击事件的使用](#jobs-toc-heading-116)
+    - [33.2、对通知的使用](#jobs-toc-heading-117)
+      - [33.2.1、发通知](#jobs-toc-heading-118)
+      - [33.2.2、接收通知](#jobs-toc-heading-119)
+      - [33.2.3、移除通知](#jobs-toc-heading-120)
+  - [34、UIViewModel的使用](#jobs-toc-heading-121)
+  - [35、统一注册全局的 UICollectionViewCell](#jobs-toc-heading-122)
+  - [36、全局的弹出框](#jobs-toc-heading-123)
+    - [36.1、全局统一的提示弹出框](#jobs-toc-heading-124)
+    - [36.2、TFPopup](#jobs-toc-heading-125)
+  - [37、关于UIViewController的一些配置](#jobs-toc-heading-126)
+    - [37.1、BaseViewController](#jobs-toc-heading-127)
+    - [37.2、关于导航栏](#jobs-toc-heading-128)
+      - [37.2.1、GKNavigationBar](#jobs-toc-heading-129)
+      - [37.2.2、JobsNavBar](#jobs-toc-heading-130)
+    - [37.3、推控制器（已做防止多次Push误操作）](#jobs-toc-heading-131)
+    - [37.4、UIViewController转场动画的使用方法](#jobs-toc-heading-132)
+    - [37.5、悬浮视图](#jobs-toc-heading-133)
+    - [37.6、防止过多的presented模态推出UIViewController](#jobs-toc-heading-134)
+    - [37.7、给当前控制器包裹一层导航控制器（使其具备Push其他控制器的能力）](#jobs-toc-heading-135)
+    - [37.8、寻找当前控制器](#jobs-toc-heading-136)
+  - [38、KVC的封装](#jobs-toc-heading-137)
+  - [39、👂 键盘监听](#jobs-toc-heading-138)
+  - [40、iOS 状态栏颜色的修改](#jobs-toc-heading-139)
+    - [40.1、颜色的修改](#jobs-toc-heading-140)
+    - [40.2、状态栏的隐藏（默认显示）](#jobs-toc-heading-141)
+    - [40.3、状态栏高度的封装](#jobs-toc-heading-142)
+  - [41、对NSUserDefaults.standardUserDefaults 的二次封装](#jobs-toc-heading-143)
+    - [41.1、使用宏定义对NSUserDefaults.standardUserDefaults 的二次封装](#jobs-toc-heading-144)
+    - [41.2、以分类的形式对NSUserDefaults.standardUserDefaults 的二次封装](#jobs-toc-heading-145)
+  - [42、对小型本地化数据的读取（NSUserDefaults）](#jobs-toc-heading-146)
+  - [43、📺 视频播放器](#jobs-toc-heading-147)
+  - [44、动画相关](#jobs-toc-heading-148)
+  - [45、👋手势封装](#jobs-toc-heading-149)
+  - [46、富文本](#jobs-toc-heading-150)
+  - [47、⌚️时间戳的处理](#jobs-toc-heading-151)
+  - [48、字符串定义](#jobs-toc-heading-152)
+  - [49、万物回调](#jobs-toc-heading-153)
+  - [50、📷 系统相机相册调取](#jobs-toc-heading-154)
+  - [51、Objc单例](#jobs-toc-heading-155)
+    - [51.1、实现目标](#jobs-toc-heading-156)
+    - [51.2、实现方式](#jobs-toc-heading-157)
+    - [51.3、单例的销毁](#jobs-toc-heading-158)
+    - [51.4、注意事项](#jobs-toc-heading-159)
+  - [52、🔗 打开URL](#jobs-toc-heading-160)
+  - [53、🗄️ 数据库](#jobs-toc-heading-161)
+    - [53.1、数据库抽象层与高频 I/O 对比](#jobs-toc-heading-162)
+    - [53.2、具体高频 I/O 场景选型矩阵](#jobs-toc-heading-163)
+    - [53.3、高频 I/O 落地规则与实测口径](#jobs-toc-heading-164)
+  - [54、🫆指纹识别](#jobs-toc-heading-165)
+  - [55、UIScrollView](#jobs-toc-heading-166)
+  - [56、创建UICollectionView](#jobs-toc-heading-167)
+    - [56.1、关于UICollectionView](#jobs-toc-heading-168)
+    - [56.2、关于UICollectionViewFlowLayout](#jobs-toc-heading-169)
+    - [56.3、UICollectionView实现重叠的卡包效果](#jobs-toc-heading-170)
+    - [56.4、关于UICollectionView的注册机制](#jobs-toc-heading-171)
+    - [56.5、单选功能](#jobs-toc-heading-172)
+    - [56.6、UICollectionViewCell触发点击事件](#jobs-toc-heading-173)
+    - [56.7、一些用做基类的UICollectionViewCell](#jobs-toc-heading-174)
+    - [56.8、UICollectionView的完整调用](#jobs-toc-heading-175)
+    - [56.9、UICollectionView的 Masonry平替](#jobs-toc-heading-176)
+  - [57、创建UITableView](#jobs-toc-heading-177)
+    - [57.1、关于UITableView](#jobs-toc-heading-178)
+    - [57.2、关于UITableViewHeaderFooterView（viewForHeaderInSection）](#jobs-toc-heading-179)
+    - [57.3、锚定点击的控件下方（动画）出现的下拉菜单JobsDropDownListView](#jobs-toc-heading-180)
+  - [58、UITableViewCell](#jobs-toc-heading-181)
+  - [59、JobsStepView](#jobs-toc-heading-182)
+  - [60、关于UITabBarController](#jobs-toc-heading-183)
+    - [60.1、架构说明](#jobs-toc-heading-184)
+    - [60.2、自定义 UITabBarController](#jobs-toc-heading-185)
+  - [61、🔪切角](#jobs-toc-heading-186)
+  - [62、刷新控件](#jobs-toc-heading-187)
+    - [62.1、纵向的刷新 MJRefresh](#jobs-toc-heading-188)
+    - [62.2、水平方向的刷新 XZMRefresh](#jobs-toc-heading-189)
+  - [63、网络请求框架](#jobs-toc-heading-190)
+    - [63.1、猿题库的网络框架（强烈推荐使用）](#jobs-toc-heading-191)
+    - [63.2、ZBNetworking](#jobs-toc-heading-192)
+  - [64、数据容器 = 数组 + 字典 + 集合](#jobs-toc-heading-193)
+  - [65、第三方验证码](#jobs-toc-heading-194)
+    - [65.1、网易验证码的二次封装](#jobs-toc-heading-195)
+    - [65.2、极验验证码的二次封装](#jobs-toc-heading-196)
+  - [66、让 UIView像 UINavigationController一样支持 push 和 pop](#jobs-toc-heading-197)
+  - [67、轮播图 WMZBanner](#jobs-toc-heading-198)
+  - [68、自动布局](#jobs-toc-heading-199)
+    - [68.1、Masonry](#jobs-toc-heading-200)
+    - [68.2、SDAutoLayout](#jobs-toc-heading-201)
+  - [69、颜色透明度](#jobs-toc-heading-202)
+  - [70、数据模型的封装调用](#jobs-toc-heading-203)
+    - [70.1、封装系统Api（关注 JobsMakes.h）](#jobs-toc-heading-204)
+    - [70.2、封装自建Api（持续更新中...）](#jobs-toc-heading-205)
+    - [70.3、UIAlertController + UIAlertAction](#jobs-toc-heading-206)
+  - [71、PDF的处理](#jobs-toc-heading-207)
+  - [72、控制器自定义转场动画](#jobs-toc-heading-208)
+  - [73、Layer](#jobs-toc-heading-209)
+  - [74、响应链](#jobs-toc-heading-210)
+  - [75、推送](#jobs-toc-heading-211)
+  - [76、🖼️ 使用Color Set](#jobs-toc-heading-212)
+  - [77、📖 SDWebImage](#jobs-toc-heading-213)
+    - [77.1、SDAnimatedImage](#jobs-toc-heading-214)
+  - [78、延迟一段时间后去做事](#jobs-toc-heading-215)
+  - [79、JobsTimer](#jobs-toc-heading-216)
+    - [79.1、倒计时](#jobs-toc-heading-217)
+    - [79.2、正计时](#jobs-toc-heading-218)
+  - [80、按钮的点击事件追加](#jobs-toc-heading-219)
+  - [81、真机/模拟器区分](#jobs-toc-heading-220)
+  - [82、其他](#jobs-toc-heading-221)
+- [五、FAQ](#jobs-toc-heading-222)
+  - [1、在Objective-C里面，主类有一个方法A，分类里面也有一个方法A，它们都是同名的，那么在执行的时候，是执行分类的还是主类的方法A ❓](#jobs-toc-heading-223)
+  - [2、如果在两个分类文件里面都写了同一个方法，在实际调用的时候执行谁 ❓](#jobs-toc-heading-224)
+  - [3、为什么在Masonry/SnapKit里面可以不用weak化的self❓](#jobs-toc-heading-225)
+  - [4、只有对不可变对象进行copy操作是指针复制（浅复制），其它情况都是内容复制（深复制）](#jobs-toc-heading-226)
+  - [5、在Objective-C里面，NSMutableArray属性用copy还是strong修饰❓](#jobs-toc-heading-227)
+  - [6、Objective-C为主混编一部分Swift，以及Swift为主混编一部分Objective-C，包体会变大吗❓](#jobs-toc-heading-228)
+- [六、TODO](#jobs-toc-heading-229)
+  - [1、急需解决](#jobs-toc-heading-230)
+  - [2、亟待解决](#jobs-toc-heading-231)
 - [七、项目统计与接手运行](#project-statistics)
-  - [7.1、工程形态、目录与统计基线](#jobs-toc-heading-229)
-  - [7.2、SDK、工具链与锁文件](#jobs-toc-heading-230)
-  - [7.3、建库与提交历史](#jobs-toc-heading-231)
-  - [7.4、页面、子页面与路由](#jobs-toc-heading-232)
-  - [7.5、后端规模与外部边界](#jobs-toc-heading-233)
-  - [7.6、模块依赖与核心流程](#jobs-toc-heading-234)
-  - [7.7、功能清单与实现证据](#jobs-toc-heading-235)
-  - [7.8、业务文件、测试与代码行数占比](#jobs-toc-heading-236)
-  - [7.9、直接依赖清单与许可](#jobs-toc-heading-237)
-  - [7.10、运行、构建、测试与常见问题](#jobs-toc-heading-238)
+  - [7.1、工程信息](#oc-project-info)
+  - [7.2、SDK、工具链与锁文件](#jobs-toc-heading-234)
+  - [7.3、页面、子页面与路由](#jobs-toc-heading-235)
+  - [7.4、本地数据与服务端联调](#jobs-toc-heading-236)
+  - [7.5、模块依赖与核心流程](#jobs-toc-heading-237)
+  - [7.6、功能清单与实现证据](#jobs-toc-heading-238)
+  - [7.7、业务文件、测试与代码行数占比](#jobs-toc-heading-239)
+  - [7.8、直接依赖清单与许可](#jobs-toc-heading-240)
+  - [7.9、运行、构建、测试与常见问题](#jobs-toc-heading-241)
+- [八、持续集成 GitHub Actions](#github-actions)
+  - [8.1、获取模拟器应用与测试结果](#oc-ci-build)
+  - [8.2、阅读与更新协议图](#oc-ci-graph)
 
 </details>
 <!-- jobs-toc:end -->
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
+## 🔥 <span id="前言">前言</span>
 
-在「功能实验室」搜索 `JobsAsyncUIKit`。从「控件全配置」点按分组标题可收起或展开该组，点按控件可打开独立示例。目录中的「异步绘制诊断」展示异步文本、图片、图形和任务状态。「朋友圈」用离线内容演示列表测量、媒体预览、点赞与评论。组件和示例都直接编入 Objective-C 主 App Target。 [模块说明](./Libs/OCBaseConfig/JobsMixFunc/JobsAsyncUIKit/README.md) · [资产盘点](./项目相关报告/App骨架功能盘点.md#jobsasyncuikit-assets)
+想直接运行示例，可先看[项目统计与接手运行](#project-statistics)。需要下载模拟器应用或查协议继承关系，见[持续集成](#github-actions)。
+
+在「功能实验室」搜索 `JobsAsyncUIKit`。从「控件全配置」点按分组标题可收起或展开该组，点按控件可打开独立示例。目录中的「异步绘制诊断」展示异步文本、图片、图形和任务状态。「朋友圈」用离线内容演示列表测量、媒体预览、点赞与评论。组件和示例都直接编入 Objective-C 主 App Target。 [模块说明](./Libs/OCBaseConfig/JobsMixFunc/JobsAsyncUIKit/README.md)
 
 进入「基础功能与导航容器 → 九宫格」，选择「UIKit 的九宫格」或「JobsAsyncUIKit 的九宫格」，可独立体验增删、换位和混合媒体全屏分页。[UIKit 九宫格](./Libs/OCBaseConfig/JobsMixFunc/JobsMediaGrid/README.md) · [JobsAsyncUIKit 九宫格](./Libs/OCBaseConfig/JobsMixFunc/JobsAsyncMediaGrid/README.md)
 
 图文草稿编辑、可编辑九宫格与头像伸缩 Demo 共用底部资源来源面板。支持照片和视频的入口显示「📷 拍摄」「照片或视频」「从手机相册选择」及独立的「取消」。开关面板时，全屏遮罩在原位淡入淡出，只有底部面板上下滑动。
 
-在「功能实验室」搜索「联系人字母索引」。点按或拖动右侧居中的 A–Z / # 定位分组，点联系人头像或姓名显示提示。组件直接编入主 App target。 [资产盘点](./项目相关报告/App骨架功能盘点.md#contact-index-demo-20261128)
+在「功能实验室」搜索「联系人字母索引」。点按或拖动右侧居中的 A–Z / # 定位分组，点联系人头像或姓名显示提示。组件直接编入主 App target。
 
-在「功能实验室」搜索「下拉头像为轮播图」。点头像打开相册或照相。下拉展开后可横向浏览图片与视频，加载时转圈，右上角喇叭切换静音。含视频时手动翻页，纯图片可自动轮播。组件直接编入主 App target。 [交互要求](./项目相关报告/头像伸缩与历史轮播需求.md) · [资产盘点](./项目相关报告/App骨架功能盘点.md#avatar-history-demo-20261126)
+在「功能实验室」搜索「下拉头像为轮播图」。点头像打开相册或照相。下拉展开后可横向浏览图片与视频，加载时转圈，右上角喇叭切换静音。含视频时手动翻页，纯图片可自动轮播。组件直接编入主 App target。 [交互要求](./项目相关报告/头像伸缩与历史轮播需求.md)
 
 在「功能实验室」搜索「语音消息与倍速播放」，可播放预置语音、真实录音、点按轮换 1×／2×／3×／5×、拖动波形定位，并从列表左滑删除本次录音。组件直接编入主 App target。详见[语音 Demo](./项目相关报告/语音消息与倍速播放需求.md)。
 
-OCR 自建核心按源码交付，入口为 [Source/JobsOCR](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Source/JobsOCR/README.md>)；首次使用及修改源码后运行 [本地构建器](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Scripts/README.md>)，再执行原有依赖安装和 App 构建。自建 `libJobsOCRCore.a` 只在本机生成，不提交到仓库；第三方运行时及模型来源、参数和验证见[源码交付盘点](<./项目相关报告/RustOCR集成/README.md#source-delivery>)。
+OCR 自建核心按源码交付，入口为 [Source/JobsOCR](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Source/JobsOCR/README.md>)；首次使用及修改源码后运行 [本地构建器](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Scripts/README.md>)，再执行原有依赖安装和 App 构建。自建 `libJobsOCRCore.a` 只在本机生成，不提交到仓库。
 
-App骨架资产（启动、导航、菜单、搜索、侧栏、分组、悬浮控件与设置）见[App骨架功能盘点](./项目相关报告/App骨架功能盘点.md)；项目报告统一归入 `项目相关报告/`，根 `README.md` 保留为仓库入口。
+首页“数据、网络与文本 → Rust 离线 OCR”提供独立图片识别 Demo，调用共享 Rust 核心，含内置样本、相册与拍照输入、紧凑开始／取消、整页滚动的文字／JSON结果和快捷复制。新 OC 通过 `JobsByPods/JobsRustOCR@Pods` 集成，旧 OC 在同一主 xcodeproj 内以原生静态库 target `JobsRustOCRLegacy` 单独编译桥接（隔离旧 C-only 前缀头），不新增 Pod；核心灵感及模型来源为 [**Indra OCR**](https://github.com/datalab-to/indra)。
 
-首页“数据、网络与文本 → Rust 离线 OCR”提供独立图片识别 Demo，调用共享 Rust 核心，含内置样本、相册与拍照输入、紧凑开始／取消、整页滚动的文字／JSON结果和快捷复制。新 OC 通过 `JobsByPods/JobsRustOCR@Pods` 集成，旧 OC 在同一主 xcodeproj 内以原生静态库 target `JobsRustOCRLegacy` 单独编译桥接（隔离旧 C-only 前缀头），不新增 Pod；核心灵感及模型来源为 [**Indra OCR**](https://github.com/datalab-to/indra)，详细依赖、能力和当前验证边界见 [Rust OCR 集成资产盘点](./项目相关报告/RustOCR集成/README.md)。
+独立设置页右上留空，点按「主题切换」按白天 → 黑夜 → 跟随系统 → 白天循环。普通 Demo 保留三态快捷菜单。主题沿用原偏好键，跟随系统时按真实 Scene 的外观刷新。
 
-独立设置页右上留空，点按「主题切换」按白天 → 黑夜 → 跟随系统 → 白天循环。普通 Demo 保留三态快捷菜单。主题沿用原偏好键，跟随系统时按真实 Scene 的外观刷新。当前实现与验证见 [App 骨架功能盘点](./项目相关报告/App骨架功能盘点.md)。
+首页统一“功能实验室”，保留项目来源副标题。深蓝#1565C0／白字悬浮时间（对比5.75:1）按本地化内容和字体缩放自适应，原地长按 0.5 秒后松手直接隐藏，可在「设置 → 悬浮时间」重新开启。长按拖动仍可吸附四边，短按进入标题居中的[世界时钟](<./JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/JobsOCWorldClockVC/README.md>)；设备时区置顶，全球按实时UTC偏移各列代表城市，保留日期／星期／秒值／UTC偏移／IANA与系统夏令时。原生“12小时制”开关默认关并独立记忆，明确AM／PM，只影响世界页，首页仍为24小时；页面活跃时每秒刷新，离开／后台停止。当前时区使用顶部独立圆角强调卡片，大号时间随系统字号，城市／IANA／UTC偏移与日期星期完整保留；制式开关左标题随当前值显示“24小时制”或“12小时制”，默认24小时，开启明确AM／PM。
 
-首页统一“功能实验室”，保留项目来源副标题。深蓝#1565C0／白字悬浮时间（对比5.75:1）按本地化内容和字体缩放自适应，原地长按 0.5 秒后松手直接隐藏，可在「设置 → 悬浮时间」重新开启。长按拖动仍可吸附四边，短按进入标题居中的[世界时钟](<./JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/JobsOCWorldClockVC/README.md>)；设备时区置顶，全球按实时UTC偏移各列代表城市，保留日期／星期／秒值／UTC偏移／IANA与系统夏令时。原生“12小时制”开关默认关并独立记忆，明确AM／PM，只影响世界页，首页仍为24小时；页面活跃时每秒刷新，离开／后台停止。此前两工程arm64构建、中文浅色物理手势／格式切换／滚动保持／重启恢复已验证，主链实测对应新final5／旧final3；末尾返回文案补线新final6／旧final4已构建，用户清理设备后已在新共享设备完成旧端中文返回文案与实际返回短回归。末尾纯颜色增量新final7／旧final5已构建，实际截图两端均为#1565C0。分项证据与待验范围见资产表SKEL-14／SKEL-28。当前时区使用顶部独立圆角强调卡片，大号时间随系统字号，城市／IANA／UTC偏移与日期星期完整保留；制式开关左标题随当前值显示“24小时制”或“12小时制”，默认24小时，开启明确AM／PM。
-
-设置中的“返回首页时收缩分组”默认开启并保存在UserDefaults；仅具体Demo返回首页时收缩，关闭后优先保留原展开与滚动位置，不被旧“回顶部并刷新”清空。设置／搜索／世界时钟返回不触发收缩，手动展开收缩仍可用。开屏实际呈现期间浮钟隐藏并停止接收触摸，真实结束且首页可交互后恢复，原全屏拖动范围不变。首页时间Timer按每首页实例唯一标识注册，避免开屏暂停或销毁干扰另一首页；验证阶段与待验矩阵见骨架盘点。
+设置中的“返回首页时收缩分组”默认开启并保存在UserDefaults；仅具体Demo返回首页时收缩，关闭后优先保留原展开与滚动位置，不被旧“回顶部并刷新”清空。设置／搜索／世界时钟返回不触发收缩，手动展开收缩仍可用。开屏实际呈现期间浮钟隐藏并停止接收触摸，真实结束且首页可交互后恢复，原全屏拖动范围不变。首页时间Timer按每首页实例唯一标识注册，避免开屏暂停或销毁干扰另一首页。
 
 首页「数据库」有两个分组。「原生数据库」提供 [**Core Data**](https://developer.apple.com/documentation/coredata) 与 [**JobsMobileDB**](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据库/README.md>)。「第三方数据库」依次提供 [**FMDB**](https://github.com/ccgus/fmdb)、[**Realm**](https://github.com/realm/realm-swift)、[**WCDB**](https://github.com/Tencent/wcdb)、[**ObjectBox**](https://objectbox.io/)。
 
-[**JobsMobileDB**](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据库/README.md>) 0.1.0-dev 由[主工程](<./Frameworks/JobsMobileDB.xcframework>)直接链接，只保存明文测试数据。先生成 1,000 条消息，再离线发送一条。退出应用并重新进入，待发应为 1。点「重复确认两次」后，待发降为 0，已发送变为 1，消息总数保持 1,001。[查看验证记录](./项目相关报告/App骨架功能盘点.md#jobs-mobile-db)
+[**JobsMobileDB**](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据库/README.md>) 0.1.0-dev 由[主工程](<./Frameworks/JobsMobileDB.xcframework>)直接链接，只保存明文测试数据。先生成 1,000 条消息，再离线发送一条。退出应用并重新进入，待发应为 1。点「重复确认两次」后，待发降为 0，已发送变为 1，消息总数保持 1,001。
 
-[**Core Data**](https://developer.apple.com/documentation/coredata) 示例使用原有 `JobsOCBaseConfigDemo.xcdatamodeld` 的 `User(name, age)` 和 [**SQLite**](https://www.sqlite.org/) 存储。在 `CoreDataVC` 中可手动添加、编辑、删除和确认清空用户。进入页面时不自动插入 Alice 和 Bob。写入后立即保存，失败时回滚，加载失败可重试。沿用默认存储路径、历史数据、全局语言和主题，保留本地数据库图标及空态提示。页面不请求业务接口或网络图片，源码和实测范围见[专项资产](./项目相关报告/App骨架功能盘点.md#coredata-assets)。
+[**Core Data**](https://developer.apple.com/documentation/coredata) 示例使用原有 `JobsOCBaseConfigDemo.xcdatamodeld` 的 `User(name, age)` 和 [**SQLite**](https://www.sqlite.org/) 存储。在 `CoreDataVC` 中可手动添加、编辑、删除和确认清空用户。进入页面时不自动插入 Alice 和 Bob。写入后立即保存，失败时回滚，加载失败可重试。沿用默认存储路径、历史数据、全局语言和主题，保留本地数据库图标及空态提示。页面不请求业务接口或网络图片。
 
 本工程的[iPhone 真机与 iOS 模拟器自动巡检教程](./Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】🧪iOS自动巡检.command/README.md)位于自己的 `Scripts/ScriptsByPods/自动化测试相关脚本`；只操作本工程已安装的 App，报告保存在该脚本包内。开发辅助入口见[Scripts/ScriptsByPods/自动化测试相关脚本 说明](./Scripts/ScriptsByPods/自动化测试相关脚本/README.md)。
 
@@ -306,9 +297,7 @@ App骨架资产（启动、导航、菜单、搜索、侧栏、分组、悬浮�
 >
 > 2026-12-15 按目标类去重，首页有 **129** 个具名路由目标，另有 **14** 个子目标，合计 **143** 个。统计包括 `JobsMobileDBDemoVC`。复核命令、排除项和分支数据见[项目统计](#project-statistics)。
 
-老工程的公共源码统一放在根目录 `Libs/`，下辖 `JobsOCBaseCustomize3rdCore`、`JobsOCBaseCustomizeUIKitCore`、`JobsOCDSL`、`OCBaseConfig`、`PodsManual`、`🔨Manual_Add_ThirdParty（按需引入）`；新工程继续由本地 Pod 管理对应能力。旧绶带工具保留在 `Libs/构建工具/JobsAppIconRibbon/`；新绶带 Pod 与配置统一归入 `JobsByPods/JobsAppIconRibbon@Pods/`，新工程不保留 `Libs` 目录。两侧脚本统一在 `Scripts/ScriptsByPods/自动化测试相关脚本` 与 `Scripts/ScriptsByPods/Cocoapods相关脚本`，原开发工具并入前者。`JobsConfig.xcconfig`、`JobsOCBaseConfigDemo.entitlements` 和 [Info.plist 配置资料](./JobsOCBaseConfigDemo/其他/配置info.plist/README.md)归入主工程 `其他/`；实际 App 的 `Info.plist` 仍按 `INFOPLIST_FILE` 指定位置读取。
-
-> 文档物理行数：12885 行（2026-10-24，含代码示例、空行与图表源码；以 `wc -l README.md` 复核）。
+主 App 的 `JobsConfig.xcconfig`、`JobsOCBaseConfigDemo.entitlements` 和 [Info.plist 配置资料](./JobsOCBaseConfigDemo/其他/配置info.plist/README.md) 放在工程的「其他」分组。应用构建时从 `INFOPLIST_FILE` 指定的位置读取 `Info.plist`。
 
 * 🔧**工欲善其事必先利其器**
 
@@ -417,7 +406,7 @@ Jobs 自维护的应用、Demo 与本地 Pod 统一执行同一套 [**Objective-
 
 | 能力域 | 代表模块 | 特色摘要 |
 | --- | --- | --- |
-| 增强现实 | [ARKit 空间实验室](./JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@ARKit/README.md) | 苹果官方 ARKit 教学与实操：世界追踪、水平平面、射线放置和锚点；方块 / 球体 / 机器人支持缩放、旋转、清空与重置，含十语言、三主题和明确标注的离线三维预览。真实空间体验需要受支持的实体设备。 |
+| 增强现实 | [ARKit 空间实验室](./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@业务模块与页面/Demo@ARKit/README.md) | 苹果官方 ARKit 教学与实操：世界追踪、水平平面、射线放置和锚点；方块 / 球体 / 机器人支持缩放、旋转、清空与重置，含十语言、三主题和明确标注的离线三维预览。真实空间体验需要受支持的实体设备。 |
 | 登录注册 | `JobsAppDoor` | Style1 侧栏变形与 Style2 全屏横滑两套认证 UI；统一登录、注册、忘记密码、短信 / 图形验证码和资源包。国旗与区号用不换行空格同行，切换侧栏 / 提交以 `18pt`、标题以 `22pt` 为基准（Style1 沿用 `JobsWidth` 缩放）；音量面板点外部收起并继续响应原控件，真机用原生系统音量，模拟器保留播放器局部滑条。详见[模块说明](./Libs/OCBaseConfig/JobsMixFunc/JobsAppDoor/尝试高仿蜜柚.md/README.md)。 |
 | 开屏 | `JobsOCSplash` | 本地图片、本地 GIF、远程图片、本地视频、远程视频五种内容；远程视频仅播放完整缓存，未命中时立即回退本地视频并持续预加载。 |
 | 刷新与动画 | `JobsOCRefresher` + `JobsFuseAnimation` | 上下左右四向刷新、统一状态机、触感 / 声音；系统、图片、GIF、Lottie、今日头条、抖音动画可在挂载后原位热替换。 |
@@ -434,7 +423,7 @@ Jobs 自维护的应用、Demo 与本地 Pod 统一执行同一套 [**Objective-
 | 桌面小组件 | [JobsOCWidgetSharedStore](./JobsOCWidgetShared/JobsOCWidgetSharedStore/JobsOCWidgetSharedStore.h) | 首页搜索「iOS Widget」可预览尺寸、更新计数与重载时间线。App 和 Widget 扩展共用 Objective-C 存储，通过 App Group 读写计数、更新时间与全局语言快照。 |
 | 导航与转场 | `JobsNavBar`、`JobsTabBarCtrl`、`JobsViewNavigator`、`JobsViewPush`、`JobsSideDrawer` | 导航栏 / TabBar、UIView 栈式 push / pop、方向性交互转场、侧滑抽屉和防重复跳转。 |
 | 数据与网络 | `JobsAPIs`、`JobsNetWorkTools`、`JobsMonitorNetwoking`、`JobsBitsMonitor`、`JobsOCWebSocket`、`SRWebSocketExtra` | API 请求层、网络状态 / 速率 / 流量监控；实例化 WebSocket 客户端统一连接生命周期、30 秒心跳与退避重连。 |
-| 用户与本机信息 | [JobsDeviceDescription](./JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@JobsDeviceDescription/README.md)、`JobsUserInfoVC` | 首页半屏菜单进入用户与设备信息；用户信息、本机公开信息、本次采集设备三组默认展开，可整体点击独立收起 / 展开。统一内缩卡片、条目计数、状态和浅深主题；保留全部用户属性与本机公开信息，第三组经同意接入 Pages 采集站，返回 App 自动查询 UDID 及可用字段。支持刷新、结束清除、来源标记、点击复制和十语言切换；受限或未回传编号不伪造。 |
+| 用户与本机信息 | [JobsDeviceDescription](./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@补充资料与示例/Demo@JobsDeviceDescription/README.md)、`JobsUserInfoVC` | 首页半屏菜单进入用户与设备信息；用户信息、本机公开信息、本次采集设备三组默认展开，可整体点击独立收起 / 展开。统一内缩卡片、条目计数、状态和浅深主题；保留全部用户属性与本机公开信息，第三组经同意接入 Pages 采集站，返回 App 自动查询 UDID 及可用字段。支持刷新、结束清除、来源标记、点击复制和十语言切换；受限或未回传编号不伪造。 |
 | Runtime 与安全 | `JobsOCRuntimeKits`、`JobsOCPatch`、`JobsCryptography`、`JobsOCOpen` | Runtime 查询 / 动态注册、受控 payload 补丁、摘要 / 编解码 / 加密、URL 打开兼容封装。 |
 | 业务组件 | `JobsOCSearcher`、`JobsOCComment`、`JobsOCCalendar`、`JobsWallet`、`JobsLuckyEnvelopeRain` | 搜索、评论、日历、卡包、红包雨等能力均可单独复用。 |
 | 工程化 | 本地能力模块、`Extra` 适配层、依赖报告、Xcode CodeSnippets、`.command` | 不改上游源码地扩展第三方能力；公开头、资源、依赖、Demo、README 与代码块一起维护。 |
@@ -451,9 +440,9 @@ Demo 源码统一放在 `JobsOCBaseConfigDemo/业务逻辑/功能模块/`，目�
 - **UDID**：已接入 [JobsDeviceInfo 采集站](https://jobs-device-info-pages.pages.dev/)：App 发起独立短期配对会话 → [**Safari**](https://www.apple.com/safari/) 打开自有 HTTPS 采集页 → 用户到“设置”确认安装 [**Profile Service**](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/iPhoneOTAConfiguration/profile-service/profile-service.html) 描述文件 → iOS 系统回传我们的后端 → App 查询会话并回填。这里需要本机明确操作，也需要后端接收、校验和返回结果；[**蒲公英**](https://www.pgyer.com/doc/view/udid)采用的也是描述文件采集方式。
 - **IMEI**：<font color=red>**不能保证同一条流程一定返回。**</font>[**Apple 旧版示例**](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/iPhoneOTAConfiguration/ConfigurationProfileExamples/ConfigurationProfileExamples.html)列过它，但不能据此保证现在每台设备都会返回。可以请用户从“设置 → 通用 → 关于本机”复制后粘贴；企业受管设备可由 [**MDM**](https://developer.apple.com/documentation/devicemanagement/deviceinformationresponse/queryresponses-data.dictionary) 服务端按设备注册方式和查询权限获取。
 
-<font color=red>**当前已接入采集页面和后端，仍需用户在 Safari 与系统设置完成确认。**</font>本机信息保留公开 API 与系统限制说明；本次联网结果在独立第三组显示，并区分系统回传、浏览器报告、资料映射和手工补录。会话自创建起 15 分钟有效，默认请求超时 6 秒，失败保留仍有效的数据与刷新入口；编号和 Cookie 不持久化，结束清除或到期后隐藏结果。不会用 IDFV 冒充 UDID，不承诺 IMEI 必然返回，也不把配对结果作为本机身份认证。完整流程、HTTPS 根站与超时配置、离线回退和验证边界见[设备信息模块说明](./JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@JobsDeviceDescription/README.md)。
+<font color=red>**当前已接入采集页面和后端，仍需用户在 Safari 与系统设置完成确认。**</font>本机信息保留公开 API 与系统限制说明；本次联网结果在独立第三组显示，并区分系统回传、浏览器报告、资料映射和手工补录。会话自创建起 15 分钟有效，默认请求超时 6 秒，失败保留仍有效的数据与刷新入口；编号和 Cookie 不持久化，结束清除或到期后隐藏结果。不会用 IDFV 冒充 UDID，不承诺 IMEI 必然返回，也不把配对结果作为本机身份认证。完整流程、HTTPS 根站与超时配置、离线回退和验证边界见[设备信息模块说明](./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@补充资料与示例/Demo@JobsDeviceDescription/README.md)。
 
-`JobsOCDeviceGuard` 直接集成于主工程 `Libs/OCBaseConfig/JobsMixFunc/JobsOCDeviceGuard`，并提供独立 Demo。默认只读，写探测由显式动作启用，创建的唯一临时文件立即清理并记录清理错误；组件不自动退出 App 或上传检测信息。`shouldRestrict` 仍只表示限制建议。<font color=red>**宿主已接入真实启动门禁：`AppDelegate` 在后续显式业务初始化前调用 `JobsOCDeviceGuardLaunchGate.prepare()`，默认只在 `report.isJailbroken` 为真时提前返回 `YES`；Scene 直接创建独立原生拦截窗口，不创建正常业务根页面或开屏。**</font>详细接口与流程见[启动接入说明](./JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@JobsDeviceGuardLaunch/README.md)。首次判定后冻结，后续 Scene、活动恢复与现有生命周期回调不能绕过该启动结果；启动前可配置判定策略与拦截页工厂。`suspicious`、`indeterminate`、`unsupported` 按当前策略继续启动，不构成安全证明。Demo 按钮仍只展示单次判定；登录、支付、下单及每次请求尚未逐项接入独立拦截器。
+`JobsOCDeviceGuard` 直接集成于主工程 `Libs/OCBaseConfig/JobsMixFunc/JobsOCDeviceGuard`，并提供独立 Demo。默认只读，写探测由显式动作启用，创建的唯一临时文件立即清理并记录清理错误；组件不自动退出 App 或上传检测信息。`shouldRestrict` 仍只表示限制建议。<font color=red>**宿主已接入真实启动门禁：`AppDelegate` 在后续显式业务初始化前调用 `JobsOCDeviceGuardLaunchGate.prepare()`，默认只在 `report.isJailbroken` 为真时提前返回 `YES`；Scene 直接创建独立原生拦截窗口，不创建正常业务根页面或开屏。**</font>详细接口与流程见[启动接入说明](./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@补充资料与示例/Demo@JobsDeviceGuardLaunch/README.md)。首次判定后冻结，后续 Scene、活动恢复与现有生命周期回调不能绕过该启动结果；启动前可配置判定策略与拦截页工厂。`suspicious`、`indeterminate`、`unsupported` 按当前策略继续启动，不构成安全证明。Demo 按钮仍只展示单次判定；登录、支付、下单及每次请求尚未逐项接入独立拦截器。
 
 设备安全入口使用打包的 `JobsDeviceGuardShield` 模板矢量图，素材为 [**iconfont**](https://www.iconfont.cn/collections/detail?cid=52407) 的 `fontawesome5 / shield-alt`（图标 ID `44771661`），由 Font Awesome 提供，按 [**CC BY 4.0 / Font Awesome Free 许可**](https://fontawesome.com/license/free)署名使用。原始 SVG 从该图标集合下载，仅转换为 PDF 以保留矢量缩放，不在运行时请求图片。
 
@@ -617,7 +606,7 @@ JobsIconfont 只暴露语义资源，远程地址、字体名称与 Unicode 均�
 
 本工程通过 [**CocoaPods**](https://cocoapods.org/) 钩子、[**Xcode**](https://developer.apple.com/xcode) Build Phases 和共享 Scheme 挂载脚本。安装前置任务、安装收尾、目标构建阶段与整个 Scheme 的构建后动作分别触发，不能统一视为“编译成功后执行”。
 
-`Podfile.deps`在App内显式声明真实单元测试target，并用`inherit! :search_paths`继承既有Pods编译上下文，不新增依赖或版本。`Podfile`安装收尾仅对真实Tests的同名配置合并App显式头／framework／library搜索设置，保留Tests已有值、继承变量与路径顺序。主工程组件验收在实际测试构建前核对安装生成的Tests xcconfig及App自有搜索上下文，缺失时明确要求重新安装依赖；`--audit-only`仍可在未安装Pods时只读盘点，不关闭PCH或跳过测试。
+`Podfile.deps`在App内显式声明真实单元测试target，并用`inherit! :search_paths`继承既有Pods编译上下文，不新增依赖或版本。`Podfile`安装收尾仅对真实Tests的同名配置合并App显式头／framework／library搜索设置，保留Tests已有值、继承变量与路径顺序。主工程组件验收在实际测试构建前核对安装生成的Tests xcconfig及App自有搜索上下文，缺失时明确要求重新安装依赖；`--audit-only`仍可在未安装Pods时只读检查，不关闭PCH或跳过测试。
 
 **GitHub / Gitee 提交策略**
 
@@ -775,9 +764,9 @@ Behaviors 属于 Xcode 用户设置，本机安装行为的 `Run` 路径登记�
 
 本机已在 `Xcode → Behaviors → 🫘当前工程 · Pod Update` 接入更新入口，与现有 Pod Install 行为并列；`Run` 使用工程相对路径 `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【MacOS@Xcode】🫘当前工程Pod Update.command`。更新脚本与工程展示引用随工程提供，用户级 Behaviors 不会由工程自动部署，换电脑首次仍需登记；完整登记和终端用法见包内 README。
 
-### <span id="jobs-toc-heading-13" data-jobs-toc="v2">2.9、GitHub Actions 模拟器构建 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### 2.9、<span id="oc-build-details">模拟器构建配置与组件测试</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-[构建工作流](./.github/workflows/build_simulator_app.yml)在推送、拉取请求或手动触发时运行；自动触发范围为 `main`、`byPods`。两侧使用 `xcode-27` runner 与 Xcode 27 选择逻辑：优先读取已存在的 `XCODE_27_DEVELOPER_DIR`，否则在 `/Applications/Xcode_27*.app` 中按数字版本选取，再核验实际版本属于 Xcode 27。没有符合条件的工具链、SDK 或同主版本 arm64 iPhone runtime 即明确失败，不自动切换其它 Xcode 主版本或下载运行时。CocoaPods 安装前显式准备 Rust 1.95.0，并仅在 OCR 构建进程设置 `RUSTUP_TOOLCHAIN=1.95.0` 从随仓源码构建 SDK，缺少源码或构建失败会停止后续测试／打包，不依赖本机已存在的 `.a`；入口及本地验证命令见[CI配置回归](./Scripts/Tests/WorkflowConfiguration/README.md)。协议图按各自真实源码目录触发并生成；旧工程使用 `Libs/JobsOCBaseCustomizeUIKitCore/BaseProtocol`。本次失败原因与验证边界见[Actions修复记录](./项目相关报告/GitHubActions修复/README.md)。实际开发者目录、Xcode 与 Simulator SDK 版本保留在日志，旧侧同时写入 `BuildDiagnostics/`。模拟器 App 仅供对应架构运行，不代表真机验收。
+[构建工作流](./.github/workflows/build_simulator_app.yml)在推送、拉取请求或手动触发时运行；自动触发范围为 `main`、`byPods`。两侧使用 `xcode-27` runner 与 Xcode 27 选择逻辑：优先读取已存在的 `XCODE_27_DEVELOPER_DIR`，否则在 `/Applications/Xcode_27*.app` 中按数字版本选取，再核验实际版本属于 Xcode 27。没有符合条件的工具链、SDK 或同主版本 arm64 iPhone runtime 即明确失败，不自动切换其它 Xcode 主版本或下载运行时。CocoaPods 安装前显式准备 Rust 1.95.0，并仅在 OCR 构建进程设置 `RUSTUP_TOOLCHAIN=1.95.0` 从随仓源码构建 SDK，缺少源码或构建失败会停止后续测试／打包，不依赖本机已存在的 `.a`；入口及本地验证命令见[CI配置回归](./Scripts/Tests/WorkflowConfiguration/README.md)。协议图按各自真实源码目录触发并生成；旧工程使用 `Libs/JobsOCBaseCustomizeUIKitCore/BaseProtocol`。构建排查见[Actions 修复记录](./项目相关报告/GitHubActions修复/README.md)。实际开发者目录、Xcode 与 Simulator SDK 版本保留在日志，旧侧同时写入 `BuildDiagnostics/`。模拟器 App 仅供对应架构运行，不代表真机验收。
 
 [Podfile](./Podfile) 在生成 Pods 工程时，两种形态均为 [**ReactiveObjC**](https://github.com/ReactiveCocoa/ReactiveObjC) 的 Debug / Release 目标显式保留 `ReactiveObjC/extobjc` 头文件搜索目录并继承原有路径。`byPods` 额外仅为该目标关闭 [**USE_HEADERMAP**](https://developer.apple.com/documentation/xcode/build-settings-reference)，避免批量构建时裸宏头名先被映射为框架前缀路径；`main` 当前未设置这一 Header Map 覆盖。`RACmetamacros.h` 使用上游既有文件，不复制宏头、不改写供应商源码，也不依赖前次编译产生的头映射；原 public Headers phase、模块定义和消费者配置保留，CI 关闭旧供应商补丁时仍执行各自配置适配。缺头仍会阻断构建，不降低检查等级。
 
@@ -803,7 +792,7 @@ CI 测试目录在 Xcode 的“自动化测试 → Scripts/Tests”显示，保�
 
 打包固定选择 `${products_dir}/${SCHEME}.app`，并校验 `Info.plist`、非测试 Runner 的 Bundle ID、主可执行名称及文件存在，避免按目录枚举顺序误选其它 `.app`。主 App 缺失或身份不匹配时直接失败。
 
-构建阶段保留实时日志和诊断产物，阶段超时早于整个任务超时，以便失败后仍有时间上传日志；`main` 的依赖安装 / 集成模式夹具 / 组件 XCTest 与 harness / 主 App 编译分别限时 20 / 10 / 120 / 120 分钟，整个任务限时 320 分钟。`byPods` 的模拟器准备 / 依赖安装 / 配置守卫 / 各 Pod 编译 / 组件回归 / 宿主权限验收 / 主 App 编译分别限时 10 / 30 / 10 / 120 / 90 / 10 / 65 分钟，整个任务限时 320 分钟。成功后生成可下载的 `.app.zip`，排查失败时先下载对应运行的构建日志与 `.xcresult`；产物只代表该次运行实际完成的阶段，历史成功不能替代最新提交的构建结果。
+构建阶段保留实时日志和诊断产物，阶段超时早于整个任务超时，以便失败后仍有时间上传日志；`main` 的依赖安装 / 集成模式夹具 / 组件 XCTest 与 harness / 主 App 编译分别限时 20 / 10 / 200 / 120 分钟，整个任务限时 360 分钟。`byPods` 的模拟器准备 / 依赖安装 / 配置守卫 / 各 Pod 编译 / 组件回归 / 宿主权限验收 / 主 App 编译分别限时 10 / 30 / 10 / 120 / 90 / 10 / 65 分钟，整个任务限时 320 分钟。成功后生成可下载的 `.app.zip`，排查失败时先下载对应运行的构建日志与 `.xcresult`；产物只代表该次运行实际完成的阶段，历史成功不能替代最新提交的构建结果。
 
 
 `main` 先运行 23 场景的集成模式临时工程夹具，再调用同包验收入口的 `--phase tests`，不传 `--configuration` 固定单配置，架构取 `SIMULATOR_ARCH`。测试准备采用默认 Debug / Release 矩阵；普通组件、宿主与原应用 XCTest 在 Debug 执行，`JobsOCSnowflake` 同时执行 Debug / Release，macOS 生产 harness 按清单执行；新侧保留相同的 Snowflake 双配置测试合同。模拟器选择器实际输出 `SIMULATOR_ID`，CI 明确映射成 `JOBS_STABILITY_SIMULATOR` 后传给 `--simulator`；无匹配 SDK 代际的设备即失败。验收输出在 runner 临时目录 `JobsComponentsStability/`，`results.json`、`configuration-audit.json`、日志与 `.xcresult` 和原 `BuildDiagnostics/` 一起由始终执行的诊断上传步骤留存 14 天；fixture、组件或配置失败会阻断后续主 App 构建，日志仍可下载。此处描述工作流挂载，未将本地或云端尚未完成的运行标记为通过。
@@ -960,7 +949,7 @@ CI 测试目录在 Xcode 的“自动化测试 → Scripts/Tests”显示，保�
     * [**精确度量 iOS App 的启动时间**](https://github.com/JobsKits/JobsDocs/blob/main/iOS相关的文档和资料.md/其他.md/精确度量 iOS-App的启动时间.md)
     * [**本地通知**](https://github.com/JobsKits/JobsDocs/blob/main/iOS相关的文档和资料.md/本地通知.md/本地通知.md)
     * [**中国公民身份证校验规则**](https://github.com/JobsKits/JobsDocs/blob/main/中国公民身份证校验规则.md/中国公民身份证校验规则.md)
-    * [**<font color=red id=iOS功能：跳转其他App,如果本机不存在,则进行下载 >iOS功能：跳转其他App,如果本机不存在,则进行下载 （需要补充）</font>**](TODO)
+    * **<font color=red id=iOS功能：跳转其他App,如果本机不存在,则进行下载 >iOS功能：跳转其他App,如果本机不存在,则进行下载 （需要补充）</font>**
 
 #### <span id="jobs-toc-heading-21" data-jobs-toc="v2">2.4、相关研究 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -2662,9 +2651,9 @@ classDiagram
       NSLog(@"TextField 被点击了，但不会弹出键盘");
       return NO; // 返回 NO，阻止键盘弹出
   }
-  ```
+    ```
 
-#### 9.7、[**RAC**](https://github.com/ReactiveCocoa/ReactiveObjC)监控输入框  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-67" data-jobs-toc="v2">9.7、[**RAC**](https://github.com/ReactiveCocoa/ReactiveObjC)监控输入框  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 制作信号
 
@@ -2727,7 +2716,7 @@ classDiagram
   }
   ```
 
-### <span id="jobs-toc-heading-67" data-jobs-toc="v2">10、[<font color=red>**寻找系统关键变量**</font>](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/Libs/OCBaseConfig/各项全局定义/各项宏定义/MacroDef_Func/MacroDef_Func.h) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-68" data-jobs-toc="v2">10、[<font color=red>**寻找系统关键变量**</font>](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/Libs/OCBaseConfig/各项全局定义/各项宏定义/MacroDef_Func/MacroDef_Func.h) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * [**寻找当前控制器 **](#寻找当前控制器 )
 
@@ -2915,7 +2904,7 @@ classDiagram
   }
   ```
 
-### <span id="jobs-toc-heading-68" data-jobs-toc="v2">11、[**`JobsTabBarCtrl`-深层次自定义`UITabbar`**](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/Libs/OCBaseConfig/JobsMixFunc/UITabBarCtr/自定义 UITabBarController.md/自定义 UITabBarController.md) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-69" data-jobs-toc="v2">11、[**`JobsTabBarCtrl`-深层次自定义`UITabbar`**](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/Libs/OCBaseConfig/JobsMixFunc/UITabBarCtr/自定义 UITabBarController.md/自定义 UITabBarController.md) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 背景介绍
   * 完全继承自系统Api，最大化兼容系统特色
@@ -2938,7 +2927,7 @@ classDiagram
     * 支持`PPBadgeView`
     * 支持强行自检跳转登录模块
 
-### <span id="jobs-toc-heading-69" data-jobs-toc="v2">12、iOS横竖屏切换 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-70" data-jobs-toc="v2">12、iOS横竖屏切换 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * [**相关文档：iOS 横竖屏切换**](https://github.com/JobsKits/JobsDocs/blob/main/iOS相关的文档和资料.md/横屏UI切换.md/横屏UI切换.md)
 
@@ -2966,18 +2955,18 @@ classDiagram
   
   * **一般的架构是将`UITabBarController`及其子类作为根控制器，那么在呈现页面的时候，内部会去调整UI适配横竖屏。所以，`UITabBarController`及其子类以及挂载在上面的子控制器，均是需要在页面生命周期走完以后（即，`-(void)viewDidAppear:(BOOL)animated`以后）才能获取到正确的值**
   
-  * [**如果锚定`UIDevice.currentDevice.orientation`**](#锚定`UIDevice.currentDevice.orientation`)
+  * [**如果锚定`UIDevice.currentDevice.orientation`**](https://github.com/JobsKits/JobsDocs/blob/main/iOS相关的文档和资料.md/横屏UI切换.md/横屏UI切换.md#jobs-toc-heading-7)
     * `UIDevice.currentDevice.orientation`不是总是有效。在应用启动时，设备方向信息有时可能还没有完全初始化，这可能导致得到 `UIDeviceOrientationUnknown`
     * <font color=red>不能配置 </font> <font color=green>`- (UIInterfaceOrientationMask)application:(UIApplication *)application supportedInterfaceOrientationsForWindow:(UIWindow *)window`</font> <font color=red>因为竖屏检测会失败 </font>
     
     * 如果当前控制器为`UITabBarController`及其子类，`-(void)viewDidAppear:(BOOL)animated`生命周期以后（包含），方位数据才正常
     * 如果当前控制器为普通的`UIViewController`及其子类，则全部生命周期正常
     
-  * [**如果锚定场景方向`UIInterfaceOrientation`**](#锚定场景方向`UIInterfaceOrientation`)，则需要在相关控制器的`-(void)viewDidAppear:(BOOL)animated`生命周期（包含）以后，才会获取到真正的`UIInterfaceOrientation`
+  * [**如果锚定场景方向`UIInterfaceOrientation`**](https://github.com/JobsKits/JobsDocs/blob/main/iOS相关的文档和资料.md/横屏UI切换.md/横屏UI切换.md#jobs-toc-heading-8)，则需要在相关控制器的`-(void)viewDidAppear:(BOOL)animated`生命周期（包含）以后，才会获取到真正的`UIInterfaceOrientation`
   
-  * [**如果锚定`view.traitCollection.verticalSizeClass`**](#锚定`view.traitCollection.verticalSizeClass`)，则需要配置 <font color=green>`- (UIInterfaceOrientationMask)application:(UIApplication *)application supportedInterfaceOrientationsForWindow:(UIWindow *)window`</font> 方可正常检测横竖屏
+  * [**如果锚定`view.traitCollection.verticalSizeClass`**](https://github.com/JobsKits/JobsDocs/blob/main/iOS相关的文档和资料.md/横屏UI切换.md/横屏UI切换.md#jobs-toc-heading-9)，则需要配置 <font color=green>`- (UIInterfaceOrientationMask)application:(UIApplication *)application supportedInterfaceOrientationsForWindow:(UIWindow *)window`</font> 方可正常检测横竖屏
 
-### <span id="jobs-toc-heading-70" data-jobs-toc="v2">13、🧰 <font color=red>**全局工具箱**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-71" data-jobs-toc="v2">13、🧰 <font color=red>**全局工具箱**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * [**JobsAppTools**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/Libs/JobsOCBaseCustomizeUIKitCore/NSObject/BaseObject/JobsAppTools) （单例模式）
 
@@ -2999,7 +2988,7 @@ classDiagram
 
 * [**`JobsLoadingImage`**](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/Libs/JobsOCBaseCustomizeUIKitCore/UIImage/JobsLoadingImage.h)：**图片存取**
 
-### <span id="jobs-toc-heading-71" data-jobs-toc="v2">14、<font color=red>`UIView` 和 `UIViewController`</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-72" data-jobs-toc="v2">14、<font color=red>`UIView` 和 `UIViewController`</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 两者都是属于UI层
 
@@ -3013,7 +3002,7 @@ classDiagram
 
 * 一般`View`不会独立存在，会依附于`UIViewController`。<font color=red>就要求`ViewController`需要观察是否正常销毁</font>（即，退出页面是否执行`-(void)dealloc`方法）。<font color=blue>如果对象没有成功销毁，会影响数据的写入，且下一次新建对象的时候，会优先执行上一个对象的`-(void)dealloc`方法</font>
 
-#### <span id="jobs-toc-heading-72" data-jobs-toc="v2">14.1、`UIViewController`的生命周期 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-73" data-jobs-toc="v2">14.1、`UIViewController`的生命周期 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * **初始化方法**`-(instancetype)init`：最早装载本页面数据的时机
     * `- (void)loadView`：**一般在此方法里面装载**本页面的固定数据和刷新的数据（比如网络请求的数据）
@@ -3052,7 +3041,7 @@ classDiagram
       viewDidAppear@A
       ```
     
-#### <span id="jobs-toc-heading-73" data-jobs-toc="v2">14.2、`UIView`的生命周期 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-74" data-jobs-toc="v2">14.2、`UIView`的生命周期 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * **初始化方法** `-(instancetype)init`：最根本的初始化方法
 
@@ -3078,7 +3067,7 @@ classDiagram
     -(void)dealloc
     ```
 
-### <span id="jobs-toc-heading-74" data-jobs-toc="v2">15、<font color=red>**`AppDelegate`** 和 **`SceneDelegate`** </font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-75" data-jobs-toc="v2">15、<font color=red>**`AppDelegate`** 和 **`SceneDelegate`** </font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 在iOS 13及更高版本中，Apple引入了多窗口支持，这意味着一个应用程序可以拥有多个场景（Scene），每个场景都有自己的生命周期和界面
 
@@ -3152,7 +3141,7 @@ classDiagram
 
   * 页面尚未进入窗口时 `view.window` 可以为空；延后到 `viewDidAppear:` 再读取。不能用 `connectedScenes.firstObject` 或全局缓存猜测当前 Scene。
 
-#### <span id="jobs-toc-heading-75" data-jobs-toc="v2">15.1、SceneDelegate 多场景与窗口会话 Demo <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-76" data-jobs-toc="v2">15.1、SceneDelegate 多场景与窗口会话 Demo <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 根列表提供独立入口 `JobsOCSceneDelegateDemoVC`，不是静态说明页：
   * 新建 Scene 窗口，并通过 `NSUserActivity` 直接路由到 Demo
@@ -3167,7 +3156,7 @@ classDiagram
 * 场景操作按钮始终保留点击能力；当前设备不支持多窗口、没有可激活的其它 Scene、只剩最后一个 Scene，或页面尚未绑定当前 Scene 时，会立即通过 Toast 说明原因，不再静默禁用。
 * 深入研究入口：[Supporting multiple windows on iPad](https://developer.apple.com/documentation/uikit/supporting-multiple-windows-on-ipad)、[Managing your app's life cycle](https://developer.apple.com/documentation/uikit/managing-your-app-s-life-cycle)、[UISceneSession](https://developer.apple.com/documentation/uikit/uiscenesession)。
 
-### <span id="jobs-toc-heading-76" data-jobs-toc="v2">16、**`UIScrollView` **的滚动生命周期 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-77" data-jobs-toc="v2">16、**`UIScrollView` **的滚动生命周期 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 有2种方式驱动滚动效果
 
@@ -3197,11 +3186,11 @@ classDiagram
   * 如果开启了分页滚动，即：`UIScrollView.pagingEnabled = YES;`。如果`scrollView.contentOffset.x`为负，<u>最后在这个方法里面会被调整为0</u>
   * 因为这个方法会被反复调用多次，所以一般的逻辑处理，不建议在这里进行处理
 
-### <span id="jobs-toc-heading-77" data-jobs-toc="v2">17、对象间传值比较（**通知**/**Block**/**协议**）<a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-78" data-jobs-toc="v2">17、对象间传值比较（**通知**/**Block**/**协议**）<a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-#### <span id="jobs-toc-heading-78" data-jobs-toc="v2">17.1、正向传值一般是通过初始化方法、属性等手段正向传入  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-79" data-jobs-toc="v2">17.1、正向传值一般是通过初始化方法、属性等手段正向传入  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-#### <span id="jobs-toc-heading-79" data-jobs-toc="v2">17.2、一般重点关注对象的反向传值  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-80" data-jobs-toc="v2">17.2、一般重点关注对象的反向传值  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * **通知**
   * 万能的上帝模式。但<font color=red>**不建议过分的使用**</font>
@@ -3243,15 +3232,15 @@ classDiagram
   
   * 容易造成代码割裂。<u>如果修改协议方法的定义，对应的协议方法的实现不会有警告或者报错，会降格为普通方法，会造成代码业务逻辑的变更</u>
 
-#### <span id="jobs-toc-heading-80" data-jobs-toc="v2">17.3、总结 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-81" data-jobs-toc="v2">17.3、总结 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 一般建议系统级别的，使用通知。例如：检测键盘、横竖屏...
 * 对象间传值一般的业务场景是：需要传值的对象之间至多有一个中间对象。此时建议用**Block**
 * <font color=red>如果需要涉及到多点订阅，那么使用**通知**或者**协议**</font>
 
-### <span id="jobs-toc-heading-81" data-jobs-toc="v2">18、数据解析 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-82" data-jobs-toc="v2">18、数据解析 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-#### <span id="jobs-toc-heading-82" data-jobs-toc="v2">18.1、对 `json`数据的解析  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-83" data-jobs-toc="v2">18.1、对 `json`数据的解析  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 对待data是数组
 
@@ -3341,7 +3330,7 @@ classDiagram
     }
     ```
 
-#### <span id="jobs-toc-heading-83" data-jobs-toc="v2">18.2、对图片URL数据的解析（对`SDWebImage`的二次封装） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-84" data-jobs-toc="v2">18.2、对图片URL数据的解析（对`SDWebImage`的二次封装） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * ```ruby
   pod 'SDWebImage' # https://github.com/SDWebImage/SDWebImage YES_SMP
@@ -3408,7 +3397,7 @@ classDiagram
           }).bgNormalLoad();
   ```
 
-### <span id="jobs-toc-heading-84" data-jobs-toc="v2">19、水平菜单切换 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-85" data-jobs-toc="v2">19、水平菜单切换 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 对于子菜单是视图控制器的：推荐使用[<font size=5>**`JXCategoryView`**</font>](https://github.com/pujiaxin33/JXCategoryView)
 
@@ -3862,9 +3851,9 @@ classDiagram
   }
   ```
 
-### <span id="jobs-toc-heading-85" data-jobs-toc="v2">20、<font color=blue>**竖形菜单**</font>方案 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-86" data-jobs-toc="v2">20、<font color=blue>**竖形菜单**</font>方案 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-#### <span id="jobs-toc-heading-86" data-jobs-toc="v2">20.1、左边的目录是`UITableView`，右边的内容是<font color=purper>`UIView`</font>  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-87" data-jobs-toc="v2">20.1、左边的目录是`UITableView`，右边的内容是<font color=purper>`UIView`</font>  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * [**`JobsMenuView`**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/Libs/OCBaseConfig/JobsMixFunc/JobsMenuView)
 
@@ -4345,12 +4334,12 @@ classDiagram
   * 左侧的菜单标题是**`UITableView`**
   * 右侧的菜单内容是**`UICollectionView`** 
 
-#### <span id="jobs-toc-heading-87" data-jobs-toc="v2">20.2、左边的目录是`UITableView`，右边的内容是<font color=purper>`UIViewController`</font>  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-88" data-jobs-toc="v2">20.2、左边的目录是`UITableView`，右边的内容是<font color=purper>`UIViewController`</font>  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * [**`JobsVerticalMenuVC@1`**]() <font color=red>**强烈推荐**</font>
 * [**`JXCategoryView`**](https://github.com/pujiaxin33/JXCategoryView)的垂直表达（<u>目前没有做到很好的支持，只能通过取巧</u>）<font color=red>**不推荐**</font>
 
-### <span id="jobs-toc-heading-88" data-jobs-toc="v2">21、**Excel**方案：[**JobsExcelView**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/JobsOCBaseConfigDemo/%E4%B8%9A%E5%8A%A1%E9%80%BB%E8%BE%91/%E5%8A%9F%E8%83%BD%E6%A8%A1%E5%9D%97/Excel/Excel-JobsExcelView/View/JobsExcelView) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-89" data-jobs-toc="v2">21、**Excel**方案：[**JobsExcelView**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/JobsOCBaseConfigDemo/%E4%B8%9A%E5%8A%A1%E9%80%BB%E8%BE%91/%E5%8A%9F%E8%83%BD%E6%A8%A1%E5%9D%97/Excel/Excel-JobsExcelView/View/JobsExcelView) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 框架介绍
 
@@ -4471,25 +4460,25 @@ classDiagram
   }
   ```
 
-### <span id="jobs-toc-heading-89" data-jobs-toc="v2">22、❄️雪花算法 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-90" data-jobs-toc="v2">22、❄️雪花算法 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 > `Snowflake ID`或`Snowflake Algorithm`
 
-#### <span id="jobs-toc-heading-90" data-jobs-toc="v2">22.1、什么是雪花算法？ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-91" data-jobs-toc="v2">22.1、什么是雪花算法？ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 是一种分布式ID生成算法
 * 由[**Twitter**](https://x.com/)在2010年开源
 * 主要用于在分布式系统中生成唯一的、时间排序的ID
 * 这种算法生成的ID是一个64位的整数，保证了全局唯一性和高性能，适用于分布式系统的需要
 
-#### <span id="jobs-toc-heading-91" data-jobs-toc="v2">22.2、雪花算法的特点 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-92" data-jobs-toc="v2">22.2、雪花算法的特点 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * **唯一性**：生成的每一个ID都是唯一的，没有重复。
 * **时间有序性**：根据时间戳的增长，生成的ID也会按时间顺序递增，具有时间排序的特性。
 * **高效率**：生成ID的过程非常快，能够每秒生成数百万个ID。
 * **分布式**：支持在多个节点上并行生成ID，不会因为网络延迟等问题导致冲突。
 
-#### <span id="jobs-toc-heading-92" data-jobs-toc="v2">22.3、雪花算法的ID结构  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-93" data-jobs-toc="v2">22.3、雪花算法的ID结构  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 > 雪花算法生成的ID是一个64位的整数，具体结构如下：
 
@@ -4504,14 +4493,14 @@ classDiagram
 * **10 bits 机器ID**：用来区分不同的机器或节点。10位可以表示1024个不同的节点（5位工作节点ID + 5位数据中心ID）。
 * **12 bits 序列号**：在同一毫秒内生成多个ID的情况下，用于区分这些ID。12位可以表示4096个不同的序列号。
 
-#### <span id="jobs-toc-heading-93" data-jobs-toc="v2">22.4、雪花算法的工作原理  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-94" data-jobs-toc="v2">22.4、雪花算法的工作原理  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * **时间戳生成**：每次生成ID时获取当前时间戳，减去一个初始时间（纪元）得到相对时间戳。
 * **机器ID**：每个节点有唯一的机器ID，通过配置或计算获得。
 * **序列号**：在同一毫秒内生成多个ID时，序列号递增，最多支持4096个序列号；当序列号用尽时，等待下一毫秒再生成ID。
 * **组合ID**：将时间戳、机器ID和序列号组合成一个64位的整数，形成唯一ID。
 
-#### <span id="jobs-toc-heading-94" data-jobs-toc="v2">22.5、雪花算法的评价  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-95" data-jobs-toc="v2">22.5、雪花算法的评价  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *  <font color=red>**高效性**</font>：在本地内存中生成ID，不需要数据库等集中式服务的支持。
 * <font color=red>**可扩展性**</font>：支持多个节点并行生成ID，无需担心ID冲突。
@@ -4519,14 +4508,14 @@ classDiagram
 * <font color=green>**时间依赖**</font>：依赖于机器的时间戳，如果服务器的时间不准确或者发生了时间回拨，可能导致生成的ID不唯一或重复。
 * <font color=green>**配置复杂**</font>：需要配置和管理机器ID，确保每个节点的ID是唯一的。
 
-#### <span id="jobs-toc-heading-95" data-jobs-toc="v2">22.6、雪花算法的使用场景  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-96" data-jobs-toc="v2">22.6、雪花算法的使用场景  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 数据库主键ID生成
 * 消息队列ID生成
 * 分布式存储系统中的对象ID生成
 * OC方法签名
 
-#### <span id="jobs-toc-heading-96" data-jobs-toc="v2">22.7、雪花算法的OC实现（及使用示例） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-97" data-jobs-toc="v2">22.7、雪花算法的OC实现（及使用示例） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *  通过[**ChatGPT**](https://chatgpt.com/)翻译自 https://github.com/DamonHu/SnowflakeSwift
 
@@ -4651,9 +4640,9 @@ static const uint32_t kSequenceBits = 12;
 }
 ```
 
-### <span id="jobs-toc-heading-97" data-jobs-toc="v2">23、数据的归档和解档 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-98" data-jobs-toc="v2">23、数据的归档和解档 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-#### <span id="jobs-toc-heading-98" data-jobs-toc="v2">23.1、数据的序列化  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-99" data-jobs-toc="v2">23.1、数据的序列化  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * **数据的序列化**是指将数据结构或对象状态转换为一种可以存储或传输的格式的过程。
 * 序列化后的数据可以保存在文件、内存、数据库中，或者通过网络进行传输。
@@ -4665,7 +4654,7 @@ static const uint32_t kSequenceBits = 12;
   * 跨语言互操作性：不同编程语言之间的数据交换需要统一的格式。通过序列化，数据可以转换为一种标准化的格式（如 JSON、XML、Protocol Buffers 等），从而实现跨语言的互操作性
   * 复制和传递对象
 
-#### <span id="jobs-toc-heading-99" data-jobs-toc="v2">23.2、iOS.OC 的数据<u>归档/解档</u>  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-100" data-jobs-toc="v2">23.2、iOS.OC 的数据<u>归档/解档</u>  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 需要<u>归档/解档</u>的类必须遵守<NSCoding>编码协议 和  <NSSecureCoding>解码协议
 
@@ -4825,7 +4814,7 @@ static const uint32_t kSequenceBits = 12;
   }
   ```
 
-### <span id="jobs-toc-heading-100" data-jobs-toc="v2">24、容器类的二次封装使用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-101" data-jobs-toc="v2">24、容器类的二次封装使用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 数组
 
@@ -4930,7 +4919,7 @@ static const uint32_t kSequenceBits = 12;
   }
   ```
 
-### <span id="jobs-toc-heading-101" data-jobs-toc="v2">25、📃协议属性的使用  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-102" data-jobs-toc="v2">25、📃协议属性的使用  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 协议的属性值无法在控制台用`po`进行打印输出，只能通过`NSLog`。因为当本类的成员变量列表已经部署完毕了以后，再部署以runtime的形式部署分类的属性
 
@@ -5022,7 +5011,7 @@ static const uint32_t kSequenceBits = 12;
   }
   ```
 
-### <span id="jobs-toc-heading-102" data-jobs-toc="v2">26、**Runtime** 获取`.m`文件的属性（指针） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-103" data-jobs-toc="v2">26、**Runtime** 获取`.m`文件的属性（指针） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * ```objective-c
   WMZBannerControl *bannerControl = _bannerView.getObjByName(@"bannerControl");
@@ -5047,7 +5036,7 @@ static const uint32_t kSequenceBits = 12;
   * 看是否有**isAaa**变量，如果有，直接取
   * 返回<font color=red>**nil**</font>
 
-### <span id="jobs-toc-heading-103" data-jobs-toc="v2">27、🪵架构相关 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-104" data-jobs-toc="v2">27、🪵架构相关 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 #### 27.1、<span id="scene-lifecycle-migration">纯代码窗口与 UIScene 生命周期</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -5095,7 +5084,7 @@ self.jobsSetWindow(UIWindow.initByScene(windowScene)).window
 
 开屏由 `willConnect` 完成窗口展示后调用 `makeJobsLaunchAdConfig(self.window)`，只在传入窗口的根控制器上展示；恢复 Scene Demo 时跳过开屏。进程启动仅恢复媒体预加载，不通过全局择窗或延时重试寻找展示窗口。Scene 断开后释放本地窗口引用，重新连接再按会话恢复并重建。
 
-#### <span id="jobs-toc-heading-105" data-jobs-toc="v2">27.2、Scene 事件迁移与验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-106" data-jobs-toc="v2">27.2、Scene 事件迁移与验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 冷启动活动从 `connectionOptions.userActivities` / `session.stateRestorationActivity` 读取；热启动活动从 `scene:continueUserActivity:` 读取。现有 Scene Demo 两条入口均恢复到目标窗口，保留按会话 ID 隔离的计数。
 - 当前 App 没有入站 URL / 通用链接 / 快捷方式业务路由。后续接入 URL 时同时处理 `connectionOptions.URLContexts` 和 `scene:openURLContexts:`；通用链接走 `NSUserActivity`；快捷方式同时处理 `connectionOptions.shortcutItem` 和 `windowScene:performActionForShortcutItem:completionHandler:`，完成回调必须恰好执行一次。
@@ -5103,11 +5092,11 @@ self.jobsSetWindow(UIWindow.initByScene(windowScene)).window
 - 构建后检查 App 产物里的 `Info.plist`，并在 iOS 27 与最低支持系统分别启动；完整多窗口操作优先在支持多窗口的 iPad 验证。构建成功不等于运行时生命周期已经验证。
 - 完整可操作入口见 `JobsOCSceneDelegateDemoVC`；系统职责见 [Apple App 生命周期说明](https://developer.apple.com/documentation/uikit/managing-your-app-s-life-cycle)。
 
-### <span id="jobs-toc-heading-106" data-jobs-toc="v2">28、🔘 `UIButton` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-107" data-jobs-toc="v2">28、🔘 `UIButton` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 > 使用[**UIButtonConfiguration**](https://www.jianshu.com/p/12426709420e)会影响老旧Api的作用效果
 
-#### <span id="jobs-toc-heading-107" data-jobs-toc="v2">28.1、转换为 <font size=5>**`UIBarButtonItem`**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-108" data-jobs-toc="v2">28.1、转换为 <font size=5>**`UIBarButtonItem`**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```swift
 self.navigationItem.leftBarButtonItem =
@@ -5130,7 +5119,7 @@ UIButton
     .barBtnItem;
 ```
 
-#### <span id="jobs-toc-heading-108" data-jobs-toc="v2">28.2、普通按钮 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### 28.2、<span id="oc-button-actions">普通按钮</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 * 普通文本（字体大小、字体颜色）/ 短按 / 长按 / 按钮图 / 图文位置 / 图文距离 / 按钮尺寸
 
@@ -5248,7 +5237,7 @@ UIButton
    }
   ```
 
-#### <span id="jobs-toc-heading-109" data-jobs-toc="v2">28.3、⏰ [**倒计时**](#JobsTimer)按钮的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-110" data-jobs-toc="v2">28.3、⏰ [**倒计时**](#JobsTimer)按钮的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```objective-c
 /// ★ 倒计时按钮，使用 UIButton+JobsTimer 的封装
@@ -5302,7 +5291,7 @@ self.countDownBtn.timerContinue();
 [self.countdownBtn.timer stop];// 或者 self.countdownBtn.timerDestroy();
 ```
 
-### <span id="jobs-toc-heading-110" data-jobs-toc="v2">29、系统的导航控制器 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-111" data-jobs-toc="v2">29、系统的导航控制器 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 将任意的`UIViewController`用系统的`UINavigationController`进行包裹
 
@@ -5316,7 +5305,7 @@ self.countDownBtn.timerContinue();
   BaseNavigationVC.initBy(self);
   ```
 
-### <span id="jobs-toc-heading-111" data-jobs-toc="v2">30、[**`Masonry`**](https://github.com/SnapKit/Masonry) 的一些使用技巧 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-112" data-jobs-toc="v2">30、[**`Masonry`**](https://github.com/SnapKit/Masonry) 的一些使用技巧 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * ```ruby
   pod 'Masonry' # https://github.com/SnapKit/Masonry NO_SMP
@@ -5528,7 +5517,7 @@ self.countDownBtn.timerContinue();
 
 </details>
 
-### <span id="jobs-toc-heading-112" data-jobs-toc="v2">31、退出`UIViewController`的时候，需要做的操作 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-113" data-jobs-toc="v2">31、退出`UIViewController`的时候，需要做的操作 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 <details id="退出ViewController的时候，需要做的操作">
  <summary><strong>点我了解详情</strong></summary>
@@ -5589,7 +5578,7 @@ self.countDownBtn.timerContinue();
 
 </details>
 
-### <span id="jobs-toc-heading-113" data-jobs-toc="v2">32、实例对象的**weak**化，避免循环引用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-114" data-jobs-toc="v2">32、实例对象的**weak**化，避免循环引用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 <details id="相关定义">
 <summary><strong>点我了解详情：相关定义</strong></summary>
@@ -5660,7 +5649,7 @@ self.countDownBtn.timerContinue();
 
 </details>
 
-### <span id="jobs-toc-heading-114" data-jobs-toc="v2">33、**使用block，对<font color=red>`@selector`</font>的替代封装，避免方法割裂** <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-115" data-jobs-toc="v2">33、**使用block，对<font color=red>`@selector`</font>的替代封装，避免方法割裂** <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 <details id="使用block，对selector的封装，避免方法割裂">
  <summary><strong>点我了解详情</strong></summary>
@@ -5731,13 +5720,13 @@ self.countDownBtn.timerContinue();
 
 </details>
 
-#### <span id="jobs-toc-heading-115" data-jobs-toc="v2">33.1、[**对按钮点击事件的使用**](#用新Api（UIButtonConfiguration）创建一个带富文本的UIButton)  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-116" data-jobs-toc="v2">33.1、[**对按钮点击事件的使用**](#oc-button-actions) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-#### <span id="jobs-toc-heading-116" data-jobs-toc="v2">33.2、对通知的使用  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-117" data-jobs-toc="v2">33.2、对通知的使用  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 关注实现类：[**`MacroDef_Notification.h`**](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/Libs/OCBaseConfig/%E5%90%84%E9%A1%B9%E5%85%A8%E5%B1%80%E5%AE%9A%E4%B9%89/%E5%90%84%E9%A1%B9%E5%AE%8F%E5%AE%9A%E4%B9%89/MacroDef_Func/MacroDef_Notification.h) [**`@interface NSNotificationCenter (JobsBlock)`**]()
 
-##### <span id="jobs-toc-heading-117" data-jobs-toc="v2">33.2.1、发通知  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+##### <span id="jobs-toc-heading-118" data-jobs-toc="v2">33.2.1、发通知  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * ```objective-c
   @implementation NSString (Notification)
@@ -5819,7 +5808,7 @@ self.countDownBtn.timerContinue();
   #endif
   ```
 
-##### <span id="jobs-toc-heading-118" data-jobs-toc="v2">33.2.2、接收通知  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+##### <span id="jobs-toc-heading-119" data-jobs-toc="v2">33.2.2、接收通知  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * ```objective-c
   @jobs_weakify(self)
@@ -5854,9 +5843,9 @@ self.countDownBtn.timerContinue();
                                   usingBlock:^(NSNotification * _Nonnull notification) {
       NSLog(@"%@",notification.object);
   }];
-  ```
+    ```
 
-##### 33.2.3、移除通知  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+##### <span id="jobs-toc-heading-120" data-jobs-toc="v2">33.2.3、移除通知  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * [**@implementation NSNotificationCenter (JobsBlock)**]()
   
@@ -5876,7 +5865,7 @@ self.countDownBtn.timerContinue();
   }
   ```
 
-### <span id="jobs-toc-heading-119" data-jobs-toc="v2">34、`UIViewModel`的使用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-121" data-jobs-toc="v2">34、`UIViewModel`的使用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 将数据束<font size=5>`UIViewModel`</font>绑定到UI中，包括一些UI交互事件
 
@@ -5926,7 +5915,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {
 
 </details>
 
-### <span id="jobs-toc-heading-120" data-jobs-toc="v2">35、统一注册全局的 `UICollectionViewCell` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-122" data-jobs-toc="v2">35、统一注册全局的 `UICollectionViewCell` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 列表配置可在同一条 DSL 链中调用 `byRegisterCellOnID`、`byRegisterHeaderFooterOnID` 和 `byRegisterSupplementaryView`，再用 `byAccessibilityIdentifier` 设置固定无障碍标识。使用自定义复用 ID 时，数据源沿用注册时传入的字符串。
 
@@ -5946,9 +5935,9 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {
   [_collectionView registerCollectionViewClass];
   ```
 
-### <span id="jobs-toc-heading-121" data-jobs-toc="v2">36、全局的弹出框 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-123" data-jobs-toc="v2">36、全局的弹出框 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-#### <span id="jobs-toc-heading-122" data-jobs-toc="v2">36.1、全局统一的<font color=red>**提示弹出框**</font>  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-124" data-jobs-toc="v2">36.1、全局统一的<font color=red>**提示弹出框**</font>  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 本质是对[**`WHToast`**](https://github.com/remember17/WHToast)的二次封装。其实[**TFPopup**](https://github.com/shmxybfq/TFPopup)也有同样的功能
 
@@ -5972,7 +5961,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {
     @"您好".toast();
     ```
 
-#### <span id="jobs-toc-heading-123" data-jobs-toc="v2">36.2、[**`TFPopup`**](https://github.com/shmxybfq/TFPopup)  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-125" data-jobs-toc="v2">36.2、[**`TFPopup`**](https://github.com/shmxybfq/TFPopup)  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 最底层承接的是一个**UIButton**
 
@@ -6069,9 +6058,9 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {
     }];
     ```
 
-### <span id="jobs-toc-heading-124" data-jobs-toc="v2">37、关于`UIViewController`的一些配置 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-126" data-jobs-toc="v2">37、关于`UIViewController`的一些配置 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-####  <span id="jobs-toc-heading-125" data-jobs-toc="v2">37.1、`BaseViewController`  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+####  <span id="jobs-toc-heading-127" data-jobs-toc="v2">37.1、`BaseViewController`  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
   * 为了方便管理，理论上，全局只应有一个`UIViewController`。开发者不应该创建过多的子控制器
 
@@ -6148,7 +6137,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {
     
     ```
 
-#### <span id="jobs-toc-heading-126" data-jobs-toc="v2">37.2、关于导航栏  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-128" data-jobs-toc="v2">37.2、关于导航栏  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 首页导航栏的工程名副标题使用稳定的仓库名称（省略 `JobsBaseConfig@` 前缀），不随克隆目录或隔离构建目录变化；点击文字通过系统打开当前形态对应的 **GitHub 仓库**：[main](https://github.com/JobsKits/JobsOCBaseConfigDemo)、[byPods](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/byPods)，主标题及左右按钮保持原有操作。
 - Demo 非根控制器由 `UINavigationController+SafeTransition` 统一补齐 Jobs/GK 导航栏、标题和 `backBtnCategory` Jobs 返回按钮；只处理真实导航栈成员或直接模态页面，导航 / Tab / Split 容器、`UIAlertController` 及其私有子控制器不会创建导航栏。已有系统富文本标题和右侧业务按钮迁移到 GK 导航栏，不显示系统导航容器。`JobsNavigationDemoVC` 继续使用系统导航栏，但同样接入公共导航主题绑定。
@@ -6158,9 +6147,9 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {
 - Demo 根列表搜索栏使用独立的蓝色“取消”按钮关闭搜索，不复用 `UISearchBar` 内置取消控件；输入框背景、文字、占位符、图标和边框统一读取 `JobsThemeCenter` 语义色。历史单条记录通过左滑“删除”，不额外占用透明附件区域；“清空”用于整批删除。
 - Demo 根列表的二级入口统一使用 `50pt` 固定行高；主标题和副标题由“设置 → 列表主/副标题”统一选择一般裁切、省略号、缩小字体、连续跑马灯或左右来回滚动，短文仍走 UILabel 原生绘制，深浅色下与同层普通 Label 保持同色。设置中的开屏内容、应用语言和列表文字策略均以一级 Cell 展示当前值，点击展开缩进的二级选项后再点选。Swift / OC 的 Label 分组统一覆盖动效数字、四种定尺寸文字策略、UILabel 与 UIButton.titleLabel 表现列表、可交互自定义 Label、圆点文本和文字旋转。
 - 首页、置顶和搜索结果的 Demo 行共用固定宽度的左侧图标列。标题带前置 Emoji 时用彩色 Emoji，纯文字标题用功能图标。进度类入口左侧使用专用功能图标，主标题行独立展示三格循环充电动效。长主标题和副标题只在右侧文字区滚动。
-- Demo 侧栏“最近使用”替换收藏占位；首页／搜索／最近列表实际打开 Demo 时按稳定标识保存最近30项，去重前插、重启恢复、忽略失效注册项，返回仍保留最近来源；空态保留图文和重新加载入口。源码与验证见[资产盘点](./项目相关报告/App骨架功能盘点.md)。
+- Demo 侧栏“最近使用”替换收藏占位；首页／搜索／最近列表实际打开 Demo 时按稳定标识保存最近30项，去重前插、重启恢复、忽略失效注册项，返回仍保留最近来源；空态保留图文和重新加载入口。
 - 抽屉收起与目标页面推入在同一轮交互中启动，由抽屉组件统一管理位移和遮罩，不等待固定延时；关闭过程防止重复跳转。
-- 根列表左侧抽屉使用不带分组外边距的平铺列表，菜单标题保留原字号并在窄屏自动换行；容器背景、文字、图标、右箭头和选中背景，以及左上角侧滑菜单图标与右上角功能菜单图标，均使用当前主题语义色；可点击的二级 Cell 与功能菜单 Cell 使用主题语义选中背景，功能菜单使用浅 `#E8EFEB`／深 `#232C28` 的圆角表面、独立柔和阴影壳与无分隔线内容，最小112pt宽、48pt行、8pt内边距／圆角；将真实按钮转换到首页坐标后按右缘定位，随主题和布局更新。首页左右图像按钮源码已配置随语言切换的“打开侧栏”／“更多”无障碍名称与稳定标识，菜单三项已配置独立行与编号标识；最终包实际AX读取仍未完整暴露，见资产盘点中的待核记录。
+- 根列表左侧抽屉使用不带分组外边距的平铺列表，菜单标题保留原字号并在窄屏自动换行；容器背景、文字、图标、右箭头和选中背景，以及左上角侧滑菜单图标与右上角功能菜单图标，均使用当前主题语义色；可点击的二级 Cell 与功能菜单 Cell 使用主题语义选中背景，功能菜单使用浅 `#E8EFEB`／深 `#232C28` 的圆角表面、独立柔和阴影壳与无分隔线内容，最小112pt宽、48pt行、8pt内边距／圆角；将真实按钮转换到首页坐标后按右缘定位，随主题和布局更新。首页左右图像按钮源码已配置随语言切换的“打开侧栏”／“更多”无障碍名称与稳定标识，菜单三项已配置独立行与编号标识；最终包实际AX读取仍未完整暴露。
 - 进度条相关二级入口（系统、自定义与兼容入口）的主标题前统一展示三格循环充电动效，只刷新当前可见入口，折叠或离屏时不更新不可见 Cell。
 - 主题公共能力下沉到 `JobsOCDefs/Core/JobsTheme`，主工程在 `其他/libs/Json文件/JobsThemeResources.json` 维护业务数据包。切换时先快照当前弱引用绑定对象，再重放通过 `JobsLabelColor`、`JobsSecondaryLabelColor`、`JobsSystemBackgroundColor` 等 Key 标记的背景 / 文字资源和显式主题图片，允许回调同步解绑而不修改正在遍历的集合；不写系统明暗 Trait，不遍历 Scene、Window 或控制器树。`CGColor`、`CALayer`、CoreText 与自绘内容需要显式绑定或监听 `JobsThemeDidChangeNotification`。
 - Demo 子页返回按钮统一使用 template 图标、主题主文字色和透明背景；左右导航按钮在 iOS 26+ 隐藏系统共享底板，切换主题后继续保持透明。主标题 / 副标题分别使用主题主 / 次文字色；公共导航绑定同时覆盖 GK 与系统导航、普通标题与富文本 titleView，切换主题时重新解析颜色。
@@ -6220,7 +6209,7 @@ self.gk_navTitleViewBy(jobsMakeViewModel(^(__kindof UIViewModel * _Nullable data
  }));
 ```
 
-##### <span id="jobs-toc-heading-127" data-jobs-toc="v2">37.2.1、[**`GKNavigationBar`**](https://github.com/QuintGao/GKNavigationBar)  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+##### <span id="jobs-toc-heading-129" data-jobs-toc="v2">37.2.1、[**`GKNavigationBar`**](https://github.com/QuintGao/GKNavigationBar)  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * ```ruby
   pod 'GKNavigationBar' # https://github.com/QuintGao/GKNavigationBar NO_SMP
@@ -6268,7 +6257,7 @@ self.gk_navTitleViewBy(jobsMakeViewModel(^(__kindof UIViewModel * _Nullable data
   * 关注实现类：[**`@interface BaseViewController : UIViewController`**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/Libs/JobsOCBaseCustomizeUIKitCore/UIViewController/BaseViewController)
   * 关注实现类：[**`@interface UIViewController (BaseVC)`**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/Libs/JobsOCBaseCustomizeUIKitCore/UIViewController/UIViewController+Category/UIViewController+Others/UIViewController+BaseVC)
 
-##### <span id="jobs-toc-heading-128" data-jobs-toc="v2">37.2.2、[**`JobsNavBar`**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/JobsOCBaseConfigDemo/%F0%9F%94%A8Manual_Add_ThirdParty%EF%BC%88%E6%8C%89%E9%9C%80%E5%BC%95%E5%85%A5%EF%BC%89/JobsNavBar)  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+##### <span id="jobs-toc-heading-130" data-jobs-toc="v2">37.2.2、[**`JobsNavBar`**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/JobsOCBaseConfigDemo/%F0%9F%94%A8Manual_Add_ThirdParty%EF%BC%88%E6%8C%89%E9%9C%80%E5%BC%95%E5%85%A5%EF%BC%89/JobsNavBar)  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 适配横屏
 
@@ -6370,7 +6359,7 @@ self.gk_navTitleViewBy(jobsMakeViewModel(^(__kindof UIViewModel * _Nullable data
     }
     ```
 
-#### <span id="jobs-toc-heading-129" data-jobs-toc="v2">37.3、推控制器（已做防止多次Push误操作）<a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-131" data-jobs-toc="v2">37.3、推控制器（已做防止多次Push误操作）<a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
   * 关注实现类：[**`@interface NSObject (Extras)`**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/Libs/JobsOCBaseCustomizeUIKitCore/NSObject/NSObject%2BCategory/NSObject%2BExtras)
 
@@ -6436,7 +6425,7 @@ self.gk_navTitleViewBy(jobsMakeViewModel(^(__kindof UIViewModel * _Nullable data
                                   success:(jobsByIDBlock _Nullable)successBlock;
     ```
 
-  #### <span id="jobs-toc-heading-130" data-jobs-toc="v2">37.4、[**`UIViewController`转场动画的使用方法**](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/Libs/JobsOCBaseCustomizeUIKitCore/UIViewController/UIViewController%2BCategory/UIViewController%2BXLBubbleTransition/UIViewController%2BXLBubbleTransition.md/UIViewController%2BXLBubbleTransition.md)  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+  #### <span id="jobs-toc-heading-132" data-jobs-toc="v2">37.4、[**`UIViewController`转场动画的使用方法**](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/Libs/JobsOCBaseCustomizeUIKitCore/UIViewController/UIViewController%2BCategory/UIViewController%2BXLBubbleTransition/UIViewController%2BXLBubbleTransition.md/UIViewController%2BXLBubbleTransition.md)  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 > 关注实现类：[**@interface UIViewController (XLBubbleTransition)**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/Libs/JobsOCBaseCustomizeUIKitCore/UIViewController/UIViewController%2BCategory/UIViewController%2BXLBubbleTransition)
 
@@ -6446,7 +6435,7 @@ self.gk_navTitleViewBy(jobsMakeViewModel(^(__kindof UIViewModel * _Nullable data
     self.jobsGetCurrentViewController.comingToPushVC(FMHomeMenuVC.new);
     ```
 
-#### <span id="jobs-toc-heading-131" data-jobs-toc="v2">37.5、<font color=red>**悬浮视图**</font>  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-133" data-jobs-toc="v2">37.5、<font color=red>**悬浮视图**</font>  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Demo 根列表左下角显示“按”的悬浮按钮，短按会保留原有声音反馈，并使用滚动 DSL 在列表顶部与尾部之间动画切换；首次短按前往尾部，长按手写动画保持不变。
 
@@ -6511,18 +6500,18 @@ Demo 根列表左下角显示“按”的悬浮按钮，短按会保留原有声
       }
       ```
 
-####  <span id="jobs-toc-heading-132" data-jobs-toc="v2">37.6、<font color=blue>**防止过多的`presented`模态推出`UIViewController`**</font>  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+####  <span id="jobs-toc-heading-134" data-jobs-toc="v2">37.6、<font color=blue>**防止过多的`presented`模态推出`UIViewController`**</font>  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
   * 关注实现类：[**@interface UIViewController (SafeTransition)**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/Libs/JobsOCBaseCustomizeUIKitCore/UIViewController/UIViewController%2BCategory/UIViewController%2BOthers/UIViewController%2BSafeTransition)
 
-#### <span id="jobs-toc-heading-133" data-jobs-toc="v2">37.7、给当前控制器包裹一层导航控制器（使其具备Push其他控制器的能力）<a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-135" data-jobs-toc="v2">37.7、给当前控制器包裹一层导航控制器（使其具备Push其他控制器的能力）<a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```objective-c
 /// 如果当前的控制器本身就是导航控制器，则不包裹
 vc.navCtrl
 ```
 
-#### <span id="jobs-toc-heading-134" data-jobs-toc="v2">37.8、<font color=red id=寻找当前控制器>**寻找当前控制器**</font>  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-136" data-jobs-toc="v2">37.8、<font color=red id=寻找当前控制器>**寻找当前控制器**</font>  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 关注实现类：[**@interface NSObject (Extras)**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/Libs/JobsOCBaseCustomizeUIKitCore/NSObject/NSObject%2BCategory/NSObject%2BExtras)
 
@@ -6543,7 +6532,7 @@ vc.navCtrl
   -(UIViewController *_Nullable)currentController;
   ```
 
-### <span id="jobs-toc-heading-135" data-jobs-toc="v2">38、`KVC`的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-137" data-jobs-toc="v2">38、`KVC`的封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 关注实现类：[**@interface NSObject (Extras)**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/Libs/JobsOCBaseCustomizeUIKitCore/NSObject/NSObject+Category/NSObject+Extras)
 
@@ -6569,7 +6558,7 @@ vc.navCtrl
   UIImageView *headIcon = self.valueForKeyBlock(@"headIcon");/// 账户头像
   ```
 
-### <span id="jobs-toc-heading-136" data-jobs-toc="v2">39、👂 **键盘监听** <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-138" data-jobs-toc="v2">39、👂 **键盘监听** <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 关注实现类：[**`@implementation NSObject (Extras)`**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/Libs/JobsOCBaseCustomizeUIKitCore/NSObject/NSObject+Category/NSObject+Extras)
 
@@ -6611,9 +6600,9 @@ vc.navCtrl
   }];
   ```
 
-### <span id="jobs-toc-heading-137" data-jobs-toc="v2">40、**iOS** 状态栏颜色的修改 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-139" data-jobs-toc="v2">40、**iOS** 状态栏颜色的修改 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-#### <span id="jobs-toc-heading-138" data-jobs-toc="v2">40.1、颜色的修改  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-140" data-jobs-toc="v2">40.1、颜色的修改  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 全局修改
 
@@ -6658,7 +6647,7 @@ vc.navCtrl
     }
     ```
 
-#### <span id="jobs-toc-heading-139" data-jobs-toc="v2">40.2、状态栏的隐藏（默认显示） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-141" data-jobs-toc="v2">40.2、状态栏的隐藏（默认显示） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 全局隐藏
 
@@ -6684,11 +6673,11 @@ vc.navCtrl
   [UIApplication.sharedApplication setStatusBarHidden:YES withAnimation:UIStatusBarAnimationSlide];
   ```
 
-#### <span id="jobs-toc-heading-140" data-jobs-toc="v2">40.3、[状态栏高度的封装](#度量衡)  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-142" data-jobs-toc="v2">40.3、[状态栏高度的封装](#度量衡)  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-### <span id="jobs-toc-heading-141" data-jobs-toc="v2">41、对`NSUserDefaults.standardUserDefaults` 的二次封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-143" data-jobs-toc="v2">41、对`NSUserDefaults.standardUserDefaults` 的二次封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-#### <span id="jobs-toc-heading-142" data-jobs-toc="v2">41.1、使用<font color=red>**宏定义**</font>对`NSUserDefaults.standardUserDefaults` 的二次封装  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-144" data-jobs-toc="v2">41.1、使用<font color=red>**宏定义**</font>对`NSUserDefaults.standardUserDefaults` 的二次封装  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 关注实现类：[**`JobsUserDefaultDefine.h`**](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/Libs/JobsOCBaseCustomizeUIKitCore/NSUserDefaults/JobsUserDefaultDefine.h)
 
@@ -6800,7 +6789,7 @@ vc.navCtrl
     JobsUserDefaultSynchronize
     ```
 
-#### <span id="jobs-toc-heading-143" data-jobs-toc="v2">41.2、以<font color=red>**分类**</font>的形式对`NSUserDefaults.standardUserDefaults` 的二次封装  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-145" data-jobs-toc="v2">41.2、以<font color=red>**分类**</font>的形式对`NSUserDefaults.standardUserDefaults` 的二次封装  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 关注实现类：[**`@interface NSUserDefaults (Manager)`**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/Libs/JobsOCBaseCustomizeUIKitCore/NSUserDefaults/NSUserDefaults+Category/NSUserDefaults+Manager)
 
@@ -6822,7 +6811,7 @@ vc.navCtrl
   +(jobsByStringBlock _Nonnull)deleteWithKey;
   ```
 
-### <span id="jobs-toc-heading-144" data-jobs-toc="v2">42、对小型本地化数据的读取（`NSUserDefaults`）<a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-146" data-jobs-toc="v2">42、对小型本地化数据的读取（`NSUserDefaults`）<a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
   * 产生背景：方便临时调试，避免打印输出
 
@@ -6839,7 +6828,7 @@ vc.navCtrl
     }
     ```
 
-### <span id="jobs-toc-heading-145" data-jobs-toc="v2">43、📺 视频播放器 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-147" data-jobs-toc="v2">43、📺 视频播放器 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 关注实现类：[**@interface UIView (ZFPlayer)**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/Libs/JobsOCBaseCustomizeUIKitCore/UIView/UIView+Category/UIView+ZFPlayer)
 
@@ -6856,7 +6845,7 @@ vc.navCtrl
    #  pod 'VIMediaCache' # https://github.com/vitoziv/VIMediaCache 边下边播
    ```
 
-### <span id="jobs-toc-heading-146" data-jobs-toc="v2">44、动画相关 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-148" data-jobs-toc="v2">44、动画相关 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * `Podfile`
 
@@ -6866,7 +6855,7 @@ vc.navCtrl
 
 * 关注实现类：[**@interface UIView (Animation)**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/Libs/JobsOCBaseCustomizeUIKitCore/UIView/UIView%2BCategory/UIView%2BAnimation)
 
-### <span id="jobs-toc-heading-147" data-jobs-toc="v2">45、👋手势封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-149" data-jobs-toc="v2">45、👋手势封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 封装方式1：所有的手势都是在 **View**上添加以及触发的
 
@@ -6930,7 +6919,7 @@ vc.navCtrl
   }
   ```
 
-### <span id="jobs-toc-heading-148" data-jobs-toc="v2">46、富文本 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-150" data-jobs-toc="v2">46、富文本 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 富文本是告诉系统，某段文字的表达方式。<u>其本质是一个带配置信息的字符串</u>
 
@@ -7310,7 +7299,7 @@ vc.navCtrl
       }
       ```
 
-### <span id="jobs-toc-heading-149" data-jobs-toc="v2">47、⌚️时间戳的处理 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-151" data-jobs-toc="v2">47、⌚️时间戳的处理 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
  时间为`2024-12-05 15:30:00（北京时间，UTC+8）`
  秒级时间戳：`1701761400`
@@ -7344,7 +7333,7 @@ vc.navCtrl
   self.dateByTimeInterval(111).toReadableTime(nil);
   ```
 
-### <span id="jobs-toc-heading-150" data-jobs-toc="v2">48、字符串定义 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-152" data-jobs-toc="v2">48、字符串定义 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *  在`*.h`文件中定义
    
@@ -7370,7 +7359,7 @@ vc.navCtrl
   NSString *const UserDefaultKey_AppLanguage = @"AppLanguage";
   ```
 
-### <span id="jobs-toc-heading-151" data-jobs-toc="v2">49、<font color=red>**万物回调**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-153" data-jobs-toc="v2">49、<font color=red>**万物回调**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 产生背景：点击事件的带参回调
 
@@ -7403,7 +7392,7 @@ vc.navCtrl
     }
     ```
 
-### <span id="jobs-toc-heading-152" data-jobs-toc="v2">50、📷 系统相机相册调取 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-154" data-jobs-toc="v2">50、📷 系统相机相册调取 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 借助第三方[**`HXPhotoPicker`**](https://github.com/SilenceLove/HXPhotoPicker)
 
@@ -7580,14 +7569,14 @@ vc.navCtrl
     }
     ```
 
-### <span id="jobs-toc-heading-153" data-jobs-toc="v2">51、<font id=Objc单例>**Objc单例**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-155" data-jobs-toc="v2">51、<font id=Objc单例>**Objc单例**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 > - 在 **OC** 中，`static` 关键字声明的静态变量具有**进程生命周期**，作用域受限于其声明位置（文件/函数/块）。
 > - 覆盖 `allocWithZone:` 的目的，是**防止外部 `alloc/init` 绕过单例**；**切记不要**在 `allocWithZone:` 里调用 `sharedInstance`，否则会形成递归（`alloc → allocWithZone: → sharedInstance → alloc → …`）。
 > - 单例宏收敛在 `MacroDef_Singleton.h`，可一键切换 `dispatch_once` 与 `@synchronized` 实现。
 >
 
-#### <span id="jobs-toc-heading-154" data-jobs-toc="v2">51.1、实现目标 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-156" data-jobs-toc="v2">51.1、实现目标 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```objective-c
 MyManager *m1 = [MyManager sharedInstance];
@@ -7598,7 +7587,7 @@ MyManager *m5 = m1.mutableCopy;           // 同一个实例
 NSLog(@"%p %p %p %p" %p", m1, m2, m3, m4, m5);
 ```
 
-#### <span id="jobs-toc-heading-155" data-jobs-toc="v2">51.2、实现方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-157" data-jobs-toc="v2">51.2、实现方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 项目                   | <font color=red>`@synchronized`</font> | `dispatch_once`                 |
 | ---------------------- | :------------------------------------- | ------------------------------- |
@@ -7679,7 +7668,7 @@ NSLog(@"%p %p %p %p" %p", m1, m2, m3, m4, m5);
     - (id)mutableCopyWithZone:(NSZone *)zone { return self; }
     ```
 
-#### <span id="jobs-toc-heading-156" data-jobs-toc="v2">51.3、单例的销毁 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-158" data-jobs-toc="v2">51.3、单例的销毁 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 当前单例的销毁：无强引用时触发 `- (void)dealloc`
 
@@ -7754,7 +7743,7 @@ NSLog(@"%p %p %p %p" %p", m1, m2, m3, m4, m5);
   @end
   ```
 
-#### <span id="jobs-toc-heading-157" data-jobs-toc="v2">51.4、注意事项 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-159" data-jobs-toc="v2">51.4、注意事项 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * **禁止**在 `allocWithZone:` 里调用 `sharedInstance`（递归崩）
 
@@ -7778,7 +7767,7 @@ NSLog(@"%p %p %p %p" %p", m1, m2, m3, m4, m5);
   }
   ```
 
-### <span id="jobs-toc-heading-158" data-jobs-toc="v2">52、🔗 打开`URL` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-160" data-jobs-toc="v2">52、🔗 打开`URL` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 关注实现类：[**@interface NSObject (OpenURL)**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/Libs/JobsOCBaseCustomizeUIKitCore/NSObject/NSObject+Category/NSObject+OpenURL)
 
@@ -7799,11 +7788,11 @@ NSLog(@"%p %p %p %p" %p", m1, m2, m3, m4, m5);
               }];
   ```
 
-### <span id="jobs-toc-heading-159" data-jobs-toc="v2">53、🗄️ 数据库 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-161" data-jobs-toc="v2">53、🗄️ 数据库 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-[**JobsMobileDB**](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据库/README.md#jobs-mobile-db>) 0.1.0-dev 用于核对离线消息、确认去重和事务回滚。本工程在[主应用目标](<./JobsOCBaseConfigDemo.xcodeproj/project.pbxproj>)直接编译桥接源码，并静态链接 [`JobsMobileDB.xcframework`](<./Frameworks/JobsMobileDB.xcframework>)。此演示无需额外安装依赖。 [页面](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@数据库/JobsMobileDB/JobsMobileDBDemoVC/JobsMobileDBDemoVC.m>)在后台队列调用 [`JMDBDemoExecute`](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@数据库/JobsMobileDB/JMDBDemoBridge/JMDBDemoBridge.m>)。内置 [**SQLite**](https://www.sqlite.org/) 3.53.0，测试账号 A 与 B 分库保存。独立万条压测的耗时包含重开和核对，不能直接用于下表的性能排名。[查看验收范围](./项目相关报告/App骨架功能盘点.md#jobs-mobile-db)
+[**JobsMobileDB**](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据库/README.md#jobs-mobile-db>) 0.1.0-dev 用于核对离线消息、确认去重和事务回滚。本工程在[主应用目标](<./JobsOCBaseConfigDemo.xcodeproj/project.pbxproj>)直接编译桥接源码，并静态链接 [`JobsMobileDB.xcframework`](<./Frameworks/JobsMobileDB.xcframework>)。此演示无需额外安装依赖。 [页面](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@数据库/JobsMobileDB/JobsMobileDBDemoVC/JobsMobileDBDemoVC.m>)在后台队列调用 [`JMDBDemoExecute`](<./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@数据库/JobsMobileDB/JMDBDemoBridge/JMDBDemoBridge.m>)。内置 [**SQLite**](https://www.sqlite.org/) 3.53.0，测试账号 A 与 B 分库保存。独立万条压测的耗时包含重开和核对，不能直接用于下表的性能排名。
 
-#### <span id="jobs-toc-heading-160" data-jobs-toc="v2">53.1、<font id=数据库高频IO对比>数据库抽象层与高频 I/O 对比</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-162" data-jobs-toc="v2">53.1、<font id=数据库高频IO对比>数据库抽象层与高频 I/O 对比</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 下面的方案大多可以完成普通增删改查，真正拉开差异的是连接 / Context 模型、事务边界、锁等待、对象物化、通知和迁移。表中的“高频 I/O”指消息、事件、缓存索引或同步任务持续读写同一份本地数据；没有统一设备、数据量、索引、事务大小和 Release 配置时，不把任何方案写成绝对速度冠军。
 
@@ -7819,7 +7808,7 @@ NSLog(@"%p %p %p %p" %p", m1, m2, m3, m4, m5);
 | [**SwiftData**](https://developer.apple.com/documentation/swiftdata) | Swift 原生 @Model、ModelContainer 和 ModelContext；iOS 17+ | FetchDescriptor、batchSize 和 Query 适合分批读取；SwiftUI 环境 Context 默认绑定 MainActor | 用后台 Context / actor 分批 insert、delete、save；避免把高频导入塞进 UI Context | ModelContext 受其 actor / queue 约束；模型实例不能随意跨隔离域传递 | 类型安全 predicate、关系和观察方便；不能依赖 raw SQL 或底层 SQLite 表结构 | schema migration、autosave、CloudKit 配置和系统版本门槛需要一起验证 |
 | [**ObjectBox Swift**](https://github.com/objectbox/objectbox-swift) | 生成代码的对象数据库；Swift 实体、Box、Query 和 observer | Query / relation / observer 面向对象，适合按实体和索引读取 | 批量 put 或显式异步事务明显优于每个对象一次隐式事务；导入任务应离开主线程 | 事务保证 ACID；Store、Box、Query 和 observer 的线程使用遵循当前 SDK API | 条件查询、关系和变更观察方便；不提供 SQLite 风格的任意 JOIN | 实体 ID、生成文件、模型 JSON 和 SDK 版本一并维护，Objective-C 通过 Swift 桥接 |
 
-功能实验室展开「数据库 → 第三方数据库 → ObjectBox」进入离线姓名与年龄记录演示。页面初次打开会读取记录，可新增、编辑和删除，重新打开后从 App 沙盒的 `Application Support/objectbox-demo` 读取。Objective-C 界面调用主工程内的 Swift 存储，Xcode 通过官方 [**ObjectBox Swift Package**](https://github.com/objectbox/objectbox-swift-spm/tree/5.3.0) 解析 `ObjectBox.xcframework` 5.3.0。实体绑定与保留模型 ID 的 JSON 随工程维护，构建直接使用已生成的 Swift 绑定。参见[ObjectBox 专项资产](./项目相关报告/App骨架功能盘点.md#objectbox-demo-20261127)。
+功能实验室展开「数据库 → 第三方数据库 → ObjectBox」进入离线姓名与年龄记录演示。页面初次打开会读取记录，可新增、编辑和删除，重新打开后从 App 沙盒的 `Application Support/objectbox-demo` 读取。Objective-C 界面调用主工程内的 Swift 存储，Xcode 通过官方 [**ObjectBox Swift Package**](https://github.com/objectbox/objectbox-swift-spm/tree/5.3.0) 解析 `ObjectBox.xcframework` 5.3.0。实体绑定与保留模型 ID 的 JSON 随工程维护，构建直接使用已生成的 Swift 绑定。
 
 模型变更后，在仓库根目录用 ObjectBox 5.3.0 的生成器复用现有 JSON。以下命令中的 `objectbox_generator` 指向 Xcode 已解析包目录下的 `artifacts/objectbox-swift-spm/ObjectBoxGenerator/Contents/MacOS/Sourcery`。
 
@@ -7831,7 +7820,7 @@ objectbox_demo_dir="JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@数
   --xcode-module JobsOCBaseConfigDemo --no-statistics --disableCache
 ```
 
-#### <span id="jobs-toc-heading-161" data-jobs-toc="v2">53.2、<font id=数据库具体场景矩阵>具体高频 I/O 场景选型矩阵</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-163" data-jobs-toc="v2">53.2、<font id=数据库具体场景矩阵>具体高频 I/O 场景选型矩阵</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 具体场景 | 首选方案 | 可选方案 | 必须落实的 I/O 边界 |
 | --- | --- | --- | --- |
@@ -7845,7 +7834,7 @@ objectbox_demo_dir="JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@数
 | Swift 与 Objective-C 共享同一份表结构 | SQLite、WCDB、Realm、Core Data | FMDB / GRDB 分别封装同一 SQLite 文件 | 固定 schema、迁移顺序和文件访问策略；SwiftData 与本工程 ObjectBox 生成链按 Swift 边界使用 |
 | 只有少量设置项、低频读写 | UserDefaults 或 Keychain | 任一数据库仅在已有数据层统一时使用 | 不要为低频键值读写引入对象图、连接池和迁移成本 |
 
-#### <span id="jobs-toc-heading-162" data-jobs-toc="v2">53.3、<font id=数据库高频IO落地规则>高频 I/O 落地规则与实测口径</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-164" data-jobs-toc="v2">53.3、<font id=数据库高频IO落地规则>高频 I/O 落地规则与实测口径</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - SQLite 系列先决定 WAL、synchronous、busy timeout、连接数、事务大小和索引，再谈性能；GRDB 的 DatabasePool、WCDB 的连接池和 Core Data / SwiftData 的 Context / actor 都不能在主线程承载持续导入。
 - 每一类数据库都要把“单条写入”和“批量事务”分开测；至少记录写入吞吐、读取吞吐、p50 / p95 延迟、锁等待或 SQLITE_BUSY、峰值内存、数据库文件大小和耗电。
@@ -8140,11 +8129,11 @@ objectbox_demo_dir="JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@数
     @end
     ```
 
-### <span id="jobs-toc-heading-163" data-jobs-toc="v2">54、🫆指纹识别 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-165" data-jobs-toc="v2">54、🫆指纹识别 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 关注实现类：[**@interface  TouchID : NSObject**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/Libs/JobsOCBaseCustomizeUIKitCore/NSObject/BaseObject/TouchID)
 
-### <span id="jobs-toc-heading-164" data-jobs-toc="v2">55、**`UIScrollView`** <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-166" data-jobs-toc="v2">55、**`UIScrollView`** <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 如果需要将**`UIScrollView`**拖动到某个地方，就不能拖动了，需要配置其**contentSize**属性
 
@@ -8168,9 +8157,9 @@ objectbox_demo_dir="JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@数
 
 * 要获取 **`UIScrollView`** 滑动的距离，你可以使用 `contentOffset` 属性。`contentOffset` 表示 `UIScrollView` 的内容视图的原点相对于 **`UIScrollView`**自身边界的偏移量。
 
-### <span id="jobs-toc-heading-165" data-jobs-toc="v2">56、<font id=创建UICollectionView color=red>创建**`UICollectionView`**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-167" data-jobs-toc="v2">56、<font id=创建UICollectionView color=red>创建**`UICollectionView`**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-#### <span id="jobs-toc-heading-166" data-jobs-toc="v2">56.1、关于**`UICollectionView`**  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-168" data-jobs-toc="v2">56.1、关于**`UICollectionView`**  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 设置为NO，使得`UICollectionView`只能上拉，不能下拉
 
@@ -8422,7 +8411,7 @@ objectbox_demo_dir="JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@数
     [_collectionView tab_startAnimation];   // 开启动画
     ```
 
-#### <span id="jobs-toc-heading-167" data-jobs-toc="v2">56.2、关于**`UICollectionViewFlowLayout`**  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-169" data-jobs-toc="v2">56.2、关于**`UICollectionViewFlowLayout`**  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
   * `UICollectionView` 的一个布局对象，用于定义网格布局
 
@@ -8440,13 +8429,13 @@ objectbox_demo_dir="JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@数
 
 *  在`UICollectionViewFlowLayout`和`UICollectionViewDelegateFlowLayout`协议方法中设置布局属性时，<font color=red>**`UICollectionViewDelegateFlowLayout`协议方法的优先级更高**</font>。也就是说，如果你同时在`UICollectionViewFlowLayout`对象和`UICollectionViewDelegateFlowLayout`方法中设置了布局属性，集合视图将优先使用`UICollectionViewDelegateFlowLayout`方法中提供的值
 
-#### <span id="jobs-toc-heading-168" data-jobs-toc="v2">56.3、[<font color=red>**`UICollectionView`实现重叠的卡包效果**</font>](https://github.com/TMMMMMS/TMSWalletLayout)  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-170" data-jobs-toc="v2">56.3、[<font color=red>**`UICollectionView`实现重叠的卡包效果**</font>](https://github.com/TMMMMMS/TMSWalletLayout)  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * [**@interface TMSCollectionViewLayout : UICollectionViewLayout**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/JobsOCBaseConfigDemo/%F0%9F%94%A8Manual_Add_ThirdParty%EF%BC%88%E6%8C%89%E9%9C%80%E5%BC%95%E5%85%A5%EF%BC%89/WalletLayout/TMSCollectionViewLayout)
 * [**@interface TMSWalletCollectionReusableView : UICollectionReusableView<BaseViewProtocol,BaseProtocol>**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/JobsOCBaseConfigDemo/%F0%9F%94%A8Manual_Add_ThirdParty%EF%BC%88%E6%8C%89%E9%9C%80%E5%BC%95%E5%85%A5%EF%BC%89/WalletLayout/TMSWalletCollectionReusableView)
 * [**@interface TMSWalletCollectionViewCell : UICollectionViewCell<BaseViewProtocol>**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/JobsOCBaseConfigDemo/%F0%9F%94%A8Manual_Add_ThirdParty%EF%BC%88%E6%8C%89%E9%9C%80%E5%BC%95%E5%85%A5%EF%BC%89/WalletLayout/TMSWalletCollectionViewCell)
 
-#### <span id="jobs-toc-heading-169" data-jobs-toc="v2">56.4、<font color=red id=关于UICollectionView的注册机制>关于**`UICollectionView`**的注册机制</font>  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-171" data-jobs-toc="v2">56.4、<font color=red id=关于UICollectionView的注册机制>关于**`UICollectionView`**的注册机制</font>  <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```objective-c
 +(instancetype)cellWithCollectionView:(nonnull UICollectionView *)collectionView
@@ -8505,7 +8494,7 @@ objectbox_demo_dir="JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@数
     }
     ```
 
-#### <span id="jobs-toc-heading-170" data-jobs-toc="v2">56.5、单选功能 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-172" data-jobs-toc="v2">56.5、单选功能 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 在**选中**和**未选中**协议方法里面均需要写明逻辑
 
@@ -8555,7 +8544,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
 }
 ```
 
-#### <span id="jobs-toc-heading-171" data-jobs-toc="v2">56.6、**`UICollectionViewCell`**触发点击事件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-173" data-jobs-toc="v2">56.6、**`UICollectionViewCell`**触发点击事件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 <font color=red>`UICollectionView` 的选中机制是由系统管理的</font>
 
@@ -8582,7 +8571,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
   }
   ```
 
-#### <span id="jobs-toc-heading-172" data-jobs-toc="v2">56.7、一些用做基类的**`UICollectionViewCell`** <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-174" data-jobs-toc="v2">56.7、一些用做基类的**`UICollectionViewCell`** <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * **`BaseCollectionViewCell`**
 * **`JobsBaseCollectionViewCell`**
@@ -8592,7 +8581,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
 * **`JobsImageViewStyleCVCell`**：只在**`BaseCollectionViewCell`**完整的盖一个**`ImageView`**
 * **`JobsTextFieldStyleCVCell`**：只在**`BaseCollectionViewCell`**完整的盖一个**`TextField`**
 
-#### <span id="jobs-toc-heading-173" data-jobs-toc="v2">56.8、**`UICollectionView`**的完整调用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-175" data-jobs-toc="v2">56.8、**`UICollectionView`**的完整调用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * <details id="UICollectionView的完整调用">
    <summary><strong>点我查看</strong></summary>
@@ -8864,7 +8853,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
    
    </details>
 
-#### <span id="jobs-toc-heading-174" data-jobs-toc="v2">56.9、**`UICollectionView`**的 `Masonry`平替 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-176" data-jobs-toc="v2">56.9、**`UICollectionView`**的 `Masonry`平替 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 有些时候，我们需要一个类似于 `UICollectionView`的UI表现形式，但是又不希望涉及其复杂的协议以及内部约束。所以，转向于`Masonry`
 
@@ -8953,9 +8942,9 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
             }),2,3);
     ```
 
-### <span id="jobs-toc-heading-175" data-jobs-toc="v2">57、<font color=red id=创建UITableView>创建**`UITableView`**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-177" data-jobs-toc="v2">57、<font color=red id=创建UITableView>创建**`UITableView`**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-#### <span id="jobs-toc-heading-176" data-jobs-toc="v2">57.1、关于<font color=red>**`UITableView`**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-178" data-jobs-toc="v2">57.1、关于<font color=red>**`UITableView`**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * <font color=red>**`UITableView`**的生命周期</font>
 
@@ -9684,7 +9673,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
    
    </details>
 
-#### <span id="jobs-toc-heading-177" data-jobs-toc="v2">57.2、关于<font id=UITableViewHeaderFooterView color=red>**`UITableViewHeaderFooterView`**</font>（**`viewForHeaderInSection`**）<a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-179" data-jobs-toc="v2">57.2、关于<font id=UITableViewHeaderFooterView color=red>**`UITableViewHeaderFooterView`**</font>（**`viewForHeaderInSection`**）<a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * **`UICollectionView`**没有类型相关的东西，有如下替代方案
 
@@ -9999,7 +9988,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
    @end
    ```
 
-#### <span id="jobs-toc-heading-178" data-jobs-toc="v2">57.3、锚定点击的控件下方（动画）出现的下拉菜单[**`JobsDropDownListView`**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/Libs/OCBaseConfig/JobsMixFunc/JobsDropDownListView) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-180" data-jobs-toc="v2">57.3、锚定点击的控件下方（动画）出现的下拉菜单[**`JobsDropDownListView`**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/Libs/OCBaseConfig/JobsMixFunc/JobsDropDownListView) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 <img src="./assets/image-20240803101851035.png" alt="image-20240803101851035" style="zoom:67%;" />
 
@@ -10066,7 +10055,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
   }
   ```
 
-### <span id="jobs-toc-heading-179" data-jobs-toc="v2">58、**`UITableViewCell`** <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-181" data-jobs-toc="v2">58、**`UITableViewCell`** <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * **`UITableViewCell`** 的自带样式。关注实现类：[**@implementation UITableViewCell (UITableViewCellProtocol)**](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/Libs/JobsOCBaseCustomizeUIKitCore/UITableViewCell/UITableViewCell%2BCategory/UITableViewCell%2BUITableViewCellProtocol/UITableViewCell%2BUITableViewCellProtocoll.m)
 
@@ -10256,7 +10245,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
   #endif
   ```
 
-### <span id="jobs-toc-heading-180" data-jobs-toc="v2">59、**`JobsStepView`** <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-182" data-jobs-toc="v2">59、**`JobsStepView`** <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 <img src="./assets/Xnip2024-08-01_15-38-18.jpg" alt="Xnip2024-08-01_15-38-18" style="zoom:50%;" />
 
@@ -10312,9 +10301,9 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
 }
 ```
 
-### <span id="jobs-toc-heading-181" data-jobs-toc="v2">60、关于**`UITabBarController`** <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-183" data-jobs-toc="v2">60、关于**`UITabBarController`** <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-#### <span id="jobs-toc-heading-182" data-jobs-toc="v2">60.1、架构说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-184" data-jobs-toc="v2">60.1、架构说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * <font color=red size=5>`JobsTabBarVC`</font>：**`UITabBarController`**
   * `JobsTabBarItemConfig`：**`NSObject`**
@@ -10334,9 +10323,9 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
   * `LZTabBarConfig` ：**`NSObject`**
   * `LZTabBarItem`：**`UIView`**
 
-#### <span id="jobs-toc-heading-183" data-jobs-toc="v2">60.2、[自定义 **`UITabBarController`**](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/Libs/OCBaseConfig/JobsMixFunc/UITabBarCtr/%E8%87%AA%E5%AE%9A%E4%B9%89%20UITabBarController.md/%E8%87%AA%E5%AE%9A%E4%B9%89%20UITabBarController.md) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-185" data-jobs-toc="v2">60.2、[自定义 **`UITabBarController`**](https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/main/Libs/OCBaseConfig/JobsMixFunc/UITabBarCtr/%E8%87%AA%E5%AE%9A%E4%B9%89%20UITabBarController.md/%E8%87%AA%E5%AE%9A%E4%B9%89%20UITabBarController.md) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-### <span id="jobs-toc-heading-184" data-jobs-toc="v2">61、🔪切角 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-186" data-jobs-toc="v2">61、🔪切角 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 切整个**View**的4个角为统一的切角参数
 
@@ -10377,13 +10366,13 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
   }
   ```
 
-### <span id="jobs-toc-heading-185" data-jobs-toc="v2">62、刷新控件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-187" data-jobs-toc="v2">62、刷新控件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 > 期望：垂直/水平刷新，合二为一
 
 * <font color=blue>都是锚定在其公共父类**UIScrollView**</font>
 
-#### <span id="jobs-toc-heading-186" data-jobs-toc="v2">62.1、纵向的刷新 [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-188" data-jobs-toc="v2">62.1、纵向的刷新 [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 集成方式
   
@@ -10469,7 +10458,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
   * [**对`UITableView`的使用方式**](#创建UITableView) 
   * [**对`UICollectionView`的使用方式**](#创建UICollectionView)
 
-#### <span id="jobs-toc-heading-187" data-jobs-toc="v2">62.2、水平方向的刷新 [**XZMRefresh**](https://github.com/xiezhongmin/XZMRefresh) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-189" data-jobs-toc="v2">62.2、水平方向的刷新 [**XZMRefresh**](https://github.com/xiezhongmin/XZMRefresh) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 集成方式
   
@@ -10837,7 +10826,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
     }
     ```
 
-### <span id="jobs-toc-heading-188" data-jobs-toc="v2">63、<font color=red>**网络请求框架**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-190" data-jobs-toc="v2">63、<font color=red>**网络请求框架**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * ```objective-c
   -(void)基础的网络请求示例{
@@ -10853,9 +10842,9 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
          NSLog(@"%@",error);
      }];
   }
-  ```
+    ```
 
-#### 63.1、[**猿题库的网络框架（强烈推荐使用）**](https://github.com/yuantiku/YTKNetwork) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+#### <span id="jobs-toc-heading-191" data-jobs-toc="v2">63.1、[**猿题库的网络框架（强烈推荐使用）**](https://github.com/yuantiku/YTKNetwork) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 集成
   
@@ -11174,7 +11163,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
       }
       ```
 
-#### <span id="jobs-toc-heading-189" data-jobs-toc="v2">63.2、[**ZBNetworking**](https://github.com/Suzhibin/ZBNetworking) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-192" data-jobs-toc="v2">63.2、[**ZBNetworking**](https://github.com/Suzhibin/ZBNetworking) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 集成
 
@@ -11519,7 +11508,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
        }
       ```
 
-### <span id="jobs-toc-heading-190" data-jobs-toc="v2">64、数据容器 = 数组 + 字典 + 集合 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-193" data-jobs-toc="v2">64、数据容器 = 数组 + 字典 + 集合 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 从底层开始，有且只有如下的容器类
 
@@ -11558,9 +11547,9 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
   
 * **原则上，是不希望在数据容器上用继承关系的。因为这样可能会导致一些未知错误的发生。**但是可以用分类的方式，定义一些算法方面的方法，减少应用层的负担
 
-### <span id="jobs-toc-heading-191" data-jobs-toc="v2">65、第三方验证码 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-194" data-jobs-toc="v2">65、第三方验证码 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-#### <span id="jobs-toc-heading-192" data-jobs-toc="v2">65.1、[网易验证码](https://github.com/yidun/NTESVerifyCode)的二次封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-195" data-jobs-toc="v2">65.1、[网易验证码](https://github.com/yidun/NTESVerifyCode)的二次封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * ```ruby
   pod 'NTESVerifyCode' # 网易验证码 https://github.com/yidun/NTESVerifyCode https://support.dun.163.com/documents/15588062143475712?docId=150442931089756160
@@ -11583,7 +11572,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
 
 * 关注实现类 [**@interface NSObject (NTESVerifyCodeManager)<NTESVerifyCodeManagerDelegate>**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/Libs/JobsOCBaseCustomizeUIKitCore/NSObject/NSObject%2BCategory/NSObject%2BNTESVerifyCodeManager)
 
-#### <span id="jobs-toc-heading-193" data-jobs-toc="v2">65.2、[极验验证码](https://www2.geetest.com/)的二次封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-196" data-jobs-toc="v2">65.2、[极验验证码](https://www2.geetest.com/)的二次封装 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 关注实现类 [**@interface NSObject (GTCaptcha4)<GTCaptcha4SessionTaskDelegate>**](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main/Libs/JobsOCBaseCustomizeUIKitCore/NSObject/NSObject%2BCategory/NSObject%2BNTESVerifyCodeManager)
 
@@ -11610,7 +11599,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
   }
   ```
 
-### <span id="jobs-toc-heading-194" data-jobs-toc="v2">66、<font color=red id=UIView支持push和pop>让 **`UIView`**像 **`UINavigationController`**一样支持 push 和 pop</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-197" data-jobs-toc="v2">66、<font color=red id=UIView支持push和pop>让 **`UIView`**像 **`UINavigationController`**一样支持 push 和 pop</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * <font color=green size=5>**pop**</font>
 
@@ -11771,7 +11760,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
       self.navigator.pushView(self.pushView,YES);
       ```
 
-### <span id="jobs-toc-heading-195" data-jobs-toc="v2">67、轮播图 [**WMZBanner**](https://github.com/wwmz/WMZBanner) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-198" data-jobs-toc="v2">67、轮播图 [**WMZBanner**](https://github.com/wwmz/WMZBanner) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * <font color=red>**作者停止维护**</font>
 
@@ -11879,7 +11868,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
   
   </details>
 
-### <span id="jobs-toc-heading-196" data-jobs-toc="v2">68、自动布局 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-199" data-jobs-toc="v2">68、自动布局 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * [**SDAutoLayout**](https://github.com/gsdios/SDAutoLayout) 和 [**`Masonry`**](https://github.com/SnapKit/Masonry) 一起使用时可能会导致冲突
 
@@ -11910,7 +11899,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
     }];  
     ```
 
-#### <span id="jobs-toc-heading-197" data-jobs-toc="v2">68.1、[**`Masonry`**](https://github.com/SnapKit/Masonry) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-200" data-jobs-toc="v2">68.1、[**`Masonry`**](https://github.com/SnapKit/Masonry) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 基于自动布局的轻量级封装，允许通过链式语法设置约束
 
@@ -11990,7 +11979,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
     只能用mas_remakeConstraints
     ```
 
-#### <span id="jobs-toc-heading-198" data-jobs-toc="v2">68.2、[**`SDAutoLayout`**](https://github.com/gsdios/SDAutoLayout) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-201" data-jobs-toc="v2">68.2、[**`SDAutoLayout`**](https://github.com/gsdios/SDAutoLayout) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 基于链式语法的简单自动布局框架
 
@@ -12006,7 +11995,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
   #endif
   ```
 
-### <span id="jobs-toc-heading-199" data-jobs-toc="v2">69、颜色透明度 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-202" data-jobs-toc="v2">69、颜色透明度 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 手动提取颜色的 RGB 分量并创建一个新的颜色对象，这样可以更加灵活地控制颜色的生成过程
 
@@ -12020,17 +12009,17 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
   JobsBlackColor.colorWithAlphaComponent(0.5f);
   ```
 
-### <span id="jobs-toc-heading-200" data-jobs-toc="v2">70、数据模型的封装调用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-203" data-jobs-toc="v2">70、数据模型的封装调用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-#### <span id="jobs-toc-heading-201" data-jobs-toc="v2">70.1、封装系统Api（关注 **`JobsMakes.h`**） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-204" data-jobs-toc="v2">70.1、封装系统Api（关注 **`JobsMakes.h`**） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [`JobsMakes.h`](./Libs/JobsOCBaseCustomizeUIKitCore/JobsMakes.h) 的 `jobsMakeVolumeView(jobsByViewBlock _Nullable block)` 返回 `__kindof MPVolumeView *`，统一创建原生媒体音量控件并默认隐藏路由按钮；不访问系统私有滑条。模拟器不能通过该控件改变系统音量，AppDoor 使用局部滑条回退；硬件键与实际输出需分别在真机和当前模拟器环境验证。
 
 `NSObject+Data` 的 `byRequestParams` 使用 `JobsRetNSObjectByIDBlock` 绑定请求参数并返回 `__kindof NSObject *` 原对象，适用于视图与输入框；`UINavigationItem.byTitle` 使用 `JobsRetUINavigationItemByNSStringBlock` 设置可空标题，`byLeftBarButtonItems` / `byRightBarButtonItems` 复用 `JobsRetNavigationItemByBarButtonItemsBlock` 设置可空按钮组，均返回原导航项。两类能力由主工程对应基础层的真实实现承接，继续支持链式配置，不新增 Pod 依赖。
 
-#### <span id="jobs-toc-heading-202" data-jobs-toc="v2">70.2、封装自建Api（持续更新中...） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-205" data-jobs-toc="v2">70.2、封装自建Api（持续更新中...） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-#### <span id="jobs-toc-heading-203" data-jobs-toc="v2">70.3、`UIAlertController` + `UIAlertAction` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-206" data-jobs-toc="v2">70.3、`UIAlertController` + `UIAlertAction` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * `UIAlertController` 的标题和消息属性仅支持简单的字符串 (NSString) 类型，而不直接支持富文本 (NSAttributedString)
 
@@ -12059,7 +12048,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
 
   <img src="./assets/UIAlertController+UIAlertAction.png" alt="UIAlertController+UIAlertAction" style="zoom:50%;" />
 
-### <span id="jobs-toc-heading-204" data-jobs-toc="v2">71、PDF的处理 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-207" data-jobs-toc="v2">71、PDF的处理 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```objective-c
 #import <PDFKit/PDFKit.h> /// 系统API，处理PDF
@@ -12082,7 +12071,7 @@ didSelectItemAtIndexPath:(NSIndexPath *)indexPath {//@@6
 }
 ```
 
-### <span id="jobs-toc-heading-205" data-jobs-toc="v2">72、控制器自定义转场动画 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-208" data-jobs-toc="v2">72、控制器自定义转场动画 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```objective-c
 /// 设置控制器的转场方向（及对应手势）
@@ -12102,7 +12091,7 @@ FMHomeMenuVC *vc = [self viewController:FMHomeMenuVC.new transitionDirection:Job
 }
 ```
 
-### <span id="jobs-toc-heading-206" data-jobs-toc="v2">73、Layer <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-209" data-jobs-toc="v2">73、Layer <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * `-(JobsRetViewByCorBlock _Nonnull)layerByBorderCor;`
 * `-(JobsRetViewByFloatBlock _Nonnull)layerByBorderWidth;`
@@ -12201,7 +12190,7 @@ cell.contentView.layerBy(jobsMakeLocationModel(^(__kindof JobsLocationModel * _N
 }));
 ```
 
-### <span id="jobs-toc-heading-207" data-jobs-toc="v2">74、响应链 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-210" data-jobs-toc="v2">74、响应链 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 |                    方法名                    |                  作用                  | 是否影响是否响应 `touchesBegan / touchesEnded` |                          说明                           |
 | :------------------------------------------: | :------------------------------------: | :--------------------------------------------: | :-----------------------------------------------------: |
@@ -12285,11 +12274,11 @@ cell.contentView.layerBy(jobsMakeLocationModel(^(__kindof JobsLocationModel * _N
   }
   ```
 
-### <span id="jobs-toc-heading-208" data-jobs-toc="v2">75、推送 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-211" data-jobs-toc="v2">75、推送 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * [**Apple生成 `*.p12`文件**](https://github.com/JobsKits/JobsDocs/blob/main/Apple%E7%94%9F%E6%88%90%20*.p12%E6%96%87%E4%BB%B6/Apple%E7%94%9F%E6%88%90%20*.p12%E6%96%87%E4%BB%B6.md)
 
-### <span id="jobs-toc-heading-209" data-jobs-toc="v2">76、🖼️ <font color=red>**使用`Color Set`**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-212" data-jobs-toc="v2">76、🖼️ <font color=red>**使用`Color Set`**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 选中图片以后，跳到第四个选项卡
 
@@ -12310,9 +12299,9 @@ cell.contentView.layerBy(jobsMakeLocationModel(^(__kindof JobsLocationModel * _N
 
 ![image-20251001161600357](./assets/image-20251001161600357.png)
 
-### <span id="jobs-toc-heading-210" data-jobs-toc="v2">77、[📖](https://sdwebimage.github.io/documentation/sdwebimage/) [**`SDWebImage`**](https://github.com/SDWebImage/SDWebImage) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-213" data-jobs-toc="v2">77、[📖](https://sdwebimage.github.io/documentation/sdwebimage/) [**`SDWebImage`**](https://github.com/SDWebImage/SDWebImage) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-#### <span id="jobs-toc-heading-211" data-jobs-toc="v2">77.1、`SDAnimatedImage` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-214" data-jobs-toc="v2">77.1、`SDAnimatedImage` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * **SDAnimatedImage 是 [`SDWebImage`](https://github.com/SDWebImage/SDWebImage) 提供的“可播放的动态图像对象”**（继承自 `UIImage`），搭配 **`SDAnimatedImageView`** 来播放。它解决了 `UIImage.animatedImage…` 一次性把所有帧解码进内存、容易内存暴涨/掉帧的问题
 
@@ -12484,7 +12473,7 @@ cell.contentView.layerBy(jobsMakeLocationModel(^(__kindof JobsLocationModel * _N
   * 需要 **WebP**/**AVIF** 等，**别忘装对应 coder 插件并注册**。
   * 超大、超长动图仍会吃 CPU，必要时**限制尺寸/帧率或懒加载**。
 
-### <span id="jobs-toc-heading-212" data-jobs-toc="v2">78、延迟一段时间后去做事 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-215" data-jobs-toc="v2">78、延迟一段时间后去做事 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```objective-c
 /// 用于：UI刷新（高频需求）
@@ -12505,9 +12494,9 @@ cell.contentView.layerBy(jobsMakeLocationModel(^(__kindof JobsLocationModel * _N
 }];
 ```
 
-### <span id="jobs-toc-heading-213" data-jobs-toc="v2">79、<font id=JobsTimer>JobsTimer</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-216" data-jobs-toc="v2">79、<font id=JobsTimer>JobsTimer</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-#### <span id="jobs-toc-heading-214" data-jobs-toc="v2">79.1、倒计时 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-217" data-jobs-toc="v2">79.1、倒计时 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```objective-c
 @synthesize timer = _timer;
@@ -12541,7 +12530,7 @@ cell.contentView.layerBy(jobsMakeLocationModel(^(__kindof JobsLocationModel * _N
 }
 ```
 
-#### <span id="jobs-toc-heading-215" data-jobs-toc="v2">79.2、正计时 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-218" data-jobs-toc="v2">79.2、正计时 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```objective-c
 @synthesize timer = _timer;
@@ -12575,7 +12564,7 @@ cell.contentView.layerBy(jobsMakeLocationModel(^(__kindof JobsLocationModel * _N
 }
 ```
 
-### <span id="jobs-toc-heading-216" data-jobs-toc="v2">80、按钮的点击事件追加 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-219" data-jobs-toc="v2">80、按钮的点击事件追加 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```objective-c
 /// 普通按钮
@@ -12613,7 +12602,7 @@ cell.contentView.layerBy(jobsMakeLocationModel(^(__kindof JobsLocationModel * _N
 }
 ```
 
-### <span id="jobs-toc-heading-217" data-jobs-toc="v2">81、真机/模拟器区分 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-220" data-jobs-toc="v2">81、真机/模拟器区分 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 > 只能按照CPU架构来进行区分，具体设备要在真机代码部分，再进行详细区分
 
@@ -12642,9 +12631,9 @@ cell.contentView.layerBy(jobsMakeLocationModel(^(__kindof JobsLocationModel * _N
   #if TARGET_OS_SIMULATOR
       // 模拟器专用代码
   #endif
-  ```
+    ```
 
-### 82、其他 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+### <span id="jobs-toc-heading-221" data-jobs-toc="v2">82、其他 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * <font color=red>属性化的block可以用**assign**修饰，但是最好用**copy**</font>
 
@@ -12756,20 +12745,20 @@ cell.contentView.layerBy(jobsMakeLocationModel(^(__kindof JobsLocationModel * _N
     layer.frame = CGRectMake(0, 0, 628, self.frame.size.height);/// 不崩溃
     ```
 
-## <span id="jobs-toc-heading-218" data-jobs-toc="v2">五、<font color=red>**F**</font><font color=green>**A**</font><font color=blue>**Q**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-222" data-jobs-toc="v2">五、<font color=red>**F**</font><font color=green>**A**</font><font color=blue>**Q**</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-### <span id="jobs-toc-heading-219" data-jobs-toc="v2">1、在[**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html)里面，主类有一个**方法A**，分类里面也有一个**方法A**，它们都是同名的，那么在执行的时候，是执行分类的还是主类的**方法A** ❓ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-223" data-jobs-toc="v2">1、在[**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html)里面，主类有一个**方法A**，分类里面也有一个**方法A**，它们都是同名的，那么在执行的时候，是执行分类的还是主类的**方法A** ❓ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
   > **运行时调用时，会执行分类的方法，覆盖主类的实现**
 
-### <span id="jobs-toc-heading-220" data-jobs-toc="v2">2、如果在两个分类文件里面都写了同一个方法，在实际调用的时候执行谁 ❓ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-224" data-jobs-toc="v2">2、如果在两个分类文件里面都写了同一个方法，在实际调用的时候执行谁 ❓ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
   * 最终在运行时注册类方法表时，**后加载的分类会覆盖前面的**；（后编译进二进制的分类实现）
   * 所以在大型项目中，如果多个模块都给同一个类写了相同方法名的分类，会导致：
     - 调用结果 **不确定**；
     - 甚至不同环境下结果会不一样。
 
-### <span id="jobs-toc-heading-221" data-jobs-toc="v2">3、为什么在[**Masonry**](https://github.com/SnapKit/Masonry)/[**SnapKit**](https://github.com/SnapKit/SnapKit)里面可以不用**weak**化的`self`❓ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-225" data-jobs-toc="v2">3、为什么在[**Masonry**](https://github.com/SnapKit/Masonry)/[**SnapKit**](https://github.com/SnapKit/SnapKit)里面可以不用**weak**化的`self`❓ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
   * 因为 [**Masonry**](https://github.com/SnapKit/Masonry)/[**SnapKit**](https://github.com/SnapKit/SnapKit) 的约束闭包是**同步执行、不会被保存（non-escaping）**的
   
@@ -12780,15 +12769,15 @@ cell.contentView.layerBy(jobsMakeLocationModel(^(__kindof JobsLocationModel * _N
     - 把 **block** 存成 `self.someBlock = ^{ ... self ... };`（典型循环引用）
     - 传给会把 **block** 保存在属性里的对象，而这个对象又被 `self` 强持有
 
-### <span id="jobs-toc-heading-222" data-jobs-toc="v2">4、只有对不可变对象进行`copy`操作是指针复制（浅复制），其它情况都是内容复制（深复制） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-226" data-jobs-toc="v2">4、只有对不可变对象进行`copy`操作是指针复制（浅复制），其它情况都是内容复制（深复制） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
   ![image-20251104111634703](./assets/image-20251104111634703.png)
 
-### <span id="jobs-toc-heading-223" data-jobs-toc="v2">5、在[**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html)里面，`NSMutableArray`属性用`copy`还是`strong`修饰❓ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-227" data-jobs-toc="v2">5、在[**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html)里面，`NSMutableArray`属性用`copy`还是`strong`修饰❓ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
   * `NSMutableArray` 当属性，正常情况下用 `strong`，不要用 `copy`。因为，如果用<font color=red>**copy**</font>，**setter** 会做的是：对一个 `NSMutableArray` 调用 `copy`，**返回的是不可变的 `NSArray` 对象**（类簇行为）。此时调用`addObject`会崩溃！
 
-### <span id="jobs-toc-heading-224" data-jobs-toc="v2">6、[**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html)为主混编一部分[**Swift**](https://www.swift.org/)，以及[**Swift**](https://www.swift.org/)为主混编一部分[**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html)，包体会变大吗❓ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-228" data-jobs-toc="v2">6、[**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html)为主混编一部分[**Swift**](https://www.swift.org/)，以及[**Swift**](https://www.swift.org/)为主混编一部分[**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html)，包体会变大吗❓ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
   > **只要新增实现实际被链接、资源实际被复制，通常都会产生包体增量；但两种方向的增量往往不对称：[Objective-C](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 主工程首次引入 [Swift](https://www.swift.org/) 通常更明显，[Swift](https://www.swift.org/) 主工程加入少量 [Objective-C](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 通常较小。**
 
@@ -12846,13 +12835,13 @@ cell.contentView.layerBy(jobsMakeLocationModel(^(__kindof JobsLocationModel * _N
 
     不需要仅为了包体刻意拒绝少量 [**Swift**](https://www.swift.org/) / [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 混编；优先检查大型 SDK、重复 Framework、资源文件、链接器加载参数、[**Swift**](https://www.swift.org/) 泛型特化和 Release 优化。
 
-## <span id="jobs-toc-heading-225" data-jobs-toc="v2">六、TODO <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-229" data-jobs-toc="v2">六、TODO <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-### <span id="jobs-toc-heading-226" data-jobs-toc="v2">1、急需解决 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-230" data-jobs-toc="v2">1、急需解决 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
   * 研究[**ComponentKit**](https://componentkit.org/)（以前叫做 **Async Display Kit**） 
 
-### <span id="jobs-toc-heading-227" data-jobs-toc="v2">2、亟待解决 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-231" data-jobs-toc="v2">2、亟待解决 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
   * 将[**时间按照【年-月份】分组**](#时间按照【年-月份】分组)集成到靶场项目里
   * 完善 [**iOS功能：跳转其他App,如果本机不存在,则进行下载（需要补充）**](#iOS功能：跳转其他App,如果本机不存在,则进行下载)
@@ -12860,58 +12849,24 @@ cell.contentView.layerBy(jobsMakeLocationModel(^(__kindof JobsLocationModel * _N
 
 ## 七、<span id="project-statistics">项目统计与接手运行</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-统计日期：**2026-10-19（Asia/Shanghai）**。源码指标来自两个已检出工作树的 `git ls-files -z` 对应当前文件内容；Git 历史来自各自 `HEAD`，不含未提交修改、不合并另一分支或 Gitee 快照发布链。依赖版本来自本地现存 `Podfile.lock`，不是重新解析或最新版本查询。以下各表与图均沿用本日期，代码变更影响口径时应重新取数。
+以下数据采集于 **2026-10-19**，后续更新的表格另标日期。源码规模按两个工作树中 `git ls-files -z` 列出的文件计算，依赖版本取自各自的 `Podfile.lock`。
 
-### <span id="jobs-toc-heading-229" data-jobs-toc="v2">7.1、工程形态、目录与统计基线 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### 7.1、<span id="oc-project-info">工程信息</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-| 项目 | `main` 主工程集成 | `byPods` 本地 Pod 管理 |
-| --- | --- | --- |
-| 入口 | `JobsOCBaseConfigDemo/入口/main.m`、`AppDelegate/`、`SceneDelegate/` | `JobsOCBaseConfigDemo/入口/main.m`、`AppDelegate/`、`SceneDelegate/` |
-| 演示与业务源码 | `JobsOCBaseConfigDemo/业务逻辑/` | `JobsOCBaseConfigDemo/业务逻辑/` |
-| 自研基座 | 主工程内 `OCBaseConfig/`、`JobsMakes/`、`JobsOCDSL/`、系统与第三方扩展等 | `JobsByPods/*@Pods/` 中的非 `ManualBy` 模块 |
-| 外部依赖 | `Pods/`、`PodsManual/`、手工第三方及 `JobsByPods/ManualByOCPods@Pods/` | `Pods/`、`JobsByPods/ManualByOCPods@Pods/` 及供应商源码 |
-| 工程与脚本 | `JobsOCBaseConfigDemo.xcworkspace`、`JobsOCBaseConfigDemo.xcodeproj/`、`Scripts/ScriptsByPods/`、`Scripts/ScriptsByPods/自动化测试相关脚本/` | 同名工程与脚本目录；本地组件测试由独立门禁管理 |
+- **运行入口**　两种工程都从 `JobsOCBaseConfigDemo.xcworkspace` 打开，应用从 `main.m` 启动，由 `AppDelegate` 和 `SceneDelegate` 处理生命周期。
+- **`main` 分支**　公共组件由主工程直接编译，包含 `OCBaseConfig`、`JobsOCDSL` 和系统扩展。应用图标绶带由工程内的 `JobsAppIconRibbon` 工具生成。
+- **`byPods` 分支**　公共组件按功能拆分为本地 Pod，由组件测试检查各个模块。图标绶带由 `JobsAppIconRibbon@Pods` 提供。
+- **获取工程**　[GitHub](https://github.com/JobsKits/JobsOCBaseConfigDemo) 和 [Gitee](https://gitee.com/JobsGo/JobsOCBaseConfigDemo) 都提供这两个分支。通过 `JobsBaseConfig` 父仓检出时使用 `main`。
 
-本项目的两种形态共用 [GitHub 仓库](https://github.com/JobsKits/JobsOCBaseConfigDemo)，分别使用 `main`、`byPods` 分支；[Gitee 仓库](https://gitee.com/JobsGo/JobsOCBaseConfigDemo) 使用同名远端分支。`byPods` 的 Gitee 发布源为既有 `Gitee@snapshot` 链，文件树对齐不要求提交号或历史相同，不能把快照提交数作为开发活跃度。当前 OC 根目录均无 `.gitmodules`，不为本地 Pod 虚构私有 Git 子库；外层 `JobsBaseConfig` 才将 `main` 工作树登记为子模块，登记路径与仓名是不同概念。
+### <span id="jobs-toc-heading-234" data-jobs-toc="v2">7.2、SDK、工具链与锁文件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-### <span id="jobs-toc-heading-230" data-jobs-toc="v2">7.2、SDK、工具链与锁文件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+- **语言**　主应用使用 Objective-C，混编部分在[工程配置](./JobsOCBaseConfigDemo.xcodeproj/project.pbxproj)中指定 <u>[**Swift**](https://www.swift.org/)</u> 6.0 语言模式。
+- **部署目标**　两个分支的主应用均支持 iOS 16.6 及以上系统。[Podfile](./Podfile) 和应用 target 明确指定 16.6。工程级默认值为 `main` 17.2、`byPods` 26.4，其他 target 以各自设置为准。
+- **构建工具**　[模拟器工作流](./.github/workflows/build_simulator_app.yml)使用 [**Xcode**](https://developer.apple.com/xcode/) 27。可用 `XCODE_27_DEVELOPER_DIR` 指定安装位置，默认选择运行器内版本最高的 27 系列，iOS SDK 随之切换。
+- **依赖管理**　两个分支的本地 `Podfile.lock` 都记录 [**CocoaPods**](https://cocoapods.org/) 1.17.0，均未纳入版本控制。安装脚本使用 [**Ruby**](https://www.ruby-lang.org/) 和系统 zsh。
+- **跨端容器**　通过 `pod 'Flutter'` 接入 [**Flutter**](https://flutter.dev/)。核对 SDK 版本时请查看容器工程使用的工具链。
 
-> 以下为 **2026-10-19 配置声明 / 本地解析证据**；未执行编译器版本检测，不把徽章或历史安装记录当成强制工具链。
-
-| 类别 | 名称 / 配置 | 版本或边界 | 锁定与依据 |
-| --- | --- | --- | --- |
-| 语言 | Objective-C / 混编 <u>[**Swift**](https://www.swift.org/)</u> | Objective-C 无独立包版本；主 target `SWIFT_VERSION = 6.0` | [工程配置](./JobsOCBaseConfigDemo.xcodeproj/project.pbxproj)；这是语言模式，不等于本机编译器版本 |
-| 构建工具 | [**Xcode**](https://developer.apple.com/xcode/) / iOS SDK | CI 显式选择 Xcode **26**，SDK 跟随所选安装；具体小版本未固定 | [模拟器工作流](./.github/workflows/build_simulator_app.yml)；主工程 `SDKROOT = iphoneos` |
-| 最低系统 | 主 App / Podfile | 两边主 App target 均为 iOS **16.6**；工程级默认 `main` **17.2**、`byPods` **26.4**，其它 target 需独立核对覆盖值 | [Podfile](./Podfile) 与工程 target。页首 iOS 徽标读取 `main` 的 Podfile，最终以实际 target 展开值为准 |
-| 包管理 | [**CocoaPods**](https://cocoapods.org/) | 两边本地锁文件记录 **1.17.0** | `Podfile.lock` 在磁盘存在，但 `git ls-files Podfile.lock` 两边均为空，**未纳入当前索引** |
-| 脚本解释器 | [**Ruby**](https://www.ruby-lang.org/) / 系统 zsh | Podfile、Podspec 与门禁用 Ruby；版本未由 Gemfile.lock 统一固定；Shell 入口按文件解释器运行 | `Podfile`、`Podfile.deps`、`Scripts/ScriptsByPods/`、`Scripts/ScriptsByPods/自动化测试相关脚本/` |
-| 跨端容器 | [**Flutter**](https://flutter.dev/) | 通过 `pod 'Flutter'` 接入；锁内 Pod 版本不等于 Flutter SDK 版本 | Flutter SDK 精确版本需核对实际容器工程 / 安装记录，当前 OC 统计不猜测 |
-
-### <span id="jobs-toc-heading-231" data-jobs-toc="v2">7.3、建库与提交历史 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-时间均保留 Git 记录的 `+08:00` 时区，快照取自 **2026-10-19**；两仓均非 shallow。首次托管平台建库时间未取得平台元数据，标为**未知**，不能用首次提交或文件头创建日代替。
-
-| 指标 | `main` | `byPods` |
-| --- | --- | --- |
-| 托管平台建库时间 | 未知 | 未知 |
-| 首次可追溯提交 | `2026-06-02T21:40:35+08:00 7592379c3fb607bd21d84b1e366839ff6ae2b498` | `2026-06-02T21:40:35+08:00 7592379c3fb607bd21d84b1e366839ff6ae2b498` |
-| 最近 HEAD 提交 | `2026-10-18T23:48:00+08:00 4c34ed21c1f556c1f04c9e4b22197f51ad2fe297` | `2026-10-18T23:49:57+08:00 1b0bf8538607d2b4e7ecc9e4d36c279af3700e8e` |
-| HEAD 可达提交数 | 56 | 75 |
-| 所有本地引用贡献者署名数 | 2 | 2 |
-
-提交数使用 `git rev-list --count HEAD`；贡献者按 `git shortlog -sn --all` 的署名去重，不等于经身份合并后的真实人数。取数只读：
-
-```shell
-git log --reverse \
-  --format='%aI %H' HEAD | head -1
-git log -1 \
-  --format='%aI %H'
-git rev-list --count HEAD
-git shortlog -sn --all
-git ls-files -- Podfile.lock
-```
-
-### <span id="jobs-toc-heading-232" data-jobs-toc="v2">7.4、页面、子页面与路由 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-235" data-jobs-toc="v2">7.3、页面、子页面与路由 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 2026-12-15 按业务目录下 `.m` 和 `.mm` 的 `.byCls(具名类.class)` 统计静态路由，包含工作区内尚未提交的源码。同一目标类只计一次。先对首页目标去重，再统计首页以外的子目标，排除 `self.class`、变量、字符串动态解析、注释示例和未使用的路由常量。
 
@@ -12944,26 +12899,13 @@ print({'首页': len(first), '额外子目标': len(names - first), '合并目�
 PY
 ```
 
-### <span id="jobs-toc-heading-233" data-jobs-toc="v2">7.5、后端规模与外部边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-236" data-jobs-toc="v2">7.4、本地数据与服务端联调 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-本仓为客户端工程靶场，`JobsNetworkingAPI`、`JobsAPIs`、网络 Demo 是**调用端**；播放器缓存使用的嵌入式 HTTP 服务不计为面向业务用户的后端交付。**2026-10-19** 按受管目录、Podfile 与网络入口核对，未发现独立部署的业务后端，因此以下项目均不从客户端方法数推算。
+网络示例通过 `JobsNetworkingAPI` 和 `JobsAPIs` 调用外部服务。播放器的内嵌 HTTP 服务只处理本地缓存。使用验证码、推送和在线媒体时，请先配置对应服务与设备权限。 本仓不包含独立部署的业务后端。
 
-| 指标 | 统计结果 / 依据 |
-| --- | --- |
-| 对外接口：HTTP / RPC / MQ | 本仓不提供统一业务服务端，接口数不适用；客户端请求方法不计入 |
-| 服务模块 / 部署单元 | 不适用；本地 Pod 是客户端组件，不能当服务数量 |
-| 核心业务数据表 | 服务端不适用；本地 Core Data / Realm / SQLite Demo 不冒充服务端主表 |
-| 业务状态机 | 服务端不适用；登录 UI、播放器、计时任务的客户端状态不混入 |
-| 外部系统集成 | 涉及验证码、媒体 URL、通知 / 蓝牙等客户端 SDK 或系统服务；未提供可去重的生产外部系统台账，不填猜测总数 |
-| 定时 Job / 批处理 / 消费者 | 服务端不适用；客户端 Timer 不计为后端定时 Job |
-| Redis / MQ / Elasticsearch / 对象存储 | 未提供本仓独立后端部署依赖；外部服务内部实现未知 |
-| 峰值 QPS / 日增数据 / 存储量 | 未部署测量，未知；不以 Demo 测试或文件大小替代生产指标 |
+### <span id="jobs-toc-heading-237" data-jobs-toc="v2">7.5、模块依赖与核心流程 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-页面 / 接口比例不适用：此项目用同一客户端靶场演示大量独立能力，没有同规模的自带业务后端。
-
-### <span id="jobs-toc-heading-234" data-jobs-toc="v2">7.6、模块依赖与核心流程 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-依据既有 `.codegraph/` 定位 `AppDelegate`、`SceneDelegate` 与 `ViewController_1`，再对照当前源码、`Podfile.deps`；图中路径相对各自项目根。主流程基线为 2026-10-19，离线消息分支于 2026-12-15 按页面与调用接口核对。物理归属见 7.1。
+依据既有 `.codegraph/` 定位 `AppDelegate`、`SceneDelegate` 与 `ViewController_1`，再对照当前源码、`Podfile.deps`；图中路径相对各自项目根。主流程基线为 2026-10-19，离线消息分支于 2026-12-15 按页面与调用接口核对。两种集成方式见[工程信息](#oc-project-info)。
 
 ```mermaid
 flowchart TD
@@ -13005,7 +12947,7 @@ flowchart TD
 
 网络回退节点只描述已核实的调试面板示例；不能由此推定所有历史 Demo 都已统一离线回退。Scene 生命周期和窗口隔离必须以当前 `SceneDelegate` 配置为准，不能从任意全局 Window 推导当前页面。
 
-### <span id="jobs-toc-heading-235" data-jobs-toc="v2">7.7、功能清单与实现证据 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-238" data-jobs-toc="v2">7.6、功能清单与实现证据 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 > 以下为 **2026-10-19 源码 / 声明覆盖**；“涉及”表示有实现或演示入口，不等于商业发布、系统权限或第三方服务已全部验收。
 
@@ -13030,7 +12972,7 @@ flowchart TD
 | 数据 / 日志脱敏 | 部分帮助函数，覆盖率待核实 | 日志和用户信息相关封装；发布前核对敏感字段输出，不将 Debug 日志能力视为全链路脱敏 |
 | 后端幂等、限流、熔断、锁、事务、追踪、灰度、对账 | 后端不适用 | 本仓未交付独立后端；客户端节流、防抖和任务编排不替代这些机制 |
 
-### <span id="jobs-toc-heading-236" data-jobs-toc="v2">7.8、业务文件、测试与代码行数占比 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-239" data-jobs-toc="v2">7.7、业务文件、测试与代码行数占比 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 **2026-10-19**，分母为“业务及自研基础代码 + 测试代码 + 配置与脚本”的物理行数，包含空行与注释；不是去注释 SLOC。自建 Pod 的 Jobs 源码属于分母，不能因管理位置改变就当作第三方。按各工作树 `git ls-files -z` 当前内容统计，不纳入未跟踪文件，剔除生成片段后计行。
 
@@ -13076,7 +13018,7 @@ pie showData
 
 复核行数使用的源码扩展：`.h .m .mm .swift .c .cc .cpp .hpp .dart .js .jsx .ts .tsx`；配置脚本扩展：`.command .sh .zsh .rb .py .ps1 .bat .yml .yaml .xcconfig .pbxproj .podspec .entitlements`，另含 `Podfile`、`Podfile.deps`、`Gemfile`、`Makefile`、`Rakefile`。依上述排除顺序分类，避免把资源 JSON / plist 全量计入业务；不可与采用不同扩展和 SLOC 算法的项目直接比较。
 
-### <span id="jobs-toc-heading-237" data-jobs-toc="v2">7.9、直接依赖清单与许可 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-240" data-jobs-toc="v2">7.8、直接依赖清单与许可 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 **2026-10-19**，以各本地 `Podfile.lock` 的 `DEPENDENCIES` 为已解析直接依赖依据，按 Pod **根名称**去重，subspec 与 `Stability` testspec 不重复加总；`PODS` 中仅传递依赖不计入总数。`main` **59** 个直接根依赖（本地手工目录 **3**、公共源 **56**）；`byPods` 在 2026-10-27 当前锁文件中为 **179** 个（非 `ManualBy` 本地模块 **110**、手工第三方本地模块 **14**、公共源 **55**）。110 是工程模块归属口径，不表示其中每一行代码的原始版权都属于 Jobs；受管第三方原文继续排除自研 LOC。两种形态直接声明数不同，不代表新增了等量业务功能。`main` 的 `longConnection` 函数虽有 Socket.IO 声明，但目标中未调用，不能据函数文本把它计入 main 已解析依赖。
 
@@ -13278,7 +13220,7 @@ pie showData
 | 漏洞状态 | 未进行覆盖全部直接与传递依赖的实时漏洞审计，结果未知；没有在本表列出漏洞不表示无已知漏洞 |
 | 本地 Pod 的来源 | 自建 Pod 的 `source :path` 或 `example.local` 首页不是可拉取私库地址；源码随当前仓库提供，使用表内相对路径与当前分支复现 |
 
-### <span id="jobs-toc-heading-238" data-jobs-toc="v2">7.10、运行、构建、测试与常见问题 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-241" data-jobs-toc="v2">7.9、运行、构建、测试与常见问题 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 在当前 OC 工程根目录运行；环境准备先安装符合 CI 基线的 Xcode 与其 iOS SDK、Ruby / CocoaPods，并按现有脚本自述检查网络及工具。先阅读 [Podfile](./Podfile) 和已有开发支持章节：依赖安装会联网、生成 Pods 工程并运行配置脚本，属于主动执行步骤，不是只读检查。
 
@@ -13330,6 +13272,28 @@ ruby ./Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_ver
 | `RACmetamacros.h` 等头文件问题 | 对照前文 ReactiveObjC 搜索路径 / Header Map 配置与 CI 诊断，不复制宏头覆盖第三方 |
 | 产物与日志 | 现有构建阶段会管理 `build/` 产物；临时 DerivedData 放 `./DerivedData/`，组件门禁输出 `work/JobsPodsStability/`，具体日志以脚本 README 与当次结果为准 |
 
-**本节统计核对范围**：文档统计与源码 / 配置静态核对、双 README 字节一致性、目录转换及新增图表语法验证；未因更新统计文档执行 `pod install`、Xcode 构建、设备运行或第三方生产服务测试。前文保留的历史构建记录有各自基线，不能替代当前源码全流程验收。设备安全启动门禁的构建与运行验证单独记录于[启动接入说明](./JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@JobsDeviceGuardLaunch/README.md#validation)，不扩展为全部 Demo 已通过运行验收。
+设备安全检查的构建步骤和运行结果见[启动接入说明](./JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@补充资料与示例/Demo@JobsDeviceGuardLaunch/README.md#validation)。
+
+## 八、<span id="github-actions">持续集成 [**GitHub Actions**](https://docs.github.com/actions)</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+[查看本仓运行记录](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions)。先选分支和提交，再选工作流。`main` 将组件直接编入主工程，`byPods` 使用本地 Pod。下面的执行步骤以本仓 `main` 的工作流为准，两种组件组织方式的差异见[构建配置与组件测试](#oc-build-details)。
+
+| 目的 | 工作流与运行记录 | 自动触发范围 |
+| --- | --- | --- |
+| 下载应用、定位编译或测试失败 | [Build Simulator App](./.github/workflows/build_simulator_app.yml) · [构建记录](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/workflows/build_simulator_app.yml) | 推送到 `main`、`byPods` 或向这两个分支发起拉取请求，无路径限制 |
+| 核对协议间的继承关系 | [Generate BaseProtocol Graph](./.github/workflows/generate_oc_protocol_graph.yml) · [制图记录](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/workflows/generate_oc_protocol_graph.yml) | 同样的分支范围，仅匹配协议头文件、工作流配置回归目录、制图脚本或制图工作流本身 |
+
+两条工作流均可手动运行。同一工作流、同一引用有新任务时，取消仍在执行的旧任务。只改根 README 会触发模拟器构建，协议图无需重画。
+
+### 8.1、<span id="oc-ci-build">获取模拟器应用与测试结果</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- `xcode-27` 运行器先检查工作流配置和源码是否加入相应目标，选择 Xcode 27，启动匹配的 iPhone 模拟器。
+- 用 Rust 1.95.0 编译 OCR 核心，按模拟器模式安装依赖，核查组件配置，执行 XCTest 和生产代码测试程序。通过后才构建、校验并压缩 Debug 主应用。
+- 在运行详情的 **Artifacts** 下载 `JobsOCBaseConfigDemo-Latest-Simulator.app-main`。新包上传前会清理同一引用的旧包。此包供 arm64 iOS 模拟器使用，真机安装需另行签名构建。
+- 如遇失败，先看首个失败步骤，再下载 `JobsOCBaseConfigDemo-Build-Logs-运行编号-尝试次数`。诊断步骤始终尝试上传当时已有的环境记录、构建日志和测试结果。诊断和应用均设置保留 14 天。
+
+### 8.2、<span id="oc-ci-graph">阅读与更新协议图</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+Ubuntu 24.04 运行器用[生成脚本](./Scripts/CI/generate_objc_protocol_graph.rb)读取 [BaseProtocol 头文件](./Libs/JobsOCBaseCustomizeUIKitCore/BaseProtocol)，生成 Mermaid 源文件，再渲染为 [PNG 关系图](./Libs/JobsOCBaseCustomizeUIKitCore/BaseProtocol/BaseProtocol-ProtocolGraph.png)。两份文件随 `BaseProtocol-ProtocolGraph` 制品保留 14 天。拉取请求只提供制品。推送或手动运行时，若图片有变化，工作流会提交并推送图片。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

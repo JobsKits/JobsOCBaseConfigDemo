@@ -2,7 +2,16 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、头像文字和底色](#behavior)
+- [二、工程接入](#integration)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 

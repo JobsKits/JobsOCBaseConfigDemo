@@ -17,8 +17,6 @@
 "/Libs/OCBaseConfig/JobsMixFunc/JobsOCTimerMgr/README.md" filter=jobs-markdown-toc
 "/Libs/OCBaseConfig/JobsMixFunc/UITabBarCtr/\350\207\252\345\256\232\344\271\211 UITabBarController.md/\350\207\252\345\256\232\344\271\211 UITabBarController.md/README.md" filter=jobs-markdown-toc
 "/Libs/OCBaseConfig/JobsOCDefs/README.md" filter=jobs-markdown-toc
-"/JobsOCBaseConfigDemo/\344\270\232\345\212\241\351\200\273\350\276\221/\345\212\237\350\203\275\346\250\241\345\235\227/Demo@JobsDeviceDescription/README.md" filter=jobs-markdown-toc
-"/JobsOCBaseConfigDemo/\344\270\232\345\212\241\351\200\273\350\276\221/\345\212\237\350\203\275\346\250\241\345\235\227/Demo@JobsDeviceGuardLaunch/README.md" filter=jobs-markdown-toc
 "/Libs/\346\236\204\345\273\272\345\267\245\345\205\267/JobsAppIconRibbon/README.md" filter=jobs-markdown-toc
 "/JobsOCBaseConfigDemo/\345\205\266\344\273\226/\351\205\215\347\275\256info.plist/README.md" filter=jobs-markdown-toc
 "/OCDoc.md/OC\345\267\245\347\250\213\351\241\271\347\233\256\346\241\206\346\236\266\351\205\215\347\275\256\346\226\271\346\241\210@Jobs.md/OC\345\267\245\347\250\213\351\241\271\347\233\256\346\241\206\346\236\266\351\205\215\347\275\256\346\226\271\346\241\210@Jobs.md" filter=jobs-markdown-toc
@@ -76,7 +74,6 @@
 "/Scripts/Tests/ProjectMembership/README.md" filter=jobs-markdown-toc
 "/Scripts/Tests/ProjectMembership/validate_membership.rb/README.md" filter=jobs-markdown-toc
 "/Scripts/Tests/ProjectMembership/regression.rb/README.md" filter=jobs-markdown-toc
-"/JobsOCBaseConfigDemo/\344\270\232\345\212\241\351\200\273\350\276\221/\345\212\237\350\203\275\346\250\241\345\235\227/Demo@ARKit/README.md" filter=jobs-markdown-toc
 "/Scripts/ScriptsByPods/Cocoapods\347\233\270\345\205\263\350\204\232\346\234\254/README.md" filter=jobs-markdown-toc
 "/Scripts/ScriptsByPods/\350\207\252\345\212\250\345\214\226\346\265\213\350\257\225\347\233\270\345\205\263\350\204\232\346\234\254/jobs_pods_stability_audit.rb/README.md" filter=jobs-markdown-toc
 "/Scripts/ScriptsByPods/\350\207\252\345\212\250\345\214\226\346\265\213\350\257\225\347\233\270\345\205\263\350\204\232\346\234\254/jobs_pods_stability_audit.rb/Tests/run_regression.rb/README.md" filter=jobs-markdown-toc
@@ -116,7 +113,18 @@
 "/JobsOCBaseConfigDemo/\344\270\232\345\212\241\351\200\273\350\276\221/Demo@\345\212\237\350\203\275\345\210\227\350\241\250/Section@\347\263\273\347\273\237\350\203\275\345\212\233\344\270\216\345\244\232\345\252\222\344\275\223/README.md" filter=jobs-markdown-toc
 "/JobsOCBaseConfigDemo/\344\270\232\345\212\241\351\200\273\350\276\221/Demo@\345\212\237\350\203\275\345\210\227\350\241\250/Section@\350\241\245\345\205\205\350\265\204\346\226\231\344\270\216\347\244\272\344\276\213/README.md" filter=jobs-markdown-toc
 "/JobsOCBaseConfigDemo/\344\270\232\345\212\241\351\200\273\350\276\221/Demo@\345\212\237\350\203\275\345\210\227\350\241\250/Section@\351\230\277\351\207\214\345\267\264\345\267\264\347\237\242\351\207\217\345\233\276\346\240\207\345\272\223/README.md" filter=jobs-markdown-toc
-# jobs-markdown-toc:end
-"/JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@ARKit/README.md" filter=jobs-markdown-toc
-
 "/Tests/CoreData/README.md" filter=jobs-markdown-toc
+"/JobsOCBaseConfigDemo/\344\270\232\345\212\241\351\200\273\350\276\221/Demo@\345\212\237\350\203\275\345\210\227\350\241\250/Section@\344\270\232\345\212\241\346\250\241\345\235\227\344\270\216\351\241\265\351\235\242/Demo@ARKit/README.md" filter=jobs-markdown-toc
+"/JobsOCBaseConfigDemo/\344\270\232\345\212\241\351\200\273\350\276\221/Demo@\345\212\237\350\203\275\345\210\227\350\241\250/Section@\350\241\245\345\205\205\350\265\204\346\226\231\344\270\216\347\244\272\344\276\213/Demo@JobsDeviceDescription/README.md" filter=jobs-markdown-toc
+"/JobsOCBaseConfigDemo/\344\270\232\345\212\241\351\200\273\350\276\221/Demo@\345\212\237\350\203\275\345\210\227\350\241\250/Section@\350\241\245\345\205\205\350\265\204\346\226\231\344\270\216\347\244\272\344\276\213/Demo@JobsDeviceGuardLaunch/README.md" filter=jobs-markdown-toc
+"/JobsOCBaseConfigDemo/\344\270\232\345\212\241\351\200\273\350\276\221/\346\216\247\345\210\266\345\231\250/ViewController@1/JobsOCRecentDemosVC/README.md" filter=jobs-markdown-toc
+"/JobsOCBaseConfigDemo/\344\270\232\345\212\241\351\200\273\350\276\221/\346\216\247\345\210\266\345\231\250/ViewController@1/JobsOCWorldClockVC/README.md" filter=jobs-markdown-toc
+"/Libs/OCBaseConfig/JobsMixFunc/JobsAvatarInitials/README.md" filter=jobs-markdown-toc
+"/Libs/OCBaseConfig/JobsMixFunc/JobsOCSearcher/README.md" filter=jobs-markdown-toc
+"/Scripts/ScriptsByAI.command/README.md" filter=jobs-markdown-toc
+"/Scripts/ScriptsByPods/jobs_pod_output.rb/README.md" filter=jobs-markdown-toc
+"/Scripts/tools/\343\200\220MacOS\343\200\221websocket_chat.command/README.md" filter=jobs-markdown-toc
+"/Scripts/\343\200\220MacOS\343\200\221\345\220\257\345\212\250JSON_SERVER.command/README.md" filter=jobs-markdown-toc
+"/\351\241\271\347\233\256\347\233\270\345\205\263\346\212\245\345\221\212/\345\244\264\345\203\217\344\274\270\347\274\251\344\270\216\345\216\206\345\217\262\350\275\256\346\222\255\351\234\200\346\261\202.md" filter=jobs-markdown-toc
+"/\351\241\271\347\233\256\347\233\270\345\205\263\346\212\245\345\221\212/\350\257\255\351\237\263\346\266\210\346\201\257\344\270\216\345\200\215\351\200\237\346\222\255\346\224\276\351\234\200\346\261\202.md" filter=jobs-markdown-toc
+# jobs-markdown-toc:end

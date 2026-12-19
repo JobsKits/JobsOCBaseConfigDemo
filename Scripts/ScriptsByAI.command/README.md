@@ -2,11 +2,21 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、安装清单](#skills)
+- [二、运行与检查](#run)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
-## 🔥 前言
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
 同步 Objective-C / CocoaPods 工程所需的项目级 Codex Skills。
 

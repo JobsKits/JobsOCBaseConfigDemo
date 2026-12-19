@@ -2,7 +2,21 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、可以体验什么](#features)
+- [二、打开与操作](#usage)
+  - [2.1、先用预览练习](#practice)
+  - [2.2、再体验真实 AR](#real-ar)
+- [三、如何理解这些 API](#concepts)
+- [四、源码与验证边界](#source)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 

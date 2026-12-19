@@ -18,8 +18,6 @@
     "Libs/OCBaseConfig/JobsMixFunc/JobsOCTimerMgr/README.md",
     "Libs/OCBaseConfig/JobsMixFunc/UITabBarCtr/自定义 UITabBarController.md/自定义 UITabBarController.md/README.md",
     "Libs/OCBaseConfig/JobsOCDefs/README.md",
-    "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@JobsDeviceDescription/README.md",
-    "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@JobsDeviceGuardLaunch/README.md",
     "Libs/构建工具/JobsAppIconRibbon/README.md",
     "JobsOCBaseConfigDemo/其他/配置info.plist/README.md",
     "OCDoc.md/OC工程项目框架配置方案@Jobs.md/OC工程项目框架配置方案@Jobs.md",
@@ -77,7 +75,6 @@
     "Scripts/Tests/ProjectMembership/README.md",
     "Scripts/Tests/ProjectMembership/validate_membership.rb/README.md",
     "Scripts/Tests/ProjectMembership/regression.rb/README.md",
-    "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@ARKit/README.md",
     "Scripts/ScriptsByPods/Cocoapods相关脚本/README.md",
     "Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_audit.rb/README.md",
     "Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_audit.rb/Tests/run_regression.rb/README.md",
@@ -117,6 +114,19 @@
     "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@直播项目相关/README.md",
     "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@系统能力与多媒体/README.md",
     "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@补充资料与示例/README.md",
-    "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@阿里巴巴矢量图标库/README.md"
+    "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@阿里巴巴矢量图标库/README.md",
+    "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@业务模块与页面/Demo@ARKit/README.md",
+    "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@补充资料与示例/Demo@JobsDeviceDescription/README.md",
+    "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@补充资料与示例/Demo@JobsDeviceGuardLaunch/README.md",
+    "JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/JobsOCRecentDemosVC/README.md",
+    "JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/JobsOCWorldClockVC/README.md",
+    "Libs/OCBaseConfig/JobsMixFunc/JobsAvatarInitials/README.md",
+    "Libs/OCBaseConfig/JobsMixFunc/JobsOCSearcher/README.md",
+    "Scripts/ScriptsByAI.command/README.md",
+    "Scripts/ScriptsByPods/jobs_pod_output.rb/README.md",
+    "Scripts/tools/【MacOS】websocket_chat.command/README.md",
+    "Scripts/【MacOS】启动JSON_SERVER.command/README.md",
+    "项目相关报告/头像伸缩与历史轮播需求.md",
+    "项目相关报告/语音消息与倍速播放需求.md"
   ]
 }
