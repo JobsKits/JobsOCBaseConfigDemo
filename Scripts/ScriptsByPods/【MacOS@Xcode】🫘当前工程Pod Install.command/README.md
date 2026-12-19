@@ -2,11 +2,19 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [一、用途](#jobs-toc-heading-1)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
-## 一、用途
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、用途</span><!-- jobs-toc:heading-end -->
 
 Xcode 的「🫘当前工程 · Pod Install」从工程根目录启动 [本入口](<./【MacOS@Xcode】🫘当前工程Pod Install.command>)。脚本按原样传递参数、输出和退出状态。
 

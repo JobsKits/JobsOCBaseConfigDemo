@@ -2,9 +2,19 @@
 
 ![Jobs 出品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
 
-## 一、启动
+- [一、启动](#jobs-toc-heading-1)
+- [二、手机和终端互发消息](#jobs-toc-heading-2)
+- [三、体检与移植](#jobs-toc-heading-3)
+
+</details>
+<!-- jobs-toc:end -->
+
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、启动</span><!-- jobs-toc:heading-end -->
 
 在 Finder 双击 `【MacOS】websocket_chat.command`。从本工程根目录也可以运行以下命令。
 
@@ -14,7 +24,7 @@
 
 按回车后，脚本通过运行版本命令检查已有的 Dart SDK。找不到可用 SDK 时，输入大写 `YES` 才会下载并校验官方稳定版独立 SDK，安装到 `~/Library/Application Support/JobsWebSocketChat/SDKs/`。仅中国大陆出口优先使用 CFUG 归档，版本和 SHA-256 来自官方。境外和地区未知时只在官方地址间重试，连续 20 秒低于 64 KiB/s 时尝试备用线路。直接回车可取消。该目录中的健康 SDK 可被其他工程的联调工具复用。[Dart SDK 下载说明](https://dart.dev/get-dart/archive)
 
-## 二、手机和终端互发消息
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、手机和终端互发消息</span><!-- jobs-toc:heading-end -->
 
 - 让 iPhone 和 Mac 连入可互访的同一 Wi‑Fi。确认终端打印的地址为 `ws://192.168.1.15:8765`，在「功能实验室 → 数据、网络与文本 → WebSocket 双向通信」直接点「连接」。本 Demo 固定使用上述地址。首次出现 iOS 的本地网络权限提示时点「允许」。
 - 等待手机显示「已连接」，输入文字后点「发送」，Mac 终端应显示收到的内容。再在 Mac 终端输入一行并回车，手机操作日志应显示收到的内容。
@@ -26,7 +36,7 @@
 "./Scripts/【MacOS】websocket_chat.command/【MacOS】websocket_chat.command" 8766
 ```
 
-## 三、体检与移植
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">三、体检与移植</span><!-- jobs-toc:heading-end -->
 
 只检查 Dart 是否可用时，使用 `--check`。
 

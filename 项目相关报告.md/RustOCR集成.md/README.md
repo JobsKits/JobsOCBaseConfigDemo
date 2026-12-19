@@ -2,7 +2,22 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、入口与行为资产](#assets)
+- [二、源码位置与验收入口](#implementation)
+- [三、验证边界](#validation)
+- [四、源码交付与本地编译](#source-delivery)
+- [五、整页阅读与相机输入](#ocr-ui-camera)
+- [七、中英混排核心与源码状态](#mixed-script-source-20261117)
+- [六、三主题选择与验证](#jobs-toc-heading-8)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
@@ -89,7 +104,7 @@
 
 <a id="🔚" href="#前言">我是有底线的➤点我回到首页</a>
 
-## 六、三主题选择与验证
+## <span id="jobs-toc-heading-8" data-jobs-toc="v2">六、三主题选择与验证</span><!-- jobs-toc:heading-end -->
 
 | 资产 | 当前实现与默认 | 持久化／生命周期／验证 |
 | --- | --- | --- |
