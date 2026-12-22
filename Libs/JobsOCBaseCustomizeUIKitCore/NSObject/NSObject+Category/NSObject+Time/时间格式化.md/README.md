@@ -5,12 +5,17 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、NSDateFormatter](#jobs-toc-heading-1)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、NSDateFormatter](#jobs-toc-heading-2)
 
 </details>
 <!-- jobs-toc:end -->
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、NSDateFormatter <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：48（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、NSDateFormatter <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 日期格式字符串是由不同的格式符号组成的，每个符号代表日期或时间的一部分
 

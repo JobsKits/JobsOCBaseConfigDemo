@@ -19,6 +19,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：14（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 为直接集成在主工程的组件提供稳定性验收适配，与本地 Pod 形态共用进程超时、源码指纹、结果检查及宿主权限合同。本模块由[上级验收入口](../README.md)加载，不单独作为命令行入口。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、清单与目标归属 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

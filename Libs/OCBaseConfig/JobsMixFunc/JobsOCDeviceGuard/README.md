@@ -22,6 +22,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：55（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本组件直接集成于 [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 主工程，通过文件系统、当前进程加载镜像和可选沙盒写探测生成证据报告与 `shouldRestrict` 建议。宿主已在首个业务启动步骤同步检测，命中 `isJailbroken` 时停止后续显式业务初始化，由 Scene 创建全屏原生拦截页；登录、支付或每次请求没有单独的拦截器。检测只能在应用运行后由宿主调用，无法阻止系统安装应用，也不能证明未命中设备一定安全。
 
 ## 一、<span id="integration">主工程集成与调用</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

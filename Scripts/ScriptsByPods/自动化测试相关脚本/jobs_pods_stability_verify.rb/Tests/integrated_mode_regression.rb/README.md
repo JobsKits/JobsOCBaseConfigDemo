@@ -18,6 +18,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：18（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 用临时 [**Xcode**](https://developer.apple.com/xcode/) 工程验证主工程集成形态的组件验收适配。夹具包含应用、单元测试、真实磁盘源码及文件同步组，不运行 `xcodebuild`、依赖安装或设备测试。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、覆盖范围 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

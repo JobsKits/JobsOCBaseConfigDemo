@@ -29,7 +29,17 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：56（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 `pod_boundary_audit.rb` 是一个面向 `JobsByPods` 的 [**Ruby**](https://www.ruby-lang.org) 审计脚本，用来按当前约定扫描本地 Pod 的 `Core / Support` 边界问题，并可选择性地自动修整一批安全改动。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+- 适合本地 Pod 已经按 `Core` / `Support` 分层，但长期演化后边界变脏的仓库。
+- 适合提取本地 Pod 之后，开始出现“头文件越界暴露”“Support 被编进公共 API”这类编译问题的情况。
+- 适合先做一轮规则化收口，再决定哪些基础类该从 `Support` 提升到 `Core`。
+
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、脚本能力 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 它主要解决三件事：
 
@@ -41,14 +51,6 @@
 
 - 如果是当前 Pod 自己引用自己的公开头文件，不要求额外写双通道保护。
 - 双通道保护主要用于“别的本地 Pod”或“外部第三方 Pod”的头文件引用。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-- 适合本地 Pod 已经按 `Core` / `Support` 分层，但长期演化后边界变脏的仓库。
-- 适合提取本地 Pod 之后，开始出现“头文件越界暴露”“Support 被编进公共 API”这类编译问题的情况。
-- 适合先做一轮规则化收口，再决定哪些基础类该从 `Support` 提升到 `Core`。
-
-## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、脚本能力 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 能力 | 说明 |
 | --- | --- |

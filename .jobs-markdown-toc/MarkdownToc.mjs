@@ -229,12 +229,46 @@ function headingEntries(source) {
   return { entries, edits };
 }
 
+const LINE_COUNT_NOTE = '（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）';
+
+// Count the local [toc] form so expanding the directory never changes the figure.
+export function withLineCount(source, insert = false) {
+  if (!insert && !source.includes('当前总行数')) return source;
+  const heading = scan(source).find(event => event.kind === 'heading' &&
+    /^(?:[一二三四五六七八九十零〇\d]+[、.．])?前言$/.test(inlineText(event.raw).replace(/[\s🔥🔼🔽\uFE0F]/gu, '')));
+  if (!heading) return source;
+
+  const lines = linesOf(source);
+  let index = lines.findIndex(line => line.end === heading.end);
+  if (!/^ {0,3}#/.test(heading.text) && /^ {0,3}(?:=+|-+)\s*$/.test(lines[index + 1]?.text ?? '')) index++;
+  const end = lines[index].end;
+  let first = index + 1;
+  while (first < lines.length && !lines[first].text.trim()) first++;
+  const text = lines[first]?.text.trimEnd() ?? '';
+  const field = /^ {0,3}(?:>[ \t]*)?当前总行数[：:][ \t]*(?:\d+[ \t]*行?)?$/.test(
+    text.endsWith(LINE_COUNT_NOTE) ? text.slice(0, -LINE_COUNT_NOTE.length).trimEnd() : text);
+  if (!field && !insert) return source;
+
+  // Legacy script READMEs sometimes put an old field after the first bullet.
+  const move = !field && /^ {0,3}[-*+]\s+(?![\s<`~])/.test(text) && lines[first + 1]?.text === '' &&
+    /^>\s*当前总行数：\s*(?:\d+\s*行?)?$/.test(lines[first + 2]?.text ?? '');
+  const count = lines.filter(line => !/^\s*(?:$|#|`{3,}|~{3,})/.test(line.text)).length + (field || move ? 0 : 1);
+  const row = `> 当前总行数：${count}${LINE_COUNT_NOTE}`;
+  if (field) return source.slice(0, lines[first].start) + row + source.slice(lines[first].end);
+  if (move) source = source.slice(0, lines[first].end) + source.slice(lines[first + 2].end);
+
+  const tail = source.slice(end);
+  const eol = tail.match(/^\r?\n/)?.[0] ?? source.match(/\r?\n/)?.[0] ?? '\n';
+  const gap = /^\r?\n[^\r\n]/.test(tail) ? eol : '';
+  return source.slice(0, end) + eol + eol + row + gap + tail;
+}
+
 export function smudgeMarkdown(source) {
-  return sourceForm(source);
+  return withLineCount(sourceForm(source));
 }
 
 export function cleanMarkdown(source) {
-  const local = sourceForm(source);
+  const local = smudgeMarkdown(source);
   const tokens = scan(local).filter(event => event.kind === 'toc');
   if (!tokens.length) return local;
   const eol = local.includes('\r\n') ? '\r\n' : '\n';
@@ -273,12 +307,25 @@ function decode(bytes) {
   return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
 }
 
+// Files without [toc] get only the effective-line statistic.
+const countOnly = new Set();
+
+function currentDocument(file, source) {
+  if (!countOnly.has(file)) return checkMarkdown(source);
+  return source.includes(LINE_COUNT_NOTE) && withLineCount(source, true) === source &&
+    !inspectMarkdown(source).tocCount && cleanMarkdown(source) === source;
+}
+
 function managedFiles() {
   const file = path.join(ROOT, MANIFEST);
   if (!fs.existsSync(file) && SCRIPT === 'Scripts/MarkdownToc.mjs') return ['README.md'];
   const manifest = JSON.parse(decode(fs.readFileSync(file)));
   if (manifest.version !== 1 || !Array.isArray(manifest.files) || !manifest.files.length) throw new Error('目录清单缺失或无效。');
-  const files = manifest.files;
+  const extra = manifest.countOnly ?? [];
+  if (!Array.isArray(extra)) throw new Error('行数清单格式无效。');
+  countOnly.clear();
+  for (const file of extra) countOnly.add(file);
+  const files = [...manifest.files, ...extra];
   if (new Set(files).size !== files.length || files.some(value => typeof value !== 'string' ||
     path.posix.isAbsolute(value) || value.includes('\\') || value.split('/').some(part => !part || part === '.' || part === '..') || !/\.md$/i.test(value))) {
     throw new Error('目录清单路径重复、越界或不是 .md 文档。');
@@ -365,7 +412,7 @@ function sourceUpdates(files) {
   return files.map(file => {
     const before = readDocument(file);
     const after = smudgeMarkdown(before);
-    if (!checkMarkdown(cleanMarkdown(after))) throw new Error(`文档没有有效 [toc]，未修改文件：${file}`);
+    if (!currentDocument(file, cleanMarkdown(after))) throw new Error(`文档的目录或行数标记无效，未修改文件：${file}`);
     return { file, before, after };
   });
 }
@@ -517,25 +564,25 @@ function main(args) {
     const files = managedFiles();
     for (const file of files) {
       try {
-        if (!checkMarkdown(decode(git(['show', `:${file}`], { encoding: 'buffer' })))) errors.push(file);
+        if (!currentDocument(file, decode(git(['show', `:${file}`], { encoding: 'buffer' })))) errors.push(file);
       } catch (error) { errors.push(`${file}（未暂存、已删除或格式错误）`); }
     }
-    if (errors.length) throw new Error(`暂存区目录缺失或过期；请整文件暂存对应文档：\n${errors.join('\n')}`);
-    console.log(`暂存区 ${files.length} 份文档的目录与其正文一致。`);
+    if (errors.length) throw new Error(`暂存区目录或行数缺失或过期；请整文件暂存对应文档：\n${errors.join('\n')}`);
+    console.log(`暂存区 ${files.length} 份文档的目录或行数校验通过。`);
   } else if (mode === 'verify') {
     requireRepository();
     const files = managedFiles();
     for (const file of files) {
       const source = readDocument(file);
       if (source !== smudgeMarkdown(source)) {
-        throw new Error(`本地仍为生成目录形态：${file}；请运行 node ${SCRIPT} restore 后复查。`);
+        throw new Error(`本地目录或行数需要刷新：${file}；请运行 node ${SCRIPT} restore 后复查。`);
       }
       const generated = cleanMarkdown(source);
-      if (!inspectMarkdown(source).tocCount || smudgeMarkdown(generated) !== smudgeMarkdown(source) || cleanMarkdown(generated) !== generated) {
+      if (!currentDocument(file, generated) || smudgeMarkdown(generated) !== source || cleanMarkdown(generated) !== generated) {
         throw new Error(`文档转换往返验证失败：${file}`);
       }
     }
-    console.log(`工作区 ${files.length} 份文档均为本地 [toc]，转换往返与幂等验证通过；未修改文件或暂存区。`);
+    console.log(`工作区 ${files.length} 份文档的本地目录和行数正常，转换往返与幂等验证通过；未修改文件或暂存区。`);
   } else if (mode === 'status') {
     requireRepository();
     for (const key of KEYS) {

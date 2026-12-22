@@ -2,11 +2,24 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
-[toc]
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、代码地图](#map)
+- [二、C 接口约定](#abi)
+- [三、构建与测试](#build)
+
+</details>
+<!-- jobs-toc:end -->
 
 ---
 
 ## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：29（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 图片识别在本地执行，模型、词表和语言模型由应用随包提供。算法参考 [Indra OCR](https://github.com/datalab-to/indra)，模型归属保持不变。
 

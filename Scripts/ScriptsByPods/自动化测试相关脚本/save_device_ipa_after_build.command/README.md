@@ -21,6 +21,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：45（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 把 [**Xcode**](https://developer.apple.com/xcode/) 已构建的主 App 复制为标准 `Payload/<App>.app` 快照，并压缩为真机或模拟器 IPA。脚本不负责源码构建、Archive 或正式分发导出。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、目录与产物 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

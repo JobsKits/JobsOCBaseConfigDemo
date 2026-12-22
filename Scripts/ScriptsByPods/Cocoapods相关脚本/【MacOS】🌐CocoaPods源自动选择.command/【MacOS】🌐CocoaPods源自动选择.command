@@ -321,6 +321,8 @@ jobs_terminal_style_bootstrap() {
        env | LC_ALL=C grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
         return 0
     fi
+    # Apple 终端支持 ANSI 文字颜色，跳过可能失答并吞掉按键的调色板查询。
+    [ "${TERM_PROGRAM:-}" = Apple_Terminal ] && return 0
     case ${JOBS_TERMINAL_STYLE_OWNER:-} in
         ''|*[!0-9]*) ;;
         *)
@@ -501,9 +503,7 @@ show_script_intro_and_wait() {
 log_message() {
   local message="[$(/bin/date '+%Y-%m-%d %H:%M:%S')] $1"
   local visible="$message" code='' tone=31 styled=''
-  if [[ -t 2 && -n "${TERM:-}" && "$TERM" != dumb && ${+NO_COLOR} == 0 &&
-        "${PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 &&
-        "$message" =~ '退出码：([0-9]+)' ]]; then
+  if [[ -t 2 ]] && jobs_prompt_color_ready && [[ "$message" =~ '退出码：([0-9]+)' ]]; then
     code="$match[1]"
     [[ "$code" != 0 ]] || tone=32
     styled=$'\e['"${tone}m$code"$'\e[0m'

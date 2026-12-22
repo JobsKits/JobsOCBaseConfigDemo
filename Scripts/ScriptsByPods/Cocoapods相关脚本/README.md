@@ -18,6 +18,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：12（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本目录集中管理 [**CocoaPods**](https://cocoapods.org/) 安装、更新、网络与 Specs 源选择、依赖报告和边界检查。各入口保留同名脚本包，移动或复制时保留整个包。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、入口与挂载 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

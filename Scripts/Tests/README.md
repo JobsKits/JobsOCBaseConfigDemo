@@ -2,6 +2,10 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：7（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 ## 一、回归入口
 
 - [WorkflowConfiguration](./WorkflowConfiguration/README.md)用 Ruby 隔离验证工作流配置、Xcode 选择及协议图生成。

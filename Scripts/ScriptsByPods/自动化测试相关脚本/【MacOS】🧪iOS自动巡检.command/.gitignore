@@ -1,3 +1,4 @@
+# iOS 自动巡检脚本将本机运行报告留在当前脚本目录，不随脚本分发。
 /Reports/
 # 保留 Runner 必需的共享 Scheme，兼容宿主工程忽略 *.xcscheme 的规则。
 !/Runner/JobsCrashCrawler.xcodeproj/xcshareddata/xcschemes/JobsCrashCrawler.xcscheme

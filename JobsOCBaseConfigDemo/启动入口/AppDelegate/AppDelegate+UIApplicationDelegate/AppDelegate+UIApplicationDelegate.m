@@ -50,13 +50,17 @@ didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     // 当前最低部署版本为 iOS 16.6，窗口统一交给 SceneDelegate。
     return YES;
 }
-/// 一进入App就横屏 【此方法会执行多次】
+/// 首页跟随窗口方向，横屏演示页仍可显式指定方向。
 - (UIInterfaceOrientationMask)application:(UIApplication *)application
   supportedInterfaceOrientationsForWindow:(UIWindow *)window {
     if (JobsOCDeviceGuardLaunchGate.decision.blocked) {
         return UIInterfaceOrientationMaskPortrait;
     }
-    return JobsAppTool.jobsDeviceOrientation == DeviceOrientationLandscape ? JobsAppTool.currentInterfaceOrientationMask : UIInterfaceOrientationMaskPortrait;
+    if (JobsAppTool.jobsDeviceOrientation == DeviceOrientationLandscape && JobsAppTool.currentInterfaceOrientationMask) {
+        return JobsAppTool.currentInterfaceOrientationMask;
+    };return window.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiomPad
+        ? UIInterfaceOrientationMaskAll
+        : UIInterfaceOrientationMaskAllButUpsideDown;
 }
 /// 系统版本低于iOS13.0的设备
 -(jobsByUIApplicationBlock _Nonnull)applicationDidEnterBackground{

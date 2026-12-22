@@ -18,6 +18,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：14（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 同步 Objective-C / CocoaPods 工程所需的项目级 Codex Skills。
 
 ## 一、<span id="skills">安装清单</span>

@@ -19,6 +19,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：21（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 `sync_catalog.rb` 只维护当前工程的 `Coverage/routes.json`、`Flows.json`、`SourceAudit.json`：修正已经确认的目录归档路径，按真实 Markdown 打包器重建文档页注册，并重新冻结当前输入哈希。静态登记和计划验证不代表 App、模拟器或设备上的流程已经执行。
 
 ## 一、<span id="usage">使用方式</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

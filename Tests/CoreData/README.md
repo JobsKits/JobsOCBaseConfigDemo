@@ -20,6 +20,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：27（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本目录以 [**MacOS**](https://www.apple.com/macos/) 命令行可执行文件，将实际生产存储层与测试源码一起编译，使用 [**Core Data**](https://developer.apple.com/documentation/coredata) 模型和真实 [**SQLite**](https://www.sqlite.org/) 文件验证行为。测试不启动 App、不操作既有 App 数据库，不代表 iOS 主工程构建或界面交互已验收。OC 新旧工程使用同源 Store、模型及测试。
 
 ## 一、<span id="sources">源码与隔离边界</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
@@ -61,7 +63,7 @@ printf 'exit=%s\nartifacts=%s\n' "$jobs_store_test_status" "$jobs_store_test_dir
 
 ## 四、<span id="verification">已验与待验</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-2026-11-16已在 OC 新工程根目录使用上述实际 Store 和模型完成27项断言，OC 老工程的 Store、模型和测试与其逐字一致；这属于一轮 MacOS 存储层集成验证，不宣称分别运行了两个 App 或两个独立平台。主 App 构建、模型与图标入包、首页／搜索／最近使用入口、iOS 页面 CRUD、前后台、重启和主题／语言效果仍按[本工程资产表](../../项目相关报告/App骨架功能盘点.md#coredata-assets)分项登记。
+2026-11-16已在 OC 新工程根目录使用上述实际 Store 和模型完成27项断言，OC 老工程的 Store、模型和测试与其逐字一致；这属于一轮 MacOS 存储层集成验证，不宣称分别运行了两个 App 或两个独立平台。主 App 构建、模型与图标入包、首页／搜索／最近使用入口、iOS 页面 CRUD、前后台、重启和主题／语言效果仍按[本工程资产表](../../.项目相关报告/App骨架功能盘点.md#coredata-assets)分项登记。
 
 <a id="🔚" href="#前言">返回首页</a>
 

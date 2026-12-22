@@ -20,9 +20,13 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-本包随 iOS 工程保存在 `ScriptsByPods` 内，主脚本与说明集中在同一目录。各工程使用相同的通用实现与一个名为 `🫘当前工程 · Pod Install` 的 Xcode Behavior，识别当前打开的工程并运行 `pod install`。选择菜单后打开 [**Terminal**](https://support.apple.com/guide/terminal/welcome/mac)，先列出工程、Podfile 目录和两种模式的区别，只在末尾提示一次按键。**直接回车执行基础安装，输入全大写 `YES` 后回车执行完整流程**。两种模式均在集成完成后自动恢复 Xcode PIF 会话。其它输入、`Ctrl+C` 或输入结束（EOF）均取消。复制本工程及 `ScriptsByPods` 即包含入口，不需要取得工程外脚本库。
+> 当前总行数：44（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+本包随 iOS 工程保存在 `ScriptsByPods` 内，主脚本与说明集中在同一目录。各工程使用相同的通用实现与一个名为 `🫘当前工程 · Pod Install` 的 Xcode Behavior，识别当前打开的工程并运行 `pod install`。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、功能与作用范围 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+选择菜单后打开 [**Terminal**](https://support.apple.com/guide/terminal/welcome/mac)，先列出工程、Podfile 目录和两种模式的区别，只在末尾提示一次按键。**直接回车执行基础安装，输入全大写 `YES` 后回车执行完整流程**。两种模式均在集成完成后自动恢复 Xcode PIF 会话。其它输入、`Ctrl+C` 或输入结束（EOF）均取消。复制本工程及 `ScriptsByPods` 即包含入口，不需要取得工程外脚本库。
 
 | 入口 / 模式 | 当前行为 |
 | --- | --- |

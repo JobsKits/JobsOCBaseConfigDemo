@@ -20,11 +20,13 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：42（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本包与 [Pod Install 入口](<../【MacOS@Xcode】🫘当前工程Pod Install.command/README.md>)并列保存在 iOS 工程的 `Scripts/ScriptsByPods/` 中。真实脚本与本说明位于同名目录，不调用 Pod Install 脚本或工程外脚本库。识别当前工程后运行不带 Pod 名称的 `pod update`。
 
-终端先列出工程、Podfile 目录和两种模式的区别，只在末尾提示一次按键。**直接回车执行基础更新，输入全大写 `YES` 后回车执行完整流程**。其它输入、`Ctrl+C` 或输入结束（EOF）均取消。`pod update` 会按 Podfile 允许的版本范围重新解析全部依赖，可能下载依赖并更新 `Pods/`、`Podfile.lock` 和工作空间；这与日常优先复用锁定版本的 `pod install` 不同。
-
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、功能与作用范围 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+终端先列出工程、Podfile 目录和两种模式的区别，只在末尾提示一次按键。**直接回车执行基础更新，输入全大写 `YES` 后回车执行完整流程**。其它输入、`Ctrl+C` 或输入结束（EOF）均取消。`pod update` 会按 Podfile 允许的版本范围重新解析全部依赖，可能下载依赖并更新 `Pods/`、`Podfile.lock` 和工作空间；这与日常优先复用锁定版本的 `pod install` 不同。
 
 | 入口 / 模式 | 当前行为 |
 | --- | --- |

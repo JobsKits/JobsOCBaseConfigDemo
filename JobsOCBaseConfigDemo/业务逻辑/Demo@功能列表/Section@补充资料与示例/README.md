@@ -17,6 +17,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：19（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 这里存放当前首页注册表没有直接列出的示例源码和辅助资料。
 
 ## 一、<span id="contents">内容与入口</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

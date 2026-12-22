@@ -1,5 +1,9 @@
 # <span id="前言">JobsIconfont</span>
 
+## 🔥 前言
+
+> 当前总行数：38（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 `JobsIconfont` 是面向 Objective-C iOS 业务层的 iconfont 全功能门面。业务代码只使用框架提供的资源常量或语义枚举，不直接维护 URL、Unicode、字体文件名、SDWebImage 配置和错误兜底。
 
 ## 能力 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

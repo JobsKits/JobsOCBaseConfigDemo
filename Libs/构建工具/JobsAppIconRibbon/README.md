@@ -23,13 +23,15 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：78（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 本目录为 OC 老工程直接集成的 App 图标环境绶带模块。它在构建期为原始 AppIcon 生成带 `DEBUG`、`RELEASE` 或自定义环境文案的派生图标，不依赖本地 Pod。
 
 该能力只参与 [**Xcode**](https://developer.apple.com/xcode) 构建，不包含 App 运行时代码，也不需要在 [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 中调用。
 
-工具统一放在工程的 `Libs/构建工具` 下。独立调用从脚本祖先的 Podfile 定位工程，默认读取模块根的 `JobsAppIconRibbon.config`；显式环境参数仍可覆盖。原图路径继续相对工程根目录，生成器不修改原图。
-
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、当前工程使用方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+工具统一放在工程的 `Libs/构建工具` 下。独立调用从脚本祖先的 Podfile 定位工程，默认读取模块根的 `JobsAppIconRibbon.config`；显式环境参数仍可覆盖。原图路径继续相对工程根目录，生成器不修改原图。
 
 当前工程已经完成以下接入：
 

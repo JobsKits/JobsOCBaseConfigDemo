@@ -17,6 +17,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：40（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 首页各分组对应一个 Section 文件夹。打开分组说明可以定位示例实现。
 
 ## 一、<span id="contents">内容与入口</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

@@ -18,6 +18,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：12（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 `JobsPodsStabilitySceneDelegate` 提供隔离测试所需的空白 [**UIKit**](https://developer.apple.com/documentation/uikit) Scene：只为收到的 `UIWindowScene` 创建窗口及空控制器，不初始化业务服务。
 
 ## 一、<span id="layout">源码与编译归属</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

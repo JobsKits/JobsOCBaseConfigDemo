@@ -22,6 +22,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：48（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > `JobsOCTimer` 是 OC 老工程的统一计时入口。老工程继续按主工程方式集成 `JobsTimer`，与 OC 新工程保持四内核和生命周期语义对齐，但不引入本地 Pod 结构。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、实现边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

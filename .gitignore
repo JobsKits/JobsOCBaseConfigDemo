@@ -1,6 +1,9 @@
+# JobsOCBaseConfigDemo 主工程集成版忽略开发机状态和编译输出，保留共享配置与指定静态库。
 # Xcode / macOS
+# 访达的目录显示信息。
 .DS_Store
 *.DS_Store
+# 不共享个人 Xcode 布局，保留四种 default 配置作为工程默认值。
 *.pbxuser
 !default.pbxuser
 *.mode1v3
@@ -9,6 +12,7 @@
 !default.mode2v3
 *.perspectivev3
 !default.perspectivev3
+# 源代码管理记录、断点和本机编译缓存。
 *.xcscmblueprint
 *.xccheckout
 *.xcuserstate
@@ -21,13 +25,17 @@ build/
 
 # Xcode shared schemes
 *.xcscheme
+# 保留主工程共享方案，确保协作者能按相同方案构建。
 !JobsOCBaseConfigDemo.xcodeproj/xcshareddata/xcschemes/JobsOCBaseConfigDemo.xcscheme
 
 # Build products
 *.a
+# 保留名为 lib.a 的库，避免被通用静态库规则排除。
 !lib.a
+# 真机与模拟器依赖随工程分发的 JobsMobileDB 静态库。
 !/Frameworks/JobsMobileDB.xcframework/ios-arm64/libJobsMobileDB.a
 !/Frameworks/JobsMobileDB.xcframework/ios-arm64_x86_64-simulator/libJobsMobileDB.a
+# 对象文件、链接中间产物、安装包和调试符号。
 *.o
 *.lo
 *.la
@@ -40,22 +48,27 @@ build/
 *.dSYM
 
 # CocoaPods
+# 本工程将本地 Pods 依赖与匹配的锁文件留在开发机。
 Pods/
 *.lock
 
 # fastlane
+# 自动化构建生成的预览、截图和测试报告。
 fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/
 fastlane/test_output/
 
 # Carthage
+# Carthage 生成的依赖构建目录。
 Carthage/Build/
 
 # Code Injection
+# 运行时代码注入的调试工程。
 iOSInjectionProject/
 
 # Temporary files
+# Python 字节码、补丁冲突文件和编辑器备份。
 *.pyc
 *.pyo
 *.rej
@@ -65,9 +78,11 @@ iOSInjectionProject/
 *.swp
 
 # Local generated reports
+# Graphify 代码分析报告可按需重建。
 graphify-out/
 
 # Build-time AppIcon variants generated from the original asset catalog.
+# 构建时从原始图标派生的角标资源。
 **/JobsAppIconRibbon-*.appiconset/
 
 # ScriptsByAI — 本机项目级 Codex Skills

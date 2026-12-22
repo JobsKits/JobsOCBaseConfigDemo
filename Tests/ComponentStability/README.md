@@ -19,6 +19,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：30（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本目录在老工程直接测试主工程与 `Libs/` 的实际实现，按 [source-map.json](./source-map.json) 记录新工程中的来源版本，不新增 Pod。当前包含 50 组组件 [**XCTest**](https://developer.apple.com/documentation/xctest)、145 个组件测试方法、5 个启动门禁宿主测试，以及 10 个 macOS 真实生产实现回归入口。测试与 fixture 只加入 `JobsOCBaseConfigDemoTests`，不会进入主 App。
 
 ## 一、<span id="layout">目录与清单</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

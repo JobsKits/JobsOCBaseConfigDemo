@@ -85,7 +85,13 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 本文集中整理 C 语言基础、Objective-C 对象模型、内存管理、Runtime、并发、数据持久化、网络与 UIKit 工程经验。语言规则以 Apple 的 Objective-C 文档和当前 SDK 公开声明为准；涉及具体实现细节时，不把某个编译器版本或某个 CPU 架构的行为写成跨平台永久保证。
+> 当前总行数：2400（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+> 本文集中整理 C 语言基础、Objective-C 对象模型、内存管理、Runtime、并发、数据持久化、网络与 UIKit 工程经验。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、C 语言指针 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+语言规则以 Apple 的 Objective-C 文档和当前 SDK 公开声明为准；涉及具体实现细节时，不把某个编译器版本或某个 CPU 架构的行为写成跨平台永久保证。
 
 - 官方资料：
 
@@ -101,8 +107,6 @@
   - 文中的内存布局、对象存储位置和消息发送 ABI 都带有平台、编译器与优化级别前提，不能只凭地址大小或单次实验下绝对结论。
   - `atomic` 只保证单次访问器调用的原子性，不等于对象或业务逻辑整体线程安全。
   - KVC、KVO、Block、Run Loop 与 GCD 各自解决不同问题；文中会明确它们的协作关系，不把相关性写成强依赖。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、C 语言指针 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ![IMAGE 2024-09-09 23:23:08](<./assets/IMAGE 2024-09-09 23:23:08.jpg>)
 

@@ -567,6 +567,8 @@ jobs_terminal_style_bootstrap() {
        env | LC_ALL=C grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
         return 0
     fi
+    # Apple 终端支持 ANSI 文字颜色，跳过可能失答并吞掉按键的调色板查询。
+    [ "${TERM_PROGRAM:-}" = Apple_Terminal ] && return 0
     case ${JOBS_TERMINAL_STYLE_OWNER:-} in
         ''|*[!0-9]*) ;;
         *)
@@ -1086,7 +1088,14 @@ codegraph_intro_line() {
 }
 # 同步输出终端信息与纯文本日志。
 codegraph_log() {
-  print -r -- "$*" | /usr/bin/tee -a "$CODEGRAPH_LOG_FILE"
+  local message="$*" tone=31
+  if [[ -t 1 && "$message" =~ '^(.*退出码[ =：:]*)(-?[0-9]+)(.*)$' ]] && jobs_prompt_color_ready; then
+    [[ "$match[2]" == 0 ]] && tone=32
+    printf '%s\033[1;%sm%s\033[0m%s\n' "$match[1]" "$tone" "$match[2]" "$match[3]"
+    print -r -- "$message" >> "$CODEGRAPH_LOG_FILE"
+  else
+    print -r -- "$message" | /usr/bin/tee -a "$CODEGRAPH_LOG_FILE"
+  fi
 }
 # 给出具体失败层并停止后续动作。
 codegraph_stop() {

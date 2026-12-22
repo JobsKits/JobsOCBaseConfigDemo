@@ -149,6 +149,24 @@
         @jobs_strongify(self)
         if (!self) return;
         [super viewWillLayoutSubviews];
+        /// 侧置状态栏下，GK 的竖屏计算可能把较大的侧边安全区叠到顶部。
+        if (!self.gk_NavBarInit || self.traitCollection.userInterfaceIdiom != UIUserInterfaceIdiomPhone) {
+            return;
+        }
+        UIEdgeInsets safe = self.view.safeAreaInsets;
+        CGFloat side = MAX(safe.left, safe.right);
+        if (side <= safe.top || safe.left == safe.right) {
+            return;
+        }
+        GKCustomNavigationBar *bar = self.gk_navigationBar;
+        if (bar.superview != self.view || bar.gk_nonFullScreen) {
+            return;
+        }
+        CGFloat contentHeight = [self gk_isLandscape] ? UIDevice.navBarHeight : UIDevice.navBarHeightForPortrait;
+        CGFloat top = CGRectGetHeight(bar.bounds) - contentHeight;
+        if (fabs(top - side) <= 0.5 && top > safe.top) {
+            bar.byHeight(safe.top + contentHeight);
+        }
     };
 }
 

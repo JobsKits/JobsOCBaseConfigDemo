@@ -36,19 +36,15 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：230（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 从当前工程的 `Scripts/ScriptsByPods/自动化测试相关脚本` 打开脚本，选择 iPhone 真机或模拟器，再选择设备和强度，让电脑代为点击、滚动、切换控件和填写测试文字。出现异常时，保留最后操作、截图、界面信息和测试结果，方便继续定位。
+
+## 一、<span id="scope">支持范围与准备条件</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 本工具使用 [**Xcode**](https://developer.apple.com/xcode/) 自带的 [**XCTest / XCUITest**](https://developer.apple.com/documentation/xctest) 驱动已经安装在 iPhone 真机或 [**iOS Simulator**](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices) 中的当前工程 App。业务工程已接入仅 Debug 巡检启动时生效的测试路由；日常运行无需手工编写测试代码。真机还需要设备配对、开发者模式和 Runner 签名。
 
-**首次运行：先用 Xcode 把当前工程 App 运行到目标设备并确认能打开，建议停止调试以避免断点干扰；再双击本工程脚本，选择“平台 → 刚才的设备 → 完整清单”。已在 iPhone 成功运行当前工程时，脚本优先自动读取主 App 的调试签名团队，不再要求查填 Team ID；多候选项用方向键和回车选择。只有 Runner 签名资产确实缺失时，才按[真机签名准备](#real-device-setup)处理。**
-
-默认的“完整清单”按本工程 [Coverage](./Coverage/README.md) 逐项执行页面、子页面、登录 Demo、手势与组件场景。每个场景是独立测试方法，必须确认真正到达页面并完成所列步骤和断言；未开始、失败、待适配项都会阻止全量通过。支持的平台与模块不适用项单列，不计为通过。快速、标准、压力保留为补充探索，不代替完整清单。
-
 巡检会真实改变所测 App 的数据、设置，并可能触发网络请求。真机和模拟器都应使用测试账号和测试数据；运行期间保持设备可用，避免手工操作干扰。当前登录注册 Demo 的本地校验与回调按真实步骤测试，不伪造尚未实现的服务端登录；九点锁的真实短轨迹与组件状态机测试分别记账。全量结论限定本轮声明清单及设备，不能外推为所有操作组合永远无崩溃。
-
-巡检结束后，若要恢复日常使用，从 Xcode 重新运行主 App，或完全退出 App 后从桌面打开；这样会以不带巡检参数的普通方式启动。仅把仍在运行的巡检 App 切回前台，不会清除该进程已有的测试启动参数。
-
-## 一、<span id="scope">支持范围与准备条件</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 ### 1.1、<span id="projects">当前工程独立运行</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -90,6 +86,8 @@ OC 新旧工程的默认 Bundle ID 不同，可以安装在同一台设备中；
 
 ## 二、<span id="first-run">第一次运行：跟着做</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
+**首次运行：先用 Xcode 把当前工程 App 运行到目标设备并确认能打开，建议停止调试以避免断点干扰；再双击本工程脚本，选择“平台 → 刚才的设备 → 完整清单”。已在 iPhone 成功运行当前工程时，脚本优先自动读取主 App 的调试签名团队，不再要求查填 Team ID；多候选项用方向键和回车选择。只有 Runner 签名资产确实缺失时，才按[真机签名准备](#real-device-setup)处理。**
+
 ### 2.1、<span id="install-apps">先安装当前工程 App</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 返回本脚本包上两层的当前工程根目录，用 Xcode 打开对应 `.xcworkspace`，选择 Debug 配置重新运行，确保安装包含巡检测试路由的当前代码。OC 新旧工程均为 `JobsOCBaseConfigDemo.xcworkspace`，Swift UIKit 为 `JobsSwiftBaseConfigDemo.xcworkspace`，SwiftUI 为 `JobsSwiftUIBaseConfigDemo.xcworkspace`；核对打开位置和 [Target.plist](./Target.plist) 中的当前工程身份，不要混开同名 OC 工程。
@@ -112,11 +110,11 @@ OC 新旧工程的默认 Bundle ID 不同，可以安装在同一台设备中；
 - 脚本按 `HostProject`、`HostTarget` 和待测 `BundleID` 读取当前主 App 的 Debug 签名，排除 Widget、扩展和其它测试 Target；唯一可用团队自动复用。多个候选通过带来源的菜单选择。`--team` 高级参数优先，其次本包 `DevelopmentTeam`，均未指定时自动识别。配置采用变量或 `.xcconfig` 时，必要时只读解析构建设置，不构建业务 App，不自动更新或解析软件包。
 - 本工具会构建另一个独立测试 Runner。主 App 能在手机运行，表明主 App 的签名已经可用；Runner 使用自己的 Bundle ID，仍须有匹配的开发签名。默认 Runner 身份为待测 App 的 `BundleID` 加 `.JobsCrashCrawler` 后缀，脚本显示实际团队、团队来源和 Runner 身份，待测 App 的 `BundleID` 保持原值。开发签名描述文件绑定 App 身份及设备等条件，不能把主 App 已运行当作 Runner 签名也已完成。[Apple 签名描述文件说明](https://developer.apple.com/documentation/Technotes/tn3125-inside-code-signing-provisioning-profiles)
 - 使用免费开发团队时，独立 Runner 也需要设备上的安装名额。[Apple 当前 Personal Team 规则](https://developer.apple.com/help/account/basics/about-your-developer-account)为每台设备最多安装 3 个此类 App。四工程覆盖表示可以分别巡检，不代表免费签名手机能同时容纳四个业务 App 及各自 Runner。若 Runner 已编译、签名成功，却因安装名额已满无法安装，自动点击尚未开始；按[常见问题](#troubleshooting)腾出位置后再运行，不能当作业务 App 崩溃。切换工程时，不再使用的旧 Runner 也可能占用名额，应在 Xcode 设备管理中核对身份后自行处理。
-- 选完真机和巡检强度后，在“Runner 签名方式”菜单选择“使用本机已有 Runner 签名（首次可能缺描述文件）”“首次准备｜允许 Xcode 自动准备 Runner 签名（下一屏空格授权）”或“打开已填好团队和身份的 Runner 工程准备签名”。普通菜单用 ↑↓、Tab 或 Shift+Tab 移动，回车或空格选中；也可以选择“取消本轮”。签名资产缺失、失效或账号权限不足属于测试准备问题，不等于业务 App 崩溃。
+- 选完真机和巡检强度后，在“Runner 签名方式”菜单选择“使用本机已有 Runner 签名（首次可能缺描述文件）”“首次准备｜允许 Xcode 自动准备 Runner 签名（下一屏空格授权）”或“打开已填好团队和身份的 Runner 工程准备签名”。普通菜单用 ↑↓、Tab 或 Shift+Tab 移动，回车或空格选中；按 `Esc` 或 `Ctrl+C` 取消。签名资产缺失、失效或账号权限不足属于测试准备问题，不等于业务 App 崩溃。
 - 本机已有 Runner 所需证书和描述文件时，选择“使用本机已有 Runner 签名”，核对计划后回车开始；默认不联系 Apple 后台更新签名资产。首次尚未准备过 Runner 时，可直接选择“首次准备｜允许 Xcode 自动准备 Runner 签名”，再按下方说明授权。
 - 首次需要准备 Runner 时，选择“打开已填好团队和身份的 Runner 工程准备签名”。脚本在本次会话临时目录生成 `RunnerSetup/JobsCrashCrawler.xcodeproj` 副本，预填已选团队和 Runner 身份，再自动用 Xcode 打开；不修改本包原始 Runner 或业务工程。选择连接的 iPhone，执行 Product → Build For → Testing，完成后回到脚本选择使用已有签名。无需抄填 Team ID 或 Runner Bundle ID。Xcode 的 Signing & Capabilities 可通过团队菜单和自动签名准备证书及描述文件；若团队也尚未配置，脚本提供打开当前主 App 或 Runner 设置、重新检测的菜单。[Apple 真机运行与签名说明](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices#Set-up-code-signing-for-physical-devices)
-- 需要由本轮脚本准备签名时，选择“首次准备｜允许 Xcode 自动准备 Runner 签名”；高级参数 `--signing automatic` 或 `--allow-provisioning-updates` 作用相同。最终授权面板默认选中“取消本轮”，用 ↑↓ 或 Tab 移到“授权本轮 Apple 签名资产更新并开始测试”，再按空格执行；该面板的回车键不执行。无需键入 `YES`。该动作可能向 Apple 创建或更新描述文件、App ID 和证书，已完成的后台变更不会随取消测试自动撤回；脚本不自动注册设备。
-- 选择已有 Runner 签名后，若构建明确提示缺少当前 Runner 的描述文件且尚未开始自动点击，脚本会留在本次会话提供修复菜单。这是测试准备失败，不能据此认定业务 App 崩溃。可选择“允许 Xcode 自动准备签名并重试”，仍须经过默认取消的面板、移到授权项后按空格确认；也可打开预填 RunnerSetup 工程完成原生准备，再选择“已在 Xcode 完成签名准备，使用已有签名重试一次”。无需重新选择工程、手机和强度，最多额外尝试一次；取消会保留报告并记为未完成。
+- 需要由本轮脚本准备签名时，选择“首次准备｜允许 Xcode 自动准备 Runner 签名”；高级参数 `--signing automatic` 或 `--allow-provisioning-updates` 作用相同。在最终授权面板核对“授权本轮 Apple 签名资产更新并开始测试”后按空格执行，`Esc` 或 `Ctrl+C` 取消；该面板的回车键不执行。无需键入 `YES`。该动作可能向 Apple 创建或更新描述文件、App ID 和证书，已完成的后台变更不会随取消测试自动撤回；脚本不自动注册设备。
+- 选择已有 Runner 签名后，若构建明确提示缺少当前 Runner 的描述文件且尚未开始自动点击，脚本会留在本次会话提供修复菜单。这是测试准备失败，不能据此认定业务 App 崩溃。可选择“允许 Xcode 自动准备签名并重试”，仍须在授权面板按空格确认；也可打开预填 RunnerSetup 工程完成原生准备，再选择“已在 Xcode 完成签名准备，使用已有签名重试一次”。无需重新选择工程、手机和强度，最多额外尝试一次；取消会保留报告并记为未完成。
 
 直接按 ⌘U 手动跑 Runner 时仍需要 `JOBS_CRAWL_BUNDLE_ID` 等环境变量；日常通过巡检脚本启动会自动传入，无需手动编辑 Scheme。只有调试测试源码时才在 Edit Scheme → Test → Arguments 配置这些高级参数。
 
@@ -130,9 +128,9 @@ OC 新旧工程的默认 Bundle ID 不同，可以安装在同一台设备中；
 
 - 先选择“模拟器”或“iPhone 真机”，再选择刚才安装 App 的那台设备；核对名称、系统版本和设备标识。模拟器使用 UUID，真机使用设备 UDID，不能只按显示名称判断。 接入、移除或启动设备后，可在当前页选择「刷新设备」。
 
-- 在“巡检强度”中选择首项“完整清单”，按回车。普通菜单用 ↑↓、Tab 或 Shift+Tab 移动，回车或空格选中；每页均有“取消本轮”。设备页按 **← 返回平台选择页**，强度页按 **← 返回设备选择页**；`Esc` 也可取消。返回只调整计划，选择期间不会安装 Runner 或操作 App。真机随后自动识别团队，并进入上节的 Runner 签名方式菜单；模拟器无需签名。
+- 在“巡检强度”中选择首项“完整清单”，按回车。普通菜单用 ↑↓、Tab 或 Shift+Tab 移动，回车或空格选中。设备页按 **← 返回平台选择页**，强度页按 **← 返回设备选择页**；`Esc` 或 `Ctrl+C` 取消。返回只调整计划，选择期间不会安装 Runner 或操作 App。真机随后自动识别团队，并进入上节的 Runner 签名方式菜单；模拟器无需签名。
 
-- 核对最终计划中的工程、平台、设备、操作预算和种子；真机还会显示自动识别的团队、团队来源和 Runner Bundle ID。使用已有签名或模拟器时，回车确认执行，空格后回车取消。允许签名更新时，最终面板默认取消；移到授权项后只能按空格执行，回车不执行。不需要键入文字。确认后才创建报告、编译 Runner 并进入测试。真机保持解锁与连接，首次系统权限提示需要在手机上处理。
+- 核对最终计划中的工程、平台、设备、操作预算和种子；真机还会显示自动识别的团队、团队来源和 Runner Bundle ID。使用已有签名或模拟器时，回车确认执行，空格后回车取消。允许签名更新时，最终面板只能按空格授权，回车不执行。不需要键入文字。确认后才创建报告、编译 Runner 并进入测试。真机保持解锁与连接，首次系统权限提示需要在手机上处理。
 
 四工程先逐个执行完整清单，查看独立场景和最终覆盖报告；仅排查探索器环境时可以另选 `quick`。不同 UUID 可以区分设备，但同时启动多份测试仍会共享主机资源；串行排查有助于分清准备失败与业务操作失败，不等于已证明并发就是故障原因。脚本不会为排查而自动重启、清空或重建用户的模拟器。
 
@@ -161,6 +159,8 @@ OC 新旧工程的默认 Bundle ID 不同，可以安装在同一台设备中；
 - 本轮结束后会打开报告文件夹。找不到窗口时，回看终端最后输出的报告路径。
 
 ## 三、<span id="reports">结果怎么看，发现问题后怎么办</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+巡检结束后，若要恢复日常使用，从 Xcode 重新运行主 App，或完全退出 App 后从桌面打开；这样会以不带巡检参数的普通方式启动。仅把仍在运行的巡检 App 切回前台，不会清除该进程已有的测试启动参数。
 
 ### 3.1、<span id="report-files">先看总览，再看当前 App 结果</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -310,7 +310,7 @@ zsh './【MacOS】🧪iOS自动巡检.command' \
 
 跨团队调试等高级场景才使用 `--team`、`--runner-id` 覆盖自动结果；这些参数不是日常运行的必填项。
 
-日常双击后从“Runner 签名方式”菜单选择即可，无需输入上述命令。首次签名准备完成后，选择“使用本机已有 Runner 签名”；高级参数 `--signing existing` 可直接指定此方式。确需本轮允许更新时，选择自动准备，或用高级参数 `--signing automatic` / `--allow-provisioning-updates`；最终面板默认取消，选中授权项后按空格执行，回车不执行。模拟器无需签名，不接受签名更新开关。
+日常双击后从“Runner 签名方式”菜单选择即可，无需输入上述命令。首次签名准备完成后，选择“使用本机已有 Runner 签名”；高级参数 `--signing existing` 可直接指定此方式。确需本轮允许更新时，选择自动准备，或用高级参数 `--signing automatic` / `--allow-provisioning-updates`；最终面板须按空格授权，回车不执行。模拟器无需签名，不接受签名更新开关。
 
 ### 4.3、<span id="arguments">参数表</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -322,8 +322,8 @@ zsh './【MacOS】🧪iOS自动巡检.command' \
 | `--device` | 对应平台设备标识；默认菜单选择 | 模拟器填 UUID，真机填设备 UDID，不填写显示名称 |
 | `--team` | 可选高级覆盖；10 位大写字母或数字 | 优先于本包 `DevelopmentTeam`；未指定时自动读取宿主主 App Debug 签名团队，唯一直接复用，多候选菜单选择 |
 | `--runner-id` | 可选高级覆盖；合法 Bundle ID | 优先于本包显式 `RunnerBundleID` 和已有 Runner 工程自定义身份；均未指定时，默认为待测 App 的 `BundleID` 加 `.JobsCrashCrawler` |
-| `--signing` | 真机 `existing`、`automatic`；默认菜单选择 | 使用本机已有签名，或允许 Xcode 准备签名；`automatic` 仍须在默认取消的面板选择授权项、按空格确认 |
-| `--allow-provisioning-updates` | 真机高级开关 | 等同 `--signing automatic`；默认取消菜单中选择授权并按空格复核，回车不执行。不自动注册设备，已完成的后台变更不能自动撤回 |
+| `--signing` | 真机 `existing`、`automatic`；默认菜单选择 | 使用本机已有签名，或允许 Xcode 准备签名；`automatic` 仍须在最终面板按空格确认 |
+| `--allow-provisioning-updates` | 真机高级开关 | 等同 `--signing automatic`；最终面板按空格授权，回车不执行。不自动注册设备，已完成的后台变更不能自动撤回 |
 | `--profile` | `coverage`（完整清单）、`quick`、`standard`、`stress`；默认菜单选择 | 选择完整清单或补充探索；完整清单时间上限按单场景应用 |
 | `--seed` | `0..4294967295` 整数；默认取当前时间的秒数 | 记录在事件中；仅补充探索用它决定候选顺序，完整清单按固定场景执行 |
 | `--steps` | `1..10000` 整数；默认取强度配置 | 仅补充探索的总操作上限，包含路径重放；完整清单不按此数截断 |
@@ -332,6 +332,8 @@ zsh './【MacOS】🧪iOS自动巡检.command' \
 高级参数缺值、未知或超范围时会停止，不会带着错误参数继续操作 App。日常交互优先自动识别，必要选择使用方向键、回车、空格和 Tab，不要求抄填 Team ID、设备标识或路径。当前工程身份由本包 `Target.plist` 决定；没有 `--project` 参数，也不提供任意 App 选择或无交互运行入口。真机签名参数只用于 Runner，不改变业务 App 身份。
 
 ## 五、<span id="coverage">完整清单与补充探索的覆盖口径</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+默认的“完整清单”按本工程 [Coverage](./Coverage/README.md) 逐项执行页面、子页面、登录 Demo、手势与组件场景。每个场景是独立测试方法，必须确认真正到达页面并完成所列步骤和断言；未开始、失败、待适配项都会阻止全量通过。支持的平台与模块不适用项单列，不计为通过。快速、标准、压力保留为补充探索，不代替完整清单。
 
 - 完整清单逐项验证已登记页面与实际业务分支；新增或变动的登记源码会通过冻结哈希检查阻止沿用旧清单。库存、待适配项及平台不适用项详见 [Coverage](./Coverage/README.md)，报告以实际执行证据为准。
 - 以下普通控件发现、深度、随机种子及敏感词过滤说明属于补充探索。

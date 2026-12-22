@@ -100,7 +100,7 @@ module JobsPodOutput
         @next_frame = @started + 0.16
         draw unless message.start_with?('Installing ', 'Analyzing dependencies')
       else
-        @output.write(highlight_urls(format_line(kind, raw, plain)), ending)
+        @output.write(highlight_details(format_line(kind, raw, plain)), ending)
       end
     end
 
@@ -155,18 +155,16 @@ module JobsPodOutput
     def format_line(kind, raw, plain)
       code = { success: 32, skip: 33, error: 31, warning: 33, prompt: 31 }[kind]
       return raw if !code || (kind == :warning && raw != plain)
-      text = plain.gsub(/(退出码[：:=\s]*)(-?\d+)/) do
-        label, number = Regexp.last_match.captures
-        "#{label}\e[1;#{number.to_i.zero? ? 32 : 31}m#{number}\e[1;#{code}m"
-      end
-      "\e[1;#{code}m#{text}#{RESET}"
+      "\e[1;#{code}m#{plain}#{RESET}"
     end
 
-    # 按可见字符定位地址，避免把末尾句读和正文括号划入链接。
-    def highlight_urls(text)
-      return text unless text.include?('://')
+    # 在可见字符上定位，包含普通行、已有颜色的警告以及跨 SGR 的数字。
+    def highlight_details(text)
+      return text unless text.match?(/:\/\/|退出码|退出状态码|exit code|命令返回/i)
       starts, ends = {}, {}
-      text.gsub(ANSI, '').scan(URL) do |candidate|
+      plain = text.gsub(ANSI, '')
+      urls = []
+      plain.scan(URL) do |candidate|
         match = Regexp.last_match
         url = candidate.sub(/[.,;:!?]+\z/, '')
         while (opener = CLOSERS[url[-1]]) && url.count(url[-1]) > url.count(opener)
@@ -174,7 +172,16 @@ module JobsPodOutput
         end
         start = match.begin(0)
         starts[start] = match.pre_match.match?(/下载出口\s*[^·\r\n]*·\s*\z/) ? "\e[34;4m" : "\e[32;4m"
+        urls << (start...(start + url.length))
         ends[start + url.length] = true
+      end
+      plain.scan(/(?:退出码|退出状态码|exit code|命令返回)[[:space:]：:=为]*(-?\d+)/i) do
+        match = Regexp.last_match
+        start = match.begin(1)
+        # 不拆开 URL 的下划线样式。
+        next if urls.any? { |range| range.cover?(start) }
+        starts[start] = match[1].to_i.zero? ? "\e[1;32m" : "\e[1;31m"
+        ends[match.end(1)] = true
       end
       return text if starts.empty?
 
@@ -226,7 +233,7 @@ module JobsPodOutput
       # 按双列字符的上限裁切过长路径，完整原文仍在日志。
       max = [(columns - suffix.size - 5) / (label.ascii_only? ? 1 : 2), 1].max
       label = label[0, max - 1] + '…' if label.size > max
-      @output.write(highlight_urls("#{CLEAR}\e[1;32m#{label}#{dots}#{suffix}#{RESET}"))
+      @output.write(highlight_details("#{CLEAR}\e[1;32m#{label}#{dots}#{suffix}#{RESET}"))
       @frame += 1
     end
 
@@ -234,10 +241,10 @@ module JobsPodOutput
       return unless @progress
       # 进度表示等待，不预判下载成功。只有克隆行保留用户指定的绿色。
       if @frame.zero?
-        @output.puts(highlight_urls(@progress))
+        @output.puts(highlight_details(@progress))
       else
         text = @progress.start_with?('Cloning repository') ? "\e[1;32m#{@progress}#{RESET}" : @progress
-        @output.write(CLEAR, highlight_urls(text), "\n")
+        @output.write(CLEAR, highlight_details(text), "\n")
       end
       @progress = nil
     end

@@ -19,6 +19,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：39（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 宿主在应用启动时使用已有设备检测能力，按冻结判定选择正常业务页面或全屏拦截页。检测核心与启动策略分开，未来从现有接口替换策略和页面。
 
 返回[项目总览](../../../../../README.md)。

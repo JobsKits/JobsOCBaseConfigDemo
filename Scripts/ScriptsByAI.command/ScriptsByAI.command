@@ -79,7 +79,13 @@ confirm_sync() {
   [[ -t 0 && -t 1 ]] || fail '自动化运行请显式传入 --yes。' 2
   local intro_input
   while true; do
-    printf '%s' '按回车继续，Ctrl+C 取消。' >&2
+    if [[ -t 0 && -t 2 && -n "${TERM:-}" && "$TERM" != dumb && -z "${NO_COLOR+x}" &&
+          "${PLAIN_OUTPUT:-0}" != 1 && "${JOBS_PLAIN_OUTPUT:-0}" != 1 && "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]] &&
+       ! /usr/bin/env | LC_ALL=C /usr/bin/grep -iE '^(SOURCETREE|SOURCE_TREE)' >/dev/null; then
+      printf '\033[1;31m%s\033[0m' '按回车继续，Ctrl+C 取消。' >&2
+    else
+      printf '%s' '按回车继续，Ctrl+C 取消。' >&2
+    fi
     IFS= read -r intro_input || exit 130
     [[ -z "$intro_input" ]] && break
   done

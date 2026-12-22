@@ -380,12 +380,13 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
                 .byEstimatedSectionHeaderHeight(0)
                 .byEstimatedSectionFooterHeight(0)
                 .bySectionHeaderTopPadding(0)
-                .byContentInset(UIEdgeInsetsMake(0, 0, JobsBottomSafeAreaHeight(), 0))
                 .byContentInsetAdjustmentBehavior(UIScrollViewContentInsetAdjustmentNever)
                 .byBgColor(JobsClearColor)
                 .addOn(self.view)
                 .byAdd(^(MASConstraintMaker *make) {
-                    make.left.right.bottom.equalTo(self.view);
+                    make.left.equalTo(self.view.mas_safeAreaLayoutGuideLeft);
+                    make.right.equalTo(self.view.mas_safeAreaLayoutGuideRight);
+                    make.bottom.equalTo(self.view.mas_safeAreaLayoutGuideBottom);
                     make.top.equalTo(self.gk_navigationBar.mas_bottom);
                 });
         });

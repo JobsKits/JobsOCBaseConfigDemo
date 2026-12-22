@@ -282,7 +282,8 @@ Prop_assign()BOOL uses12Hours;
     if (!_formatControls) {
         _formatControls = jobsMakeView(^(UIView *view) {
             view.addOn(self.view).byAdd(^(MASConstraintMaker *make) {
-                make.left.right.equalTo(self.view);
+                make.left.equalTo(self.view.mas_safeAreaLayoutGuideLeft);
+                make.right.equalTo(self.view.mas_safeAreaLayoutGuideRight);
                 make.top.equalTo(self.gk_navigationBar.mas_bottom);
                 make.height.mas_greaterThanOrEqualTo(56);
             });
@@ -343,7 +344,9 @@ Prop_assign()BOOL uses12Hours;
                 }))
                 .byContentInsetAdjustmentBehavior(UIScrollViewContentInsetAdjustmentNever)
                 .byBgColor(JobsClearColor).addOn(self.view).byAdd(^(MASConstraintMaker *make) {
-                    make.left.right.bottom.equalTo(self.view);
+                    make.left.equalTo(self.view.mas_safeAreaLayoutGuideLeft);
+                    make.right.equalTo(self.view.mas_safeAreaLayoutGuideRight);
+                    make.bottom.equalTo(self.view.mas_safeAreaLayoutGuideBottom);
                     make.top.equalTo(self.formatControls.mas_bottom);
                 });
         });

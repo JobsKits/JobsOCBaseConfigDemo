@@ -29,11 +29,9 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：56（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 `【MacOS】💉修复新版本Xcode缺失 libarclite.command` 是一个可双击运行的 macOS `.command` 脚本。
-
-它用于修复新版本 [**Xcode**](https://developer.apple.com/xcode) 缺失 `libarclite_*.a` 导致旧项目链接失败的问题：从 [**GitHub**](https://github.com) 仓库下载库文件，并复制到 `$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain$SYSTEM_USR_DIR/lib/arc`。
-
-这份 `README.md` 用于在双击前把脚本用途、执行流程、风险点和排查方式说清楚。Jobs出品，必属精品，但危险动作也必须摊开讲明白。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、目录结构 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -44,6 +42,8 @@
 ```
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+它用于修复新版本 [**Xcode**](https://developer.apple.com/xcode) 缺失 `libarclite_*.a` 导致旧项目链接失败的问题：从 [**GitHub**](https://github.com) 仓库下载库文件，并复制到 `$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain$SYSTEM_USR_DIR/lib/arc`。
 
 - 旧 iOS 项目在新 Xcode 下报 `libarclite` 相关链接错误。
 - 确认需要把 `libarclite_*.a` 补回 Xcode Toolchain。
@@ -61,6 +61,8 @@
 
 
 ## <span id="jobs-toc-heading-5" data-jobs-toc="v2">四、执行前检查 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+这份 `README.md` 用于在双击前把脚本用途、执行流程、风险点和排查方式说清楚。Jobs出品，必属精品，但危险动作也必须摊开讲明白。
 
 - 确认已安装完整 Xcode，并且 `xcode-select -p` 指向目标 Xcode。
 - 确认已安装 `git`。

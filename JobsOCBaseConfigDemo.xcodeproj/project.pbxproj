@@ -1733,6 +1733,8 @@
 				"业务逻辑/Demo@功能列表/Section@数据、网络与文本/Demo@图片字符串化（加盐）存取/ViewController/PicToStrStoreVC/PicToStrStoreVC.m",
 				"业务逻辑/Demo@功能列表/Section@数据、网络与文本/Demo@JobsOCExcel/JobsOCExcelDemoCell/JobsOCExcelDemoCell.m",
 				"业务逻辑/Demo@功能列表/Section@数据、网络与文本/Demo@JobsOCExcel/JobsOCExcelDemoVC/JobsOCExcelDemoVC.m",
+				"业务逻辑/Demo@功能列表/Section@数据、网络与文本/Demo@JobsRemoteKits/JobsRemoteDemoVC.m",
+				"业务逻辑/Demo@功能列表/Section@数据、网络与文本/Demo@JobsRemoteKits/JobsRemoteKitsDemo.html",
 				"业务逻辑/Demo@功能列表/Section@数据、网络与文本/Demo@OC动态添加类、方法列表、属性列表/OCDynamic/OCDynamic.m",
 				"业务逻辑/Demo@功能列表/Section@数据、网络与文本/Demo@OC动态添加类、方法列表、属性列表/OCDynamicRegisterVC/OCDynamicRegisterVC.m",
 				"业务逻辑/Demo@功能列表/Section@数据、网络与文本/Demo@WebSocket/JobsWebSocketDemoVC/JobsWebSocketDemoVC.m",
@@ -2037,11 +2039,11 @@
 			path = JobsOCBaseConfigDemo;
 			sourceTree = "<group>";
 		};
-		F71515152026111500000001 /* 项目相关报告 */ = {
+		F71515152026111500000001 /* .项目相关报告 */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 			);
-			path = "项目相关报告";
+			path = ".项目相关报告";
 			sourceTree = "<group>";
 		};
 		F72026112000000100C0DE01 /* JobsOCWidgetShared */ = {
@@ -2160,7 +2162,7 @@
 		C55C79542E16748E00B56985 = {
 			isa = PBXGroup;
 			children = (
-				F71515152026111500000001 /* 项目相关报告 */,
+				F71515152026111500000001 /* .项目相关报告 */,
 				C51DCC8E3012764600ACBEEE /* JobsOCBaseConfigDemo */,
 				7AA0BD540D6D1CC68CF03F01 /* Libs */,
 				F72026112000000100C0DE01 /* JobsOCWidgetShared */,

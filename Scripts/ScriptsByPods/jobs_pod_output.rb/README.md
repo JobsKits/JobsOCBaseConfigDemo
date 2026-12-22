@@ -18,6 +18,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：17（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 [`jobs_pod_output.rb`](./jobs_pod_output.rb) 统一展示本工程 [**CocoaPods**](https://cocoapods.org/) 的安装与更新过程。它只处理输出，输入仍由原任务读取。迁移工程时保留 `Podfile` 和整个 `Scripts/ScriptsByPods/` 目录。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、如何判断结果 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

@@ -833,6 +833,7 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
                 @"Realm_VC": @"externaldrive",
                 @"JobsWCDBDemoVC": @"cylinder.split.1x2",
                 @"JobsMobileDBDemoVC": @"externaldrive.badge.checkmark",
+                @"JobsRemoteDemoVC": @"rectangle.on.rectangle",
                 @"JobsObjectBoxDemoVC": @"shippingbox",
                 @"PointLabTestVC": @"list.bullet",
                 @"WidgetVC": @"apps.iphone",

@@ -1,5 +1,9 @@
 # <span id="前言">Flutter 调用  iOS 原生（展示控制器网页）</span>
 
+## 🔥 前言
+
+> 当前总行数：105（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 ## 一、运行效果 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 > 1️⃣ 在 Flutter 端点击按钮：通过 `MethodChannel` 调用 iOS 原生

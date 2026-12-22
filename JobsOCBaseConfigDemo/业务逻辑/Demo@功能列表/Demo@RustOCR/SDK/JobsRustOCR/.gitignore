@@ -1,5 +1,9 @@
+# JobsRustOCR 的 Apple SDK 仅在本机保留构建缓存与编译产物。
+# 构建脚本暂存目录和 Cargo 编译缓存。
 /.build-rust-ocr/
 /Source/JobsOCR/target/
+# 各平台静态库和校验记录由 SDK 构建脚本生成。
 /Frameworks/JobsOCRCore.xcframework/*/libJobsOCRCore.a
 /Frameworks/.JobsOCRCore-build.sha256
+# 保留 Cargo.lock，便于各宿主按相同版本解析 Rust 依赖。
 !/Source/JobsOCR/Cargo.lock

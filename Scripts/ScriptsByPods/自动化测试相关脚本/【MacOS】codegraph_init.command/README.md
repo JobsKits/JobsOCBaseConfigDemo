@@ -22,11 +22,13 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-入口先显示内置自述，标题和正文使用绿色，误输入时重新等待空回车。每次等待输入前，终端都会单独显示一行操作提示，在下一行接收输入。按回车进入工具链体检。看到「是否初始化 / 更新当前工程代码地图」时，直接回车执行，任意非空输入后回车跳过。工具安装、修复、升级和报告导出继续使用非空输入确认，直接回车跳过。按 `Ctrl+C` 取消。全量重建数据库另需精确输入 `YES`。没有可交互输入时，默认清楚提示并跳过写任务，不创建日志或锁；显式 `--check-only` / `JOBS_POD_INSTALL_INTERACTION=check-only` 只读体检，不安装、建图或导出，不能据此声称地图已更新。`CODEGRAPH_AUTO_INIT`、`JOBS_POD_INSTALL_HOOK` 和旧确认环境变量都不能跳过终端确认。
+> 当前总行数：134（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-同一次 `pod install` 的依赖报告已检查 Homebrew 且路径仍可执行时，复用该结果，跳过重复体检和软件源更新询问。Node/npm 和 CodeGraph 继续逐项检查。独立运行、只读检查及前置结果不可用时，仍按原流程检查 Homebrew。
+工程集成完成后，可在终端初始化或同步当前工程的代码地图，并按需导出图谱。
 
-Homebrew 尚未安装时，安装位置页按 `←` 返回安装确认页，安装确认页按 `←` 返回自述。 复用已有 Homebrew 时，首次软件源更新选择也可以返回自述。已发现旧索引需要全量重建时，可在精确 `YES` 提示按 `←` 返回地图更新选择。已经尝试增量同步后出现的失败确认沿用恢复流程。
+---
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、执行流程 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 `【MacOS】codegraph_init.command` 由 `Podfile` 的 `post_integrate` 在工程集成完成后同步调用，在当前终端选择 [**CodeGraph**](https://github.com/colbymchenry/codegraph) 初始化 / 同步及相邻 `../【MacOS】codegraph_export_md.command/【MacOS】codegraph_export_md.command` 的深度 [**Markdown**](https://markdown.cn) / [**Mermaid**](https://mermaid.js.org) 图谱导出。
 
@@ -47,10 +49,6 @@ Homebrew 尚未安装时，安装位置页按 `←` 返回安装确认页，安�
 | 数据库完整性 | 确认目标自己的数据库与完整索引状态；拒绝地图及直属条目符号链接，防止访问其它项目 |
 
 当前官方 CodeGraph 没有可用的 Homebrew formula；不会运行 `brew install codegraph` 或安装另一个同名产品。实际通道为 [**Homebrew**](https://brew.sh/) → [**Node.js**](https://nodejs.org) / [**npm**](https://docs.npmjs.com/) → 官方 `@colbymchenry/codegraph`，安装前输出来源、动作与目标，保留已有全局 CLI。
-
----
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、执行流程 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```mermaid
 flowchart TD
@@ -79,6 +77,12 @@ flowchart TD
 ---
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、运行方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+入口先显示内置自述，标题和正文使用绿色，误输入时重新等待空回车。每次等待输入前，终端都会单独显示一行操作提示，在下一行接收输入。按回车进入工具链体检。看到「是否初始化 / 更新当前工程代码地图」时，直接回车执行，任意非空输入后回车跳过。工具安装、修复、升级和报告导出继续使用非空输入确认，直接回车跳过。按 `Ctrl+C` 取消。全量重建数据库另需精确输入 `YES`。没有可交互输入时，默认清楚提示并跳过写任务，不创建日志或锁；显式 `--check-only` / `JOBS_POD_INSTALL_INTERACTION=check-only` 只读体检，不安装、建图或导出，不能据此声称地图已更新。`CODEGRAPH_AUTO_INIT`、`JOBS_POD_INSTALL_HOOK` 和旧确认环境变量都不能跳过终端确认。
+
+同一次 `pod install` 的依赖报告已检查 Homebrew 且路径仍可执行时，复用该结果，跳过重复体检和软件源更新询问。Node/npm 和 CodeGraph 继续逐项检查。独立运行、只读检查及前置结果不可用时，仍按原流程检查 Homebrew。
+
+Homebrew 尚未安装时，安装位置页按 `←` 返回安装确认页，安装确认页按 `←` 返回自述。 复用已有 Homebrew 时，首次软件源更新选择也可以返回自述。已发现旧索引需要全量重建时，可在精确 `YES` 提示按 `←` 返回地图更新选择。已经尝试增量同步后出现的失败确认沿用恢复流程。
 
 - 双击入口需要执行权限时，在本说明所在目录授权：
 

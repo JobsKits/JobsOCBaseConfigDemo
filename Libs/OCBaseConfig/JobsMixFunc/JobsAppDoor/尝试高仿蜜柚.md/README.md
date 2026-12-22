@@ -2,7 +2,13 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
+## 🔥 前言
+
+> 当前总行数：9（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > `JobsAppDoorVC` 与 `JobsAppDoorVC_Style2` 在本工程直接集成于主 target，分别提供侧栏变形与卡片横滑的登录 / 注册页面。
+
+## 一、<span id="controls">输入框、音量面板与验证</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 两套样式共用的手机号输入件用不换行空格 `U+00A0` 连接国旗和区号；首次显示与国家选择回写均固定单行，号码输入保留 `4pt` 内部起点。
 - 两套样式的登录 / 注册切换侧栏与提交按钮以 `18pt`、标题以 `22pt` 为基准；Style1 保留 `JobsWidth` 缩放，Style2 使用对应点数。注册字段保持原有紧凑间距和输入字号。

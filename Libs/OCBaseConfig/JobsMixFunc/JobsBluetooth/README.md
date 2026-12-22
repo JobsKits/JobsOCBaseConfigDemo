@@ -27,6 +27,8 @@
 
 ## <span id="前言">前言</span>
 
+> 当前总行数：87（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > `JobsBluetooth` 基于 [**iOS**](https://developer.apple.com/ios/) 的 [**Core Bluetooth**](https://developer.apple.com/documentation/corebluetooth) 框架，实现[**低功耗蓝牙（BLE）**](https://www.bluetooth.com/bluetooth-le-primer/)中心设备的数据通信。本模块的源码和聚合头直接集成到主工程的 App target，无需安装本地 Pod。下文介绍 [BLE 通信原理](#ble-basics)与[模拟扫描示例](#ble-quick-start)。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、BLE 通信原理与模块范围 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

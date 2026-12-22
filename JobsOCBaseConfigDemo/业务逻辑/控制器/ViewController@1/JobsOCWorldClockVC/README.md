@@ -7,15 +7,20 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、行为与接入](#jobs-toc-heading-1)
-- [二、代码与验证](#jobs-toc-heading-2)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、行为与接入](#jobs-toc-heading-2)
+- [二、代码与验证](#jobs-toc-heading-3)
 
 </details>
 <!-- jobs-toc:end -->
 
 ---
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、行为与接入 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：12（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、行为与接入 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 首页“功能实验室”保留项目来源副标题。深蓝#1565C0／白字悬浮时间（对比5.75:1）按本地化标题、等宽秒值和字体缩放测量，水平留白16pt、垂直10pt；安全区限制宽度，长标题换行增高，布局和语言改变时保留原吸附边。短按进入本页，导航标题按页面中线居中，左右对称预留返回按钮空间。原地长按 0.5 秒后松手直接隐藏浮钟并暂停计时，可在「设置 → 悬浮时间」重新开启。长按后位移达到 8 pt 转为拖动，松手吸附安全区最近一边，取消或拖回起点不会误关。本页不注册为Demo，不记最近使用，也不改变目录计数。
 
@@ -25,12 +30,12 @@
 
 页面使用既有JobsTimer管理器，在可见且应用活跃时每秒更新可见行；离开、失活或进入后台移除定时器，返回前台重算并恢复。全局语言、主题和字体变化刷新文案及语义配色；空列表复用UIButtonModel图文空态和重新加载入口。
 
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、代码与验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、代码与验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [控制器](JobsOCWorldClockVC.m)处理页面、开关与生命周期；[时区目录](Model/JobsOCWorldClockCatalog/JobsOCWorldClockCatalog.m)处理实时偏移分组、代表城市与24／12小时格式。两OC使用相同源码，旧工程直接纳入主target，不新增Pod依赖。
 
 2026-12-13，本工程在 iPhone 18 Pro 模拟器（iOS 27.2，简中）实跑 `testHomeClockDragOpenHideAndRestore`，29.216 秒，0 失败。验证长按拖动、短按进入、标题水平居中、原地长按松手关闭且无确认框，以及从设置恢复显示。
 
-下列1134与682均为已核对两仓同实现的共享单轮断言数量，不是每工程各跑一份。生产目录与测试用Jobs工厂／DSL适配器共编译，在iOS模拟器Foundation上1134项断言通过，覆盖冬夏分组、完整偏移覆盖、巴黎／纽约优先、30／45分钟、当前时区独立、12AM／12PM及偏好空值默认。直接提取生产字体／测量／布局方法在真实UIKit上682项断言通过，覆盖12份本地化、四档安全宽度、普通与最大辅助字体、等宽秒值、四边吸附保持、旋转及重复刷新。最终两工程arm64模拟器构建通过；中文浅色真实XCTest分别41.692秒／38.931秒，长按位移与松手互斥、导航区可触、短按push／返回保位、正式标题、24↔12、滚动保持及重启恢复均通过。界面截图已实看；完整物理流程对应新final5／旧final3。末尾返回文案仅通过本页原GK按钮接口统一本地化，新final6／旧final4增量构建通过；用户已确认清理模拟器，旧端中文返回文案与实际返回已在新共享设备完成13.641秒0失败短回归；既有完整实测证据保留，不记App失败。最后纯颜色增量新final7／旧final5已构建并完成无系统弹框遮罩的实际截图，两端背景实采#1565C0。完整十语三主题与真实旋转／后台／系统时区／DST切换仍以[骨架资产表](<../../../../../项目相关报告/App骨架功能盘点.md>)为准，不以辅助测量代替界面验收。
+下列1134与682均为已核对两仓同实现的共享单轮断言数量，不是每工程各跑一份。生产目录与测试用Jobs工厂／DSL适配器共编译，在iOS模拟器Foundation上1134项断言通过，覆盖冬夏分组、完整偏移覆盖、巴黎／纽约优先、30／45分钟、当前时区独立、12AM／12PM及偏好空值默认。直接提取生产字体／测量／布局方法在真实UIKit上682项断言通过，覆盖12份本地化、四档安全宽度、普通与最大辅助字体、等宽秒值、四边吸附保持、旋转及重复刷新。最终两工程arm64模拟器构建通过；中文浅色真实XCTest分别41.692秒／38.931秒，长按位移与松手互斥、导航区可触、短按push／返回保位、正式标题、24↔12、滚动保持及重启恢复均通过。界面截图已实看；完整物理流程对应新final5／旧final3。末尾返回文案仅通过本页原GK按钮接口统一本地化，新final6／旧final4增量构建通过；用户已确认清理模拟器，旧端中文返回文案与实际返回已在新共享设备完成13.641秒0失败短回归；既有完整实测证据保留，不记App失败。最后纯颜色增量新final7／旧final5已构建并完成无系统弹框遮罩的实际截图，两端背景实采#1565C0。完整十语三主题与真实旋转／后台／系统时区／DST切换仍以[骨架资产表](<../../../../../.项目相关报告/App骨架功能盘点.md>)为准，不以辅助测量代替界面验收。
 
 <a id="🔚" href="#前言">返回首页</a>

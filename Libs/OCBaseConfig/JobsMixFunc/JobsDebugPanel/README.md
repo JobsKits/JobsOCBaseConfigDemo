@@ -27,9 +27,9 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-`JobsDebugPanel` 是 [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 主工程功能模块。它在 `Debug` 构建中提供位于应用页面上方的圆形 `UIButton`、环境切换列表和有序自定义动作。声明、实现、初始化和 Demo 入口均受 `#if DEBUG` 保护，`Release` 不包含调试类和入口。
+> 当前总行数：109（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-公开调用统一从 [JobsDebugPanel.h](./JobsDebugPanel.h) 进入；中文架构见[架构脉络与关键设计](#jobs-architecture)。源码与资源直接集成于主工程，不增加调试面板的 Pod 依赖。[**SwiftUI**](https://developer.apple.com/xcode/swiftui/) 工程使用独立的 `JobsSwiftUIDebugPanel` 本地 Pod，以 `Button`、`List` 和 `NavigationStack` 实现对应界面与导航。
+`JobsDebugPanel` 是 [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 主工程功能模块。它在 `Debug` 构建中提供位于应用页面上方的圆形 `UIButton`、环境切换列表和有序自定义动作。声明、实现、初始化和 Demo 入口均受 `#if DEBUG` 保护，`Release` 不包含调试类和入口。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、功能与操作 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -50,6 +50,8 @@
 独占输入界面可调用 `JobsDebugPanelManager.sharedPanel.byFloatingEntrySuppressionOwner(self)` 暂停浮层及调试页展示，退出时传入 `nil`。抑制期间摇动、窗口和前后台刷新均不会恢复入口，也不改写长按隐藏状态；解除后按进入前的隐藏规则恢复。该状态只在内存中保留，owner 为弱引用。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、目录与公开边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+公开调用统一从 [JobsDebugPanel.h](./JobsDebugPanel.h) 进入；中文架构见[架构脉络与关键设计](#jobs-architecture)。源码与资源直接集成于主工程，不增加调试面板的 Pod 依赖。[**SwiftUI**](https://developer.apple.com/xcode/swiftui/) 工程使用独立的 `JobsSwiftUIDebugPanel` 本地 Pod，以 `Button`、`List` 和 `NavigationStack` 实现对应界面与导航。
 
 ```text
 JobsDebugPanel/

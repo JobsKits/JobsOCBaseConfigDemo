@@ -18,6 +18,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：15（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 首页展开「数据库」即可查看六个示例。分组与顺序见[首页注册](<../../控制器/ViewController@1/ViewController@1.m>)的 `sectionTitleForViewModel` 和 `dataMutArr`。
 
 ## 一、<span id="contents">内容与入口</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
@@ -35,6 +37,6 @@
 - 点「独立压测 10,000 条」，在独立库写入、重开并核对数据。页面显示本次耗时，当前账号的消息不变。
 - 点「重置当前账号」后需再次确认。确认只清空当前账号的样例消息和待发队列，取消则保留数据。
 
-样例在应用私有目录 `Application Support/JobsMobileDBDemo` 里明文保存，不要写入真实聊天内容。[查看资产与实测](<../../../../项目相关报告/App骨架功能盘点.md#jobs-mobile-db>)
+样例在应用私有目录 `Application Support/JobsMobileDBDemo` 里明文保存，不要写入真实聊天内容。[查看资产与实测](<../../../../.项目相关报告/App骨架功能盘点.md#jobs-mobile-db>)
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

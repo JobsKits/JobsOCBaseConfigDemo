@@ -19,6 +19,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：19（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 检查 [**Xcode**](https://developer.apple.com/xcode/) 同步组中逐项启用的源码路径是否与 [**Git**](https://git-scm.com/) 精确记录一致。MacOS 文件系统可能忽略大小写，单独检查磁盘文件存在不能证明新克隆会编译同一文件；本目录使用 `git ls-files -z` 的原始路径作对照。
 
 ## 一、<span id="layout">目录与职责</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

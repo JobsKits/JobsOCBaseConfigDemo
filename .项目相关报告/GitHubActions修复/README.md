@@ -1,6 +1,12 @@
 # GitHub Actions 修复与验证
 
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：19（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 2026-11-16，检查旧工程提交 `64fd713472a2600b816026f60d1f20c73906f7aa` 的两项失败，并同步新旧 OC 的共同构建合同。
+
+## 一、<span id="ci-failures">失败任务与本地验证</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 | 运行 | 首个真实失败 | 当前源码修复 |
 | --- | --- | --- |
@@ -20,7 +26,7 @@
 
 规则蒸馏已收进现行 `jobs-github-actions`：目录迁移须对账事件过滤、生产输入和输出；忽略的必需库须有源码准备步骤；Xcode 主版本切换须同时验证镜像、选择路径、版本断言和失败传递。
 
-## 一、<span id="final-ci-20261117">最终提交验收</span>
+## 二、<span id="final-ci-20261117">最终提交验收</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 提交 `72c55121ef1e649e58e9a1a1f58daebde62a6f44` 的[run44111252268](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/runs/44111252268)已成功。原65条记录为2次共享构建准备、53次XCTest调用共168例次（零失败／跳过）及10个生产harness；App15与DeviceGuard5分别核验。Tests专属Debug／Release配置的实际安装文件SHA与回执一致。
 
@@ -29,3 +35,5 @@
 以上CI只覆盖已提交原核心，不包含工作区并行混排新核心；[OCR资产](../RustOCR集成/README.md#source-delivery)与[骨架盘点](../App骨架功能盘点.md)的UI、真机、权限／硬件及完整十语限制保留，本次产品启动不代表全交互重验。
 
 [返回仓库说明](../../README.md)
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>
