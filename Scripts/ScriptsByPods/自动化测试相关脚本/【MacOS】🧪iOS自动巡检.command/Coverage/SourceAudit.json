@@ -1249,9 +1249,9 @@
         "Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】🧹恢复Xcode PIF构建会话.command/README.md",
         "fastlane/README.md",
         "graphify-out/GRAPH_REPORT.md",
-        "项目相关报告/App骨架功能盘点.md",
-        "项目相关报告/JobsByPods升级实施与编译验证.md",
-        "项目相关报告/JobsByPods自建Pod稳定性与升级评估报告.md"
+        ".项目相关报告/App骨架功能盘点.md",
+        ".项目相关报告/JobsByPods升级实施与编译验证.md",
+        ".项目相关报告/JobsByPods自建Pod稳定性与升级评估报告.md"
       ],
       "routeIDs": [
         "JobsOCMarkdownDocumentDemoVC.fbba94d4a6a7271e4b8723a7a70b3d29d670993b379d5c08efad39ee56e342d6",
@@ -1558,9 +1558,9 @@
         "JobsOCMarkdownDocumentDemoVC.5217550db6fc3fb7c814539896eb066b50b279e40a5e713ad1aaa9566a2d8ab9",
         "JobsOCMarkdownDocumentDemoVC.824b3ff6d15cf9bdca6b4c9193e7f23fb48d4bae80ff23f3128e5a33400d9b33",
         "JobsOCMarkdownDocumentDemoVC.1ba4f5577de699f2136d648fd7fb1182345124e83396c77760ee1d254e0ec80c",
-        "JobsOCMarkdownDocumentDemoVC.26ba7acc5186378f48f275046370fef3e4af427fd1d4ab36ac3144220c100f44",
-        "JobsOCMarkdownDocumentDemoVC.7b081ff47b2c549e34462367286730e0532d736706687f78a12784241cb35205",
-        "JobsOCMarkdownDocumentDemoVC.24e9f8f542ceb4ae0457a70a49fd27fe99e21a6a74fbf21df517d4cc4259f13e"
+        "JobsOCMarkdownDocumentDemoVC.3eeb1c04b369ced6100ef844f8c997707452bd43f1f01e8e9dadb8897c9f6c34",
+        "JobsOCMarkdownDocumentDemoVC.cfdee5cc6526894e76bf8321246963d02dd4ff9b34472cc29306d0fe4b7c18a3",
+        "JobsOCMarkdownDocumentDemoVC.427f2d50e8777831301da037bf5bcd0e16052f5ffa1b876ff11cb669ecc95153"
       ],
       "classification": "mapped",
       "reason": "每个真实注册/参数化路由独立page场景；条件UI fixture及设备/模块限制见routes，不等同运行通过。"
@@ -7953,32 +7953,32 @@
       "reason": "按实际Markdown打包器当前目录静态登记原reader父链与文档身份断言；不代表设备执行通过。"
     },
     {
-      "source": "项目相关报告/App骨架功能盘点.md",
+      "source": ".项目相关报告/App骨架功能盘点.md",
       "call": "JobsOCMarkdownDocumentDemoVC",
-      "routeID": "JobsOCMarkdownDocumentDemoVC.26ba7acc5186378f48f275046370fef3e4af427fd1d4ab36ac3144220c100f44",
+      "routeID": "JobsOCMarkdownDocumentDemoVC.3eeb1c04b369ced6100ef844f8c997707452bd43f1f01e8e9dadb8897c9f6c34",
       "classification": "mapped",
       "sceneIDs": [
-        "page.JobsOCMarkdownDocumentDemoVC.26ba7acc5186378f48f275046370fef3e4af427fd1d4ab36ac3144220c100f44"
+        "page.JobsOCMarkdownDocumentDemoVC.3eeb1c04b369ced6100ef844f8c997707452bd43f1f01e8e9dadb8897c9f6c34"
       ],
       "reason": "按实际Markdown打包器当前目录静态登记原reader父链与文档身份断言；不代表设备执行通过。"
     },
     {
-      "source": "项目相关报告/JobsByPods升级实施与编译验证.md",
+      "source": ".项目相关报告/JobsByPods升级实施与编译验证.md",
       "call": "JobsOCMarkdownDocumentDemoVC",
-      "routeID": "JobsOCMarkdownDocumentDemoVC.7b081ff47b2c549e34462367286730e0532d736706687f78a12784241cb35205",
+      "routeID": "JobsOCMarkdownDocumentDemoVC.cfdee5cc6526894e76bf8321246963d02dd4ff9b34472cc29306d0fe4b7c18a3",
       "classification": "mapped",
       "sceneIDs": [
-        "page.JobsOCMarkdownDocumentDemoVC.7b081ff47b2c549e34462367286730e0532d736706687f78a12784241cb35205"
+        "page.JobsOCMarkdownDocumentDemoVC.cfdee5cc6526894e76bf8321246963d02dd4ff9b34472cc29306d0fe4b7c18a3"
       ],
       "reason": "按实际Markdown打包器当前目录静态登记原reader父链与文档身份断言；不代表设备执行通过。"
     },
     {
-      "source": "项目相关报告/JobsByPods自建Pod稳定性与升级评估报告.md",
+      "source": ".项目相关报告/JobsByPods自建Pod稳定性与升级评估报告.md",
       "call": "JobsOCMarkdownDocumentDemoVC",
-      "routeID": "JobsOCMarkdownDocumentDemoVC.24e9f8f542ceb4ae0457a70a49fd27fe99e21a6a74fbf21df517d4cc4259f13e",
+      "routeID": "JobsOCMarkdownDocumentDemoVC.427f2d50e8777831301da037bf5bcd0e16052f5ffa1b876ff11cb669ecc95153",
       "classification": "mapped",
       "sceneIDs": [
-        "page.JobsOCMarkdownDocumentDemoVC.24e9f8f542ceb4ae0457a70a49fd27fe99e21a6a74fbf21df517d4cc4259f13e"
+        "page.JobsOCMarkdownDocumentDemoVC.427f2d50e8777831301da037bf5bcd0e16052f5ffa1b876ff11cb669ecc95153"
       ],
       "reason": "按实际Markdown打包器当前目录静态登记原reader父链与文档身份断言；不代表设备执行通过。"
     }

@@ -63,7 +63,7 @@ printf 'exit=%s\nartifacts=%s\n' "$jobs_store_test_status" "$jobs_store_test_dir
 
 ## 四、<span id="verification">已验与待验</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-2026-11-16已在 OC 新工程根目录使用上述实际 Store 和模型完成27项断言，OC 老工程的 Store、模型和测试与其逐字一致；这属于一轮 MacOS 存储层集成验证，不宣称分别运行了两个 App 或两个独立平台。主 App 构建、模型与图标入包、首页／搜索／最近使用入口、iOS 页面 CRUD、前后台、重启和主题／语言效果仍按[本工程资产表](../../项目相关报告/App骨架功能盘点.md#coredata-assets)分项登记。
+2026-11-16已在 OC 新工程根目录使用上述实际 Store 和模型完成27项断言，OC 老工程的 Store、模型和测试与其逐字一致；这属于一轮 MacOS 存储层集成验证，不宣称分别运行了两个 App 或两个独立平台。主 App 构建、模型与图标入包、首页／搜索／最近使用入口、iOS 页面 CRUD、前后台、重启和主题／语言效果仍按[本工程资产表](../../.项目相关报告/App骨架功能盘点.md#coredata-assets)分项登记。
 
 <a id="🔚" href="#前言">返回首页</a>
 

@@ -38,7 +38,7 @@
 - [依赖映射](./jobs_spm_dependencies.json) 可用 `path`、`product` 引用指定本地包。无法从沙盒生成的依赖可回退到指定的 `url`、`version`、`product`。上游包首次由 Xcode 解析时需要网络。诊断清单记录缺失库产品和跳过的可选功能。
 - `_dependencies` 补齐只在 SwiftPM 独立模块环境需要显式声明的依赖。例如 JobsBlock 的部分公开回调类型依赖 Texture、GKNavigationBar、ZFPlayer 和 YTKNetwork 的头文件可见性。
 - 默认生成支持 iOS 模拟器的 ZFPlayer Core、AVPlayer 和 ControlView。真机需要原 IJK 时，确认 CocoaPods 沙盒已装 `ZFPlayer/ijkplayer` 后，用 `JOBS_SPM_IJK_DEVICE=1` 运行生成器或 `pod install`。这一配置使用 `SPMSupport/Dependencies-Device/` 里的真机 arm64 XCFramework，只能构建真机。再次不带该变量运行可恢复默认清单。
-- 运行摘要输出到终端。每个 Pod 的处理状态与待适配原因见[本地 Swift Package 生成清单](<../../../项目相关报告.md/本地 Swift Package 生成清单.md>)。生成结果和实际 Xcode 编译验收分别核对。
+- 运行摘要输出到终端。每个 Pod 的处理状态与待适配原因见[本地 Swift Package 生成清单](<../../../.项目相关报告/本地 Swift Package 生成清单.md>)。生成结果和实际 Xcode 编译验收分别核对。
 - 汇总入口与本地缓存的目录用途见 [SPMSupport 说明](../../../SPMSupport/README.md)。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

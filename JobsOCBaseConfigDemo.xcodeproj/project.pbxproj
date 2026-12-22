@@ -409,11 +409,11 @@
 			path = JobsOCWidgetExtension;
 			sourceTree = "<group>";
 		};
-		F71515152026111500000001 /* 项目相关报告.md */ = {
+		F71515152026111500000001 /* .项目相关报告 */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 			);
-			path = "项目相关报告.md";
+			path = ".项目相关报告";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -1445,7 +1445,7 @@
 		C50913AA2F85D89000F261DA = {
 			isa = PBXGroup;
 			children = (
-				F71515152026111500000001 /* 项目相关报告.md */,
+				F71515152026111500000001 /* .项目相关报告 */,
 				C50913B52F85D89000F261DA /* JobsOCBaseConfigDemo */,
 				F20000082F22000100C0DE01 /* JobsOCWidgetExtension */,
 				0F8ABA7105684BB9AE67D7FA /* JobsOCWidgetShared */,

@@ -27,6 +27,6 @@
 - 点击倍速调用 `cycleRate`，按 1×、2×、3×、5× 循环。`seekToPosition:` 按原音频时刻定位，暂停时保持暂停。使用 AVAudioEngine 与 AVAudioUnitTimePitch 分离速度和音高。同步校验通过后异步准备音频，异步失败通过 `onError` 回调。`stop` 和系统中断均释放播放。
 - `samplesForLocalAudio:` 从本地音频提取波形。`JobsOCVoiceWaveformView.onSeek` 提供预览、确认和取消状态。拖动与辅助功能调位共用此入口。`onUpdate` 回传播放位置、总时长与状态。
 - `startRecordingToURL:completion:` 请求麦克风权限并写入宿主指定的空临时路径。`finishRecordingPreservingFile:` 停止录音，完成且有效时交还文件。宿主须在删除语音与离页时回收已交接的文件。
-- 示例和验收见[语音消息与倍速播放需求](../../项目相关报告.md/语音消息与倍速播放需求.md)。
+- 示例和验收见[语音消息与倍速播放需求](../../.项目相关报告/语音消息与倍速播放需求.md)。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

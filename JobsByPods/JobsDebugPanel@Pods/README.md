@@ -251,7 +251,7 @@ OC 老工程迁移只复制源码、资源、公开入口与说明到主工程�
 
 ## <span id="jobs-toc-heading-14" data-jobs-toc="v2">十一、本轮单元验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-已有 Debug / Release 单 Pod 编译记录见根 [JobsByPods升级实施与编译验证.md](<../../项目相关报告/JobsByPods升级实施与编译验证.md>)；本 Pod 已配置独立 Stability 测试。生产源码、测试源码、资源与工程配置的指纹一致且命令真实退出成功，才可复用对应验证记录；首屏导航与列表位置仍需按第九章完成宿主运行验收，既有编译记录不代表当前改动已通过验证。
+已有 Debug / Release 单 Pod 编译记录见根 [JobsByPods升级实施与编译验证.md](<../../.项目相关报告/JobsByPods升级实施与编译验证.md>)；本 Pod 已配置独立 Stability 测试。生产源码、测试源码、资源与工程配置的指纹一致且命令真实退出成功，才可复用对应验证记录；首屏导航与列表位置仍需按第九章完成宿主运行验收，既有编译记录不代表当前改动已通过验证。
 
 生产行为与边界按上述核心契约验收；逐 Pod 编译与独立行为回归分别记录结果。
 

@@ -534,8 +534,7 @@ class JobsPodspecToSPM
   end
 
   def write_report(libraries)
-    report_root = [@root / '.项目相关报告', @root / '项目相关报告.md'].find(&:directory?) || @root / '.项目相关报告'
-    report = report_root / '本地 Swift Package 生成清单.md'
+    report = @root / '.项目相关报告' / '本地 Swift Package 生成清单.md'
     lines = [
       "<!-- #{SIGNATURE} -->", '# 本地 Swift Package 生成清单', '',
       @ijk_device ? '构建配置为 iOS 真机，使用 IJK 的真机切片。' : '默认库产品按可用的 iOS 设备和模拟器依赖生成。',

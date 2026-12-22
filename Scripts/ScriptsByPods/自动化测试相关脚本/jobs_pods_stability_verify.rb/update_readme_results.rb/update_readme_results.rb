@@ -254,7 +254,7 @@ require_relative '../jobs_stability_sources.rb/jobs_stability_sources'
 require_relative '../jobs_stability_pod_batch.rb/jobs_stability_pod_batch'
 
 DEFAULT_ROOT = File.expand_path('../../../../..', __dir__).freeze
-RESULT_LINK = '[JobsByPods升级实施与编译验证.md](<../../项目相关报告/JobsByPods升级实施与编译验证.md>)'.freeze
+RESULT_LINK = '[JobsByPods升级实施与编译验证.md](<../../.项目相关报告/JobsByPods升级实施与编译验证.md>)'.freeze
 PENDING_PREFIX = "当前结果：**待最终全量验收，见根 #{RESULT_LINK}**。".freeze
 TEST_BUILD_IDENTITY_KEYS = %w[kind name configuration source_fingerprint execution_mode signing_policy started_at log command
                               exit_status source_consistent timed_out process_status_collected process_exit_status process_signal process_pid].freeze

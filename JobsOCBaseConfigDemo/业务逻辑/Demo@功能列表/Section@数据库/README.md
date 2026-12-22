@@ -37,6 +37,6 @@
 - 点「独立压测 10,000 条」，在独立库写入、重开并核对数据。页面显示本次耗时，当前账号的消息不变。
 - 点「重置当前账号」后需再次确认。确认只清空当前账号的样例消息和待发队列，取消则保留数据。
 
-样例在应用私有目录 `Application Support/JobsMobileDBDemo` 里明文保存，不要写入真实聊天内容。[查看资产与实测](<../../../../项目相关报告.md/App骨架功能盘点.md#jobs-mobile-db>)
+样例在应用私有目录 `Application Support/JobsMobileDBDemo` 里明文保存，不要写入真实聊天内容。[查看资产与实测](<../../../../.项目相关报告/App骨架功能盘点.md#jobs-mobile-db>)
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

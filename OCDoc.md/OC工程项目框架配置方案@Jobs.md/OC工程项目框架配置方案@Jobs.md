@@ -449,7 +449,7 @@ _collectionView = jobsMakeCollectionView(^(__kindof UICollectionView * _Nullable
 
 Demo 源码位于 `JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@功能名`；自维护 `.h` / `.m` / `.mm` 按完整基名成组放入同名目录，引用与 target 编译归属随真实路径维护。公开 API 和对应实现的核验范围、已修差异与保留候选见[代码平行性审计](../OC新旧代码平行性审计.md/OC新旧代码平行性审计.md)。
 
-- **JobsAsyncUIKit** 通过 Objective-C 本地 Pod接入。Masonry 管理原生宿主约束，后台处理文本、图片和图形，主线程校验任务后提交。模块与两个 Demo 的位置及测试入口见 [JobsAsyncUIKit 资产盘点](../../项目相关报告.md/App骨架功能盘点.md#jobsasyncuikit-assets)。
+- **JobsAsyncUIKit** 通过 Objective-C 本地 Pod接入。Masonry 管理原生宿主约束，后台处理文本、图片和图形，主线程校验任务后提交。模块与两个 Demo 的位置及测试入口见 [JobsAsyncUIKit 资产盘点](../../.项目相关报告/App骨架功能盘点.md#jobsasyncuikit-assets)。
 
 `Demo@ARKit` 用 [**ARKit**](https://developer.apple.com/documentation/arkit) 的世界追踪、平面检测、射线查询与锚点配合 [**SceneKit**](https://developer.apple.com/documentation/scenekit) 展示模型；无相机的三维预览明确标注为渲染演示。页面复用十语言教学文本和宿主主题中心，语言只由 App 设置中的全局选择控制，`UIView+DSL` 的 `byAccessibilityElement(...)`、`byAccessibilityValue(...)` 用于暴露真实模型数量、旋转角度和缩放状态，不合成检测结果。
 

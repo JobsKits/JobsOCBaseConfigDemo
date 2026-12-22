@@ -28,6 +28,6 @@
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-验证入口、持久化、生命周期、代码位置及本轮结果统一登记于[App 骨架功能盘点](<../../../../../项目相关报告/App骨架功能盘点.md>)。OC 新旧保持相同行为与源码；仅依赖装配形态不同。
+验证入口、持久化、生命周期、代码位置及本轮结果统一登记于[App 骨架功能盘点](<../../../../../.项目相关报告/App骨架功能盘点.md>)。OC 新旧保持相同行为与源码；仅依赖装配形态不同。
 
 <a id="🔚" href="#前言">返回首页</a>

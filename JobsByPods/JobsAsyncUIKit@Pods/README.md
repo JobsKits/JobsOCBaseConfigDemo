@@ -29,6 +29,6 @@ label.numberOfLines = 2;
 
 应用示例在 `Demo@JobsAsyncUIKit` 分为「控件全配置」和「朋友圈」。最小控件示例以对应 UIKit 类型命名。公开的 `JobsAsyncUIKitControls` 构造常用控件、容器和系统面板；异步绘制用 `JobsAsyncUIKitLabel`、`JobsAsyncUIKitImageView` 和 `JobsAsyncUIKitShapeView`。
 
-从应用的「功能实验室」进入控件全配置和朋友圈。从工作区开启 `JobsAsyncUIKit` Scheme 运行 `Stability` XCTest，App Scheme 提供首页入口和互动 UI 测试。 [Demo](<../../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@JobsAsyncUIKit/>) · [资产盘点](../../项目相关报告.md/App骨架功能盘点.md#jobsasyncuikit-assets)
+从应用的「功能实验室」进入控件全配置和朋友圈。从工作区开启 `JobsAsyncUIKit` Scheme 运行 `Stability` XCTest，App Scheme 提供首页入口和互动 UI 测试。 [Demo](<../../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@JobsAsyncUIKit/>) · [资产盘点](../../.项目相关报告/App骨架功能盘点.md#jobsasyncuikit-assets)
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

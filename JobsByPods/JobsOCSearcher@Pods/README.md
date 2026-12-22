@@ -248,7 +248,7 @@ pod install --no-repo-update
 
 ## <span id="jobs-toc-heading-22" data-jobs-toc="v2">十三、本轮单元验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-既有 Debug / Release 单 Pod 构建记录见根 [JobsByPods升级实施与编译验证.md](<../../项目相关报告/JobsByPods升级实施与编译验证.md>)。本轮新增 `Stability` 行为测试；生产源码、测试源码、资源与工程配置指纹一致且命令真实退出成功，才可复用对应验证记录。
+既有 Debug / Release 单 Pod 构建记录见根 [JobsByPods升级实施与编译验证.md](<../../.项目相关报告/JobsByPods升级实施与编译验证.md>)。本轮新增 `Stability` 行为测试；生产源码、测试源码、资源与工程配置指纹一致且命令真实退出成功，才可复用对应验证记录。
 
 本组件的输入、历史及结果状态由 `Stability` 测试覆盖；首页、组件 Demo 和旧输入条的实际布局与交互另由宿主验收。
 
