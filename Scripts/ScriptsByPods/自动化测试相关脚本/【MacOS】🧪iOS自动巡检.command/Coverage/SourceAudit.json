@@ -1131,7 +1131,7 @@
         "ScriptsByPods/自动化测试相关脚本/【MacOS】🧹恢复Xcode PIF构建会话.command/README.md",
         "Tests/ComponentStability/README.md",
         "fastlane/README.md",
-        "项目相关报告/App骨架功能盘点.md"
+        ".项目相关报告/App骨架功能盘点.md"
       ],
       "routeIDs": [
         "JobsOCMarkdownDocumentDemoVC.758f99f0b6b010d89c1ce7c7234663b4367efaf096ce114ef87b9b105dc290c8",
@@ -1320,7 +1320,7 @@
         "JobsOCMarkdownDocumentDemoVC.5217550db6fc3fb7c814539896eb066b50b279e40a5e713ad1aaa9566a2d8ab9",
         "JobsOCMarkdownDocumentDemoVC.d79e14d800d4734696e6bd1bc8e549fe94b680abfc74e2781a8500ccb6ac4365",
         "JobsOCMarkdownDocumentDemoVC.824b3ff6d15cf9bdca6b4c9193e7f23fb48d4bae80ff23f3128e5a33400d9b33",
-        "JobsOCMarkdownDocumentDemoVC.26ba7acc5186378f48f275046370fef3e4af427fd1d4ab36ac3144220c100f44"
+        "JobsOCMarkdownDocumentDemoVC.3eeb1c04b369ced6100ef844f8c997707452bd43f1f01e8e9dadb8897c9f6c34"
       ],
       "classification": "mapped",
       "reason": "每个真实注册/参数化路由独立page场景；条件UI fixture及设备/模块限制见routes，不等同运行通过。"
@@ -6533,12 +6533,12 @@
       "reason": "按实际Markdown打包器当前目录静态登记原reader父链与文档身份断言；不代表设备执行通过。"
     },
     {
-      "source": "项目相关报告/App骨架功能盘点.md",
+      "source": ".项目相关报告/App骨架功能盘点.md",
       "call": "JobsOCMarkdownDocumentDemoVC",
-      "routeID": "JobsOCMarkdownDocumentDemoVC.26ba7acc5186378f48f275046370fef3e4af427fd1d4ab36ac3144220c100f44",
+      "routeID": "JobsOCMarkdownDocumentDemoVC.3eeb1c04b369ced6100ef844f8c997707452bd43f1f01e8e9dadb8897c9f6c34",
       "classification": "mapped",
       "sceneIDs": [
-        "page.JobsOCMarkdownDocumentDemoVC.26ba7acc5186378f48f275046370fef3e4af427fd1d4ab36ac3144220c100f44"
+        "page.JobsOCMarkdownDocumentDemoVC.3eeb1c04b369ced6100ef844f8c997707452bd43f1f01e8e9dadb8897c9f6c34"
       ],
       "reason": "按实际Markdown打包器当前目录静态登记原reader父链与文档身份断言；不代表设备执行通过。"
     }

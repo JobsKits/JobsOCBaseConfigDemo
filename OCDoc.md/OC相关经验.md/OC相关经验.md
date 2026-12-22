@@ -29,54 +29,50 @@
 - [十四、属性、访问器与动态实现](#jobs-toc-heading-20)
 - [十五、Objective-C 的 copy](#jobs-toc-heading-21)
 - [十六、Objective-C 关联对象（Associated Objects）](#jobs-toc-heading-22)
-- [十七、UIViewController 视图生命周期](#jobs-toc-heading-23)
-- [十八、序列化 VS 反序列化](#jobs-toc-heading-24)
-- [十九、Objective-C 泛型与 KVC / KVO](#jobs-toc-heading-25)
-  - [19.1、\_\_covariant 与 \_\_contravariant](#jobs-toc-heading-26)
-  - [19.2、KVC（Key-Value Coding）：键值编码](#jobs-toc-heading-27)
-  - [19.3、KVO（Key-Value Observing）：属性观察](#jobs-toc-heading-28)
-  - [19.4、RAC](#jobs-toc-heading-29)
-    - [19.4.1、🧊冷信号](#jobs-toc-heading-30)
-    - [19.4.2、🔥 热信号](#jobs-toc-heading-31)
-  - [19.5、KVO相应的观察方法](#jobs-toc-heading-32)
-  - [19.6、KVC 与 KVO 的协作关系](#jobs-toc-heading-33)
-    - [19.6.1、使用 KVC 会触发 KVO 吗？](#jobs-toc-heading-34)
-    - [19.6.2、使用 KVO 必须主动调用 KVC 吗？](#jobs-toc-heading-35)
-- [二十、MVP](#jobs-toc-heading-36)
-- [二十一、雪花算法](#jobs-toc-heading-37)
-- [二十二、IPv6](#jobs-toc-heading-38)
-- [二十三、一个IP能有多少个端口（65,536）](#jobs-toc-heading-39)
-- [二十四、Objective-C 非正式协议](#jobs-toc-heading-40)
-- [二十五、Objective-C 与 JavaScript 交互](#jobs-toc-heading-41)
-- [二十六、Objective-C 依赖注入](#jobs-toc-heading-42)
-- [二十七、函数（方法）签名](#jobs-toc-heading-43)
-- [二十八、函数重载与 Objective-C Selector](#jobs-toc-heading-44)
-- [二十九、Objective-C 系统计时机制与 JobsOCTimer 选型](#jobs-toc-heading-45)
-  - [29.1、先分清：它们不是同一种 Timer](#jobs-toc-heading-46)
-  - [29.2、核心对比](#jobs-toc-heading-47)
-    - [29.2.1、NSTimer](#jobs-toc-heading-48)
-    - [29.2.2、GCD Timer](#jobs-toc-heading-49)
-    - [29.2.3、CADisplayLink](#jobs-toc-heading-50)
-    - [29.2.4、CFRunLoopTimerRef](#jobs-toc-heading-51)
-  - [29.3、非 Timer，但经常用于“等一会儿”](#jobs-toc-heading-52)
-  - [29.4、选型决策](#jobs-toc-heading-53)
-  - [29.5、原生最小代码：只用于理解系统差异](#jobs-toc-heading-54)
-  - [29.6、为什么还需要 JobsOCTimer / JobsOCTimerMgr](#jobs-toc-heading-55)
-- [三十、Objective-C 多线程](#jobs-toc-heading-56)
-  - [30.1、pthread](#jobs-toc-heading-57)
-  - [30.2、NSThread](#jobs-toc-heading-58)
-  - [30.3、GCD](#jobs-toc-heading-59)
-  - [30.4、NSOperation](#jobs-toc-heading-60)
-- [三十一、Objective-C Runtime 消息转发机制](#jobs-toc-heading-61)
-- [三十二、dylib](#jobs-toc-heading-62)
-- [三十三、+load 和 +initialize 的区别](#jobs-toc-heading-63)
-- [三十四、objc\_msgSend 方法调用流程](#jobs-toc-heading-64)
-- [三十五、Objective-C 数据持久化](#jobs-toc-heading-65)
-  - [35.1、SQLite](#jobs-toc-heading-66)
-  - [35.2、FMDB](#jobs-toc-heading-67)
-  - [35.3、Realm](#jobs-toc-heading-68)
-- [三十六、FAQ](#jobs-toc-heading-69)
-- [三十七、其他](#jobs-toc-heading-70)
+  - [19.2、KVC（Key-Value Coding）：键值编码（赋值）](#jobs-toc-heading-23)
+  - [19.3、KVO（Key-Value Observing）：属性观察（通知）](#jobs-toc-heading-24)
+  - [19.4、RAC](#jobs-toc-heading-25)
+    - [19.4.1、🧊冷信号](#jobs-toc-heading-26)
+    - [19.4.2、🔥 热信号](#jobs-toc-heading-27)
+  - [19.5、KVO相应的观察方法](#jobs-toc-heading-28)
+  - [19.6、KVC 与 KVO 的协作关系](#jobs-toc-heading-29)
+    - [19.6.1、使用 KVC 会触发 KVO 吗？](#jobs-toc-heading-30)
+    - [19.6.2、使用 KVO 必须主动调用 KVC 吗？](#jobs-toc-heading-31)
+- [二十、MVP](#jobs-toc-heading-32)
+- [二十一、雪花算法](#jobs-toc-heading-33)
+- [二十二、IPv6](#jobs-toc-heading-34)
+- [二十三、一个IP能有多少个端口（65,536）](#jobs-toc-heading-35)
+- [二十四、Objective-C 非正式协议](#jobs-toc-heading-36)
+- [二十五、Objective-C 与 JavaScript 交互](#jobs-toc-heading-37)
+- [二十六、Objective-C 依赖注入](#jobs-toc-heading-38)
+- [二十七、函数（方法）签名](#jobs-toc-heading-39)
+- [二十八、函数重载与 Objective-C Selector](#jobs-toc-heading-40)
+- [二十九、Objective-C 系统计时机制与 JobsOCTimer 选型](#jobs-toc-heading-41)
+  - [29.1、先分清：它们不是同一种 Timer](#jobs-toc-heading-42)
+  - [29.2、核心对比](#jobs-toc-heading-43)
+    - [29.2.1、NSTimer](#jobs-toc-heading-44)
+    - [29.2.2、GCD Timer](#jobs-toc-heading-45)
+    - [29.2.3、CADisplayLink](#jobs-toc-heading-46)
+    - [29.2.4、CFRunLoopTimerRef](#jobs-toc-heading-47)
+  - [29.3、非 Timer，但经常用于“等一会儿”](#jobs-toc-heading-48)
+  - [29.4、选型决策](#jobs-toc-heading-49)
+  - [29.5、原生最小代码：只用于理解系统差异](#jobs-toc-heading-50)
+  - [29.6、为什么还需要 JobsOCTimer / JobsOCTimerMgr](#jobs-toc-heading-51)
+- [三十、Objective-C 多线程](#jobs-toc-heading-52)
+  - [30.1、pthread](#jobs-toc-heading-53)
+  - [30.2、NSThread](#jobs-toc-heading-54)
+  - [30.3、GCD](#jobs-toc-heading-55)
+  - [30.4、NSOperation](#jobs-toc-heading-56)
+- [三十一、Objective-C Runtime 消息转发机制](#jobs-toc-heading-57)
+- [三十二、dylib](#jobs-toc-heading-58)
+- [三十三、+load 和 +initialize 的区别](#jobs-toc-heading-59)
+- [三十四、objc\_msgSend 方法调用流程](#jobs-toc-heading-60)
+- [三十五、Objective-C 数据持久化](#jobs-toc-heading-61)
+  - [35.1、SQLite](#jobs-toc-heading-62)
+  - [35.2、FMDB](#jobs-toc-heading-63)
+  - [35.3、Realm](#jobs-toc-heading-64)
+- [三十六、FAQ](#jobs-toc-heading-65)
+- [三十七、其他](#jobs-toc-heading-66)
 
 </details>
 <!-- jobs-toc:end -->
@@ -85,7 +81,7 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：2400（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：2401（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 本文集中整理 C 语言基础、Objective-C 对象模型、内存管理、Runtime、并发、数据持久化、网络与 UIKit 工程经验。
 
@@ -132,18 +128,18 @@
 
     ```c
     #include <stdio.h>
-
+  
     int main() {
         int arr[10];
         /// int 表示数组的元素类型是整数。
         /// (*p) 表示 p 是一个指针。
         /// [10] 表示数组的大小是10。
         int (*p)[10] = &arr;
-
+  
         for(int i = 0; i < 10; i++) {
             (*p)[i] = i; // 使用数组指针访问数组元素
         }
-
+  
         for(int i = 0; i < 10; i++) {
             printf("%d ", (*p)[i]);
         };return 0;
@@ -160,17 +156,17 @@
 
     ```c
     #include <stdio.h>
-
+    
     int main() {
         int a = 1, b = 2, c = 3;
         /// int * 表示数组的元素是指向整数的指针。
             /// p[3] 表示数组的大小是3。
         int *p[3];
-
+    
         p[0] = &a;
         p[1] = &b;
         p[2] = &c;
-
+    
         for(int i = 0; i < 3; i++) {
             printf("%d ", *p[i]); // 使用指针数组访问变量的值
         };return 0;
@@ -335,7 +331,7 @@
     let character: Character = "A"
     let asciiValue = character.asciiValue
     let utf8Bytes = String(character).utf8.count
-
+  
     print(asciiValue as Any) // Optional(65)
     print(utf8Bytes)         // 1
     ```
@@ -418,13 +414,13 @@ for (int i = 0; i < n; i++) {
             int b; // 4 （最大对齐数）
             char c; // 1
         }u1; // 8 = 4 * 2
-
+  
     union{
             char a[9]; // 9 （最大成员）
             int b; // 4 （最大对齐数）
             union U1 uu1;// 8
         }u2; //12 = 4 * 3,如果*2 = 8 无法涵盖9，所以必须3倍
-
+  
     union{
             char a[7];// 7
             int b;// 4 （最大对齐数）
@@ -471,30 +467,30 @@ for (int i = 0; i < n; i++) {
 
   ```objective-c
   #import <Foundation/Foundation.h>
-
+  
   @interface MyClass : NSObject
-
+  
   @property (nonatomic,strong)NSString *strongString;
   @property (nonatomic,copy)NSString *copyString;
-
+  
   @end
-
+  
   @implementation MyClass
   @end
-
+  
   int main(int argc, const char * argv[]) {
       @autoreleasepool {
           NSMutableString *mutableStr = [NSMutableString stringWithString:@"初始值"];
-
+  
           MyClass *obj = [[MyClass alloc] init];
           obj.strongString = mutableStr; // 使用 strong 属性赋值
           obj.copyString = mutableStr;   // 使用 copy 属性赋值
-
+  
           NSLog(@"修改前 - strongString: %@, copyString: %@", obj.strongString, obj.copyString);
-
+  
           // 修改原来的 mutableStr 的值
           [mutableStr appendString:@" - 修改后"];
-
+  
           NSLog(@"修改后 - strongString: %@, copyString: %@", obj.strongString, obj.copyString);
       };return 0;
   }
@@ -503,7 +499,7 @@ for (int i = 0; i < n; i++) {
   ```
   修改前 - strongString: 初始值, copyString: 初始值
   修改后 - strongString: 初始值 - 修改后, copyString: 初始值
-
+  
   如果用 strong，会有可能意外地共享同一个可变对象，导致外部修改影响到内部数据。
   使用 copy 则确保即使传入的是一个可变对象，属性也只会保留一个不可变的副本，从而避免了这种不确定性。
   ```
@@ -545,7 +541,7 @@ for (int i = 0; i < n; i++) {
 
       ```objective-c
       #import <Foundation/Foundation.h>
-
+  
       int main(int argc, const char * argv[]) {
           @autoreleasepool {
               int localCount = 10;
@@ -658,7 +654,7 @@ for (int i = 0; i < n; i++) {
       void (^globalBlock)(void) = ^{
           NSLog(@"我是全局 Block");
       };
-
+      
       /// 捕获自动局部变量后，表达式可能先形成栈 Block；
       /// 保存到 copy 属性或交给逃逸 API 时会按需复制。
       int a = 10;
@@ -673,7 +669,7 @@ for (int i = 0; i < n; i++) {
 
 在实例方法中，`self` 指向当前实例；在类方法中，`self` 指向接收这条类消息的 **Class 对象**。类方法虽然从元类的方法列表中查找，但此时的 `self` 仍是 Class 对象，不是某个业务实例，也不要把它误称为元类对象。
 
-普通业务类注册进 Objective-C Runtime 后，Class 对象通常与 App 进程同生命周期。即使按 Block 强捕获对象引用的语义理解，也不会像普通实例那样因为这次捕获而被额外延长业务生命周期，因此不存在最常见的引用环：
+普通业务类注册进 Objective-C Runtime 后，**Class 对象通常与 App 进程同生命周期**。即使按 Block 强捕获对象引用的语义理解，也不会像普通实例那样因为这次捕获而被额外延长业务生命周期，因此不存在最常见的引用环：
 
 ```text
 实例对象 -> 强持有 Block -> Block 强持有实例对象
@@ -720,21 +716,20 @@ typedef void(^jobsByNSSetUISceneSessionBlock)(NSSet<UISceneSession *> *);
 
       ```objective-c
       @interface MyClass : NSObject
-
+      
       @property (nonatomic, copy) NSString *name;  // 推荐使用copy修饰符
-
+      
       @end
-
+      
       @implementation MyClass
-
+      
       - (instancetype)init {
-          self = [super init];
-          if (self) {
+          if (self = [super init]) {
               NSString *mutableName = [NSMutableString stringWithString:@"Hello"];
               self.name = mutableName;  // 使用copy修饰符后，name会保存一个不可变的NSString副本
           };return self;
       }
-
+      
       @end
       ```
 
@@ -760,14 +755,14 @@ typedef void(^jobsByNSSetUISceneSessionBlock)(NSSet<UISceneSession *> *);
   * 如果一个线程获得了锁，其他线程必须等待锁被释放。
 
 * 读写锁（Read-Write Lock）：
-  * 读写锁允许多个线程同时读取，但写操作是排他的，即在写操作进行时，其他读线程或写线程都要等待。
+  * 读写锁允许多个线程同时读取，**但写操作是排他的**，即在写操作进行时，其他读线程或写线程都要等待。
 
 * 递归锁（Recursive Lock）：
   * 允许同一线程多次加锁，而不会导致死锁。
   * 递归锁对某些场景很有用，比如在递归函数中使用锁。
 
 * 自旋锁（Spin Lock）：
-  * 自旋锁是轻量级锁，如果锁被占用，线程不会立即挂起，而是会不断尝试获取锁。
+  * 自旋锁是轻量级锁，**如果锁被占用，线程不会立即挂起，而是会不断尝试获取锁。**
   * 自旋等待会持续占用 CPU，并可能受到抢占与优先级反转影响；只有在底层、临界区极短且能证明收益的场景才可能合适。业务代码通常优先使用系统提供的互斥、`os_unfair_lock`、串行队列或更高层同步原语。
 
 ## <span id="jobs-toc-heading-19" data-jobs-toc="v2">十三、Objective-C 中的有序去重集合 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -822,7 +817,7 @@ typedef void(^jobsByNSSetUISceneSessionBlock)(NSSet<UISceneSession *> *);
 
 ## <span id="jobs-toc-heading-22" data-jobs-toc="v2">十六、Objective-C 关联对象（Associated Objects） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-* 关联对象是 Objective-C Runtime 能力。纯 Swift 类型没有对应的原生关联对象机制；继承自 `NSObject` 并参与 Objective-C Runtime 的 Swift 对象，可以在满足互操作边界时调用这些 C API。
+* 关联对象是 Objective-C Runtime 能力。**纯 Swift 类型没有对应的原生关联对象机制**；继承自 `NSObject` 并参与 Objective-C Runtime 的 Swift 对象，可以在满足互操作边界时调用这些 C API。
 
 * 关联对象可以给现有对象附加额外状态，但 Category 声明的属性仍需显式实现访问器；
 
@@ -845,48 +840,47 @@ typedef void(^jobsByNSSetUISceneSessionBlock)(NSSet<UISceneSession *> *);
   ```objective-c
   #import <Foundation/Foundation.h>
   #import <objc/runtime.h>
-
+  
   @interface NSNotificationCenter (JobsBlock)
   @property(nonatomic,copy)void (^jobsNotificationBlock)(NSNotification *notification);
   @end
-
-@implementation NSNotificationCenter (JobsBlock)
-
-static void *JobsNotificationBlockKey = &JobsNotificationBlockKey;
-
--(void (^)(NSNotification *))jobsNotificationBlock {
-    return objc_getAssociatedObject(self, JobsNotificationBlockKey);
-}
-
--(void)setJobsNotificationBlock:(void (^)(NSNotification *))jobsNotificationBlock {
-    objc_setAssociatedObject(self,
-                             JobsNotificationBlockKey,
-                             jobsNotificationBlock,
-                             OBJC_ASSOCIATION_COPY_NONATOMIC);
-}
-
+    
+  @implementation NSNotificationCenter (JobsBlock)
+  
+  static void *JobsNotificationBlockKey = &JobsNotificationBlockKey;
+  
+  -(void (^)(NSNotification *))jobsNotificationBlock {
+      return objc_getAssociatedObject(self, JobsNotificationBlockKey);
+  }
+  
+  -(void)setJobsNotificationBlock:(void (^)(NSNotification *))jobsNotificationBlock {
+      objc_setAssociatedObject(self,
+                               JobsNotificationBlockKey,
+                               jobsNotificationBlock,
+                               OBJC_ASSOCIATION_COPY_NONATOMIC);
+  }
+  
   @end
-  ```
 
 * ***对 Selector***：关联对象的 value 参数必须是 Objective-C 对象，因此可用 `NSStringFromSelector` 转成字符串保存，读取时再用 `NSSelectorFromString` 还原。<font color="red">存取策略：`OBJC_ASSOCIATION_COPY_NONATOMIC`</font>
 
   ```objective-c
   #import <Foundation/Foundation.h>
   #import <objc/runtime.h>
-
+  
   @interface UIViewController (BaseVC)
   @property(nonatomic,assign)SEL selector;
   @end
-
+  
   @implementation UIViewController (BaseVC)
-
+  
   static void *UIViewController_BaseVC_selector = &UIViewController_BaseVC_selector;
-
+  
   - (SEL)selector {
       NSString *selectorName = objc_getAssociatedObject(self, UIViewController_BaseVC_selector);
       return selectorName.length > 0 ? NSSelectorFromString(selectorName) : NULL;
   }
-
+  
   - (void)setSelector:(SEL)selector {
       NSString *selectorName = selector ? NSStringFromSelector(selector) : nil;
       objc_setAssociatedObject(self,
@@ -894,76 +888,77 @@ static void *JobsNotificationBlockKey = &JobsNotificationBlockKey;
                                selectorName,
                                OBJC_ASSOCIATION_COPY_NONATOMIC);
   }
-
+  
   @end
   ```
+
+  
 
 * ***对基本数据类型*** *需要封装成NSNumber对象进行存取* <font color="red">存取策略：`OBJC_ASSOCIATION_RETAIN_NONATOMIC`</font>
 
   ```objective-c
   #import <Foundation/Foundation.h>
   #import <objc/runtime.h>
-
+  
   @interface UIViewController (BaseVC)
   @property(nonatomic,assign)BOOL setupNavigationBarHidden;
   @end
-
+  
   @implementation UIViewController (BaseVC)
-
-static char UIViewController_BaseVC_setupNavigationBarHiddenKey;
+    
+  static char UIViewController_BaseVC_setupNavigationBarHiddenKey;
   @dynamic setupNavigationBarHidden;
   #pragma mark —— @property(nonatomic,assign)BOOL setupNavigationBarHidden;
   -(BOOL)setupNavigationBarHidden{
       BOOL SetupNavigationBarHidden = [objc_getAssociatedObject(self, &UIViewController_BaseVC_setupNavigationBarHiddenKey) boolValue];
       return SetupNavigationBarHidden;
   }
-
+  
   -(void)setSetupNavigationBarHidden:(BOOL)setupNavigationBarHidden{
       objc_setAssociatedObject(self,
                                  &UIViewController_BaseVC_setupNavigationBarHiddenKey,
                                [NSNumber numberWithBool:setupNavigationBarHidden],
                                OBJC_ASSOCIATION_RETAIN_NONATOMIC);
   }
-
+  
   @end
-  ```
 
 * ***对结构体属性*** *需要`NSValue`来进行包装* <font color="red">存取策略：`OBJC_ASSOCIATION_RETAIN_NONATOMIC`</font>
 
   ```objective-c
   #import <Foundation/Foundation.h>
   #import <objc/runtime.h>
-
+  
   @interface UIViewController (BaseVC)
   @property(nonatomic,assign)CGRect rect;
   @property(nonatomic,assign)CGPoint point;
   @end
-
+  
   @implementation UIViewController (BaseVC)
-
-static char UIViewController_BaseVC_rectKey;
-static char UIViewController_BaseVC_pointKey;
-
+  
+  static char UIViewController_BaseVC_rectKey;
+  static char UIViewController_BaseVC_pointKey;
+  
   - (CGRect)rect {
       NSValue *value = objc_getAssociatedObject(self, &UIViewController_BaseVC_rectKey);
       return [value CGRectValue];
   }
-
+  
   - (void)setRect:(CGRect)rect {
       NSValue *value = [NSValue valueWithCGRect:rect];
       objc_setAssociatedObject(self, &UIViewController_BaseVC_rectKey, value, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
   }
-
+  
   - (CGPoint)point {
       NSValue *value = objc_getAssociatedObject(self, &UIViewController_BaseVC_pointKey);
       return [value CGPointValue];
   }
-
+  
   - (void)setPoint:(CGPoint)point {
       NSValue *value = [NSValue valueWithCGPoint:point];
       objc_setAssociatedObject(self, &UIViewController_BaseVC_pointKey, value, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
   }
-
+  
   @end
   ```
 
@@ -972,14 +967,14 @@ static char UIViewController_BaseVC_pointKey;
   ```objective-c
   #import <Foundation/Foundation.h>
   #import <objc/runtime.h>
-
+  
   @interface UIViewController (BaseVC)
   @property(nonatomic,strong)UIBarButtonItem *backBtnCategoryItem;
   @end
-
+  
   @implementation UIViewController (BaseVC)
-
-static char BaseVC_BackBtn_backBtnCategoryItemKey;
+    
+  static char BaseVC_BackBtn_backBtnCategoryItemKey;
   @dynamic backBtnCategoryItem;
   #pragma mark —— @property(nonatomic,strong)UIBarButtonItem *backBtnCategoryItem;
   -(UIBarButtonItem *)backBtnCategoryItem{
@@ -989,18 +984,17 @@ static char BaseVC_BackBtn_backBtnCategoryItemKey;
           [self setBackBtnCategoryItem:BackBtnCategoryItem];
       };return BackBtnCategoryItem;
   }
-
+  
   -(void)setBackBtnCategoryItem:(UIBarButtonItem *)backBtnCategoryItem{
       objc_setAssociatedObject(self,
                                  &BaseVC_BackBtn_backBtnCategoryItemKey,
                                backBtnCategoryItem,
                                OBJC_ASSOCIATION_RETAIN_NONATOMIC);
   }
-
+  
   @end
-  ```
 
-## <span id="jobs-toc-heading-23" data-jobs-toc="v2">十七、`UIViewController` 视图生命周期 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## 十七、`UIViewController` 视图生命周期 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 > 这不是固定“11 步、只执行一次”的线性流程。初始化路径取决于代码、Storyboard / Nib 和状态恢复；约束与布局回调可以在一次展示期间重复多次。
 
@@ -1022,18 +1016,18 @@ static char BaseVC_BackBtn_backBtnCategoryItemKey;
   - `updateViewConstraints`、`viewWillLayoutSubviews`、`viewDidLayoutSubviews` 属于布局更新周期，可能因尺寸、约束、内容或安全区变化反复调用。
   - 不应假设它们只夹在某一次 `viewWillAppear:` 与 `viewDidAppear:` 之间，也不要在重复回调中不断叠加同一组约束。
 
-## <span id="jobs-toc-heading-24" data-jobs-toc="v2">十八、序列化 VS 反序列化 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## 十八、序列化 VS 反序列化 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 * 序列化：将对象（如数组、字典、模型等）**转换为字节流（如 JSON、二进制、XML）**，用于持久化（保存到文件、磁盘）或传输（如网络）。
 * 反序列化：将字节流（JSON、XML、二进制等）**还原成原始对象（如数组、字典、模型）**。
 
-## <span id="jobs-toc-heading-25" data-jobs-toc="v2">十九、Objective-C 泛型与 KVC / KVO <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## 十九、Objective-C 泛型与 KVC / KVO <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 > 1、KVO 和 KVC 在实际开发中经常一起结合使用，以实现对对象属性的动态访问和监听；
 > 2、这两个特性能够使得代码更加灵活，同时也方便了数据模型和视图之间的通信；
 > 3、在实际应用中，需要注意使用 KVO 和 KVC 时的内存管理和性能问题，以确保应用的稳定性和性能优化；
 
-### <span id="jobs-toc-heading-26" data-jobs-toc="v2">19.1、`__covariant` 与 `__contravariant`</span><!-- jobs-toc:heading-end -->
+### 19.1、`__covariant` 与 `__contravariant`
 
 > * 在 Objective-C 中，`__covariant` 和 `__contravariant` 是用于 **泛型类型参数协变性（covariance）与逆变性（contravariance）** 的关键字。它们出现在泛型类的声明中，目的是为编译器提供**类型安全的协变/逆变检查**，尤其是在泛型和容器类型传递之间转换时更有用。
 > * 不使用时默认是**不变（invariant）**：默认情况下，泛型是**不变的**：`MyArray<NSString *>` 和 `MyArray<NSObject *>` 之间互相赋值会编译报错。
@@ -1050,17 +1044,13 @@ static char BaseVC_BackBtn_backBtnCategoryItemKey;
   @interface MyArray<__covariant ObjectType> : NSObject
   @property (nonatomic, strong, readonly) ObjectType object;
   @end
-
+  
   MyArray<NSString *> *strArray = [MyArray new];
   MyArray<NSObject *> *objArray = strArray; // ✅ 合法
-  ```
-
-  ```objective-c
-  /// 允许 NSArray<NSString *> * 赋值给 NSArray<NSObject *> *
+    /// 允许 NSArray<NSString *> * 赋值给 NSArray<NSObject *> *
   @interface NSArray<__covariant ObjectType> : NSObject <NSCopying, NSMutableCopying, NSSecureCoding, NSFastEnumeration>
-
+  
   @end
-  ```
 
 * 逆变（`__contravariant`）—— 常用于处理器/回调类，表示只写行为
 
@@ -1073,12 +1063,12 @@ static char BaseVC_BackBtn_backBtnCategoryItemKey;
   @interface MyHandler<__contravariant ObjectType> : NSObject
   - (void)handle:(ObjectType)obj;
   @end
-
+  
   MyHandler<NSObject *> *objHandler = [MyHandler new];
   MyHandler<NSString *> *strHandler = objHandler; // ✅ 合法
   ```
 
-### <span id="jobs-toc-heading-27" data-jobs-toc="v2">19.2、KVC（Key-Value Coding）：键值编码</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-23" data-jobs-toc="v2">19.2、KVC（Key-Value Coding）：键值编码（赋值）</span><!-- jobs-toc:heading-end -->
 
 * KVC 是通过字符串 key / key path **间接访问对象属性**的机制，不是“绕过 getter / setter 直接读写”：
 
@@ -1091,10 +1081,12 @@ static char BaseVC_BackBtn_backBtnCategoryItemKey;
 * 标量和常见结构体可通过 KVC 访问，Foundation 会使用 `NSNumber` / `NSValue` 装箱或拆箱；给非对象标量设置 `nil` 时会进入 `setNilValueForKey:`。
 * KVC 常用于 Cocoa Bindings、Core Data、KVO 和动态映射，但字符串 key 缺少普通属性访问的编译期检查，应集中管理并避免拼写错误。
 
-### <span id="jobs-toc-heading-28" data-jobs-toc="v2">19.3、KVO（Key-Value Observing）：属性观察</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-24" data-jobs-toc="v2">19.3、KVO（Key-Value Observing）：属性观察（通知）</span><!-- jobs-toc:heading-end -->
 
 * KVO 是一种**观察者模式**的实现，它允许观察者监听另一个对象的 KVO 合规属性；
-* KVO 不只由 `setValue:forKey:` 触发。使用合规 setter（包括点语法）或 KVC setter 时，`NSObject` 默认提供自动变更通知；也可以通过 `willChangeValueForKey:` / `didChangeValueForKey:` 手动发送通知；
+* KVO 不只由 `setValue:forKey:` 触发
+  * 使用合规 setter（包括点语法）或 KVC setter 时，`NSObject` 默认提供自动变更通知；
+  * 也可以通过 `willChangeValueForKey:` / `didChangeValueForKey:` 手动发送通知；
 * <font color=red>**不是所有的类都支持KVO**</font>
   * 传统 Objective-C KVO 由 `NSObject` 提供基础实现；自定义对象通常通过继承 `NSObject` 并保持属性 KVC / KVO 合规来使用；
   * 一个常见的反例是 Core Graphics（Quartz）框架中的许多类型，如 CGPoint、CGSize、CGRect 等。这些类型是 C 语言结构体，而不是 OC 对象，因此它们不继承自 NSObject，并且不支持 KVO；
@@ -1108,9 +1100,9 @@ static char BaseVC_BackBtn_backBtnCategoryItemKey;
   * 当被观察的属性值变化时，观察者对象的观察方法会被调用
 * 对于自定义类，按 Cocoa 命名约定声明并合成的普通属性通常自动 KVO 合规；依赖属性还需注册 dependent keys。
 
-### <span id="jobs-toc-heading-29" data-jobs-toc="v2">19.4、[RAC](https://github.com/ReactiveCocoa/ReactiveObjC)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-25" data-jobs-toc="v2">19.4、[RAC](https://github.com/ReactiveCocoa/ReactiveObjC)</span><!-- jobs-toc:heading-end -->
 
-#### <span id="jobs-toc-heading-30" data-jobs-toc="v2">19.4.1、🧊冷信号</span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-26" data-jobs-toc="v2">19.4.1、🧊冷信号</span><!-- jobs-toc:heading-end -->
 
 * 特点：每个订阅都会独立触发一次 → “点播”
 
@@ -1126,12 +1118,12 @@ static char BaseVC_BackBtn_backBtnCategoryItemKey;
       [sub sendCompleted];
       return nil;
   }];
-
+  
   [signal subscribeNext:...]; // 播放一次电影
   [signal subscribeNext:...]; // 再播放一次
   ```
 
-#### <span id="jobs-toc-heading-31" data-jobs-toc="v2">19.4.2、🔥 热信号</span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-27" data-jobs-toc="v2">19.4.2、🔥 热信号</span><!-- jobs-toc:heading-end -->
 
 * 特点：所有订阅共享一个事件源 → “直播”。
 
@@ -1145,14 +1137,14 @@ static char BaseVC_BackBtn_backBtnCategoryItemKey;
   [[self.textField rac_textSignal] subscribeNext:^(NSString *t) {
       NSLog(@"观众A 收到: %@", t);
   }];
-
+  
   [[self.textField rac_textSignal] subscribeNext:^(NSString *t) {
       NSLog(@"观众B 收到: %@", t);
   }];
   // A 和 B 收到的事件完全相同，来自同一个输入框
   ```
 
-### <span id="jobs-toc-heading-32" data-jobs-toc="v2">19.5、KVO相应的观察方法</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-28" data-jobs-toc="v2">19.5、KVO相应的观察方法</span><!-- jobs-toc:heading-end -->
 
 > **`observeValueForKeyPath:ofObject:change:context:`**
 
@@ -1185,7 +1177,6 @@ static char BaseVC_BackBtn_backBtnCategoryItemKey;
                    forKeyPath:@"name"
                       options:NSKeyValueObservingOptionNew | NSKeyValueObservingOptionOld
                       context:nil];
-
         // 触发观察
         self.obj.name = @"New Name";
     };return self;
@@ -1220,15 +1211,15 @@ int main(int argc, const char * argv[]) {
 }
 ```
 
-### <span id="jobs-toc-heading-33" data-jobs-toc="v2">19.6、KVC 与 KVO 的协作关系</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-29" data-jobs-toc="v2">19.6、KVC 与 KVO 的协作关系</span><!-- jobs-toc:heading-end -->
 
-#### <span id="jobs-toc-heading-34" data-jobs-toc="v2">19.6.1、使用 KVC 会触发 KVO 吗？</span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-30" data-jobs-toc="v2">19.6.1、使用 KVC 会触发 KVO 吗？</span><!-- jobs-toc:heading-end -->
 
 * **可能触发，取决于该 key 是否启用自动通知。** `setValue:forKey:` 对 KVO 合规属性赋值时，默认会发出自动 KVO 通知；普通 setter / 点语法也同样可以触发。
 * 直接写实例变量通常不会触发自动 KVO；关闭 `+automaticallyNotifiesObserversForKey:` 后，也必须由实现方手动配对调用 `willChangeValueForKey:` / `didChangeValueForKey:`。
 * 读取操作 `valueForKey:` 本身不会产生“值已变化”的通知。
 
-#### <span id="jobs-toc-heading-35" data-jobs-toc="v2">19.6.2、使用 KVO 必须主动调用 KVC 吗？</span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-31" data-jobs-toc="v2">19.6.2、使用 KVO 必须主动调用 KVC 吗？</span><!-- jobs-toc:heading-end -->
 
 * **不需要。** KVO 要求被观察属性保持 KVC 合规，并使用 key path 标识属性，但调用方可以通过普通 setter 改值，观察者也可以直接使用回调 `change` 字典中的新旧值。
 * KVC 是间接访问机制，KVO 是变更通知机制；二者共享 key / key path 约定并能协作，但不是“使用一个就必须显式调用另一个”。
@@ -1238,11 +1229,11 @@ int main(int argc, const char * argv[]) {
            forKeyPath:@"propertyName"
               options:NSKeyValueObservingOptionNew | NSKeyValueObservingOptionOld
               context:PropertyNameContext];
-
+  
   object.propertyName = @"Jobs"; // 合规 setter 默认触发 KVO，无需调用 setValue:forKey:
   ```
 
-## <span id="jobs-toc-heading-36" data-jobs-toc="v2">二十、MVP <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-32" data-jobs-toc="v2">二十、MVP <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * MVP（**M**odel-**V**iew-**P**resenter）模式是一种软件架构模式，用于设计和组织用户界面（UI）代码；
 * 它是**基于MVC**（**M**odel-**V**iew-**C**ontroller）模式的变种，***旨在解决 MVC 模式中 Controller 过于臃肿和难以测试的问题***；
@@ -1390,7 +1381,7 @@ ViewController.m       // 控制器，组合 View 和 Presenter
 @end
 ```
 
-## <span id="jobs-toc-heading-37" data-jobs-toc="v2">二十一、雪花算法 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-33" data-jobs-toc="v2">二十一、雪花算法 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * 雪花算法（Snowflake）是一种分布式唯一ID生成算法；
 * 最初**由Twitter开发**用于**生成全局唯一的ID**；
@@ -1404,14 +1395,14 @@ ViewController.m       // 控制器，组合 View 和 Presenter
 * 经典 Twitter 方案常见分配是 `1 + 41 + 10 + 12` 位，因此 10 位节点字段最多表示 1024 个节点、12 位序列号每毫秒最多表示 4096 个序号。Snowflake 是一类方案，不同实现可以重新分配位宽，不能把 1024 写成所有实现的固定上限；
 * 工程实现必须处理机器 ID 分配冲突、时钟回拨、同毫秒序列耗尽和纪元溢出，否则仍可能重复或阻塞；
 
-## <span id="jobs-toc-heading-38" data-jobs-toc="v2">二十二、IPv6 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-34" data-jobs-toc="v2">二十二、IPv6 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * IPv6地址空间更大，为128位，这使得有更多的地址组合。
 * IPv6中的端口号仍然是16位，因此有2^16（65536）个可能的端口号。
 * IPv6 同样存在不同作用域和保留范围，例如链路本地地址 `fe80::/10`、唯一本地地址 `fc00::/7`、组播地址和文档示例地址；“地址空间大”不等于所有地址都可全球路由，也不等于每台设备必然拥有稳定的全球唯一地址。
 * 理论上的 128 位地址空间乘以 16 位端口字段可以写成 2<sup>144</sup> 种比特组合，但其中包含保留地址、不可用端口及不同传输协议，不能当作实际可建立连接数量。
 
-## <span id="jobs-toc-heading-39" data-jobs-toc="v2">二十三、一个IP能有多少个端口（65,536） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-35" data-jobs-toc="v2">二十三、一个IP能有多少个端口（65,536） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * TCP / UDP 端口字段是 16 位，端口号范围是 `0...65535`，共有 **65,536 个编号**。端口 `0` 有保留 / 特殊语义，应用通常不把它当作普通监听端口；TCP 与 UDP 各自拥有独立端口空间。
   | 范围          | 个数  | 2 的次方表示   | 名称          |
@@ -1422,7 +1413,7 @@ ViewController.m       // 控制器，组合 View 和 Presenter
   | **总计**      | 65536 | 2¹⁶            | 全部端口空间  |
 * 端口的使用是通过网络协议来管理的。典型的例子是TCP和UDP；
 
-## <span id="jobs-toc-heading-40" data-jobs-toc="v2">二十四、Objective-C 非正式协议 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-36" data-jobs-toc="v2">二十四、Objective-C 非正式协议 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 > 非正式协议是早期 Objective-C 的历史做法：通常在 `NSObject` Category 中集中声明一组可选方法，但没有 `@protocol` 带来的编译期类型检查和运行时协议对象。现代代码通常优先使用带 `@optional` 方法的正式协议。
 
@@ -1450,7 +1441,7 @@ ViewController.m       // 控制器，组合 View 和 Presenter
 
 * 新代码优先改成正式协议，获得 `id<ProtocolName>` 类型约束、`conformsToProtocol:` 检查以及 `@required` / `@optional` 语义。
 
-## <span id="jobs-toc-heading-41" data-jobs-toc="v2">二十五、Objective-C 与 JavaScript 交互 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-37" data-jobs-toc="v2">二十五、Objective-C 与 JavaScript 交互 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * `WKWebView` 消息体可以是可桥接的 JSON 值（字符串、数字、数组、字典等），不只限于字符串。跨边界数据应保持可序列化，并对来源、结构和长度做校验。
 
@@ -1720,13 +1711,13 @@ ViewController.m       // 控制器，组合 View 和 Presenter
   /// makeNormaleWebView
   /// self.webView.loadRequest(self.urlString.URLRequest);
   +(JobsRetVCByWebViewBlock _Nonnull)initByWebView;
-
+  
   @end
   ```
 
   ```objective-c
   @implementation JobsBaseWebVC
-
+  
   - (void)viewDidLoad {
       [super viewDidLoad];
       self.view.backgroundColor = JobsCor(@"#FF0000");
@@ -1795,11 +1786,11 @@ ViewController.m       // 控制器，组合 View 和 Presenter
           _activityIndicatorView.center = self.view.center;
       };return _activityIndicatorView;
   }
-
+  
   @end
   ```
 
-## <span id="jobs-toc-heading-42" data-jobs-toc="v2">二十六、Objective-C 依赖注入 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-38" data-jobs-toc="v2">二十六、Objective-C 依赖注入 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * <font color="red">**Objective-C 语言和 Cocoa 本身没有内置依赖注入容器，但可以通过构造器、属性或方法参数直接实现依赖注入；第三方容器只是可选的装配工具。**</font>
 
@@ -1846,23 +1837,23 @@ ViewController.m       // 控制器，组合 View 和 Presenter
 
     ```objective-c
     #import "UserService.h"
-
+    
     @implementation UserService
     - (instancetype)initWithLogger:(Logger *)logger {
         if (self = [super init]) {
             self.logger = logger;
         };return self;
     }
-
+    
     - (void)doSomething {
         // 使用依赖注入的 Logger 对象记录日志
         [self.logger log:@"Something is done in UserService"];
     }
-
+    
     @end
     ```
 
-## <span id="jobs-toc-heading-43" data-jobs-toc="v2">二十七、函数（方法）签名 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-39" data-jobs-toc="v2">二十七、函数（方法）签名 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 “签名”在不同语言里的含义并不完全相同，不能统一理解成“名称 + 参数名 + 返回值”：
 
@@ -1876,7 +1867,7 @@ ViewController.m       // 控制器，组合 View 和 Presenter
 
 上例的 Selector 是 `updateUserWithName:age:`。把 `name`、`age` 这两个局部形参改名，不会改变 Selector；调整 Selector 片段、冒号数量或顺序，则会得到另一个方法。
 
-## <span id="jobs-toc-heading-44" data-jobs-toc="v2">二十八、函数重载与 Objective-C Selector <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-40" data-jobs-toc="v2">二十八、函数重载与 Objective-C Selector <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 > 方法重载（Overloading）通常是指：在同一作用域中声明多个同名方法，由编译器根据有序参数列表等信息选择具体实现。
 
@@ -1888,20 +1879,20 @@ ViewController.m       // 控制器，组合 View 和 Presenter
       func add(_ a: Int, _ b: Int) -> Int {
           return a + b
       }
-
+  
       // 方法重载：参数为三个整数
       func add(_ a: Int, _ b: Int, _ c: Int) -> Int {
           return a + b + c
       }
-
+  
       // 方法重载：参数为两个浮点数
       func add(_ a: Double, _ b: Double) -> Double {
           return a + b
       }
   }
-
+  
   let math = MathFunctions()
-
+  
   // 调用不同的重载方法
   print("Sum of 2 and 3 is: \(math.add(2, 3))")
   print("Sum of 2, 3 and 4 is: \(math.add(2, 3, 4))")
@@ -1917,20 +1908,20 @@ ViewController.m       // 控制器，组合 View 和 Presenter
       public int add(int a, int b) {
           return a + b;
       }
-
+  
       // 方法重载：参数为三个整数
       public int add(int a, int b, int c) {
           return a + b + c;
       }
-
+  
       // 方法重载：参数为两个浮点数
       public double add(double a, double b) {
           return a + b;
       }
-
+  
       public static void main(String[] args) {
           OverloadExample example = new OverloadExample();
-
+  
           // 调用不同的重载方法
           System.out.println("Sum of 2 and 3 is: " + example.add(2, 3));
           System.out.println("Sum of 2, 3 and 4 is: " + example.add(2, 3, 4));
@@ -1939,9 +1930,9 @@ ViewController.m       // 控制器，组合 View 和 Presenter
   }
   ```
 
-## <span id="jobs-toc-heading-45" data-jobs-toc="v2">二十九、Objective-C 系统计时机制与 `JobsOCTimer` 选型 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-41" data-jobs-toc="v2">二十九、Objective-C 系统计时机制与 `JobsOCTimer` 选型 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-### <span id="jobs-toc-heading-46" data-jobs-toc="v2">29.1、先分清：它们不是同一种 Timer</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-42" data-jobs-toc="v2">29.1、先分清：它们不是同一种 Timer</span><!-- jobs-toc:heading-end -->
 
 日常所说的“UIKit Timer”是 iOS 业务语境下的统称，严格来说这些 API 分属不同框架：
 
@@ -1952,7 +1943,7 @@ ViewController.m       // 控制器，组合 View 和 Presenter
 
 系统提供多种计时机制，是因为“UI 低频刷新、工作队列调度、逐帧渲染、RunLoop 基础设施”不是同一个问题。它们都不是硬实时机制，也都不会赋予 App 后台保活能力。
 
-### <span id="jobs-toc-heading-47" data-jobs-toc="v2">29.2、核心对比</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-43" data-jobs-toc="v2">29.2、核心对比</span><!-- jobs-toc:heading-end -->
 
 | 机制 | 依赖与回调位置 | 优势 | 劣势 | 首选场景 | Jobs 映射 |
 | ---- | ---- | ---- | ---- | ---- | ---- |
@@ -1961,7 +1952,7 @@ ViewController.m       // 控制器，组合 View 和 Presenter
 | `CADisplayLink` | 挂到 RunLoop，回调与显示刷新周期协调 | 视觉节奏最匹配；提供 `timestamp`、`targetTimestamp` 与首选帧率 | 实际帧率会变化；主线程繁忙会掉帧；不适合业务计时 | 逐帧动画、进度绘制、交互视觉插值 | `JobsTimerTypeDisplayLink` |
 | `CFRunLoopTimerRef` | Core Foundation RunLoop + Mode | 可控制下一次触发时间、Mode、Context 和底层互操作 | C API 冗长；所有权、线程亲和与 Context 管理复杂；仍受 RunLoop 延迟 | RunLoop 基础设施、C/CF 互操作、特殊 Mode 调度 | `JobsTimerTypeRunLoop` |
 
-#### <span id="jobs-toc-heading-48" data-jobs-toc="v2">29.2.1、`NSTimer`</span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-44" data-jobs-toc="v2">29.2.1、`NSTimer`</span><!-- jobs-toc:heading-end -->
 
 - Apple 明确说明它不是实时机制：RunLoop 无法及时处理时，实际回调可以明显晚于计划时间。
 - 重复 Timer 按原计划触发时间继续排期；错过多个周期时只回调一次，不会补发每个丢失 tick。
@@ -1969,27 +1960,27 @@ ViewController.m       // 控制器，组合 View 和 Presenter
 - `NSDefaultRunLoopMode` 下，滚动等 Mode 切换可能让回调暂时不被处理；需要滚动期间继续刷新时使用 `NSRunLoopCommonModes`。
 - target-selector 形态要处理 Timer、RunLoop、target 的持有关系；`JobsOCTimer` 使用弱代理收口这一风险。
 
-#### <span id="jobs-toc-heading-49" data-jobs-toc="v2">29.2.2、GCD Timer</span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-45" data-jobs-toc="v2">29.2.2、GCD Timer</span><!-- jobs-toc:heading-end -->
 
 - `dispatch_time` 使用单调时间，适合“经过多久”的间隔调度；墙上时间调度受系统时间调整影响，语义不同。
 - leeway 是允许系统延后投递的窗口，用于功耗与及时性的折中。
 - 不依赖 RunLoop，不代表一定更准；目标队列阻塞、QoS 较低或系统繁忙时仍会延后。
 - 原生 Dispatch Source 在激活、挂起、恢复、取消之间有严格状态要求；`JobsOCTimer` 负责配平并用 generation token 拦截旧回调。
 
-#### <span id="jobs-toc-heading-50" data-jobs-toc="v2">29.2.3、`CADisplayLink`</span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-46" data-jobs-toc="v2">29.2.3、`CADisplayLink`</span><!-- jobs-toc:heading-end -->
 
 - 它表达“下一帧应该更新视觉状态”，而不是“每隔固定毫秒执行业务”。
 - 首选帧率只是请求，系统会结合最大刷新率、低电量模式、温度和用户设置选择实际帧率。
 - 动画进度按时间戳或单调时钟计算；按回调次数累加会在掉帧、高刷或刷新率变化时产生速度漂移。
 - 回调中只做轻量状态更新与绘制准备，重计算会直接制造卡顿。
 
-#### <span id="jobs-toc-heading-51" data-jobs-toc="v2">29.2.4、`CFRunLoopTimerRef`</span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-47" data-jobs-toc="v2">29.2.4、`CFRunLoopTimerRef`</span><!-- jobs-toc:heading-end -->
 
 - 它和 `NSTimer` 共享 RunLoop 计时语义，不是“天然更精准”的替代品。
 - 价值在于底层 C 接口：明确指定 RunLoop、Mode、Context、Order 与下一次触发时间。
 - 普通业务没有 Core Foundation 互操作需求时，优先使用 `NSTimer` 或 Jobs 封装。
 
-### <span id="jobs-toc-heading-52" data-jobs-toc="v2">29.3、非 Timer，但经常用于“等一会儿”</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-48" data-jobs-toc="v2">29.3、非 Timer，但经常用于“等一会儿”</span><!-- jobs-toc:heading-end -->
 
 | API | 特点 | 应该使用的场景 | 不应替代的能力 |
 | ---- | ---- | ---- | ---- |
@@ -1999,7 +1990,7 @@ ViewController.m       // 控制器，组合 View 和 Presenter
 
 `dispatch_source_t` 使用后台队列，只代表回调不在主队列，不代表 App 获得了 iOS 后台执行资格。
 
-### <span id="jobs-toc-heading-53" data-jobs-toc="v2">29.4、选型决策</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-49" data-jobs-toc="v2">29.4、选型决策</span><!-- jobs-toc:heading-end -->
 
 1. 需要和屏幕逐帧同步：选 `CADisplayLink` / `JobsTimerTypeDisplayLink`。
 2. 需要脱离 RunLoop，在工作队列做心跳、轮询或维护：选 GCD Timer / `JobsTimerTypeGCD`。
@@ -2008,7 +1999,7 @@ ViewController.m       // 控制器，组合 View 和 Presenter
 5. 只需要延迟一次：选 `dispatch_after` 等一次性延时 API。
 6. 需要系统挂起后执行：选符合业务资格的 Background Tasks、后台传输、定位或音频等机制，不选普通 Timer。
 
-### <span id="jobs-toc-heading-54" data-jobs-toc="v2">29.5、原生最小代码：只用于理解系统差异</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-50" data-jobs-toc="v2">29.5、原生最小代码：只用于理解系统差异</span><!-- jobs-toc:heading-end -->
 
 Jobs 应用层生产代码优先使用 `JobsOCTimer` / `JobsOCTimerMgr`。下面的原生代码用于理解系统模型，不作为绕开 Jobs 封装的推荐写法。
 
@@ -2048,7 +2039,7 @@ Jobs 应用层生产代码优先使用 `JobsOCTimer` / `JobsOCTimerMgr`。下面
   self.sourceTimer = timer;
   ```
 
-### <span id="jobs-toc-heading-55" data-jobs-toc="v2">29.6、为什么还需要 `JobsOCTimer` / `JobsOCTimerMgr`</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-51" data-jobs-toc="v2">29.6、为什么还需要 `JobsOCTimer` / `JobsOCTimerMgr`</span><!-- jobs-toc:heading-end -->
 
 - `JobsOCTimer` 用 `TimerProtocol` 统一四个内核的 `start/pause/resume/fireOnce/stop`、线程亲和、前后台策略、一次性完成顺序和回调防穿透。
 - `JobsOCTimerMgr` 在内核之上治理 identifier、回调组、Scope、前后台状态机、实例安全取消和批量清理。
@@ -2060,9 +2051,9 @@ Jobs 应用层生产代码优先使用 `JobsOCTimer` / `JobsOCTimerMgr`。下面
   NSTimeInterval remaining = MAX(0, [model.endAt timeIntervalSinceNow]);
   ```
 
-## <span id="jobs-toc-heading-56" data-jobs-toc="v2">三十、Objective-C 多线程 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-52" data-jobs-toc="v2">三十、Objective-C 多线程 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-### <span id="jobs-toc-heading-57" data-jobs-toc="v2">30.1、pthread</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-53" data-jobs-toc="v2">30.1、pthread</span><!-- jobs-toc:heading-end -->
 
 > *pthread（**P**OSIX **Thread**s）*是一套<font color="red">***C语言编写***</font>的**跨平台多线程API**，**使用难度大**，需要**手动管理线程生命周期**。（需要更加谨慎地处理线程的同步和互斥操作，以避免出现死锁、数据竞争等问题）
 >
@@ -2118,7 +2109,7 @@ int main(void) {
 gcc main.c -pthread -o demo
 ```
 
-### <span id="jobs-toc-heading-58" data-jobs-toc="v2">30.2、NSThread</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-54" data-jobs-toc="v2">30.2、NSThread</span><!-- jobs-toc:heading-end -->
 
 > Cocoa 框架中的一部分<font color="red">***（较为底层）***</font>。面向对象操作线程，使用相对简单，需要手动管理线程生命周期；
 >
@@ -2147,7 +2138,7 @@ int main(int argc, const char * argv[]) {
 }
 ```
 
-### <span id="jobs-toc-heading-59" data-jobs-toc="v2">30.3、GCD</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-55" data-jobs-toc="v2">30.3、GCD</span><!-- jobs-toc:heading-end -->
 
 * GCD（***G***rand ***C***entral ***D***ispatch）是苹果（Apple.Inc）多核编程解决方案（多线程处理技术），使用起来非常方便。需要自己实现如：限制并发数，任务间的依赖等功能。自动管理线程生命周期。
   * **队列（Dispatch Queues）**： GCD 使用队列来管理任务的执行。队列可以是串行队列（Serial Queue）或并发队列（Concurrent Queue）。串行队列中的任务按照 FIFO（先进先出）的顺序依次执行，而并发队列中的任务可以同时执行；
@@ -2165,7 +2156,7 @@ int main(int argc, const char * argv[]) {
     ```objective-c
     // 导入必要的头文件
     #import <Foundation/Foundation.h>
-
+    
     int main(int argc, const char * argv[]) {
         @autoreleasepool {
             // 创建一个串行队列
@@ -2249,7 +2240,7 @@ int main(int argc, const char * argv[]) {
 
     ```swift
     import Foundation
-
+    
     let timerQueue = DispatchQueue(label: "com.jobs.demo.timer")
     let timer = DispatchSource.makeTimerSource(queue: timerQueue)
     timer.schedule(deadline: .now(),
@@ -2259,18 +2250,18 @@ int main(int argc, const char * argv[]) {
         print("Timer fired!")
     }
     timer.activate()
-
+    
     DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(10)) {
         timer.cancel()
         print("Timer canceled!")
         exit(EXIT_SUCCESS)
     }
-
+    
     // 仅供命令行 Demo 保持进程存活；App 中不要手动运行主 Run Loop。
     RunLoop.main.run()
     ```
 
-### <span id="jobs-toc-heading-60" data-jobs-toc="v2">30.4、[**NSOperation**](https://developer.apple.com/documentation/foundation/nsoperation)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-56" data-jobs-toc="v2">30.4、[**NSOperation**](https://developer.apple.com/documentation/foundation/nsoperation)</span><!-- jobs-toc:heading-end -->
 
 > `NSOperation`（Swift 中为 `Operation`）把工作单元建模为对象，支持依赖、取消、优先级和状态观察；`NSOperationQueue` 负责调度这些工作。实现细节可能使用线程或系统并发设施，不应简单等同为“GCD 的面向对象封装”。
 >
@@ -2308,7 +2299,7 @@ int main(int argc, const char * argv[]) {
 
   ```objective-c
   #import <Foundation/Foundation.h>
-
+  
   int main(int argc, const char * argv[]) {
       @autoreleasepool {
           NSOperationQueue *queue = [[NSOperationQueue alloc] init];
@@ -2349,18 +2340,18 @@ int main(int argc, const char * argv[]) {
   ```objective-c
   @interface MyOperation : NSOperation
   @end
-
+  
   @implementation MyOperation
-
+  
   - (void)main {
       if (self.isCancelled) return;
       NSLog(@"🔧 自定义任务运行中：%@", [NSThread currentThread]);
   }
-
+  
   @end
   ```
 
-## <span id="jobs-toc-heading-61" data-jobs-toc="v2">三十一、Objective-C Runtime 消息转发机制 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-57" data-jobs-toc="v2">三十一、Objective-C Runtime 消息转发机制 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 > Objective-C 中的消息转发机制是一种在***运行时动态处理未知消息***的机制：<font color="red">***当一个对象接收到一个它无法识别的消息时，Objective-C 运行时系统会通过一系列的步骤来处理这个未知消息，并尝试找到合适的接收者来处理该消息***</font>。
 
@@ -2374,7 +2365,7 @@ int main(int argc, const char * argv[]) {
    如果备用接收者也无法处理消息，运行时会先通过 `-methodSignatureForSelector:` 获取方法签名。只有返回了有效签名，才会创建 `NSInvocation` 并调用 `-forwardInvocation:`。对象可以转发调用或自行处理；没有提供签名或最终没有处理消息时，通常会走到 `doesNotRecognizeSelector:` 并抛出异常。
    通过这三个阶段，Objective-C 运行时可以实现动态消息处理的能力，使得对象能够在运行时动态地处理未知消息，从而增强了语言的灵活性和动态性；
 
-## <span id="jobs-toc-heading-62" data-jobs-toc="v2">三十二、`dylib` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-58" data-jobs-toc="v2">三十二、`dylib` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - Windows 常见动态库扩展名为 `.dll`，Linux 常见为 `.so`，Apple 平台常见为 `.dylib` 或由 Framework 承载的动态 Mach-O；
 - `.dylib` 是动态库文件，`dyld` 才是 Apple 平台的动态链接加载器；不能把二者都称作“开源组件”。Apple 发布过 dyld 的开源代码，但系统中具体版本与实现仍以对应 OS 为准；
@@ -2382,7 +2373,7 @@ int main(int argc, const char * argv[]) {
 - Mach-O 的 load commands 记录依赖项和装载路径；实际装载顺序受依赖图、镜像初始化与系统实现影响，不能用 Xcode 的 `Link Binary With Libraries` 列表顺序作为稳定的运行时顺序保证；
 - 系统库可能由 dyld shared cache 统一承载。缓存路径和内部布局属于系统实现细节，不应在业务代码或文档中依赖固定目录。
 
-## <span id="jobs-toc-heading-63" data-jobs-toc="v2">三十三、`+load` 和 `+initialize` 的区别 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-59" data-jobs-toc="v2">三十三、`+load` 和 `+initialize` 的区别 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 对比项 | `+load` | `+initialize` |
 | :--- | :--- | :--- |
@@ -2394,7 +2385,7 @@ int main(int argc, const char * argv[]) {
 
 系统自动调用 `+load` 与业务代码主动发送 `load` 消息不是同一件事。也不要通过 Runtime 私有源码函数名或分类编译顺序建立业务约束，这些并非稳定 API。
 
-## <span id="jobs-toc-heading-64" data-jobs-toc="v2">三十四、`objc_msgSend` 方法调用流程 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-60" data-jobs-toc="v2">三十四、`objc_msgSend` 方法调用流程 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - Objective-C 消息表达式由编译器按目标架构 ABI 生成调用序列。普通消息的核心入口可以理解为 `objc_msgSend(receiver, selector, ...)`；
 - `super` 不是另一个接收者，而是要求从父类的方法列表开始查找；编译器会生成对应的 super 派发入口；
@@ -2402,9 +2393,9 @@ int main(int argc, const char * argv[]) {
 - 快速路径会根据对象的类、Selector 与方法缓存查找 IMP；找不到时才进入较慢的方法查找、动态解析和消息转发流程；
 - 直接把 `objc_msgSend` 当函数指针使用时，必须严格匹配真实方法 ABI；除 Runtime 工具代码外，优先使用正常 Objective-C 消息语法。
 
-## <span id="jobs-toc-heading-65" data-jobs-toc="v2">三十五、Objective-C 数据持久化 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-61" data-jobs-toc="v2">三十五、Objective-C 数据持久化 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-### <span id="jobs-toc-heading-66" data-jobs-toc="v2">35.1、[**SQLite**](https://sqlite.org/)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-62" data-jobs-toc="v2">35.1、[**SQLite**](https://sqlite.org/)</span><!-- jobs-toc:heading-end -->
 
 > - 零配置、嵌入式的关系型数据库引擎；
 > - 提供 C API，跨平台，适用于移动端、本地缓存与中小型业务；
@@ -2417,11 +2408,11 @@ int main(int argc, const char * argv[]) {
   // 打开数据库连接
   sqlite3 *database;
   NSString *databasePath;
-
+  
   NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
   NSString *documentsDirectory = [paths objectAtIndex:0];
   databasePath = [documentsDirectory stringByAppendingPathComponent:@"test.db"];
-
+  
   if (sqlite3_open([databasePath UTF8String], &database) == SQLITE_OK) {
       NSLog(@"数据库打开成功！");
       // 创建表格
@@ -2437,7 +2428,7 @@ int main(int argc, const char * argv[]) {
       if (sqlite3_prepare_v2(database, insertStatement, -1, &compiledStatement, NULL) == SQLITE_OK) {
           sqlite3_bind_text(compiledStatement, 1, [@"John Doe" UTF8String], -1, SQLITE_TRANSIENT);
           sqlite3_bind_int(compiledStatement, 2, 30);
-
+  
           if (sqlite3_step(compiledStatement) != SQLITE_DONE) {
               NSLog(@"插入数据失败！");
           }
@@ -2462,7 +2453,7 @@ int main(int argc, const char * argv[]) {
   }
   ```
 
-### <span id="jobs-toc-heading-67" data-jobs-toc="v2">35.2、[**FMDB**](https://github.com/ccgus/fmdb)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-63" data-jobs-toc="v2">35.2、[**FMDB**](https://github.com/ccgus/fmdb)</span><!-- jobs-toc:heading-end -->
 
 > - FMDB 是 SQLite 的 Objective-C 封装，仍然需要理解 SQL、事务和索引；
 > - FMDB 不负责云端实时同步；同步协议、冲突处理和离线策略需要由业务或其他服务实现；
@@ -2525,7 +2516,7 @@ int main(int argc, const char * argv[]) {
 @end
 ```
 
-### <span id="jobs-toc-heading-68" data-jobs-toc="v2">35.3、[**Realm**](https://github.com/realm)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-64" data-jobs-toc="v2">35.3、[**Realm**](https://github.com/realm)</span><!-- jobs-toc:heading-end -->
 
 > - Realm 是对象数据库，常规 CRUD 不直接使用 SQL，但仍需理解数据建模、迁移、线程隔离和事务；
 > - Realm SDK 可用于本地持久化。原 [**Atlas Device Sync / App Services**](https://www.mongodb.com/docs/atlas/app-services/sync/configure/enable-sync/) 能力已进入停止服务流程，不能再把“内置实时同步”作为新项目选型结论；
@@ -2572,7 +2563,7 @@ int main(int argc, const char * argv[]) {
 }
 ```
 
-## <span id="jobs-toc-heading-69" data-jobs-toc="v2">三十六、FAQ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-65" data-jobs-toc="v2">三十六、FAQ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 * <font color=red>**如何用`UITableView`来处理大数据灌入的业务场景**</font>
 
@@ -3088,7 +3079,7 @@ int main(int argc, const char * argv[]) {
     > - `POST` 响应在提供明确的新鲜度信息等条件时也可以被缓存，只是通用缓存支持较少；
     > - `PUT`、`PATCH`、`DELETE` 会影响相关缓存条目的有效性，具体行为由 HTTP 缓存规范和实现决定。
 
-## <span id="jobs-toc-heading-70" data-jobs-toc="v2">三十七、其他 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-66" data-jobs-toc="v2">三十七、其他 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 动态库的基本概念见本文“`dylib`”章节；具体工程应以 Mach-O、签名、嵌入方式与 App Store 规则为准，不依赖非官方教程中的固定目录或装载顺序；
 
@@ -3107,7 +3098,7 @@ int main(int argc, const char * argv[]) {
   * 魔术数字是文件头的一部分，它是一个固定的字节序列，用于标识文件的类型；
   * 对于图像文件来说，它们的文件头通常包含特定的标识符或字节序列，这些信息告诉操作系统或应用程序这是一个图像文件，以及它的格式是什么（如JPEG、PNG、GIF等）；
   * 因此，即使一个文件没有文件扩展名，只要它的文件头包含了与某种图像格式对应的魔术数字，操作系统或应用程序就能够识别它为图像文件，并相应地进行处理。这使得即使文件名被更改或者缺失，文件仍然可以正确地被识别和处理；
-  *
+    *
     以下是几种常见图像格式的典型魔术数字：
 
     * **JPEG/JFIF**：JPEG 文件的典型魔术数字是 `FF D8 FF`。
