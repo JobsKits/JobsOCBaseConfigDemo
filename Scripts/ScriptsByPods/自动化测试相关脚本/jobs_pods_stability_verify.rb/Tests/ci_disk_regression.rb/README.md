@@ -14,6 +14,8 @@
 
 ## <span id="前言">前言</span>
 
+> 当前总行数：8（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 [回归入口](./ci_disk_regression.rb)用 Ruby 标准库在系统临时目录构造中文空格工程、SDK 摘要、成功记录和 各测试配置的结果哨兵，真实调用[生产清理器](../../jobs_stability_ci_disk.rb/README.md)。不构建、下载依赖、操作真实工作区缓存或 Git。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、执行与断言 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->

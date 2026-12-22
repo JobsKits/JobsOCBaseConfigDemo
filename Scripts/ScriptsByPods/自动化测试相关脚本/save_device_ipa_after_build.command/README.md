@@ -21,6 +21,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：38（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 为主 App 的真机 / 模拟器构建留存 IPA。脚本挂在 [**Xcode**](https://developer.apple.com/xcode/) 主 App 的最后一个 `Save Build IPA` 构建阶段；脚本和本说明放在完整同名 `.command` 目录中。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、目录与运行方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

@@ -45,11 +45,13 @@ Demo 主题入口通过 `JobsThemeCenter` 选择白天、黑夜或跟随系统�
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 这份自述用于记录 `JobsBaseUI` 在 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的职责边界、目录结构、依赖关系和验证方式。
-补充描述：JobsBaseUI is a local Objective-C UI component library used in Jobs projects. It contains base views, view controllers, table and collection view cells, text fields, buttons, labels, navigation components, layouts, helper objects, UIKit categories, model helpers, and related resource files.
+> 当前总行数：171（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
+> 这份自述用于记录 `JobsBaseUI` 在 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的职责边界、目录结构、依赖关系和验证方式。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、Pod 定位 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+补充描述：JobsBaseUI is a local Objective-C UI component library used in Jobs projects. It contains base views, view controllers, table and collection view cells, text fields, buttons, labels, navigation components, layouts, helper objects, UIKit categories, model helpers, and related resource files.
 
 | 项目 | 内容 |
 | ---- | ---- |
@@ -97,6 +99,7 @@ JobsBaseUI@Pods/
 - 不要用互相依赖或扩大 `HEADER_SEARCH_PATHS` 掩盖边界问题，必要时把公共能力下沉到更底层 Pod。
 - `Support/UIKit/UIButton/UIButton+SDWebImage` 只保留历史兼容入口，真实链式实现已下沉到 `JobsOCDSL/3rd/SDWebImage+DSL`。
 - `IrregularBtn` 在布局时为每个实例按 `pointMutArr` 重建多边形遮罩，并按相同路径判断点击命中。调用方重新计算顶点后可请求重新布局。
+- [JobsNavSettingVC](<./Core/UIBaseVC/JobsNavSettingVC/JobsNavSettingVC.m>) 在页面即将布局时核对全屏 GK 导航栏。若 iPhone 两侧安全区不对称，且导航栏误将侧边安全区计入顶部高度，则保留 GK 的按钮区域高度，顶部改用当前视图的实际安全区。iPad、非全屏及未创建 GK 导航的页面沿用原布局。
 - `BaseViewController` 会在 Demo 子页面进入前及转场完成后兜底 Jobs/GK 导航栏、Jobs 返回按钮和标题；只处理真实导航栈成员或直接模态页面，导航 / Tab / Split 容器、`UIAlertController` 及其私有子控制器不会创建导航栏。已有系统富文本标题及右侧业务按钮会迁移到 GK 导航栏，不再沿用系统导航容器。根页面不处理，专门演示系统导航栏的 `JobsNavigationDemoVC` 继续使用系统导航栏但参与同一主题绑定；全屏业务页可覆写 `jobs_requiresDefaultNavigationBar` 并返回 `NO`，明确关闭整套默认导航 UI。
 - `UIViewController+BaseNavigationBar` 会识别 `ViewController_1` Demo 根列表的导航 / 模态子页面及类名包含 `Demo` 的独立演示页，优先从 `UIButtonConfiguration.image` 取得返回按钮实际图片，兼容普通状态图片，并按当前有效前景色重新着色；同步刷新主文字色和透明背景，并把 GK / 系统导航的普通标题、富文本 titleView、双行主副标题收口到主题主 / 次文字色。左右导航按钮在 iOS 26+ 隐藏系统共享底板，切换主题后继续保持透明。普通 Demo 通过右上角唯一的 `ellipsis.circle` 展开主题与页面动作，展开后切换为填充图标与「收起」语义。独立设置页覆盖 `jobs_hidesDemoNavigationMenu` 令右上留空，导航栏继续随主题刷新。切换结果由 `JobsThemeCenter` 持久化并按资源绑定更新。
 - `JobsBaseDataSettingVC` 允许控制器先加载、后进入导航 / Tab 容器；返回手势代理在 `viewWillAppear:` 且确认 gesture 非空后配置，不在 `viewDidLoad` 对可能为空的导航对象直接调用 Block DSL。

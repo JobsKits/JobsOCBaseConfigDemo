@@ -39,6 +39,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：240（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 `JobsOCDSL` 用来集中管理 Objective-C 项目里的点语法 DSL 分类，只放 `+DSL` 分类本身，不承接按钮辅助、布局工具、业务 UI 或其它非 DSL 支撑文件。本版本开始同时承接“属性 DSL”和“方法型 DSL”：凡是适合链式表达的单参数 / 无参数实例方法，也可以包装成 `byXxx(...)`。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

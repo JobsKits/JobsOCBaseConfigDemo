@@ -18,6 +18,8 @@
 
 ## 🔥 <span id="intro">前言</span>
 
+> 当前总行数：25（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 [CoverageTool.swift](./CoverageTool.swift) 是巡检包内部的 [**Swift**](https://www.swift.org/) 命令行工具，由上级脚本自动编译调用。日常测试通过[主教程](../../README.md)的菜单完成，不需要手动输入下列开发命令。
 
 ## 一、<span id="contract">职责与命令</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

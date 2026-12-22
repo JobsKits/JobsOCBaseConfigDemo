@@ -320,6 +320,8 @@ jobs_terminal_style_bootstrap() {
        env | LC_ALL=C grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
         return 0
     fi
+    # Apple 终端支持 ANSI 文字颜色，跳过可能失答并吞掉按键的调色板查询。
+    [ "${TERM_PROGRAM:-}" = Apple_Terminal ] && return 0
     case ${JOBS_TERMINAL_STYLE_OWNER:-} in
         ''|*[!0-9]*) ;;
         *)
@@ -489,7 +491,7 @@ show_script_intro_and_wait() {
     print -r -- '      --profile coverage|quick|standard|stress；--seed 整数；--steps 1..10000；--seconds 30..7200'
     print -r -- '完整清单逐项执行；--seconds按单场景计，--steps仅用于补充探索。'
     print -r -- '真机：自动读取主 App 的 Debug 签名；高级覆盖 --team / --runner-id；--signing existing|automatic。'
-    print -r -- '--allow-provisioning-updates 等同 --signing automatic，仍需默认取消菜单和空格授权。'
+    print -r -- '--allow-provisioning-updates 等同 --signing automatic，仍需在确认页按空格授权。'
     print -r -- '默认：只测当前工程；交互选择平台/设备/完整清单或补充探索；--check 默认检查模拟器，可显式选device；种子为当前时间。'
     exit 0
   fi
@@ -732,11 +734,12 @@ pick_one() {
     options+=(--color=bw)
   fi
   if [[ "$allow_back" == yes ]]; then
-    options+=(--expect=left --header='↑↓ / Tab 选择，回车或空格确认；← 返回上一层；可选择取消本轮')
+    options+=(--expect=left --header='↑↓ / Tab 选择，回车或空格确认；← 返回上一层；Esc / Ctrl+C 取消')
   else
-    options+=(--header='↑↓ / Tab 选择，回车或空格确认；可选择取消本轮（Esc 也可取消）')
+    options+=(--header='↑↓ / Tab 选择，回车或空格确认；Esc / Ctrl+C 取消')
   fi
-  output="$(/usr/bin/awk 'NF {print} END {print "__cancel__\t取消本轮（不执行）"}' | "$FZF" "${options[@]}")"
+  local -x FZF_DEFAULT_OPTS="" FZF_DEFAULT_OPTS_FILE=/dev/null FZF_DEFAULT_COMMAND=""
+  output="$(/usr/bin/awk 'NF {print}' | "$FZF" "${options[@]}")"
   pick_code=$?
   if [[ "$allow_back" == yes && "${output%%$'\n'*}" == left ]]; then
     return 10
@@ -747,7 +750,6 @@ pick_one() {
   [[ "$allow_back" == no ]] || output="${output#*$'\n'}"
   [[ -n "$output" ]] || return 11
   SELECTION="${output%%$'\t'*}"
-  [[ "$SELECTION" != __cancel__ ]] || return 130
   return 0
 }
 # 列出可运行的 iOS 设备，避免误选 watchOS 或不可用运行时。
@@ -1036,19 +1038,21 @@ prepare_signing() {
   log "✔ 签名计划：Team=${TEAM}；来源=${TEAM_SOURCE}；Runner=${RUNNER_ID}"
   choose_signing_mode
 }
-# 签名后台更新默认取消，方向键选择后必须按空格复核。
+# 签名授权须由空格明确提交。回车、空选和选择器失败均不授权。
 confirm_signing_updates() {
   local decision code prompt_color=--color=bw
   log "➤ 授权对象：当前 Team=${TEAM}；Runner=${RUNNER_ID}；设备=${DEVICE}。"
-  log '⚠ 允许 Xcode 联系 Apple 创建/更新签名描述文件、App ID 或证书；不自动注册设备。取消本轮不会撤回已经完成的 Apple 后台变更。'
+  log '⚠ 允许 Xcode 联系 Apple 创建/更新签名描述文件、App ID 或证书；不自动注册设备。中止测试不会撤回已经完成的 Apple 后台变更。'
   ensure_selector
   if [[ -t 0 && -t 2 ]] && jobs_prompt_color_ready; then
     prompt_color=--color=prompt:red:bold,header:red:bold
   fi
-  decision="$(printf 'cancel\t取消本轮（默认，不执行）\nauthorize\t授权本轮 Apple 签名资产更新并开始测试\n' | "$FZF" --no-multi --height=60% --layout=reverse --delimiter=$'\t' --with-nth=2.. "$prompt_color" --prompt='签名更新授权> ' --header='↑↓ / Tab 选择；只用空格确认；默认取消，回车不执行' --bind='enter:ignore,space:accept,tab:down,btab:up')"
+  local -x FZF_DEFAULT_OPTS="" FZF_DEFAULT_OPTS_FILE=/dev/null FZF_DEFAULT_COMMAND=""
+  local authorization=$'authorize\t授权本轮 Apple 签名资产更新并开始测试'
+  decision="$(print -r -- "$authorization" | "$FZF" --no-multi --height=60% --layout=reverse --delimiter=$'\t' --with-nth=2.. "$prompt_color" --prompt='签名更新授权> ' --header='仅空格授权，回车不执行；Esc / Ctrl+C 取消' --bind='enter:ignore' --expect=space)"
   code=$?
   (( code == 0 )) || cancel_selection "$code"
-  [[ "${decision%%$'\t'*}" == authorize ]] || cancel_selection 130
+  [[ "$decision" == $'space\n'"$authorization" ]] || cancel_selection 130
 }
 # 取消、空选均不执行计划，选择器故障保持错误退出。
 cancel_selection() {

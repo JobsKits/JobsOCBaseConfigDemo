@@ -534,7 +534,7 @@ class JobsPodspecToSPM
   end
 
   def write_report(libraries)
-    report_root = [@root / '项目相关报告', @root / '项目相关报告.md'].find(&:directory?) || @root / '项目相关报告'
+    report_root = [@root / '.项目相关报告', @root / '项目相关报告.md'].find(&:directory?) || @root / '.项目相关报告'
     report = report_root / '本地 Swift Package 生成清单.md'
     lines = [
       "<!-- #{SIGNATURE} -->", '# 本地 Swift Package 生成清单', '',

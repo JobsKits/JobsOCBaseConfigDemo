@@ -47,11 +47,13 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 这份自述用于记录 `TFPopupExtra` 在 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的职责边界、目录结构、依赖关系和验证方式。
-补充描述：TFPopupExtra is a local Objective-C category library providing TFPopup helper methods for popup views, toast presentation, filtration views, and custom views.
+> 当前总行数：112（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
+> 这份自述用于记录 `TFPopupExtra` 在 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的职责边界、目录结构、依赖关系和验证方式。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、Pod 定位 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+补充描述：TFPopupExtra is a local Objective-C category library providing TFPopup helper methods for popup views, toast presentation, filtration views, and custom views.
 
 | 项目 | 内容 |
 | ---- | ---- |

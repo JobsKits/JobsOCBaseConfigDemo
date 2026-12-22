@@ -161,6 +161,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：3713（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 - 此文件由脚本自动运行分析得出
 - 分析目录：`/Users/jobs/Documents/GitHub/JobsOCBaseConfigDemo@ByPods`
 - 生成时间：`2026-12-15 16:16:30`

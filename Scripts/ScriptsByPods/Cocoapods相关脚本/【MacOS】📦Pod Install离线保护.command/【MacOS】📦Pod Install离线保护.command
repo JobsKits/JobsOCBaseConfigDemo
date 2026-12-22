@@ -320,6 +320,8 @@ jobs_terminal_style_bootstrap() {
        env | LC_ALL=C grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
         return 0
     fi
+    # Apple 终端支持 ANSI 文字颜色，跳过可能失答并吞掉按键的调色板查询。
+    [ "${TERM_PROGRAM:-}" = Apple_Terminal ] && return 0
     case ${JOBS_TERMINAL_STYLE_OWNER:-} in
         ''|*[!0-9]*) ;;
         *)
@@ -453,9 +455,7 @@ jobs_prompt_tee() {
 
 jobs_intro_style() {
   local intro_color=0
-  if [ -t 1 ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] &&
-     [ -z "${NO_COLOR+x}" ] && [ "${PLAIN_OUTPUT:-0}" != 1 ] &&
-     [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]; then
+  if [ -t 1 ] && jobs_prompt_color_ready; then
     intro_color=1
   fi
   /usr/bin/awk -v color="$intro_color" -v role="${1:-body}" '
@@ -613,7 +613,8 @@ log_message() {
   if [[ -t 1 ]] && jobs_prompt_color_ready && [[ "$line" =~ '退出码=(-?[0-9]+)' ]]; then
     local number="$match[1]" shade=$'\033[1;31m'
     [[ "$number" != 0 ]] || shade=$'\033[1;32m'
-    line="${line/退出码=$number/退出码=$shade$number$'\033[0m'}"
+    local styled="$shade$number"$'\033[0m'
+    line="${line/退出码=$number/退出码=$styled}"
   fi
   print -r -- "$line"
 }

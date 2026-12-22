@@ -18,6 +18,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：17（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本目录保存 [**CocoaPods**](https://cocoapods.org/) 安装、更新、网络和依赖边界工具；实际自动挂载以工程根 [Podfile](../../../Podfile) 为准。与[自动化测试相关脚本](../自动化测试相关脚本/README.md)共同归属唯一的 [ScriptsByPods](../README.md) 入口。
 
 ## 一、<span id="entries">脚本入口</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

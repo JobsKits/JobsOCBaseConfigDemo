@@ -17,9 +17,13 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：17（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 对应「数据、网络与文本」分组。通过首页的 sectionTitleForViewModel查看列表顺序和页面入口。
 
 ## 一、<span id="contents">内容与入口</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- [JobsRemoteKits](<./Demo@JobsRemoteKits/JobsRemoteDemoVC.m>) · [离线练习](<./Demo@JobsRemoteKits/JobsRemoteKitsDemo.html>)，入口 `JobsRemoteDemoVC`。
 
 - [Demo@RustOCR](<./Demo@RustOCR>)，入口 `JobsRustOCRDemoVC`。
 - [Demo@双端功能对齐](<../Section@UI 控件与动效/Demo@双端功能对齐>)，入口 `JobsSwiftParitySnowflakeDemoVC`。

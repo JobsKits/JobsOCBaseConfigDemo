@@ -18,6 +18,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：19（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 使用 [**Ruby**](https://www.ruby-lang.org/) 和系统 zsh，对所属主脚本内的 Homebrew 网络函数进行隔离回归；不连接真实网络、不安装或升级软件。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、覆盖范围 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

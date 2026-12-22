@@ -60,13 +60,15 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：315（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 **结论：有明确升级必要，优先修复崩溃、数据完整性和异步完成语义；现有模块划分、DSL 和大量已有防御应继续保留。** 此次发现的关键问题集中在少数高风险入口，并不支持将全部 Pod 推倒重写。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、范围、规模与判断标准 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 审阅日期：**2026-10-05**。对象：当前工程 `JobsByPods` 中除 `ManualByOCPods@Pods` 外的目录。依据是当前工作树，包括已有未提交修改和新建的 `JobsDebugPanel`；不是某个已发布版本。本报告只做审阅和建议，未修改任何 Pod 源码或配置。
 
 这是一轮覆盖全体模块的配置盘点、入口扫描和高风险流程深读。它能给出可执行的升级清单；未逐行审完约 39 万行原始文本，也未进行整工程构建或真机验收。“没有列出缺陷”不能解释为已经证明安全。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、范围、规模与判断标准 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ### <span id="jobs-toc-heading-3" data-jobs-toc="v2">1.1、盘点结果 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

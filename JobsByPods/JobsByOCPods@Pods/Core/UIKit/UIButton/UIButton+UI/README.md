@@ -1,5 +1,9 @@
 # <span id="前言">UIButton+UI</span>
 
+## 🔥 前言
+
+> 当前总行数：226（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 ## 一、创建调用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 ### 1、<font color=red>**推荐用以下这两个**</font>。在自建APi之上再进行封装一层，更加的简洁 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

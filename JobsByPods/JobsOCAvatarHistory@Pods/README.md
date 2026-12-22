@@ -17,6 +17,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：13（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 头像头部交给 [**UIKit**](https://developer.apple.com/documentation/uikit) 表格管理。宿主继续持有列表代理，把滚动变化和松手目标发给组件。组件用 [**Masonry**](https://github.com/SnapKit/Masonry) 布局，轮播使用工程既有 JobsOCTimer。
 
 ## 一、<span id="usage">接入与数据边界</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

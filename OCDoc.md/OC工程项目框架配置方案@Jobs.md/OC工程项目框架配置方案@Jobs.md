@@ -66,9 +66,13 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 本文以 `JobsOCBaseConfigDemo@ByPods` 当前工程为样板，说明 Jobs [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 项目从宿主、启动、本地 Pod、资源、Widget 到验证工具的完整配置方案。凡与本文冲突时，以 Jobs 自建 Pod 当前实现、`*.podspec`、`Podfile.deps`、`Podfile` 和 Xcode target 配置为准。
+> 当前总行数：577（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-- **JobsAsyncUIKit** 通过 Objective-C 本地 Pod接入。Masonry 管理原生宿主约束，后台处理文本、图片和图形，主线程校验任务后提交。模块与两个 Demo 的位置及测试入口见 [JobsAsyncUIKit 资产盘点](../../项目相关报告.md/App骨架功能盘点.md#jobsasyncuikit-assets)。
+> 本文以 `JobsOCBaseConfigDemo@ByPods` 当前工程为样板，说明 Jobs [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 项目从宿主、启动、本地 Pod、资源、Widget 到验证工具的完整配置方案。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、基础原则 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+凡与本文冲突时，以 Jobs 自建 Pod 当前实现、`*.podspec`、`Podfile.deps`、`Podfile` 和 Xcode target 配置为准。
 
 - 权威源优先级：
 
@@ -82,23 +86,7 @@
   - 默认排除：根目录 `Pods/`、`JobsByPods/ManualByOCPods@Pods/`、供应商源码、生成物、构建缓存和所有权不明文件。
   - 生成物只由对应流程刷新，不手工修改 Pods 工程、`Podfile.lock`、依赖报告或构建产物。
 
-- 当前工程基线：
-
-  - App、Unit Tests、UI Tests、Widget Extension 共同组成工程 target。
-  - App 与 Widget 当前部署目标均为 iOS 16.6；工程使用 CocoaPods 静态 framework 链接。
-  - Jobs 能力以下沉本地 Pod 为主；宿主负责启动编排、业务装配、Demo 入口和宿主资源。
-
-Demo 源码位于 `JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@功能名`；自维护 `.h` / `.m` / `.mm` 按完整基名成组放入同名目录，引用与 target 编译归属随真实路径维护。公开 API 和对应实现的核验范围、已修差异与保留候选见[代码平行性审计](../OC新旧代码平行性审计.md/OC新旧代码平行性审计.md)。
-
-稳定性测试场景由本地 `JobsOCStabilitySupport` 管理；安装 hook 为隔离 AppHost 链接静态框架、保留按 plist 名称加载的 Scene 类，正常 App 使用自身 SceneDelegate。刷新配置只接收 `JobsRefreshAnimatorProtocol`，默认与空动画替换均使用 `JobsSystemRefreshView`；具体素材表现由 `JobsFuseAnimation` 负责，见[刷新组件说明](../../JobsByPods/JobsOCRefresher@Pods/README.md)。
-
-设备安全检测由 `JobsOCDeviceGuard` 承接，当前落位为 `JobsByPods/JobsOCDeviceGuard@Pods`，通过 `Podfile.deps` 引入本地 Pod。公开入口聚合头 `JobsOCDeviceGuard.h` 导出配置、检测器和只读报告；配置支持 `bySandboxWriteProbeEnabled`、`byMinimumDetectedCategories`，专有配置 Block 类型由 `JobsBlock` 前向声明，避免依赖倒置。检测器每次重新执行，异步完成回到主线程；Demo 单独展示证据并在敏感动作前复检，不接管安装过程或自动退出 App。特征路径通过 `access(F_OK)` 查询，镜像按当前进程已加载库文件名精确匹配，写探测默认关闭。零命中但检查失败返回 `indeterminate`；模拟器、Mac Catalyst 与 Mac 上运行的 iOS App 返回 `unsupported`。`shouldRestrict` 是仅 `noIndicators` 建议放行的保守数据值；宿主真实启动门禁由 `JobsOCDeviceGuardLaunchGate` 执行。`AppDelegate` 的首个启动步骤调用 `prepare()`，同步只读检测一次，默认仅 `report.isJailbroken` 命中时提前返回 `YES`，跳过后续显式业务初始化；Scene 在正常根页面与开屏创建前显示其独立全屏原生拦截页。`configurePolicy:blockedViewControllerFactory:` 预留策略和页面工厂，首次判定后冻结，`decision` 保存报告和 `blocked`。现有生命周期、活动恢复及异步开屏遵守该启动判定；其它结果按当前策略继续启动，登录、支付和每次请求未逐项接拦截器。
-
 OC 侧核心调用思想是：`JobsMake` 创建对象，`JobsOCDSL` / `JobsModelDSL` 配置属性，`UIView+DSL` / `Masonry+DSL` 完成父视图装配和约束，依赖真实 `frame` 的效果放到约束刷新之后。
-
-`Demo@ARKit` 用 [**ARKit**](https://developer.apple.com/documentation/arkit) 的世界追踪、平面检测、射线查询与锚点配合 [**SceneKit**](https://developer.apple.com/documentation/scenekit) 展示模型；无相机的三维预览明确标注为渲染演示。页面复用十语言教学文本和宿主主题中心，语言只由 App 设置中的全局选择控制，`UIView+DSL` 的 `byAccessibilityElement(...)`、`byAccessibilityValue(...)` 用于暴露真实模型数量、旋转角度和缩放状态，不合成检测结果。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、基础原则 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - UI 创建优先使用 Jobs 自建 Pod 的公开聚合头和 `jobsMakeXXX`；业务代码不穿透到 Pod 私有目录。
 - `JobsMake` 只负责对象创建和 Block 入口，不负责堆业务配置。
@@ -452,6 +440,18 @@ _collectionView = jobsMakeCollectionView(^(__kindof UICollectionView * _Nullable
 ```
 
 ## <span id="jobs-toc-heading-20" data-jobs-toc="v2">七、成熟工程总览 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+- 当前工程基线：
+
+  - App、Unit Tests、UI Tests、Widget Extension 共同组成工程 target。
+  - App 与 Widget 当前部署目标均为 iOS 16.6；工程使用 CocoaPods 静态 framework 链接。
+  - Jobs 能力以下沉本地 Pod 为主；宿主负责启动编排、业务装配、Demo 入口和宿主资源。
+
+Demo 源码位于 `JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@功能名`；自维护 `.h` / `.m` / `.mm` 按完整基名成组放入同名目录，引用与 target 编译归属随真实路径维护。公开 API 和对应实现的核验范围、已修差异与保留候选见[代码平行性审计](../OC新旧代码平行性审计.md/OC新旧代码平行性审计.md)。
+
+- **JobsAsyncUIKit** 通过 Objective-C 本地 Pod接入。Masonry 管理原生宿主约束，后台处理文本、图片和图形，主线程校验任务后提交。模块与两个 Demo 的位置及测试入口见 [JobsAsyncUIKit 资产盘点](../../项目相关报告.md/App骨架功能盘点.md#jobsasyncuikit-assets)。
+
+`Demo@ARKit` 用 [**ARKit**](https://developer.apple.com/documentation/arkit) 的世界追踪、平面检测、射线查询与锚点配合 [**SceneKit**](https://developer.apple.com/documentation/scenekit) 展示模型；无相机的三维预览明确标注为渲染演示。页面复用十语言教学文本和宿主主题中心，语言只由 App 设置中的全局选择控制，`UIView+DSL` 的 `byAccessibilityElement(...)`、`byAccessibilityValue(...)` 用于暴露真实模型数量、旋转角度和缩放状态，不合成检测结果。
 
 ### <span id="jobs-toc-heading-21" data-jobs-toc="v2">7.1、工程基线 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -835,6 +835,10 @@ JobsByPods/FeatureName@Pods/
 - [ ] README、本文、Pod README、CodeSnippets 与真实 API 对齐；Pod 变化后重新生成依赖图并确认无循环依赖。
 
 ## <span id="jobs-toc-heading-48" data-jobs-toc="v2">十三、验证、风险与持续维护 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+稳定性测试场景由本地 `JobsOCStabilitySupport` 管理；安装 hook 为隔离 AppHost 链接静态框架、保留按 plist 名称加载的 Scene 类，正常 App 使用自身 SceneDelegate。刷新配置只接收 `JobsRefreshAnimatorProtocol`，默认与空动画替换均使用 `JobsSystemRefreshView`；具体素材表现由 `JobsFuseAnimation` 负责，见[刷新组件说明](../../JobsByPods/JobsOCRefresher@Pods/README.md)。
+
+设备安全检测由 `JobsOCDeviceGuard` 承接，当前落位为 `JobsByPods/JobsOCDeviceGuard@Pods`，通过 `Podfile.deps` 引入本地 Pod。公开入口聚合头 `JobsOCDeviceGuard.h` 导出配置、检测器和只读报告；配置支持 `bySandboxWriteProbeEnabled`、`byMinimumDetectedCategories`，专有配置 Block 类型由 `JobsBlock` 前向声明，避免依赖倒置。检测器每次重新执行，异步完成回到主线程；Demo 单独展示证据并在敏感动作前复检，不接管安装过程或自动退出 App。特征路径通过 `access(F_OK)` 查询，镜像按当前进程已加载库文件名精确匹配，写探测默认关闭。零命中但检查失败返回 `indeterminate`；模拟器、Mac Catalyst 与 Mac 上运行的 iOS App 返回 `unsupported`。`shouldRestrict` 是仅 `noIndicators` 建议放行的保守数据值；宿主真实启动门禁由 `JobsOCDeviceGuardLaunchGate` 执行。`AppDelegate` 的首个启动步骤调用 `prepare()`，同步只读检测一次，默认仅 `report.isJailbroken` 命中时提前返回 `YES`，跳过后续显式业务初始化；Scene 在正常根页面与开屏创建前显示其独立全屏原生拦截页。`configurePolicy:blockedViewControllerFactory:` 预留策略和页面工厂，首次判定后冻结，`decision` 保存报告和 `blocked`。现有生命周期、活动恢复及异步开屏遵守该启动判定；其它结果按当前策略继续启动，登录、支付和每次请求未逐项接拦截器。
 
 ### <span id="jobs-toc-heading-49" data-jobs-toc="v2">13.1、低副作用静态检查 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

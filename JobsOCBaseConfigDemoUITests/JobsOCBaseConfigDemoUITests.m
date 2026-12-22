@@ -132,6 +132,59 @@ static CGRect JobsAsyncUIKitSnapshotFrame(id<XCUIElementSnapshot> element, NSStr
     JobsCheckMobileDB(list, @"重置当前账号", @"Reset this account", 0, 0, 0);
 }
 
+- (void)testHomeFloatingControlsFollowWindow {
+    XCUIApplication *app = XCUIApplication.alloc.init;
+    app.launchArguments = @[@"--jobs-coverage-route", @"ViewController_1",
+                            @"-com.BSports.JobsOCSplashEnabledUserDefaultsKey", @"NO",
+                            @"-com.jobs.demoList.showsSuspendTimeButton", @"YES"];
+    [app launch];
+    XCUIElement *table = app.tables[@"jobs.coverage.root.table"];
+    XCUIElement *clock = app.buttons[@"jobs.coverage.root.time"];
+    XCUIElement *spin = app.buttons[@"jobs.coverage.root.spin"];
+    XCUIElement *fuse = app.buttons[@"jobs.coverage.root.fuse"];
+    XCTAssertTrue([table waitForExistenceWithTimeout:20]);
+    XCTAssertTrue([clock waitForExistenceWithTimeout:10]);
+    XCTAssertTrue(spin.exists && fuse.exists);
+
+    /// 使用同一页面的列表坐标，等待过渡结束后再读取动画按钮的中心。
+    void (^checkLayout)(CGRect) = ^(CGRect differentFrom) {
+        __block CGRect previous = CGRectNull;
+        NSPredicate *stable = [NSPredicate predicateWithBlock:^BOOL(XCUIElement *list, NSDictionary *bindings) {
+            CGRect current = list.frame;
+            BOOL ready = !CGRectIsEmpty(current) && CGRectEqualToRect(current, previous) &&
+                !CGRectEqualToRect(current, differentFrom);
+            previous = current;
+            return ready;
+        }];
+        [self expectationForPredicate:stable evaluatedWithObject:table handler:nil];
+        [self waitForExpectationsWithTimeout:10 handler:nil];
+        CGRect bounds = table.frame;
+        XCTAssertEqualWithAccuracy(CGRectGetMinY(clock.frame), CGRectGetMinY(bounds) + 8, 2);
+        XCTAssertEqualWithAccuracy(CGRectGetMidX(spin.frame), CGRectGetMaxX(bounds) - 40, 2);
+        XCTAssertEqualWithAccuracy(CGRectGetMidX(fuse.frame), CGRectGetMinX(bounds) + 40, 2);
+        XCTAssertEqualWithAccuracy(CGRectGetMidY(spin.frame), CGRectGetMaxY(bounds) - 45, 2);
+        XCTAssertEqualWithAccuracy(CGRectGetMidY(fuse.frame), CGRectGetMaxY(bounds) - 45, 2);
+    };
+    checkLayout(CGRectNull);
+#if TARGET_OS_SIMULATOR && __has_include(<XCUIAutomation/XCUIHinge.h>)
+    XCUIHinge *hinge = XCUIDevice.sharedDevice.hinge;
+    if (hinge) {
+        CGFloat initialAngle = hinge.angle;
+        @try {
+            hinge.angle = 0;
+            checkLayout(CGRectNull);
+            CGRect folded = table.frame;
+            hinge.angle = M_PI_2;
+            checkLayout(CGRectNull);
+            hinge.angle = M_PI;
+            checkLayout(folded);
+        } @finally {
+            hinge.angle = initialAngle;
+        }
+    }
+#endif
+}
+
 - (void)testHomeClockDragOpenHideAndRestore {
     XCUIApplication *app = XCUIApplication.alloc.init;
     app.launchArguments = @[@"--jobs-coverage-route", @"ViewController_1",

@@ -1,1 +1,2 @@
+# JobsMobileDB CocoaPods 包保留 XCFramework 各架构所需的静态库，抵消宿主对 .a 的忽略。
 !/Frameworks/JobsMobileDBCore.xcframework/*/libJobsMobileDBCore.a

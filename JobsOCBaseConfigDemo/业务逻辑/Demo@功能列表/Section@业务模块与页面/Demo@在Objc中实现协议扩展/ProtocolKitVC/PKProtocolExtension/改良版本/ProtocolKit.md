@@ -1,4 +1,9 @@
 
+
+## 🔥 前言
+
+> 当前总行数：175（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 大家都知道 swift 语言层面就支持 protocol 默认实现，而 OC 是没有的，大概在3年前 `sunnyxx` 就开源了一款在 OC 支持 protocol 实现注入框架 `ProtocolKit`：[https://github.com/forkingdog/ProtocolKit](https://github.com/forkingdog/ProtocolKit)
 
 这次主要会说下 ProtocolKit 的原理 和 我们改造的方案。

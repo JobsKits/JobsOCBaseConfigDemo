@@ -1,4 +1,9 @@
 
+
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：6（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 安全哈希算法（Secure Hash Algorithm）
 主要适用于数字签名标准（Digital Signature Standard DSS）里面定义的数字签名算法（Digital Signature Algorithm DSA）。
 对于长度小于2^64位的消息，SHA1会产生一个160位的消息摘要。

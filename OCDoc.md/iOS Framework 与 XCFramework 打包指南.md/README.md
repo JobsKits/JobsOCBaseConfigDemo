@@ -49,13 +49,15 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：191（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 本文以 `JobsOCBaseConfigDemo@ByPods` 的 Jobs 自建本地 Pod `JobsRandomUtils` 为最小样板，演示怎样把一份已经通过 [**CocoaPods**](https://cocoapods.org/) 管理的 [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 源码模块继续下沉为二进制 `XCFramework`。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、Framework、XCFramework 与链接方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - `JobsRandomUtils` 只有一组 `JobsRandomUtils.h/.m`，没有其它 Pod 依赖，也没有资源，适合先验证公开头、模块、真机切片、模拟器切片和消费者导入。
 - 当前示范不修改 `JobsRandomUtils` 源码、聚合头、podspec、`Podfile` 或 Pods 工程，只消费 workspace 中已经存在的 `JobsRandomUtils` Scheme。
 - Apple 推荐使用[**多平台二进制 Framework Bundle**](https://developer.apple.com/documentation/xcode/creating-a-multi-platform-binary-framework-bundle)管理不同平台变体，不使用 `lipo` 把 iOS 真机和 iOS Simulator 混成一份旧式胖 Framework。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、Framework、XCFramework 与链接方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ### <span id="jobs-toc-heading-3" data-jobs-toc="v2">1.1、Framework 只代表一个平台变体 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

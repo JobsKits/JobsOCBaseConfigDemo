@@ -12,11 +12,12 @@
   - [1.1、Widget 共享存储](#widget-shared-store)
   - [1.2、下拉头像为轮播图](#avatar-history-demo-20261126)
   - [1.3、语音消息与倍速播放](#voice-seek-demo-20261127)
+  - [1.4、联系人、搜索与站内信](#contact-and-message-navigation)
 - [二、实现形态与已知差异](#shape)
 - [三、后续比对与验收](#verification)
 - [四、Core Data 专项接入资产](#coredata-assets)
 - [五、报告目录](#reports)
-- [当前时区卡片与制式标题合同（2026-11-16）](#jobs-toc-heading-10)
+- [当前时区卡片与制式标题合同（2026-11-16）](#jobs-toc-heading-11)
 - [首页返回、侧栏与开屏浮控增量](#home-return-sidebar-20261116)
 - [六、中英混排核心与源码状态](#mixed-script-source-20261117)
 - [应用间跳转与功能实验室图标](#app-jump-20261123)
@@ -34,6 +35,7 @@
 - [JobsAsyncUIKit Demo](#jobsasyncuikit-assets)
   - [Swift Package 组件资源查找](#oc-spm-resource-lookup)
 - [七、离线消息恢复与确认去重](#jobs-mobile-db)
+- [JobsRemoteKits 离线授权练习](#jobs-remote-kits)
 
 </details>
 <!-- jobs-toc:end -->
@@ -46,21 +48,13 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-**2026-12-15 · [Xcode 依赖管理](../Scripts/ScriptsByPods/README.md)**　`Pod Install` 和 `Pod Update` 默认回车执行基础模式，精确输入大写 `YES` 进入完整模式。选用官方 CDN 时，[Specs 适配器](<../Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods源自动选择.command/jobs_cocoapods_source.rb/jobs_cocoapods_source.rb>)在 HTTP/2 帧或流错误后，将同一 URL 的原生重试切到 HTTP/1.1。标记仅存于当前进程，不改变私有源和重试次数。工程定位、伪终端模式选择和请求回退已隔离验证，未执行完整依赖安装或更新。
+> 当前总行数：286（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-<span id="contact-index-demo-20261128">联系人字母索引</span>从「功能实验室」打开，列表从实际导航栏下方的安全区域开始。右侧 A–Z / # 以每项 14pt 居中排列，纵向空间不足时收缩。英文及中文姓名按首字母分组，数字和 Emoji 归入 `#`。行首圆形头像取姓名的第一个完整字符，保留汉字、数字和组合 Emoji。头像依归一化后的姓名计算底色，同名固定同色，白色字形可在浅色和深色主题中辨识。点头像或整行都会显示姓名提示，通过 `contactSelectionHandler` 接入后续业务。每次打开重新加载进程内样例。入口使用项目现有 iconfont 排序图标，组件由本地 `JobsContactIndex` Pod 提供。[Demo 宿主](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@业务模块与页面/Demo@联系人字母索引/JobsOCContactIndexDemoVC/JobsOCContactIndexDemoVC.m>)。
-
-右侧点按、拖动或列表滚动更新同一选中态。选中字母的字形放大 15%，触摸时显示尖头提示，松手收起。分组与选中态位于当前页内存，退出后释放。2026-11-28 的 iPhone 17e／iOS 27.2 点按 G、拖到 S 与松手测试属于上一版。2026-11-29 已在 iPhone 17e／iOS 27.2 模拟器验证导航下方布局、索引垂直居中、A 与 # 点按、向 C 拖动、松手收起字母提示以及点头像显示 Tips。英文、汉字、数字和组合 Emoji 均在 Demo 中检查。同一模拟器复验两套工程的联系人颜色截图。Objective-C Foundation 对十组姓名校验取色结果，包含全角、大小写和组合音标等价输入。色板与白字最低计算对比度为 5.34∶1。
-
-首页搜索结果沿用首页当前分组序号，包含置顶分组占用的首位和用户拖动后的排序。结果继续显示匹配条目数及原有的条目副标题，缺少副标题时留空。搜索历史与展开状态沿用现有机制。[搜索结果行](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/JobsOCRootFoldTableCell/JobsOCRootFoldTableCell.m>)。
-
-核查日期：2026-11-15。范围为 App 的启动、开屏、根容器、首页目录、导航、菜单、搜索、侧栏、设置、悬浮控件和全局生命周期。**单列两个 Demo 的搜索高亮，其余 Demo 子页面内的业务功能不计**；菜单目的页只核对是否真正路由进入。本文区分源码实现、构建和交互验收；本轮新增菜单、最近使用、自适应浮钟与世界时钟的验证记录，其它条目沿用已注明的证据边界。
-
-「功能实验室」→「站内信」提供两个入口。一般站内信沿用原列表，列表顶部内距为 4 个适配单位。进阶系统消息用模态导航，交互条可切换真实表格或集合视图。编辑时行内容让出复选框，选中显示绿色勾选。红色删除按钮确认选中项，左删除、右取消。默认左滑删除，可注入多项并继续横向滚动。长按默认用系统菜单删除、置顶或取消置顶。示例数据仅保留在本次模态生命周期中。iPhone 17e／iOS 27.2 两套均验证普通页返回、进阶页多选删除和取消、集合长按置顶、横滑多项及默认删除。[本地 Pod](<../JobsByPods/JobsOCEditableList@Pods/README.md>)。
-
-Rust OCR 独立 Demo 的输入、结果、SDK 装配、生命周期与验证状态另见 [Rust OCR 集成资产盘点](./RustOCR集成.md/README.md)，不以首页登记替代识别功能验收。
+核查日期：2026-11-15。范围为 App 的启动、开屏、根容器、首页目录、导航、菜单、搜索、侧栏、设置、悬浮控件和全局生命周期。
 
 ## 一、<span id="matrix">OC新旧共同需求与资产矩阵</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+**单列两个 Demo 的搜索高亮，其余 Demo 子页面内的业务功能不计**；菜单目的页只核对是否真正路由进入。本文区分源码实现、构建和交互验收；本轮新增菜单、最近使用、自适应浮钟与世界时钟的验证记录，其它条目沿用已注明的证据边界。
 
 两工程需求完全相同；下表以同一组稳定编号分别记录实现。列中的源码行号来自本次工作区，未将代码存在当作设备验收。
 
@@ -79,10 +73,10 @@ Rust OCR 独立 Demo 的输入、结果、SDK 装配、生命周期与验证状�
 | SKEL-11 | 分组展开／收缩 | 每组可单独展开收起；右上菜单批量切；搜索匹配时展开结果 | 默认第一组展开；展开集合在内存，非跨启动记忆 | `expandedDemoSectionIndexSet（内存）` | 已实现 | [ViewController@1.m](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) 第 3706 行（`foldDemoSectionsWithFirstUnfolded`） | [ViewController@1.m](<../../JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo/JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) 第 3739 行（`foldDemoSectionsWithFirstUnfolded`） |
 | SKEL-12 | 分组拖放顺序 | 长按组头及编辑移动；释放写顺序；移动时同步展开状态；“其他”强制末尾 | 保存终点顺序并在下次启动恢复；未找到“不记忆”设置 | `com.BSports.JobsOCDemoListSectionOrderUserDefaultsKey` | 持久排序已实现；记忆开关缺失 | [ViewController@1.m](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) 第 3297 行（`saveDemoSectionOrder`） | [ViewController@1.m](<../../JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo/JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) 第 3330 行（`saveDemoSectionOrder`） |
 | SKEL-13 | 功能置顶／取消 | 功能项置顶后出现独立顶部section并从原组移除；取消回原组并展开，定位顶部 | 默认无置顶；与最近使用独立；按稳定类型key保存 | `com.BSports.JobsOCDemoPinnedDemoUserDefaultsKey` | 已实现 | [ViewController@1.m](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) 第 2677 行（`pinDemoViewModel`） | [ViewController@1.m](<../../JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo/JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) 第 2710 行（`pinDemoViewModel`） |
-| SKEL-14 | 悬浮时间外观与移动 | 深蓝#1565C0／白字（静态对比5.75:1）、标题18粗体／时间13等宽数字随字体缩放，按本地化字形和安全区测量，padding16/10；短按进入世界时钟，原地长按 0.5 秒后松手直接隐藏，不弹确认。达到 8 pt 即拖动，松手吸附最近一边 | 默认显示；保留设置显隐；全屏四边吸附、布局／字体／语言变化保持吸附边并钳制，禁止固定宽和持续缩字 | `com.jobs.demoList.showsSuspendTimeButton；拖动坐标本页内存` | 2026-12-13 两个工程分别在独立副本完成 arm64 Debug 构建。两端手势处理函数一致，提取原函数用临时事件桩验证了 13 种事件序列，覆盖取消、失败与拖回。此前共享生产测量实现单轮UIKit 682断言通过；两最终arm64包与中文浅色物理用例通过：长按位移／松手互斥／导航区可触／计时不拉回／push返回保位；字体和旋转实机矩阵待验 | [OC新首页](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>)（字号／测量／布局、push与长按） | [OC旧首页](<../../JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo/JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>)（字号／测量／布局、push与长按） |
+| SKEL-14 | 悬浮时间外观与移动 | 深蓝#1565C0／白字（静态对比5.75:1）、标题18粗体／时间13等宽数字随字体缩放，按本地化字形和安全区测量，padding16/10；短按进入世界时钟，原地长按 0.5 秒后松手直接隐藏，不弹确认。达到 8 pt 即拖动，松手吸附最近一边 | 默认显示在导航栏下方，详见 SKEL-32。保留设置显隐和全屏四边吸附、布局／字体／语言变化保持吸附边并钳制，禁止固定宽和持续缩字 | `com.jobs.demoList.showsSuspendTimeButton；拖动坐标本页内存` | 2026-12-13 两个工程分别在独立副本完成 arm64 Debug 构建。两端手势处理函数一致，提取原函数用临时事件桩验证了 13 种事件序列，覆盖取消、失败与拖回。此前共享生产测量实现单轮UIKit 682断言通过；两最终arm64包与中文浅色物理用例通过：长按位移／松手互斥／导航区可触／计时不拉回／push返回保位；字体和旋转实机矩阵待验 | [OC新首页](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>)（字号／测量／布局、push与长按） | [OC旧首页](<../../JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo/JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>)（字号／测量／布局、push与长按） |
 | SKEL-15 | 时间隐藏恢复与计时 | 设置可重显；隐藏暂停时间Timer，显示恢复；不影响其它浮控 | 长按取消、拖回起点均不隐藏。关闭后重启保持隐藏，设置可重开 | `com.jobs.demoList.showsSuspendTimeButton` | 首页与 `JobsOCDemoListSettingsVC` 共用存储，正常启动使用标准偏好，覆盖路由单独隔离 | [ViewController@1.m](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) （`handleSuspendTimeLongPress`、`refreshSuspendTimeButtonVisibility`） | [ViewController@1.m](<../../JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo/JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) （`handleSuspendTimeLongPress`、`refreshSuspendTimeButtonVisibility`） |
-| SKEL-16 | 左下“按” | 紫色50×50；短按音效并切顶部／底部；0.8秒长按后1.2秒白色环进度和1.18缩放；释放／取消停止并吞随后短按 | 默认显示；支持拖动与吸边；短按位置开关在内存 | `suspendFuseLongPressConsumed / button.selected（内存）` | 已实现 | [ViewController@1.m](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) 第 1693 行（`suspendFuseBtn`） | [ViewController@1.m](<../../JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo/JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) 第 1726 行（`suspendFuseBtn`） |
-| SKEL-17 | 右下旋转计时 | 橙色50×50，22pt粗体秒值；默认旋转，每秒加1；点击同时暂停／恢复动画和Timer，长按Toast | 默认显示且运行；计时与暂停态不跨启动记忆 | `ViewController_1.suspendSpinBtn.timer（注册ID，不是偏好）` | 已实现 | [ViewController@1.m](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) 第 1644 行（`suspendSpinBtn`） | [ViewController@1.m](<../../JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo/JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) 第 1677 行（`suspendSpinBtn`） |
+| SKEL-16 | 左下“按” | 紫色50×50；短按音效并切顶部／底部；0.8秒长按后1.2秒白色环进度和1.18缩放；释放／取消停止并吞随后短按 | 默认显示；支持拖动与吸边；短按位置开关在内存 | `suspendFuseLongPressConsumed / button.selected（内存）` | 已实现 | [ViewController@1.m](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) （`updateSuspendCornerLayout`） | [ViewController@1.m](<../../JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo/JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) （`updateSuspendCornerLayout`） |
+| SKEL-17 | 右下旋转计时 | 橙色50×50，22pt粗体秒值；默认旋转，每秒加1；点击同时暂停／恢复动画和Timer，长按Toast | 默认显示且运行；计时与暂停态不跨启动记忆 | `ViewController_1.suspendSpinBtn.timer（注册ID，不是偏好）` | 已实现 | [ViewController@1.m](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) （`updateSuspendCornerLayout`） | [ViewController@1.m](<../../JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo/JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) （`updateSuspendCornerLayout`） |
 | SKEL-18 | Bug调试入口 | Debug悬浮Bug图可拖，长按0.8秒隐藏，摇动恢复；点击调试面板；搜索临时抑制入口 | Debug默认隐藏，第一次摇动显示；隐藏不销毁拖动位置 | `隐藏态内存；环境使用com.jobs.debugPanel.environmentIdentifier` | 已核查组件源码；实体摇动待验 | [JobsDebugPanelManager.m](<../JobsByPods/JobsDebugPanel@Pods/Core/JobsDebugPanelManager/JobsDebugPanelManager.m>) 第 369 行（`hideForCurrentLaunch`） | [JobsDebugPanelManager.m](<../../JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo/Libs/OCBaseConfig/JobsMixFunc/JobsDebugPanel/Core/JobsDebugPanelManager/JobsDebugPanelManager.m>) 第 369 行（`hideForCurrentLaunch`） |
 | SKEL-19 | 调试环境 | App注册本地Mock／httpbin／postman环境，切换回写网络基址；面板有环境和动作 | Debug默认local，恢复先前有效选择；Release不启动面板 | `com.jobs.debugPanel.environmentIdentifier` | 已实现；外部服务可用性未测试 | [AppDelegate+Func.m](<../JobsOCBaseConfigDemo/入口/AppDelegate/AppDelegate+Func/AppDelegate+Func.m>) 第 134 行（`byEnvironments`） | [AppDelegate+Func.m](<../../JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo/JobsOCBaseConfigDemo/入口/AppDelegate/AppDelegate+Func/AppDelegate+Func.m>) 第 171 行（`byEnvironments`） |
 | SKEL-20 | 设置基础项 | 开屏开关、返回行为、时间显隐、主题、侧栏固定／跟随、启动入口、销毁提示；分区可收缩 | 按已有偏好恢复；开屏与入口变更按其下次启动／返回时机生效 | `各项key见对应资产；销毁提示key未在本次追到底层` | 已实现 | [JobsOCDemoListSettingsVC.m](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/JobsOCDemoListSettingsVC/JobsOCDemoListSettingsVC.m>) 第 640 行（`generalSettingTitleArr`） | [JobsOCDemoListSettingsVC.m](<../../JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo/JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/JobsOCDemoListSettingsVC/JobsOCDemoListSettingsVC.m>) 第 640 行（`generalSettingTitleArr`） |
@@ -97,6 +91,9 @@ Rust OCR 独立 Demo 的输入、结果、SDK 装配、生命周期与验证状�
 | SKEL-29 | 环境 AppIcon 构建资源 | 新 OC 的 Pod 同步读取 `其他/Resources` 下的原始 AppIcon，同级生成当前 Build Configuration 的绶带图标。主 App 通过同步目录编译现有 `Assets.xcassets`。 | Debug／Release 分别使用相应派生图标名。生成失败中止构建。手动入口同级生成。 | 构建期资源。派生目录按配置分开并原子发布，由 Git 忽略。运行时使用 App 包内资源。 | 已通过真实 iPhoneOS Debug Pod 构建、原图字节对照、`actool` 及隔离工作区整包构建。此前已核对 App 内 `JobsAppIconRibbon-Debug`、签名与 IPA 完整性。2026-11-23 恢复主 App Resources 注册，Debug／Release 分别实际生成并通过 `actool` 编译。原工作区 Debug arm64 整包构建通过，成品主图标为 `JobsAppIconRibbon-Debug`，安装到 iPhone 17 Pro／iOS 27.2 模拟器后显示首启画面。Release 整包和真机桌面显示待验。 2026-11-24 确认导航树无派生引用，主 App 的 Debug 整包构建通过，App 包内主图标确认为 `JobsAppIconRibbon-Debug`。使用生产生成器与原始资源的隔离工程通过 Debug 模拟器和 Release iPhoneOS 图标编译。 2026-11-25 从 Xcode 留存诊断确认 iPhone 13 Debug 构建缺少 `JobsAppIconRibbon-Debug`。Xcode 实屏确认独立派生目录引用在缓存为空时标红，现改用磁盘上的宿主资源目录。 已在 Xcode 打开真实 catalog 并看到 Debug 绶带。新旧 OC 的 Debug arm64 模拟器与签名 iPhoneOS 整包构建均通过，核对 App 主图标为 Debug。新 OC 使用 iPhone 13／iOS 27.2 参数验证 Debug／Release 各自的资源编译。并发生成及源码指纹回归通过。实体设备离线，待安装验收。 | [源图标配置](<../JobsByPods/JobsAppIconRibbon@Pods/JobsAppIconRibbon.config>)／[挂载与契约](<../JobsByPods/JobsAppIconRibbon@Pods/README.md>)／[实际资源输入](<../JobsOCBaseConfigDemo.xcodeproj/project.pbxproj>) | 老工程主 App Build Phase 读同一相对路径，在源 catalog 内生成同级派生图标。隔离回放的 Debug／Release iPhoneOS 资源编译已通过。 |
 | SKEL-30 | Apple SDK IPv6 构建兼容 | 宿主中性兼容头仅由 ZFPlayer／AFNetworking 两个已锁版 target 的相对头搜索路径消费，两个扩展 Pod 不互相依赖 | Debug／Release 同范围；保留 modules、诊断和原路径；不新增 Pod／版本／依赖 | 无 App 偏好；pod install 生成设置，共用头新增与内容变更参与源码冻结；旧 ZF 私头源改写入口已移除 | 源码已实现；三份官方完整 TU 原样失败／共用头冷热通过，两 target 隔离 Xcode Debug／Release 冷热通过；双 Ruby 25 项配置／源保护／冷模块回归和24项指纹回归通过；本轮来源指纹候选30项另计；[3ba49910／最终CI](./GitHubActions修复/README.md#final-ci-20261117)已成功，112Pod双配置、168例次／10个harness及Debug／Release构建已核验，官方Debug包身份与启动另按该段记账 | [宿主兼容头](<../Scripts/ScriptsByPods/Compatibility/AppleSDK/netinet6/in6.h>)、[目标配置](<../Podfile>)、[回归与边界](<../JobsByPods/ZFPlayerExtra@Pods/README.md>) | 旧工程既有编译合同保持，本轮未改 |
 | SKEL-31 | 宿主隐私清单 | Podfile 的 `post_integrate` 校验清单，生成或替换宿主资源恢复段。构建时在 Pods 复制资源后恢复 App 的清单 | 基础和完整安装均执行。宿主资源脚本存在而清单缺失时中止。归档安装时还会恢复安装目录中的清单 | 源文件与 App Bundle 资源，无运行时偏好 | 新旧两仓隔离副本的 Xcode 基础安装和 Sourcetree 安装均通过。生成脚本包含唯一恢复段，模拟构建和归档复制结果与源文件逐字节一致。实际 App 构建和归档待验 | [宿主清单](../JobsOCBaseConfigDemo/启动配置/PrivacyInfo.xcprivacy)／[Podfile](../Podfile) | [宿主清单](../../JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo/JobsOCBaseConfigDemo/启动配置/PrivacyInfo.xcprivacy)／[Podfile](../../JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo/Podfile) |
+| SKEL-32 | iPhone Duo 首页窗口变化 | 折叠、展开、旋转或安全区改变后，左上时钟默认距导航栏下沿 8 pt。左下按键和右下旋转计时按钮距侧边 15 pt、底边 20 pt，均以安全区为准。手动拖动后保留吸附边 | 允许竖屏和左右横屏。保留拦截页与专用横屏 Demo 的方向约束。首页列表、搜索、最近、设置、世界时钟按当前安全区布局，已打开的侧栏随宿主重排 | 位置仅保留于当前首页实例。显隐沿用 SKEL-15，重排不重启计时 | 见[窗口验证](#duo-validation) | [首页](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>)、[方向](<../JobsOCBaseConfigDemo/启动入口/AppDelegate/AppDelegate+UIApplicationDelegate/AppDelegate+UIApplicationDelegate.m>) | [首页](<../../JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo/JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>)、[方向](<../../JobsBaseConfig/JobsBaseConfig@JobsOCBaseConfigDemo/JobsOCBaseConfigDemo/启动入口/AppDelegate/AppDelegate+UIApplicationDelegate/AppDelegate+UIApplicationDelegate.m>) |
+
+<span id="duo-validation">2026-12-22 窗口验证</span>。新旧两端已替换首页悬浮按钮的首次定位逻辑。分别提取生产布局方法，使用临时视图与手势桩覆盖九组窗口和安全区、导航栏高度变化、吸附与拖动保护，各通过 220 条断言。[首页窗口测试](<../JobsOCBaseConfigDemoUITests/JobsOCBaseConfigDemoUITests.m>) `testHomeFloatingControlsFollowWindow` 已用模拟器 SDK 编译为 arm64 对象，本轮未直接执行该用例。本工程 workspace 的 Debug 1.0（1）使用模拟器 SDK 27.3 构建通过，主程序为 arm64，调试动态库 SHA-256 前 12 位为 `08681558946e`。本工程还对齐了老工程的侧栏安全区、分组说明测宽与显示比例变化处理。本工程在 iOS 27.3 的 iPhone Duo 模拟器中通过独立测试进程启动正式首页，逐张核对展开、闭合、半折、旋转和重新展开五张截图。浮钟避让导航，两个底部按钮保持在安全区两角。[导航基类](<../JobsByPods/JobsBaseUI@Pods/Core/UIBaseVC/JobsNavSettingVC/JobsNavSettingVC.m>) 已修正侧边安全区误算为顶部留白的问题。真机、分屏、各 Demo 内页及拖动手势未在本轮逐项实测。
 
 ### 1.1、<span id="widget-shared-store">Widget 共享存储</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -130,7 +127,21 @@ Rust OCR 独立 Demo 的输入、结果、SDK 装配、生命周期与验证状�
 
 功能实验室搜索「语音消息与倍速播放」。初始只显示预置语音，倍速默认 1×。短按倍速轮换，横向拖动波形定位，暂停状态保持。按录音按钮使用系统麦克风，完成后在当前列表新增临时语音。非波形区域左滑删除，退出清理本轮文件。录音与播放通过串行音频队列切换。组件由本地 `JobsOCVoicePlayback` Pod 提供。业务入口见[演示控制器](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@业务模块与页面/Demo@语音消息与倍速播放/JobsOCVoicePlaybackDemoVC/JobsOCVoicePlaybackDemoVC.m>)，行为见[需求](./语音消息与倍速播放需求.md)。完整 `Debug` 工作区的 arm64 模拟器构建与 iOS 设备签名构建均通过。模拟器安装后通过原生 UI 回归，覆盖倍速轮换、暂停时拖动并继续播放、麦克风录音和回放、滑动删除及离页清理。删除并离页后 App 沙盒无残留录音。物理设备交互待核。
 
+### 1.4、<span id="contact-and-message-navigation">联系人、搜索与站内信</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+<span id="contact-index-demo-20261128">联系人字母索引</span>从「功能实验室」打开，列表从实际导航栏下方的安全区域开始。右侧 A–Z / # 以每项 14pt 居中排列，纵向空间不足时收缩。英文及中文姓名按首字母分组，数字和 Emoji 归入 `#`。行首圆形头像取姓名的第一个完整字符，保留汉字、数字和组合 Emoji。头像依归一化后的姓名计算底色，同名固定同色，白色字形可在浅色和深色主题中辨识。点头像或整行都会显示姓名提示，通过 `contactSelectionHandler` 接入后续业务。每次打开重新加载进程内样例。入口使用项目现有 iconfont 排序图标，组件由本地 `JobsContactIndex` Pod 提供。[Demo 宿主](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@业务模块与页面/Demo@联系人字母索引/JobsOCContactIndexDemoVC/JobsOCContactIndexDemoVC.m>)。
+
+右侧点按、拖动或列表滚动更新同一选中态。选中字母的字形放大 15%，触摸时显示尖头提示，松手收起。分组与选中态位于当前页内存，退出后释放。2026-11-28 的 iPhone 17e／iOS 27.2 点按 G、拖到 S 与松手测试属于上一版。2026-11-29 已在 iPhone 17e／iOS 27.2 模拟器验证导航下方布局、索引垂直居中、A 与 # 点按、向 C 拖动、松手收起字母提示以及点头像显示 Tips。英文、汉字、数字和组合 Emoji 均在 Demo 中检查。同一模拟器复验两套工程的联系人颜色截图。Objective-C Foundation 对十组姓名校验取色结果，包含全角、大小写和组合音标等价输入。色板与白字最低计算对比度为 5.34∶1。
+
+首页搜索结果沿用首页当前分组序号，包含置顶分组占用的首位和用户拖动后的排序。结果继续显示匹配条目数及原有的条目副标题，缺少副标题时留空。搜索历史与展开状态沿用现有机制。[搜索结果行](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/JobsOCRootFoldTableCell/JobsOCRootFoldTableCell.m>)。
+
+「功能实验室」→「站内信」提供两个入口。一般站内信沿用原列表，列表顶部内距为 4 个适配单位。进阶系统消息用模态导航，交互条可切换真实表格或集合视图。编辑时行内容让出复选框，选中显示绿色勾选。红色删除按钮确认选中项，左删除、右取消。默认左滑删除，可注入多项并继续横向滚动。长按默认用系统菜单删除、置顶或取消置顶。示例数据仅保留在本次模态生命周期中。iPhone 17e／iOS 27.2 两套均验证普通页返回、进阶页多选删除和取消、集合长按置顶、横滑多项及默认删除。[本地 Pod](<../JobsByPods/JobsOCEditableList@Pods/README.md>)。
+
 ## 二、<span id="shape">实现形态与已知差异</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+**2026-12-15 · [Xcode 依赖管理](../Scripts/ScriptsByPods/README.md)**　`Pod Install` 和 `Pod Update` 默认回车执行基础模式，精确输入大写 `YES` 进入完整模式。选用官方 CDN 时，[Specs 适配器](<../Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods源自动选择.command/jobs_cocoapods_source.rb/jobs_cocoapods_source.rb>)在 HTTP/2 帧或流错误后，将同一 URL 的原生重试切到 HTTP/1.1。标记仅存于当前进程，不改变私有源和重试次数。工程定位、伪终端模式选择和请求回退已隔离验证，未执行完整依赖安装或更新。
+
+Rust OCR 独立 Demo 的输入、结果、SDK 装配、生命周期与验证状态另见 [Rust OCR 集成资产盘点](./RustOCR集成.md/README.md)，不以首页登记替代识别功能验收。
 
 - OC新工程：`byPods`，公共能力集中于 `JobsByPods` 的 Jobs自建本地Pod；OC老工程：`main`，对应能力集成于 `Libs/OCBaseConfig/JobsMixFunc` 等主工程目录。需求保持同一口径，形态差异不产生两套产品要求。
 - 两侧根控制器、设置与Scene文件路径相同，函数行号可因导入和封装有差异。首页显示项目名不同属于识别信息。
@@ -187,7 +198,7 @@ Rust OCR 独立 Demo 的输入、结果、SDK 装配、生命周期与验证状�
 本目录用于项目资产与审阅报告；根README保留为仓库入口，原有报告仅迁移并修正相对引用，不删减原文。其它源码旁README和OCDoc文档体系保留原位。
 
 
-## <span id="jobs-toc-heading-10" data-jobs-toc="v2">当前时区卡片与制式标题合同（2026-11-16）</span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-11" data-jobs-toc="v2">当前时区卡片与制式标题合同（2026-11-16）</span><!-- jobs-toc:heading-end -->
 
 用户明确要求原生世界页向Flutter学习：开关下方独立圆角当前时区卡片，以适配白天／黑夜的柔和强调底色、清晰主副文字和大号当前时间形成层级；卡内保留城市／IANA／UTC偏移、日期及星期，支持大字换行。全球列表仍在卡片之后。开关左侧标题反映已持久化的实际制式：ON为12小时制，OFF为24小时制，即时切换且十语完整。仅表现层增量，不改变偏好键、AM／PM、时区模型、生命周期、Demo注册或最近记录。
 
@@ -225,7 +236,7 @@ OC首页折叠卡片视觉对齐盘点：现有14圆角、水平10／垂直8留�
 
 ## 六、<span id="mixed-script-source-20261117">中英混排核心与源码状态</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-当前[随仓源码](<../JobsByPods/JobsRustOCR@Pods/Source/JobsOCR>)已同步本机验收通过的中英混排路由，包含 `pipeline.rs`、`runtime.rs`、`lib.rs`、`routing.rs`、独立 E2E 测试和 `MixedScript` 夹具。核心常规测试 30 项、显式 E2E 1 项覆盖 8 张真实夹具（其中 4 张精确逐行控制）通过；范围与证据见[共享核心回归记录](<../../OCR/项目相关报告/混排回归/README.md>)。
+当前[随仓源码](<../JobsByPods/JobsRustOCR@Pods/Source/JobsOCR>)已同步本机验收通过的中英混排路由，包含 `pipeline.rs`、`runtime.rs`、`lib.rs`、`routing.rs`、独立 E2E 测试和 `MixedScript` 夹具。核心常规测试 30 项、显式 E2E 1 项覆盖 8 张真实夹具（其中 4 张精确逐行控制）通过；范围与证据见[共享核心回归记录](<../../JobsProds/JobsOCR/.项目相关报告/混排回归/README.md>)。
 
 本状态确认核心本机回归及随仓源码一致；本宿主尚未使用此次新核心重编、运行，原有 35 行样本／界面／Workflow 记录仍限原批次。使用新核心前先运行[SDK 本地构建入口](<../JobsByPods/JobsRustOCR@Pods/Scripts/BuildRustOCR.command>)，源码输入哈希变化会使旧库缓存失效；保留本地构建方式，不分发自建 `.a`。显式 E2E 需指定本机 ORT 与随 SDK 的模型目录。
 
@@ -327,7 +338,7 @@ WebSocket 前一版通过 arm64 iOS Simulator Clang 类型检查与宿主 Info.p
 
 首页联动切换子页面沿用一个入口及左侧菜单、右侧内容和三种宽度模式。已改用按有效主题匹配的选中颜色，活动卡片和回调文字支持多行，右侧内容可纵向滚动。布局与内容为页面状态。两个 iOS 模拟器构建通过，独立模拟器启动受系统通知授权提示遮挡，页面点击待验。 [联动 Demo](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@基础功能与导航容器/Demo@JobsLinkageMenuView/JobsLinkageMenuViewDemoVC/JobsLinkageMenuViewDemoVC.m>)
 
-同批仪表盘、约束动画、环境监听、PDF、外链、长按菜单及计时 Demo 见 [四端逐项复核](<../../JobsBaseConfig/项目相关报告/原生 iOS Demo 需求复核.md#native-demo-interaction-20261126>)。
+同批仪表盘、约束动画、环境监听、PDF、外链、长按菜单及计时 Demo 见 [四端逐项复核](<../../JobsBaseConfig/.项目相关报告/原生 iOS Demo 需求复核.md#native-demo-interaction-20261126>)。
 
 ## <span id="database-home-20261126">2026-11-26 首页数据库分组与 WCDB</span>
 
@@ -487,6 +498,16 @@ Xcode 27.2、iPhone 17／iOS 27.2 已通过主 App 构建、独立 Pod 的 7 项
 | 独立压测 | 在独立库生成 10,000 条，关库重开并核对。耗时包含数据库操作和核对，不含界面绘制。本轮为 57.25 ms，账号 A 仍显示 1,001 条。单轮数值仅供回归 | [压测](./JobsMobileDB/bench.png) · [页面实现](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据库/Demo@数据库/JobsMobileDB/JobsMobileDBDemoVC/JobsMobileDBDemoVC.m>) |
 
 [本地模块声明](../Podfile.deps)选择 [`Stability` 测试](<../JobsByPods/JobsMobileDB@Pods/Tests/JobsMobileDBStabilityTests/JobsMobileDBStabilityTests.m>)。主应用由[本地配置](<../JobsByPods/JobsMobileDB@Pods/JobsMobileDB.podspec>)链接 `JobsMobileDBCore.xcframework`。[首页测试](../JobsOCBaseConfigDemoUITests/JobsOCBaseConfigDemoUITests.m)从功能菜单搜索名称并打开页面。[**Xcode**](https://developer.apple.com/xcode/) 27.2（27B52），iPhone 17 Pro 模拟器，[**iOS**](https://developer.apple.com/ios/) 27.2（24B8117），arm64。调试构建后从首页完成[实测](./JobsMobileDB/实测记录.tsv)。本地模块的 Debug 和 Release 各通过两项测试，主工程 24 项单测通过。按 [**Git**](https://git-scm.com/) 路径独立检出后，模拟器专用安装通过 17 项依赖检查和 2,014 项源码成员检查。按工作流从源码构建识别库后，Debug 和 Release 应用均编译通过。原工作区有两处旧目录大小写与仓库记录不同，原地成员检查仍报错。详见[验证记录](./JobsMobileDB/验证记录.json)。远端工作流、真机、全部主题及语言组合待验。
+
+## <span id="jobs-remote-kits">JobsRemoteKits 离线授权练习</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+| 项目 | 资产与核对方式 |
+| --- | --- |
+| 入口 | [首页「数据、网络与文本」](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>) → JobsRemoteKits → [练习页面](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据、网络与文本/Demo@JobsRemoteKits/JobsRemoteDemoVC.m>)。复用 JobsMakes、JobsOCDSL 和 Masonry。 |
+| 默认与操作 | 初始未共享。开始后只看，点击画布应被拦截。申请后可拒绝或允许 30 秒，获准点击显示坐标。收回或过期后点击重新拦截。 |
+| 数据与退出 | 仅用[本地页面](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据、网络与文本/Demo@JobsRemoteKits/JobsRemoteKitsDemo.html>)中的 [**WebAssembly**](https://webassembly.org/) 核心。状态不落库，停止或离开页面后清除练习画面。无需账号、网络、录屏、相机或麦克风权限。 |
+| 差异 | 练习桌面在 [**WebKit**](https://developer.apple.com/documentation/webkit) 内执行。没有系统输入、跨设备传输或原生采集。页面内容为简体中文，支持明暗主题。 |
+| 验证 | Xcode 27.3 本地工程编译通过。iPhone 17 Pro 模拟器 iOS 27.3 用调试路由 `JobsRemoteDemoVC` 直达页面，自动点击通过未授权拦截、拒绝、允许、坐标反馈、收回再拦截和停止。30 秒自然到期待验。首页手点和真机待验。 |
 
 <a id="🔚" href="#前言">返回首页</a>
 

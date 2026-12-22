@@ -16,6 +16,8 @@
 
 ## <span id="前言">前言</span>
 
+> 当前总行数：16（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 [入口](./jobs_stability_ci_disk.rb)只供当前 GitHub Actions 运行使用；依赖 Ruby 2.6 及以上标准库，不安装工具，不清理系统、全局 Cargo、其它任务或源码。必须显式传入 `--ci`，同时校验 CI、仓库、workspace、run、attempt 及 baseline 的生产 helper／回归文件 SHA；普通本地调用拒绝执行。行为验证使用[隔离回归](../Tests/ci_disk_regression.rb/README.md)。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、阶段与保留范围 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->

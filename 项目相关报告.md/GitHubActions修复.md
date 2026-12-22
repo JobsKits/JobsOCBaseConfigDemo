@@ -1,6 +1,12 @@
 # GitHub Actions 修复与验证
 
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：40（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 2026-11-16，检查旧工程提交 `64fd713472a2600b816026f60d1f20c73906f7aa` 的两项失败，并同步新旧 OC 的共同构建合同。
+
+## 一、<span id="ci-failures">失败任务与本地验证</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 | 运行 | 首个真实失败 | 当前源码修复 |
 | --- | --- | --- |
@@ -26,7 +32,7 @@
 
 源码现有[CI专属空间生命周期](../../Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_stability_ci_disk.rb/README.md)：SDK 导出后回收专属 Rust cache、完整测试与审计后回收 AppTests 中间目录、主 App 完成后保留小型诊断原件再回收根中间产物；测试和正式结果提前使用不同 artifact 身份归档。每阶段记录实际 df／专有 du、严格归属及前后回执，打包下限根据实际 App 字节计算；没有删除 Products、缩减矩阵或增加构建／测试预算。本地隔离正负夹具与目标 runner 完整复验分开登记；下一精确提交的 Actions、原始结果和最终产品仍待验，旧失败不改写为成功。
 
-## 一、<span id="final-ci-20261117">最终提交验收</span>
+## 二、<span id="final-ci-20261117">最终提交验收</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 源码 `4f12520084c8c666a111136bb97f2eb81250330d`、仅更新PNG的机器人子提交 `3ba49910a9d7f319169d892e5b41cb4b04c0a24b`：[run44170184730／attempt 1](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/runs/44170184730)以workflow_dispatch运行并最终成功，30个实际步骤（含setup／post，27个源码步骤）全部成功；同源码的[协议图run44169353395](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/runs/44169353395)亦成功。上文350d空间失败、无原件及修复后待验段为原阶段事实，均原文保留；以下为后续完整复验。
 
@@ -59,3 +65,5 @@ App逻辑字节为409318149，Package下限为1892378122字节（2×App字节＋
 源码只读审计SHA256为 `31388be9c1468c0779dad3166fc9d5a4d87e4c14d16ca445e65551d8afce90fd`：六SDK的20份已提交源码／脚本与忽略规则一致，索引无自建`.a`，全历史新增blob均小于十进制100MB。
 
 以上CI只覆盖已提交原核心，不包含工作区并行混排新核心；[OCR资产](../RustOCR集成/README.md#source-delivery)与[骨架盘点](../App骨架功能盘点.md)的UI、真机、权限／硬件及完整十语限制保留，本次产品启动不代表全交互重验。
+
+<a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

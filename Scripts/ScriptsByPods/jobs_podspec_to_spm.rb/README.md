@@ -18,6 +18,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：16（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本脚本从 `JobsByPods/` 的自维护 `.podspec` 生成本地清单，供工程使用 Swift Package Manager（SPM）。[SwiftPM 本地依赖文档](https://docs.swift.org/swiftpm/documentation/packagemanagerdocs/addingdependencies/)
 
 ## 一、<span id="run-generator">运行方式</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

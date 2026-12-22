@@ -33,6 +33,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：88（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > `JobsOCSkeletonView` 是 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的 OC 骨架屏 Pod，对齐 Swift 侧 `JobsByUIKit` 里的自研 shimmer 和 `SkeletonView` DSL，用纯 UIKit / CoreAnimation 提供扫光、脉冲和图片加载占位能力。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、Pod 定位 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

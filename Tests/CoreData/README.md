@@ -20,6 +20,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：27（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本目录以 [**MacOS**](https://www.apple.com/macos/) 命令行可执行文件，将实际生产存储层与测试源码一起编译，使用 [**Core Data**](https://developer.apple.com/documentation/coredata) 模型和真实 [**SQLite**](https://www.sqlite.org/) 文件验证行为。测试不启动 App、不操作既有 App 数据库，不代表 iOS 主工程构建或界面交互已验收。OC 新旧工程使用同源 Store、模型及测试。
 
 ## 一、<span id="sources">源码与隔离边界</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>

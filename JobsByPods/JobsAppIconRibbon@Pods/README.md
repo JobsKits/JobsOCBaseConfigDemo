@@ -35,15 +35,17 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：129（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > `JobsAppIconRibbon` 是一个构建期 App 图标环境绶带生成器。它会在原始 AppIcon 的右上角绘制 `DEBUG`、`RELEASE` 或自定义文案，方便从桌面图标直接识别安装包环境。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、快速使用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 该模块没有运行时代码，不需要在 [**Swift**](https://www.swift.org/) 或 [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 中 `import`。它由 [**CocoaPods**](https://cocoapods.org/) 注册到 [**Xcode**](https://developer.apple.com/xcode) Build Phase，并在资源编译前生成派生 AppIcon。
 
 本地 Pod 统一放在工程的 `JobsByPods` 下，本模块目录为 `JobsByPods/JobsAppIconRibbon@Pods`；新工程不保留 `Libs` 目录。独立调用从脚本祖先的 Podfile 定位工程，默认读取模块根的 `JobsAppIconRibbon.config`；显式环境参数仍可覆盖。原图路径继续相对工程根目录，生成器不修改原图。
 
 本工程的源图标位于 [`其他/Resources` 下的 AppIcon](<../../JobsOCBaseConfigDemo/其他/Resources/图片资源文件/xcassets/Assets.xcassets/AppIcon.appiconset>)。移动 catalog 时同步更新 `SOURCE_APPICONSET`、Pod 构建阶段输出路径和主 App 的资源成员。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、快速使用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 1. 在 `Podfile` 或依赖拆分文件中引入：
 

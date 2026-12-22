@@ -19,6 +19,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：28（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本目录负责从同级 SDK 的 `Source/JobsOCR` 构建自有 [**Rust**](https://www.rust-lang.org/) 核心。编译产物留在本机；源码、锁文件、C 接口和测试随仓提供，不依赖开发机的外部 OCR 目录。
 
 ## 一、<span id="layout">目录与依赖</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>

@@ -21,13 +21,13 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：53（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本包处理 [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 工程在受限网络中执行 [**CocoaPods**](https://cocoapods.org/) 安装时的源码下载链路。公共 Specs 选源与源码下载分别处理：CDN 能返回 podspec，并不代表 [**GitHub**](https://github.com/) 上该 Pod 的 Git 仓库可下载。
 
-实际安装仍执行 `pod install`，无需换日常命令；[Podfile](../../../../Podfile) 会先同步准备当前安装进程的网络环境，再执行原有公共源选择。脚本包缺失或初始化异常只告警，继续原 CocoaPods 流程。
-
-Git 引用探测达到 3 秒或失败时，若未指定代理，才并发比较系统已启用的代理。保留显式代理及空值。已审核的 GitHub 归档回退连续 12 秒低于 16 KiB/s 时停止，交回原 Git 错误。
-
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、目录与挂载 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+实际安装仍执行 `pod install`，无需换日常命令；[Podfile](../../../../Podfile) 会先同步准备当前安装进程的网络环境，再执行原有公共源选择。脚本包缺失或初始化异常只告警，继续原 CocoaPods 流程。
 
 | 文件 | 职责 |
 | --- | --- |
@@ -39,6 +39,8 @@ Git 引用探测达到 3 秒或失败时，若未指定代理，才并发比较�
 Podfile 在现有本地任务保护模块之后、公共 Specs 选择之前同步调用网络适配器，并在真实 `pod install` / `pod update` 时注册归档适配。`pod ipc` 等查询不发送该模块的网络请求、不注册归档回退。此顺序保证随后的源选择脚本和源码下载子进程能继承同一本次代理配置；它不是异步报告任务，也不放入 `post_install`。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、已有链路与代理选择 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+Git 引用探测达到 3 秒或失败时，若未指定代理，才并发比较系统已启用的代理。保留显式代理及空值。已审核的 GitHub 归档回退连续 12 秒低于 16 KiB/s 时停止，交回原 Git 错误。
 
 1、设置了 `JOBS_POD_PROXY_URL` 时，先验证这个明确的代理；未设置或不可用时，测试当前进程原有环境与 Git 配置。
 

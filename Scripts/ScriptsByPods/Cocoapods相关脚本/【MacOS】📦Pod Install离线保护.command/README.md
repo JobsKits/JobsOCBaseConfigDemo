@@ -23,9 +23,9 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-本目录为 [**CocoaPods**](https://cocoapods.org/) 提供两阶段前台脚本入口：依赖解析前确认并生成依赖报告，成功集成后按可选模式体检和更新 [**CodeGraph**](https://github.com/colbymchenry/codegraph)。
+> 当前总行数：54（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-终端先显示自述并等待回车。确认依赖报告后，在线模式会尝试自动补齐 `dot`，地图更新另行确认。离线时只复用已有工具，无交互终端时跳过辅助写任务。CocoaPods 继续解析、下载和集成依赖，保留自身退出状态。
+本目录为 [**CocoaPods**](https://cocoapods.org/) 提供两阶段前台脚本入口：依赖解析前确认并生成依赖报告，成功集成后按可选模式体检和更新 [**CodeGraph**](https://github.com/colbymchenry/codegraph)。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、目录文件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -33,6 +33,8 @@
 - `./【MacOS】📦Pod Install离线保护.command`：统一编排前置任务和 `post_integrate` 收尾任务。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、两阶段执行策略 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+终端先显示自述并等待回车。确认依赖报告后，在线模式会尝试自动补齐 `dot`，地图更新另行确认。离线时只复用已有工具，无交互终端时跳过辅助写任务。CocoaPods 继续解析、下载和集成依赖，保留自身退出状态。
 
 ### <span id="jobs-toc-heading-4" data-jobs-toc="v2">2.1、依赖解析前：`--preflight` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

@@ -19,6 +19,7 @@
 #import "JobsOCWorldClockVC.h"
 #import "CoreDataVC.h"
 #import "JobsMobileDBDemoVC.h"
+#import "JobsRemoteDemoVC.h"
 #import "JobsWCDBDemoVC.h"
 #import "JobsObjectBoxDemoVC.h"
 #import "JobsRustOCRDemoVC.h"

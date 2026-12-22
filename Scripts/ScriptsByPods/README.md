@@ -19,20 +19,16 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-安装与更新共用 [终端输出说明](jobs_pod_output.rb/README.md) 中的 `jobs_pod_output.rb`。移动工程时保留同名目录，项目根目录终端、Xcode、Sourcetree 与 Finder 入口均可使用它。
+> 当前总行数：32（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 本目录统一管理自动化测试、开发工具和 [**CocoaPods**](https://cocoapods.org/) 生命周期辅助脚本；自动执行以工程根目录 [Podfile](../../Podfile) 的实际挂载为准，目录中存在脚本不代表它会自动运行。
 
-每个自维护脚本都由同名（含扩展名）目录包装，目录内保存真实脚本与对应 README。Shell 入口使用 `【MacOS】`，Xcode Behavior 专用入口使用 `【MacOS@Xcode】`；Ruby 辅助模块与回归脚本保留 `.rb` 名称，不添加系统宿主前缀。复制时保留完整目录和相对依赖。
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、安装入口 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 本工程的实现位于 `Scripts/ScriptsByPods/Cocoapods相关脚本/`。共用 Xcode Behaviors 通过本目录中的两个入口转交。复制或移动工程时保留 `Scripts/` 结构。
 
 - [自动化测试相关脚本](./自动化测试相关脚本/README.md)：巡检、稳定性回归、CodeGraph、构建与开发工具。
 - [Cocoapods相关脚本](./Cocoapods相关脚本/README.md)：安装与更新、网络和源、依赖报告及边界工具。
-
-Xcode 导航中的 `Scripts` 使用蓝色文件系统同步文件夹，其中的 `ScriptsByPods` 包含自动化测试和 CocoaPods 相关脚本。目录内容随磁盘同步。脚本目录用于导航展示，具体调用由 Podfile、Build Phase 或 Xcode Behaviors 管理。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、安装入口 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 入口 | 挂载时机 | 行为与失败边界 |
 | --- | --- | --- |
@@ -59,6 +55,12 @@ Xcode 导航中的 `Scripts` 使用蓝色文件系统同步文件夹，其中的
 - 互斥以工程根目录下的 `.codegraph/.jobs-update.lock` 为准。调度日志中的 PID 只供观察。
 
 ## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、日志与迁移 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+安装与更新共用 [终端输出说明](jobs_pod_output.rb/README.md) 中的 `jobs_pod_output.rb`。移动工程时保留同名目录，项目根目录终端、Xcode、Sourcetree 与 Finder 入口均可使用它。
+
+每个自维护脚本都由同名（含扩展名）目录包装，目录内保存真实脚本与对应 README。Shell 入口使用 `【MacOS】`，Xcode Behavior 专用入口使用 `【MacOS@Xcode】`；Ruby 辅助模块与回归脚本保留 `.rb` 名称，不添加系统宿主前缀。复制时保留完整目录和相对依赖。
+
+Xcode 导航中的 `Scripts` 使用蓝色文件系统同步文件夹，其中的 `ScriptsByPods` 包含自动化测试和 CocoaPods 相关脚本。目录内容随磁盘同步。脚本目录用于导航展示，具体调用由 Podfile、Build Phase 或 Xcode Behaviors 管理。
 
 迁移工程时保留 Podfile、Podfile.deps 与本目录完整脚本包，路径按脚本与明确工程根解析。前置输出保留在当前安装终端；系统临时目录中的 `【MacOS】📦Pod Install离线保护.<工程摘要>.log` 记录调度汇总，`codegraph_init.<工程摘要>.log` 记录前台体检与地图任务，具体位置随安装终端打印。旧 `.async.log` 属于历史记录，当前流程不再追加。PIF、依赖报告和 CodeGraph 子脚本另保留各自日志。
 

@@ -1,3 +1,5 @@
+# SPMSupport 的 Dependencies 目录忽略从本机 CocoaPods 环境重建的依赖。
 # Recreated from the installed CocoaPods sandbox.
 *
+# 保留本规则文件，确保新检出时目录和忽略规则仍在。
 !.gitignore

@@ -25,11 +25,9 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：295（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本文件承接 [稳定性与升级评估报告](./JobsByPods自建Pod稳定性与升级评估报告.md)，记录本轮实际修改和验证证据。评估报告保留升级前基线。本轮覆盖 109 个自建 Pod，排除 `ManualByOCPods@Pods`、供应商及他人作者源码。没有提交或推送。
-
-**2026-10-06追加修复：新旧JobsMarkdownPackager已排除Products、Intermediates、固定文档bundle及work/JobsPodsStability/full；本次旧工程fresh Both已有正式实证。f199结果保留为上一轮历史，本次源码及完整ALL的实际结论以以下最终验收表为准；D0/D1文档封包另行验真。**
-
-**验收记录：同指纹完整Pod、iOS、Mac及新旧主工程编译已核验；D0文档重建、实际App资源与冷启动已有独立实证。最后封包的文档字节与D1实测结论，以外部 `work/JobsPodsStability/final-proof-8218cf43/final-seal.json` 为准。**
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、升级后的行为 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -54,6 +52,10 @@
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、可复现验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ### <span id="jobs-toc-heading-4" data-jobs-toc="v2">2.1、本轮冻结范围与最终回填 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+**2026-10-06追加修复：新旧JobsMarkdownPackager已排除Products、Intermediates、固定文档bundle及work/JobsPodsStability/full；本次旧工程fresh Both已有正式实证。f199结果保留为上一轮历史，本次源码及完整ALL的实际结论以以下最终验收表为准；D0/D1文档封包另行验真。**
+
+**验收记录：同指纹完整Pod、iOS、Mac及新旧主工程编译已核验；D0文档重建、实际App资源与冷启动已有独立实证。最后封包的文档字节与D1实测结论，以外部 `work/JobsPodsStability/final-proof-8218cf43/final-seal.json` 为准。**
 
 2026-10-05 21:53:26 的26文件收口按原SHA合入：网络组17文件与S03/S06/语言验证9文件；其中生产只补raw request蜂窝属性及蓝牙首次连接nil previous守卫，其余为必要fixture/声明、Bits自身Stability与README合同。新增测试源码10个h/m引用，当前范围为 **109 Pods×Debug/Release=218次、48个Stability、49次iOS配置运行（Snowflake额外Release）、10个Mac脚本、主工程Debug/Release**。[应用receipt](/tmp/jobs-oc-original-acceptance-applied-20261005T1351/receipt.json)。本批7个网络组测试m真实UIKit Clang syntax-only均exit0，[命令/日志](/tmp/jobs-network-uikit-front/results.json)；不据此认领链接或XCTest通过。
 

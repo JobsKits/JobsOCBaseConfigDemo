@@ -7,26 +7,31 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [一、定位](#jobs-toc-heading-1)
-- [二、使用](#jobs-toc-heading-2)
-- [三、明暗主题契约](#jobs-toc-heading-3)
-- [四、架构脉络与关键设计](#jobs-toc-heading-4)
-  - [4.1、设计目的与职责划分](#jobs-toc-heading-5)
-  - [4.2、运行脉络](#jobs-toc-heading-6)
-  - [4.3、关键设计与边界](#jobs-toc-heading-7)
-  - [4.4、阅读与重建顺序](#jobs-toc-heading-8)
-- [五、滚动配置与主线程响应](#jobs-toc-heading-9)
-- [六、目录计数与安装边界](#jobs-toc-heading-10)
-- [七、本轮单元验证](#jobs-toc-heading-11)
+- [🔥 前言](#jobs-toc-heading-1)
+- [一、定位](#jobs-toc-heading-2)
+- [二、使用](#jobs-toc-heading-3)
+- [三、明暗主题契约](#jobs-toc-heading-4)
+- [四、架构脉络与关键设计](#jobs-toc-heading-5)
+  - [4.1、设计目的与职责划分](#jobs-toc-heading-6)
+  - [4.2、运行脉络](#jobs-toc-heading-7)
+  - [4.3、关键设计与边界](#jobs-toc-heading-8)
+  - [4.4、阅读与重建顺序](#jobs-toc-heading-9)
+- [五、滚动配置与主线程响应](#jobs-toc-heading-10)
+- [六、目录计数与安装边界](#jobs-toc-heading-11)
+- [七、本轮单元验证](#jobs-toc-heading-12)
 
 </details>
 <!-- jobs-toc:end -->
+
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：63（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > 中文架构入口：[架构脉络与关键设计](#jobs-architecture)。
 
 ---
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">一、定位 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、定位 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 Pod 名是 `JobsOCUILabelScrolling`，公开能力是原生 `UILabel` 的 `UILabel+Scrolling` 分类，不要求业务继承自定义 Label。
 
@@ -39,7 +44,7 @@ Pod 名是 `JobsOCUILabelScrolling`，公开能力是原生 `UILabel` 的 `UILab
 - `JobsLabelTextDisplayModeMultiLineTailTruncation`：多行，最后一行尾部省略。
 - `JobsLabelTextDisplayModeScrolling`：单行溢出时使用 CoreText 完整滚动展示。
 
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">二、使用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、使用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```objc
 #import <JobsOCUILabelScrolling/JobsOCUILabelScrolling.h>
@@ -65,7 +70,7 @@ Pod 名是 `JobsOCUILabelScrolling`，公开能力是原生 `UILabel` 的 `UILab
 
 滚动仅在单行内容真实溢出时运行；短文本、多行文本以及开启“减弱动态效果”的默认场景保持 UILabel 原生绘制。溢出判断使用 CoreText 排版推进宽度，防止字形裁切的光学画布扩展只参与绘制，不会把本可完整显示的短文案误判成溢出。CoreText 绘制前会按 UILabel 当前 `traitCollection` 解析动态前景色和阴影色，因此深浅色切换后与同层普通 UILabel 保持一致。
 
-## <span id="jobs-toc-heading-3" data-jobs-toc="v2">三、明暗主题契约 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、明暗主题契约 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 页面、列表和弹框的普通承载面使用 `JobsSystemBackgroundColor` / `JobsSecondarySystemBackgroundColor`，正文、说明和占位文字使用 `JobsLabelColor` / `JobsSecondaryLabelColor` / `JobsPlaceholderTextColor`，确保白天浅底深字、黑夜深底浅字。
 - 品牌色、媒体画布、二维码、相机、视频、手写和马赛克内容保留业务色；颜色写入 `CGColor`、`CALayer`、CoreText 或自绘上下文时，需要在主题通知或 Trait 变化后重新解析和绘制。
@@ -73,25 +78,25 @@ Pod 名是 `JobsOCUILabelScrolling`，公开能力是原生 `UILabel` 的 `UILab
 
 <a id="jobs-architecture"></a>
 
-## <span id="jobs-toc-heading-4" data-jobs-toc="v2">四、架构脉络与关键设计 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-5" data-jobs-toc="v2">四、架构脉络与关键设计 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 本节用于用中文快速理解组件，并为按框架重建提供入口；关注职责、运行关系和关键边界，不要求逐行复刻。
 
-### <span id="jobs-toc-heading-5" data-jobs-toc="v2">4.1、设计目的与职责划分 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-6" data-jobs-toc="v2">4.1、设计目的与职责划分 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 为 UILabel 的长文本展示提供静态策略及连续/往返滚动，配置对象定义速度、间距、起始停留、边缘停留和刷新内核。CoreText 负责文本绘制，JobsTimer 负责按时间驱动位置。
 
-### <span id="jobs-toc-heading-6" data-jobs-toc="v2">4.2、运行脉络 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-7" data-jobs-toc="v2">4.2、运行脉络 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 测量文字与可用宽度 → 选择静态或滚动策略 → 按配置推进偏移 → 到边界衔接或折返 → 内容/布局变化后重配。
 
-### <span id="jobs-toc-heading-7" data-jobs-toc="v2">4.3、关键设计与边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-8" data-jobs-toc="v2">4.3、关键设计与边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 连续模式使用首尾衔接文字，往返模式在边缘停留，两者边界处理不同。
 - 速度是每秒位移，不应由刷新次数决定；fps 是期望刷新频率。
 - 减弱动态效果可保持静态文本；颜色/富文本和原 UILabel 的显示语义应一致。
 
-### <span id="jobs-toc-heading-8" data-jobs-toc="v2">4.4、阅读与重建顺序 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-9" data-jobs-toc="v2">4.4、阅读与重建顺序 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 先看 ScrollConfiguration 和展示模式，再看文字测量、偏移计算和停止清理，最后接入普通 Label 或表格单元。
 
@@ -103,13 +108,13 @@ Pod 名是 `JobsOCUILabelScrolling`，公开能力是原生 `UILabel` 的 `UILab
 
 依赖与编译入口：[JobsOCUILabelScrolling.podspec](<./JobsOCUILabelScrolling.podspec>)。其中根级依赖声明包括 `JobsOCTimer`、`JobsOCDSL`、`JobsOCDefs`、`JobsBlock`。源码范围、资源及可选 subspec 以这里的声明为准；辅助脚本动态补充的依赖不在上述摘录中展开。
 
-## <span id="jobs-toc-heading-9" data-jobs-toc="v2">五、滚动配置与主线程响应 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-10" data-jobs-toc="v2">五、滚动配置与主线程响应 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 速度、重复间距、起始等待与边缘等待要求有限非负值；NaN/Infinity 归一化为 0。连续滚动位置使用 fmod 取余，不通过反复减去整圈宽度追赶位移，极大有限速度也不会在主线程形成长循环；异常周期宽度不执行位移。
 
 `byStopTextScroll()` 已有可重复停止与没有 controller 时的守卫，复用标签时可先停止再设置新文字。回归源码位于 `Tests/JobsOCUILabelScrollingStabilityTests/`，验证非有限配置及 1e100 速度下主 RunLoop 的后续回调仍能执行。
 
-## <span id="jobs-toc-heading-10" data-jobs-toc="v2">六、目录计数与安装边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-11" data-jobs-toc="v2">六、目录计数与安装边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 计数递归扫描当前目录内的普通文件，排除 `.DS_Store` / `._*`；源码与头文件计入 `.h`、`.m`、`.mm`、`.c`、`.cc`、`.cpp`、`.hpp`、`.swift`。资源目录中的目录、资源编译结果和文件大小不计入文件数，文件存在不代表必然打包。
 
@@ -124,7 +129,7 @@ Pod 名是 `JobsOCUILabelScrolling`，公开能力是原生 `UILabel` 的 `UILab
 
 根级私有头模式：`Support/**/*.h`；相应实现照常编译，头文件不从公共聚合入口消费。
 
-## <span id="jobs-toc-heading-11" data-jobs-toc="v2">七、本轮单元验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-12" data-jobs-toc="v2">七、本轮单元验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 当前结果：**Debug / Release 单 Pod 编译、Debug Stability 回归已完成；整体验收记录见根 [JobsByPods升级实施与编译验证.md](<../../项目相关报告/JobsByPods升级实施与编译验证.md>)**。生产源码、测试源码、资源与工程配置的指纹一致且命令真实退出成功，才可复用对应验证记录。
 

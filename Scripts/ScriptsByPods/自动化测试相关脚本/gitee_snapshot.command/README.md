@@ -21,11 +21,13 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">前言</span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：61（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本工程在同一个仓库文件夹中管理两条提交历史：[**GitHub**](https://github.com/) 使用原来的 `byPods`，保留全部已有历史；[**Gitee**](https://gitee.com/) 使用本地快照分支 `Gitee@snapshot`，首次从当前已提交内容建立无父提交的零点，之后继续积累新的历史。两条分支共用文件对象，不需要第二份工程目录。
 
-快照包含 `byPods` 当前提交中的全部文件，包括 `PodspecDependencyReport` 的报告和 PNG；既有 `.gitignore` 保持原样。未提交、未跟踪和已忽略的文件不会进入快照。这里的“全跟踪”是保留工程现有跟踪范围，不会把 `Pods`、构建缓存等原本忽略的内容加入 Git。
-
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、文件与配置 <a href="#前言" style="font-size:17px; color:green;">🔼</a> <a href="#🔚" style="font-size:17px; color:green;">🔽</a></span><!-- jobs-toc:heading-end -->
+
+快照包含 `byPods` 当前提交中的全部文件，包括 `PodspecDependencyReport` 的报告和 PNG；既有 `.gitignore` 保持原样。未提交、未跟踪和已忽略的文件不会进入快照。这里的“全跟踪”是保留工程现有跟踪范围，不会把 `Pods`、构建缓存等原本忽略的内容加入 Git。
 
 | 文件 | 职责 |
 | --- | --- |

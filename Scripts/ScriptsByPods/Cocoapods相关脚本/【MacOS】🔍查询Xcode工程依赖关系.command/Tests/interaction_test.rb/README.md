@@ -18,13 +18,15 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：17（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 使用真实脚本函数、伪终端和假命令，不安装工具、不触碰真实 PIF 进程。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、用途与依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 依赖报告用例模拟 [**Homebrew**](https://brew.sh/) 和 [**Graphviz**](https://graphviz.org/)，验证缺少 `dot` 时自动安装、已安装但未链接时恢复链接、损坏时定向重装及 PNG 渲染复检。另查离线复用、可选升级和失败状态传递，确保跳过升级不妨碍补装。
 
 PIF 用例验证交互恢复直接回车放行，非空输入（含空格）、输入结束或无终端时跳过。另行验证安装钩子无需二次确认，活动构建和身份已变的服务受到保护。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、用途与依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 运行时：[**Ruby**](https://www.ruby-lang.org/)；不因在 macOS 执行而使用 `【MacOS】` 前缀。
 - 依赖：Ruby 标准库、`minitest` gem。

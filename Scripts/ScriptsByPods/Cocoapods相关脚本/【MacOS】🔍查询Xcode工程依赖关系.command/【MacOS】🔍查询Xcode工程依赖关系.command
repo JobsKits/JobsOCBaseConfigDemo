@@ -563,6 +563,8 @@ jobs_terminal_style_bootstrap() {
        env | LC_ALL=C grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
         return 0
     fi
+    # Apple 终端支持 ANSI 文字颜色，跳过可能失答并吞掉按键的调色板查询。
+    [ "${TERM_PROGRAM:-}" = Apple_Terminal ] && return 0
     case ${JOBS_TERMINAL_STYLE_OWNER:-} in
         ''|*[!0-9]*) ;;
         *)
@@ -592,7 +594,21 @@ jobs_prompt_color_ready() {
 # 整行着色并保留原换行；纯文本日志会移除显示用的 SGR。
 jobs_prompt_format() {
   /usr/bin/awk -v color="$1" -v log_line="${2:-0}" '
+    function withExitColor(value, result, at, size, code, prefix, style) {
+      result = ""
+      while (match(value, /(退出码|退出状态码|[Ee]xit [Cc]ode|命令返回)[[:space:]:=：为]*-?[0-9]+/)) {
+        at = RSTART; size = RLENGTH; code = substr(value, at, size)
+        match(code, /-?[0-9]+$/); code = substr(code, RSTART)
+        prefix = substr(value, 1, at + size - length(code) - 1)
+        style = ""
+        if (match(prefix, esc "\\[[0-9;:]*m")) style = substr(prefix, RSTART, RLENGTH)
+        result = result prefix esc (code + 0 == 0 ? "[1;32m" : "[1;31m") code esc "[0m" style
+        value = substr(value, at + size)
+      }
+      return result value
+    }
     function render(value) {
+      if (color == 2) return withExitColor(value)
       gsub(esc "\\[[0-9;]*m", "", value)
       if (color && length(value)) return esc "[1;31m" value esc "[0m"
       return value
@@ -686,7 +702,7 @@ jobs_prompt_tee() {
     jobs_prompt_log_line="$(printf '%s' "$jobs_prompt_line" | jobs_prompt_format 0 1)" || return $?
     printf '%s%b' "$jobs_prompt_log_line" "$jobs_prompt_suffix" >> "$jobs_prompt_log" || return $?
     if [ -t 1 ] && jobs_prompt_color_ready; then
-      printf '%s%b' "$jobs_prompt_line" "$jobs_prompt_suffix" || return $?
+      { printf '%s%b' "$jobs_prompt_line" "$jobs_prompt_suffix"; printf '\001'; } | jobs_prompt_format 2 || return $?
     else
       printf '%s%b' "$jobs_prompt_log_line" "$jobs_prompt_suffix" || return $?
     fi
@@ -740,9 +756,7 @@ read_config_line() {
 
 jobs_intro_style() {
   local intro_color=0
-  if [ -t 1 ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] &&
-     [ -z "${NO_COLOR+x}" ] && [ "${PLAIN_OUTPUT:-0}" != 1 ] &&
-     [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]; then
+  if [ -t 1 ] && jobs_prompt_color_ready; then
     intro_color=1
   fi
   /usr/bin/awk -v color="$intro_color" -v role="${1:-body}" '
@@ -770,7 +784,7 @@ log() {
   if (( LOG_READY == 1 )); then
     print -- "$1" | jobs_prompt_tee "$LOG_FILE"
   else
-    print -- "$1"
+    print -- "$1" | jobs_prompt_tee /dev/null
   fi
 }
 color_echo()     { log "\033[1;32m$1\033[0m"; }         # ✅ 正常绿色输出

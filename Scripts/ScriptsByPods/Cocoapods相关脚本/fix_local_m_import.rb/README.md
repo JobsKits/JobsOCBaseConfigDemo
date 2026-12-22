@@ -32,19 +32,9 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：79（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 `fix_local_m_import.rb` 是一个面向 [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 工程的 [**Ruby**](https://www.ruby-lang.org) 小工具，用来批量修复 `.m` / `.mm` 文件里错误写成尖括号形式的本地头文件引用。
-
-它的核心判断很直接：如果当前 `.m` / `.mm` 文件同目录下存在对应 `.h` 文件，就把：
-
-```objc
-#import <XXX.h>
-```
-
-修复为：
-
-```objc
-#import "XXX.h"
-```
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -60,6 +50,18 @@
 - 不适合无脑处理第三方源码仓库，尤其是没有提交记录、没有备份、没有先 dry-run 的目录。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、脚本能力 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+它的核心判断很直接：如果当前 `.m` / `.mm` 文件同目录下存在对应 `.h` 文件，就把：
+
+```objc
+#import <XXX.h>
+```
+
+修复为：
+
+```objc
+#import "XXX.h"
+```
 
 | 能力 | 说明 |
 | --- | --- |

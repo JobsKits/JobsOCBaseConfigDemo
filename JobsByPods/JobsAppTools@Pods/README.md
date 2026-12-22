@@ -48,6 +48,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：113（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > 这份自述用于记录 `JobsAppTools` 在 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的职责边界、目录结构、依赖关系和验证方式。
 补充描述：JobsAppTools is a local Objective-C utility component library for Jobs projects.
 

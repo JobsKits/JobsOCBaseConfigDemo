@@ -7,17 +7,25 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [【MacOS】🧪iOS自动巡检.command](#jobs-toc-heading-1)
-- [gitee\_snapshot.command](#jobs-toc-heading-2)
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、开发工具与运行方式](#dev-tools)
+  - [【MacOS】🧪iOS自动巡检.command](#jobs-toc-heading-3)
+  - [gitee\_snapshot.command](#jobs-toc-heading-4)
 
 </details>
 <!-- jobs-toc:end -->
 
 ---
 
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：19（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本目录保存本工程的开发辅助工具；各工具的同名包内附有对应说明。
 
-### <span id="jobs-toc-heading-1" data-jobs-toc="v2">[【MacOS】🧪iOS自动巡检.command](./【MacOS】🧪iOS自动巡检.command/README.md)</span><!-- jobs-toc:heading-end -->
+## 一、<span id="dev-tools">开发工具与运行方式</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+### <span id="jobs-toc-heading-3" data-jobs-toc="v2">[【MacOS】🧪iOS自动巡检.command](./【MacOS】🧪iOS自动巡检.command/README.md)</span><!-- jobs-toc:heading-end -->
 
 > 自动操作 iPhone 真机或 iOS 模拟器中已安装的本工程 App，保存点击路径、截图、测试结果和可取得的异常退出诊断。
 
@@ -30,7 +38,7 @@
 - 核对当前工程名称和 Bundle ID，确认后执行；报告保存在本包 `Reports/`，完整清单先看 `CoverageReport.txt` 与 `总览.txt`，再查各项结果包和截图。
 - [零基础教程](./【MacOS】🧪iOS自动巡检.command/README.md)包含全部参数、停止方法、异常定位和限制；工具按本包 `Target.plist` 识别当前工程，完整运行不依赖父仓或其它工程。
 
-### <span id="jobs-toc-heading-2" data-jobs-toc="v2">[gitee_snapshot.command](./gitee_snapshot.command/README.md)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-4" data-jobs-toc="v2">[gitee_snapshot.command](./gitee_snapshot.command/README.md)</span><!-- jobs-toc:heading-end -->
 
 > 保留 GitHub 完整开发历史，以独立快照向 Gitee 发布相同文件树，并在推送前检查目标与提交链。
 

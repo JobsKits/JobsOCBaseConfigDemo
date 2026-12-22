@@ -19,6 +19,8 @@
 
 ## 🔥 <span id="intro">前言</span>
 
+> 当前总行数：28（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本目录是当前工程的确定性测试计划。正常使用只需启动[上级巡检脚本](../【MacOS】🧪iOS自动巡检.command)，选择平台、设备和“完整清单”，无需手填页面名、类名、坐标或测试文字。iPhone 真机和 iOS 模拟器共用场景协议，按各自实际可用的编译模块和硬件条件形成计划。
 
 ## 一、<span id="files">文件与覆盖口径</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

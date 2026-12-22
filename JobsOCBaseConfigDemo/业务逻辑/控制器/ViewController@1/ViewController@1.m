@@ -81,6 +81,36 @@ static UILongPressGestureRecognizer *JobsOCDemoSuspendLongPressGesture(UIView *v
     };return nil;
 }
 
+/// 旋转或按压时 frame 可能带有变换，只移动按钮中心。
+static void JobsOCLayoutCornerButton(UIButton *button, CGRect previous, CGRect available, BOOL right) {
+    UIGestureRecognizerState state = button.panRcognize.state;
+    if (state == UIGestureRecognizerStateBegan || state == UIGestureRecognizerStateChanged) {
+        return;
+    }
+    CGFloat halfWidth = CGRectGetWidth(button.bounds) / 2;
+    CGFloat halfHeight = CGRectGetHeight(button.bounds) / 2;
+    CGRect range = CGRectInset(available, halfWidth, halfHeight);
+    if (CGRectIsEmpty(range)) {
+        return;
+    }
+    CGFloat inset = MIN(15, CGRectGetWidth(range) / 2);
+    CGFloat x = right ? CGRectGetMaxX(range) - inset : CGRectGetMinX(range) + inset;
+    CGFloat y = CGRectGetMaxY(range) - MIN(20, CGRectGetHeight(range) / 2);
+    CGRect oldRange = CGRectInset(previous, halfWidth, halfHeight);
+    if (!CGRectIsEmpty(oldRange)) {
+        /// 手动拖动后由悬浮手势吸附四边，保留吸附边和沿边比例。
+        CGPoint center = button.center;
+        CGFloat dx = center.x - CGRectGetMinX(oldRange);
+        CGFloat dy = center.y - CGRectGetMinY(oldRange);
+        if (dx <= 1 || dx >= CGRectGetWidth(oldRange) - 1 ||
+            dy <= 1 || dy >= CGRectGetHeight(oldRange) - 1) {
+            x = CGRectGetMinX(range) + CGRectGetWidth(range) * MIN(1, MAX(0, dx / CGRectGetWidth(oldRange)));
+            y = CGRectGetMinY(range) + CGRectGetHeight(range) * MIN(1, MAX(0, dy / CGRectGetHeight(oldRange)));
+        }
+    }
+    button.byCenter(x, y);
+}
+
 @interface ViewController_1 ()
 /// UI
 Prop_strong()UIButton *userHeadBtn;
@@ -89,6 +119,7 @@ Prop_strong()UILabel *demoNavigationTitleLab;
 Prop_strong()UILabel *demoNavigationProjectLab;
 Prop_strong()UIView *demoNavigationTitleView;
 Prop_strong()UIView *demoSideMenuView;
+Prop_assign()CGRect demoSideMenuHostBounds;
 Prop_strong()UIView *demoSideMenuHeaderView;
 Prop_strong()UIImageView *demoSideMenuHeaderImageView;
 Prop_strong()UILabel *demoSideMenuInstallationDateLabel;
@@ -115,7 +146,9 @@ Prop_assign()BOOL demoSearchRefreshWasHidden;
 Prop_assign()BOOL demoSearchDismissGestureWasEnabled;
 Prop_strong()UIButton *suspendTimeBtn;
 Prop_copy()NSString *suspendTimeTimerIdentifier;
+Prop_assign()CGRect suspendCornerAvailableBounds;
 Prop_assign()CGRect suspendTimeAvailableBounds;
+Prop_assign()BOOL suspendTimeManuallyDocked;
 Prop_assign()UIRectEdge suspendTimeDockEdges;
 Prop_assign()BOOL suspendTimeDragging;
 Prop_assign()BOOL suspendTimeDidMove;
@@ -165,6 +198,7 @@ Prop_assign()JobsOCDemoListCellTextDisplayStrategy appliedCellTextDisplayStrateg
 -(JobsRetFontByVoidBlock _Nonnull)suspendTimeTitleFont;
 -(JobsRetFontByVoidBlock _Nonnull)suspendTimeClockFont;
 -(JobsRetCGSizeByVoidBlock _Nonnull)suspendTimeButtonSize;
+-(jobsByVoidBlock _Nonnull)updateSuspendCornerLayout;
 -(jobsByVoidBlock _Nonnull)updateSuspendTimeButtonLayout;
 -(jobsByVoidBlock _Nonnull)pushWorldClock;
 -(jobsByBtnBlock _Nonnull)handleSuspendTimeLongPress;
@@ -497,6 +531,12 @@ Prop_assign()JobsOCDemoListCellTextDisplayStrategy appliedCellTextDisplayStrateg
         @jobs_strongify(self)
         if (!self) return;
             [super viewDidLoad];
+            if (@available(iOS 17.0, *)) {
+                [self registerForTraitChanges:@[UITraitDisplayScale.class] withHandler:^(ViewController_1 *controller, UITraitCollection *previousTraits) {
+                    controller.reloadLocalizedDemoListContent();
+                    controller.applyDemoListInterfaceStyle();
+                }];
+            }
             self.view.byBgColor(JobsSecondarySystemBackgroundColor);
             if (@available(iOS 11.0, *)) {
                 self.view.byBgColor(@"TextColor0".namedCor());
@@ -732,7 +772,13 @@ Prop_assign()JobsOCDemoListCellTextDisplayStrategy appliedCellTextDisplayStrateg
 
 -(void)viewDidLayoutSubviews{
     [super viewDidLayoutSubviews];
+    UIView *host = _demoSideMenuView.superview;
+    if (_demoSideDrawer && host && !CGRectEqualToRect(_demoSideMenuHostBounds, host.bounds)) {
+        _demoSideMenuHostBounds = host.bounds;
+        _demoSideDrawer.updateLayout();
+    }
     self.updateFunctionMenuLayout();
+    self.updateSuspendCornerLayout();
     self.updateSuspendTimeButtonLayout();
 }
 
@@ -766,6 +812,25 @@ Prop_assign()JobsOCDemoListCellTextDisplayStrategy appliedCellTextDisplayStrateg
         self.suspendSpinBtn.bySpinStart();
         self.suspendTimeBtn.byAlpha(1);
         self.suspendFuseBtn.byAlpha(1);
+        self.updateSuspendCornerLayout();
+    };
+}
+
+-(jobsByVoidBlock _Nonnull)updateSuspendCornerLayout{
+    @jobs_weakify(self)
+    return ^{
+        @jobs_strongify(self)
+        if (!self || !self->_suspendSpinBtn || !self->_suspendFuseBtn) {
+            return;
+        }
+        CGRect available = UIEdgeInsetsInsetRect(self.view.bounds, self.view.safeAreaInsets);
+        CGRect previous = self->_suspendCornerAvailableBounds;
+        if (CGRectIsEmpty(available) || CGRectEqualToRect(available, previous)) {
+            return;
+        }
+        self->_suspendCornerAvailableBounds = available;
+        JobsOCLayoutCornerButton(self->_suspendSpinBtn, previous, available, YES);
+        JobsOCLayoutCornerButton(self->_suspendFuseBtn, previous, available, NO);
     };
 }
 
@@ -936,7 +1001,7 @@ Prop_assign()JobsOCDemoListCellTextDisplayStrategy appliedCellTextDisplayStrateg
         UIRectEdge edges = self->_suspendTimeDockEdges;
         UIGestureRecognizerState state = self->_suspendTimeBtn.panRcognize.state;
         BOOL dragging = self->_suspendTimeDragging || state == UIGestureRecognizerStateBegan || state == UIGestureRecognizerStateChanged;
-        if (dragging) {
+        if (dragging || !self->_suspendTimeManuallyDocked) {
             edges = UIRectEdgeNone;
         }else{
             BOOL left = fabs(CGRectGetMinX(frame) - CGRectGetMinX(previousBounds)) <= 1;
@@ -954,6 +1019,13 @@ Prop_assign()JobsOCDemoListCellTextDisplayStrategy appliedCellTextDisplayStrateg
             }
         }
         CGPoint origin = frame.origin;
+        if (!dragging && !self->_suspendTimeManuallyDocked) {
+            /// 默认浮钟跟随首页实际导航栏，用户拖动后保留全屏吸附。
+            UIView *bar = self.gk_navigationBar;
+            CGRect barFrame = [bar convertRect:bar.bounds toView:self.view];
+            origin.x = CGRectGetMinX(availableBounds) + 15;
+            origin.y = MAX(CGRectGetMinY(availableBounds), CGRectGetMaxY(barFrame)) + 8;
+        }
         if (edges & UIRectEdgeLeft) {
             origin.x = CGRectGetMinX(availableBounds);
         }else if (edges & UIRectEdgeRight){
@@ -1064,6 +1136,7 @@ Prop_assign()JobsOCDemoListCellTextDisplayStrategy appliedCellTextDisplayStrateg
         if (!self || !self->_suspendTimeBtn) {
             return;
         }
+        self->_suspendTimeManuallyDocked = YES;
         UIButton *button = self->_suspendTimeBtn;
         CGRect bounds = UIEdgeInsetsInsetRect(self.view.bounds, self.view.safeAreaInsets);
         CGRect frame = button.frame;
@@ -1510,7 +1583,7 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
     return ^CGFloat{
         @jobs_strongify(self)
         if (!self) return (CGFloat){0};
-        return MIN(JobsWidth(320), JobsMainScreen_WIDTH() * 0.50);
+        return MIN(JobsWidth(320), CGRectGetWidth(self.view.bounds) * 0.50);
     };
 }
 
@@ -1586,6 +1659,7 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
                 @jobs_strongify(self)
                 return [self canBeginDemoSideMenuOpeningGesture];
             };
+            self->_demoSideMenuHostBounds = hostView.bounds;
             self.jobsSetDemoSideDrawer([[JobsSideDrawer alloc] initWithHostView:hostView drawerView:menuView contentView:mainView configuration:configuration]);
             self.demoSideDrawer.stateChanged = ^(__unused BOOL open) {
                 @jobs_strongify(self)
@@ -1736,7 +1810,6 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
             .byAlpha(1)
             .byFrame((CGRect){CGPointZero, self.suspendTimeButtonSize()})
             .addOn(self.view)
-            .bySuspendOriginInSafeArea(CGPointMake(15, 120))
             .byHapticOnDock(YES);
         self.refreshSuspendTimeButtonTitle();
     }
@@ -1785,8 +1858,6 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
             .byAlpha(1)
             .byFrame(CGRectMake(0, 0, 50, 50))
             .addOn(self.view)
-            .bySuspendOriginInSafeArea(CGPointMake(CGRectGetWidth(self.view.bounds) - 60,
-                                                   CGRectGetHeight(self.view.bounds) - 100))
             .byHapticOnDock(YES);
     }
 #if DEBUG
@@ -1876,8 +1947,6 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
             .byAlpha(1)
             .byFrame(CGRectMake(0, 0, 50, 50))
             .addOn(self.view)
-            .bySuspendOriginInSafeArea(CGPointMake(15,
-                                                   CGRectGetHeight(self.view.bounds) - 100))
             .byHapticOnDock(YES);
     }
 #if DEBUG
@@ -1959,8 +2028,8 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
                 .bySectionHeaderTopPadding(0)
                 .byShowsVerticalScrollIndicator(NO)
                 .byShowsHorizontalScrollIndicator(NO)
-                .byContentInset(UIEdgeInsetsMake(JobsTopSafeAreaHeight(), 0, JobsBottomSafeAreaHeight(), 0))
-                .byContentInsetAdjustmentBehavior(UIScrollViewContentInsetAdjustmentNever)
+                .byContentInset(UIEdgeInsetsZero)
+                .byContentInsetAdjustmentBehavior(UIScrollViewContentInsetAdjustmentAutomatic)
                 .byBgColor(JobsClearColor);
         });
     };return _demoSideMenuTableView;
@@ -2591,7 +2660,7 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
                 .byShowsVerticalScrollIndicator(NO)
                 .byShowsHorizontalScrollIndicator(NO)
                 .byScrollEnabled(YES)
-                .byContentInset(UIEdgeInsetsMake(JobsWidth(8), 0, JobsBottomSafeAreaHeight(), 0))
+                .byContentInset(UIEdgeInsetsMake(JobsWidth(8), 0, 0, 0))
                 .byContentInsetAdjustmentBehavior(UIScrollViewContentInsetAdjustmentNever)
                 .byBgColor(JobsClearColor);
             [tableView addGestureRecognizer:self.demoSectionReorderLongPressGesture];
@@ -2637,7 +2706,9 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
         .addOn(self.view)
         .byAdd(^(MASConstraintMaker *make) {
             @jobs_strongify(self)
-            make.left.right.bottom.equalTo(self.view);
+            make.left.equalTo(self.view.mas_safeAreaLayoutGuideLeft);
+            make.right.equalTo(self.view.mas_safeAreaLayoutGuideRight);
+            make.bottom.equalTo(self.view.mas_safeAreaLayoutGuideBottom);
             /// 跟随实际导航栏下沿，避免首屏用尚未稳定的安全区高度定位。
             make.top.equalTo(self.gk_navigationBar.mas_bottom);
         });
@@ -3154,7 +3225,8 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
             viewModel.cls == JobsObjectBoxDemoVC.class) {
             return @"数据库".jobsTr();
         }
-        if (@"RustOCR".inStr(key) ||
+        if (viewModel.cls == JobsRemoteDemoVC.class ||
+            @"RustOCR".inStr(key) ||
             @"YTK".inStr(key) ||
             @"WebSocket".inStr(key) ||
             @"CoreText".inStr(key) ||
@@ -3730,7 +3802,9 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
                 [self.expandedDemoSectionIndexSet addIndexes:self.demoSearchHomeExpandedSections];
             }
             tableView.byRemoveFromSuperview().addOn(self.view).byRemake(^(MASConstraintMaker *make) {
-                make.left.right.bottom.equalTo(self.view);
+                make.left.equalTo(self.view.mas_safeAreaLayoutGuideLeft);
+                make.right.equalTo(self.view.mas_safeAreaLayoutGuideRight);
+                make.bottom.equalTo(self.view.mas_safeAreaLayoutGuideBottom);
                 make.top.equalTo(self.gk_navigationBar.mas_bottom);
             });
             self.demoSearchHostView.byHidden(YES);
@@ -3820,7 +3894,9 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
                     make.edges.equalTo(self.view);
                 });
             self.demoSearcherView.addOn(view).byAdd(^(MASConstraintMaker *make) {
-                make.left.right.bottom.equalTo(view);
+                make.left.equalTo(view.mas_safeAreaLayoutGuideLeft);
+                make.right.equalTo(view.mas_safeAreaLayoutGuideRight);
+                make.bottom.equalTo(view.mas_safeAreaLayoutGuideBottom);
                 make.top.equalTo(view.mas_safeAreaLayoutGuideTop);
             });
         });
@@ -4225,6 +4301,11 @@ static UIImage *JobsOCDemoRowIconNamed(NSString *name){
         @jobs_weakify(self)
         _dataMutArr = jobsMakeMutArr(^(NSMutableArray * _Nullable data) {
             @jobs_strongify(self)
+            data.add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
+                model.byTitle(@"JobsRemoteKits")
+                     .bySubTitle(@"Rust · WebAssembly")
+                     .byCls(JobsRemoteDemoVC.class);
+            })));
             data.add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
                 model.byTitle(@"Rust 离线 OCR".jobsTr())
                      .bySubTitle(@"OCR：所有识别均在本机完成".jobsTr())

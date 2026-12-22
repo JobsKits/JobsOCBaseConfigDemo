@@ -19,6 +19,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：29（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 图片识别在本地执行，模型、词表和语言模型由应用随包提供。算法参考 [Indra OCR](https://github.com/datalab-to/indra)，模型归属保持不变。
 
 ## 一、<span id="map">代码地图</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>

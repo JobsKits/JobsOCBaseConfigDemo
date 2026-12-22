@@ -640,7 +640,16 @@ module JobsStabilityIntegrated
     puts "ALL REQUESTED CHECKS PASSED: #{record_path}"
     0
   rescue StandardError => error
-    warn "验收失败：#{error.message}"
+    message = error.message
+    if $stderr.tty? && !ENV.key?('NO_COLOR') && !['', 'dumb'].include?(ENV['TERM'].to_s) &&
+       ENV['PLAIN_OUTPUT'] != '1' && ENV['IS_SOURCETREE_RUNTIME'] != '1' &&
+       ENV.keys.none? { |name| name.match?(/\A(?:SOURCETREE|SOURCE_TREE)/i) }
+      message = message.gsub(/(退出码[：:=\s]*)(-?\d+)/) do
+        label, number = Regexp.last_match.captures
+        "#{label}\e[1;#{number.to_i.zero? ? 32 : 31}m#{number}\e[0m"
+      end
+    end
+    warn "验收失败：#{message}"
     1
   end
 end

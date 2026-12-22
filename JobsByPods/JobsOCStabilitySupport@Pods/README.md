@@ -19,6 +19,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：14（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 为隔离的 [**UIKit**](https://developer.apple.com/documentation/uikit) 稳定性测试宿主提供空白 Scene。只创建窗口和空控制器，不启动业务服务，不替代主 App 的 SceneDelegate。
 
 ## 一、<span id="layout">目录与公开入口</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

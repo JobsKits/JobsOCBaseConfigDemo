@@ -1,4 +1,9 @@
 #  OC字典的有序化
+
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：116（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 资料来源：
     https://github.com/LockeSwift/OrderedDictionary
     https://www.jianshu.com/p/28aa0286b2f3

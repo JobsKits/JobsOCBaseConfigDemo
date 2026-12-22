@@ -20,15 +20,15 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-入口先显示内置自述，标题和正文使用绿色，误输入时重新等待空回车；独立运行时终端按回车后执行，按 `Ctrl+C` 取消。没有可交互输入时提示并跳过，不初始化日志或改写报告。`JOBS_POD_INSTALL_INTERACTION=check-only` / `skip` 均不导出；`CODEGRAPH_AUTO_INIT`、Hook 及旧确认环境变量不能授权写入。初始化脚本在当前终端取得本次导出选择后，内部以 `--confirmed-by-init <父进程PID>` 调用；导出器只接受与真实直接父进程匹配的交接，保留初始化入口的进度心跳，避免重复询问。独立导出继续保留自己的确认。
+> 当前总行数：50（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 `【MacOS】codegraph_export_md.command` 用于从 `.codegraph/codegraph.db` 导出真正有阅读价值的 [**Markdown**](https://markdown.cn) / [**Mermaid**](https://mermaid.js.org) 图谱文档。
-
-它不再硬猜 `calls,extends,implements` 一定存在，而是先统计 `edges.kind` 的实际分布，再按当前数据库真实存在的关系生成模块关联、核心符号、边明细和拆分图。
 
 ---
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、输出目录 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+它不再硬猜 `calls,extends,implements` 一定存在，而是先统计 `edges.kind` 的实际分布，再按当前数据库真实存在的关系生成模块关联、核心符号、边明细和拆分图。
 
 默认输出到：
 
@@ -54,6 +54,8 @@
 ---
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、运行方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+入口先显示内置自述，标题和正文使用绿色，误输入时重新等待空回车；独立运行时终端按回车后执行，按 `Ctrl+C` 取消。没有可交互输入时提示并跳过，不初始化日志或改写报告。`JOBS_POD_INSTALL_INTERACTION=check-only` / `skip` 均不导出；`CODEGRAPH_AUTO_INIT`、Hook 及旧确认环境变量不能授权写入。初始化脚本在当前终端取得本次导出选择后，内部以 `--confirmed-by-init <父进程PID>` 调用；导出器只接受与真实直接父进程匹配的交接，保留初始化入口的进度心跳，避免重复询问。独立导出继续保留自己的确认。
 
 - 授权：
 

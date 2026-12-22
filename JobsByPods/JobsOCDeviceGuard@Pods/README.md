@@ -22,13 +22,13 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-- `Tests/JobsOCDeviceGuardTests` 中的头文件与实现以完整基名目录成对管理；公开头文件名不变，`Tests` / `Example` 继续沿用原有编译与排除边界。
+> 当前总行数：72（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 > [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 设备安全检测组件，将可观察证据、检测完成状态和业务建议分开输出。配套 <u>[**Swift**](https://www.swift.org/)</u> 实现为 `JobsSwiftDeviceGuard`，采用同一判定口径。
 
-组件只能在 App 已运行且宿主调用检测入口后执行，无法介入或阻止系统安装。检测核心只输出报告与 `shouldRestrict` 建议；宿主已在首个业务启动步骤接入同步门禁，命中 `isJailbroken` 后停止后续显式业务初始化，由 Scene 创建全屏原生拦截页。登录、支付或每次请求没有单独的拦截器，仍需按具体业务接入。客户端结果可能被修改、隐藏或绕过，`noIndicators` 只代表本次未发现可观察特征，不能证明设备安全。高价值业务还应结合服务端授权和 [**App Attest**](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity)。
-
 ## 一、<span id="capabilities">能力与默认行为</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+组件只能在 App 已运行且宿主调用检测入口后执行，无法介入或阻止系统安装。检测核心只输出报告与 `shouldRestrict` 建议；宿主已在首个业务启动步骤接入同步门禁，命中 `isJailbroken` 后停止后续显式业务初始化，由 Scene 创建全屏原生拦截页。登录、支付或每次请求没有单独的拦截器，仍需按具体业务接入。客户端结果可能被修改、隐藏或绕过，`noIndicators` 只代表本次未发现可观察特征，不能证明设备安全。高价值业务还应结合服务端授权和 [**App Attest**](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity)。
 
 | 检查 | 方式 | 默认 |
 | --- | --- | --- |
@@ -124,6 +124,8 @@ JobsOCDeviceGuardConfiguration *configuration = JobsOCDeviceGuardConfiguration.d
 根列表“设备安全与越狱检测”提供只读重检、显式写探测和“模拟敏感操作（先复检）”三个演示入口，可滚动查看完整报告。“模拟敏感操作”仅重新检测并显示允许或限制的判定文案，没有执行或拦截真实业务。图标使用 App 打包的本地 `JobsDeviceGuardShield` 资源，来源说明由主工程资源目录维护。
 
 ## 四、<span id="structure">目录与验证</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- `Tests/JobsOCDeviceGuardTests` 中的头文件与实现以完整基名目录成对管理；公开头文件名不变，`Tests` / `Example` 继续沿用原有编译与排除边界。
 
 ```text
 JobsOCDeviceGuard@Pods/

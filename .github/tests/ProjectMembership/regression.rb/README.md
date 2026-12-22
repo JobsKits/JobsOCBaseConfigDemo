@@ -18,6 +18,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：17（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 使用临时 [**Git**](https://git-scm.com/) 工程验证[源码成员校验器](../validate_membership.rb/README.md)的实际函数与命令行入口。业务工程、业务索引、依赖与构建状态不参与夹具写操作。
 
 ## 一、<span id="run">运行方式</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

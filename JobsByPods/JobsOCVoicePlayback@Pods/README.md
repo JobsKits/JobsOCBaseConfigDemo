@@ -17,6 +17,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：11（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 `JobsOCVoicePlayback` 提供语音波形、会话播放控制条和系统麦克风录音。宿主在 UIKit 主线程调用，并负责媒体权限与临时录音生命周期。音频会话与引擎启动在后台串行处理。
 
 ## 一、<span id="voice-playback-usage">接入与操作</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

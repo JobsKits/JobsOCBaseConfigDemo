@@ -74,7 +74,11 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：387（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 哥，这份文档专门解释 [**Xcode**](https://developer.apple.com/xcode) 里的 `JobsOCBaseConfigDemoTests` 和 `JobsOCBaseConfigDemoUITests` 是什么、怎么跑、怎么写、怎么排查。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、它们到底是什么？ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 一句话先讲透：
 
@@ -82,8 +86,6 @@
 - `JobsOCBaseConfigDemoUITests` 是“UI 自动化测试 Target”，主要像真人一样启动 App、点按钮、看页面。
 - 它们不是 App 本体，而是挂在 App 旁边的测试工程模块。
 - App 正常开发不强制写测试，但测试能帮你把“我改完感觉没问题”变成“Xcode 已经替我跑过一遍”。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、它们到底是什么？ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ### <span id="jobs-toc-heading-3" data-jobs-toc="v2">1.1、`JobsOCBaseConfigDemoTests` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

@@ -56,9 +56,9 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 本目录的 `.command` 用于体检 [**Codex**](https://openai.com/codex) 与 [**Understand Anything**](https://github.com/Lum1104/Understand-Anything)，定位一个 [**Xcode**](https://developer.apple.com/xcode/) / iOS 工程，并给出生成中文代码知识图谱的命令。脚本不会自动分析工程，也不会挂接 `pod install`；安装、升级和启动 Codex 都需要用户单独确认。
+> 当前总行数：139（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-Understand Anything 会把源码关系整理为持久化知识图谱，适合查看模块、调用关系、变更影响、领域流程和新成员入门。它不是编译器、静态检查器或代码质量评分器，图谱结论仍需回到源码和真实构建验证。
+> 本目录的 `.command` 用于体检 [**Codex**](https://openai.com/codex) 与 [**Understand Anything**](https://github.com/Lum1104/Understand-Anything)，定位一个 [**Xcode**](https://developer.apple.com/xcode/) / iOS 工程，并给出生成中文代码知识图谱的命令。脚本不会自动分析工程，也不会挂接 `pod install`；安装、升级和启动 Codex 都需要用户单独确认。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、目录内容 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -82,6 +82,8 @@ Understand Anything 会把源码关系整理为持久化知识图谱，适合查
 - 不自动提交、推送或上传项目源码。
 
 ## <span id="jobs-toc-heading-5" data-jobs-toc="v2">二、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+Understand Anything 会把源码关系整理为持久化知识图谱，适合查看模块、调用关系、变更影响、领域流程和新成员入门。它不是编译器、静态检查器或代码质量评分器，图谱结论仍需回到源码和真实构建验证。
 
 ### <span id="jobs-toc-heading-6" data-jobs-toc="v2">2.1、适合使用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

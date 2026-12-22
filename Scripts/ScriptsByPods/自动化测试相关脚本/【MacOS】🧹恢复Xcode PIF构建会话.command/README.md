@@ -27,16 +27,18 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：38（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+脚本既可由 `Podfile` 的 `post_integrate` 在 `pod install` 写入工作区后自动调用，也可在终端独立诊断和恢复。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、脚本行为 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
 本目录提供独立的 MacOS `zsh` 脚本，用于处理 Xcode 偶发的依赖图会话冲突：
 
 ```text
 Could not compute dependency graph:
 MsgHandlingError(message: "unable to initiate PIF transfer session (operation in progress?)")
 ```
-
-脚本既可由 `Podfile` 的 `post_integrate` 在 `pod install` 写入工作区后自动调用，也可在终端独立诊断和恢复。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、脚本行为 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 恢复过程按以下顺序执行。安装钩子自动执行，独立修复由终端确认启动。
 

@@ -91,6 +91,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：2245（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 - 对 [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/) 相关概念进行总结和梳理。
 - 文中的内存布局、对象生命周期和线程行为均应结合目标架构、编译器、ARC 与系统版本理解，避免把实现细节当成永久不变的语言规则。
 - 重点结论可直接跳转：[**Block 是否应该保存为属性**](#Block属性化边界)。

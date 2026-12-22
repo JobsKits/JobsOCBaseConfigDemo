@@ -1,5 +1,9 @@
 #  <span id="前言">JobsComment</span>
 
+## 🔥 前言
+
+> 当前总行数：7（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 ## 1、说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 * 假数据是我从我们服务器，通过**postman**扒来的，定位于本地 `CommentData.json` 文件

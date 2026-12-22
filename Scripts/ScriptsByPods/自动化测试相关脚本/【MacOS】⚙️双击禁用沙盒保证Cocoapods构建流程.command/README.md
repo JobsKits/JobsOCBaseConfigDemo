@@ -28,11 +28,9 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：49（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 `【MacOS】⚙️双击禁用沙盒保证Cocoapods构建流程.command` 是一个可双击运行的 macOS `.command` 脚本。
-
-它用于修复 [**Xcode**](https://developer.apple.com/xcode) 工程里 User Script Sandboxing 影响 [**CocoaPods**](https://cocoapods.org/) 构建脚本的问题，会把 `project.pbxproj` 里的 `ENABLE_USER_SCRIPT_SANDBOXING` 设置为 `NO`。
-
-这份 `README.md` 用于在双击前把脚本用途、执行流程、风险点和排查方式说清楚。Jobs出品，必属精品，但危险动作也必须摊开讲明白。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、目录结构 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -43,6 +41,8 @@
 ```
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+它用于修复 [**Xcode**](https://developer.apple.com/xcode) 工程里 User Script Sandboxing 影响 [**CocoaPods**](https://cocoapods.org/) 构建脚本的问题，会把 `project.pbxproj` 里的 `ENABLE_USER_SCRIPT_SANDBOXING` 设置为 `NO`。
 
 - CocoaPods 构建阶段脚本被 Xcode 沙盒限制，导致构建失败。
 - Flutter iOS 子工程或原生 iOS 工程需要批量关闭 User Script Sandboxing。
@@ -60,6 +60,8 @@
 
 
 ## <span id="jobs-toc-heading-5" data-jobs-toc="v2">四、执行前检查 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+这份 `README.md` 用于在双击前把脚本用途、执行流程、风险点和排查方式说清楚。Jobs出品，必属精品，但危险动作也必须摊开讲明白。
 
 - 确认脚本放在 iOS 工程根目录，或 Flutter 工程根目录。
 - 确认工程已纳入 Git，修改前最好能用 `git diff` 回滚。

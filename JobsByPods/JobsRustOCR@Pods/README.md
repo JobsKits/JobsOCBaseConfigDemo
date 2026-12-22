@@ -22,7 +22,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-本 SDK 自建核心按源码交付：[Rust源码与测试](./Source/JobsOCR/README.md)、[本地编译入口与依赖](./Scripts/README.md)。首次使用和每次修改源码后，先执行 `/bin/zsh ./Scripts/BuildRustOCR.command --yes`，再安装 Pod／构建宿主；自建 `.a` 和生成缓存不入仓。`PackageManifest.plist` 标明源码交付，生成摘要由构建器单独记录。下方旧预编译验收只对应其当时构建，不替代本批源码构建结果。
+> 当前总行数：35（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 为 iOS 与 MacOS 提供同一套 [**Rust**](https://www.rust-lang.org/) OCR 核心的薄桥接。核心流程灵感与模型来自 [**Indra OCR**](https://github.com/datalab-to/indra)，推理由 [**ONNX Runtime**](https://onnxruntime.ai/) 的 C API 执行。运行时不调用系统文字识别或远程服务。
 
@@ -40,6 +40,8 @@
 完成回调总在主队列；成功返回核心 JSON 对应的字典，包含文字、行坐标、置信度、版面、Markdown、耗时及引擎版本。失败返回 `com.jobs.ocr` 域 NSError，不生成替代识别结果。
 
 ## 二、<span id="packaging">构建与资源</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+本 SDK 自建核心按源码交付：[Rust源码与测试](./Source/JobsOCR/README.md)、[本地编译入口与依赖](./Scripts/README.md)。首次使用和每次修改源码后，先执行 `/bin/zsh ./Scripts/BuildRustOCR.command --yes`，再安装 Pod／构建宿主；自建 `.a` 和生成缓存不入仓。`PackageManifest.plist` 标明源码交付，生成摘要由构建器单独记录。下方旧预编译验收只对应其当时构建，不替代本批源码构建结果。
 
 - 源目录维护桥接源码和 podspec；交付包另含 `Frameworks/JobsOCRCore.xcframework`，由同一 Rust 静态库与 ORT 静态库组成，框架由核心构建步骤产生。
 - `Resource/JobsRustOCRResources.bundle/Models` 必须至少有 `meta.json`、`det.onnx`、`rec.onnx`；正式完整语言包与逐文件哈希由核心工程的模型清单维护。

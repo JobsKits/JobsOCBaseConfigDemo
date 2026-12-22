@@ -1,5 +1,9 @@
 #  输入框样式_7
 
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：50（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 ```
     inputView_7 = JobsAppDoorInputViewBaseStyle_7.new;
     doorInputViewBaseStyle = (JobsAppDoorInputViewBaseStyle *)inputView_7;

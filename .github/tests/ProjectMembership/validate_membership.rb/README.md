@@ -18,6 +18,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：16（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 按 [**Git**](https://git-scm.com/) 精确文件名检查当前 [**Xcode**](https://developer.apple.com/xcode/) 工程同步组逐项启用的源码，防止目录大小写不一致导致云端漏编译。范围与工作流接入见[上级说明](../README.md)。
 
 ## 一、<span id="run">运行与参数</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>

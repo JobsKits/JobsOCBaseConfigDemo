@@ -19,6 +19,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：29（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 使用已安装 [**CocoaPods**](https://cocoapods.org/) 的 `Pod::Specification`、iOS consumer 和 `FileAccessor` 求值本地 podspec，展开真实源码、公开/私有头、资源和依赖。脚本不安装依赖，不编译、不重建索引，也不修改源码、podspec 或第三方；只写指定 JSON 报告。执行范围是可信的本工程本地 podspec，因为 podspec 本身是 Ruby 程序。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、运行方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
