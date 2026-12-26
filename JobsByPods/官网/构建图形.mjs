@@ -11,7 +11,7 @@ if(JSON.parse(read(join(library,'package.json'))).version!=='0.180.0')throw Erro
 const {manual}=JSON.parse(read(join(import.meta.dirname,'工程.json')))
 const exports='export {Scene,Group,OrthographicCamera,DirectionalLight,HemisphereLight,Shape,ExtrudeGeometry,Mesh,MeshStandardMaterial,Raycaster,Vector2,WebGLRenderer} from "three"'
 const custom=Object.values(manual||{}).some(m=>['stackLayout','checkbox'].includes(m.demo.kind))
-let demo=manual?read(join(source,'Logo.js')).replace("logo(document.querySelector('.stage'))","if(document.querySelector('.stage'))logo(document.querySelector('.stage'))"):''
+let demo=manual?read(join(source,'Logo.js')).replace('export function start(', 'function start(')+'\nstart()':''
 if(custom){
   if(!demo.includes("'./Scene.js'"))throw Error('请核对图形模块的导入路径')
   demo=demo.replace("'./Scene.js'","'./Manual.js'")
