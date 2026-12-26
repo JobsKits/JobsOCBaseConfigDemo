@@ -29,7 +29,67 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：105（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：139（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**刷新指示与融合动画**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsFuseAnimation/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+为刷新状态提供双点跳动、图片、GIF 等指示动画，也可在视图上发射气泡。
+
+**适用环境**　`JobsFuseAnimation 1.1.0` · `iOS 12.0 及以上`　[JobsFuseAnimation.podspec](./JobsFuseAnimation.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)、[JobsMakes](../JobsMakes@Pods/官网/index.html)、[JobsOCTimer](../JobsOCTimer@Pods/官网/index.html)、[lottie-ios](https://github.com/airbnb/lottie-ios)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsFuseAnimation', :path => './JobsByPods/JobsFuseAnimation@Pods'
+```
+
+**调用示例**　示例展示双点指示器。请求完成、失败或取消时调用 indicator.byStop()，防止持续播放。
+
+```objc
+#import <JobsFuseAnimation/JobsFuseAnimation.h>
+
+JobsDouyinRefreshConfig *config = JobsDouyinRefreshConfig.config();
+JobsDouyinRefreshView *indicator = [[JobsDouyinRefreshView alloc] initWithConfig:config];
+indicator.frame = (CGRect){CGPointMake(40, 80), [config indicatorSize]};
+[self.view addSubview:indicator];
+indicator.byStart();
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsFuseAnimation"]
+  P --> A["JobsDouyinRefreshView"]
+  A --> B["按配置驱动双点运动"]
+  P -.-> D["JobsOCDefs · JobsBlock 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["刷新开始"] --> B["JobsDouyinRefreshView"] --> C["按配置驱动双点运动"] --> D["加载状态指示"]
+```
+
+**数据库与版本**　GIF 刷新视图可读取本地文件，帧和动画进度由运行时管理，不独立建业务库。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsFuseAnimation.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsFuseAnimation.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsFuseAnimation@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 1 项，失败 0，跳过 0。验证气泡动画的时序和容量配置可独立复制。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「按配置驱动双点运动 → 加载状态指示」。** |
+<!-- /component-guide -->
 
 > `JobsFuseAnimation` 是 OC 版本地 Pod，对齐 Swift 项目里的 `JobsFuseAnimation`：提供长按导火索外圈、按压放大、持续冒泡、资源音效反馈，以及可插拔刷新动画族。
 
@@ -61,7 +121,7 @@
 ```objc
 #import <JobsFuseAnimation/JobsFuseAnimation.h>
 
-JobsFuseOuterRingConfig *config = JobsFuseOuterRingConfig.config
+JobsFuseOuterRingConfig *config = JobsFuseOuterRingConfig.config()
     .byLineWidth(4)
     .byStrokeColor(UIColor.whiteColor)
     .byTrackColor([UIColor.whiteColor colorWithAlphaComponent:0.22])
@@ -69,40 +129,42 @@ JobsFuseOuterRingConfig *config = JobsFuseOuterRingConfig.config
     .byRepeatsWhileHolding(NO);
 
 [button byFusePressStart:config scale:1.18];
-[button byFusePressStop:YES];
-[button byFusePlaySound:@"Sound.wav"];
+button.byFusePressStop(YES);
+button.byFusePlaySound(@"Sound.wav");
 ```
 
 ```objc
 [sourceView byFuseBubbleStartInView:self.view
-                              config:JobsFuseBubbleConfig.config
+                              config:JobsFuseBubbleConfig.config()
                       bubbleProvider:^__kindof UIView *{
     return UIImageView.new;
 } onEmit:nil];
 
-[sourceView byFuseBubbleStop];
+sourceView.byFuseBubbleStop();
 ```
 
 ```objc
-JobsDouyinRefreshConfig *refreshConfig = JobsDouyinRefreshConfig.config
+JobsDouyinRefreshConfig *refreshConfig = JobsDouyinRefreshConfig.config()
     .byRedColor(RGB_COLOR(254, 44, 85))
     .byGreenColor(RGB_COLOR(37, 244, 238));
 JobsDouyinRefreshView *refreshView = [[JobsDouyinRefreshView alloc] initWithConfig:refreshConfig];
 
-[refreshView byStart];
-[refreshView byPause];
-[refreshView byResume];
-[refreshView byStop];
+refreshView.byStart();
+refreshView.byPause();
+refreshView.byResume();
+refreshView.byStop();
 ```
 
 作为刷新插件时，不需要手动控制播放：
 
 ```objc
-JobsOCRefreshConfig *config = JobsOCRefreshConfig.headerConfig;
-config.showsText = NO;
-config.animator = [[JobsTodayNewsRefreshView alloc] initWithConfig:JobsTodayNewsRefreshConfig.config];
+#import <JobsOCRefresher/JobsOCRefresher.h>
 
-[scrollView jobs_replaceRefreshAnimator:[[JobsDouyinRefreshView alloc] initWithConfig:JobsDouyinRefreshConfig.config]
+JobsOCRefreshConfig *config = JobsOCRefreshConfig.defaultHeaderConfig();
+config.showsText = NO;
+config.animator = [[JobsTodayNewsRefreshView alloc] initWithConfig:JobsTodayNewsRefreshConfig.config()];
+
+[scrollView jobs_replaceRefreshAnimator:[[JobsDouyinRefreshView alloc] initWithConfig:JobsDouyinRefreshConfig.config()]
                              atPosition:JobsOCRefreshPositionHeader];
 ```
 

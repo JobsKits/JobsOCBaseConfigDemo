@@ -1,0 +1,37 @@
+{
+  "package": "JobsCryptography@Pods",
+  "hostTests": [],
+  "digest": "a805cc10e7cf3236835f4fd1b94eafa3e90976a6ae828eec96e69d8bf57f4f74",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证空串与 Unicode 文本加解密、认证失败拒绝降级和旧版本数据读取。",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testAuthenticatedEmptyUnicodeAndRandomness",
+        "testAuthenticationAndVersionRejectWithoutDowngrade",
+        "testLegacyReadsAndFailureAreDistinctFromEmptyText"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsCryptography-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    },
+    {
+      "date": "2026-12-26",
+      "environment": "macOS 27.3.1 · Xcode 27.3",
+      "kind": "Ruby 回归",
+      "scope": "独立运行 Tests/run_regression.rb，按通过组统计。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsAuthenticatedCipher: 3 roundtrips, randomness, UTF-8 NUL, wrong password, 5 tamper points, malformed/version/KDF boundaries passed"
+      ],
+      "root": "OC 基础工程",
+      "command": "ruby JobsByPods/JobsCryptography@Pods/Tests/run_regression.rb"
+    }
+  ]
+}

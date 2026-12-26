@@ -1,0 +1,21 @@
+{
+  "package": "JobsAsyncMediaGrid@Pods",
+  "hostTests": [],
+  "digest": "b4f658454bb815be486e3e932d82ccfbfd7b717ea337eddaf6c76cf306e56fca",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证静态缩略图走异步渲染，并在视图复用时清除旧图源。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testStaticThumbnailUsesTheAsyncRendererAndClearsReusedSource"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsAsyncMediaGrid-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

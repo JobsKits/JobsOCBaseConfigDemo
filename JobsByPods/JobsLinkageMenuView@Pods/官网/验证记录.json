@@ -1,0 +1,21 @@
+{
+  "package": "JobsLinkageMenuView@Pods",
+  "hostTests": [],
+  "digest": "06a5cf813ed4d55c65e380aa6976292d53f3941f9c9d27e734eb64498f83ede6",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证单项自定义高度不影响菜单的默认行高。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testKeepsPerItemHeightOverridesSeparateFromTheDefault"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsLinkageMenuView-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

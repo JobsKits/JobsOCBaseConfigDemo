@@ -1,0 +1,21 @@
+{
+  "package": "FSCalendarExtra@Pods",
+  "hostTests": [],
+  "digest": "0b479fbe4e9bd47172e4c2dbab39bef8ccf009528bc3ae520b7eaf63f36559b6",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "检查日历工厂返回的实例是否保留传入配置。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testCalendarFactoryReturnsConfiguredInstance"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme FSCalendarExtra-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

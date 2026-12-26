@@ -29,7 +29,71 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：139（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：175（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**浮动调试面板**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsDebugPanel/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+把环境选择和常用调试动作集中在应用内悬浮入口，切换时通知宿主更新配置。
+
+**适用环境**　`JobsDebugPanel 1.0.0` · `iOS 12.0 及以上`　[JobsDebugPanel.podspec](./JobsDebugPanel.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[JobsBaseUI](../JobsBaseUI@Pods/官网/index.html)、[JobsByOCPods](../JobsByOCPods@Pods/官网/index.html)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)、[JobsMakes](../JobsMakes@Pods/官网/index.html)、[Masonry](https://github.com/SnapKit/Masonry)、[XYColorOC](https://github.com/RayJiang16/XYColor)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsDebugPanel', :path => './JobsByPods/JobsDebugPanel@Pods', :configurations => ['Debug']
+```
+
+**调用示例**　示例地址指设备自身。在调试启动流程中配置，宿主通过 byEnvironmentChanged 更新请求配置，进行中的请求不会自动重发。
+
+```objc
+#import <JobsDebugPanel/JobsDebugPanel.h>
+
+#if DEBUG
+JobsDebugEnvironment *local = JobsDebugEnvironment.new
+    .byIdentifier(@"local")
+    .byTitle(@"本地开发")
+    .byBaseURL(@"http://127.0.0.1:18080");
+JobsDebugPanelManager.sharedPanel.byEnvironments(@[local])
+    .byDefaultEnvironmentIdentifier(@"local")
+    .start();
+#endif
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsDebugPanel"]
+  P --> A["JobsDebugPanelManager"]
+  A --> B["选择环境并通知宿主"]
+  P -.-> D["JobsBaseUI · JobsByOCPods 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["调试环境列表"] --> B["JobsDebugPanelManager"] --> C["选择环境并通知宿主"] --> D["后续请求使用新地址"]
+```
+
+**数据库与版本**　NSUserDefaults 保存当前环境的标识符，调试面板恢复时再从宿主配置匹配环境，不独立建业务库。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsDebugPanel.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsDebugPanel.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsDebugPanel@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 1 项，失败 0，跳过 0。验证环境配置复制传入值，且链式调用返回原对象。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「选择环境并通知宿主 → 后续请求使用新地址」。** |
+<!-- /component-guide -->
 
 `JobsDebugPanel` 是 [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 自建本地 [**CocoaPods**](https://cocoapods.org/) 模块。它在 `Debug` 构建中提供位于应用页面上方的圆形 `UIButton`、环境切换列表和有序自定义动作。`Release` 宿主不链接这个 Pod，也不初始化调试入口。
 
@@ -55,7 +119,7 @@
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、目录与公开边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-公开调用统一从 [JobsDebugPanel.h](./JobsDebugPanel.h) 进入；中文架构见[架构脉络与关键设计](#jobs-architecture)。同一能力在 OC 新工程和 <u>[**Swift**](https://www.swift.org/)</u> 工程下沉为本地 Pod，OC 老工程直接放入主工程功能目录。[**SwiftUI**](https://developer.apple.com/xcode/swiftui/) 工程使用独立的 `JobsSwiftUIDebugPanel` 本地 Pod，以 `Button`、`List` 和 `NavigationStack` 实现对应界面与导航。
+公开调用统一从 [JobsDebugPanel.h](./JobsDebugPanel.h) 进入；中文架构见[架构脉络与关键设计](#jobs-architecture)。同一能力在 OC `byPods` 分支和 <u>[**Swift**](https://www.swift.org/)</u> 工程下沉为本地 Pod，OC `main` 分支直接放入主工程功能目录。[**SwiftUI**](https://developer.apple.com/xcode/swiftui/) 工程使用独立的 `JobsSwiftUIDebugPanel` 本地 Pod，以 `Button`、`List` 和 `NavigationStack` 实现对应界面与导航。
 
 ```text
 JobsDebugPanel@Pods/
@@ -220,7 +284,7 @@ JobsDebugPanelManager.sharedPanel
 
 4、运行覆盖环境恢复、无有效环境、动作顺序、业务页面触摸穿透、冷启动默认隐藏、摇动显示、重复摇动不叠加、长按隐藏且不弹 deinit / dealloc 提示、再次摇动恢复、长按后前后台切换仍隐藏、进程重启后仍隐藏、无导航容器展示和多 Scene 宿主 Window 更换。首次进入菜单及环境页时核验导航标题、返回或关闭入口和主题按钮已就绪，列表顶部在转场及滚动后位置一致。另需覆盖入口拖到四边、旋转后可见、拖动不打开菜单且不隐藏，以及菜单 / 环境页 / 自定义动作页 / 弹窗再次点圆按钮退出并重开，手动返回后按钮状态复原，Demo / 菜单 / 环境页 / 弹窗即时切换主题；分别验证系统黑夜 + App 白天、系统白天 + App 黑夜。仅编译通过不能代替这些运行时证据。
 
-OC 老工程迁移只复制源码、资源、公开入口与说明到主工程功能目录，并添加 target 引用；不增加 `JobsDebugPanel` Pod。两侧 Model、配置 API、交互和资源内容保持一致，只有集成形态不同。
+向 OC `main` 分支迁移时，只复制源码、资源、公开入口与说明到主工程功能目录，并添加 target 引用；不增加 `JobsDebugPanel` Pod。两侧 Model、配置 API、交互和资源内容保持一致，只有集成形态不同。
 
 ## <span id="jobs-toc-heading-13" data-jobs-toc="v2">十、目录计数与安装边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

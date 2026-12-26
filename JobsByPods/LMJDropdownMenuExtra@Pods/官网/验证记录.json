@@ -1,0 +1,21 @@
+{
+  "package": "LMJDropdownMenuExtra@Pods",
+  "hostTests": [],
+  "digest": "ac22bba6c0fec373950839d4549e4637d6eb45a687af58c6812bbefd09049d58",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证多次读取下拉菜单主按钮时得到同一个有效控件。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testMainButtonAccessorReturnsTheSameLiveControl"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme LMJDropdownMenuExtra-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

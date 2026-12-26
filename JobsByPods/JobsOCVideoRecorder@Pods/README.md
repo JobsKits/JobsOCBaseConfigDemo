@@ -34,7 +34,66 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：116（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：149（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**短视频录制**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCVideoRecorder/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+将视频采集、滤镜处理、文件写入和预览收进录制页面，适合短视频发布流程。
+
+**适用环境**　`JobsOCVideoRecorder 1.0.0` · `iOS 12.0 及以上`　[JobsOCVideoRecorder.podspec](./JobsOCVideoRecorder.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[Masonry](https://github.com/SnapKit/Masonry)、[TKPermissionKit](https://github.com/RANSAA/TKPermissionKit)、[JobsByOCPods](../JobsByOCPods@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)、[JobsMakes](../JobsMakes@Pods/官网/index.html)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsOCVideoRecorder', :path => './JobsByPods/JobsOCVideoRecorder@Pods'
+```
+
+**调用示例**　从可见页面展示录制器。宿主准备相机和麦克风用途说明，写入相册时再核对相册权限。
+
+```objc
+#import <JobsOCVideoRecorder/JobsOCVideoRecorder.h>
+
+JobsOCVideoRecorderConfig *config = JobsOCVideoRecorderConfig.defaultConfig();
+config.maxDuration = 60;
+JobsOCVideoRecorderVC *recorder = [[JobsOCVideoRecorderVC alloc] initWithConfig:config];
+[self presentViewController:recorder animated:YES completion:nil];
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsOCVideoRecorder"]
+  P --> A["JobsOCVideoRecorderVC"]
+  A --> B["采集并写入音视频"]
+  P -.-> D["Masonry · TKPermissionKit 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["配置时长"] --> B["JobsOCVideoRecorderVC"] --> C["采集并写入音视频"] --> D["预览录制文件"]
+```
+
+**数据库与版本**　AVAssetWriter 输出本地视频文件，保存至系统相册需取得授权，取消时清理当前输出，不独立建业务库。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsOCVideoRecorder.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsOCVideoRecorder.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsOCVideoRecorder@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 1 项，失败 0，跳过 0。验证录像收尾期间拒绝新会话，并检查并发清理媒体格式描述。 |
+| 应用联验 | 0 / 5 |  **待验证真机摄像头权限与录制回放。** |
+<!-- /component-guide -->
 
 > `JobsOCVideoRecorder` 是一个基于 [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 的本地录制视频 Pod。它使用 `AVAssetWriter` 写入音视频，内置 CoreImage 滤镜处理器，并提供全屏摄像头预览、自绘顶部导航区、右上角镜头/滤镜切换、长按录制、录制秒数显示、可拖动画中画回放、摇一摇取消和自定义相册保存。
 
@@ -90,7 +149,7 @@ JobsOCVideoRecorder@Pods
 #import "JobsOCVideoRecorder.h"
 #endif
 
-JobsOCVideoRecorderConfig *config = JobsOCVideoRecorderConfig.defaultConfig;
+JobsOCVideoRecorderConfig *config = JobsOCVideoRecorderConfig.defaultConfig();
 config.maxDuration = 60;
 config.minDuration = 3;
 config.albumName = @"JobsOCVideoRecorder";

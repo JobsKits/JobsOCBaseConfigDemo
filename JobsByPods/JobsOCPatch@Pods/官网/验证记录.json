@@ -1,0 +1,25 @@
+{
+  "package": "JobsOCPatch@Pods",
+  "hostTests": [],
+  "digest": "619f86c5f1503cc93bf84cd13eb4ec73bd88a0d59b14d4fb7ce15a1dc506808f",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证方法替换与回滚、继承方法更新、签名冲突拒绝及并发调用一致性。",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testConcurrentInstallInvokeAndRollbackUsesOnlyValidImplementations",
+        "testInheritedSlotsSameIdentifierUpdateAndExplicitRollbackAll",
+        "testRollbackKeepsPreviouslyLoadedIMPCallable",
+        "testSameSlotRejectsDifferentIdentifierAndScalarABI",
+        "testSavedPatchBlockAfterManagerRelease"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCPatch-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

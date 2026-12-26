@@ -1,0 +1,22 @@
+{
+  "package": "JobsCallBackBlockDSL@Pods",
+  "hostTests": [],
+  "digest": "ff5758fbc1dd89732fda76cd96fb2eb035e1c974f440b12109c0c5dee2e075ef",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证回调绑定到各自对象，且对象释放后调用已保存的设置方法仍然安全。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testSavedCallbackSetterAfterOwnerRelease",
+        "testUniqueObjectCallbackOwnerStoresAndCalls"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsCallBackBlockDSL-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

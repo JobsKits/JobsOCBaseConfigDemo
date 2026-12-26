@@ -1,0 +1,22 @@
+{
+  "package": "JobsOCUILabelScrolling@Pods",
+  "hostTests": [],
+  "digest": "6771fa73ab383b5e86e581bb68bddaa92dc77ca647288780ffa4cfec6f0ce87f",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证异常滚动参数会被规范化，极大速度也不会阻塞主线程事件循环。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testNonfiniteScrollConfigurationNormalizes",
+        "testVeryLargeFiniteSpeedDoesNotBlockMainRunLoop"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCUILabelScrolling-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

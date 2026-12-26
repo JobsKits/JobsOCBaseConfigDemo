@@ -1,0 +1,21 @@
+{
+  "package": "IQKeyboardManagerExtra@Pods",
+  "hostTests": [],
+  "digest": "5d2ba8b3a67e2f765002a6b744b6d1ba44575801090b72a2f88c143f5cc0aa69",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证键盘配置可读写，并可恢复共享管理器的原有状态。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testKeyboardConfigurationRoundTripsAndRestoresSharedState"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme IQKeyboardManagerExtra-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

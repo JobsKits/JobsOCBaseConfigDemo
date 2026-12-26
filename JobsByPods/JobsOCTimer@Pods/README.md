@@ -53,7 +53,71 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：175（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：213（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**多内核计时器**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCTimer/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+用统一的计时接口实现倒计时、周期刷新或逐帧更新，支持切换定时内核。
+
+**适用环境**　`JobsOCTimer 1.0.0` · `iOS 12.0 及以上`　[JobsOCTimer.podspec](./JobsOCTimer.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[WHToast](https://github.com/remember17/WHToast)、[SDWebImage](https://github.com/SDWebImage/SDWebImage)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsStringUtils](../JobsStringUtils@Pods/官网/index.html)、[JobsOCProtocols](../JobsOCProtocols@Pods/官网/index.html)、[JobsLanMgr](../JobsLanMgr@Pods/官网/index.html)、[JobsMakes](../JobsMakes@Pods/官网/index.html)、[WHToastExtra](../WHToastExtra@Pods/官网/index.html)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsOCTimer', :path => './JobsByPods/JobsOCTimer@Pods'
+```
+
+**调用示例**　示例在主线程启动十秒倒计时。宿主应持有 timer，在退出时调用 timer.jobsStop() 释放调度资源。
+
+```objc
+#import <JobsOCTimer/JobsOCTimer.h>
+
+JobsTimer *timer = [JobsTimer new];
+timer.byTimerType(JobsTimerTypeNSTimer)
+     .byTimerStyle(TimerStyle_anticlockwise)
+     .byTimeInterval(1)
+     .byStartTime(10)
+     .byOnTick(^(CGFloat time) {
+         NSLog(@"剩余 %.0f 秒", time);
+     });
+timer.start();
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsOCTimer"]
+  P --> A["JobsTimer"]
+  A --> B["按指定内核调度"]
+  P -.-> D["WHToast · SDWebImage 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["设置间隔与起始值"] --> B["JobsTimer"] --> C["按指定内核调度"] --> D["触发计时回调"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsOCTimer.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsOCTimer.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsOCTimer@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 1 项，失败 0，跳过 0。验证定时器配置后取消会保持停止状态。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「按指定内核调度 → 触发计时回调」。** |
+<!-- /component-guide -->
 
 > 这份自述用于记录 `JobsOCTimer` 在 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的职责边界、目录结构、依赖关系和验证方式。
 补充描述：JobsOCTimer provides timer utilities and related helpers.
@@ -68,7 +132,7 @@
 | 版本 | `1.0.0` |
 | 平台 | `ios 12.0` |
 | 摘要 | Timer utilities for Jobs. |
-| 首页 | [https://example.local/JobsOCTimer](https://example.local/JobsOCTimer) |
+| 首页 | [组件官网](./官网/index.html) |
 | 许可证 | `MIT / LICENSE` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
 | podspec | `JobsByPods/JobsOCTimer@Pods/JobsOCTimer.podspec` |
@@ -175,7 +239,7 @@ JobsTimer *timer = jobsMakeTimer(^(JobsTimer * _Nullable timer) {
         // 倒计时结束
     });
 });
-[timer start];
+timer.start();
 ```
 
 `NSTimer`、`DisplayLink`、`RunLoop` 内核必须在主线程创建和操作；GCD 内核允许跨线程生命周期调用。四种内核都在首次完整间隔后触发，`DisplayLink` 会按 `timeInterval` 节流，并以常数时间跳过错过的节拍。非有限或小于等于 `0` 的 `timeInterval` 统一回退到 `1` 秒。

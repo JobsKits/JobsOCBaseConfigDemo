@@ -46,7 +46,66 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：103（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：136（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**视图栈导航**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsViewNavigator/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+在同一控制器的局部区域管理多层 UIView，支持推入、逐级返回或直接回到根视图。
+
+**适用环境**　`JobsViewNavigator 1.0.0` · `iOS 12.0 及以上`　[JobsViewNavigator.podspec](./JobsViewNavigator.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[Masonry](https://github.com/SnapKit/Masonry)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsMakes](../JobsMakes@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsViewNavigator', :path => './JobsByPods/JobsViewNavigator@Pods'
+```
+
+**调用示例**　rootView 和 detailView 均为 UIView。返回上一层时调用 navigator.popViewAnimated(YES)。
+
+```objc
+#import <JobsViewNavigator/JobsViewNavigatorHeader.h>
+
+JobsViewNavigator *navigator = [[JobsViewNavigator alloc] initWithFrame:self.view.bounds];
+[self.view addSubview:navigator];
+navigator.pushView(rootView, NO);
+navigator.pushView(detailView, YES);
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsViewNavigator"]
+  P --> A["JobsViewNavigator"]
+  A --> B["依次压入视图栈"]
+  P -.-> D["Masonry · JobsBlock 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["根视图和详情视图"] --> B["JobsViewNavigator"] --> C["依次压入视图栈"] --> D["展示顶部视图"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsViewNavigator.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsViewNavigator.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsViewNavigator@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 1 项，失败 0，跳过 0。验证返回根视图时移除其余视图并还原根视图位置与尺寸。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「依次压入视图栈 → 展示顶部视图」。** |
+<!-- /component-guide -->
 
 > 这份自述用于记录 `JobsViewNavigator` 在 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的职责边界、目录结构、依赖关系和验证方式。
 
@@ -61,7 +120,7 @@
 | 版本 | `1.0.0` |
 | 平台 | `ios 12.0` |
 | 摘要 | A lightweight Objective-C view stack navigator for UIView transitions. |
-| 首页 | [https://example.local/JobsViewNavigator](https://example.local/JobsViewNavigator) |
+| 首页 | [组件官网](./官网/index.html) |
 | 许可证 | `MIT / LICENSE` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
 | podspec | `JobsByPods/JobsViewNavigator@Pods/JobsViewNavigator.podspec` |

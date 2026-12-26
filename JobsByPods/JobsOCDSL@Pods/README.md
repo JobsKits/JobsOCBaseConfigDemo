@@ -39,7 +39,65 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：240（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：272（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**UIKit 链式配置**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCDSL/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+用返回控件自身的分类方法串联文本、字体与对齐方式，集中配置视图。
+
+**适用环境**　`JobsOCDSL 1.0.4` · `iOS 12.0 及以上`　[JobsOCDSL.podspec](./JobsOCDSL.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[JobsMakes](../JobsMakes@Pods/官网/index.html)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsModelDSL](../JobsModelDSL@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsOCProtocols](../JobsOCProtocols@Pods/官网/index.html)、[JobsOCRuntimeKits](../JobsOCRuntimeKits@Pods/官网/index.html)、[JobsOCTimer](../JobsOCTimer@Pods/官网/index.html)、[GKNavigationBar](https://github.com/QuintGao/GKNavigationBar)、[Masonry](https://github.com/SnapKit/Masonry)、[Texture](https://github.com/TextureGroup/Texture)、[ZFPlayer](https://github.com/renzifeng/ZFPlayer)、[MJRefresh](https://github.com/CoderMJLee/MJRefresh)、[YTKNetwork](https://github.com/kanyun-inc/YTKNetwork)、[FSCalendar](https://github.com/WenchaoD/FSCalendar)、[ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC)、[HXPhotoPickerObjC](https://github.com/SilenceLove/HXPhotoPickerObjC)、[SDWebImage](https://github.com/SDWebImage/SDWebImage)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsOCDSL', :path => './JobsByPods/JobsOCDSL@Pods'
+```
+
+**调用示例**　在主线程配置 UIKit 控件。这里仅设置标签内容与对齐，布局由所在视图负责。
+
+```objc
+#import <JobsOCDSL/JobsOCDSL.h>
+
+UILabel *label = [UILabel new];
+label.byText(@"订单明细")
+     .byTextAlignment(NSTextAlignmentCenter);
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsOCDSL"]
+  P --> A["UILabel+DSL"]
+  A --> B["逐项配置文本与对齐"]
+  P -.-> D["JobsMakes · JobsBlock 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["UILabel 实例"] --> B["UILabel+DSL"] --> C["逐项配置文本与对齐"] --> D["返回同一标签"]
+```
+
+**数据库与版本**　远程图片由 SDWebImage 管理内存和磁盘缓存，缓存范围取决于加载选项，不独立建业务库。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsOCDSL.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsOCDSL.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsOCDSL@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 5 项，失败 0，跳过 0。验证重复停止、无效动画参数、旧动画取消及标签释放后的回调处理。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「逐项配置文本与对齐 → 返回同一标签」。** |
+<!-- /component-guide -->
 
 `JobsOCDSL` 用来集中管理 Objective-C 项目里的点语法 DSL 分类，只放 `+DSL` 分类本身，不承接按钮辅助、布局工具、业务 UI 或其它非 DSL 支撑文件。本版本开始同时承接“属性 DSL”和“方法型 DSL”：凡是适合链式表达的单参数 / 无参数实例方法，也可以包装成 `byXxx(...)`。
 

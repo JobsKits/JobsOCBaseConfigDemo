@@ -37,7 +37,68 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：151（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：188（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**滚动视图刷新与加载**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCRefresher/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+给 UIScrollView 添加下拉刷新和边缘加载动作，按请求结果结束刷新或提示没有更多。
+
+**适用环境**　`JobsOCRefresher 1.0.0` · `iOS 12.0 及以上`　[JobsOCRefresher.podspec](./JobsOCRefresher.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsLanMgr](../JobsLanMgr@Pods/官网/index.html)、[JobsMakes](../JobsMakes@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsFuseAnimation](../JobsFuseAnimation@Pods/官网/index.html)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsOCRefresher', :path => './JobsByPods/JobsOCRefresher@Pods'
+```
+
+**调用示例**　示例刷新已有表格的本地数据。异步请求时把状态恢复移至请求结束处，失败路径也要结束刷新。
+
+```objc
+#import <JobsOCRefresher/JobsOCRefresher.h>
+
+__weak UITableView *weakTable = tableView;
+tableView.jobs_byRefreshHeaderWithAction(^{
+    [weakTable reloadData];
+    [weakTable jobs_switchRefreshAt:JobsOCRefreshPositionHeader
+                            toState:JobsOCRefreshStateIdle];
+});
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsOCRefresher"]
+  P --> A["UIScrollView 分类"]
+  A --> B["触发刷新回调"]
+  P -.-> D["JobsBlock · JobsLanMgr 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["拖动到刷新阈值"] --> B["UIScrollView 分类"] --> C["触发刷新回调"] --> D["恢复空闲状态"]
+```
+
+**数据库与版本**　刷新音效可以读取本地文件，业务列表和分页存储由宿主管理，不独立建业务库。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsOCRefresher.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsOCRefresher.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsOCRefresher@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 3 项，失败 0，跳过 0。验证刷新控件反复移除、更换、失败或无更多数据时正确恢复滚动边距。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「触发刷新回调 → 恢复空闲状态」。** |
+<!-- /component-guide -->
 
 > `JobsOCRefresher` 是 Jobs [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 侧刷新 / 加载更多组件，设计目标是保留 [**MJRefresh**](https://github.com/CoderMJLee/MJRefresh) 的低学习成本，同时补齐横向刷新、横向反向语义、统一状态机和动画热插拔。
 
@@ -52,7 +113,7 @@
 - 默认皮肤支持横向竖排文案与最近一次刷新时间；动画表现只依赖 `JobsRefreshAnimatorProtocol`，不再写死具体素材类型。
 - `JobsFuseAnimation` 内置系统菊花、单图、多图定时轮播、GIF、Lottie、今日头条风格双三角和抖音风格双球动画。
 - 配置阶段通过 `config.animator` 注入；挂载后通过 `jobs_replaceRefreshAnimator:atPosition:` 原位热替换，不重建刷新状态机。
-- 默认配置开启刷新触发时的震动反馈，可用 `jobs_enableRefreshHaptics:NO` 显式关闭；声音反馈可通过 `soundName` 或 `jobs_setRefreshSound` 指定主 bundle 内音频资源。
+- 默认配置开启刷新触发时的震动反馈，可用 `jobs_enableRefreshHaptics(NO)` 显式关闭；声音反馈可通过 `soundName` 或 `jobs_setRefreshSound` 指定主 bundle 内音频资源。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、目录结构 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -94,23 +155,24 @@ JobsOCRefresher@Pods
 ### <span id="jobs-toc-heading-6" data-jobs-toc="v2">4.1、纵向刷新 / 加载更多 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```objc
-[tableView jobs_byRefreshHeaderWithAction:^{
+__weak UITableView *weakTable = tableView;
+tableView.jobs_byRefreshHeaderWithAction(^{
     /// 请求完成后恢复
-    [tableView jobs_switchRefreshAt:JobsOCRefreshPositionHeader
+    [weakTable jobs_switchRefreshAt:JobsOCRefreshPositionHeader
                              toState:JobsOCRefreshStateIdle];
-}];
+});
 
-[tableView jobs_byRefreshFooterWithAction:^{
+tableView.jobs_byRefreshFooterWithAction(^{
     /// 没有更多数据时
-    [tableView jobs_switchRefreshAt:JobsOCRefreshPositionFooter
+    [weakTable jobs_switchRefreshAt:JobsOCRefreshPositionFooter
                              toState:JobsOCRefreshStateNoMoreData];
-}];
+});
 ```
 
 ### <span id="jobs-toc-heading-7" data-jobs-toc="v2">4.2、横向刷新 / 加载更多 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```objc
-[collectionView jobs_setHorizontalRefreshMode:JobsOCRefreshHorizontalModeRefreshRightLoadLeft];
+collectionView.jobs_setHorizontalRefreshMode(JobsOCRefreshHorizontalModeRefreshRightLoadLeft);
 
 [collectionView jobs_bySideRefreshAt:JobsOCRefreshPositionLeft
                                config:nil
@@ -140,7 +202,8 @@ config.soundName = @"refresh.wav";
                              toState:JobsOCRefreshStateIdle];
 }];
 
-[[tableView jobs_enableRefreshHaptics:YES] jobs_setRefreshSound:@"refresh.wav"];
+tableView.jobs_enableRefreshHaptics(YES);
+tableView.jobs_setRefreshSound(@"refresh.wav");
 ```
 
 ### <span id="jobs-toc-heading-9" data-jobs-toc="v2">4.4、动画插件与热替换 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

@@ -1,0 +1,35 @@
+{
+  "package": "JobsDeviceInfo@Pods",
+  "hostTests": [],
+  "digest": "f341feb4c784cc98d90c0bac79e6e4b4ac8adcf58b85b51e3e9a26f40c96c44d",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "核对设备信息返回的系统名称与版本是否和系统接口一致。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testReportsTheNativeSystemVersionAndName"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsDeviceInfo-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    },
+    {
+      "date": "2026-12-26",
+      "environment": "macOS 27.3.1 · Xcode 27.3",
+      "kind": "Ruby 回归",
+      "scope": "独立运行 Tests/run_regression.rb，按通过组统计。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "locked/read/save failures, duplicate winner, existing ID, legacy archive and first persist; no real Keychain access"
+      ],
+      "root": "OC 基础工程",
+      "command": "ruby JobsByPods/JobsDeviceInfo@Pods/Tests/run_regression.rb"
+    }
+  ]
+}

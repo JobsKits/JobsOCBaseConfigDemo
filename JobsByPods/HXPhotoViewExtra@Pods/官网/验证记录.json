@@ -1,0 +1,21 @@
+{
+  "package": "HXPhotoViewExtra@Pods",
+  "hostTests": [],
+  "digest": "6c057e3f67993a8a7f8f2345e7a9770987b9fbb373e8b10a384f6282e3113f88",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证照片视图使用传入的照片管理器实例。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testFactoryAssignsTheProvidedPhotoManager"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme HXPhotoViewExtra-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

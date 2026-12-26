@@ -1,0 +1,24 @@
+{
+  "package": "JobsOCSnowflake@Pods",
+  "hostTests": [],
+  "digest": "72e2af7f0740e81f05f8837e739ffda975675c513f72ac43cebcceca7dae47f0",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证同毫秒序列回绕、时钟回拨恢复、节点与时间边界及并发唯一性。",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testConcurrentUniqueness",
+        "testFrozenMillisecondSequenceWrapAndDecode",
+        "testNodeAndTimestampBoundsInAllBuildConfigurations",
+        "testRollbackRejectionAndRecovery"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCSnowflake-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "package": "ZFPlayerExtra@Pods",
+  "hostTests": [],
+  "digest": "c7c3b72be92ff663c0dec8cc81cda5da45e6a77d2feeb8612db35e780d140b33",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证 AVPlayer 可在不启动播放的情况下设置音量。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testAVPlayerVolumeCanBeConfiguredWithoutStartingPlayback"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme ZFPlayerExtra-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

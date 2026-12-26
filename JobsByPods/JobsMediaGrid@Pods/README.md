@@ -2,7 +2,68 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：13（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：48（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**可编辑媒体网格**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsMediaGrid/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+将静态图、动图和视频放进同一网格，支持增删、调整顺序和全屏预览。
+
+**适用环境**　`JobsMediaGrid 0.1.0` · `iOS 16.6 及以上`　[JobsMediaGrid.podspec](./JobsMediaGrid.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[JobsOCMediaSourceSheet](../JobsOCMediaSourceSheet@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsMediaGrid', :path => './JobsByPods/JobsMediaGrid@Pods'
+```
+
+**调用示例**　photoURL 和 videoURL 为可读取的媒体 NSURL。主线程更新网格，使用 onItemsChanged 接收结果并持久化。
+
+```objc
+#import <JobsMediaGrid/JobsMediaGrid.h>
+
+JobsOCMediaGridView *grid = [[JobsOCMediaGridView alloc] initWithFrame:self.view.bounds];
+grid.presenter = self;
+grid.items = @[[JobsOCMediaItem imageAtURL:photoURL kind:JobsOCMediaKindImage],
+               [JobsOCMediaItem videoAtURL:videoURL]];
+grid.editing = YES;
+[self.view addSubview:grid];
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsMediaGrid"]
+  P --> A["JobsOCMediaItem"]
+  A --> B["JobsOCMediaGridView"]
+  P -.-> D["JobsOCMediaSourceSheet · JobsOCDSL"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["图片与视频地址"] --> B["JobsOCMediaItem"] --> C["JobsOCMediaGridView"] --> D["编辑结果回调"]
+```
+
+**数据库与版本**　从选择器导入的视频可复制到临时目录，组件拥有的副本在媒体项释放时清理，不独立建业务库。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsMediaGrid.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsMediaGrid.podspec 可查。Podspec 指定的 ../../LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsMediaGrid@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 6 项，失败 0，跳过 0。验证混合媒体的编辑权限、交换删除、添加占位、长按及全屏预览索引边界。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「JobsOCMediaGridView → 编辑结果回调」。** |
+<!-- /component-guide -->
 
 三列方形媒体格最多接收九项。`JobsOCMediaItem` 可接收本地静态图、GIF 等动图数据及视频 URL。
 

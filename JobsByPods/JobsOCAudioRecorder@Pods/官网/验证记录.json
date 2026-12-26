@@ -1,0 +1,38 @@
+{
+  "package": "JobsOCAudioRecorder@Pods",
+  "hostTests": [],
+  "digest": "23b81d2e98d748a241d001f4f2fcced45c9be012821ce58c1119e6c4a849065f",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "通过模拟会话检查录放音初始化失败、残留文件清理和旧回调隔离。",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testLateRecorderCallbackDoesNotClearNewRecorderAndStartRejectsBusySession",
+        "testNilPlayerInitializationPropagatesErrorAndDeactivatesOnlyFixtureSession",
+        "testNilRecorderInitializationPropagatesErrorAndCleansPartialFileWithoutHardware",
+        "testOldPlayerCompletionCannotStopCurrentPlayback"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCAudioRecorder-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    },
+    {
+      "date": "2026-12-26",
+      "environment": "macOS 27.3.1 · Xcode 27.3",
+      "kind": "Ruby 回归",
+      "scope": "独立运行 Tests/run_regression.rb，按通过组统计。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "production start/toggle nil initialization, NSError preservation, partial-file cleanup, session deactivation; no audio hardware/session access"
+      ],
+      "root": "OC 基础工程",
+      "command": "ruby JobsByPods/JobsOCAudioRecorder@Pods/Tests/run_regression.rb"
+    }
+  ]
+}

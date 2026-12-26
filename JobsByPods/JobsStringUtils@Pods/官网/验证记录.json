@@ -1,0 +1,21 @@
+{
+  "package": "JobsStringUtils@Pods",
+  "hostTests": [],
+  "digest": "77c0df4fc5f8d894ccf9a3c60a9f353a0491ea30cf1516eebc560739868a8ca2",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证无效 UTF-8 输入回退为空串，短整型边界值和字符按约定转成文本。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testInvalidUTF8AndNumericShortContract"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsStringUtils-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

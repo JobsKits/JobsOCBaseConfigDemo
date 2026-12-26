@@ -1,0 +1,22 @@
+{
+  "package": "JobsOCTimerMgr@Pods",
+  "hostTests": [],
+  "digest": "72dcaf9ec91daac7e2067a8105354ff0063a6a59690d062f011570d80803458b",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证强制结束只回调一次且不误删新任务，管理器释放后停止定时器。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testForceFinishDeliversOnceAfterRemovalAndDoesNotRemoveReplacement",
+        "testStartedManagerCanReleaseAndStopsRetainedTimer"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCTimerMgr-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

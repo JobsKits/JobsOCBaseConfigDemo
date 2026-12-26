@@ -1,0 +1,21 @@
+{
+  "package": "This@Pods",
+  "hostTests": [],
+  "digest": "5004ca0d589a11d0177ac5bacd77a27c4b978f5eb6e6026c466c46021fe4bfcf",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证根对象仍遵循 NSObject 的类型识别和实例相等性规则。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testReplacementRootRetainsNSObjectIdentitySemantics"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme This-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "package": "ReachabilityExtra@Pods",
+  "hostTests": [],
+  "digest": "7a3b92e7b87721ae19e5567f885abf399163a69beb5a94b8771ce4d0eaa63ac3",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证可读写蜂窝网络策略，且配置过程不会启动网络状态监听。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testCellularPolicyRoundTripsWithoutStartingNotifier"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme ReachabilityExtra-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

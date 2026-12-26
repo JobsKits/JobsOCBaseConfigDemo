@@ -1,0 +1,21 @@
+{
+  "package": "SRWebSocketExtra@Pods",
+  "hostTests": [],
+  "digest": "6907ae3cc68a1c660a2cf52da3f2b807552d2e84b30242b208345d6f3cc16c92",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证 WebSocket 工厂可在不建立网络连接的情况下设置回调队列。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testFactoryCanSetCallbackQueueWithoutOpeningNetwork"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme SRWebSocketExtra-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "package": "JobsMobileDB@Pods",
+  "hostTests": [],
+  "digest": "45bf3d5d9db2903b79a30f6bfef789d062ef1bd4393fa19995e080021a371b68",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证无效输入被拒绝，重开数据库后待处理记录仍在，并能处理重复确认。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testPendingSurvivesReopenAndDuplicateAcknowledgement",
+        "testRejectsInvalidInput"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsMobileDB-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "package": "JobsOCRuntimeKits@Pods",
+  "hostTests": [],
+  "digest": "d1f52e78a9b24e097f53417e1e5dd7b126036c57ac9b8ac8768a9e3821d929fe",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证标量及结构体调用、签名和参数个数校验、单次执行范围及弱关联释放。",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testOnceIsPerOwnerAndSelector",
+        "testRejectedABIAndArityNeverInvokeTarget",
+        "testTypedScalarsAndStructures",
+        "testWeakAssociationDoesNotChangeClassOrRetainValue"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCRuntimeKits-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    },
+    {
+      "date": "2026-12-26",
+      "environment": "macOS 27.3.1 · Xcode 27.3",
+      "kind": "Ruby 回归",
+      "scope": "独立运行 Tests/run_regression.rb，按通过组统计。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "JobsWeakAssociation: owner isolation, release zeroing, clear, nil, unchanged isa, concurrent holder replacement passed"
+      ],
+      "root": "OC 基础工程",
+      "command": "ruby JobsByPods/JobsOCRuntimeKits@Pods/Tests/run_regression.rb"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "package": "JobsImageRotation@Pods",
+  "hostTests": [],
+  "digest": "550169b37b3cf92941390f1d9bf761cb95cc5a1a65bfc99e8e150a4547c7eeb1",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证无目标时可启动和重置旋转，且运行中的动画不阻止持有者释放。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testMissingTargetCanStartAndResetWithoutNilBlockCall",
+        "testRunningRotatorDoesNotRetainItsOwner"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsImageRotation-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

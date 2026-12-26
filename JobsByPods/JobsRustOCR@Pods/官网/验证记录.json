@@ -1,0 +1,21 @@
+{
+  "package": "JobsRustOCR@Pods",
+  "hostTests": [],
+  "digest": "2f281ca611e1ba0d058639661e8a3104cb9b6487e2bbba0b3de4784435356096",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证无效图片数据会在主线程返回一致的识别错误。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testInvalidImageDataReturnsSameErrorOnMainThread"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsRustOCR-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

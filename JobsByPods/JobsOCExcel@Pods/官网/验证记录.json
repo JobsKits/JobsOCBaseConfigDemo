@@ -1,0 +1,23 @@
+{
+  "package": "JobsOCExcel@Pods",
+  "hostTests": [],
+  "digest": "65e5a2bd0d65a14ec19ef0f9e9c3b8106d0f35c587866144d063048946bb0699",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证大表格视图复用、缺失单元格重绑、冻结列滚动边界及空态重载回调。",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testExcelEmptyReloadButtonCallsHost",
+        "testExcelFrozenColumnsKeepTheScrollBoundaryAttached",
+        "testExcelLargeGridBoundsLiveViewsAndRebindsMissingCell"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCExcel-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

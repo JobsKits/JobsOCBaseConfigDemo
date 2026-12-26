@@ -32,7 +32,66 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：108（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：141（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**启动内容展示**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCSplash/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+在宿主控制器之上展示开屏图片或视频，支持倒计时、跳过按钮与点击动作。
+
+**适用环境**　`JobsOCSplash 1.0.0` · `iOS 12.0 及以上`　[JobsOCSplash.podspec](./JobsOCSplash.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsByOCPods](../JobsByOCPods@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)、[JobsMakes](../JobsMakes@Pods/官网/index.html)、[JobsOCTimer](../JobsOCTimer@Pods/官网/index.html)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsOCSplash', :path => './JobsByPods/JobsOCSplash@Pods'
+```
+
+**调用示例**　示例要求宿主提供名为 Splash 的图片。在可见控制器中展示，避免重复覆盖已显示的开屏。
+
+```objc
+#import <JobsOCSplash/JobsOCSplash.h>
+
+JobsOCSplashConfiguration *config = JobsOCSplashConfiguration.localImage(@"Splash");
+config.byCountdownSeconds(@5)
+      .bySkipButtonVisible(YES);
+[JobsOCSplashPresenter showOver:self configuration:config];
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsOCSplash"]
+  P --> A["JobsOCSplashConfiguration"]
+  A --> B["展示并启动倒计时"]
+  P -.-> D["JobsBlock · JobsOCDefs 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["开屏素材"] --> B["JobsOCSplashConfiguration"] --> C["展示并启动倒计时"] --> D["跳过或定时退出"]
+```
+
+**数据库与版本**　NSUserDefaults 保存展示偏好和待下载视频地址，远程媒体写入可回收的 Caches 目录，不独立建业务库。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsOCSplash.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsOCSplash.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsOCSplash@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 5 项，失败 0，跳过 0。验证启动图缓存替换与淘汰、重试上限、GIF 输入校验和共享下载独立取消。 2026-12-26 · macOS 27.3.1 · Xcode 27.3。Ruby 回归 通过 1 项，失败 0，跳过 0。独立运行 Tests/run_regression.rb，按通过组统计。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「展示并启动倒计时 → 跳过或定时退出」。** |
+<!-- /component-guide -->
 
 > `JobsOCSplash` 是 OC 版本地开屏 Pod，对齐 Swift 项目里的 `JobsSwiftSplash`，支持图片、GIF、视频、倒计时跳过和开屏交互行为。
 
@@ -56,12 +115,12 @@
 ```objc
 #import <JobsOCSplash/JobsOCSplash.h>
 
-JobsOCSplashConfiguration *configuration = [JobsOCSplashConfiguration localImage:@"Splash"]
+JobsOCSplashConfiguration *configuration = JobsOCSplashConfiguration.localImage(@"Splash")
     .byCountdownSeconds(@5)
     .byLanguageCode(nil)
     .bySkipButtonVisible(YES)
-    .byTapAction([JobsOCSplashAction openURL:[NSURL URLWithString:@"https://www.baidu.com"]])
-    .byShakeAction(JobsOCSplashAction.none)
+    .byTapAction(JobsOCSplashAction.openURL([NSURL URLWithString:@"https://www.baidu.com"]))
+    .byShakeAction(JobsOCSplashAction.none())
     .bySkip(^(__kindof UIViewController *splashVC) {
         NSLog(@"进入首页");
     });
@@ -72,9 +131,9 @@ JobsOCSplashConfiguration *configuration = [JobsOCSplashConfiguration localImage
 ## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、内容配置 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```objc
-[JobsOCSplashConfiguration localImage:@"Splash"];
-[JobsOCSplashConfiguration localGIF:@"SplashAnimation"];
-[JobsOCSplashConfiguration remoteImage:[NSURL URLWithString:@"https://example.com/splash.jpg"]];
+JobsOCSplashConfiguration.localImage(@"Splash");
+JobsOCSplashConfiguration.localGIF(@"SplashAnimation");
+JobsOCSplashConfiguration.remoteImage([NSURL URLWithString:@"https://example.com/splash.jpg"]);
 [JobsOCSplashConfiguration localVideo:@"SplashVideo" fileExtension:@"mp4" bundle:nil];
 [JobsOCSplashConfiguration remoteVideo:[NSURL URLWithString:@"https://example.com/splash.mp4"]
                      fallbackLocalVideo:@"SplashVideo"

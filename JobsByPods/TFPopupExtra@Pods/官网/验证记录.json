@@ -1,0 +1,21 @@
+{
+  "package": "TFPopupExtra@Pods",
+  "hostTests": [],
+  "digest": "450d4ceb06b40d0c7766e7c014beacbcf3885bff83681f389f5a41717948eb3f",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证滑入式弹窗保留调用方指定的尺寸。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testSlidePopupKeepsCallerSuppliedSize"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme TFPopupExtra-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

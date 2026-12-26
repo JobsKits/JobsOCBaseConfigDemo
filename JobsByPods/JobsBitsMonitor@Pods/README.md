@@ -47,7 +47,65 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：112（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：144（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**实时网速悬浮标签**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsBitsMonitor/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+按秒采样当前网络来源与上传、下载速度，在可悬浮标签中刷新数值。
+
+**适用环境**　`JobsBitsMonitor 1.0.0` · `iOS 12.0 及以上`　[JobsBitsMonitor.podspec](./JobsBitsMonitor.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[JobsLanMgr](../JobsLanMgr@Pods/官网/index.html)、[JobsNetWorkTools](../JobsNetWorkTools@Pods/官网/index.html)、[ZWPullMenuView](https://github.com/wangziwu/ZWPullMenuView)、[JobsByOCPods](../JobsByOCPods@Pods/官网/index.html)、[JobsSuspend](../JobsSuspend@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsModelDSL](../JobsModelDSL@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsBitsMonitor', :path => './JobsByPods/JobsBitsMonitor@Pods'
+```
+
+**调用示例**　使用 initBy 指定纯文本或富文本样式。实例释放时停止内部采样，退出监控页需解除额外强引用。
+
+```objc
+#import <JobsBitsMonitor/JobsBitsMonitor.h>
+
+JobsBitsMonitorSuspendLab *meter = [[JobsBitsMonitorSuspendLab alloc] initBy:JobsBitsMonitorDisplayStyleRichText];
+meter.frame = CGRectMake(16, 80, 180, 72);
+[self.view addSubview:meter];
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsBitsMonitor"]
+  P --> A["JobsNetworkTrafficMonitor"]
+  A --> B["格式化上传下载速率"]
+  P -.-> D["JobsLanMgr · JobsNetWorkTools 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["网络接口"] --> B["JobsNetworkTrafficMonitor"] --> C["格式化上传下载速率"] --> D["主线程更新悬浮标签"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsBitsMonitor.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsBitsMonitor.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsBitsMonitor@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 2 项，失败 0，跳过 0。验证两个网速标签独立更新，并对两种显示样式重复检查控制器释放。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「格式化上传下载速率 → 主线程更新悬浮标签」。** |
+<!-- /component-guide -->
 
 > 这份自述用于记录 `JobsBitsMonitor` 在 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的职责边界、目录结构、依赖关系和验证方式。
 
@@ -62,7 +120,7 @@
 | 版本 | `1.0.0` |
 | 平台 | `ios 12.0` |
 | 摘要 | Objective-C bits monitor components for Jobs projects. |
-| 首页 | [https://example.local/JobsBitsMonitor](https://example.local/JobsBitsMonitor) |
+| 首页 | [组件官网](./官网/index.html) |
 | 许可证 | `MIT` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
 | podspec | `JobsByPods/JobsBitsMonitor@Pods/JobsBitsMonitor.podspec` |

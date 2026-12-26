@@ -1,0 +1,22 @@
+{
+  "package": "JobsRandomUtils@Pods",
+  "hostTests": [],
+  "digest": "29c2a3134c891378436d21b8bdd91476af498c87fad18bd5e5e1b83b1d11ad3c",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证单值区间、倒序边界与完整有符号整数范围的随机取值。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testEntireSignedIntRangeAndAliases",
+        "testSingleValuesAndReversedBounds"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsRandomUtils-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

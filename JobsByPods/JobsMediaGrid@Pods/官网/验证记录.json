@@ -1,0 +1,26 @@
+{
+  "package": "JobsMediaGrid@Pods",
+  "hostTests": [],
+  "digest": "3e676b09ac114f27b1acee49b93ce277c927f34eeba8ab75cb63d918d1f1a431",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证混合媒体的编辑权限、交换删除、添加占位、长按及全屏预览索引边界。",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testAnEditorAddsOneSlotUntilFullAndClampsTheInput",
+        "testBrowserBoundsInitialIndexAndUsesFullScreen",
+        "testDeletingAMiddleTileMovesAssetsForwardAndKeepsAddAtTheEnd",
+        "testDeletingOnlyAssetReturnsTheAddTileToTheFirstSlot",
+        "testOnlyEditingCanSwapAndRemoveMixedMedia",
+        "testResourceLongPressStaysEnabledInReadOnlyAndEditingModes"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsMediaGrid-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

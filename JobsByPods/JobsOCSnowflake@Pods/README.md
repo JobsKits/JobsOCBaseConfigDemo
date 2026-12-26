@@ -47,7 +47,66 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：107（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：140（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**雪花序列号**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCSnowflake/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+组合毫秒时间、机房、机器和序列字段，为业务记录生成可回溯的数字标识。
+
+**适用环境**　`JobsOCSnowflake 1.0.0` · `iOS 12.0 及以上`　[JobsOCSnowflake.podspec](./JobsOCSnowflake.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsOCSnowflake', :path => './JobsByPods/JobsOCSnowflake@Pods'
+```
+
+**调用示例**　为每个并行生成器分配唯一节点，长期复用实例。初始化失败或时钟回拨超限时需处理 nil。
+
+```objc
+#import <JobsOCSnowflake/JobsOCSnowflakeHeader.h>
+
+JobsOCSnowflake *generator = [[JobsOCSnowflake alloc] initWithPublishMillisecond:1704067200000ULL
+                                                                          IDCID:1
+                                                                      machineID:2];
+NSNumber *identifier = generator ? generator.nextID() : nil;
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsOCSnowflake"]
+  P --> A["JobsOCSnowflake"]
+  A --> B["组合时间和节点序列"]
+  P -.-> D["JobsBlock · JobsOCDefs"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["时间戳与节点编号"] --> B["JobsOCSnowflake"] --> C["组合时间和节点序列"] --> D["返回编号或失败"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsOCSnowflake.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsOCSnowflake.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsOCSnowflake@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 4 项，失败 0，跳过 0。验证同毫秒序列回绕、时钟回拨恢复、节点与时间边界及并发唯一性。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「组合时间和节点序列 → 返回编号或失败」。** |
+<!-- /component-guide -->
 
 > 这份自述用于记录 `JobsOCSnowflake` 在 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的职责边界、目录结构、依赖关系和验证方式。
 补充描述：JobsOCSnowflake provides Snowflake ID generation utilities.
@@ -62,7 +121,7 @@
 | 版本 | `1.0.0` |
 | 平台 | `ios 12.0` |
 | 摘要 | Snowflake ID generator for Jobs. |
-| 首页 | [https://example.local/JobsOCSnowflake](https://example.local/JobsOCSnowflake) |
+| 首页 | [组件官网](./官网/index.html) |
 | 许可证 | `MIT / LICENSE` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
 | podspec | `JobsByPods/JobsOCSnowflake@Pods/JobsOCSnowflake.podspec` |

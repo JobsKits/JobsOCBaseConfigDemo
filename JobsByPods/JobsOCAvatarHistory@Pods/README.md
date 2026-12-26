@@ -17,7 +17,65 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：13（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：45（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**历史头像展开与预览**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCAvatarHistory/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+将当前头像和历史图片、视频挂到表格顶部，支持下拉展开与分页浏览。
+
+**适用环境**　`JobsOCAvatarHistory 1.0.0` · `iOS 16.6 及以上`　[JobsOCAvatarHistory.podspec](./JobsOCAvatarHistory.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[JobsOCTimer](../JobsOCTimer@Pods/官网/index.html)、[JobsOCMediaSourceSheet](../JobsOCMediaSourceSheet@Pods/官网/index.html)、[Masonry](https://github.com/SnapKit/Masonry)、[ZFPlayer/AVPlayer](https://github.com/renzifeng/ZFPlayer)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsOCAvatarHistory', :path => './JobsByPods/JobsOCAvatarHistory@Pods'
+```
+
+**调用示例**　history 为视图属性，placeholder 为 UIImage，current 和 items 使用 JobsOCAvatarHistoryItem。表格代理需转发滚动和结束拖动事件。
+
+```objc
+#import <JobsOCAvatarHistory/JobsOCAvatarHistory.h>
+
+self.history = [[JobsOCAvatarHistoryView alloc] initWithPlaceholder:placeholder];
+[self.history attachToTableView:tableView];
+[self.history applyCurrentItem:current historyItems:items];
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsOCAvatarHistory"]
+  P --> A["JobsOCAvatarHistoryView"]
+  A --> B["跟随表格滚动展开"]
+  P -.-> D["JobsOCTimer · JobsOCMediaSourceSheet 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["当前头像与历史记录"] --> B["JobsOCAvatarHistoryView"] --> C["跟随表格滚动展开"] --> D["头像分页预览"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 90/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsOCAvatarHistory.podspec 标明版本和适用环境。 |
+| 入口与授权 | 10 / 15 | JobsOCAvatarHistory.podspec 可查。 **包根未见独立许可证。** |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsOCAvatarHistory@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 1 项，失败 0，跳过 0。验证替换历史视频后清除原有播放标记。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「跟随表格滚动展开 → 头像分页预览」。** |
+<!-- /component-guide -->
 
 头像头部交给 [**UIKit**](https://developer.apple.com/documentation/uikit) 表格管理。宿主继续持有列表代理，把滚动变化和松手目标发给组件。组件用 [**Masonry**](https://github.com/SnapKit/Masonry) 布局，轮播使用工程既有 JobsOCTimer。
 

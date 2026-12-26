@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="system" style="--primary:#a64223;--light:#ffaa85">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XYColorOC</title>
+<script>try{const v=localStorage.getItem('jobs-component-theme');if(['light','dark'].includes(v))document.documentElement.dataset.mode=v}catch{}</script>
+<link rel="stylesheet" href="../Site.css">
+<script defer src="../Three.js"></script>
+<script defer src="../Directory.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="../index.html"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><strong>XYColorOC</strong></a>
+<nav aria-label="页内导航"><a href="#overview">组件概览</a><a href="#usage">接入示例</a><a href="#source">清单与来源</a><div class="jump" hidden><button aria-label="回到顶部"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l7-7 7 7m-7-7v16"/></svg></button><button aria-label="到底部"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l7 7 7-7m-7 7V4"/></svg></button></div></nav>
+<label class="theme" title="切换主题">
+<svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="system" d="M3 4h18v13H3zM8 21h8m-4-4v4"/><path class="light" d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/><path class="dark" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+<span class="theme-label" aria-hidden="true"><span class="system">跟随系统</span><span class="light">白天</span><span class="dark">黑夜</span></span>
+<svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+<select id="theme" aria-label="主题"><option value="system" selected>跟随系统</option><option value="light">白天</option><option value="dark">黑夜</option></select>
+</label>
+</div></header>
+<main class="wrap">
+<section id="overview" class="hero">
+<div><p class="eyebrow">OC byPods　/　手工接入</p>
+<h1>动态颜色适配</h1>
+<p class="intro">为 UIKit 和图层配置浅色、深色两套颜色。</p>
+<div class="stats"><div class="stat"><strong>1.1.2</strong><span>本地版本</span></div><div class="stat"><strong>8.0</strong><span>最低 iOS</span></div><div class="stat"><strong>一致</strong><span>锁定版本</span></div></div></div>
+<figure class="stage" data-demo="{&quot;kind&quot;:&quot;palette&quot;,&quot;topic&quot;:&quot;明暗配色&quot;,&quot;states&quot;:[{&quot;display&quot;:&quot;日间&quot;,&quot;action&quot;:&quot;切换深色&quot;,&quot;result&quot;:&quot;浅色背景上的深色文字&quot;},{&quot;display&quot;:&quot;夜间&quot;,&quot;action&quot;:&quot;切换浅色&quot;,&quot;result&quot;:&quot;深色背景上的浅色文字&quot;}]}" data-color="#a64223">
+<figcaption>明暗配色 <span>交互模拟</span></figcaption>
+<div class="model"><div class="fallback">日间</div><canvas tabindex="0" aria-label="明暗配色。使用方向键切换，回车操作，Home 重置。"></canvas></div>
+<div class="controls"><div class="readout"><small>切换示例</small><output aria-live="polite">浅色背景上的深色文字</output></div><div class="steps"><button class="prev" aria-label="上一项">‹</button><button class="next" aria-label="下一项">›</button><button class="act">切换深色</button></div></div>
+</figure>
+</section>
+<section class="block" id="usage"><h2>接入示例</h2>
+<div class="notes"><div><h3>宿主依赖声明</h3><p>在当前工程的 Podfile.deps 中使用此路径。组件最低要求为 iOS 8.0 及以上，宿主和传递依赖可能有更高要求。</p><div class="code"><details open><summary>Podfile.deps</summary><pre><code>pod 'XYColorOC',                      :path =&gt; './JobsByPods/ManualByOCPods@Pods/XYColorOC'</code></pre></details><button class="copy" aria-live="polite">复制</button></div></div>
+<div><h3>XYColorOC 使用说明</h3><p>用 UIColor 的 xy_createWithLightColor:darkColor: 构造颜色。直接写入图层的 CGColor 还要在外观切换时重新解析。</p></div></div></section>
+<section class="block" id="source"><h2>清单与来源</h2>
+<p>本页记录 OC byPods 对 XYColorOC 的本地接入方式。版本取自当前 Podspec。生成时核对本机 Podfile.lock，锁文件缺失或版本不符时标为待核。手工包不计入自建组件的工程评分。</p>
+<div class="links"><a href="../../ManualByOCPods@Pods/XYColorOC/XYColorOC.podspec" target="_blank" rel="noopener noreferrer">Podspec <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="../../ManualByOCPods@Pods/XYColorOC/README.md" target="_blank" rel="noopener noreferrer">组件 README <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="../../../Podfile.deps" target="_blank" rel="noopener noreferrer">宿主清单 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+</section>
+</main>
+<footer class="wrap"><span>OC/JobsByPods　/　OC byPods 组件库</span><a href="../index.html#directory" target="_blank" rel="noopener noreferrer">查看组件目录 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></footer>
+</body></html>

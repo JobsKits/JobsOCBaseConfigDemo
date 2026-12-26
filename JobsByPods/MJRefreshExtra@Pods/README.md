@@ -48,7 +48,67 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：128（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：162（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**刷新控件样式扩展**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/MJRefreshExtra/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+为 MJRefresh 页头和页尾封装配置入口，支持状态样式、动图和动画刷新控件。
+
+**适用环境**　`MJRefreshExtra 0.0.1` · `iOS 12.0 及以上`　[MJRefreshExtra.podspec](./MJRefreshExtra.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[TABAnimated](https://github.com/tigerAndBull/TABAnimated)、[MJRefresh](https://github.com/CoderMJLee/MJRefresh)、[JobsModelDSL](../JobsModelDSL@Pods/官网/index.html)、[XYColorOC](https://github.com/RayJiang16/XYColor)、[JobsMakes](../JobsMakes@Pods/官网/index.html)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)、[lottie-ios](https://github.com/airbnb/lottie-ios)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[XZMRefresh](https://github.com/xiezhongmin/XZMRefresh)、[WHToastExtra](../WHToastExtra@Pods/官网/index.html)、[JobsDeviceInfo](../JobsDeviceInfo@Pods/官网/index.html)、[JobsOCProtocols](../JobsOCProtocols@Pods/官网/index.html)、[JobsStringUtils](../JobsStringUtils@Pods/官网/index.html)、[JobsLoadingImage](../JobsLoadingImage@Pods/官网/index.html)、[JobsRichTextUtils](../JobsRichTextUtils@Pods/官网/index.html)、[JobsOCRuntimeKits](../JobsOCRuntimeKits@Pods/官网/index.html)、[JobsLanMgr](../JobsLanMgr@Pods/官网/index.html)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'MJRefreshExtra', :path => './JobsByPods/MJRefreshExtra@Pods'
+```
+
+**调用示例**　tableView 为已有表格。实际请求完成或失败时调用刷新头的 endRefreshing 结束状态。
+
+```objc
+#import <MJRefreshExtra/MJRefreshExtra.h>
+
+MJRefreshStateHeader *header = [MJRefreshStateHeader headerWithRefreshingBlock:^{
+    NSLog(@"请求刷新");
+}];
+header.byAutomaticallyChangeAlpha(YES);
+tableView.mj_header = header;
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["MJRefreshExtra"]
+  P --> A["MJRefreshStateHeader 分类"]
+  A --> B["设置透明度变化"]
+  P -.-> D["TABAnimated · MJRefresh 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["创建刷新头"] --> B["MJRefreshStateHeader 分类"] --> C["设置透明度变化"] --> D["挂到滚动视图"]
+```
+
+**数据库与版本**　内部视图辅助代码可读取本地图片，网络图片缓存沿用 SDWebImage 配置，不独立建业务库。
+
+**工程评分 · 接入就绪度 90/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | MJRefreshExtra.podspec 标明版本和适用环境。 |
+| 入口与授权 | 10 / 15 | MJRefreshExtra.podspec 可查。 **包根未见独立许可证。** |
+| 宿主接入 | 20 / 20 | JobsByPods/MJRefreshExtra@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 6 项，失败 0，跳过 0。验证文本视图提供方的缺失与恢复、缓存复用，以及刷新头尾控件的回调生命周期。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「设置透明度变化 → 挂到滚动视图」。** |
+<!-- /component-guide -->
 
 > 这份自述用于记录 `MJRefreshExtra` 在 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的职责边界、目录结构、依赖关系和验证方式。
 
@@ -61,7 +121,7 @@
 | 版本 | `0.0.1` |
 | 平台 | `ios 12.0` |
 | 摘要 | MJRefresh extra categories and protocols. |
-| 首页 | [https://example.local/MJRefreshExtra](https://example.local/MJRefreshExtra) |
+| 首页 | [组件官网](./官网/index.html) |
 | 许可证 | `MIT` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
 | podspec | `JobsByPods/MJRefreshExtra@Pods/MJRefreshExtra.podspec` |

@@ -1,0 +1,22 @@
+{
+  "package": "JobsDebug@Pods",
+  "hostTests": [],
+  "digest": "a3a4645205ab848ccaf55d451d8619f2655a1f0d5b80c8e52508a7a31bb1e5e5",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证 JSON 排序、无效容器回退及容器释放后的回调处理。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testSavedJSONBlockAfterContainerRelease",
+        "testSortedJSONAndInvalidContainerFallback"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsDebug-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

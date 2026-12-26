@@ -35,7 +35,63 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：129（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：161（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**构建环境图标绶带**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsAppIconRibbon/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+按 Xcode 构建配置生成带环境标记的派生图标，方便在桌面区分安装包。
+
+**适用环境**　`JobsAppIconRibbon 1.0.0` · `iOS 12.0 及以上`　[JobsAppIconRibbon.podspec](./JobsAppIconRibbon.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　清单未列出额外的包依赖。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsAppIconRibbon', :path => './JobsByPods/JobsAppIconRibbon@Pods'
+```
+
+**调用示例**　在 macOS 宿主项目根目录执行，先核对配置里的 SOURCE_APPICONSET。此 Pod 只在构建阶段工作，无需业务层导入。
+
+```shell
+xcrun swift run --package-path './JobsByPods/JobsAppIconRibbon@Pods' \
+  jobs-app-icon-ribbon --project-root "$PWD" \
+  --config './JobsByPods/JobsAppIconRibbon@Pods/JobsAppIconRibbon.config' \
+  --configuration Debug
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsAppIconRibbon"]
+  P --> A["jobs-app-icon-ribbon"]
+  A --> B["绘制 Debug 绶带"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["原始 AppIcon"] --> B["jobs-app-icon-ribbon"] --> C["绘制 Debug 绶带"] --> D["派生图标集"]
+```
+
+**数据库与版本**　构建时读取图标源文件和配置，将派生图标写入资源目录，应用运行时无此步骤，不独立建业务库。
+
+**工程评分 · 接入就绪度 90/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsAppIconRibbon.podspec 标明版本和适用环境。 |
+| 入口与授权 | 10 / 15 | JobsAppIconRibbon.podspec 可查。 **包根未见独立许可证。** |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsAppIconRibbon@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · macOS 27.3.1 · Xcode 27.3。图标构建检查 通过 3 项，失败 0，跳过 0。验证图标生成、原子替换、无效输入防护，以及设备与模拟器并发构建时的资源隔离。 |
+| 应用联验 | 0 / 5 |  **待验证归档后安装包的实际图标。** |
+<!-- /component-guide -->
 
 > `JobsAppIconRibbon` 是一个构建期 App 图标环境绶带生成器。它会在原始 AppIcon 的右上角绘制 `DEBUG`、`RELEASE` 或自定义文案，方便从桌面图标直接识别安装包环境。
 
@@ -43,7 +99,7 @@
 
 该模块没有运行时代码，不需要在 [**Swift**](https://www.swift.org/) 或 [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 中 `import`。它由 [**CocoaPods**](https://cocoapods.org/) 注册到 [**Xcode**](https://developer.apple.com/xcode) Build Phase，并在资源编译前生成派生 AppIcon。
 
-本地 Pod 统一放在工程的 `JobsByPods` 下，本模块目录为 `JobsByPods/JobsAppIconRibbon@Pods`；新工程不保留 `Libs` 目录。独立调用从脚本祖先的 Podfile 定位工程，默认读取模块根的 `JobsAppIconRibbon.config`；显式环境参数仍可覆盖。原图路径继续相对工程根目录，生成器不修改原图。
+本地 Pod 统一放在工程的 `JobsByPods` 下，本模块目录为 `JobsByPods/JobsAppIconRibbon@Pods`；`byPods` 分支不保留 `Libs` 目录。独立调用从脚本祖先的 Podfile 定位工程，默认读取模块根的 `JobsAppIconRibbon.config`；显式环境参数仍可覆盖。原图路径继续相对工程根目录，生成器不修改原图。
 
 本工程的源图标位于 [`其他/Resources` 下的 AppIcon](<../../JobsOCBaseConfigDemo/其他/Resources/图片资源文件/xcassets/Assets.xcassets/AppIcon.appiconset>)。移动 catalog 时同步更新 `SOURCE_APPICONSET`、Pod 构建阶段输出路径和主 App 的资源成员。
 
@@ -155,7 +211,7 @@ JobsAppIconRibbon@Pods/
 ```
 
 - `JobsAppIconRibbon.podspec`：声明 `before_compile` 构建脚本。
-- `JobsPodspecKit.rb`：应用 OC 新工程本地 Pod 的标准构建配置。
+- `JobsPodspecKit.rb`：应用 OC `byPods` 分支本地 Pod 的标准构建配置。
 - `Scripts/JobsAppIconRibbon.sh`：解析项目根目录、配置文件和 Configuration。
 - `Scripts/JobsAppIconRibbonGenerator.swift`：使用 macOS 图像能力生成派生图标。
 - 本模块的 `./JobsAppIconRibbon.config`：项目级样式和路径配置。

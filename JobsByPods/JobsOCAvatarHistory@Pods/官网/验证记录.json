@@ -1,0 +1,21 @@
+{
+  "package": "JobsOCAvatarHistory@Pods",
+  "hostTests": [],
+  "digest": "19d7bd0a6df50ed1e348f0be43300384aef7655fb726a41497f43690a93f1762",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证替换历史视频后清除原有播放标记。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testReplacingVideoHistoryClearsPlaybackFlag"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCAvatarHistory-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

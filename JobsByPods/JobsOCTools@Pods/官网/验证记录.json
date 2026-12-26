@@ -1,0 +1,39 @@
+{
+  "package": "JobsOCTools@Pods",
+  "hostTests": [],
+  "digest": "a56ef72b51eecf5d9653e23e5f2ff33a3bf0373318e09a6742346f9c3a929144",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证崩溃日志导入失败后保留原始记录，成功后清理，并检查队列内调用不会死锁。",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testFailedLogOpenPreservesSignalJournalThenSuccessfulImportClearsIt",
+        "testImportFromOwnIOQueueDoesNotDeadlock",
+        "testMalformedJournalPreservesEveryByteAndDoesNotImportValidPrefix",
+        "testInitializationAndBackgroundDSLTerminate"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCTools-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    },
+    {
+      "date": "2026-12-26",
+      "environment": "macOS 27.3.1 · Xcode 27.3",
+      "kind": "Ruby 回归",
+      "scope": "独立运行 Tests/run_regression.rb，按通过组统计。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "fixed C record, fatal signal retained, existing handler preserved, SIGPIPE untouched",
+        "current production crash import; open/write/short-write/zero-write/fsync/close failures preserve journal, EINTR recovery, malformed/truncated/clear failure, own/foreign queue isolation"
+      ],
+      "root": "OC 基础工程",
+      "command": "ruby JobsByPods/JobsOCTools@Pods/Tests/run_regression.rb"
+    }
+  ]
+}

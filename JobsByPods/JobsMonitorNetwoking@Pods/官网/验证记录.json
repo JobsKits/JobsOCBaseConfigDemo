@@ -1,0 +1,21 @@
+{
+  "package": "JobsMonitorNetwoking@Pods",
+  "hostTests": [],
+  "digest": "1367c34c50430f4abda17c6aca57187451a1f92c33aa83ce96efc67c75339272",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证网速显示单位会在每个 1024 倍分界值正确切换。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testChangesDisplayUnitsAtEachBinaryBoundary"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsMonitorNetwoking-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

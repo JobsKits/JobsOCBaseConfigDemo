@@ -1,0 +1,22 @@
+{
+  "package": "JobsUploadingProgressView@Pods",
+  "hostTests": [],
+  "digest": "2d8081e70098847a5f094030b14c882a27a1fb594224fcf02fcabaa7633df77c",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证指定容器内重新展示会重启动画，且进度视图不阻止容器释放。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testDismissThenShowRestartsAnimationInExplicitHost",
+        "testExplicitHostReferenceDoesNotKeepContainerAlive"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsUploadingProgressView-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

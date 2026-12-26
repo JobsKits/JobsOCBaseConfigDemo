@@ -47,7 +47,67 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：112（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：144（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**调试日志格式化**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsDebug/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+将调试时的字典和数组转为可读 JSON，方便检查接口数据的层级结构。
+
+**适用环境**　`JobsDebug 1.0.0` · `iOS 12.0 及以上`　[JobsDebug.podspec](./JobsDebug.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsMakes](../JobsMakes@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)、[JobsStringUtils](../JobsStringUtils@Pods/官网/index.html)、[JobsLanMgr](../JobsLanMgr@Pods/官网/index.html)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsDebug', :path => './JobsByPods/JobsDebug@Pods'
+```
+
+**调用示例**　实现受 DEBUG 条件编译控制。仅记录脱敏数据，并避免传入循环引用或无法序列化的对象。
+
+```objc
+#import <JobsDebug/JobsDebug.h>
+
+#if DEBUG
+NSDictionary *status = @{@"page": @2, @"loaded": @YES};
+NSString *json = status.convertToJsonString();
+NSLog(@"%@", json);
+#endif
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsDebug"]
+  P --> A["convertToJsonString"]
+  A --> B["校验对象并序列化"]
+  P -.-> D["JobsBlock · JobsMakes 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["调试字典"] --> B["convertToJsonString"] --> C["校验对象并序列化"] --> D["JSON 字符串"]
+```
+
+**数据库与版本**　调试模式可显式开启日志重定向，将日志写入应用文档目录，调用方需控制敏感信息，不独立建业务库。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsDebug.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsDebug.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsDebug@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 2 项，失败 0，跳过 0。验证 JSON 排序、无效容器回退及容器释放后的回调处理。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「校验对象并序列化 → JSON 字符串」。** |
+<!-- /component-guide -->
 
 > 这份自述用于记录 `JobsDebug` 在 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的职责边界、目录结构、依赖关系和验证方式。
 
@@ -62,7 +122,7 @@
 | 版本 | `1.0.0` |
 | 平台 | `ios 12.0` |
 | 摘要 | Objective-C debug components for Jobs projects. |
-| 首页 | [https://example.local/JobsDebug](https://example.local/JobsDebug) |
+| 首页 | [组件官网](./官网/index.html) |
 | 许可证 | `MIT / LICENSE` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
 | podspec | `JobsByPods/JobsDebug@Pods/JobsDebug.podspec` |

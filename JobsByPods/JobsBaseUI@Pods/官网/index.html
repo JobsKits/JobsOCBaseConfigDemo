@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="system" style="--primary:#ab3a1b;--light:#ffa487">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="为业务页面提供可复用的按钮、单元格和视图基类，例如进入编辑态时抖动的图标按钮。">
+<title>JobsBaseUI</title>
+<script>try{const mode=localStorage.getItem('jobs-component-theme');if(['light','dark'].includes(mode))document.documentElement.dataset.mode=mode}catch{}</script>
+<style>:root{--paper:#fafbf9;--panel:white;--ink:#15191f;--muted:#505967;--line:#dcdfe2;--grid:#1e396709;--accent:var(--primary);--bar:68px;color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+:root[data-mode=dark]{--paper:#101418;--panel:#1c2229;--ink:#edf1f7;--muted:#b6bfcb;--line:#343c45;--grid:#eef4ff0b;--accent:var(--light);color-scheme:dark}
+@media(prefers-color-scheme:dark){:root[data-mode=system]{--paper:#101418;--panel:#1c2229;--ink:#edf1f7;--muted:#b6bfcb;--line:#343c45;--grid:#eef4ff0b;--accent:var(--light);color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.72;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:4px}a:hover{opacity:.8}
+button,select{font:inherit;color:inherit;background:none;cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:5px 11px;font-size:14px}
+button:disabled{opacity:.35;cursor:default}
+button:hover:not(:disabled),select:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1152px,90%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar,nav,.brand,.actions,.chartbar,.tools,footer,.caption{display:flex;align-items:center}
+.bar,.chartbar,footer{justify-content:space-between;gap:15px}
+.bar{min-height:68px}
+.brand{min-width:0;gap:10px;font:bold clamp(16px,1.6vw,20px) Arial;letter-spacing:-.6px;color:var(--ink);text-decoration:none;line-height:1.2}
+.brand svg{width:32px;flex:none;color:var(--accent)}
+nav{gap:clamp(16px,2.2vw,34px);white-space:nowrap;overflow:auto;scrollbar-width:thin}
+nav a{font-weight:500;font-size:14px;color:var(--muted);text-decoration:none;padding:10px 0}
+nav a:hover,nav a.current{color:var(--accent)}
+.hero{display:grid;grid-template-columns:56% 44%;align-items:center;min-height:490px;padding:42px 0 35px;gap:0}
+.kicker,.caption,.index,code,pre,output,footer{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.kicker,.caption,.index{color:var(--accent);font-weight:600;letter-spacing:.08em;font-size:13px}
+.kicker:before{content:"";display:inline-block;vertical-align:middle;height:2px;width:27px;background:currentColor;margin-right:12px}
+h1,h2,h3,p,figure,pre{margin:0}
+h1{font-size:clamp(37px,4.4vw,64px);font-weight:720;line-height:1.22;letter-spacing:-.044em;margin:20px 0 12px;text-wrap:balance}
+.pkg{font-size:clamp(18px,2vw,27px);font-family:ui-monospace,Menlo,monospace;color:var(--accent);letter-spacing:-.035em}
+.intro{max-width:33em;font-size:18px;color:var(--muted);margin:18px 5% 28px 0;text-wrap:pretty}
+.actions{gap:24px;flex-wrap:wrap}
+.actions a{text-decoration:none;font-size:15px;font-weight:600}
+.actions a:first-child{color:white;background:var(--primary);padding:12px 21px;border-radius:8px}
+.stage{position:relative;min-width:0;isolation:isolate;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+.caption{justify-content:space-between;font-size:14px;letter-spacing:.025em;padding:6px 8px}
+.caption span,.controls small{font:12px/1.5 system-ui;color:var(--muted)}
+.model{position:relative;height:clamp(230px,23vw,300px);display:grid;place-items:center}
+.model:before{position:absolute;content:"";width:57%;height:9%;bottom:4%;border-radius:50%;background:#132a6050;filter:blur(13px);z-index:-1}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;visibility:hidden}
+.stage canvas:active{cursor:grabbing}
+.stage .fallback{font:bold 28px system-ui;color:white;background:var(--primary);border-radius:18px;padding:26px;box-shadow:0 7px #162749}
+.active canvas{visibility:visible}
+.stage.active .fallback{display:none}
+.controls,.steps{display:flex;align-items:center;gap:6px}
+.controls{justify-content:space-between;padding:8px 4px;flex-wrap:wrap}
+.steps{flex-shrink:0}
+.controls output{display:block;font:600 14px/1.6 system-ui;color:var(--ink);margin:0}
+.steps button{min-width:36px;min-height:38px;background:var(--panel);font-size:18px;line-height:1;padding:5px}
+.steps .act{background:var(--primary);color:white;border:0;font-size:14px;padding:8px 13px;font-weight:500}
+.steps .act:hover{filter:brightness(1.12)}
+section{padding-bottom:55px}
+section,[id]{scroll-margin-top:var(--bar)}
+h2{position:sticky;top:var(--bar);z-index:3;background:var(--paper);border-top:1px solid var(--line);display:flex;gap:16px;align-items:center;padding:18px 0;font-size:25px;line-height:1.4;letter-spacing:-.025em}
+
+h3{font-size:17px;margin:0 0 10px}
+.columns,.facts,.charts{display:grid;gap:32px;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+.facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,112pt),1fr));gap:10pt;align-items:stretch;margin:4px 0 18px;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.facts>div{background:light-dark(#eff6f7,#173336);padding:10pt 14pt;border-radius:6pt;color:light-dark(#526c79,#b4cfd4);font-size:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center}
+.facts strong{font-size:clamp(23px,2vw,22pt);line-height:1.2;letter-spacing:-.025em;font-weight:540;color:light-dark(#087e8b,#70e1d6);margin:0;max-width:100%;font-variant-numeric:tabular-nums}
+.rubric,.columns p,.conditions{font-size:15px;color:var(--muted)}
+.conditions p,.dependencies{margin-top:10px;display:grid;grid-template-columns:8em minmax(0,1fr)}
+.dep-group{display:grid;grid-template-columns:7.4em minmax(0,1fr);align-items:start}
+.dep-group+.dep-group{margin-top:6px}
+.owned{color:light-dark(#204fc4,#99bcff)}
+.external{color:light-dark(#a3440b,#ffb77d)}
+.dep-label{font-size:13px;line-height:26px;font-weight:600;white-space:nowrap}
+.dep-label::before{content:"";display:inline-block;width:7px;height:7px;margin:0 7px 2px 0;background:currentColor;border-radius:50%}
+.dep-links{display:flex;flex-wrap:wrap;gap:4px 19px}
+.dependency{color:inherit;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);max-width:100%;line-height:26px}
+.dependency:hover,.dependency:focus-visible{opacity:1;text-decoration-color:currentColor}
+.installer{font-weight:500;font-size:13px;margin-left:8px;text-decoration:none}
+@media(max-width:760px){.dep-group{display:block}.dep-group+.dep-group{margin-top:10px}.dep-links{gap:4px 14px}.dep-label{display:block}}
+.conditions b{color:var(--ink)}
+.code,pre{background:#121c2a;color:#edf3ff;border-radius:10px}
+.code{position:relative;margin-top:15px}
+.code summary{padding:11px 84px 11px 16px;color:#b6c9e0;font:14px/26px ui-monospace,monospace;cursor:pointer}
+.code pre{border-top:1px solid #2c3745;border-radius:0 0 10px 10px;margin:0}
+.code button{position:absolute;top:8px;right:10px;color:#d8e5fa;border-color:#526075;font-size:13px;height:32px;padding:2px 11px}
+pre{padding:19px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;font-size:14px;line-height:1.75}
+.code code{color:#e0ebff}
+.charts{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.chartbar{padding:12px 16px;border-bottom:1px solid var(--line)}
+.tools{gap:5px}
+.tools button{width:36px;height:36px;font-size:18px;padding:0}
+output{font-size:12px;color:var(--muted);margin-right:5px}
+.viewport{height:256px;overflow:hidden;touch-action:none;cursor:move;padding:14px;background:radial-gradient(var(--grid) 1px,transparent 1px) 0 0/12px 12px}
+.viewport svg{display:block;width:100%;height:100%;max-width:none!important;pointer-events:none}
+.viewport:focus-visible{outline-offset:-4px}
+.chart .code,.chart pre{margin:0;border-radius:0}
+.marks{display:grid;grid-template-columns:1fr 2.4fr;gap:50px}
+.total{font-size:78px;line-height:1.2;font-weight:680;letter-spacing:-.07em;color:var(--accent)}
+.total small{font-size:21px;color:var(--muted);letter-spacing:0}
+.row{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:100px 74px 1fr;gap:12px;font-size:15px}
+.row:first-child{border:0;padding-top:0}
+.row .points{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+mark{background:#ffed83;color:#9a1711;font-weight:bold}
+.notes{display:grid;grid-template-columns:minmax(164px,21%) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:start;margin-top:32px;padding-top:27px;border-top:1px solid var(--line);--offset:calc(var(--bar) + 86px)}
+.notes.single{display:block}
+.notes aside{position:sticky;top:var(--offset);max-height:calc(100vh - var(--offset) - 15px);overflow:auto;border-left:1px solid var(--line);scrollbar-width:thin}
+.notes aside a{display:block;font-size:14px;line-height:1.5;color:var(--muted);padding:8px 14px;text-decoration:none;border-left:2px solid transparent}
+.notes aside a:hover,.notes aside a[aria-current]{color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.notes aside a[aria-current]{border-color:currentColor;font-weight:600}
+.notes aside a:focus-visible{outline-offset:-3px}
+.topics{min-width:0}
+.topic,.topic [id],.notes{scroll-margin-top:var(--offset)}
+.topic{font-size:15px;line-height:1.9;color:var(--muted);min-width:0;max-width:100%}
+.topic+.topic{margin-top:28px;padding-top:26px;border-top:1px solid var(--line)}
+.topic :is(h3,h4,h5,h6,strong,th){color:var(--ink)}
+.topic h3{font-size:20px;line-height:1.4;letter-spacing:-.02em;margin-bottom:14px}
+.topic :is(h4,h5,h6){font-size:16px;margin:22px 0 7px;line-height:1.55}
+.topic :is(p,ul,ol,table,blockquote,.code){margin:12px 0}
+.topic p,.topic ul,.topic ol,.topic blockquote{max-width:55em}
+.topic :is(ul,ol){padding-left:1.45em}
+.topic li+li{margin-top:6px}
+.topic li::marker{color:var(--accent)}
+.topic li>p{margin:4px 0}
+.topic :not(pre)>code{font-size:.91em;color:var(--ink);border-radius:4px;background:color-mix(in srgb,var(--accent) 7%,transparent);padding:2px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.topic table{display:block;border-collapse:separate;border-spacing:0;max-width:100%;overflow-x:auto;line-height:1.65;font-size:14px;scrollbar-width:thin}
+.topic :is(td,th){padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;min-width:7em}
+.topic th{background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
+.topic tr td:first-child{font-weight:540;color:var(--ink)}
+.topic blockquote{padding:2px 18px;margin:14px 0;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 4%,var(--paper))}
+.topic a{overflow-wrap:anywhere}
+.topic .crosslink{display:inline-block;font-size:14px}
+.topic :last-child{margin-bottom:0}
+@media(max-width:820px){
+ .notes{grid-template-columns:100%;gap:20px;margin-top:24px;padding-top:18px;--offset:calc(var(--bar) + 70px)}
+ .notes aside{position:static;display:flex;flex-wrap:wrap;gap:6px;border:0;max-height:none}
+ .notes aside a{padding:5px 10px;font-size:13px;border-radius:6px;background:var(--panel);border:1px solid var(--line)}
+ .notes aside a[aria-current]{border-color:var(--accent)}
+ .topic h3{font-size:18px}
+ .topic :is(td,th){padding:8px 10px}
+ .topic+.topic{margin-top:20px;padding-top:20px}
+}
+
+footer{padding:24px 0 60px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);flex-wrap:wrap}
+.jump{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));background:var(--panel);box-shadow:0 4px 18px #18264016;z-index:6;border:1px solid var(--line);border-radius:9px}
+.jump button{display:block;border:0;font-size:20px;width:42px;height:42px;padding:0}
+.jump button+button{border-top:1px solid var(--line)}
+@media(max-width:1080px){
+ .brand{max-width:calc(100% - 135px)}
+ .bar{flex-wrap:wrap;gap:0;padding-top:10px}
+ nav{order:3;width:100%;justify-content:space-between;gap:8px}
+ .hero{grid-template-columns:55% 45%}
+ .charts,.marks{grid-template-columns:1fr;gap:22px}
+ .code button{right:max(10px,calc(65px - 5vw))}
+}
+@media(max-width:720px){
+ .wrap{width:90%}
+ .brand svg{width:24px}
+ .brand{font-size:15px;gap:6px}
+ .model{height:clamp(190px,55vw,275px)}
+ .conditions p,.dependencies{display:block}
+ .conditions b{display:block}
+ .controls{justify-content:center;gap:10px}
+ .readout{width:100%;text-align:center}
+ nav{justify-content:space-between;gap:12px}
+ nav a{font-size:13px}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .facts>div{padding:14px}
+ .facts strong{font-size:21px}
+ .hero,.columns{grid-template-columns:minmax(0,1fr)}
+ .hero{padding:34px 0 22px;gap:18px}
+ .intro{font-size:16px;margin:12px 0 20px}
+ h1{margin-top:15px}
+ h2{font-size:21px;padding:14px 0}
+ section{padding-bottom:38px}
+ .row{grid-template-columns:1fr auto;gap:6px}
+ .row>div{grid-column:1/-1}
+ .jump{right:4px}
+ .code button{right:max(10px,calc(48px - 5vw))}
+ .row{padding-right:max(0px,calc(44px - 5vw))}
+ .steps{padding-right:max(0px,calc(39px - 5vw))}
+ .jump:has(button:first-child:disabled){opacity:.65}
+ .jump button{width:34px;height:39px}
+ .viewport{height:225px}
+ .chartbar{gap:4px;padding:10px}
+ pre{font-size:13px;padding:14px}
+ .total{font-size:60px}
+ .actions{gap:16px}
+}
+
+.viewport svg+svg{display:none}
+@media(max-width:720px){
+ .viewport:has(svg+svg){height:295px}
+ .viewport svg:has(+svg){display:none}
+ .viewport svg+svg{display:block}
+}
+
+@media(max-width:440px){.brand{max-width:calc(100% - 46px)}nav a{font-size:13px}.facts>div{padding:12px 9px}.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.facts>div:last-child:nth-child(odd){grid-column:1/-1}}
+/* 保留原生选择与键盘语义。图标、当前值与箭头共用一个焦点边框。 */
+.theme{display:inline-flex;align-items:center;justify-content:center;position:relative;flex:none;gap:8px;height:38px;min-height:0;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:14px;color:var(--ink)}
+.theme-icon{width:17px;height:17px;color:var(--accent)}
+.theme-label{width:4em;text-align:center;white-space:nowrap}
+.chevron{width:14px;height:14px;color:var(--muted)}
+.theme :is(.system,.dark,.light){display:none}
+[data-mode=system] .theme .system,[data-mode=light] .theme .light,[data-mode=dark] .theme .dark{display:inline}
+.theme #theme{position:absolute;inset:0;margin:0;padding:0;width:100%;height:100%;min-height:0;border:0;outline:0;opacity:0;cursor:pointer}
+.theme:is(:hover,:focus-within){border-color:color-mix(in srgb,var(--accent) 58%,var(--line))}
+.theme:has(:focus-visible){box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 17%,transparent)}
+@media(forced-colors:active){.theme:focus-within{outline:2px solid Highlight}}
+@media(max-width:720px){.theme{height:34px;padding:0 8px;font-size:13px;gap:6px}}
+@media(max-width:440px){.theme{width:38px;padding:0}.theme-label,.chevron{display:none}}
+
+.stage[data-door] .model{height:clamp(350px,32vw,450px)}
+@media(max-width:720px){.stage[data-door] .model{height:clamp(306px,93vw,407px)}}
+</style>
+<script defer src="./Site.js"></script>
+</head>
+<body id="top">
+<header><div class="bar wrap"><a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M2 10 18 2 34 10 18 18Z" fill="currentColor"/><path d="m2 18 16 8 16-8M2 26l16 8 16-8"/></svg><span>JobsBaseUI</span></a>
+<nav aria-label="章节"><a href="#environment">适用环境</a><a href="#install">接入示例</a><a href="#design">架构与流程</a><a href="#score">工程评分</a></nav>
+<label class="theme" title="切换主题">
+<svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="system" d="M3 4h18v13H3zM8 21h8m-4-4v4"/><path class="light" d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/><path class="dark" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+<span class="theme-label" aria-hidden="true"><span class="system">跟随系统</span><span class="light">白天</span><span class="dark">黑夜</span></span>
+<svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+<select id="theme" aria-label="主题"><option value="system" selected>跟随系统</option><option value="light">白天</option><option value="dark">黑夜</option></select>
+</label>
+</div></header>
+<main class="wrap">
+<div class="hero">
+<div><div class="kicker">Objective-C / iOS　·　v1.0.0</div>
+<h1>基础视图与按钮</h1><div class="pkg">JobsBaseUI</div>
+<p class="intro">为业务页面提供可复用的按钮、单元格和视图基类，例如进入编辑态时抖动的图标按钮。</p>
+<div class="actions"><a href="#install">开始接入　↗</a><a href="#design">查看架构　↓</a></div></div>
+<figure class="stage" data-demo="{&quot;kind&quot;:&quot;form&quot;,&quot;topic&quot;:&quot;控件状态&quot;,&quot;states&quot;:[{&quot;display&quot;:&quot;提交&quot;,&quot;action&quot;:&quot;禁用按钮&quot;,&quot;result&quot;:&quot;按钮可点击&quot;},{&quot;display&quot;:&quot;已禁用&quot;,&quot;action&quot;:&quot;启用高亮&quot;,&quot;result&quot;:&quot;禁用状态&quot;},{&quot;display&quot;:&quot;提交&quot;,&quot;action&quot;:&quot;恢复默认&quot;,&quot;result&quot;:&quot;高亮状态&quot;}]}" data-color="#ab3a1b">
+<figcaption class="caption">控件状态 <span>交互模拟</span></figcaption>
+<div class="model"><div class="fallback">提交</div>
+<canvas tabindex="0" aria-label="控件状态，点按或拖动切换状态，方向键切换，Home 复位"></canvas></div>
+<div class="controls"><div class="readout"><small>点按模型或拖动切换</small><output aria-live="polite">按钮可点击</output></div>
+<div class="steps"><button class="prev" aria-label="上一项">‹</button><button class="next" aria-label="下一项">›</button><button class="act">禁用按钮</button></div></div>
+</figure></div>
+<section id="environment"><h2>适用环境</h2><div class="facts"><div><strong>1.0.0</strong>组件版本</div><div><strong>12.0+</strong>最低 iOS 版本</div><div><strong>31</strong>清单依赖数</div></div>
+<div class="conditions"><p><b>运行条件</b>最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。</p>
+<div class="dependencies"><b>清单依赖</b><div><div class="dep-group owned"><span class="dep-label">自建 · 官网</span><div class="dep-links"><a class="dependency" href="../../SZTextViewExtra@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">SZTextViewExtra</a><a class="dependency" href="../../MJRefreshExtra@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">MJRefreshExtra</a><a class="dependency" href="../../WHToastExtra@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">WHToastExtra</a><a class="dependency" href="../../JobsModelDSL@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">JobsModelDSL</a><a class="dependency" href="../../JobsClass@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">JobsClass</a><a class="dependency" href="../../JobsBlock@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">JobsBlock</a><a class="dependency" href="../../JobsOCDSL@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">JobsOCDSL</a><a class="dependency" href="../../JobsMakes@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">JobsMakes</a><a class="dependency" href="../../JobsNavBar@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">JobsNavBar</a><a class="dependency" href="../../JobsOCDefs@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">JobsOCDefs</a><a class="dependency" href="../../JobsAppTools@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">JobsAppTools</a><a class="dependency" href="../../JobsTimeUtils@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">JobsTimeUtils</a><a class="dependency" href="../../JobsDeviceInfo@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">JobsDeviceInfo</a><a class="dependency" href="../../JobsStringUtils@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">JobsStringUtils</a><a class="dependency" href="../../JobsRandomUtils@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">JobsRandomUtils</a><a class="dependency" href="../../JobsOCProtocols@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">JobsOCProtocols</a><a class="dependency" href="../../JobsLoadingImage@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">JobsLoadingImage</a><a class="dependency" href="../../JobsBasePopupView@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">JobsBasePopupView</a><a class="dependency" href="../../JobsRichTextUtils@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">JobsRichTextUtils</a><a class="dependency" href="../../JobsOCRuntimeKits@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">JobsOCRuntimeKits</a><a class="dependency" href="../../JobsLanMgr@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">JobsLanMgr</a><a class="dependency" href="../../This@Pods/官网/index.html" target="_blank" rel="noopener noreferrer">This</a></div></div><div class="dep-group external"><span class="dep-label">外援 · GitHub</span><div class="dep-links"><a class="dependency" href="https://github.com/SnapKit/Masonry" target="_blank" rel="noopener noreferrer">Masonry</a><a class="dependency" href="https://github.com/CoderMJLee/MJRefresh" target="_blank" rel="noopener noreferrer">MJRefresh</a><a class="dependency" href="https://github.com/airbnb/lottie-ios" target="_blank" rel="noopener noreferrer">lottie-ios</a><a class="dependency" href="https://github.com/RayJiang16/XYColor" target="_blank" rel="noopener noreferrer">XYColorOC</a><a class="dependency" href="https://github.com/xiezhongmin/XZMRefresh" target="_blank" rel="noopener noreferrer">XZMRefresh</a><a class="dependency" href="https://github.com/CoderMJLee/MJExtension" target="_blank" rel="noopener noreferrer">MJExtension</a><a class="dependency" href="https://github.com/tigerAndBull/TABAnimated" target="_blank" rel="noopener noreferrer">TABAnimated</a><a class="dependency" href="https://github.com/ReactiveCocoa/ReactiveObjC" target="_blank" rel="noopener noreferrer">ReactiveObjC</a><a class="dependency" href="https://github.com/QuintGao/GKNavigationBar" target="_blank" rel="noopener noreferrer">GKNavigationBar</a></div></div></div></div>
+<p id="storage"><b>数据库与版本</b>UserDefaults 记录调试提示开关，辅助接口可访问钥匙串与 WebKit 网站数据，图片由 SDWebImage 缓存，不独立建业务库。</p></div><div class="notes"><aside aria-label="本节主题"><a href="#topic-1">使用范围</a><a href="#topic-3">组件信息</a><a href="#topic-4">适用场景</a><a href="#topic-9">资源说明</a></aside><div class="topics"><article id="topic-1" class="topic"><h3>使用范围</h3><p>Demo 主题入口通过 <code>JobsThemeCenter</code> 选择白天、黑夜或跟随系统；<code>JobsOCDefs</code> 根据主工程 JSON 数据包重放已登记的背景色、文字色和显式主题图片，并发布 <code>JobsThemeDidChangeNotification</code>，不遍历 Scene、Window 或控制器树。</p></article><article id="topic-3" class="topic"><h3>组件信息</h3><p>补充描述：JobsBaseUI is a local Objective-C UI component library used in Jobs projects. It contains base views, view controllers, table and collection view cells, text fields, buttons, labels, navigation components, layouts, helper objects, UIKit categories, model helpers, and related resource files.</p><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pod 类型</td>
+<td>自建本地 Pod</td>
+</tr>
+
+
+<tr>
+<td>摘要</td>
+<td>Base UI component library for Jobs projects.</td>
+</tr>
+<tr>
+<td>首页</td>
+<td><a href=".././%E5%AE%98%E7%BD%91/index.html" target="_blank" rel="noopener noreferrer">组件官网</a></td>
+</tr>
+<tr>
+<td>许可证</td>
+<td><code>MIT / LICENSE</code></td>
+</tr>
+<tr>
+<td>作者</td>
+<td><code>Jobs / lg295060456@gmail.com</code></td>
+</tr>
+<tr>
+<td>podspec</td>
+<td><code>JobsByPods/JobsBaseUI@Pods/JobsBaseUI.podspec</code></td>
+</tr>
+<tr>
+<td>source</td>
+<td><code>{ :path =&gt; '.' }</code></td>
+</tr>
+</tbody></table></article><article id="topic-4" class="topic"><h3>适用场景</h3><ul>
+<li>作为 Jobs 项目内的独立能力 Pod，向 App 或其它 Pod 提供 <code>JobsBaseUI</code> 相关能力。</li>
+<li>当 <code>JobsBaseUI</code> 的 <code>Core</code>、<code>Support</code>、资源、依赖或公开头文件发生变化时，同步更新本 README，避免后续排查只看源码不看边界。</li>
+<li>参与本地 Pods 拆分时，先确认能力归属，再决定放入当前 Pod、迁移到 <code>Support</code>，还是下沉为更基础的公共 Pod。</li>
+</ul></article><article id="topic-9" class="topic"><h3>资源说明</h3><p>Swift Package 构建从模块资源包读取删除按钮图标和点击音效。CocoaPods 构建继续沿用宿主资源查找。</p><ul>
+<li><p>当前目录扫描到资源类文件 18 个，<code>Resource</code> 目录文件 18 个。</p>
+</li>
+<li><p>podspec 资源声明如下：</p>
+</li>
+<li><p><code>Core/**/*.{png,jpg,jpeg,webp,gif,wav,mp3,caf,json,plist,xib,storyboard,bundle}</code></p>
+</li>
+</ul></article></div></div></section>
+<section id="install"><h2>接入示例</h2><div class="columns"><div><h3>安装到宿主 <a class="installer" href="https://cocoapods.org/" target="_blank" rel="noopener noreferrer">CocoaPods ↗</a></h3><p>在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。</p><div class="code"><details open><summary>Podfile</summary><pre><code>pod 'JobsBaseUI', :path =&gt; './JobsByPods/JobsBaseUI@Pods'</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div></div>
+<div><h3>调用示例</h3><p>示例放在控制器中。退出编辑态时调用 button.byShaking(NO) 停止抖动。</p><div class="code"><details open><summary>objc</summary><pre><code>#import &lt;JobsBaseUI/JobsBaseUI.h&gt;
+
+JobsShakeBtn *button = [[JobsShakeBtn alloc] initWithFrame:CGRectMake(24, 90, 60, 60)];
+[button setTitle:@&quot;编辑&quot; forState:UIControlStateNormal];
+[self.view addSubview:button];
+button.byShaking(YES);</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div></div></div><div class="notes"><aside aria-label="本节主题"><a href="#topic-7">公开能力与依赖</a><a href="#topic-8">引用方式</a><a href="#topic-11">风险说明</a><a href="#topic-12">明暗主题契约</a><a href="#topic-14">Keychain 身份、失败和迁移</a></aside><div class="topics"><article id="topic-7" class="topic"><h3>公开能力与依赖</h3><h4>公开头文件</h4><ul>
+<li><code>JobsBaseUI.h</code></li>
+<li><code>Core/**/*.h</code></li>
+</ul><h4>源码入口</h4><ul>
+<li><code>JobsBaseUI.h</code></li>
+<li><code>Core/**/*.{h,m,mm}</code></li>
+</ul><h4>默认安装边界</h4><ul>
+<li><code>Core</code> 通过 Pod 根级 <code>source_files</code> 直接映射真实磁盘目录，不再创建虚拟 <code>Core</code> subspec，避免 <a href="https://developer.apple.com/xcode" target="_blank" rel="noopener noreferrer"><strong>Xcode</strong></a> 的 Development Pods 出现 <code>Core/Core</code>。</li>
+<li><code>Support</code> 仅在真实目录存在时按 podspec 映射；<code>Resource</code> 与 <code>Core</code> 平级承载非代码资源。</li>
+<li><code>TMSCollectionViewLayout</code> 提供 UICollectionView 卡包式重叠布局，公开 <code>itemHeight</code>、<code>overlapRatio</code> 和 <code>expandedItemSpacing</code>，默认收起时相邻 Cell 盖住 50%，调用 <code>didClickWithIndexPath:isExpand:</code> 可展开或收起被点击的 Cell。</li>
+<li><code>ZYTextField</code> 继承系统 <code>UITextField.text</code> 的读写实现，不重复合成同名属性，保证 UIKit 实际输入、<code>text</code> 取值和 <code>rac_textSignal</code> 始终来自同一份文本状态。</li>
+</ul><h4>系统框架</h4><ul>
+<li><code>AudioToolbox</code></li>
+<li><code>Foundation</code></li>
+<li><code>UIKit</code></li>
+<li><code>WebKit</code></li>
+</ul><h4>Pod 依赖</h4><ul>
+<li><code>Masonry</code></li>
+<li><code>MJRefresh</code></li>
+<li><code>lottie-ios</code></li>
+<li><code>XYColorOC</code></li>
+<li><code>SZTextViewExtra</code></li>
+<li><code>XZMRefresh</code></li>
+<li><code>MJExtension</code></li>
+<li><code>TABAnimated</code></li>
+<li><code>ReactiveObjC</code></li>
+<li><code>GKNavigationBar</code></li>
+<li><code>MJRefreshExtra</code></li>
+<li><code>WHToastExtra</code></li>
+<li><code>JobsModelDSL</code></li>
+<li><code>JobsClass</code></li>
+<li><code>JobsBlock</code></li>
+<li><code>JobsOCDSL</code></li>
+<li><code>JobsMakes</code></li>
+<li><code>JobsNavBar</code></li>
+<li><code>JobsOCDefs</code></li>
+<li><code>JobsAppTools</code></li>
+<li><code>JobsTimeUtils</code></li>
+<li><code>JobsDeviceInfo</code></li>
+<li><code>JobsStringUtils</code></li>
+<li><code>JobsRandomUtils</code></li>
+<li><code>JobsOCProtocols</code></li>
+<li><code>JobsLoadingImage</code></li>
+<li><code>JobsBasePopupView</code></li>
+<li><code>JobsRichTextUtils</code></li>
+<li><code>JobsOCRuntimeKits</code></li>
+<li><code>JobsLanMgr</code></li>
+<li><code>This</code></li>
+</ul></article><article id="topic-8" class="topic"><h3>引用方式</h3><p>推荐在 <a href="https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html" target="_blank" rel="noopener noreferrer"><strong>Objective-C</strong></a> 代码里使用保护性引用，优先走 <a href="https://cocoapods.org/" target="_blank" rel="noopener noreferrer"><strong>CocoaPods</strong></a> 生成的公共头映射：</p><div class="code"><details open><summary>objc</summary><pre><code>#if __has_include(&lt;JobsBaseUI/JobsBaseUI.h&gt;)
+#import &lt;JobsBaseUI/JobsBaseUI.h&gt;
+#else
+#import &quot;JobsBaseUI.h&quot;
+#endif</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div><ul>
+<li>自建 Pod 对外优先引用公共入口头，不要绕开聚合头直接引用 <code>Support</code> 内部子头。</li>
+<li>如果 <code>JobsBaseUI.h</code> 不是最终公开入口，请先修正 <code>JobsBaseUI.podspec</code> 的 <code>public_header_files</code> 和入口头设计，再修改调用方。</li>
+</ul></article><article id="topic-11" class="topic"><h3>风险说明</h3><ul>
+<li><p>功能 Block 先提升弱引用并判空，再用 <code>self-&gt;_xxx</code> 访问既有视图与模型；直接成员读取不改成懒加载 getter，避免改变初始化与复用时序。</p>
+</li>
+<li><p>只有 podspec 指定的公开头进入外部 API 边界；新增 import 时要确认不会把私有实现细节暴露给外部。</p>
+</li>
+<li><p><code>Support</code> 只服务当前 Pod；App 层或其它 Pod 不应依赖 <code>Support/**/*.h</code> 的搜索路径命中。</p>
+</li>
+<li><p><code>BaseLabel</code> 是 <code>UIView</code> 子类，可见性状态使用 <code>jobsVisible</code> / <code>byVisible</code>；<code>isVisible</code> 只属于 model 协议标记，不能直接发给视图对象。</p>
+</li>
+<li><p><code>BaseLabel</code> / <code>BaseTextView</code> 的系统编辑菜单必须先交给 <code>super</code> 判断真实可执行动作；自定义菜单只放 Jobs 动态 selector，缺少对应实现的 <code>delete:</code> 这类动作落到 toast 兜底，不能用空字符串匹配或默认 <code>YES</code> 放出系统未知 action。</p>
+</li>
+<li><p><code>JobsTextView</code> 内部承接 <code>SZTextView</code> 时，<code>textModel</code>、<code>text</code> 和 <code>placeholder</code> 必须兜底为空对象 / 空字符串，避免第三方 <code>SZTextView</code> 用 nil placeholder 创建 <code>NSAttributedString</code> 导致发帖页进入即崩溃。</p>
+</li>
+<li><p><code>JobsHeaderFooterView</code> 的数据驱动入口要同时兼容单个 <code>UIViewModel</code> 和 <code>NSArray&lt;UIViewModel *&gt;</code>；<code>JobsHotLabelByMultiLine</code> 这类 supplementary view 会直接传 <code>JobsHeaderFooterViewModel</code>，不能无条件当数组调用 <code>count</code>。</p>
+</li>
+<li><p><code>UITableViewHeaderFooterView</code> 的数据驱动入口允许上层传空模型占位，类型判断必须使用 <code>[model isKindOfClass:...]</code> 这类系统消息写法；不要写 <code>model.isKindOfClass(...)</code>，避免空模型返回 nil block 后被调用导致 <code>EXC_BAD_ACCESS</code>。</p>
+</li>
+<li><p>第三方手动托管 Pod 要保留上游来源信息，只做本地托管适配，不抹掉作者、homepage 和 license。</p>
+</li>
+<li><p>执行 <code>pod install</code> 成功后，如生成了新的 <code>PodspecDependencyReport</code>，以报告为准继续校正上下依赖关系。</p>
+</li>
+</ul></article><article id="topic-12" class="topic"><h3>明暗主题契约</h3><ul>
+<li>页面、列表和弹框的普通承载面使用 <code>JobsSystemBackgroundColor</code> / <code>JobsSecondarySystemBackgroundColor</code>，正文、说明和占位文字使用 <code>JobsLabelColor</code> / <code>JobsSecondaryLabelColor</code> / <code>JobsPlaceholderTextColor</code>，确保白天浅底深字、黑夜深底浅字。</li>
+<li>BaseVC 的页面根背景不展示固定底色或底图；业务图片必须下沉到内容子视图，避免覆盖全局明暗主题。</li>
+<li>品牌色、媒体画布、二维码、相机、视频、手写和马赛克内容保留业务色；颜色写入 <code>CGColor</code>、<code>CALayer</code>、CoreText 或自绘上下文时，需要显式绑定主题 Key，或监听 <code>JobsThemeDidChangeNotification</code> 后重新解析和绘制。</li>
+<li>验证时从 Demo 全局主题入口分别切换白天和黑夜，检查组件的背景、文字、禁用态、占位态与弹出层对比度。</li>
+</ul><p><a id="doc-jobs-architecture"></a></p></article><article id="topic-14" class="topic"><h3>Keychain 身份、失败和迁移</h3><p><a href=".././Core/UIBaseObject/JobsKeychainHelper/JobsKeychainHelper.h" target="_blank" rel="noopener noreferrer">JobsKeychainHelper</a> 以 <code>service + account</code> 标识密码条目。保存先完成 UTF-8/secure archive 编码，再执行 update；只有条目不存在时 add，遇到并发 duplicate 时重试 update，不会先删掉原条目。空密码是有效值，读取失败是 nil；带 <code>error:</code> 接口返回系统 OSStatus 或编解码错误。</p><p>带 <code>error:</code> 的六个入口显式标注空值：调用方可以不接收错误，也可以传入 nil 参数，由实现返回 <code>NO</code> / nil 和 <code>errSecParam</code>；空 service/account、nil password/data 或空允许类集合都不会写入或删除条目。成功时错误输出为 nil。</p><p><code>save:data:error:</code> 要求 <code>NSSecureCoding</code>。<code>loadService:allowedClasses:error:</code> 明确限定可解码类，旧 <code>jobsLoad</code> 仅允许基础 Foundation 值和容器；自建模型应显式传入允许类，不回退到不安全解档。<code>deleteAccount:forService:error:</code> 只删指定账户；旧 <code>deleteAccountInfoByService</code> 仍是有意删除该 service 全部账户的入口。</p><p><code>allowedClasses</code> 必须是非空 <code>NSSet</code>，每项为真正的非元类 <code>Class</code>，错误输入在访问 Keychain 前返回 <code>errSecParam</code>。Foundation 会自动放行部分基础类型，因此解档成功后仍显式检查根对象，以及数组、字典键和值、集合、有序集合中可观察的成员；每项都必须属于允许类或其子类，显式校验失败返回 nil 和 <code>errSecDecode</code>；Foundation 自身解档失败保留其解码错误，不会修改保存的数据。容器本身和成员类型都要列入，例如嵌套字典的数组需要 <code>NSArray</code>、<code>NSDictionary</code>、<code>NSString</code> 和对应数值类。自定义 <code>NSSecureCoding</code> 模型的内部字段由其 <code>initWithCoder:</code> 负责安全解码。</p><p>旧实现曾把 account 写成 service。调用方确认条目归属后，显式执行 <code>migrateLegacyPasswordForService:toAccount:error:</code>；目标账户已存在时失败并保留双方数据，不自动猜测旧条目属于哪个业务账户。</p><p><a href=".././Tests/JobsKeychainIdentityTests/JobsKeychainIdentityTests.m" target="_blank" rel="noopener noreferrer">Keychain 回归</a> 验证账户隔离、空密码、定向删除、编码失败保留旧数据、允许类限制及迁移冲突。测试使用独立随机 service，结束后清理；测试环境 Keychain 不可用时明确 skip，跳过不能计为已验证。</p><p><a href=".././Tests/run_regression.rb" target="_blank" rel="noopener noreferrer">Mac 解档内核回归</a> 用 <code>ruby Tests/run_regression.rb</code> 直接编译原始生产 <code>.m</code>，验证基础类型、嵌套容器白名单和非法类集合；它不访问系统 Keychain，不替代上面的真实账户 smoke。真实 smoke 跳过时必须记为跳过，不能计为通过。</p><p>本工程的 <a target="_blank" rel="noopener noreferrer">统一验收入口</a> 为 JobsBaseUI Simulator 测试宿主使用 ad-hoc 签名和宿主自己的 Keychain access group；实际检查签名和展开后的 entitlement，要求所有用例通过且零跳过。直接使用无签名 XCTest 命令可能得到 <code>errSecMissingEntitlement</code>，请通过该入口执行本模块系统回归；生产 Helper 的 query 保持系统默认 access group。</p></article></div></div></section>
+<section id="design"><h2>架构与流程</h2><div class="charts"><div class="chart"><div class="chartbar"><strong>架构图</strong>
+<div class="tools"><output>100%</output><button aria-label="缩小">−</button><button aria-label="适应窗口">⊡</button><button aria-label="放大">+</button></div></div>
+<div class="viewport" tabindex="0" aria-label="架构图，加减键缩放，方向键平移，数字零复位"><svg xmlns="http://www.w3.org/2000/svg" id="diagram0" class="flowchart" viewBox="0 0 422.5625 306" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#diagram0{font-family:Arial,sans-serif;font-size:16px;fill:#132756;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#diagram0 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#diagram0 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#diagram0 .error-icon{fill:hsl(45, 100%, 100%);}#diagram0 .error-text{fill:#000000;stroke:#000000;}#diagram0 .edge-thickness-normal{stroke-width:1px;}#diagram0 .edge-thickness-thick{stroke-width:3.5px;}#diagram0 .edge-pattern-solid{stroke-dasharray:0;}#diagram0 .edge-thickness-invisible{stroke-width:0;fill:none;}#diagram0 .edge-pattern-dashed{stroke-dasharray:3;}#diagram0 .edge-pattern-dotted{stroke-dasharray:2;}#diagram0 .marker{fill:#6c82b2;stroke:#6c82b2;}#diagram0 .marker.cross{stroke:#6c82b2;}#diagram0 svg{font-family:Arial,sans-serif;font-size:16px;}#diagram0 p{margin:0;}#diagram0 .label{font-family:Arial,sans-serif;color:#132756;}#diagram0 .cluster-label text{fill:#000000;}#diagram0 .cluster-label span{color:#000000;}#diagram0 .cluster-label span p{background-color:transparent;}#diagram0 .label text,#diagram0 span{fill:#132756;color:#132756;}#diagram0 .node rect,#diagram0 .node circle,#diagram0 .node ellipse,#diagram0 .node polygon,#diagram0 .node path{fill:#ebf0ff;stroke:#546dcc;stroke-width:1px;}#diagram0 .rough-node .label text,#diagram0 .node .label text,#diagram0 .image-shape .label,#diagram0 .icon-shape .label{text-anchor:middle;}#diagram0 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#diagram0 .rough-node .label,#diagram0 .node .label,#diagram0 .image-shape .label,#diagram0 .icon-shape .label{text-align:center;}#diagram0 .node.clickable{cursor:pointer;}#diagram0 .root .anchor path{fill:#6c82b2!important;stroke-width:0;stroke:#6c82b2;}#diagram0 .arrowheadPath{fill:#0b0b0b;}#diagram0 .edgePaths .path{stroke:#6c82b2;stroke-width:1px;}#diagram0 .flowchart-link{stroke:#6c82b2;fill:none;}#diagram0 .edgeLabel{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram0 .edgeLabel p{background-color:hsl(105, 100%, 96.0784313725%);}#diagram0 .edgeLabel rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram0 .labelBkg{background-color:rgba(239.9999999998, 255, 234.9999999998, 0.5);}#diagram0 .cluster rect{fill:hsl(45, 100%, 100%);stroke:hsl(45, 60%, 90%);stroke-width:1px;}#diagram0 .cluster text{fill:#000000;}#diagram0 .cluster span{color:#000000;}#diagram0 .node .collapsed-indicator{fill:hsl(45, 60%, 90%);stroke:none;opacity:0.6;}#diagram0 .node .collapsed-separator{stroke:hsl(45, 60%, 90%);stroke-width:0.75px;}#diagram0 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,sans-serif;font-size:12px;background:hsl(45, 100%, 100%);border:1px solid hsl(45, 60%, 90%);border-radius:2px;pointer-events:none;z-index:100;}#diagram0 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#132756;}#diagram0 rect.text{fill:none;stroke-width:0;}#diagram0 .icon-shape,#diagram0 .image-shape{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram0 .icon-shape p,#diagram0 .image-shape p{background-color:hsl(105, 100%, 96.0784313725%);padding:2px;}#diagram0 .icon-shape .label rect,#diagram0 .image-shape .label rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram0 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#diagram0 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#diagram0 .node .neo-node{stroke:#546dcc;}#diagram0 [data-look="neo"].node rect,#diagram0 [data-look="neo"].cluster rect,#diagram0 [data-look="neo"].node polygon{stroke:url(#diagram0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram0 [data-look="neo"].swimlane.cluster rect{filter:none;}#diagram0 [data-look="neo"].node path{stroke:url(#diagram0-gradient);stroke-width:1px;}#diagram0 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram0 [data-look="neo"].node .neo-line path{stroke:#546dcc;filter:none;}#diagram0 [data-look="neo"].node circle{stroke:url(#diagram0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram0 [data-look="neo"].node circle .state-start{fill:#000000;}#diagram0 [data-look="neo"].icon-shape .icon{fill:url(#diagram0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram0 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#diagram0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram0 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="diagram0_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram0_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="diagram0_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M193.734,58L193.734,60.5C193.734,63,193.734,68,193.734,72.333C193.734,76.667,193.734,80.333,193.734,82.167L193.734,84" id="diagram0-L_H_P_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_H_P_0" data-points="W3sieCI6MTkzLjczNDM3NSwieSI6NTh9LHsieCI6MTkzLjczNDM3NSwieSI6NzN9LHsieCI6MTkzLjczNDM3NSwieSI6ODh9XQ==" data-look="classic" marker-end="url(#diagram0_flowchart-v2-pointEnd)"/><path d="M126.146,138L119.388,140.5C112.629,143,99.111,148,92.353,152.333C85.594,156.667,85.594,160.333,85.594,162.167L85.594,164" id="diagram0-L_P_A_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_P_A_0" data-points="W3sieCI6MTI2LjE0NjQ4NDM3NSwieSI6MTM4fSx7IngiOjg1LjU5Mzc1LCJ5IjoxNTN9LHsieCI6ODUuNTkzNzUsInkiOjE2OH1d" data-look="classic" marker-end="url(#diagram0_flowchart-v2-pointEnd)"/><path d="M85.594,218L85.594,220.5C85.594,223,85.594,228,85.594,232.333C85.594,236.667,85.594,240.333,85.594,242.167L85.594,244" id="diagram0-L_A_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_B_0" data-points="W3sieCI6ODUuNTkzNzUsInkiOjIxOH0seyJ4Ijo4NS41OTM3NSwieSI6MjMzfSx7IngiOjg1LjU5Mzc1LCJ5IjoyNDh9XQ==" data-look="classic" marker-end="url(#diagram0_flowchart-v2-pointEnd)"/><path d="M261.322,138L268.081,140.5C274.84,143,288.357,148,295.116,152.333C301.875,156.667,301.875,160.333,301.875,162.167L301.875,164" id="diagram0-L_P_D_0" class="edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_P_D_0" data-points="W3sieCI6MjYxLjMyMjI2NTYyNSwieSI6MTM4fSx7IngiOjMwMS44NzUsInkiOjE1M30seyJ4IjozMDEuODc1LCJ5IjoxNjh9XQ==" data-look="classic" marker-end="url(#diagram0_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_H_P_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_P_A_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_A_B_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_P_D_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g></g><g class="nodes"><g class="node default" id="diagram0-flowchart-H-0" data-look="classic" transform="translate(193.734375, 33)"><rect class="basic label-container" style="" x="-57.5625" y="-25" width="115.125" height="50"/><g class="label" style="" transform="translate(-31.5625, -12)"><rect/><foreignObject width="63.125" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>iOS 宿主</p></span></div></foreignObject></g></g><g class="node default" id="diagram0-flowchart-P-1" data-look="classic" transform="translate(193.734375, 113)"><rect class="basic label-container" style="" x="-69.1328125" y="-25" width="138.265625" height="50"/><g class="label" style="" transform="translate(-43.1328125, -12)"><rect/><foreignObject width="86.265625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>JobsBaseUI</p></span></div></foreignObject></g></g><g class="node default" id="diagram0-flowchart-A-3" data-look="classic" transform="translate(85.59375, 193)"><rect class="basic label-container" style="" x="-77.59375" y="-25" width="155.1875" height="50"/><g class="label" style="" transform="translate(-51.59375, -12)"><rect/><foreignObject width="103.1875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>JobsShakeBtn</p></span></div></foreignObject></g></g><g class="node default" id="diagram0-flowchart-B-5" data-look="classic" transform="translate(85.59375, 273)"><rect class="basic label-container" style="" x="-63.359375" y="-25" width="126.71875" height="50"/><g class="label" style="" transform="translate(-37.359375, -12)"><rect/><foreignObject width="74.71875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>byShaking</p></span></div></foreignObject></g></g><g class="node default" id="diagram0-flowchart-D-7" data-look="classic" transform="translate(301.875, 193)"><rect class="basic label-container" style="" x="-112.6875" y="-25" width="225.375" height="50"/><g class="label" style="" transform="translate(-86.6875, -12)"><rect/><foreignObject width="173.375" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Masonry · MJRefresh 等</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="diagram0-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="diagram0-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><linearGradient id="diagram0-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#546dcc" stop-opacity="1"/><stop offset="100%" stop-color="hsl(105, 60%, 86.0784313725%)" stop-opacity="1"/></linearGradient></svg></div>
+<div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart TD
+  H[&quot;iOS 宿主&quot;] --&gt; P[&quot;JobsBaseUI&quot;]
+  P --&gt; A[&quot;JobsShakeBtn&quot;]
+  A --&gt; B[&quot;byShaking&quot;]
+  P -.-&gt; D[&quot;Masonry · MJRefresh 等&quot;]</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div></div><div class="chart"><div class="chartbar"><strong>关键流程</strong>
+<div class="tools"><output>100%</output><button aria-label="缩小">−</button><button aria-label="适应窗口">⊡</button><button aria-label="放大">+</button></div></div>
+<div class="viewport" tabindex="0" aria-label="关键流程，加减键缩放，方向键平移，数字零复位"><svg xmlns="http://www.w3.org/2000/svg" id="diagram1" class="flowchart" viewBox="0 0 651.90625 66" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#diagram1{font-family:Arial,sans-serif;font-size:16px;fill:#132756;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#diagram1 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#diagram1 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#diagram1 .error-icon{fill:hsl(45, 100%, 100%);}#diagram1 .error-text{fill:#000000;stroke:#000000;}#diagram1 .edge-thickness-normal{stroke-width:1px;}#diagram1 .edge-thickness-thick{stroke-width:3.5px;}#diagram1 .edge-pattern-solid{stroke-dasharray:0;}#diagram1 .edge-thickness-invisible{stroke-width:0;fill:none;}#diagram1 .edge-pattern-dashed{stroke-dasharray:3;}#diagram1 .edge-pattern-dotted{stroke-dasharray:2;}#diagram1 .marker{fill:#6c82b2;stroke:#6c82b2;}#diagram1 .marker.cross{stroke:#6c82b2;}#diagram1 svg{font-family:Arial,sans-serif;font-size:16px;}#diagram1 p{margin:0;}#diagram1 .label{font-family:Arial,sans-serif;color:#132756;}#diagram1 .cluster-label text{fill:#000000;}#diagram1 .cluster-label span{color:#000000;}#diagram1 .cluster-label span p{background-color:transparent;}#diagram1 .label text,#diagram1 span{fill:#132756;color:#132756;}#diagram1 .node rect,#diagram1 .node circle,#diagram1 .node ellipse,#diagram1 .node polygon,#diagram1 .node path{fill:#ebf0ff;stroke:#546dcc;stroke-width:1px;}#diagram1 .rough-node .label text,#diagram1 .node .label text,#diagram1 .image-shape .label,#diagram1 .icon-shape .label{text-anchor:middle;}#diagram1 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#diagram1 .rough-node .label,#diagram1 .node .label,#diagram1 .image-shape .label,#diagram1 .icon-shape .label{text-align:center;}#diagram1 .node.clickable{cursor:pointer;}#diagram1 .root .anchor path{fill:#6c82b2!important;stroke-width:0;stroke:#6c82b2;}#diagram1 .arrowheadPath{fill:#0b0b0b;}#diagram1 .edgePaths .path{stroke:#6c82b2;stroke-width:1px;}#diagram1 .flowchart-link{stroke:#6c82b2;fill:none;}#diagram1 .edgeLabel{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram1 .edgeLabel p{background-color:hsl(105, 100%, 96.0784313725%);}#diagram1 .edgeLabel rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram1 .labelBkg{background-color:rgba(239.9999999998, 255, 234.9999999998, 0.5);}#diagram1 .cluster rect{fill:hsl(45, 100%, 100%);stroke:hsl(45, 60%, 90%);stroke-width:1px;}#diagram1 .cluster text{fill:#000000;}#diagram1 .cluster span{color:#000000;}#diagram1 .node .collapsed-indicator{fill:hsl(45, 60%, 90%);stroke:none;opacity:0.6;}#diagram1 .node .collapsed-separator{stroke:hsl(45, 60%, 90%);stroke-width:0.75px;}#diagram1 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,sans-serif;font-size:12px;background:hsl(45, 100%, 100%);border:1px solid hsl(45, 60%, 90%);border-radius:2px;pointer-events:none;z-index:100;}#diagram1 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#132756;}#diagram1 rect.text{fill:none;stroke-width:0;}#diagram1 .icon-shape,#diagram1 .image-shape{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram1 .icon-shape p,#diagram1 .image-shape p{background-color:hsl(105, 100%, 96.0784313725%);padding:2px;}#diagram1 .icon-shape .label rect,#diagram1 .image-shape .label rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram1 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#diagram1 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#diagram1 .node .neo-node{stroke:#546dcc;}#diagram1 [data-look="neo"].node rect,#diagram1 [data-look="neo"].cluster rect,#diagram1 [data-look="neo"].node polygon{stroke:url(#diagram1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram1 [data-look="neo"].swimlane.cluster rect{filter:none;}#diagram1 [data-look="neo"].node path{stroke:url(#diagram1-gradient);stroke-width:1px;}#diagram1 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram1 [data-look="neo"].node .neo-line path{stroke:#546dcc;filter:none;}#diagram1 [data-look="neo"].node circle{stroke:url(#diagram1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram1 [data-look="neo"].node circle .state-start{fill:#000000;}#diagram1 [data-look="neo"].icon-shape .icon{fill:url(#diagram1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram1 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#diagram1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram1 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="diagram1_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram1_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="diagram1_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M124,33L126.5,33C129,33,134,33,138.333,33C142.667,33,146.333,33,148.167,33L150,33" id="diagram1-L_A_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_B_0" data-points="W3sieCI6MTI0LCJ5IjozM30seyJ4IjoxMzksInkiOjMzfSx7IngiOjE1NCwieSI6MzN9XQ==" data-look="classic" marker-end="url(#diagram1_flowchart-v2-pointEnd)"/><path d="M309.188,33L311.688,33C314.188,33,319.188,33,323.521,33C327.854,33,331.521,33,333.354,33L335.188,33" id="diagram1-L_B_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_C_0" data-points="W3sieCI6MzA5LjE4NzUsInkiOjMzfSx7IngiOjMyNC4xODc1LCJ5IjozM30seyJ4IjozMzkuMTg3NSwieSI6MzN9XQ==" data-look="classic" marker-end="url(#diagram1_flowchart-v2-pointEnd)"/><path d="M465.906,33L468.406,33C470.906,33,475.906,33,480.24,33C484.573,33,488.24,33,490.073,33L491.906,33" id="diagram1-L_C_D_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_D_0" data-points="W3sieCI6NDY1LjkwNjI1LCJ5IjozM30seyJ4Ijo0ODAuOTA2MjUsInkiOjMzfSx7IngiOjQ5NS45MDYyNSwieSI6MzN9XQ==" data-look="classic" marker-end="url(#diagram1_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_A_B_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_B_C_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_C_D_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g></g><g class="nodes"><g class="node default" id="diagram1-flowchart-A-0" data-look="classic" transform="translate(66, 33)"><rect class="basic label-container" style="" x="-58" y="-25" width="116" height="50"/><g class="label" style="" transform="translate(-32, -12)"><rect/><foreignObject width="64" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>编辑状态</p></span></div></foreignObject></g></g><g class="node default" id="diagram1-flowchart-B-1" data-look="classic" transform="translate(231.59375, 33)"><rect class="basic label-container" style="" x="-77.59375" y="-25" width="155.1875" height="50"/><g class="label" style="" transform="translate(-51.59375, -12)"><rect/><foreignObject width="103.1875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>JobsShakeBtn</p></span></div></foreignObject></g></g><g class="node default" id="diagram1-flowchart-C-2" data-look="classic" transform="translate(402.546875, 33)"><rect class="basic label-container" style="" x="-63.359375" y="-25" width="126.71875" height="50"/><g class="label" style="" transform="translate(-37.359375, -12)"><rect/><foreignObject width="74.71875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>byShaking</p></span></div></foreignObject></g></g><g class="node default" id="diagram1-flowchart-D-3" data-look="classic" transform="translate(569.90625, 33)"><rect class="basic label-container" style="" x="-74" y="-25" width="148" height="50"/><g class="label" style="" transform="translate(-48, -12)"><rect/><foreignObject width="96" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>图标抖动反馈</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="diagram1-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="diagram1-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><linearGradient id="diagram1-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#546dcc" stop-opacity="1"/><stop offset="100%" stop-color="hsl(105, 60%, 86.0784313725%)" stop-opacity="1"/></linearGradient></svg><svg xmlns="http://www.w3.org/2000/svg" id="diagram2" class="flowchart" viewBox="0 0 171.1875 306" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#diagram2{font-family:Arial,sans-serif;font-size:16px;fill:#132756;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#diagram2 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#diagram2 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#diagram2 .error-icon{fill:hsl(45, 100%, 100%);}#diagram2 .error-text{fill:#000000;stroke:#000000;}#diagram2 .edge-thickness-normal{stroke-width:1px;}#diagram2 .edge-thickness-thick{stroke-width:3.5px;}#diagram2 .edge-pattern-solid{stroke-dasharray:0;}#diagram2 .edge-thickness-invisible{stroke-width:0;fill:none;}#diagram2 .edge-pattern-dashed{stroke-dasharray:3;}#diagram2 .edge-pattern-dotted{stroke-dasharray:2;}#diagram2 .marker{fill:#6c82b2;stroke:#6c82b2;}#diagram2 .marker.cross{stroke:#6c82b2;}#diagram2 svg{font-family:Arial,sans-serif;font-size:16px;}#diagram2 p{margin:0;}#diagram2 .label{font-family:Arial,sans-serif;color:#132756;}#diagram2 .cluster-label text{fill:#000000;}#diagram2 .cluster-label span{color:#000000;}#diagram2 .cluster-label span p{background-color:transparent;}#diagram2 .label text,#diagram2 span{fill:#132756;color:#132756;}#diagram2 .node rect,#diagram2 .node circle,#diagram2 .node ellipse,#diagram2 .node polygon,#diagram2 .node path{fill:#ebf0ff;stroke:#546dcc;stroke-width:1px;}#diagram2 .rough-node .label text,#diagram2 .node .label text,#diagram2 .image-shape .label,#diagram2 .icon-shape .label{text-anchor:middle;}#diagram2 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#diagram2 .rough-node .label,#diagram2 .node .label,#diagram2 .image-shape .label,#diagram2 .icon-shape .label{text-align:center;}#diagram2 .node.clickable{cursor:pointer;}#diagram2 .root .anchor path{fill:#6c82b2!important;stroke-width:0;stroke:#6c82b2;}#diagram2 .arrowheadPath{fill:#0b0b0b;}#diagram2 .edgePaths .path{stroke:#6c82b2;stroke-width:1px;}#diagram2 .flowchart-link{stroke:#6c82b2;fill:none;}#diagram2 .edgeLabel{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram2 .edgeLabel p{background-color:hsl(105, 100%, 96.0784313725%);}#diagram2 .edgeLabel rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram2 .labelBkg{background-color:rgba(239.9999999998, 255, 234.9999999998, 0.5);}#diagram2 .cluster rect{fill:hsl(45, 100%, 100%);stroke:hsl(45, 60%, 90%);stroke-width:1px;}#diagram2 .cluster text{fill:#000000;}#diagram2 .cluster span{color:#000000;}#diagram2 .node .collapsed-indicator{fill:hsl(45, 60%, 90%);stroke:none;opacity:0.6;}#diagram2 .node .collapsed-separator{stroke:hsl(45, 60%, 90%);stroke-width:0.75px;}#diagram2 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,sans-serif;font-size:12px;background:hsl(45, 100%, 100%);border:1px solid hsl(45, 60%, 90%);border-radius:2px;pointer-events:none;z-index:100;}#diagram2 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#132756;}#diagram2 rect.text{fill:none;stroke-width:0;}#diagram2 .icon-shape,#diagram2 .image-shape{background-color:hsl(105, 100%, 96.0784313725%);text-align:center;}#diagram2 .icon-shape p,#diagram2 .image-shape p{background-color:hsl(105, 100%, 96.0784313725%);padding:2px;}#diagram2 .icon-shape .label rect,#diagram2 .image-shape .label rect{opacity:0.5;background-color:hsl(105, 100%, 96.0784313725%);fill:hsl(105, 100%, 96.0784313725%);}#diagram2 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#diagram2 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#diagram2 .node .neo-node{stroke:#546dcc;}#diagram2 [data-look="neo"].node rect,#diagram2 [data-look="neo"].cluster rect,#diagram2 [data-look="neo"].node polygon{stroke:url(#diagram2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram2 [data-look="neo"].swimlane.cluster rect{filter:none;}#diagram2 [data-look="neo"].node path{stroke:url(#diagram2-gradient);stroke-width:1px;}#diagram2 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram2 [data-look="neo"].node .neo-line path{stroke:#546dcc;filter:none;}#diagram2 [data-look="neo"].node circle{stroke:url(#diagram2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram2 [data-look="neo"].node circle .state-start{fill:#000000;}#diagram2 [data-look="neo"].icon-shape .icon{fill:url(#diagram2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram2 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#diagram2-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#diagram2 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="diagram2_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"/></marker><marker id="diagram2_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"/></marker><marker id="diagram2_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"/></marker><g class="root"><g class="clusters"/><g class="edgePaths"><path d="M85.594,58L85.594,60.5C85.594,63,85.594,68,85.594,72.333C85.594,76.667,85.594,80.333,85.594,82.167L85.594,84" id="diagram2-L_A_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_B_0" data-points="W3sieCI6ODUuNTkzNzUsInkiOjU4fSx7IngiOjg1LjU5Mzc1LCJ5Ijo3M30seyJ4Ijo4NS41OTM3NSwieSI6ODh9XQ==" data-look="classic" marker-end="url(#diagram2_flowchart-v2-pointEnd)"/><path d="M85.594,138L85.594,140.5C85.594,143,85.594,148,85.594,152.333C85.594,156.667,85.594,160.333,85.594,162.167L85.594,164" id="diagram2-L_B_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_C_0" data-points="W3sieCI6ODUuNTkzNzUsInkiOjEzOH0seyJ4Ijo4NS41OTM3NSwieSI6MTUzfSx7IngiOjg1LjU5Mzc1LCJ5IjoxNjh9XQ==" data-look="classic" marker-end="url(#diagram2_flowchart-v2-pointEnd)"/><path d="M85.594,218L85.594,220.5C85.594,223,85.594,228,85.594,232.333C85.594,236.667,85.594,240.333,85.594,242.167L85.594,244" id="diagram2-L_C_D_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_D_0" data-points="W3sieCI6ODUuNTkzNzUsInkiOjIxOH0seyJ4Ijo4NS41OTM3NSwieSI6MjMzfSx7IngiOjg1LjU5Mzc1LCJ5IjoyNDh9XQ==" data-look="classic" marker-end="url(#diagram2_flowchart-v2-pointEnd)"/></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_A_B_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_B_C_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g><g class="edgeLabel"><g class="label" data-id="L_C_D_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"/></text></g></g><g><rect class="background" style="stroke: none"/></g></g><g class="nodes"><g class="node default" id="diagram2-flowchart-A-0" data-look="classic" transform="translate(85.59375, 33)"><rect class="basic label-container" style="" x="-58" y="-25" width="116" height="50"/><g class="label" style="" transform="translate(-32, -12)"><rect/><foreignObject width="64" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>编辑状态</p></span></div></foreignObject></g></g><g class="node default" id="diagram2-flowchart-B-1" data-look="classic" transform="translate(85.59375, 113)"><rect class="basic label-container" style="" x="-77.59375" y="-25" width="155.1875" height="50"/><g class="label" style="" transform="translate(-51.59375, -12)"><rect/><foreignObject width="103.1875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>JobsShakeBtn</p></span></div></foreignObject></g></g><g class="node default" id="diagram2-flowchart-C-2" data-look="classic" transform="translate(85.59375, 193)"><rect class="basic label-container" style="" x="-63.359375" y="-25" width="126.71875" height="50"/><g class="label" style="" transform="translate(-37.359375, -12)"><rect/><foreignObject width="74.71875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>byShaking</p></span></div></foreignObject></g></g><g class="node default" id="diagram2-flowchart-D-3" data-look="classic" transform="translate(85.59375, 273)"><rect class="basic label-container" style="" x="-74" y="-25" width="148" height="50"/><g class="label" style="" transform="translate(-48, -12)"><rect/><foreignObject width="96" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>图标抖动反馈</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="diagram2-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><defs><filter id="diagram2-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"/></filter></defs><linearGradient id="diagram2-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#546dcc" stop-opacity="1"/><stop offset="100%" stop-color="hsl(105, 60%, 86.0784313725%)" stop-opacity="1"/></linearGradient></svg></div>
+<div class="code"><details><summary>Mermaid 源码</summary><pre><code>flowchart LR
+  A[&quot;编辑状态&quot;] --&gt; B[&quot;JobsShakeBtn&quot;] --&gt; C[&quot;byShaking&quot;] --&gt; D[&quot;图标抖动反馈&quot;]</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div></div></div><div class="notes"><aside aria-label="本节主题"><a href="#topic-5">目录结构</a><a href="#topic-6">Core / Support 边界</a><a href="#topic-13">架构脉络与关键设计</a><a href="#topic-15">目录计数与安装边界</a></aside><div class="topics"><article id="topic-5" class="topic"><h3>目录结构</h3><div class="code"><details open><summary>text</summary><pre><code>JobsBaseUI@Pods/
+├── JobsBaseUI.podspec  # Pod 描述文件
+├── README.md  # 当前自述
+├── JobsBaseUI.h  # 根入口头文件
+├── JobsPodspecKit.rb  # 本地 podspec 基座
+├── Core/  # 公开入口与核心实现，139 个文件
+├── Support/  # 内部支援，146 个文件
+├── LICENSE  # 许可证文件
+├── Resource/  # 非代码资源，18 个文件
+└── Tests/  # 独立回归，3 个文件</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div><ul>
+<li><code>JobsBaseUI.podspec</code> 是当前 Pod 的 <a href="https://cocoapods.org/" target="_blank" rel="noopener noreferrer"><strong>CocoaPods</strong></a> 描述入口。</li>
+<li><code>README.md</code> 是当前文件，负责说明用途、边界、依赖、资源和风险。</li>
+<li>若目录中存在 <code>JobsPodspecKit.rb</code>，说明该 Pod 使用 Jobs 本地 podspec 基座动态映射 <code>Support</code>。</li>
+</ul></article><article id="topic-6" class="topic"><h3><code>Core</code> / <code>Support</code> 边界</h3><ul>
+<li><code>Core</code> 当前包含 139 个文件，其中源码 / 头文件 133 个；按 Jobs 规范，它是 <code>JobsBaseUI</code> 对外公开 API 和核心实现的边界。</li>
+<li><code>Support</code> 当前包含 146 个文件，其中源码 / 头文件 141 个；它只服务当前 Pod 内部实现，不建议被 App 层或其它 Pod 直接引用。</li>
+<li><code>Core</code> 里需要暴露给外部的头文件应进入 <code>public_header_files</code>；实现细节、兼容代码、内部分类优先放在 <code>Support</code>。</li>
+<li>不要用互相依赖或扩大 <code>HEADER_SEARCH_PATHS</code> 掩盖边界问题，必要时把公共能力下沉到更底层 Pod。</li>
+<li><code>Support/UIKit/UIButton/UIButton+SDWebImage</code> 只保留历史兼容入口，真实链式实现已下沉到 <code>JobsOCDSL/3rd/SDWebImage+DSL</code>。</li>
+<li><code>IrregularBtn</code> 在布局时为每个实例按 <code>pointMutArr</code> 重建多边形遮罩，并按相同路径判断点击命中。调用方重新计算顶点后可请求重新布局。</li>
+<li><a href=".././Core/UIBaseVC/JobsNavSettingVC/JobsNavSettingVC.m" target="_blank" rel="noopener noreferrer">JobsNavSettingVC</a> 在页面即将布局时核对全屏 GK 导航栏。若 iPhone 两侧安全区不对称，且导航栏误将侧边安全区计入顶部高度，则保留 GK 的按钮区域高度，顶部改用当前视图的实际安全区。iPad、非全屏及未创建 GK 导航的页面沿用原布局。</li>
+<li><code>BaseViewController</code> 会在 Demo 子页面进入前及转场完成后兜底 Jobs/GK 导航栏、Jobs 返回按钮和标题；只处理真实导航栈成员或直接模态页面，导航 / Tab / Split 容器、<code>UIAlertController</code> 及其私有子控制器不会创建导航栏。已有系统富文本标题及右侧业务按钮会迁移到 GK 导航栏，不再沿用系统导航容器。根页面不处理，专门演示系统导航栏的 <code>JobsNavigationDemoVC</code> 继续使用系统导航栏但参与同一主题绑定；全屏业务页可覆写 <code>jobs_requiresDefaultNavigationBar</code> 并返回 <code>NO</code>，明确关闭整套默认导航 UI。</li>
+<li><code>UIViewController+BaseNavigationBar</code> 会识别 <code>ViewController_1</code> Demo 根列表的导航 / 模态子页面及类名包含 <code>Demo</code> 的独立演示页，优先从 <code>UIButtonConfiguration.image</code> 取得返回按钮实际图片，兼容普通状态图片，并按当前有效前景色重新着色；同步刷新主文字色和透明背景，并把 GK / 系统导航的普通标题、富文本 titleView、双行主副标题收口到主题主 / 次文字色。左右导航按钮在 iOS 26+ 隐藏系统共享底板，切换主题后继续保持透明。普通 Demo 通过右上角唯一的 <code>ellipsis.circle</code> 展开主题与页面动作，展开后切换为填充图标与「收起」语义。独立设置页覆盖 <code>jobs_hidesDemoNavigationMenu</code> 令右上留空，导航栏继续随主题刷新。切换结果由 <code>JobsThemeCenter</code> 持久化并按资源绑定更新。</li>
+<li><code>JobsBaseDataSettingVC</code> 允许控制器先加载、后进入导航 / Tab 容器；返回手势代理在 <code>viewWillAppear:</code> 且确认 gesture 非空后配置，不在 <code>viewDidLoad</code> 对可能为空的导航对象直接调用 Block DSL。</li>
+<li><code>JobsDebugVC</code> 通过 <code>JobsControllerDeallocTipsEnabled()</code> / <code>JobsSetControllerDeallocTipsEnabled(...)</code> 持久化控制销毁 Toast，默认开启；关闭只隐藏提示，不影响通知清理与调试日志。</li>
+</ul></article><article id="topic-13" class="topic"><h3>架构脉络与关键设计</h3><h4>设计目的与职责划分</h4><p>这是按控件类型组织的 UI 基础组件集合，包含基础 View、Button、Cell、列表布局和多种输入框。公共模型/协议提供统一表达，各具体控件实现自己的布局、渲染和交互；Support 承接局部支撑。</p><h4>运行脉络</h4><p>选择具体基础控件 → 注入模型和配置 → 组装子视图/约束 → 接收交互并回传 → 在复用或状态变化时更新。</p><h4>关键设计与边界</h4><ul>
+<li>同一库包含多种控件，不存在一条适用于全部组件的统一业务状态机。</li>
+<li>Cell 复用、输入框占位动画和按钮点击具有不同生命周期，应按类型阅读。</li>
+<li>自维护代码与历史引入组件要保留来源边界，不能把目录内所有实现都视为需要重新生成的自研内核。</li>
+</ul><h4>阅读与重建顺序</h4><p>先选业务需要的 BaseView/BaseButton/BaseCell 或输入框分支，再沿模型、协议、实现追踪；不要从所有文件列表开始整体重写。</p><p>源码定位（路径以本 README 所在目录为基准；只带走 README 时，可把文件名作为职责定位线索）：</p><ul>
+<li><a href=".././JobsBaseUI.h" target="_blank" rel="noopener noreferrer">JobsBaseUI.h</a></li>
+<li><a href=".././Core/UIBaseView/BaseView/BaseView.h" target="_blank" rel="noopener noreferrer">Core/UIBaseView/BaseView/BaseView.h</a></li>
+<li><a href=".././Core/UIBaseButton/BaseButton/BaseButton.h" target="_blank" rel="noopener noreferrer">Core/UIBaseButton/BaseButton/BaseButton.h</a></li>
+<li><a href=".././Core/UIBaseCollectionReusableView/BaseCollectionReusableView/BaseCollectionReusableView.h" target="_blank" rel="noopener noreferrer">Core/UIBaseCollectionReusableView/BaseCollectionReusableView/BaseCollectionReusableView.h</a></li>
+<li><a href=".././Core/UIBaseCollectionReusableView/JobsHeaderFooterView/JobsHeaderFooterView.h" target="_blank" rel="noopener noreferrer">Core/UIBaseCollectionReusableView/JobsHeaderFooterView/JobsHeaderFooterView.h</a></li>
+</ul><p>依赖与编译入口：<a href=".././JobsBaseUI.podspec" target="_blank" rel="noopener noreferrer">JobsBaseUI.podspec</a>。其中根级依赖声明包括 <code>Masonry</code>、<code>MJRefresh</code>、<code>lottie-ios</code>、<code>XYColorOC</code>、<code>SZTextViewExtra</code>、<code>XZMRefresh</code>、<code>MJExtension</code>、<code>TABAnimated</code>、<code>ReactiveObjC</code>、<code>GKNavigationBar</code>、<code>MJRefreshExtra</code>、<code>WHToastExtra</code>、<code>JobsModelDSL</code>、<code>JobsClass</code>、<code>JobsBlock</code>、<code>JobsOCDSL</code>、<code>JobsMakes</code>、<code>JobsNavBar</code>、<code>JobsOCDefs</code>、<code>JobsAppTools</code>、<code>JobsTimeUtils</code>、<code>JobsDeviceInfo</code>、<code>JobsStringUtils</code>、<code>JobsRandomUtils</code>、<code>JobsOCProtocols</code>、<code>JobsLoadingImage</code>、<code>JobsBasePopupView</code>、<code>JobsRichTextUtils</code>、<code>JobsOCRuntimeKits</code>、<code>JobsLanMgr</code>、<code>This</code>。源码范围、资源及可选 subspec 以这里的声明为准；辅助脚本动态补充的依赖不在上述摘录中展开。</p></article><article id="topic-15" class="topic"><h3>目录计数与安装边界</h3><p>计数递归扫描当前目录内的普通文件，排除 <code>.DS_Store</code> / <code>._*</code>；源码与头文件计入 <code>.h</code>、<code>.m</code>、<code>.mm</code>、<code>.c</code>、<code>.cc</code>、<code>.cpp</code>、<code>.hpp</code>、<code>.swift</code>。资源目录中的目录、资源编译结果和文件大小不计入文件数，文件存在不代表必然打包。</p><table>
+<thead>
+<tr>
+<th>目录</th>
+<th>实际文件</th>
+<th>源码 / 头文件</th>
+<th>安装边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Core/</code></td>
+<td>139</td>
+<td>133</td>
+<td>公共入口与核心实现；公开 / 私有头由 podspec 指定</td>
+</tr>
+<tr>
+<td><code>Support/</code></td>
+<td>146</td>
+<td>141</td>
+<td>仅供当前 Pod 内部实现，按实际 subspec / private header 映射</td>
+</tr>
+<tr>
+<td><code>Resource/</code></td>
+<td>18</td>
+<td>0</td>
+<td>非代码资源；按 resources / resource_bundles 和排除规则安装</td>
+</tr>
+<tr>
+<td><code>Tests/</code></td>
+<td>3</td>
+<td>2</td>
+<td>只由独立测试目标或回归 harness 使用，不进入生产 source_files</td>
+</tr>
+</tbody></table><p><code>Core</code> 的物理目录不等于所有头文件均公开；<code>Support</code> 和测试 fixture 不作为 App 或其它 Pod 的稳定消费入口。根聚合头与 <code>public_header_files</code> 是外部引用依据。</p><p>根级资源直接复制映射：<code>Resource/**/*.{png,jpg,jpeg,gif,webp,svg,pdf,json,plist,bundle,xib,nib,storyboard,xcassets,strings,stringsdict,ttf,otf,mp3,mp4,wav,caf,aiff,xcprivacy}</code>。</p><p>根级命名资源 bundle：<code>JobsBaseUIPrivacy.bundle</code>；已有运行资源保持各自 bundle 查找合同。</p><p>隐私声明入口：<a href=".././Resource/PrivacyInfo.xcprivacy" target="_blank" rel="noopener noreferrer">Resource/PrivacyInfo.xcprivacy</a>，通过 <code>JobsBaseUIPrivacy.bundle</code> 安装。声明类别与理由按该文件记录：</p><p>| API 类别 | 理由标识 | 当前代码用途 |
+| --- | --- | --- | --- |
+| <code>NSPrivacyAccessedAPICategoryUserDefaults</code> | <code>CA92.1</code> | 本应用本地偏好或状态的读取与保存 |</p><p>理由使用合同：<code>CA92.1</code>：仅供本 App 访问自身偏好。范围依据 <a href="https://developer.apple.com/documentation/bundleresources/app-privacy-configuration/nsprivacyaccessedapitypes/nsprivacyaccessedapitypereasons" target="_blank" rel="noopener noreferrer">Apple 理由定义</a>。</p><p>该文件记录当前 Pod 使用的 API 类别；宿主仍需按自身实际调用和数据行为维护自己的声明。最终产物是否包含该命名 bundle，随独立 Pod 与主工程资源验收一起核对。</p></article></div></div></section>
+<section id="score"><h2>工程评分</h2><div class="marks"><div><strong>接入就绪度</strong><div class="total">95<small> / 100</small></div><p class="rubric">清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。</p> <a href="./验证记录.json" target="_blank" rel="noopener noreferrer">查看验证记录 ↗</a></div>
+<div><div class="row"><strong>发布信息</strong><span class="points">20 / 20</span><div>JobsBaseUI.podspec 标明版本和适用环境。</div></div><div class="row"><strong>入口与授权</strong><span class="points">15 / 15</span><div>JobsBaseUI.podspec 可查。LICENSE 可查。</div></div><div class="row"><strong>宿主接入</strong><span class="points">20 / 20</span><div>JobsByPods/JobsBaseUI@Pods 已出现在宿主依赖清单。</div></div><div class="row"><strong>使用说明</strong><span class="points">15 / 15</span><div>提供安装、调用、边界说明和两张可编辑图。</div></div><div class="row"><strong>自动化验证</strong><span class="points">25 / 25</span><div>2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 3 项，失败 0，跳过 0。验证账户数据隔离、定向删除、归档失败保留旧值和迁移防覆盖。 2026-12-26 · macOS 27.3.1 · Xcode 27.3。Ruby 回归 通过 1 项，失败 0，跳过 0。独立运行 Tests/run_regression.rb，按通过组统计。</div></div><div class="row"><strong>应用联验</strong><span class="points">0 / 5</span><div><mark>待验证宿主流程「byShaking → 图标抖动反馈」。</mark></div></div></div></div><div class="notes"><aside aria-label="本节主题"><a href="#topic-10">验证方式</a><a href="#topic-16">本轮单元验证</a></aside><div class="topics"><article id="topic-10" class="topic"><h3>验证方式</h3><p>修改 <code>JobsBaseUI</code> 后，优先按风险从低到高验证：</p><div class="code"><details open><summary>shell</summary><pre><code>ruby -c JobsBaseUI.podspec</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div><div class="code"><details open><summary>shell</summary><pre><code>pod lib lint JobsBaseUI.podspec --allow-warnings --verbose</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div><div class="code"><details open><summary>shell</summary><pre><code>pod install --no-repo-update</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div><ul>
+<li>如果本机 <a href="https://www.ruby-lang.org" target="_blank" rel="noopener noreferrer"><strong>Ruby</strong></a> / <a href="https://cocoapods.org/" target="_blank" rel="noopener noreferrer"><strong>CocoaPods</strong></a> 环境不适合实际执行，至少保留未执行声明，并检查 <code>PodspecDependencyReport</code> 里的依赖链路。</li>
+<li>增删依赖后重点排查循环引用、公开头暴露和 <code>Support</code> 泄漏。</li>
+</ul></article><article id="topic-16" class="topic"><h3>本轮单元验证</h3><p>当前结果：<strong>Debug / Release 单 Pod 编译、Debug Stability 回归、macOS 生产实现回归已完成；整体验收记录见根 <a target="_blank" rel="noopener noreferrer">JobsByPods升级实施与编译验证.md</a></strong>。生产源码、测试源码、资源与工程配置的指纹一致且命令真实退出成功，才可复用对应验证记录。</p><p>生产行为与边界按上述核心契约验收；逐 Pod 编译与独立行为回归分别记录结果。</p><p>从本 README 所在目录回到工程根目录，再运行该 Pod 的 Debug / Release 单元编译：</p><div class="code"><details open><summary>shell</summary><pre><code>cd ../..
+ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+  --phase pods --pod JobsBaseUI</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div><p>当前 podspec 显式提供 <code>Stability</code> test_spec。<code>Tests/</code> 与测试 fixture 只进入测试目标；真实行为断言通过后再回填结果。指定可用模拟器 UDID：</p><div class="code"><details open><summary>shell</summary><pre><code>ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+  --phase tests --pod JobsBaseUI --simulator '&lt;UDID&gt;'</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div><p>运行前应已安装工程依赖；runner 的 <code>--phase pods</code> 默认分别编译 Debug / Release，<code>--phase tests</code> 默认运行 Debug（JobsOCSnowflake 默认 Debug / Release），并将命令、源码指纹、日志和退出码保存到工程 <code>work/JobsPodsStability/</code>。如需固定输出目录，使用 runner 的 <code>--output</code>。</p><p><code>UITextField+Placeholder</code> 保留显式的 <code>jobsAttributedText()</code> 模型富文本辅助入口；分类不再覆盖系统 <code>attributedText</code> getter。普通输入框的当前文本、占位与 UIKit 原生绘制继续由系统属性承接，避免出现“AX 有值但输入文字不可见”。搜索组件对原生 <code>attributedText.string</code> 与 <code>text</code> 一致性提供回归，宿主与旧输入条另做真实可视验证。</p><p>在 Debug 构建通过 <code>--jobs-coverage-route</code> 启动页面巡检时，<code>BaseViewController</code> 仅在实际 <code>viewDidAppear</code> 且视图已进入窗口后，给当前页添加 <code>jobs.coverage.page.&lt;类名&gt;</code> 可访问性标识。它用于二级页面的到达断言，不代表页面内操作或后端业务已经通过。正常启动和 Release 构建不启用此标记。</p><p>自有父页完成导航离场后，巡检探针还会跟踪本次导航的真实目标实例；只有它仍为可见栈顶、已进入窗口并完成转场时才挂页面到达标识，兼容不继承 Jobs 基类的外援 Demo。探针有界等待，不改外援源码、不替换导航代理、不使用 swizzle；它只证明到达，页面内交互仍需独立步骤和断言。</p></article></div></div></section>
+</main>
+<footer class="wrap" id="bottom"><span>JobsBaseUI · 1.0.0</span><span>Three.js r180 · Mermaid 11.17.2</span><a href="../README.md" target="_blank" rel="noopener noreferrer">README.md ↗</a></footer>
+<div class="jump" hidden><button aria-label="回到顶部">↑</button><button aria-label="到底部">↓</button></div>
+</body></html>

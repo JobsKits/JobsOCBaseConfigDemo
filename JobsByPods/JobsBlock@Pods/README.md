@@ -46,7 +46,66 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：144（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：177（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**强类型回调定义**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsBlock/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+把常用参数和返回值组合成可复用的 Block 类型，让不同模块共享回调签名。
+
+**适用环境**　`JobsBlock 1.0.4` · `iOS 12.0 及以上`　[JobsBlock.podspec](./JobsBlock.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[SDWebImage](https://github.com/SDWebImage/SDWebImage)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsBlock', :path => './JobsByPods/JobsBlock@Pods'
+```
+
+**调用示例**　label 为已创建的 UILabel，更新界面需在主线程执行。长期持有回调时检查闭包捕获关系。
+
+```objc
+#import <JobsBlock/JobsBlock.h>
+
+jobsByStrBlock showStatus = ^(__kindof NSString *value) {
+    label.text = value ?: @"";
+};
+showStatus(@"已同步");
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsBlock"]
+  P --> A["jobsByStrBlock"]
+  A --> B["执行回调体"]
+  P -.-> D["SDWebImage"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["业务字符串"] --> B["jobsByStrBlock"] --> C["执行回调体"] --> D["更新界面文字"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsBlock.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsBlock.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsBlock@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 1 项，失败 0，跳过 0。验证多个回调可独立保存和清除。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「执行回调体 → 更新界面文字」。** |
+<!-- /component-guide -->
 
 > 这份自述用于记录 `JobsBlock` 在 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的职责边界、目录结构、依赖关系和验证方式。
 
@@ -61,7 +120,7 @@
 | 版本 | `1.0.4` |
 | 平台 | `ios 12.0` |
 | 摘要 | Objective-C block type definitions for Jobs projects. |
-| 首页 | [https://example.local/JobsBlock](https://example.local/JobsBlock) |
+| 首页 | [组件官网](./官网/index.html) |
 | 许可证 | `MIT / LICENSE` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
 | podspec | `JobsByPods/JobsBlock@Pods/JobsBlock.podspec` |
@@ -130,7 +189,7 @@ JobsBlock@Pods/
 - `VoidByCertainParametersBlock.h` 统一承接 `JobsOCRefresher` 的 `JobsOCRefreshActionBlock` 别名和 `jobsByOCRefreshConfigBlock` 配置回调，避免业务 Pod 内散落同签名 Block。
 - `JobsBlockHeader.h` 集中维护向前声明，避免 `@class` / `@protocol` 分散在业务头文件中。
 - `JobsBlockHeader.h` 对 `YTKNetwork`、`GKNavigationBar`、`ZFPlayer`、`Texture` 采用条件导入和能力宏；`JobsBlock.podspec` 不因此强制新增这些第三方依赖。
-- OC 新工程自建 Pod、应用 / Demo 与 OC 老工程中 Jobs 自维护的 0 / 1 入参功能方法统一使用本模块的 Block typedef；类型只按“返回类型 + 入参类型”去重，不在业务头文件重复声明。
+- OC `byPods` 分支自建 Pod、应用 / Demo 与 OC `main` 分支中 Jobs 自维护的 0 / 1 入参功能方法统一使用本模块的 Block typedef；类型只按“返回类型 + 入参类型”去重，不在业务头文件重复声明。
 - 普通 Jobs 功能 API 直接改为无参 getter 返回 Block；系统回调、协议、Target-Action、Runtime 等固定 ABI 保留原 selector trampoline，功能内核收入 `jobsXxx` Block 门面。两种形态都只改 API 表达，不改副作用顺序和业务返回值。
 - 固定 ABI trampoline 必须通过 `JobsBlockInstanceMethodIMP` / `JobsBlockClassMethodIMP` 绑定当前定义类取得 Block 门面，不能使用 `self.jobsXxx` 动态派发；Runtime helper 同时兼容 `NSObject` 与 `NSProxy`，并避免父子类生命周期在 `[super ...]` 链路中回跳递归。
 - Block 捕获实例时统一使用 `@jobs_weakify(self)` / `@jobs_strongify(self)`；`JobsBlock` 自身为避免对 `JobsOCDefs` 形成反向循环，是保留显式 `__weak` / `__strong` 的唯一底层例外。

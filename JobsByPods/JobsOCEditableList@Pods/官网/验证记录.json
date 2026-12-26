@@ -1,0 +1,21 @@
+{
+  "package": "JobsOCEditableList@Pods",
+  "hostTests": [],
+  "digest": "843ae7b6a4d7562cbbbfebf7490f9b078e9354b2fe2ee686d06e98bbf26a0565",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证可编辑列表先复制输入，避免受调用方后续修改影响。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testCopiesInputsBeforeTheCallerMutatesThem"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCEditableList-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

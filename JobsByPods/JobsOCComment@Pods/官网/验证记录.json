@@ -1,0 +1,21 @@
+{
+  "package": "JobsOCComment@Pods",
+  "hostTests": [],
+  "digest": "d6b6012cb22a3a3b84738674e959a2d82a3c420fc09948fd06a991aab1a46ef2",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证外部数组修改不会改变既有评论回复树。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testReplyTreeRemainsStableWhenSourceArrayChanges"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCComment-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

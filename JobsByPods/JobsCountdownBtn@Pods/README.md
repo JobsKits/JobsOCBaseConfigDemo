@@ -28,7 +28,68 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：50（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：85（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**验证码倒计时按钮**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsCountdownBtn/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+管理短信验证码按钮的常态标题、等待时长和倒计时恢复。
+
+**适用环境**　`JobsCountdownBtn 1.0.0` · `iOS 12.0 及以上`　[JobsCountdownBtn.podspec](./JobsCountdownBtn.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsByOCPods](../JobsByOCPods@Pods/官网/index.html)、[JobsOCTimer](../JobsOCTimer@Pods/官网/index.html)、[JobsLanMgr](../JobsLanMgr@Pods/官网/index.html)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsCountdownBtn', :path => './JobsByPods/JobsCountdownBtn@Pods'
+```
+
+**调用示例**　requestCode 为宿主发送短信的方法，点击后组件先回调再自动启动倒计时。
+
+```objc
+#import <JobsCountdownBtn/JobsCountdownBtn.h>
+
+JobsCountdownBtn *button = JobsCountdownBtn.verificationCodeButton();
+button.byJobsCountdownDuration(60);
+__weak typeof(self) weakSelf = self;
+button.byJobsCountdownClickBlock(^(id sender) {
+    [weakSelf requestCode];
+});
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsCountdownBtn"]
+  P --> A["jobsStartCountdown"]
+  A --> B["定时更新剩余秒数"]
+  P -.-> D["JobsBlock · JobsOCDefs 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["点击回调"] --> B["jobsStartCountdown"] --> C["定时更新剩余秒数"] --> D["恢复获取按钮"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsCountdownBtn.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsCountdownBtn.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsCountdownBtn@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 1 项，失败 0，跳过 0。验证倒计时结束后按钮恢复可用状态和预设标题。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「定时更新剩余秒数 → 恢复获取按钮」。** |
+<!-- /component-guide -->
 
 > `JobsCountdownBtn` 是验证码倒计时按钮 Pod，把 `UIButton+Timer` 的倒计时配置收口成一个可复用按钮。
 
@@ -49,11 +110,11 @@
 ```objc
 #import <JobsCountdownBtn/JobsCountdownBtn.h>
 
-JobsCountdownBtn *button = [JobsCountdownBtn verificationCodeButton];
-[button byJobsCountdownDuration:60];
-[button byJobsCountdownClickBlock:^(id data) {
-    JobsLog(@"获取验证码");
-}];
+JobsCountdownBtn *button = JobsCountdownBtn.verificationCodeButton();
+button.byJobsCountdownDuration(60);
+button.byJobsCountdownClickBlock(^(id data) {
+    NSLog(@"获取验证码");
+});
 ```
 
 ## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、验证方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

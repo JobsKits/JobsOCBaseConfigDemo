@@ -1,0 +1,21 @@
+{
+  "package": "JobsScreenCapture@Pods",
+  "hostTests": [],
+  "digest": "e81b66ee36236176ff19f4b70fcf8d906c5baadfe21ee540a67027a02f10cb0f",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证空区域截图被拒绝，非空区域生成的图片尺寸与指定区域一致。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testRejectsEmptyBoundsAndCapturesNonemptyBoundsAtTheSameSize"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsScreenCapture-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

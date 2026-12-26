@@ -48,7 +48,68 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：202（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：237（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**通用界面与应用工具**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCTools/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+集中提供应用级工具和可复用视图，例如用配置对象组装自定义底部标签栏。
+
+**适用环境**　`JobsOCTools 0.0.1` · `iOS 12.0 及以上`　[JobsOCTools.podspec](./JobsOCTools.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[FDFullscreenPopGesture](../FDFullscreenPopGesture@Pods/官网/index.html)、[FSCalendar](https://github.com/WenchaoD/FSCalendar)、[Masonry](https://github.com/SnapKit/Masonry)、[PPBadgeView](https://github.com/jkpang/PPBadgeView)、[ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC)、[SocketRocket](https://github.com/facebookincubator/SocketRocket)、[ZFPlayer](https://github.com/renzifeng/ZFPlayer)、[lottie-ios](https://github.com/airbnb/lottie-ios)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsMakes](../JobsMakes@Pods/官网/index.html)、[JobsModelDSL](../JobsModelDSL@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)、[JobsBaseUI](../JobsBaseUI@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsCryptography](../JobsCryptography@Pods/官网/index.html)、[JobsStringUtils](../JobsStringUtils@Pods/官网/index.html)、[JobsOCTimer](../JobsOCTimer@Pods/官网/index.html)、[JobsCountdownBtn](../JobsCountdownBtn@Pods/官网/index.html)、[JobsOCGraphicCaptcha](../JobsOCGraphicCaptcha@Pods/官网/index.html)、[JobsSuspend](../JobsSuspend@Pods/官网/index.html)、[JobsOCKeyboardMgr](../JobsOCKeyboardMgr@Pods/官网/index.html)、[JobsByOCPods](../JobsByOCPods@Pods/官网/index.html)、[JobsAppTools](../JobsAppTools@Pods/官网/index.html)、[TFPopupExtra](../TFPopupExtra@Pods/官网/index.html)、[JobsHotLabel](../JobsHotLabel@Pods/官网/index.html)、[JobsDeviceInfo](../JobsDeviceInfo@Pods/官网/index.html)、[AFSecurityPolicyExtra](../AFSecurityPolicyExtra@Pods/官网/index.html)、[HTMLDocumentExtra](../HTMLDocumentExtra@Pods/官网/index.html)、[FMDatabaseExtra](../FMDatabaseExtra@Pods/官网/index.html)、[FSCalendarExtra](../FSCalendarExtra@Pods/官网/index.html)、[GKCustomNavigationBarExtra](../GKCustomNavigationBarExtra@Pods/官网/index.html)、[HXPhotoManagerExtra](../HXPhotoManagerExtra@Pods/官网/index.html)、[HXPhotoViewExtra](../HXPhotoViewExtra@Pods/官网/index.html)、[IQKeyboardManagerExtra](../IQKeyboardManagerExtra@Pods/官网/index.html)、[JXCategoryViewExtra](../JXCategoryViewExtra@Pods/官网/index.html)、[LMJDropdownMenuExtra](../LMJDropdownMenuExtra@Pods/官网/index.html)、[MGSwipeTableCellExtra](../MGSwipeTableCellExtra@Pods/官网/index.html)、[RACExtra](../RACExtra@Pods/官网/index.html)、[ReachabilityExtra](../ReachabilityExtra@Pods/官网/index.html)、[SRWebSocketExtra](../SRWebSocketExtra@Pods/官网/index.html)、[SZTextViewExtra](../SZTextViewExtra@Pods/官网/index.html)、[ZFPlayerExtra](../ZFPlayerExtra@Pods/官网/index.html)、[ZMJCellExtra](../ZMJCellExtra@Pods/官网/index.html)、[JobsOCProtocols](../JobsOCProtocols@Pods/官网/index.html)、[JobsLoadingImage](../JobsLoadingImage@Pods/官网/index.html)、[JobsOCRuntimeKits](../JobsOCRuntimeKits@Pods/官网/index.html)、[JobsLanMgr](../JobsLanMgr@Pods/官网/index.html)、[JobsOCCountryCodeCtrl](../JobsOCCountryCodeCtrl@Pods/官网/index.html)、[JobsFuseAnimation](../JobsFuseAnimation@Pods/官网/index.html)、[XYColorOC](https://github.com/RayJiang16/XYColor)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsOCTools', :path => './JobsByPods/JobsOCTools@Pods'
+```
+
+**调用示例**　controllers 和 buttons 分别是控制器、按钮的可变数组，数量和顺序要一一对应。
+
+```objc
+#import <JobsOCTools/JobsOCTools.h>
+
+JobsCustomTabBarConfig *config = jobsMakeNormalCustomTabBarConfig(^(JobsCustomTabBarConfig *value) {
+    value.byTabBarHeight(60)
+         .byViewControllers(controllers)
+         .byTabBarItems(buttons);
+});
+JobsCustomTabBarVC *tabs = [[JobsCustomTabBarVC alloc] initWithConfiguration:config];
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsOCTools"]
+  P --> A["JobsCustomTabBarConfig"]
+  A --> B["组装标签与页面映射"]
+  P -.-> D["FDFullscreenPopGesture · FSCalendar 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["子页面与按钮"] --> B["JobsCustomTabBarConfig"] --> C["组装标签与页面映射"] --> D["JobsCustomTabBarVC"]
+```
+
+**数据库与版本**　应用文档目录保存诊断日志，NSUserDefaults 保存退出标记，图片缓存由所用图片库管理，不独立建业务库。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsOCTools.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsOCTools.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsOCTools@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 4 项，失败 0，跳过 0。验证崩溃日志导入失败后保留原始记录，成功后清理，并检查队列内调用不会死锁。 2026-12-26 · macOS 27.3.1 · Xcode 27.3。Ruby 回归 通过 2 项，失败 0，跳过 0。独立运行 Tests/run_regression.rb，按通过组统计。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「组装标签与页面映射 → JobsCustomTabBarVC」。** |
+<!-- /component-guide -->
 
 > 这份自述用于记录 `JobsOCTools` 在 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的职责边界、目录结构、依赖关系和验证方式。
 
@@ -63,7 +124,7 @@
 | 版本 | `0.0.1` |
 | 平台 | `ios 12.0` |
 | 摘要 | Objective-C UI and utility components by Jobspec. |
-| 首页 | [https://github.com/Jobs/JobsOCTools](https://github.com/Jobs/JobsOCTools) |
+| 首页 | [组件官网](./官网/index.html) |
 | 许可证 | `MIT / LICENSE` |
 | 作者 | `Jobs / jobs@example.com` |
 | podspec | `JobsByPods/JobsOCTools@Pods/JobsOCTools.podspec` |

@@ -1,0 +1,21 @@
+{
+  "package": "JobsViewNavigator@Pods",
+  "hostTests": [],
+  "digest": "c44a5d6a448c63b25467edd3de9c8cc19082adb1f4c2025de8b34612f7acfcd9",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证返回根视图时移除其余视图并还原根视图位置与尺寸。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testPopToRootRemovesTheOtherViewsAndRestoresRootFrame"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsViewNavigator-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

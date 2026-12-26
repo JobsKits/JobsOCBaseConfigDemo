@@ -1,0 +1,21 @@
+{
+  "package": "JobsDropDownListView@Pods",
+  "hostTests": [],
+  "digest": "73a677e847f699178dec84626d5b12ffd3f39ca10b4e635258ab6baff2274101",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证下拉方向可切换，空列表重新加载后仍为空。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testChangesPresentationDirectionAndRemainsEmptyAfterReload"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsDropDownListView-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "package": "JobsOCRefresher@Pods",
+  "hostTests": [],
+  "digest": "24b24d0ebfb933c583804daca92cefa1edd44f5629cc75f81dac57962c9b319f",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证刷新控件反复移除、更换、失败或无更多数据时正确恢复滚动边距。",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testRefreshFailureAndNoMoreDataDrainContribution",
+        "testRefreshRemovalAndReplacementRestoreOnlyOwnInset",
+        "testRefreshWithOnlyOneSlotAndRepeatedRemoval"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCRefresher-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

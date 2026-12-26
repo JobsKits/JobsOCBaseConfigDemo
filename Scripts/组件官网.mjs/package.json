@@ -1,0 +1,15 @@
+{
+  "name": "jobs-component-site",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "devDependencies": {
+    "dompurify": "3.5.2",
+    "esbuild": "0.28.2",
+    "marked": "16.4.2",
+    "mermaid": "11.17.2",
+    "playwright-core": "1.57.0",
+    "three": "0.180.0",
+    "yaml": "2.8.2"
+  }
+}

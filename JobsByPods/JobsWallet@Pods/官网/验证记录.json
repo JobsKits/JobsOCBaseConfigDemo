@@ -1,0 +1,21 @@
+{
+  "package": "JobsWallet@Pods",
+  "hostTests": [],
+  "digest": "9ba8ff5e7a8c28777509080c681407d90ffafac594f32a4956a0e665aa8e04f7",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证链式布局保留钱包卡片的位置与尺寸配置。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testWalletLayoutChainPreservesCardGeometry"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsWallet-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

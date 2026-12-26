@@ -28,7 +28,68 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：89（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：126（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**本地 Markdown 阅读器**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCMarkdown/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+在应用内渲染 Markdown 文本或打包文档，支持锚点定位和页内查找。
+
+**适用环境**　`JobsOCMarkdown 1.0.0` · `iOS 15.0 及以上`　[JobsOCMarkdown.podspec](./JobsOCMarkdown.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[JobsMakes](../JobsMakes@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[Masonry](https://github.com/SnapKit/Masonry)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsOCMarkdown', :path => './JobsByPods/JobsOCMarkdown@Pods'
+```
+
+**调用示例**　示例只用内联文本。加载相对图片时提供文档基准路径，并把读取权限限定在所需资源目录。
+
+```objc
+#import <JobsOCMarkdown/JobsOCMarkdown.h>
+
+JobsOCMarkdownView *reader = [JobsOCMarkdownView new];
+[reader renderMarkdown:@"# 接入说明\n\n欢迎阅读。"
+                 title:@"帮助"
+               baseURL:nil
+         readAccessURL:nil
+         configuration:nil];
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsOCMarkdown"]
+  P --> A["JobsOCMarkdownView"]
+  A --> B["本地网页渲染"]
+  P -.-> D["JobsMakes · JobsOCDSL 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["Markdown 文本"] --> B["JobsOCMarkdownView"] --> C["本地网页渲染"] --> D["显示可滚动文档"]
+```
+
+**数据库与版本**　从本地文件读取文档清单，目录与正文资源由宿主提供，不独立建业务库。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsOCMarkdown.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsOCMarkdown.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsOCMarkdown@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 2 项，失败 0，跳过 0。验证 Markdown 文档链式调用不会重入，且未启动的视图可以正常释放。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「本地网页渲染 → 显示可滚动文档」。** |
+<!-- /component-guide -->
 
 <!-- jobs-toc:start -->
 <!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
@@ -60,7 +121,7 @@
 
 - `Core/JobsOCMarkdownCatalog`、`Core/JobsOCMarkdownConfiguration`、`Core/JobsOCMarkdownDocument`、`Core/JobsOCMarkdownView`、`Support/Native/JobsOCMarkdownResourceLocator` 中的头文件与实现以完整基名目录成对管理；公开头文件名不变，`Tests` / `Example` 继续沿用原有编译与排除边界。
 
-`JobsOCMarkdown` 是面向 Jobs Objective-C 新工程的本地 Markdown 渲染 Pod。
+`JobsOCMarkdown` 是面向 Jobs Objective-C `byPods` 分支的本地 Markdown 渲染 Pod。
 它使用 `WKWebView` 承载成熟的 Web 解析内核，支持：
 
 - CommonMark / GFM、表格、删除线、任务列表；
@@ -82,7 +143,7 @@ pod 'JobsOCMarkdown', :path => './JobsByPods/JobsOCMarkdown@Pods'
 Markdown 和被引用的本地资源写入 App 内的 `JobsMarkdownDocuments.bundle`。
 打包器会主动把 Xcode 非交互 Shell 返回的文件系统路径规范为 UTF-8，中文目录
 不会因为构建进程缺少 `LANG` / `LC_ALL` 而导致清单 JSON 生成失败。
-OC 老工程不依赖本 Pod，而是把同一组 Objective-C 源码、资源和打包器直接集成
+OC `main` 分支不依赖本 Pod，而是把同一组 Objective-C 源码、资源和打包器直接集成
 进主工程。
 
 打包器固定排除 `Products`、`Intermediates`、自有验证树
@@ -97,9 +158,11 @@ OC 老工程不依赖本 Pod，而是把同一组 Objective-C 源码、资源和
 
 ```objective-c
 NSError *error = nil;
-JobsOCMarkdownCatalog *catalog = [JobsOCMarkdownCatalog bundledCatalogWithError:&error];
+JobsOCMarkdownCatalog *catalog = JobsOCMarkdownCatalog.bundledCatalogWithError(&error);
 JobsOCMarkdownDocument *document = catalog.documents.firstObject;
-[markdownView loadDocument:document];
+if (document) {
+    markdownView.loadDocument(document);
+}
 ```
 
 文档列表属于宿主 Demo；Pod 只负责清单模型、文件读取与渲染。宿主 Demo 的

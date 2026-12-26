@@ -47,7 +47,65 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：123（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：155（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**运行时弱关联**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCRuntimeKits/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+在分类需要保存代理等非拥有关系时，为现有对象添加可自动清空的弱关联。
+
+**适用环境**　`JobsOCRuntimeKits 1.0.0` · `iOS 12.0 及以上`　[JobsOCRuntimeKits.podspec](./JobsOCRuntimeKits.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[WHToastExtra](../WHToastExtra@Pods/官网/index.html)、[JobsModelDSL](../JobsModelDSL@Pods/官网/index.html)、[JobsClass](../JobsClass@Pods/官网/index.html)、[JobsMakes](../JobsMakes@Pods/官网/index.html)、[JobsOCSnowflake](../JobsOCSnowflake@Pods/官网/index.html)、[JobsRandomUtils](../JobsRandomUtils@Pods/官网/index.html)、[JobsOCProtocols](../JobsOCProtocols@Pods/官网/index.html)、[JobsLanMgr](../JobsLanMgr@Pods/官网/index.html)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsOCRuntimeKits', :path => './JobsByPods/JobsOCRuntimeKits@Pods'
+```
+
+**调用示例**　delegate 由外部强持有。读写必须使用同一个键地址，关联对象释放后重新读取会得到 nil。
+
+```objc
+#import <JobsOCRuntimeKits/JobsOCRuntimeKits.h>
+
+static char delegateKey;
+JobsSetAssociatedWeakObject(self, &delegateKey, delegate);
+id current = JobsGetAssociatedWeakObject(self, &delegateKey);
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsOCRuntimeKits"]
+  P --> A["JobsSetAssociatedWeakObject"]
+  A --> B["按唯一地址保存弱引用"]
+  P -.-> D["JobsBlock · JobsOCDefs 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["宿主对象与代理"] --> B["JobsSetAssociatedWeakObject"] --> C["按唯一地址保存弱引用"] --> D["读回代理或空值"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsOCRuntimeKits.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsOCRuntimeKits.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsOCRuntimeKits@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 4 项，失败 0，跳过 0。验证标量及结构体调用、签名和参数个数校验、单次执行范围及弱关联释放。 2026-12-26 · macOS 27.3.1 · Xcode 27.3。Ruby 回归 通过 1 项，失败 0，跳过 0。独立运行 Tests/run_regression.rb，按通过组统计。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「按唯一地址保存弱引用 → 读回代理或空值」。** |
+<!-- /component-guide -->
 
 > 这份自述用于记录 `JobsOCRuntimeKits` 在 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的职责边界、目录结构、依赖关系和验证方式。
 
@@ -62,7 +120,7 @@
 | 版本 | `1.0.0` |
 | 平台 | `ios 12.0` |
 | 摘要 | Objective-C runtime helper kits for Jobs projects. |
-| 首页 | [https://example.local/JobsOCRuntimeKits](https://example.local/JobsOCRuntimeKits) |
+| 首页 | [组件官网](./官网/index.html) |
 | 许可证 | `MIT / LICENSE` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
 | podspec | `JobsByPods/JobsOCRuntimeKits@Pods/JobsOCRuntimeKits.podspec` |
@@ -227,7 +285,7 @@ pod install --no-repo-update
 
 ```objective-c
 JobsSetAssociatedWeakObject(owner, key, value);
-id value = JobsGetAssociatedWeakObject(owner, key);
+id current = JobsGetAssociatedWeakObject(owner, key);
 ```
 
 [弱关联容器](<./Core/JobsWeakAssociation/JobsWeakAssociation.h>) 保留 holder、对 value 使用归零 weak，不修改 value 的 isa/dealloc。必须成对使用专用 getter，不能用 `objc_getAssociatedObject` 直接读取 value。旧 `objc_setAssociatedObject_weak` 保留 ABI，policy 参数不改变新的弱语义，读取使用 `objc_getAssociatedObject_weak`。

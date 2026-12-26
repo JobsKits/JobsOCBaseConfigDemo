@@ -1,0 +1,21 @@
+{
+  "package": "JobsOCGraphicCaptcha@Pods",
+  "hostTests": [],
+  "digest": "01a0618417fa559bb16795284bed57af98441149eea85f4f7e960ce38dd1e5f2",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证图形验证码会先去除首尾空白，再按配置判断大小写。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testValidatesTrimmedInputWithTheConfiguredCasePolicy"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCGraphicCaptcha-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

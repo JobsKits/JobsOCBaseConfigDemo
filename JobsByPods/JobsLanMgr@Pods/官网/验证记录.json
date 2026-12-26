@@ -1,0 +1,21 @@
+{
+  "package": "JobsLanMgr@Pods",
+  "hostTests": [],
+  "digest": "1e079005f9636cde67269e98ae0e7ef3debf0fd244215d06ee31179b97323dd0",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证切换系统地区设置后语言代码仍保持一致。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testLanguageCodesAreStableAcrossCurrentLocale"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsLanMgr-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

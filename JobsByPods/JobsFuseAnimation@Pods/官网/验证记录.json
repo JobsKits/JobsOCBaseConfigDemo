@@ -1,0 +1,21 @@
+{
+  "package": "JobsFuseAnimation@Pods",
+  "hostTests": [],
+  "digest": "4ba63696df05b1066f2d9442ddbad1296f86048febd56e0c2315bb91e15006bb",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证气泡动画的时序和容量配置可独立复制。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testCopiesBubbleTimingAndCapacityIndependently"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsFuseAnimation-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

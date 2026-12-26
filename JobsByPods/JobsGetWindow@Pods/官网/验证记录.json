@@ -1,0 +1,22 @@
+{
+  "package": "JobsGetWindow@Pods",
+  "hostTests": [],
+  "digest": "257a8976f4a9e0abca5ad424bce7b52ce84411f10954966b8f2b9e18b1dbd635",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "检查查找主窗口时能跳过后台场景，并验证上下文窗口与后台线程的处理。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testContextWindowAndBackgroundThreadBoundary",
+        "testForegroundSearchSkipsBackgroundAndFindsLaterKeyWindow"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsGetWindow-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

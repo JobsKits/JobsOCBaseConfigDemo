@@ -47,7 +47,64 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：170（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：201（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**导航栈交互转场**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsNavigationTransitionMgr/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+为导航控制器中的页面指定转场方向，把拖动手势映射到交互式切换进度。
+
+**适用环境**　`JobsNavigationTransitionMgr 1.0.0` · `iOS 12.0 及以上`　[JobsNavigationTransitionMgr.podspec](./JobsNavigationTransitionMgr.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[FDFullscreenPopGesture](../FDFullscreenPopGesture@Pods/官网/index.html)、[GKNavigationBar](https://github.com/QuintGao/GKNavigationBar)、[GKPhotoBrowser](https://github.com/QuintGao/GKPhotoBrowser)、[Masonry](https://github.com/SnapKit/Masonry)、[MJExtension](https://github.com/CoderMJLee/MJExtension)、[MJRefresh](https://github.com/CoderMJLee/MJRefresh)、[MJRefreshExtra](../MJRefreshExtra@Pods/官网/index.html)、[ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC)、[SDWebImage](https://github.com/SDWebImage/SDWebImage)、[TABAnimated](https://github.com/tigerAndBull/TABAnimated)、[TFPopup](https://github.com/shmxybfq/TFPopup)、[WHToast](https://github.com/remember17/WHToast)、[XZMRefresh](https://github.com/xiezhongmin/XZMRefresh)、[YYImage](https://github.com/ibireme/YYImage)、[WHToastExtra](../WHToastExtra@Pods/官网/index.html)、[JobsNavBar](../JobsNavBar@Pods/官网/index.html)、[JobsModelDSL](../JobsModelDSL@Pods/官网/index.html)、[JobsClass](../JobsClass@Pods/官网/index.html)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)、[JobsDebug](../JobsDebug@Pods/官网/index.html)、[JobsMakes](../JobsMakes@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsBaseUI](../JobsBaseUI@Pods/官网/index.html)、[JobsAppTools](../JobsAppTools@Pods/官网/index.html)、[JobsTimeUtils](../JobsTimeUtils@Pods/官网/index.html)、[JobsDeviceInfo](../JobsDeviceInfo@Pods/官网/index.html)、[JobsOCProtocols](../JobsOCProtocols@Pods/官网/index.html)、[JobsOCSnowflake](../JobsOCSnowflake@Pods/官网/index.html)、[JobsStringUtils](../JobsStringUtils@Pods/官网/index.html)、[JobsLoadingImage](../JobsLoadingImage@Pods/官网/index.html)、[JobsOCRuntimeKits](../JobsOCRuntimeKits@Pods/官网/index.html)、[JobsViewNavigator](../JobsViewNavigator@Pods/官网/index.html)、[JobsRichTextUtils](../JobsRichTextUtils@Pods/官网/index.html)、[JobsLanMgr](../JobsLanMgr@Pods/官网/index.html)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsNavigationTransitionMgr', :path => './JobsByPods/JobsNavigationTransitionMgr@Pods'
+```
+
+**调用示例**　self 为已加入导航栈的控制器。若宿主已有导航代理或侧滑返回手势，先检查代理和手势之间的协作。
+
+```objc
+#import <JobsNavigationTransitionMgr/JobsNavigationTransitionMgrHeader.h>
+
+[JobsNavigationTransitionMgr attachToViewController:self
+                                 animationDirection:JobsTransitionDirectionRight];
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsNavigationTransitionMgr"]
+  P --> A["JobsNavigationTransitionMgr"]
+  A --> B["计算方向和手势进度"]
+  P -.-> D["FDFullscreenPopGesture · GKNavigationBar 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["页面拖动"] --> B["JobsNavigationTransitionMgr"] --> C["计算方向和手势进度"] --> D["完成或取消转场"]
+```
+
+**数据库与版本**　转场进度由内存维护，内部辅助分类涉及偏好读写、文件和图片缓存，不要求为转场创建数据库。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsNavigationTransitionMgr.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsNavigationTransitionMgr.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsNavigationTransitionMgr@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 3 项，失败 0，跳过 0。验证不同导航容器的手势隔离、重复挂载去重、取消转场复位及控制器释放。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「计算方向和手势进度 → 完成或取消转场」。** |
+<!-- /component-guide -->
 
 > 这份自述用于记录 `JobsNavigationTransitionMgr` 在 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的职责边界、目录结构、依赖关系和验证方式。
 
@@ -62,7 +119,7 @@
 | 版本 | `1.0.0` |
 | 平台 | `ios 12.0` |
 | 摘要 | Navigation transition manager for Jobs projects. |
-| 首页 | [https://example.local/JobsNavigationTransitionMgr](https://example.local/JobsNavigationTransitionMgr) |
+| 首页 | [组件官网](./官网/index.html) |
 | 许可证 | `MIT / LICENSE` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
 | podspec | `JobsByPods/JobsNavigationTransitionMgr@Pods/JobsNavigationTransitionMgr.podspec` |

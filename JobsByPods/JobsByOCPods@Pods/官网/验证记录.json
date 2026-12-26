@@ -1,0 +1,32 @@
+{
+  "package": "JobsByOCPods@Pods",
+  "hostTests": [],
+  "digest": "871011f86af233694fe054d301b417b8ba63d7f768063c2a4843d482d4360398",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证列表注册、导航返回、退出通知、语言切换、资源读取及弱引用释放。",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testArbitraryNibAndSupplementaryRegistrationPreserveUIKitViews",
+        "testClassAndNibRegistrationAndNilReset",
+        "testExternalWeakTargetsDoNotRetainTheirControllerOwnedViews",
+        "testLanguageBundleMatchesRealHostLocalizationsAndMissingKeyFallsBack",
+        "testLanguageChangeFromBackgroundDeliversTheRealUINotificationOnMain",
+        "testLogoutPopupFirstAccessReuseAndConfirmedNotification",
+        "testPlistReadRejectsInvalidNamesAndLoadsExistingBundleDictionary",
+        "testPopToRootHandlesAnimatedAndEmptyStacks",
+        "testRealLanguageManagerAllowsConcurrentFoundationReadsAndWrites",
+        "testReleasedLogoutOwnerMakesCallbackInert",
+        "testSavedGestureFactoryActionsReturnNilAfterTheirViewReleases",
+        "testWeakTargetZeroesAndDoesNotRetainSelf"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsByOCPods-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

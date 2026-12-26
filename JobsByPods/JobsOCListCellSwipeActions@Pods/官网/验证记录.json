@@ -1,0 +1,21 @@
+{
+  "package": "JobsOCListCellSwipeActions@Pods",
+  "hostTests": [],
+  "digest": "832b8d9e75b5ed6c35420153905ed3f51dd69bef865609b2d8ea8f670c62d9aa",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证侧滑按钮能传递操作，且单元格复用时重置按钮显示状态。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testDeliversButtonActionAndResetsVisibilityWhenReused"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCListCellSwipeActions-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

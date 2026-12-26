@@ -1,0 +1,21 @@
+{
+  "package": "JobsTabBarCtrl@Pods",
+  "hostTests": [],
+  "digest": "3254f327b45578febe432924d24a8d133d5495afb7357335596e216009274b6c",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证两个标签页中能按选择项切换到对应子控制器。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testSelectsTheMatchingChildInATwoTabDataSource"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsTabBarCtrl-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

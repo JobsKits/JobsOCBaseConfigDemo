@@ -1,0 +1,36 @@
+{
+  "package": "FMDatabaseExtra@Pods",
+  "hostTests": [],
+  "digest": "7fcf747486e6e8f950d26130bedff0f88cab541c2bb9f5e1404304f6e4d089d8",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证 SQL 失败和异常会回滚，且不关闭调用方连接或干扰外层事务。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testFailedSQLAndExceptionRollbackWithoutClosingCallerConnection",
+        "testNestedTransactionDoesNotConsumeCallerTransaction"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme FMDatabaseExtra-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    },
+    {
+      "date": "2026-12-26",
+      "environment": "macOS 27.3.1 · Xcode 27.3",
+      "kind": "Ruby 回归",
+      "scope": "独立运行 Tests/run_regression.rb，按通过组统计。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "FMDB commit, SQL/exception rollback, nested rejection, connection ownership, 30 shared-path writers"
+      ],
+      "root": "OC 基础工程",
+      "command": "ruby JobsByPods/FMDatabaseExtra@Pods/Tests/run_regression.rb"
+    }
+  ]
+}

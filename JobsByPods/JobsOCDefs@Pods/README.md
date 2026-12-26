@@ -46,7 +46,64 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：122（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：153（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**公共宏与尺寸换算**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCDefs/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+为多个业务模块提供统一的枚举、属性宏和按设计稿宽度换算尺寸的入口。
+
+**适用环境**　`JobsOCDefs 1.0.0` · `iOS 12.0 及以上`　[JobsOCDefs.podspec](./JobsOCDefs.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[XYColorOC](https://github.com/RayJiang16/XYColor)、[YTKNetwork](https://github.com/kanyun-inc/YTKNetwork)、[GKNavigationBar](https://github.com/QuintGao/GKNavigationBar)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsStringUtils](../JobsStringUtils@Pods/官网/index.html)、[JobsGetWindow](../JobsGetWindow@Pods/官网/index.html)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsOCDefs', :path => './JobsByPods/JobsOCDefs@Pods'
+```
+
+**调用示例**　默认设计宽度为 375 点。设计稿基准有变化时，核对宿主的 JobsDesignWidth 定义。
+
+```objc
+#import <JobsOCDefs/JobsDefines.h>
+
+CGFloat padding = JobsWidth(16);
+UIEdgeInsets insets = UIEdgeInsetsMake(0, padding, 0, padding);
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsOCDefs"]
+  P --> A["JobsWidth"]
+  A --> B["按设计宽度换算"]
+  P -.-> D["XYColorOC · YTKNetwork 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["设计稿间距"] --> B["JobsWidth"] --> C["按设计宽度换算"] --> D["得到布局间距"]
+```
+
+**数据库与版本**　从文件读取主题设置，NSUserDefaults 记录主题样式和是否跟随系统，不独立建业务库。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsOCDefs.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsOCDefs.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsOCDefs@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 1 项，失败 0，跳过 0。验证默认值辅助方法会保留有效输入。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「按设计宽度换算 → 得到布局间距」。** |
+<!-- /component-guide -->
 
 > 这份自述用于记录 `JobsOCDefs` 在 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的职责边界、目录结构、依赖关系和验证方式。
 
@@ -64,7 +121,7 @@
 | 版本 | `1.0.0` |
 | 平台 | `ios 12.0` |
 | 摘要 | Common definitions for Jobs projects. |
-| 首页 | [https://example.local/JobsOCDefs](https://example.local/JobsOCDefs) |
+| 首页 | [组件官网](./官网/index.html) |
 | 许可证 | `MIT / LICENSE` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
 | podspec | `JobsByPods/JobsOCDefs@Pods/JobsOCDefs.podspec` |

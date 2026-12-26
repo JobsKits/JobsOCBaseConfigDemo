@@ -1,0 +1,346 @@
+{
+  "platform": "OC",
+  "docsOnly": ["JobsOCCallKit"],
+  "branch": "byPods",
+  "label": "Objective-C · 模块化工程",
+  "accent": "#a64223",
+  "dark": "#ffaa85",
+  "note": "自建模块和手工引入的依赖分别列出。同一 Pod 的多个子规格合并计数，接入方式以 byPods 分支的声明为准。",
+  "manual": {
+    "YYKits": {
+      "title": "帧率与弱引用工具",
+      "summary": "本地包提供帧率指示器 YYFPSLabel 和弱引用代理 YYWeakProxy。",
+      "usage": "用 YYFPSLabel 观察界面刷新情况。定时器可经 YYWeakProxy 转发事件，停止使用时仍须主动取消定时器。",
+      "demo": {
+        "kind": "dial",
+        "topic": "界面帧率",
+        "states": [
+          {
+            "display": "60 fps",
+            "action": "模拟掉帧",
+            "result": "每秒 60 帧"
+          },
+          {
+            "display": "30 fps",
+            "action": "恢复",
+            "result": "每秒 30 帧"
+          }
+        ]
+      }
+    },
+    "Texture": {
+      "title": "异步界面渲染",
+      "summary": "使用节点组织图片、文本与布局，让复杂列表可以异步准备内容。",
+      "usage": "依赖名为 Texture，导入模块名为 AsyncDisplayKit。用 ASTextNode 组织富文本，再通过布局规格排列子节点。",
+      "demo": {
+        "kind": "feed",
+        "topic": "异步图文加载",
+        "states": [
+          {
+            "display": "骨架占位",
+            "action": "填入图文",
+            "result": "等待加载内容"
+          },
+          {
+            "display": "图文内容",
+            "action": "重新加载",
+            "result": "占位替换为图文"
+          }
+        ]
+      }
+    },
+    "TFPopup": {
+      "title": "自定义弹层",
+      "summary": "让普通视图以缩放、滑动或气泡动画出现在指定容器中。",
+      "usage": "在内容视图上调用 tf_showScale: 并传入承载弹层的父视图。需要定制尺寸或动画时使用 TFPopupParam。",
+      "demo": {
+        "kind": "dialog",
+        "topic": "弹窗显示",
+        "states": [
+          {
+            "display": "准备",
+            "action": "显示弹窗",
+            "result": "选择弹窗效果"
+          },
+          {
+            "display": "操作提示",
+            "action": "关闭弹窗",
+            "result": "点击操作后关闭"
+          }
+        ]
+      }
+    },
+    "WMZCode": {
+      "title": "滑块验证视图",
+      "summary": "把验证图片和滑块组合成可嵌入页面的交互控件。",
+      "usage": "创建 WMZCodeView 时指定 CodeType、背景图片和显示区域。界面交互完成后仍需按业务要求核验结果。",
+      "demo": {
+        "kind": "progress",
+        "topic": "滑动验证",
+        "states": [
+          {
+            "display": "0%",
+            "action": "开始滑动",
+            "result": "拖动滑块"
+          },
+          {
+            "display": "50%",
+            "action": "继续滑动",
+            "result": "移至一半"
+          },
+          {
+            "display": "100%",
+            "action": "重置",
+            "result": "滑块到达目标"
+          }
+        ]
+      }
+    },
+    "XYColorOC": {
+      "title": "动态颜色适配",
+      "summary": "为 UIKit 和图层配置浅色、深色两套颜色。",
+      "usage": "用 UIColor 的 xy_createWithLightColor:darkColor: 构造颜色。直接写入图层的 CGColor 还要在外观切换时重新解析。",
+      "demo": {
+        "kind": "palette",
+        "topic": "明暗配色",
+        "states": [
+          {
+            "display": "日间",
+            "action": "切换深色",
+            "result": "浅色背景上的深色文字"
+          },
+          {
+            "display": "夜间",
+            "action": "切换浅色",
+            "result": "深色背景上的浅色文字"
+          }
+        ]
+      }
+    },
+    "DeviceKit": {
+      "title": "设备型号与能力",
+      "summary": "提供 Objective-C 接口，查询机型、磁盘、电池和触控笔支持情况。",
+      "usage": "通过 DeviceKitObjc.h 引入接口，读取 DKDevice.current.deviceDescription。对未收录的新机型保留默认显示。",
+      "demo": {
+        "kind": "transform",
+        "topic": "设备型号映射",
+        "states": [
+          {
+            "display": "设备标识",
+            "action": "识别型号",
+            "result": "输入示例硬件标识"
+          },
+          {
+            "display": "设备名称",
+            "action": "切换未知型号",
+            "result": "已匹配到设备名称"
+          },
+          {
+            "display": "未知设备",
+            "action": "重置",
+            "result": "保留未收录的标识"
+          }
+        ]
+      }
+    },
+    "GTCaptcha4": {
+      "title": "极验行为验证",
+      "summary": "通过本地 SDK 启动验证会话，接收挑战结果和错误回调。",
+      "usage": "以业务方的 captchaID 创建 GTCaptcha4Session，设置代理后调用 verify。最终结果应交由服务端核验。",
+      "demo": {
+        "kind": "transfer",
+        "topic": "验证会话",
+        "states": [
+          {
+            "display": "初始化",
+            "action": "发起验证",
+            "result": "配置验证会话"
+          },
+          {
+            "display": "挑战",
+            "action": "模拟回调",
+            "result": "等待结果"
+          },
+          {
+            "display": "回调",
+            "action": "重新开始",
+            "result": "业务端仍需核验"
+          }
+        ]
+      }
+    },
+    "FSCalendar": {
+      "title": "日历与日期选择",
+      "summary": "按月或按周展示日历，可在日期下标记事件。",
+      "usage": "数据源通过 calendar:numberOfEventsForDate: 提供事件数量，用户选中日期后由委托处理。",
+      "demo": {
+        "kind": "calendar",
+        "topic": "日期选择",
+        "states": [
+          {
+            "display": "12 日",
+            "action": "下一天",
+            "result": "选中 12 日"
+          },
+          {
+            "display": "13 日",
+            "action": "下一周",
+            "result": "选中 13 日"
+          },
+          {
+            "display": "20 日",
+            "action": "回到本周",
+            "result": "选中 20 日"
+          }
+        ]
+      }
+    },
+    "BEMCheckBox": {
+      "title": "动画复选框",
+      "summary": "可独立勾选，也可把多个复选框编成一组。",
+      "usage": "调用 setOn:animated: 同步选中状态，在 didTapCheckBox: 中接收用户点按。",
+      "demo": {
+        "kind": "checkbox",
+        "topic": "切换勾选状态",
+        "states": [
+          {
+            "display": "☐",
+            "action": "勾选",
+            "result": "当前未选中"
+          },
+          {
+            "display": "☑",
+            "action": "取消勾选",
+            "result": "当前已选中"
+          }
+        ]
+      },
+      "example": "BEMCheckBox *option = [[BEMCheckBox alloc] initWithFrame:CGRectMake(24, 80, 32, 32)];\n[self.view addSubview:option];\n[option setOn:YES animated:YES];"
+    },
+    "TABAnimated": {
+      "title": "骨架屏动画",
+      "summary": "在内容加载期间显示与列表或控件布局对应的占位动画。",
+      "usage": "设置视图的骨架样式后调用 tab_startAnimation，数据返回或加载失败时调用 tab_endAnimation。",
+      "demo": {
+        "kind": "feed",
+        "topic": "异步图文加载",
+        "states": [
+          {
+            "display": "骨架占位",
+            "action": "填入图文",
+            "result": "等待加载内容"
+          },
+          {
+            "display": "图文内容",
+            "action": "重新加载",
+            "result": "占位替换为图文"
+          }
+        ]
+      }
+    },
+    "ZBNetworking": {
+      "title": "网络请求与缓存",
+      "summary": "基于 AFNetworking 管理请求参数、响应回调及缓存策略。",
+      "usage": "通过 ZBRequestManager 配置公共参数，为单次请求设置成功与失败处理。响应能否复用取决于该请求的缓存策略。",
+      "demo": {
+        "kind": "transfer",
+        "topic": "请求与缓存",
+        "states": [
+          {
+            "display": "请求",
+            "action": "取得响应",
+            "result": "准备网络请求"
+          },
+          {
+            "display": "响应",
+            "action": "再次读取",
+            "result": "缓存示例响应"
+          },
+          {
+            "display": "缓存命中",
+            "action": "清空缓存",
+            "result": "重复访问使用缓存"
+          }
+        ]
+      }
+    },
+    "BRPickerView": {
+      "title": "日期与滚轮选择器",
+      "summary": "让用户通过滚轮选择日期、时间或自定义文本。",
+      "usage": "用 BRDatePickerModeYMD 创建年月日选择器，先设置 resultBlock 再调用 show。",
+      "demo": {
+        "kind": "wheel",
+        "topic": "滚轮选择日期",
+        "states": [
+          {
+            "display": "6 月 1 日",
+            "action": "确认日期",
+            "result": "选中 6 月 1 日"
+          },
+          {
+            "display": "6 月 2 日",
+            "action": "确认日期",
+            "result": "选中 6 月 2 日"
+          },
+          {
+            "display": "6 月 3 日",
+            "action": "确认日期",
+            "result": "选中 6 月 3 日"
+          }
+        ]
+      }
+    },
+    "ZWPullMenuView": {
+      "title": "锚点下拉菜单",
+      "summary": "把可选菜单定位在按钮或指定坐标旁，支持标题与图标。",
+      "usage": "通过 pullMenuAnchorView:titleArray: 传入锚点与选项。标题和图标需要同时配置时，使用对应的 imageArray 参数。",
+      "demo": {
+        "kind": "menu",
+        "topic": "下拉菜单",
+        "states": [
+          {
+            "display": "菜单",
+            "action": "展开",
+            "result": "点击锚点展开菜单"
+          },
+          {
+            "display": "收藏",
+            "action": "选择收藏",
+            "result": "显示可选操作"
+          },
+          {
+            "display": "已选择",
+            "action": "重新展开",
+            "result": "选中后收起菜单"
+          }
+        ]
+      }
+    },
+    "TKPermissionKit": {
+      "title": "系统权限管理",
+      "summary": "集中查询和申请相机、麦克风、相册等系统权限。",
+      "usage": "例如先用 TKPermissionCamera 的 checkAuth 判断相机权限。宿主需要配置对应用途说明，并处理拒绝授权的情况。",
+      "demo": {
+        "kind": "shield",
+        "topic": "权限请求",
+        "states": [
+          {
+            "display": "未询问",
+            "action": "发起请求",
+            "result": "首次获取状态"
+          },
+          {
+            "display": "请求中",
+            "action": "模拟允许",
+            "result": "系统等待用户选择"
+          },
+          {
+            "display": "已允许",
+            "action": "重置",
+            "result": "宿主收到授权结果"
+          }
+        ]
+      }
+    }
+  }
+}

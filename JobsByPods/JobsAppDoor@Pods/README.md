@@ -36,7 +36,66 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：136（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：169（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**登录与注册模板**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsAppDoor/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+以同一套配置切换登录、注册和密码找回界面，按需加入手机号或图形验证码。
+
+**适用环境**　`JobsAppDoor 1.0.0` · `iOS 12.0 及以上`　[JobsAppDoor.podspec](./JobsAppDoor.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[Masonry](https://github.com/SnapKit/Masonry)、[ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC)、[ZFPlayer](https://github.com/renzifeng/ZFPlayer)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsMakes](../JobsMakes@Pods/官网/index.html)、[JobsModel](../JobsModel@Pods/官网/index.html)、[JobsModelDSL](../JobsModelDSL@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)、[JobsBaseUI](../JobsBaseUI@Pods/官网/index.html)、[UIBaseTextFieldDSL](../UIBaseTextFieldDSL@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsCountdownBtn](../JobsCountdownBtn@Pods/官网/index.html)、[JobsOCGraphicCaptcha](../JobsOCGraphicCaptcha@Pods/官网/index.html)、[JobsOCKeyboardMgr](../JobsOCKeyboardMgr@Pods/官网/index.html)、[JobsByOCPods](../JobsByOCPods@Pods/官网/index.html)、[JobsOCTools](../JobsOCTools@Pods/官网/index.html)、[JobsHotLabel](../JobsHotLabel@Pods/官网/index.html)、[JobsDeviceInfo](../JobsDeviceInfo@Pods/官网/index.html)、[JobsOCProtocols](../JobsOCProtocols@Pods/官网/index.html)、[JobsLanMgr](../JobsLanMgr@Pods/官网/index.html)、[JobsOCCountryCodeCtrl](../JobsOCCountryCodeCtrl@Pods/官网/index.html)、[JobsFuseAnimation](../JobsFuseAnimation@Pods/官网/index.html)、[ZFPlayerExtra](../ZFPlayerExtra@Pods/官网/index.html)、[XYColorOC](https://github.com/RayJiang16/XYColor)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsAppDoor', :path => './JobsByPods/JobsAppDoor@Pods'
+```
+
+**调用示例**　示例从导航栈中的控制器打开默认风格。短信下发和身份验证仍需对接业务服务。
+
+```objc
+#import <JobsAppDoor/JobsAppDoor.h>
+
+JobsAppDoorConfig *config = JobsAppDoorConfig.defaultConfig();
+config.registerConfig.showsMobileBinding = YES;
+JobsAppDoorVC *page = [[JobsAppDoorVC alloc] initWithConfiguration:config];
+[self.navigationController pushViewController:page animated:YES];
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsAppDoor"]
+  P --> A["JobsAppDoorConfig"]
+  A --> B["JobsAppDoorVC 组装表单"]
+  P -.-> D["Masonry · ReactiveObjC 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["注册选项"] --> B["JobsAppDoorConfig"] --> C["JobsAppDoorVC 组装表单"] --> D["展示认证页面"]
+```
+
+**数据库与版本**　登录表单展示和输入保留在页面中，账号及登录凭据的存储由宿主负责，不独立建业务库。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsAppDoor.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsAppDoor.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsAppDoor@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 1 项，失败 0，跳过 0。检查验证码长度及大小写规则是否按配置生效。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「JobsAppDoorVC 组装表单 → 展示认证页面」。** |
+<!-- /component-guide -->
 
 > `JobsAppDoor` 将 `JobsAppDoorVC` 和 `JobsAppDoorVC_Style2` 两套注册、登录、忘记密码模板收口为独立 Pod。外部只需选择页面风格并传入 `JobsAppDoorConfig`，不再直接组装内部视图。
 
@@ -78,14 +137,14 @@ Swift Package 构建通过模块资源包加载认证图片、Asset Catalog 和�
 第一套面板切换风格，使用默认基础注册表单：
 
 ```objc
-JobsAppDoorConfig *config = JobsAppDoorConfig.defaultConfig;
+JobsAppDoorConfig *config = JobsAppDoorConfig.defaultConfig();
 JobsAppDoorVC *vc = [[JobsAppDoorVC alloc] initWithConfiguration:config];
 ```
 
 第二套卡片横滑风格，开启手机绑定和图形验证码：
 
 ```objc
-JobsAppDoorConfig *config = JobsAppDoorConfig.fullConfig;
+JobsAppDoorConfig *config = JobsAppDoorConfig.fullConfig();
 JobsAppDoorVC_Style2 *vc = [[JobsAppDoorVC_Style2 alloc] initWithConfiguration:config];
 ```
 
@@ -94,7 +153,7 @@ JobsAppDoorVC_Style2 *vc = [[JobsAppDoorVC_Style2 alloc] initWithConfiguration:c
 ## <span id="jobs-toc-heading-5" data-jobs-toc="v2">四、可选手机绑定 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```objc
-JobsAppDoorConfig *config = JobsAppDoorConfig.defaultConfig;
+JobsAppDoorConfig *config = JobsAppDoorConfig.defaultConfig();
 config.registerConfig.showsMobileBinding = YES;
 ```
 
@@ -112,9 +171,9 @@ config.registerConfig.showsMobileBinding = YES;
 | 数字 + 英文（含大小写）+ 中文 | `allCharactersConfig` |
 
 ```objc
-JobsAppDoorConfig *config = JobsAppDoorConfig.defaultConfig;
+JobsAppDoorConfig *config = JobsAppDoorConfig.defaultConfig();
 config.registerConfig.showsGraphicCaptcha = YES;
-config.registerConfig.graphicCaptchaConfig = JobsAppDoorGraphicCaptchaConfig.numberAndEnglishConfig;
+config.registerConfig.graphicCaptchaConfig = JobsAppDoorGraphicCaptchaConfig.numberAndEnglishConfig();
 ```
 
 验证码长度和大小写校验策略可继续细化：

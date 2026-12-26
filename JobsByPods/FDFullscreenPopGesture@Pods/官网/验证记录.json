@@ -1,0 +1,21 @@
+{
+  "package": "FDFullscreenPopGesture@Pods",
+  "hostTests": [],
+  "digest": "2a2c4363d6a620382bbe938f065c018a90a8c13be313d3762733ec0e7bc69eb7",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证不同导航控制器的全屏返回手势配置互不影响。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testKeepsGestureConfigurationScopedToEachNavigationController"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme FDFullscreenPopGesture-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

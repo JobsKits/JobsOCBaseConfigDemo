@@ -1,0 +1,25 @@
+{
+  "package": "JobsBluetooth@Pods",
+  "hostTests": [],
+  "digest": "555f5eafd858480501299a580d985159d695f010e7c8f1aaaf1d49db34b6f593",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "通过模拟连接验证蓝牙分包、逐包确认、超时取消和过期响应隔离。",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testACKErrorPropagatesOnceAndOldPeripheralACKCannotAdvance",
+        "testFirstMockConnectionClearsOldCharacteristicsAndCancelsOnce",
+        "testMatchedResponseBeforeFinalACKDoesNotCompleteEarly",
+        "testMatcherTimeoutAndCancellationCompleteOnce",
+        "testNativeMTUChunksWaitForEachACKBeforeCompleting"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsBluetooth-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "package": "JobsAppIconRibbon@Pods",
+  "hostTests": [],
+  "digest": "e7592f220d50d6995116524f4b250c96fa9876897e98b3348b71015822ab6229",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "macOS 27.3.1 · Xcode 27.3",
+      "kind": "图标构建检查",
+      "scope": "验证图标生成、原子替换、无效输入防护，以及设备与模拟器并发构建时的资源隔离。",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "first render, atomic replacement, missing image, traversal, unsafe prefix, alias, staging cleanup",
+        "complete derived catalogs, source freeze, repeat build, atomic failure preservation, alias guards and actual build wrapper",
+        "concurrent device and simulator builds share the configuration icon without changing source assets"
+      ],
+      "root": "OC 基础工程",
+      "command": "ruby JobsByPods/JobsAppIconRibbon@Pods/Tests/run_regression.rb"
+    }
+  ]
+}

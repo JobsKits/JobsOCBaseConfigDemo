@@ -1,0 +1,21 @@
+{
+  "package": "JobsOCNumberStepper@Pods",
+  "hostTests": [],
+  "digest": "11732a83bb3a3f8dfb6be98bf2575bbf565ac81df27d1d1127ec55c60fb1f4e6",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证步进器的链式配置保持数值同步且不越界。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testStepperChainsSynchronizeAndStayWithinBounds"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCNumberStepper-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

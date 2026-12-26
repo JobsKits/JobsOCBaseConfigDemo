@@ -1,0 +1,21 @@
+{
+  "package": "JobsOCDefs@Pods",
+  "hostTests": [],
+  "digest": "4e8992f4fc2437583d7c3bd0d6980f7055017a72de4f888d10e24b22b06c3001",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证默认值辅助方法会保留有效输入。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testFallbackHelpersPreserveValidValues"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCDefs-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

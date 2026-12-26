@@ -35,7 +35,66 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：104（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：137（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**多级评论列表**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCComment/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+将评论和子回复排成分层列表，可按不同内容页面切换评论布局。
+
+**适用环境**　`JobsOCComment 1.0.0` · `iOS 12.0 及以上`　[JobsOCComment.podspec](./JobsOCComment.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[Masonry](https://github.com/SnapKit/Masonry)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsBaseUI](../JobsBaseUI@Pods/官网/index.html)、[JobsMakes](../JobsMakes@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsOCRefresher](../JobsOCRefresher@Pods/官网/index.html)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsOCComment', :path => './JobsByPods/JobsOCComment@Pods'
+```
+
+**调用示例**　items 为 JobsOCCommentModel 数组，子回复放在对应父评论中。分页请求和数据更新由宿主负责。
+
+```objc
+#import <JobsOCComment/JobsOCComment.h>
+
+JobsOCCommentConfig *config = JobsOCCommentConfig.defaultConfig();
+config.byMode(JobsOCCommentModeCustom);
+JobsOCCommentView *comments = [[JobsOCCommentView alloc] initWithConfig:config];
+comments.byComments(items);
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsOCComment"]
+  P --> A["JobsOCCommentConfig"]
+  A --> B["按回复层级设置缩进"]
+  P -.-> D["Masonry · JobsBlock 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["评论树"] --> B["JobsOCCommentConfig"] --> C["按回复层级设置缩进"] --> D["JobsOCCommentView"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsOCComment.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsOCComment.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsOCComment@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 1 项，失败 0，跳过 0。验证外部数组修改不会改变既有评论回复树。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「按回复层级设置缩进 → JobsOCCommentView」。** |
+<!-- /component-guide -->
 
 > 这份自述用于记录 `JobsOCComment` 在 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的职责边界、目录结构、依赖关系和验证方式。
 
@@ -48,7 +107,7 @@
 | 版本 | `1.0.0` |
 | 平台 | `ios 12.0` |
 | 摘要 | Comment list component for Jobs Objective-C projects. |
-| 首页 | [https://example.local/JobsOCComment](https://example.local/JobsOCComment) |
+| 首页 | [组件官网](./官网/index.html) |
 | 许可证 | `MIT / LICENSE` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
 | podspec | `JobsByPods/JobsOCComment@Pods/JobsOCComment.podspec` |
@@ -111,7 +170,7 @@ JobsOCComment@Pods/
 ```
 
 ```objc
-JobsOCCommentConfig *config = JobsOCCommentConfig.defaultConfig;
+JobsOCCommentConfig *config = JobsOCCommentConfig.defaultConfig();
 config.mode = JobsOCCommentModeCustom;
 config.commentSelectedBlock = ^(id _Nullable data) {
     NSLog(@"comment = %@", data);

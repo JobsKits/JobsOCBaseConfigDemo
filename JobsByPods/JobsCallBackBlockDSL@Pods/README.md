@@ -29,7 +29,69 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：54（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：90（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**对象回调链式配置**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsCallBackBlockDSL/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+用链式方法把字符串、手势等不同签名的回调绑定到对象，再由事件源触发。
+
+**适用环境**　`JobsCallBackBlockDSL 1.0.0` · `iOS 12.0 及以上`　[JobsCallBackBlockDSL.podspec](./JobsCallBackBlockDSL.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsCallBackBlockDSL', :path => './JobsByPods/JobsCallBackBlockDSL@Pods'
+```
+
+**调用示例**　label 是页面中的 UILabel。回调由 source 持有，若需引用 source 本身要避免形成循环引用。
+
+```objc
+#import <JobsCallBackBlockDSL/JobsCallBackBlockDSL.h>
+
+NSObject *source = [NSObject new];
+source.byStringBlock(^(__kindof NSString *text) {
+    label.text = text;
+});
+if (source.stringBlock) {
+    source.stringBlock(@"已完成");
+}
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsCallBackBlockDSL"]
+  P --> A["byStringBlock"]
+  A --> B["保存到 NSObject 关联属性"]
+  P -.-> D["JobsBlock · JobsOCDefs"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["绑定字符串回调"] --> B["byStringBlock"] --> C["保存到 NSObject 关联属性"] --> D["事件触发更新标签"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsCallBackBlockDSL.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsCallBackBlockDSL.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsCallBackBlockDSL@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 2 项，失败 0，跳过 0。验证回调绑定到各自对象，且对象释放后调用已保存的设置方法仍然安全。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「保存到 NSObject 关联属性 → 事件触发更新标签」。** |
+<!-- /component-guide -->
 
 > 中文架构入口：[架构脉络与关键设计](#jobs-architecture)。
 

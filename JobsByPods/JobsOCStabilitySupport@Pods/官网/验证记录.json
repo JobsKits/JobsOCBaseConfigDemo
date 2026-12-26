@@ -1,0 +1,21 @@
+{
+  "package": "JobsOCStabilitySupport@Pods",
+  "hostTests": [],
+  "digest": "c3586873eb364b4983fc1df2706c5e2659c51e2381e7d8b691f7d14bc73fe8cb",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证非窗口场景不会额外创建窗口。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testNonWindowSceneDoesNotAllocateAWindow"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCStabilitySupport-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

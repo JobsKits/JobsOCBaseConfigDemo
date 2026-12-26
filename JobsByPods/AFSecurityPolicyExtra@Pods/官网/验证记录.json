@@ -1,0 +1,21 @@
+{
+  "package": "AFSecurityPolicyExtra@Pods",
+  "hostTests": [],
+  "digest": "4f98da671fe1578479c6c65db2d53ac5ee220b7063b1df368fcfb6d2e401f646",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "检查安全策略是否保留指定的证书锁定模式及默认信任设置。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testFactoryRetainsRequestedPinningAndTrustDefaults"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme AFSecurityPolicyExtra-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

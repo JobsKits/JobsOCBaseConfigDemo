@@ -1,0 +1,21 @@
+{
+  "package": "SZTextViewExtra@Pods",
+  "hostTests": [],
+  "digest": "d126564370142b585887857c26d3d8a812845c41b16a01a7e225c49b9a363b12",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证文本和外观链式设置始终返回同一个文本视图。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testTextAndAppearanceChainReturnTheSameTextView"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme SZTextViewExtra-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

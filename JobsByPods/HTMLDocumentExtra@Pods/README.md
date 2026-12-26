@@ -46,7 +46,64 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：96（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：127（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**HTML 内容提取**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/HTMLDocumentExtra/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+将 HTML 摘要转为适合展示的纯文本，也可按原始 HTML 创建文档对象。
+
+**适用环境**　`HTMLDocumentExtra 1.0.0` · `iOS 12.0 及以上`　[HTMLDocumentExtra.podspec](./HTMLDocumentExtra.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[HTMLReader](https://github.com/nolanw/HTMLReader)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'HTMLDocumentExtra', :path => './JobsByPods/HTMLDocumentExtra@Pods'
+```
+
+**调用示例**　示例适合可信的短 HTML，解析失败时回退为空字符串。结构化查询可改用 HTMLDocument.initBy。
+
+```objc
+#import <HTMLDocumentExtra/HTMLDocumentExtra.h>
+
+NSString *html = @"<p>今日<b>已发货</b></p>";
+NSString *summary = HTMLDocument.formatHTML(html) ?: @"";
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["HTMLDocumentExtra"]
+  P --> A["formatHTML"]
+  A --> B["解析 UTF-8 富文本"]
+  P -.-> D["HTMLReader · JobsBlock 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["HTML 字符串"] --> B["formatHTML"] --> C["解析 UTF-8 富文本"] --> D["纯文本摘要"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | HTMLDocumentExtra.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | HTMLDocumentExtra.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/HTMLDocumentExtra@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 1 项，失败 0，跳过 0。验证解析后的文本会移除 HTML 标签并解码字符实体。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「解析 UTF-8 富文本 → 纯文本摘要」。** |
+<!-- /component-guide -->
 
 > 这份自述用于记录 `HTMLDocumentExtra` 在 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的职责边界、目录结构、依赖关系和验证方式。
 
@@ -59,7 +116,7 @@
 | 版本 | `1.0.0` |
 | 平台 | `ios 12.0` |
 | 摘要 | HTMLReader document helpers for Jobs. |
-| 首页 | [https://example.local/HTMLDocumentExtra](https://example.local/HTMLDocumentExtra) |
+| 首页 | [组件官网](./官网/index.html) |
 | 许可证 | `MIT / LICENSE` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
 | podspec | `JobsByPods/HTMLDocumentExtra@Pods/HTMLDocumentExtra.podspec` |

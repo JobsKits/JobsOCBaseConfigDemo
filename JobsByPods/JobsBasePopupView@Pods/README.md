@@ -47,7 +47,66 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：116（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：149（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**双按钮弹窗基类**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsBasePopupView/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+从 UIViewModel 读取主副标题和背景样式，构建带两个操作按钮的弹窗内容。
+
+**适用环境**　`JobsBasePopupView 1.0.0` · `iOS 12.0 及以上`　[JobsBasePopupView.podspec](./JobsBasePopupView.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[JobsModelDSL](../JobsModelDSL@Pods/官网/index.html)、[JobsMakes](../JobsMakes@Pods/官网/index.html)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)、[JobsClass](../JobsClass@Pods/官网/index.html)、[WHToastExtra](../WHToastExtra@Pods/官网/index.html)、[JobsAppTools](../JobsAppTools@Pods/官网/index.html)、[JobsDeviceInfo](../JobsDeviceInfo@Pods/官网/index.html)、[JobsStringUtils](../JobsStringUtils@Pods/官网/index.html)、[JobsRichTextUtils](../JobsRichTextUtils@Pods/官网/index.html)、[JobsOCRuntimeKits](../JobsOCRuntimeKits@Pods/官网/index.html)、[JobsLanMgr](../JobsLanMgr@Pods/官网/index.html)、[Masonry](https://github.com/SnapKit/Masonry)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsBasePopupView', :path => './JobsByPods/JobsBasePopupView@Pods'
+```
+
+**调用示例**　model 为已设置 textModel 和 subTextModel 的 UIViewModel。示例只挂载弹窗内容，遮罩和位置由宿主管理。
+
+```objc
+#import <JobsBasePopupView/JobsBasePopupViewHeader.h>
+
+CGSize size = JobsBasePopupView.viewSizeByModel(model);
+JobsBasePopupView *popup = [[JobsBasePopupView alloc] initWithFrame:(CGRect){CGPointZero, size}];
+popup.jobsRichViewByModel(model);
+[self.view addSubview:popup];
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsBasePopupView"]
+  P --> A["jobsRichViewByModel"]
+  A --> B["填充标题与背景"]
+  P -.-> D["JobsModelDSL · JobsMakes 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["弹窗模型"] --> B["jobsRichViewByModel"] --> C["填充标题与背景"] --> D["双按钮内容视图"]
+```
+
+**数据库与版本**　内部视图辅助代码可读取本地图片，网络图片缓存沿用 SDWebImage 配置，不独立建业务库。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsBasePopupView.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsBasePopupView.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsBasePopupView@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 1 项，失败 0，跳过 0。验证弹窗应用调用方传入的背景。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「填充标题与背景 → 双按钮内容视图」。** |
+<!-- /component-guide -->
 
 > 这份自述用于记录 `JobsBasePopupView` 在 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的职责边界、目录结构、依赖关系和验证方式。
 
@@ -62,7 +121,7 @@
 | 版本 | `1.0.0` |
 | 平台 | `ios 12.0` |
 | 摘要 | Base popup view component for Jobs projects. |
-| 首页 | [https://example.local/JobsBasePopupView](https://example.local/JobsBasePopupView) |
+| 首页 | [组件官网](./官网/index.html) |
 | 许可证 | `MIT / LICENSE` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
 | podspec | `JobsByPods/JobsBasePopupView@Pods/JobsBasePopupView.podspec` |

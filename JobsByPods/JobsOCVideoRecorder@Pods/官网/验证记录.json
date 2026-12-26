@@ -1,0 +1,21 @@
+{
+  "package": "JobsOCVideoRecorder@Pods",
+  "hostTests": [],
+  "digest": "6a54304de7574cb6ab66c1da8efb6bd5e11ac29b035619461927c3d3fba84755",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证录像收尾期间拒绝新会话，并检查并发清理媒体格式描述。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testFinishingRejectsNewSessionAndFormatDescriptionsCanBeClearedConcurrently"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCVideoRecorder-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

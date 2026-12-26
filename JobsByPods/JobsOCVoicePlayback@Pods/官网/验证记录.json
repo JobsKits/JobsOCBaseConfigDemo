@@ -1,0 +1,21 @@
+{
+  "package": "JobsOCVoicePlayback@Pods",
+  "hostTests": [],
+  "digest": "8c16b1397bc1f405e62150e5400c21294aae9a4a0377490f9217b7eb88a9ca4b",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证音频资源缺失时不会启动播放。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testMissingAudioDoesNotStartPlayback"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCVoicePlayback-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

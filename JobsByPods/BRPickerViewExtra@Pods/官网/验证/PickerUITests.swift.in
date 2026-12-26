@@ -1,0 +1,62 @@
+//
+//  PickerUITests.swift
+//  PickerUITests
+//
+//  Created by Jobs on 2026年12月26日，星期六.
+//
+
+import XCTest
+
+@MainActor
+final class PickerUITests: XCTestCase {
+
+    private func exercise(
+        button: String,
+        result: String,
+        cancelled: String
+    ) {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+        defer {
+            app.terminate()
+        }
+        let wheel = app.pickerWheels.firstMatch
+        XCTAssertTrue(wheel.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["配送方式"].exists)
+        XCTAssertTrue(String(describing: wheel.value).contains("快递"))
+        wheel.swipeUp()
+        let predicate = NSPredicate(format: "label == %@",
+                                    "自提 1")
+        let selection = XCTNSPredicateExpectation(predicate: predicate,
+                                                  object: app.staticTexts["change"])
+        XCTAssertEqual(XCTWaiter.wait(for: [selection],
+                                     timeout: 5),
+                       .completed)
+        XCTAssertTrue(String(describing: wheel.value).contains("自提"))
+        let received = app.staticTexts["result"]
+        let cancel = app.staticTexts["cancel"]
+        XCTAssertEqual(received.label,
+                       "0")
+        XCTAssertEqual(cancel.label,
+                       "0")
+        app.buttons[button].tap()
+        XCTAssertTrue(wheel.waitForNonExistence(timeout: 5))
+        XCTAssertEqual(received.label,
+                       result)
+        XCTAssertEqual(cancel.label,
+                       cancelled)
+    }
+
+    func testScrollThenConfirm() {
+        exercise(button: "选定",
+                 result: "1 自提 1",
+                 cancelled: "0")
+    }
+
+    func testScrollThenCancel() {
+        exercise(button: "取消",
+                 result: "0",
+                 cancelled: "1")
+    }
+}

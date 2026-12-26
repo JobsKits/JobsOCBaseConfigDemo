@@ -46,7 +46,68 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：105（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：140（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**选择器样式与数据源**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/BRPickerViewExtra/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+为单列文本选择器设置标题、选项和确认按钮文案。
+
+**适用环境**　`BRPickerViewExtra 1.0.1` · `iOS 12.0 及以上`　[BRPickerViewExtra.podspec](./BRPickerViewExtra.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[XYColorOC](https://github.com/RayJiang16/XYColor)、[BRPickerView](https://github.com/agiapp/BRPickerView)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsModelDSL](../JobsModelDSL@Pods/官网/index.html)、[JobsMakes](../JobsMakes@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsLanMgr](../JobsLanMgr@Pods/官网/index.html)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'BRPickerViewExtra', :path => './JobsByPods/BRPickerViewExtra@Pods'
+```
+
+**调用示例**　展示前按当前 BRPickerView 版本设置 singleResultBlock。旧版结果模型需迁移到 BRTextModel。
+
+```objc
+#import <BRPickerViewExtra/BRPickerViewExtra.h>
+
+BRPickerStyle *style = [BRPickerStyle new];
+style.byDoneBtnTitle(@"选定");
+BRTextPickerView *picker = BRTextPickerView.initBy(BRTextPickerComponentSingle)
+    .byTitle(@"配送方式")
+    .byDataSourceArr(@[@"快递", @"自提"])
+    .byPickerStyle(style);
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["BRPickerViewExtra"]
+  P --> A["BRTextPickerView"]
+  A --> B["绑定样式与数据源"]
+  P -.-> D["XYColorOC · BRPickerView 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["备选文本"] --> B["BRTextPickerView"] --> C["绑定样式与数据源"] --> D["单列选择器"]
+```
+
+**数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
+
+**工程评分 · 接入就绪度 100/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | BRPickerViewExtra.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | BRPickerViewExtra.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/BRPickerViewExtra@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 1 项，失败 0，跳过 0。验证选择器外观配置能同时更新两项颜色属性。 |
+| 应用联验 | 5 / 5 | 2026-12-26 · Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64。在隔离的 Objective-C 应用中用 Extra 设置配送标题、数据源和按钮文案。XCUITest 将快递滑到自提，BRPickerView 的 singleChangeBlock 返回自提和索引 1。点选定只触发一次 singleResultBlock，点取消只触发一次 cancelBlock，两次都关闭面板。2 项通过，无失败或跳过，未覆盖主应用与真机。 |
+<!-- /component-guide -->
 
 > 这份自述用于记录 `BRPickerViewExtra` 在 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的职责边界、目录结构、依赖关系和验证方式。
 
@@ -61,7 +122,7 @@
 | 版本 | `1.0.1` |
 | 平台 | `ios 12.0` |
 | 摘要 | BRPickerView category extensions for Jobs projects. |
-| 首页 | [https://example.local/BRPickerViewExtra](https://example.local/BRPickerViewExtra) |
+| 首页 | [组件官网](./官网/index.html) |
 | 许可证 | `MIT / LICENSE` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
 | podspec | `JobsByPods/BRPickerViewExtra@Pods/BRPickerViewExtra.podspec` |

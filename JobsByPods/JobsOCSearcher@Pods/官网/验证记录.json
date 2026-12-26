@@ -1,0 +1,26 @@
+{
+  "package": "JobsOCSearcher@Pods",
+  "hostTests": [],
+  "digest": "d0c814321cf7ec8901ddfb2358f184426d3002273fcddda935cd80c620a52ae6",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证搜索历史隔离、查询回调、语言切换和原生输入框布局。默认测试宿主缺英文表，首轮跳过 1 项。载入 Demo 的英文和简体中文表后复跑 6 项均通过。",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testSearcherConfigRefreshPreservesQueryAndCustomField",
+        "testSearcherHistoryIsolationAndLegacyStorage",
+        "testSearcherLaysOutVisibleNativeInput",
+        "testSearcherQueryCallbacksAndResultsAreIndependent",
+        "testSearcherSameConfigReloadsCurrentLanguage",
+        "testSearcherUsesNativeAttributedTextForRendering"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild build-for-testing -project Pods/Pods.xcodeproj -scheme JobsOCSearcher-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" &&\napp=\"build/Debug-iphonesimulator/AppHost-JobsOCSearcher-Unit-Tests.app\" &&\nfor lang in en zh-Hans; do\n  mkdir -p \"$app/$lang.lproj\" &&\n  cp \"JobsOCBaseConfigDemo/其他/Resources/语言包/$lang.lproj/Localizable.strings\" \"$app/$lang.lproj/Localizable.strings\" || exit 1\ndone &&\ncodesign --force --sign - --timestamp=none \"$app\" &&\nxcodebuild test-without-building -xctestrun build/JobsOCSearcher-Unit-Stability_iphonesimulator27.3-arm64.xctestrun -parallel-testing-enabled NO -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\""
+    }
+  ]
+}

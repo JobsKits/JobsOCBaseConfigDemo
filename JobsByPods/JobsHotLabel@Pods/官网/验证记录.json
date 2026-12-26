@@ -1,0 +1,21 @@
+{
+  "package": "JobsHotLabel@Pods",
+  "hostTests": [],
+  "digest": "6d345e1569f54f6b92cc3159295b0681eed477474781e4e570779485b70b556d",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证单行标签支持空数据源。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testSingleLineAcceptsAnEmptyDataSource"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsHotLabel-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

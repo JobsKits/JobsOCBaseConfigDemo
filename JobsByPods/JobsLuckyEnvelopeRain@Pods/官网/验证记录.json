@@ -1,0 +1,21 @@
+{
+  "package": "JobsLuckyEnvelopeRain@Pods",
+  "hostTests": [],
+  "digest": "4d451b6aa085b07c469c3524950684f591ef55b8bed0556fb8a5d22827dd7065",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证红包尺寸和生成数量上限可独立复制。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testCopiesPacketSizeAndSpawnLimitIndependently"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsLuckyEnvelopeRain-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

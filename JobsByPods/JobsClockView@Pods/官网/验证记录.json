@@ -1,0 +1,23 @@
+{
+  "package": "JobsClockView@Pods",
+  "hostTests": [],
+  "digest": "84dc3f32e87a09ba48a953c831b824911edb0243248b163920f7c961fb08b313",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证时钟释放时定时器停止，延迟启动也无法重新激活已释放的时钟。",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testRunningClockReleaseStopsAlreadyCreatedTimer",
+        "testSavedAndQueuedStartCannotReviveReleasedClock",
+        "testUnstartedClockReleasesWithoutCreatingTimer"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsClockView-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

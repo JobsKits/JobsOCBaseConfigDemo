@@ -1,0 +1,21 @@
+{
+  "package": "JobsPresentTransitionMgr@Pods",
+  "hostTests": [],
+  "digest": "58d15067dcbb7633ec7e4edff8aa53950ca6c776be7f447a06c1b2d4c80c1427",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证链式配置后仍保留所选的弹出转场设置。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testTransitionSettingsSurviveChaining"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsPresentTransitionMgr-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "package": "JobsTimeUtils@Pods",
+  "hostTests": [],
+  "digest": "02ac75f769f542146dcff346238775972d1594108ae72ceb8b0e76b945052d81",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证指定日期格式、时间戳单位及零值与无效时间间隔的区分。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testExplicitFormatAndZeroVersusInvalidInterval",
+        "testTimestampUnitsAndInvalidFailClosed"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsTimeUtils-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

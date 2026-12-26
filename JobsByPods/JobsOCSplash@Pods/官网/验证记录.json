@@ -1,0 +1,39 @@
+{
+  "package": "JobsOCSplash@Pods",
+  "hostTests": [],
+  "digest": "a69b89e6782bbe133cd63c162854dc8732e243ece650e7ff4a94acf242eb228a",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证启动图缓存替换与淘汰、重试上限、GIF 输入校验和共享下载独立取消。",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testAtomicReplacementAndEmptyFileDoesNotEraseCache",
+        "testCacheEvictsOldestFilesWithinLogicalByteLimit",
+        "testGIFDecoderRejectsInvalidAndOversizedEncodedContent",
+        "testRetryBudgetTerminatesAndCompletesOnceWithoutNetwork",
+        "testSharedImageTransferHasIndependentCancellationAndIgnoresOldCompletion"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCSplash-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    },
+    {
+      "date": "2026-12-26",
+      "environment": "macOS 27.3.1 · Xcode 27.3",
+      "kind": "Ruby 回归",
+      "scope": "独立运行 Tests/run_regression.rb，按通过组统计。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "production URL coalescing, subscriber isolation, last-subscriber cancel, stale completion; no network access"
+      ],
+      "root": "OC 基础工程",
+      "command": "ruby JobsByPods/JobsOCSplash@Pods/Tests/run_regression.rb"
+    }
+  ]
+}

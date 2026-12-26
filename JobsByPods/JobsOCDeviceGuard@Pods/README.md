@@ -22,7 +22,65 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：72（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：104（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**设备风险报告**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCDeviceGuard/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+按检测类别汇总设备环境信号，供宿主在启动或进入敏感业务前作出限制决策。
+
+**适用环境**　`JobsOCDeviceGuard 1.0.0` · `iOS 12.0 及以上`　[JobsOCDeviceGuard.podspec](./JobsOCDeviceGuard.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsOCDeviceGuard', :path => './JobsByPods/JobsOCDeviceGuard@Pods'
+```
+
+**调用示例**　此处只生成报告。是否阻断由宿主决定，未命中风险也不能证明设备安全。
+
+```objc
+#import <JobsOCDeviceGuard/JobsOCDeviceGuard.h>
+
+JobsOCDeviceGuardConfiguration *config = JobsOCDeviceGuardConfiguration.defaultConfiguration();
+JobsOCDeviceGuardReport *report =
+    [JobsOCDeviceGuardDetector detectWithConfiguration:config];
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsOCDeviceGuard"]
+  P --> A["JobsOCDeviceGuardDetector"]
+  A --> B["按类别汇总证据"]
+  P -.-> D["JobsBlock · JobsOCDefs"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["检测配置"] --> B["JobsOCDeviceGuardDetector"] --> C["按类别汇总证据"] --> D["返回设备风险报告"]
+```
+
+**数据库与版本**　检测器可检查路径并尝试创建和清理临时探测文件，检测结果交给调用方，不独立建业务库。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsOCDeviceGuard.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsOCDeviceGuard.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsOCDeviceGuard@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 7 项，失败 0，跳过 0。验证设备风险信号分类去重、阈值限制、证据不足处理和主线程单次回调。 |
+| 应用联验 | 0 / 5 |  **待验证不同实际设备上的检测信号与误报。** |
+<!-- /component-guide -->
 
 > [**Objective-C**](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) 设备安全检测组件，将可观察证据、检测完成状态和业务建议分开输出。配套 <u>[**Swift**](https://www.swift.org/)</u> 实现为 `JobsSwiftDeviceGuard`，采用同一判定口径。
 
@@ -88,7 +146,7 @@ if (JobsOCDeviceGuardLaunchGate.prepare().blocked) {
 pod 'JobsOCDeviceGuard', :path => './JobsByPods/JobsOCDeviceGuard@Pods'
 ```
 
-组件直接依赖 `JobsBlock`（配置 DSL 类型）和 `JobsOCDefs`（属性宏），不依赖 Jobs UI 组件。`JobsBlock` 只前向声明配置类，不反向依赖此 Pod。OC 老工程使用相同源码，放在主工程 `OCBaseConfig/JobsMixFunc/JobsOCDeviceGuard`，不添加本 Pod 依赖。
+组件直接依赖 `JobsBlock`（配置 DSL 类型）和 `JobsOCDefs`（属性宏），不依赖 Jobs UI 组件。`JobsBlock` 只前向声明配置类，不反向依赖此 Pod。OC `main` 分支使用相同源码，放在主工程 `OCBaseConfig/JobsMixFunc/JobsOCDeviceGuard`，不添加本 Pod 依赖。
 
 调用文件头通过聚合头导入：
 

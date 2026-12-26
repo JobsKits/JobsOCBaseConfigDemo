@@ -1,0 +1,21 @@
+{
+  "package": "RACExtra@Pods",
+  "hostTests": [],
+  "digest": "e916e052fa2dceaf7bea9d3dd8b85d507b60d278eb3968bbe4711d2271d740df",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证键路径宏仅生成属性路径。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testKeyPathMacroEmitsOnlyThePropertyPath"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme RACExtra-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

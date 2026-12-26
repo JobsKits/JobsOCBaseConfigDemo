@@ -1,0 +1,38 @@
+{
+  "package": "BRPickerViewExtra@Pods",
+  "hostTests": [
+    "JobsByPods/BRPickerViewExtra@Pods/官网/验证/PickerHost.m.in",
+    "JobsByPods/BRPickerViewExtra@Pods/官网/验证/PickerUITests.swift.in",
+    "JobsByPods/BRPickerViewExtra@Pods/官网/验证/Verify.rb"
+  ],
+  "digest": "622282d1b7ad1785650922603ce575ff9f7af99bdac0eac30298428910667d1f",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证选择器外观配置能同时更新两项颜色属性。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testPickerAppearanceWritesBothColorProperties"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme BRPickerViewExtra-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ],
+  "integration": {
+    "date": "2026-12-26",
+    "environment": "Xcode 27.3 · iPhone 17 模拟器 · iOS 27.3 · Debug arm64",
+    "scope": "在隔离的 Objective-C 应用中用 Extra 设置配送标题、数据源和按钮文案。XCUITest 将快递滑到自提，BRPickerView 的 singleChangeBlock 返回自提和索引 1。点选定只触发一次 singleResultBlock，点取消只触发一次 cancelBlock，两次都关闭面板。2 项通过，无失败或跳过，未覆盖主应用与真机。",
+    "passed": true,
+    "root": "OC byPods 基础工程 · BRPickerViewExtra@Pods",
+    "prerequisites": "使用已安装依赖的 OC byPods 基础工程、Xcode、Ruby xcodeproj 和 iOS 17 以上模拟器。将 SIMULATOR_UDID 设为模拟器标识符，从本组件目录执行。",
+    "command": "ruby 官网/验证/Verify.rb",
+    "cases": [
+      "PickerUITests/testScrollThenConfirm()",
+      "PickerUITests/testScrollThenCancel()"
+    ]
+  }
+}

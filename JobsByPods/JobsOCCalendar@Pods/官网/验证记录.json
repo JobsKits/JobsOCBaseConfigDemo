@@ -1,0 +1,21 @@
+{
+  "package": "JobsOCCalendar@Pods",
+  "hostTests": [],
+  "digest": "578bf995b85a88b155874fa2fff6528fc737fca84571e04197a96bb4667d0d77",
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证取消已选日期后日历清空选中状态。",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testSelectingThenDeselectingDateClearsSelection"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCCalendar-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+    }
+  ]
+}

@@ -48,7 +48,64 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：113（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：144（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**屏幕方向与手势判断**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsAppTools/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+根据手势位移判断主方向，并集中保存设备方向与界面方向。
+
+**适用环境**　`JobsAppTools 1.0.0` · `iOS 12.0 及以上`　[JobsAppTools.podspec](./JobsAppTools.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[JobsModelDSL](../JobsModelDSL@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)、[JobsMakes](../JobsMakes@Pods/官网/index.html)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsOCProtocols](../JobsOCProtocols@Pods/官网/index.html)、[JobsLanMgr](../JobsLanMgr@Pods/官网/index.html)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsAppTools', :path => './JobsByPods/JobsAppTools@Pods'
+```
+
+**调用示例**　可传入平移手势的 translationInView 结果。设备物理方向与界面允许的旋转方向分别维护。
+
+```objc
+#import <JobsAppTools/JobsAppToolsHeader.h>
+
+CGPoint translation = CGPointMake(-90, 12);
+NSString *direction = JobsAppTool.directionByTranslation(translation);
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsAppTools"]
+  P --> A["directionByTranslation"]
+  A --> B["比较水平与垂直位移"]
+  P -.-> D["JobsModelDSL · JobsOCDSL 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["二维位移"] --> B["directionByTranslation"] --> C["比较水平与垂直位移"] --> D["方向字符串"]
+```
+
+**数据库与版本**　辅助分类支持按路径读取本地资源，调用方负责文件的保存与清理，不独立建业务库。
+
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsAppTools.podspec 标明版本和适用环境。 |
+| 入口与授权 | 15 / 15 | JobsAppTools.podspec 可查。LICENSE 可查。 |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsAppTools@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 2 项，失败 0，跳过 0。验证并发读取复用同一代实例，且并发销毁不会破坏已持有的实例。 |
+| 应用联验 | 0 / 5 |  **待验证宿主流程「比较水平与垂直位移 → 方向字符串」。** |
+<!-- /component-guide -->
 
 > 这份自述用于记录 `JobsAppTools` 在 Jobs 本地 [**CocoaPods**](https://cocoapods.org/) 体系里的职责边界、目录结构、依赖关系和验证方式。
 补充描述：JobsAppTools is a local Objective-C utility component library for Jobs projects.
@@ -63,7 +120,7 @@
 | 版本 | `1.0.0` |
 | 平台 | `ios 12.0` |
 | 摘要 | App utility tools for Jobs projects. |
-| 首页 | [https://example.local/JobsAppTools](https://example.local/JobsAppTools) |
+| 首页 | [组件官网](./官网/index.html) |
 | 许可证 | `MIT / LICENSE` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
 | podspec | `JobsByPods/JobsAppTools@Pods/JobsAppTools.podspec` |

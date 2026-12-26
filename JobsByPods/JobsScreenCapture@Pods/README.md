@@ -30,13 +30,70 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：66（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：97（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<!-- component-guide -->
+<span id="component-guide"></span>**视图截图与截屏观察**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsScreenCapture/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+
+生成指定视图的快照，并提供系统截屏通知观察、图片保存和敏感视图保护入口。
+
+**适用环境**　`JobsScreenCapture 1.0.0` · `iOS 12.0 及以上`　[JobsScreenCapture.podspec](./JobsScreenCapture.podspec)
+
+最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
+
+**清单依赖**　[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)、[JobsMakes](../JobsMakes@Pods/官网/index.html)、[Masonry](https://github.com/SnapKit/Masonry)。
+
+**接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
+
+```ruby
+pod 'JobsScreenCapture', :path => './JobsByPods/JobsScreenCapture@Pods'
+```
+
+**调用示例**　主线程中对已布局的视图调用。示例只取得图片，写入系统相册前另行处理权限。
+
+```objc
+#import <JobsScreenCapture/JobsScreenCapture.h>
+
+JobsScreenshotCapturer *capturer = [JobsScreenshotCapturer new];
+UIImage *snapshot = [capturer captureView:self.view afterScreenUpdates:YES];
+```
+
+**架构图**　[**Mermaid**](https://mermaid.js.org)
+
+```mermaid
+flowchart TD
+  H["iOS 宿主"] --> P["JobsScreenCapture"]
+  P --> A["JobsScreenshotCapturer"]
+  A --> B["按当前布局绘制快照"]
+  P -.-> D["JobsBlock · JobsOCDefs 等"]
+```
+
+**关键流程图**
+
+```mermaid
+flowchart LR
+  A["目标视图"] --> B["JobsScreenshotCapturer"] --> C["按当前布局绘制快照"] --> D["返回图片或空值"]
+```
+
+**数据库与版本**　截图先返回给调用方，选择保存且取得授权后才写入系统照片库，不独立建业务库。
+
+**工程评分 · 接入就绪度 90/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+
+| 维度 | 得分 / 满分 | 证据与扣分原因 |
+| --- | ---: | --- |
+| 发布信息 | 20 / 20 | JobsScreenCapture.podspec 标明版本和适用环境。 |
+| 入口与授权 | 10 / 15 | JobsScreenCapture.podspec 可查。 **包根未见独立许可证。** |
+| 宿主接入 | 20 / 20 | JobsByPods/JobsScreenCapture@Pods 已出现在宿主依赖清单。 |
+| 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
+| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 1 项，失败 0，跳过 0。验证空区域截图被拒绝，非空区域生成的图片尺寸与指定区域一致。 |
+| 应用联验 | 0 / 5 |  **待验证真机截屏通知与前后台切换。** |
+<!-- /component-guide -->
 
 > 中文架构入口：[架构脉络与关键设计](#jobs-architecture)。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、Pod 定位 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-`JobsScreenCapture` 是 Objective-C 新工程的自建本地 Pod，负责统一封装三类截屏能力：
+`JobsScreenCapture` 是 Objective-C `byPods` 分支的自建本地 Pod，负责统一封装三类截屏能力：
 
 - `JobsScreenshotCapturer` 主动渲染当前 `UIView` / `UIWindow` 并把截图保存到系统相册。
 - `JobsScreenshotObserver` 在系统完成截屏后通知业务层。
