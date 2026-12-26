@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="system" style="--primary:#a64223;--light:#ffaa85">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OC/JobsByPods · main · 组件库</title>
+<script>try{const v=localStorage.getItem('jobs-component-theme');if(['light','dark'].includes(v))document.documentElement.dataset.mode=v}catch{}</script>
+<link rel="stylesheet" href="./Site.css">
+<script defer src="./Three.js"></script>
+<script defer src="./Directory.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><strong>OC/JobsByPods</strong> <span class="branch">main</span></a>
+<nav aria-label="页内导航"><a href="#overview">统计概览</a><a href="#directory">组件目录</a><a href="#scope">收录说明</a><div class="jump" hidden><button aria-label="回到顶部"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l7-7 7 7m-7-7v16"/></svg></button><button aria-label="到底部"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l7 7 7-7m-7 7V4"/></svg></button></div></nav>
+<label class="theme" title="切换主题">
+<svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="system" d="M3 4h18v13H3zM8 21h8m-4-4v4"/><path class="light" d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/><path class="dark" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+<span class="theme-label" aria-hidden="true"><span class="system">跟随系统</span><span class="light">白天</span><span class="dark">黑夜</span></span>
+<svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+<select id="theme" aria-label="主题"><option value="system" selected>跟随系统</option><option value="light">白天</option><option value="dark">黑夜</option></select>
+</label>
+</div></header>
+<main class="wrap">
+<section class="hero" id="overview">
+<div><p class="eyebrow">Objective-C · 主工程集成</p><h1>OC main 组件库</h1>
+<p class="intro">查看本分支通过本地路径接入的依赖及使用示例。</p><div class="stats"><div class="stat"><strong>3</strong><span>收录组件</span></div><div class="stat"><strong>0</strong><span>本地自建</span></div><div class="stat"><strong>3</strong><span>手工接入</span></div></div></div>
+<figure class="plot" aria-label="功能分类分布">
+<div class="donut"><div class="flat" aria-hidden="true"></div><canvas aria-hidden="true"></canvas>
+<div class="center"><strong>3</strong><span>全部组件</span></div></div>
+<div class="legend"><figcaption>按用途筛选</figcaption><button class="key" data-group="0" style="--color:#395bd9" aria-pressed="false"><i></i>界面控件<b>1</b></button><button class="key" data-group="2" style="--color:#8964cf" aria-pressed="false"><i></i>媒体与渲染<b>1</b></button><button class="key" data-group="4" style="--color:#d05b80" aria-pressed="false"><i></i>系统能力<b>1</b></button></div>
+</figure></section>
+<section id="directory" class="block">
+<div class="dock"><div class="title"><h2>组件目录 <span id="count" aria-live="polite">3</span></h2>
+<div class="tools"><label class="search"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input id="query" aria-label="搜索组件" type="search" placeholder="搜索名称、用途或依赖" autocomplete="off"></label>
+
+<select id="sort" aria-label="排序方式"><option value="asc">名称 A–Z</option><option value="desc">名称 Z–A</option></select>
+<div class="modes"><button data-view="grid" aria-label="卡片视图" aria-pressed="true"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button><button data-view="list" aria-label="列表视图" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"/></svg></button></div></div></div>
+<div class="filters"><button data-group="" aria-pressed="true">全部</button><button data-group="0" aria-pressed="false">界面控件</button><button data-group="2" aria-pressed="false">媒体与渲染</button><button data-group="4" aria-pressed="false">系统能力</button><button id="clear" hidden>清空筛选</button></div></div>
+<div id="items" data-view="grid"><a class="card" data-group="0" data-source="manual" data-score="-1" data-deps="" style="--color:#395bd9" href="接入/BRPickerView.html" target="_blank" rel="noopener noreferrer" aria-label="在新窗口查看 BRPickerView · 日期与滚轮选择器">
+<div class="card-head"><span class="glyph"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></span><div><h3>BRPickerView</h3><div class="purpose">日期与滚轮选择器</div></div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+<p>让用户通过滚轮选择日期、时间或自定义文本。</p>
+<div class="card-meta"><span>v3.0.0</span><span>iOS 11.0+</span><span>手工接入</span></div>
+<span class="category" hidden>界面控件</span></a>
+<a class="card" data-group="4" data-source="manual" data-score="-1" data-deps="" style="--color:#d05b80" href="接入/DeviceKitByObjc.html" target="_blank" rel="noopener noreferrer" aria-label="在新窗口查看 DeviceKitByObjc · 设备型号映射">
+<div class="card-head"><span class="glyph"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg></span><div><h3>DeviceKitByObjc</h3><div class="purpose">设备型号映射</div></div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+<p>通过 Objective-C 接口查询设备型号、模拟器信息和设备能力。</p>
+<div class="card-meta"><span>v1.0.0</span><span>iOS 12.0+</span><span>手工接入</span></div>
+<span class="category" hidden>系统能力</span></a>
+<a class="card" data-group="2" data-source="manual" data-score="-1" data-deps="" style="--color:#8964cf" href="接入/Texture.html" target="_blank" rel="noopener noreferrer" aria-label="在新窗口查看 Texture · 异步界面渲染">
+<div class="card-head"><span class="glyph"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2M3 17l5-5 4 4 4-5 5 5M10 8a1.4 1.4 0 1 0-2.8 0 1.4 1.4 0 1 0 2.8 0"/></svg></span><div><h3>Texture</h3><div class="purpose">异步界面渲染</div></div><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+<p>使用节点组织图片、文本与布局，让复杂列表可以异步准备内容。</p>
+<div class="card-meta"><span>v3.2.0</span><span>iOS 14.0+</span><span>手工接入</span></div>
+<span class="category" hidden>媒体与渲染</span></a></div>
+<div class="empty" hidden><h3>没有匹配的组件</h3><p>试试其他关键词，或清除当前筛选条件。</p><button id="reset">显示全部</button></div>
+</section>
+<section class="block" id="scope"><h2>收录说明</h2>
+<div class="notes"><div><h3><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> 组件来源</h3><p>手工接入 3 个。自建能力随主工程源码集成。这里仅列出通过本地路径接入的手工 Pod，不把空目录或远端依赖算作独立组件。</p></div>
+<div id="storage"><h3><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 0 0-16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg> 数据库与版本</h3><p>本目录读取组件清单生成静态页面，无需数据库。版本以各包的 Podspec 为准。手工接入页提供依赖声明、接口示例和锁定版本，未对第三方框架评分。</p></div></div>
+</section>
+</main>
+<footer class="wrap"><span>OC/JobsByPods　/　OC main 组件库</span><a href="../README.md" target="_blank" rel="noopener noreferrer">目录 README <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></footer>
+</body></html>

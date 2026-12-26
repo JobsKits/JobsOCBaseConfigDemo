@@ -1,0 +1,90 @@
+{
+  "platform": "OC",
+  "branch": "main",
+  "ignoreEmptyDirs": true,
+  "label": "Objective-C · 主工程集成",
+  "accent": "#a64223",
+  "dark": "#ffaa85",
+  "note": "自建能力随主工程源码集成。这里仅列出通过本地路径接入的手工 Pod，不把空目录或远端依赖算作独立组件。",
+  "manual": {
+    "Texture": {
+      "title": "异步界面渲染",
+      "summary": "使用节点组织图片、文本与布局，让复杂列表可以异步准备内容。",
+      "usage": "依赖名为 Texture，导入模块名为 AsyncDisplayKit。Texture Demo 在单元格内创建 ASTextNode，使用布局规格组合标题和副标题。",
+      "demo": {
+        "kind": "feed",
+        "topic": "异步图文加载",
+        "states": [
+          {
+            "display": "骨架占位",
+            "action": "填入图文",
+            "result": "等待加载内容"
+          },
+          {
+            "display": "图文内容",
+            "action": "重新加载",
+            "result": "占位替换为图文"
+          }
+        ]
+      },
+      "example": "#import <AsyncDisplayKit/AsyncDisplayKit.h>\n\nASTextNode *title = [ASTextNode new];\ntitle.maximumNumberOfLines = 2;\ntitle.attributedText =\n    [[NSAttributedString alloc] initWithString:@\"异步文本\"];",
+      "homepage": "https://github.com/TextureGroup/Texture"
+    },
+    "BRPickerView": {
+      "title": "日期与滚轮选择器",
+      "summary": "让用户通过滚轮选择日期、时间或自定义文本。",
+      "usage": "编辑资料页在显示生日选择器前设置默认值，确认后通过 resultBlock 接收日期和格式化文本。此本地包默认启用 Core 和 Support。",
+      "demo": {
+        "kind": "wheel",
+        "topic": "滚轮选择日期",
+        "states": [
+          {
+            "display": "6 月 1 日",
+            "action": "确认日期",
+            "result": "选中 6 月 1 日"
+          },
+          {
+            "display": "6 月 2 日",
+            "action": "确认日期",
+            "result": "选中 6 月 2 日"
+          },
+          {
+            "display": "6 月 3 日",
+            "action": "确认日期",
+            "result": "选中 6 月 3 日"
+          }
+        ]
+      },
+      "example": "#import <BRPickerView/BRPickerView.h>\n\nBRDatePickerView *picker =\n    [[BRDatePickerView alloc] initWithPickerMode:BRDatePickerModeYMD];\npicker.resultBlock = ^(NSDate *date, NSString *value) {\n    NSLog(@\"%@\", value);\n};\n[picker show];",
+      "homepage": "https://github.com/agiapp/BRPickerView"
+    },
+    "DeviceKitByObjc": {
+      "title": "设备型号映射",
+      "summary": "通过 Objective-C 接口查询设备型号、模拟器信息和设备能力。",
+      "usage": "DKDevice.current 提供设备对象，读取 deviceDescription 获得型号说明。已核对依赖清单和公开接口，未发现主工程直接调用，此处为 API 示例。",
+      "demo": {
+        "kind": "transform",
+        "topic": "设备型号映射",
+        "states": [
+          {
+            "display": "设备标识",
+            "action": "识别型号",
+            "result": "输入示例硬件标识"
+          },
+          {
+            "display": "设备名称",
+            "action": "切换未知型号",
+            "result": "已匹配到设备名称"
+          },
+          {
+            "display": "未知设备",
+            "action": "重置",
+            "result": "保留未收录的标识"
+          }
+        ]
+      },
+      "example": "#import <DeviceKitByObjc/DeviceKitByObjc.h>\n\nDKDevice *device = [DKDevice current];\nNSString *model = device.deviceDescription;\nNSLog(@\"%@\", model);",
+      "homepage": null
+    }
+  }
+}

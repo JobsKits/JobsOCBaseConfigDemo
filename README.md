@@ -265,7 +265,9 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：9125（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：9126（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+<span id="component-sites"></span>**[OC/JobsByPods · main](./JobsByPods/官网/index.html)** · [在线组件目录](https://jobskits.github.io/JobsOCBaseConfigDemo/main/JobsByPods/)　3 个手工接入的 Pod。可按用途或名称筛选，点击组件在新标签页打开官网或本工程的接入说明。自建功能随主工程源码集成。[目录与维护说明](./JobsByPods/README.md)
 
 > **项目定位**：面向 iOS 开发者的 Objective-C 工程母版、基础能力库与可运行 Demo 靶场；用于复用工程基座、验证交互和查阅实践。**状态**：持续维护与实验，维护者 **Jobs / JobsKits**；不代表全部示例已完成产品化验收。
 
