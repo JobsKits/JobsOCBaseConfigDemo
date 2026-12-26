@@ -24,7 +24,7 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：111（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：110（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
 <span id="component-guide"></span>**冻结行列表格**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCExcel/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
@@ -172,12 +172,11 @@ NSArray<JobsOCExcelRow *> *rows = @[
 
 冻结区与非冻结区位于同一个内部纵向滚动容器，纵向移动保持同步；固定高度容器可直接浏览大表。调用方按 `requiredHeight` 展开时，内部纵向内容不需要滚动，外层列表继续负责纵向移动。组件同时按窗口和祖先裁剪区限定标签数量，并观察外层滚动偏移更新可见网格。冻结列 N 仍表示 0...N，NSNotFound/负值表示不冻结。
 
-空列或空行显示标题、说明及重新加载按钮，空态 requiredHeight 至少为 180。按钮通过 `onJobsEvent(UIControlEventTouchUpInside, ...)` 注册真实控件事件；反复 `reloadData` 复用同一个空态，不重复注册。宿主设置 `byOnReloadRequested(^{ ... })` 请求数据，按钮点击时读取当前回调，成功后重新配置；未设置回调时只重绘现有模型。NaN/Infinity/非正行高、表头高和列宽回退为有限默认值。
+空列或空行显示标题、说明及重新加载按钮，空态 requiredHeight 至少为 180。按钮通过 `onJobsEvent(UIControlEventTouchUpInside, ...)` 注册真实控件事件；反复 `reloadData` 复用同一个空态，不重复注册。宿主通过 `byOnReloadRequested` 设置请求数据的回调，按钮点击时读取当前回调，成功后重新配置；未设置回调时只重绘现有模型。NaN/Infinity/非正行高、表头高和列宽回退为有限默认值。
 
 ```objc
 excelView.byOnReloadRequested(^{
-    // 宿主发起数据请求，完成后调用 configureWithColumns:rows:freezeThroughColumn:style:
-    // 请求完成后用 configureWithColumns:rows:freezeThroughColumn:style: 替换模型。
+    // 宿主发起数据请求，完成后用 configureWithColumns:rows:freezeThroughColumn:style: 替换模型。
 });
 ```
 

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {attachExamples} from './Preview.js'
 import {appDoor} from './AppDoor.js'
 import {model,clear} from './Scene.js'
 
@@ -7,9 +8,10 @@ function logo(stage) {
   const fallback=stage.querySelector('.fallback')
   const readout=stage.querySelector('output')
   const action=stage.querySelector('.act')
-  const demo=JSON.parse(stage.dataset.demo)
+  let demo=JSON.parse(stage.dataset.demo)
   if(demo.door)return appDoor(stage,demo)
-  const wheel=demo.kind==='wheel', n=demo.states.length
+  const wheel=demo.kind==='wheel'
+  let n=demo.states.length
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const scene=new T.Scene()
   const group=new T.Group()
@@ -58,6 +60,9 @@ function logo(stage) {
   }
   const clamp=i=>Math.max(0,Math.min(n-1,i))
   const move=amount=>update(Math.round(target)+amount)
+  function nearest(value){
+    return demo.states.reduce((best,s,i)=>Math.abs(parseInt(s.display)-value)<Math.abs(parseInt(demo.states[best].display)-value)?i:best,0)
+  }
   const hints={
     wheel:'上下拖动或滚动选择',progress:'沿进度条拖动',slider:'沿弧线拖动滑块',step:'点按模型上的 − 或 +',
     linked:'点选左侧分类',tabs:'点选栏目或滑动',sources:'点选相册、拍摄或取消',swipe:'向左滑动列表行',refresh:'向下拖动刷新'
@@ -68,11 +73,11 @@ function logo(stage) {
     const x=((e.clientX-rect.left)/rect.width*2-1)*camera.right
     const y=(1-(e.clientY-rect.top)/rect.height*2)*camera.top
     switch(demo.kind){
-      case 'progress':return clamp(Math.round((x+2.8)/5.6*(n-1)))
+      case 'progress':return nearest((x+2.8)/5.6*100)
       case 'slider':{
         const angle=Math.atan2(x,y+.31)
         const value=100*(.5+angle/(2*Math.PI-2.1))
-        return demo.states.reduce((best,s,i)=>Math.abs(parseInt(s.display)-value)<Math.abs(parseInt(demo.states[best].display)-value)?i:best,0)
+        return nearest(value)
       }
       case 'step':return clamp(index+Math.sign(x))
       case 'tabs':return clamp(Math.floor((x/6+.5)*n))
@@ -151,9 +156,22 @@ function logo(stage) {
     stage.classList.toggle('active',ok)
     stage.querySelector('.readout small').textContent=ok?(hints[demo.kind]||'点按模型或拖动切换'):'使用按钮切换示例'
   }
+  function reset(next){
+    const rebuild=demo.states!==next.states
+    demo=next
+    n=demo.states.length
+    position=next.start||0
+    tilt=0
+    if(rebuild&&renderer){
+      clear(group)
+      spin=model(group,demo,position,stage.dataset.color)
+      index=position
+    }
+    update(position)
+  }
   update(0)
   const gl=canvas.getContext('webgl2',{alpha:true,antialias:true})
-  if(!gl){available(false);return}
+  if(!gl){available(false);return reset}
   renderer=new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true})
   renderer.setPixelRatio(Math.min(devicePixelRatio,2))
   spin=model(group,demo,0,stage.dataset.color)
@@ -163,5 +181,13 @@ function logo(stage) {
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(canvas)
   available(true)
   resize()
+  return reset
 }
-logo(document.querySelector('.stage'))
+
+export function start(mountPicker){
+  const stage=document.querySelector('.stage')
+  if(!stage)return
+  const template=stage.cloneNode(true)
+  logo(stage)
+  attachExamples(template,logo,mountPicker)
+}

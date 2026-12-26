@@ -34,6 +34,41 @@ export async function checkPage(page,file,m) {
     }
     const own=one('.owned .dependency'),external=one('.external .dependency')
     if(own&&external)check(getComputedStyle(own).color!==getComputedStyle(external).color,'依赖类别颜色相同')
+    const calls=many('.code').filter(el=>el.matches('#install > .columns > div:last-child .code')||/^(swift|objc|objective-c|dart)$/i.test(el.querySelector('summary').textContent))
+    check(calls.length&&calls.length===many('.try-example').length,'示例体验按钮数量不符')
+    for(const el of calls){
+      // 仅拦截同一行内的闭包，保留字典、插值、函数类型与捕获列表。
+      const lang=el.querySelector('summary').textContent.toLowerCase()
+      const pattern=lang==='swift'?/\{(?:[^{}\n]*?\bin[ \t]+|[ \t]*(?:\$\d|print\(|return[ \t]|[A-Za-z_]\w*[.(]))[^{}\n]*\}/:
+        lang==='dart'?/\)[ \t]*(?:async[ \t]*)?\{[^{}\n]*\}/:
+        ['objc','objective-c'].includes(lang)?/\^[ \t]*(?:\([^{}\n]*\))?[ \t]*\{[^{}\n]*\}/:null
+      if(pattern)check(!pattern.test(el.querySelector('code').textContent),'请展开单行闭包并缩进正文')
+
+      const button=el.querySelector('.try-example')
+      button.click()
+      const preview=one('dialog.preview[open]')
+      check(preview?.querySelector('.preview-content output')?.textContent.trim(),'体验缺少初始结果')
+      const next=preview.querySelector('.next')
+      if(next){
+        const stage=preview.querySelector('.stage'),before=stage.dataset.state
+        next.click()
+        check(stage.dataset.state!==before,'体验操作未更新状态')
+      }
+      if(preview.querySelector('[role=spinbutton]')){
+        const input=preview.querySelector('[role=spinbutton]')
+        input.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown'}))
+        preview.querySelector('.brp-bar button:last-child').click()
+        const result=preview.querySelector('output')
+        check(result.textContent.includes('→'),'确认未返回选择结果')
+        preview.querySelector('.brp-bar button:first-child').click()
+        check(/取消|cancelled/.test(result.textContent),'未呈现取消状态')
+      }
+      await new Promise((resolve,reject)=>{
+        const timeout=setTimeout(()=>reject(Error('体验关闭超时')),3000)
+        preview.addEventListener('close',()=>{clearTimeout(timeout);resolve()},{once:true})
+        preview.close()
+      })
+    }
     let content
     Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{content=text}}})
     for(const block of many('.code')){
@@ -60,7 +95,9 @@ export async function checkPage(page,file,m) {
     await page.setViewportSize({width,height:880})
     const fits=await page.evaluate(()=>{
       const rect=s=>document.querySelector(s).getBoundingClientRect()
-      return document.documentElement.scrollWidth<=innerWidth+1&&rect('.act').bottom<=rect('#environment').top
+      const [first,second]=Array.from(document.querySelectorAll('#install > .columns > div'),node=>node.getBoundingClientRect())
+      return first.bottom<second.top&&Math.abs(first.left-second.left)<1&&Math.abs(first.width-second.width)<1&&
+        document.documentElement.scrollWidth<=innerWidth+1&&rect('.act').bottom<=rect('#environment').top
     })
     if(!fits)throw Error(width+'px 下正文或演示按钮溢出')
   }

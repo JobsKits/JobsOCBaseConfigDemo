@@ -38,7 +38,7 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：154（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：160（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
 <span id="component-guide"></span>**链接打开与页面跳转**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCOpen/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
@@ -229,7 +229,13 @@ pod install --no-repo-update
 ```
 
 ```shell
-ruby -rxcodeproj -e 'p = Xcodeproj::Project.open("Pods/Pods.xcodeproj"); puts [p.root_object.isa, p.targets.find { |t| t.name == "JobsOCOpen" }&.name].join(" | ")'
+ruby -rxcodeproj <<'RUBY'
+project = Xcodeproj::Project.open("Pods/Pods.xcodeproj")
+target = project.targets.find do |item|
+  item.name == "JobsOCOpen"
+end
+puts [project.root_object.isa, target&.name].join(" | ")
+RUBY
 ```
 
 ## <span id="jobs-toc-heading-13" data-jobs-toc="v2">九、风险说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

@@ -17,7 +17,7 @@ const ext='target="_blank" rel="noopener noreferrer"'
 
 export async function bundle() {
   const result=await build({
-    stdin:{contents:"import './Reader.js';import './Logo.js'",resolveDir:here},
+    stdin:{contents:"import './Reader.js';import {start} from './Logo.js';start()",resolveDir:here},
     bundle:true,format:'iife',minify:true,write:false,target:'es2020',legalComments:'inline'
   })
   const license=read(join(here,'node_modules/three/LICENSE'))

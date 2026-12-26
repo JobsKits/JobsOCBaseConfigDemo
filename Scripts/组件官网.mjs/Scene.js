@@ -17,7 +17,7 @@ export function clear(group) {
 
 export function model(group, {kind,states,topic}, index, accent) {
   const active=states[index].display
-  const fraction=index/(states.length-1)
+  const fraction=kind==='progress'?parseFloat(active)/100:index/(states.length-1)
   function mesh(shape,color,x,y,z,parent=group) {
     const material=new T.MeshStandardMaterial({color,metalness:.09,roughness:.39})
     const item=new T.Mesh(shape,material)

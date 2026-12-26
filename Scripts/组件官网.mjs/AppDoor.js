@@ -378,7 +378,8 @@ export function appDoor(stage,demo){
   const recolor=()=>available?refresh():change(index,false)
   new MutationObserver(recolor).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']})
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',recolor)
-  if(!world)return
+  const reset=({start=0})=>{remember=false;change(start,false)}
+  if(!world)return reset
   function activate(e){
     const hit=world.pick(e,index%3)
     if(hit==='remember'){
@@ -413,4 +414,5 @@ export function appDoor(stage,demo){
   canvas.addEventListener('webglcontextrestored',()=>setAvailable(true))
   new ResizeObserver(()=>{world.resize();schedule()}).observe(canvas)
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(canvas)
+  return reset
 }

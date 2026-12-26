@@ -51,7 +51,7 @@ section,[id]{scroll-margin-top:var(--bar)}
 h2{position:sticky;top:var(--bar);z-index:3;background:var(--paper);border-top:1px solid var(--line);display:flex;gap:16px;align-items:center;padding:18px 0;font-size:25px;line-height:1.4;letter-spacing:-.025em}
 
 h3{font-size:17px;margin:0 0 10px}
-.columns,.facts,.charts{display:grid;gap:32px;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+.columns,.facts,.charts{display:grid;gap:32px;align-items:start;grid-template-columns:minmax(0,1fr)}
 .facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,112pt),1fr));gap:10pt;align-items:stretch;margin:4px 0 18px;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .facts>div{background:light-dark(#eff6f7,#173336);padding:10pt 14pt;border-radius:6pt;color:light-dark(#526c79,#b4cfd4);font-size:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center}
 .facts strong{font-size:clamp(23px,2vw,22pt);line-height:1.2;letter-spacing:-.025em;font-weight:540;color:light-dark(#087e8b,#70e1d6);margin:0;max-width:100%;font-variant-numeric:tabular-nums}
@@ -158,7 +158,7 @@ footer{padding:24px 0 60px;border-top:1px solid var(--line);font-size:13px;color
  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
  .facts>div{padding:14px}
  .facts strong{font-size:21px}
- .hero,.columns{grid-template-columns:minmax(0,1fr)}
+ .hero{grid-template-columns:minmax(0,1fr)}
  .hero{padding:34px 0 22px;gap:18px}
  .intro{font-size:16px;margin:12px 0 20px}
  h1{margin-top:15px}
@@ -203,3 +203,42 @@ footer{padding:24px 0 60px;border-top:1px solid var(--line);font-size:13px;color
 
 .stage[data-door] .model{height:clamp(350px,32vw,450px)}
 @media(max-width:720px){.stage[data-door] .model{height:clamp(306px,93vw,407px)}}
+
+/* 调用与复制共用工具栏，窄屏让语言名独占一行。 */
+.code:has(.example-tools){container-type:inline-size}
+.code:has(.example-tools) summary{padding-right:194px}
+.example-tools{position:absolute;right:10px;top:8px;display:flex;gap:8px}
+.code .example-tools button{position:static;line-height:1.2}
+.code .example-tools .try-example{display:inline-flex;align-items:center;gap:7px;color:#deedff;background:#233a56;border:1px solid #435e7c;font-weight:550}
+.code .try-example:before{content:"";border:5px solid transparent;border-left:8px solid #a9d4ff;border-right:0}
+.code .example-tools button:hover{background:#334e70;border-color:#90c3ff}
+.code button:focus-visible{outline-color:#92c5ff}
+@media(max-width:1080px){main #install .example-tools,main .topic .example-tools{right:max(10px,calc(65px - 5vw))}}
+@media(max-width:720px){main #install .example-tools,main .topic .example-tools{right:max(10px,calc(48px - 5vw))}}
+@container (max-width: 370px){
+ .code:has(.example-tools) summary{padding-inline:11px 173px}
+ .code .example-tools button{padding-inline:8px}
+ .example-tools{gap:5px}
+}
+@container (max-width: 277px){
+ .code:has(.example-tools) summary{padding:46px 12px 6px}
+}
+html:has(dialog.preview[open]){overflow:hidden}
+.preview{width:min(648px,calc(100% - 20px));max-width:none;max-height:92dvh;overscroll-behavior:contain;border:1px solid var(--line);border-radius:17px;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 20px 80px #08132a44;overflow-wrap:anywhere}
+.preview::backdrop{background:#08132a85;backdrop-filter:blur(4px)}
+.preview-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 23px;background:var(--paper);border-bottom:1px solid var(--line)}
+.preview-head small{display:block;color:var(--accent);font:600 13px/1.6 ui-monospace,monospace}
+.preview-head strong{display:block;font-size:21px;line-height:1.4}
+.preview-head button{flex:none;width:38px;height:38px;border-radius:50%;padding:0;font:25px/1 system-ui;color:var(--muted);border:1px solid var(--line);background:var(--panel)}
+.preview-content{margin:16px 23px 0}
+.preview-content .steps{padding-right:0}
+.preview-content .stage:not([data-door]) .model{height:clamp(192px,38dvh,324px)}
+.preview-content .fallback{max-width:92%;text-align:center}
+.preview-note{text-align:center;color:var(--muted);font-size:12px;margin:12px 14px 16px}
+@media(max-width:520px){
+ .preview-head{padding:12px 13px}
+ .preview-head strong{font-size:18px}
+ .preview-content{margin:12px 13px 0}
+ .preview-content .steps{flex-wrap:wrap;justify-content:center;max-width:100%}
+}
+@media print{.example-tools,.preview{display:none}}
