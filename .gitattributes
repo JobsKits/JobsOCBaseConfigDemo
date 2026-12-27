@@ -2,6 +2,7 @@
 # jobs-markdown-toc:start
 "/Scripts/README.md" filter=jobs-markdown-toc
 "/Scripts/ScriptsByPods/\350\207\252\345\212\250\345\214\226\346\265\213\350\257\225\347\233\270\345\205\263\350\204\232\346\234\254/README.md" filter=jobs-markdown-toc
+"/Scripts/ScriptsByPods/\350\207\252\345\212\250\345\214\226\346\265\213\350\257\225\347\233\270\345\205\263\350\204\232\346\234\254/\343\200\220MacOS\343\200\221gitee_snapshot.command/README.md" filter=jobs-markdown-toc
 "/Scripts/ScriptsByPods/\350\207\252\345\212\250\345\214\226\346\265\213\350\257\225\347\233\270\345\205\263\350\204\232\346\234\254/\343\200\220MacOS\343\200\221\360\237\247\252iOS\350\207\252\345\212\250\345\267\241\346\243\200.command/README.md" filter=jobs-markdown-toc
 "/.jobs-markdown-toc/README.md" filter=jobs-markdown-toc
 "/Libs/JobsOCBaseCustomizeUIKitCore/BaseProtocol/README.md" filter=jobs-markdown-toc

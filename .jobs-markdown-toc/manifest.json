@@ -3,6 +3,7 @@
   "files": [
     "Scripts/README.md",
     "Scripts/ScriptsByPods/自动化测试相关脚本/README.md",
+    "Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】gitee_snapshot.command/README.md",
     "Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】🧪iOS自动巡检.command/README.md",
     ".jobs-markdown-toc/README.md",
     "Libs/JobsOCBaseCustomizeUIKitCore/BaseProtocol/README.md",

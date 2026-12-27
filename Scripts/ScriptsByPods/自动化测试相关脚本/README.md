@@ -9,7 +9,8 @@
 
 - [🔥 前言](#jobs-toc-heading-1)
 - [一、开发工具与运行方式](#dev-tools)
-  - [【MacOS】🧪iOS自动巡检.command](#jobs-toc-heading-3)
+  - [【MacOS】gitee\_snapshot.command](#jobs-toc-heading-3)
+  - [【MacOS】🧪iOS自动巡检.command](#jobs-toc-heading-4)
 
 </details>
 <!-- jobs-toc:end -->
@@ -18,13 +19,20 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：16（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：19（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 本目录保存本工程的开发辅助工具；各工具的同名包内附有对应说明。
 
 ## 一、<span id="dev-tools">开发工具与运行方式</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-### <span id="jobs-toc-heading-3" data-jobs-toc="v2">[【MacOS】🧪iOS自动巡检.command](./【MacOS】🧪iOS自动巡检.command/README.md)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-3" data-jobs-toc="v2">[【MacOS】gitee_snapshot.command](./【MacOS】gitee_snapshot.command/README.md)</span><!-- jobs-toc:heading-end -->
+
+> 保留老工程 `main` 的完整开发历史，单独维护码云快照。
+
+- 首次使用 `--install` 安装本地钩子。此后在 `main` 提交、合并或改写提交，文件树变化时自动追加快照。无参数或 `--check` 只读检查，`--sync` 手动补快照，`--uninstall` 撤回本地安装。
+- 手动推送时，`GitHub` 选 `main → main`，`码云` 只选 `Gitee@snapshot → main` 并取消标签。无需切换分支。
+
+### <span id="jobs-toc-heading-4" data-jobs-toc="v2">[【MacOS】🧪iOS自动巡检.command](./【MacOS】🧪iOS自动巡检.command/README.md)</span><!-- jobs-toc:heading-end -->
 
 > 自动操作 iPhone 真机或 iOS 模拟器中已安装的本工程 App，保存点击路径、截图、测试结果和可取得的异常退出诊断。
 

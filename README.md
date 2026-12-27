@@ -688,7 +688,7 @@ JobsIconfont 只暴露语义资源，远程地址、字体名称与 Unicode 均�
 
 **GitHub / Gitee 提交策略**
 
-若当前工程启用 GitHub / Gitee 双远端快照，则由 `byPods` 保留完整历史，由 `Gitee@snapshot` 从零点快照向 Gitee 推送当前提交；提交 / 推送 hook、Sourcetree 目标分支、标签边界和迁移入口以工程内双远端脚本 README 为准。未启用双远端时不新增该配置。
+老工程在 `main` 开发，从 `GitHub/main` 拉取，向 `GitHub/main` 推送完整历史。安装[码云自动快照](./Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】gitee_snapshot.command/README.md)后，提交、合并或改写提交时自动同步已提交的文件树，内容相同就复用快照。推送由你在 [**Sourcetree**](https://www.sourcetreeapp.com/) 中发起。选择 `码云` 时只勾选 `Gitee@snapshot → main`，关闭标签和强制推送。两端历史独立，不把 `码云/main` 拉到开发分支。
 
 **安装前后：入口与行为**
 
