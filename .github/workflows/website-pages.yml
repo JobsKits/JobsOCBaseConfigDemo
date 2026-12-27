@@ -20,9 +20,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          sparse-checkout: |
-            .github/ComponentPages
-            JobsByPods
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify project dependency data
+        run: |
+          ruby 'Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/generate_graph.rb' --root . --check
+          node 官网/Tools/site.mjs --check
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.ref == 'refs/heads/main' && 'byPods' || 'main' }}
@@ -30,15 +35,23 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             JobsByPods
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: '24'
-          package-manager-cache: false
+            官网
       - name: Export component sites and check links
         shell: bash
         run: |
           node --check .github/ComponentPages/Export.mjs
           node .github/ComponentPages/Build.mjs "$RUNNER_TEMP/site"
+      - name: Merge both project sites and preserve both component directories
+        shell: bash
+        env:
+          CURRENT: ${{ github.ref_name }}
+          OTHER: ${{ github.ref == 'refs/heads/main' && 'byPods' || 'main' }}
+        run: |
+          set -euo pipefail
+          node 官网/Tools/site.mjs --export "$RUNNER_TEMP/site/$CURRENT"
+          if [[ -f paired/官网/index.html ]]; then
+            (cd paired && node 官网/Tools/site.mjs --export "$RUNNER_TEMP/site/$OTHER")
+          fi
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ${{ runner.temp }}/site

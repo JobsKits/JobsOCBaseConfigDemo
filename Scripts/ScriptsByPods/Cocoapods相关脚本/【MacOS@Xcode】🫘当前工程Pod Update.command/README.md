@@ -34,7 +34,7 @@
 | `--xcode-path` | 显式指定现存 `.xcworkspace` 或 `.xcodeproj` 的绝对路径，优先于 Xcode 环境。 |
 | `--check` | 只读显示目标与 Podfile 目录；不运行 `pod`、不执行 Podfile、不写日志或工程文件、不打开终端。 |
 | `--help` / `-h` | 打印参数说明并退出。 |
-| 基础更新（空回车） | 复用已有 [**CocoaPods**](https://cocoapods.org/)，仅执行 `pod update`，不先运行 `pod --version`，跳过本工程的附加探测、报告及可选辅助脚本。 |
+| 基础更新（空回车） | 复用已有 [**CocoaPods**](https://cocoapods.org/)，仅执行 `pod update`，不先运行 `pod --version`，跳过本工程的附加探测及可选辅助脚本，仍同步官网依赖数据。 |
 | 完整流程（大写 `YES`） | 先检查 `pod --version`，再执行 `pod update`；保留目标 Podfile 对 update 的现有处理、环境开关及各子脚本确认。 |
 
 - 在当前工程的祖先目录寻找最近的 `Podfile`，不越过最近仓库边界或用户主目录，不递归其它子工程。内置 `.xcodeproj/project.xcworkspace` 会归一到所属 `.xcodeproj`；拒绝 Pods / Swift Package 生成工程及明确非 iOS 声明。

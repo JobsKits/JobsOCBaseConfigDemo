@@ -51,6 +51,7 @@ build/
 # 本工程将本地 Pods 依赖与匹配的锁文件留在开发机。
 Pods/
 *.lock
+!/MODULE.bazel.lock
 
 # fastlane
 # 自动化构建生成的预览、截图和测试报告。
@@ -94,3 +95,7 @@ graphify-out/
 /.agents/skills/jobs-macos-shell/
 /.agents/skills/jobs-objective-c-pods/
 /.agents/skills/jobs-podspec/
+
+# Generated native simulator project and local Bazel action cache.
+/.jobs-bazel-cache/
+/JobsOCBazel.xcodeproj/

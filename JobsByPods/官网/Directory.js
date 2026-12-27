@@ -82,7 +82,7 @@ function directory(){
     const mode=sort.value
     cards.sort((a,b)=>mode==='desc'?b.index-a.index:mode==='score'?b.el.dataset.score-a.el.dataset.score||a.index-b.index:a.index-b.index)
     for(const {el,search} of cards){
-      el.hidden=!!((group&&group!==el.dataset.group)||(active&&active!==el.dataset.source)||!terms.every(t=>search.includes(t)))
+      el.hidden=!!((group&&group!==el.dataset.group)||(active&&active!==el.dataset.source)||!terms.every(t=>search.includes(t)||el.textContent.toLowerCase().includes(t)))
       if(!el.hidden)n++
       fragment.append(el)
     }
@@ -108,6 +108,8 @@ function directory(){
       btn.onblur=()=>show()
     }
   }
+  // 分类 ID 和原文索引保持稳定。切换语言后同时匹配当前可见译文。
+  addEventListener('jobs-site-language',()=>{if(query.value)apply()})
   query.oninput=refresh
   function refresh(){
     apply()

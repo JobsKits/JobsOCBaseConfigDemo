@@ -9,6 +9,7 @@
 #import "JobsOCAppSwitchDemoVC.h"
 #import "JobsOCAvatarHistoryDemoVC.h"
 #import "JobsOCContactIndexDemoVC.h"
+#import "JobsOCCallDemoVC.h"
 #import "JobsOCVoicePlaybackDemoVC.h"
 #import "../../Common/App工具类/测试支持/JobsOCCoverageGestureProbe/JobsOCCoverageGestureProbe.h"
 #import "JobsOCDemoListSettingsVC.h"
@@ -4520,6 +4521,11 @@ static UIImage *JobsOCDemoRowIconNamed(NSString *name){
                 model.byTitle(@"正计时/倒计时".jobsTr())
                      .bySubTitle(@"进入列表后分别查看正计时和倒计时按钮 DemoVC".jobsTr())
                      .byCls(JobsTimerDemoListVC.class);
+            })))
+            .add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
+                model.byTitle(@"CallKit · PushKit")
+                     .bySubTitle(@"模拟系统来电".jobsTr())
+                     .byCls(JobsOCCallDemoVC.class);
             })))
             .add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
                 model.byTitle(@"本地录音与音频管理".jobsTr())

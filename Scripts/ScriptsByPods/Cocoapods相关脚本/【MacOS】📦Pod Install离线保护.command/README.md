@@ -9,12 +9,13 @@
 
 - [🔥 前言](#jobs-toc-heading-1)
 - [一、目录文件](#jobs-toc-heading-2)
-- [二、两阶段执行策略](#jobs-toc-heading-3)
-  - [2.1、依赖解析前：--preflight](#jobs-toc-heading-4)
-  - [2.2、集成完成后：--post-integrate](#jobs-toc-heading-5)
-- [三、安全边界](#jobs-toc-heading-6)
-- [四、独立运行](#jobs-toc-heading-7)
-- [五、日志](#jobs-toc-heading-8)
+- [二、执行顺序](#jobs-toc-heading-3)
+  - [2.1、依赖解析与工具检查](#jobs-toc-heading-4)
+  - [2.2、集成完成后的收尾任务](#jobs-toc-heading-5)
+  - [2.3、成功退出后同步官网依赖图](#jobs-toc-heading-6)
+- [三、安全边界](#jobs-toc-heading-7)
+- [四、独立运行](#jobs-toc-heading-8)
+- [五、日志](#jobs-toc-heading-9)
 
 </details>
 <!-- jobs-toc:end -->
@@ -23,30 +24,22 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：54（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：48（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-本目录为 [**CocoaPods**](https://cocoapods.org/) 提供两阶段前台脚本入口：依赖解析前确认并生成依赖报告，成功集成后按可选模式体检和更新 [**CodeGraph**](https://github.com/colbymchenry/codegraph)。
+本目录负责 [**CocoaPods**](https://cocoapods.org/) 的收尾脚本。依赖解析前不生成图谱、不询问授权。集成后的 PIF 恢复与 [**CodeGraph**](https://github.com/colbymchenry/codegraph) 更新仍按原有保护规则执行。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、目录文件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- `./jobs_pod_install_offline_guard.rb/jobs_pod_install_offline_guard.rb`：由 `Podfile` 最前面加载，同步启动前置依赖报告，并继承当前终端输入。
-- `./【MacOS】📦Pod Install离线保护.command`：统一编排前置任务和 `post_integrate` 收尾任务。
+- [Ruby 挂载器](./jobs_pod_install_offline_guard.rb/README.md)由 [Podfile](../../../../Podfile) 在开头加载，只初始化本次运行的状态，不读取键盘或调用外部脚本。
+- [收尾入口](<./【MacOS】📦Pod Install离线保护.command>)在 `post_integrate` 中执行，也可单独运行。
 
-## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、两阶段执行策略 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、执行顺序 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-终端先显示自述并等待回车。确认依赖报告后，在线模式会尝试自动补齐 `dot`，地图更新另行确认。离线时只复用已有工具，无交互终端时跳过辅助写任务。CocoaPods 继续解析、下载和集成依赖，保留自身退出状态。
+### <span id="jobs-toc-heading-4" data-jobs-toc="v2">2.1、依赖解析与工具检查 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-### <span id="jobs-toc-heading-4" data-jobs-toc="v2">2.1、依赖解析前：`--preflight` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+- `pod install` 和 `pod update` 都由 CocoaPods 解析、下载和集成依赖。网络适配、源选择、辅助流程确认和终端输入保持各自的处理顺序。挂载器不再执行前置任务。
 
-`pod install` 读取 `Podfile` 时同步执行 `--preflight`。即使已自动识别工程路径，也要在终端回车确认。
-
-- [依赖报告](<../【MacOS】🔍查询Xcode工程依赖关系.command/README.md>)用 `dot` 试绘 PNG。在线且 [**Homebrew**](https://brew.sh/) 可用时，缺少 [**Graphviz**](https://graphviz.org/) 会自动安装，已安装但未链接时优先恢复链接。安装损坏时检查公式及依赖的活动版本，必要时定向重装并复检。
-- 安装 Homebrew、执行全局维护和升级已通过检查的 Homebrew 版 Graphviz 均单独询问。回车跳过，输入任意字符后回车执行。跳过升级不影响补装或修复。
-- 工具维护失败时会告警，仍在工程的 `PodspecDependencyReport/` 生成 [**Markdown**](https://markdown.cn) 和 HTML。辅助任务失败不阻断依赖解析，也不替代 CocoaPods 的退出状态。
-
-### <span id="jobs-toc-heading-5" data-jobs-toc="v2">2.2、集成完成后：`--post-integrate` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
-
-同一次 `pod install` 中，前置依赖报告已确认 Homebrew 可用时，后续脚本复用检查结果。跳过可选更新也可复用。跳过检查、检查失败或路径失效时保留原有检查。
+### <span id="jobs-toc-heading-5" data-jobs-toc="v2">2.2、集成完成后的收尾任务 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 正常 `pod install` 由 Podfile 在 `post_integrate` 先完成 PIF 自动解锁，随后调用本入口处理可选的 CodeGraph 任务。独立运行本入口时，可另外诊断或手动恢复 PIF。
 
@@ -56,7 +49,7 @@
 
 - 无活动构建时终止空闲的 `SWBBuildService` / `XCBBuildService`，再用工作空间只读列表命令重建会话。
 
-- 前台调用 `../【MacOS】codegraph_init.command/【MacOS】codegraph_init.command`，传入明确工程根目录；等待工具链体检、索引和 Markdown 导出结束，真实输入和结果均保留在当前终端。
+- 前台调用 `../../自动化测试相关脚本/【MacOS】codegraph_init.command/【MacOS】codegraph_init.command`，传入明确工程根目录；等待工具链体检、索引和 Markdown 导出结束，真实输入和结果均保留在当前终端。
 
 - 缺失或损坏工具须经终端选择后补齐。Homebrew 目前没有该官方 CodeGraph 对应 formula，因此优先通过 Brew 管理 `node@24`，再从官方 npm 包 `@colbymchenry/codegraph` 安装 CLI 到用户独立前缀；安装前展示来源。已有健康 CLI 复用，更新和重建地图按子脚本说明确认。
 
@@ -64,57 +57,51 @@
 
 完整体检覆盖系统 zsh / bash / curl / Git 与 CLT、Brew 版本 / 配置 / doctor、Node.js 实际执行、npm 版本 / prefix / root、SQLite 内存查询，以及 CodeGraph 版本、子命令能力与隔离样例建图。随后按目标工程检查 `status --json` 的路径与索引完整性；不是仅检查 `command -v`。产物为工程根下的 `.codegraph/codegraph.db` 与 `.codegraph/codegraph.md/`，索引刷新、Markdown 按导出脚本既有覆盖规则更新。
 
-## <span id="jobs-toc-heading-6" data-jobs-toc="v2">三、安全边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-6" data-jobs-toc="v2">2.3、成功退出后同步官网依赖图 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+- `post_integrate` 时锁文件可能尚未落盘。[Podfile](../../../../Podfile) 在该阶段登记退出回调，等 `pod install` 或 `pod update` 成功退出时读取最终的 `Podfile.lock`。输入 `YES` 的完整流程和未输入 `YES` 的精简流程都在当前 Ruby 进程内调用[生成器](<../【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/generate_graph.rb>)一次，同步[官网依赖数据](../../../../官网/Dependencies/graph.json)。不另起脚本、不请求网络，也无需再次确认。
+- `JOBS_POD_INSTALL_INTERACTION=skip`、`JOBS_POD_INSTALL_INTERACTION=check-only` 或 `JOBS_POD_INSTALL_POST_SCRIPTS_CHECK_ONLY=1` 禁止写入依赖图。纯净模式的限制针对外部脚本，默认交互策略下仍会执行进程内同步。命令失败或缺少锁文件时保留原数据，图谱同步失败只告警。
+- 独立运行收尾入口只处理 PIF 和 CodeGraph，不会触发上述退出回调。
+
+## <span id="jobs-toc-heading-7" data-jobs-toc="v2">三、安全边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 不删除或覆盖 `Pods`、`Podfile.lock`、`.xcworkspace`、`DerivedData`。
 - 不调用 `Kernel.exit(0)` 跳过 CocoaPods，也不使用空依赖 Podfile 重新集成工程。
-- 不对 `pod update`、`pod ipc`、`pod repo` 等命令注入任务。
+- 不对 `pod ipc`、`pod repo` 等无关命令注入收尾任务。
 - 交互模式由 `JOBS_POD_INSTALL_INTERACTION=interactive|check-only|skip` 选择，默认 `interactive`；`JOBS_POD_INSTALL_HOOK`、`JOBS_SKIP_README` 或 `CODEGRAPH_AUTO_INIT` 不代表用户已确认。
-- `interactive` 没有 TTY 或输入结束时，不把管道输入当授权，也不默认安装、生成报告或更新地图。
-- `check-only` 只读检查，不安装、不生成报告、不恢复 PIF、不建图或导出；`skip` 跳过辅助任务。
+- `interactive` 没有 TTY 或输入结束时，收尾脚本不把管道输入当授权，不默认安装工具或更新地图。
+- `check-only` 只读检查，不安装、不恢复 PIF、不建图或导出。选择 `skip` 可跳过收尾脚本。
 - CodeGraph 的工具安装与索引只在集成成功后的前台流程执行，失败明确显示并记入日志，不把依赖安装改判为失败；`JOBS_SKIP_CODEGRAPH=1` 完全跳过。首次创建地图、已有地图更新均由同一入口处理。
-- 显式 `--offline` 或 `JOBS_POD_INSTALL_OFFLINE=1` 禁止辅助脚本安装 / 升级工具；`CODEGRAPH_ALLOW_INSTALL=0` 单独禁止 CodeGraph 安装工具。已有工具仍可在确认后生成报告或更新地图；这些开关不保证 CocoaPods 依赖解析完全离线。
+- 显式 `--offline` 或 `JOBS_POD_INSTALL_OFFLINE=1` 禁止辅助脚本安装或升级工具。`CODEGRAPH_ALLOW_INSTALL=0` 单独禁止 CodeGraph 安装工具。确认后可使用已有工具更新地图。这些开关不保证 CocoaPods 依赖解析完全离线。
 - CodeGraph 子脚本使用 `.codegraph/.jobs-update.lock` 工程锁避免并发更新；不再用后台 PID 代替执行结果。
 - PIF 脚本遵守活动构建保护、当前用户进程边界和跨工程互斥锁。
 
-## <span id="jobs-toc-heading-7" data-jobs-toc="v2">四、独立运行 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-8" data-jobs-toc="v2">四、独立运行 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-只读检查所有脚本是否可用：
+在本目录执行以下任一命令，只读检查安装完成后的 PIF 和 CodeGraph 工具链。
 
 ```shell
 ./【MacOS】📦Pod\ Install离线保护.command --check-only
-```
-
-只检查前置任务：
-
-```shell
-./【MacOS】📦Pod\ Install离线保护.command --preflight --check-only
-```
-
-只检查安装完成后的 PIF 与 CodeGraph 工具链：
-
-```shell
 ./【MacOS】📦Pod\ Install离线保护.command --post-integrate --check-only
 ```
 
-不带 `--check-only` 执行时，阅读绿色自述后按回车继续，误输入时重新等待，输入结束则取消。后续操作由各子脚本分别提示。可用参数：
+交互模式下，阅读绿色自述后按回车继续，误输入时重新等待，输入结束则取消。后续操作由各子脚本分别提示。
 
-- `--preflight` 仅在前台运行依赖报告，确认后按上述规则检查和补齐 `dot`。
+- 保留旧参数 `--preflight`。单独指定时仅提示迁移并成功退出，不等待确认、不启动子任务、不写业务日志。与 `--post-integrate` 同时使用时照常执行收尾任务。
 - `--post-integrate`：依次确认 Xcode PIF 会话恢复和 CodeGraph 体检 / 地图更新。
 - `--offline`：禁止辅助脚本安装或升级工具，保留已有工具和交互确认。
 - `--check-only`：只读检查，CodeGraph 同步执行 `--check-only` 完整体检，不安装、不建图、不导出。
 - `--project-root 路径`：指定包含 `Podfile` 的工程根目录。
 
-Podfile 入口可设置 `JOBS_POD_INSTALL_INTERACTION=check-only`，或兼容原 `JOBS_POD_INSTALL_POST_SCRIPTS_CHECK_ONLY=1`，使前置与收尾均为只读。`JOBS_POD_INSTALL_PURE=1`、`JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS=1` 和 `JOBS_POD_INSTALL_INTERACTION=skip` 均跳过前后两阶段；不会在纯净模式下另起报告或地图任务。
+从 Podfile 设置 `JOBS_POD_INSTALL_INTERACTION=check-only` 或兼容开关 `JOBS_POD_INSTALL_POST_SCRIPTS_CHECK_ONLY=1`，可使收尾任务只读。`JOBS_POD_INSTALL_PURE=1`、`JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS=1` 或 `JOBS_POD_INSTALL_INTERACTION=skip` 均跳过本调度器的收尾任务。
 
-## <span id="jobs-toc-heading-8" data-jobs-toc="v2">五、日志 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-9" data-jobs-toc="v2">五、日志 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-日志位于系统临时目录，并使用工程路径摘要隔离不同 iOS 工程：
+日志位于系统临时目录，并使用工程路径摘要隔离各工程：
 
-- 前置输出直接进入当前安装终端，不另起后台进程或后台总日志。
 - `【MacOS】📦Pod Install离线保护.<工程摘要>.log`：统一入口汇总。
 - `codegraph_init.<工程摘要>.log`：CodeGraph 前台执行日志；按工程隔离，具体位置随执行输出显示。
-- PIF 与依赖报告子脚本仍保留自己的同名日志；只读检查不创建业务产物。
+- PIF 子脚本保留自己的同名日志。只读检查不创建业务产物。
 
 隔离交互回归入口：
 
@@ -122,7 +109,7 @@ Podfile 入口可设置 `JOBS_POD_INSTALL_INTERACTION=check-only`，或兼容原
 ruby ./Tests/interaction_workflow_test.rb/interaction_workflow_test.rb
 ```
 
-回归使用临时工程、假子脚本与 PTY，不执行真实 CocoaPods、Homebrew、Graphviz、PIF 恢复或 CodeGraph。
+[隔离回归](./Tests/interaction_workflow_test.rb/README.md)使用临时工程、假子脚本与 PTY，不执行真实 CocoaPods、Homebrew、PIF 恢复或 CodeGraph。
 
 **终端配色保护：** 独立运行时，在支持完整保存与恢复配色的交互终端中临时使用黑底白字及统一强调色；正常结束、失败或可捕获中断后恢复进入前的配色，不修改终端全局偏好或 Shell 启动配置。不支持完整保护、无交互终端、`NO_COLOR`、既有纯文本模式和 Sourcetree 场景不切换配色，并沿用纯文本输出约定。强制终止（如 `kill -9`）无法由脚本自身保证恢复，请使用运行时显示的独立恢复入口。
 

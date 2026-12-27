@@ -23,7 +23,9 @@
 "/OCDoc.md/OC\347\233\270\345\205\263\347\273\217\351\252\214.md/OC\347\233\270\345\205\263\347\273\217\351\252\214.md" filter=jobs-markdown-toc
 "/OCDoc.md/iOS Framework \344\270\216 XCFramework \346\211\223\345\214\205\346\214\207\345\215\227.md/README.md" filter=jobs-markdown-toc
 "/OCDoc.md/iOS\346\265\213\350\257\225Target\345\205\245\351\227\250\344\270\216\344\275\277\347\224\250\346\214\207\345\215\227.md/iOS\346\265\213\350\257\225Target\345\205\245\351\227\250\344\270\216\344\275\277\347\224\250\346\214\207\345\215\227.md" filter=jobs-markdown-toc
-"/PodspecDependencyReport/PodspecDependencies.md" filter=jobs-markdown-toc
+"/AGENTS.md" filter=jobs-markdown-toc
+"/\345\256\230\347\275\221/README.md" filter=jobs-markdown-toc
+"/Scripts/ScriptsByPods/Cocoapods\347\233\270\345\205\263\350\204\232\346\234\254/\343\200\220MacOS\343\200\221\360\237\224\215\346\237\245\350\257\242Xcode\345\267\245\347\250\213\344\276\235\350\265\226\345\205\263\347\263\273.command/generate_graph.rb/README.md" filter=jobs-markdown-toc
 "/README.md" filter=jobs-markdown-toc
 "/Scripts/ScriptsByPods/\350\207\252\345\212\250\345\214\226\346\265\213\350\257\225\347\233\270\345\205\263\350\204\232\346\234\254/save_device_ipa_after_build.command/README.md" filter=jobs-markdown-toc
 "/Scripts/ScriptsByPods/\350\207\252\345\212\250\345\214\226\346\265\213\350\257\225\347\233\270\345\205\263\350\204\232\346\234\254/\343\200\220MacOS\343\200\221\342\217\254\345\217\214\345\207\273\344\270\213\350\275\275Hammerspoon\347\203\255\351\224\256\351\205\215\347\275\256.command/README.md" filter=jobs-markdown-toc
@@ -188,4 +190,15 @@
 "/JobsOCBaseConfigDemo/\344\270\232\345\212\241\351\200\273\350\276\221/Demo@\345\212\237\350\203\275\345\210\227\350\241\250/Section@\347\233\264\346\222\255\351\241\271\347\233\256\347\233\270\345\205\263/Demo@Douyin_ZFPlayer/View/JobsVideoTBVCell/For_Douyin_ZFPlayerVC_2.md/README.md" filter=jobs-markdown-toc
 "/JobsByPods/AGENTS.md" filter=jobs-markdown-toc
 "/JobsByPods/README.md" filter=jobs-markdown-toc
+"/Scripts/\343\200\220MacOS\343\200\221\360\237\232\200Bazel\344\270\200\351\224\256\346\236\204\345\273\272.command/README.md" filter=jobs-markdown-toc
+"/.项目相关报告/项目白皮书.md" filter=jobs-markdown-toc
 # jobs-markdown-toc:end
+
+# jobs-pages:start
+"/官网/index.html" jobs-pages
+"/官网/style.css" jobs-pages
+"/官网/preferences.js" jobs-pages
+"/官网/scene.js" jobs-pages
+"/官网/explorer.js" jobs-pages
+"/官网/Dependencies/graph.json" jobs-pages
+# jobs-pages:end

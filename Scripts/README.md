@@ -18,12 +18,13 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：13（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：14（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 本目录收纳随工程使用的开发、安装和验证入口。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、脚本入口 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
+- [Bazel 一键构建](./【MacOS】🚀Bazel一键构建.command/README.md)从[工程根入口](../build-ios.command)生成模拟器 App 和组件，支持快速构建。
 - [ScriptsByPods](./ScriptsByPods/README.md)提供 CocoaPods 选源、安装挂载和本地验收脚本。
 - [ScriptsByAI](./ScriptsByAI.command/README.md)提供当前项目的 Codex Skills 安装。普通 `pod install` 会在集成后调用，也可以从工程根目录手动运行 `./Scripts/ScriptsByAI.command/ScriptsByAI.command`。
 - [WebSocket 联调工具](./tools/【MacOS】websocket_chat.command/README.md)提供终端服务、启动自检和端口选择。

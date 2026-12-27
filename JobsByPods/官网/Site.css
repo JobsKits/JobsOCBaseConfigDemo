@@ -249,3 +249,18 @@ html:has(dialog.preview[open]){overflow:hidden}
  .preview-content .steps{flex-wrap:wrap;justify-content:center;max-width:100%}
 }
 @media print{.example-tools,.preview{display:none}}
+
+/* 给长译文和两种偏好预留空间，品牌与偏好始终同一行。 */
+header .brand{min-width:0;flex:0 1 auto;max-width:none}
+header nav{min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+header nav a{flex:none}
+@media(max-width:1100px){
+ header .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding-top:10px}
+ header nav{grid-column:1/-1;order:3;justify-content:space-between;width:100%;gap:15px}
+}
+.center{max-width:43%;text-align:center;white-space:normal;line-height:1.25;width:100%}
+.key i{flex:none}
+.filters button{max-width:100%;white-space:normal}
+.tools select{min-width:0}
+@media(min-width:951px){.title{flex-wrap:wrap}.title .tools{max-width:100%}}
+@media(max-width:480px){.plot{grid-template-columns:minmax(0,1fr)}.donut{width:min(100%,248px);margin:auto}.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}.legend figcaption{grid-column:1/-1}}

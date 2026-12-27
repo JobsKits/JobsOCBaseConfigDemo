@@ -195,6 +195,7 @@
 				JobsOCAudioRecorder/JobsAudioRecorderInitializationFixture/JobsAudioRecorderInitializationFixture.m,
 				JobsOCAudioRecorder/JobsAudioSessionFixture/JobsAudioSessionFixture.m,
 				JobsOCAudioRecorder/JobsOCAudioRecorderStabilityTests/JobsOCAudioRecorderStabilityTests.m,
+				JobsOCCallKit/JobsOCCallKitStabilityTests/JobsOCCallKitStabilityTests.m,
 				JobsOCDeviceGuard/JobsOCDeviceGuardTests/JobsOCDeviceGuardTests.m,
 				JobsOCDSL/JobsOCDSLAnimatedNumberStabilityTests/JobsOCDSLAnimatedNumberStabilityTests.m,
 				JobsOCExcel/JobsOCExcelStabilityTests/JobsOCExcelStabilityTests.m,
@@ -957,6 +958,8 @@
 				OCBaseConfig/JobsMixFunc/JobsOCDeviceGuard/Core/JobsOCDeviceGuardDetector/JobsOCDeviceGuardDetector.m,
 				OCBaseConfig/JobsMixFunc/JobsOCDeviceGuard/Core/JobsOCDeviceGuardReport/JobsOCDeviceGuardReport.m,
 				OCBaseConfig/JobsMixFunc/JobsOCDeviceGuard/Core/JobsOCDeviceGuardTypes/JobsOCDeviceGuardTypes.m,
+				OCBaseConfig/JobsMixFunc/JobsOCCallKit/Core/JobsOCCallCenter/JobsOCCallCenter.m,
+				OCBaseConfig/JobsMixFunc/JobsOCCallKit/Core/JobsOCIncomingCall/JobsOCIncomingCall.m,
 				OCBaseConfig/JobsMixFunc/JobsOCExcel/Core/JobsOCExcelCell/JobsOCExcelCell.m,
 				OCBaseConfig/JobsMixFunc/JobsOCExcel/Core/JobsOCExcelCellContext/JobsOCExcelCellContext.m,
 				OCBaseConfig/JobsMixFunc/JobsOCExcel/Core/JobsOCExcelColumn/JobsOCExcelColumn.m,
@@ -1780,6 +1783,7 @@
 				"业务逻辑/Demo@功能列表/Section@业务模块与页面/Demo@头像伸缩与历史/JobsAvatarVideoPreview.gif",
 				"业务逻辑/Demo@功能列表/Section@业务模块与页面/Demo@头像伸缩与历史/JobsOCAvatarHistoryDemoVC/JobsOCAvatarHistoryDemoVC.m",
 				"业务逻辑/Demo@功能列表/Section@业务模块与页面/Demo@头像伸缩与历史/JobsOCAvatarHistoryView/JobsOCAvatarHistoryView.m",
+				"业务逻辑/Demo@功能列表/Section@系统能力与多媒体/Demo@JobsOCCallKit/JobsOCCallDemoVC/JobsOCCallDemoVC.m",
 				"业务逻辑/Demo@功能列表/Section@业务模块与页面/Demo@语音消息与倍速播放/JobsOCVoicePlaybackBar/JobsOCVoicePlaybackBar.m",
 				"业务逻辑/Demo@功能列表/Section@业务模块与页面/Demo@语音消息与倍速播放/JobsOCVoicePlaybackDemoVC/JobsOCVoicePlaybackDemoVC.m",
 				"业务逻辑/Demo@功能列表/Section@业务模块与页面/Demo@语音消息与倍速播放/JobsOCVoiceWaveformView/JobsOCVoiceWaveformView.m",
@@ -2039,13 +2043,6 @@
 			path = JobsOCBaseConfigDemo;
 			sourceTree = "<group>";
 		};
-		F71515152026111500000001 /* .项目相关报告 */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
-			path = ".项目相关报告";
-			sourceTree = "<group>";
-		};
 		F72026112000000100C0DE01 /* JobsOCWidgetShared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -2162,7 +2159,6 @@
 		C55C79542E16748E00B56985 = {
 			isa = PBXGroup;
 			children = (
-				F71515152026111500000001 /* .项目相关报告 */,
 				C51DCC8E3012764600ACBEEE /* JobsOCBaseConfigDemo */,
 				7AA0BD540D6D1CC68CF03F01 /* Libs */,
 				F72026112000000100C0DE01 /* JobsOCWidgetShared */,

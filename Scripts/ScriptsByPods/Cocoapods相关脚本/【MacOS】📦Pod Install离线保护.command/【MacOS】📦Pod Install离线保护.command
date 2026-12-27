@@ -2,8 +2,8 @@
 # shell: zsh
 # 脚本自述：
 # - 脚本名称：Pod Install 离线保护
-# - 核心用途：前台生成依赖报告，集成完成后逐项确认 PIF 恢复及 CodeGraph 更新。
-# - 影响范围：依赖报告、CodeGraph 工具链与地图、Xcode 空闲构建服务；不安装或删除 Pods。
+# - 核心用途：集成完成后逐项确认 PIF 恢复及 CodeGraph 更新。
+# - 影响范围：CodeGraph 工具链与地图、Xcode 空闲构建服务；不安装或删除 Pods。
 # - 运行提示：终端先阅读自述并回车，业务选择由各子脚本确认；--check-only 不生成产物。
 
 # >>> Jobs terminal style protection v1 >>>
@@ -450,9 +450,6 @@ PROJECT_LOG_TAG=""
 LOG_FILE=""
 OFFLINE_MODE=0
 CHECK_ONLY=0
-RUN_PREFLIGHT=0
-RUN_POST_INTEGRATE=0
-MODE_SELECTED=0
 FAILURE_COUNT=0
 SKIPPED_COUNT=0
 STARTED_COUNT=0
@@ -468,20 +465,20 @@ is_truthy() {
 
 # 输出脚本参数说明。
 print_usage() {
-  print -r -- "用法：$(basename "${(%):-%x}") [--preflight] [--post-integrate] [--offline] [--check-only] [--project-root 路径]"
+  print -r -- "用法：$(basename "${(%):-%x}") [--post-integrate] [--offline] [--check-only] [--project-root 路径]"
+  print -r -- "旧参数 --preflight 单独使用时仅提示迁移，不执行任务。"
 }
 
 # 只解析参数和模式，不在确认前写文件或修改环境。
 parse_arguments() {
+  local legacy=0 post=0
   while (( $# > 0 )); do
     case "$1" in
       --preflight)
-        RUN_PREFLIGHT=1
-        MODE_SELECTED=1
+        legacy=1
         ;;
       --post-integrate)
-        RUN_POST_INTEGRATE=1
-        MODE_SELECTED=1
+        post=1
         ;;
       --offline)
         OFFLINE_MODE=1
@@ -511,9 +508,9 @@ parse_arguments() {
     shift
   done
 
-  if (( MODE_SELECTED == 0 )); then
-    RUN_PREFLIGHT=1
-    RUN_POST_INTEGRATE=1
+  if (( legacy )); then
+    print -r -- "依赖数据已改为 pod install 或 pod update 成功退出后同步到 官网/Dependencies/graph.json。"
+    (( post )) || exit 0
   fi
   is_truthy "${JOBS_POD_INSTALL_OFFLINE:-}" && OFFLINE_MODE=1
   INTERACTION_MODE="${JOBS_POD_INSTALL_INTERACTION:-interactive}"
@@ -525,7 +522,7 @@ parse_arguments() {
     *) print -r -- "错误：JOBS_POD_INSTALL_INTERACTION 仅支持 interactive、check-only、skip。"; exit 2 ;;
   esac
   if is_truthy "${JOBS_POD_INSTALL_PURE:-}" || is_truthy "${JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS:-}"; then
-    print -r -- "纯净模式：已跳过前置和收尾辅助脚本。"
+    print -r -- "纯净模式：已跳过收尾辅助脚本。"
     exit 0
   fi
   (( CHECK_ONLY == 1 )) && INTERACTION_MODE="check-only"
@@ -550,14 +547,14 @@ initialize_runtime() {
 show_script_intro_and_wait() {
   print -r -- "" | jobs_intro_style body
   print -r -- "【Pod Install 本地脚本保护】" | jobs_intro_style body
-  print -r -- "用途：前台生成依赖报告；集成完成后逐项确认 PIF 恢复和 CodeGraph 更新。" | jobs_intro_style body
-  print -r -- "边界：确认生成依赖报告后自动补齐缺失或损坏的 dot，升级另行确认；--offline 禁止安装和修复；不删除 Pods、锁文件、工作空间或 DerivedData。" | jobs_intro_style body
+  print -r -- "用途：集成完成后逐项确认 PIF 恢复和 CodeGraph 更新。" | jobs_intro_style body
+  print -r -- "边界：--offline 禁止辅助工具安装和升级；不删除 Pods、锁文件、工作空间或 DerivedData。" | jobs_intro_style body
   print -r -- "取消：按 Ctrl+C 退出；无终端时跳过，CI 请显式选择 check-only 或 skip。" | jobs_intro_style body
 
   parse_arguments "$@"
 
   if (( CHECK_ONLY == 1 )); then
-    print -r -- "模式：只读检查，不生成报告、不启动后台任务。" | jobs_intro_style body
+    print -r -- "模式：只读检查，不恢复 PIF、不建图、不导出。" | jobs_intro_style body
     return 0
   fi
 
@@ -609,16 +606,7 @@ validate_environment() {
   fi
 
   log_message "工程目录：${PROJECT_ROOT}"
-  log_message "执行阶段：preflight=${RUN_PREFLIGHT}，post_integrate=${RUN_POST_INTEGRATE}，check_only=${CHECK_ONLY}。"
-  if (( RUN_PREFLIGHT == 1 )); then
-    if (( CHECK_ONLY == 1 )); then
-      log_message "前置任务策略：只检查报告脚本，不生成报告或维护工具。"
-    elif (( OFFLINE_MODE == 1 )); then
-      log_message "前置任务策略：显式离线，仅复用本机已有工具，不安装或升级。"
-    else
-      log_message "前置任务策略：确认生成报告后自动补齐 dot，升级仍可跳过。需要下载时先预检网络。"
-    fi
-  fi
+  log_message "执行阶段：post_integrate，check_only=${CHECK_ONLY}。"
 }
 
 # 根据同名目录结构定位 ScriptsByPods 子脚本。
@@ -641,31 +629,6 @@ script_is_ready() {
     return 1
   fi
   return 0
-}
-
-# 报告子脚本确认后按需补齐 dot，升级仍单独选择。
-run_dependency_report() {
-  local script_name="【MacOS】🔍查询Xcode工程依赖关系.command"
-  local script_path="$(resolve_script_path "${script_name}")"
-  script_is_ready "PodspecDependencyReport" "${script_path}" || return 0
-
-  if (( CHECK_ONLY == 1 )); then
-    log_message "检查通过：PodspecDependencyReport 脚本可用。"
-    return 0
-  fi
-
-  log_message "执行：PodspecDependencyReport"
-  JOBS_PROJECT_ROOT="${PROJECT_ROOT}" \
-  JOBS_POD_INSTALL_HOOK=1 \
-  JOBS_POD_INSTALL_OFFLINE="${OFFLINE_MODE}" \
-    /bin/zsh "${script_path}"
-  local report_status=$?
-  if (( report_status == 0 )); then
-    STARTED_COUNT=$((STARTED_COUNT + 1))
-    log_message "依赖报告流程结束，生成或跳过结果见上方子脚本输出。"
-  else
-    warn_message "PodspecDependencyReport 退出码=${report_status}，不影响 pod install。"
-  fi
 }
 
 # 集成成功后前台执行 CodeGraph，安装及地图操作由子脚本确认。
@@ -725,15 +688,8 @@ run_pif_session_recovery() {
   fi
 }
 
-# 运行不依赖 CocoaPods 网络结果的前置本地任务。
-run_preflight_tasks() {
-  (( RUN_PREFLIGHT == 1 )) || return 0
-  run_dependency_report
-}
-
 # 只在 CocoaPods 集成完成后依次执行 PIF 和 CodeGraph。
 run_post_integrate_tasks() {
-  (( RUN_POST_INTEGRATE == 1 )) || return 0
   if [[ "${JOBS_POD_INSTALL_PIF_RECOVERED:-0}" != 1 ]]; then
     run_pif_session_recovery
   fi
@@ -752,7 +708,6 @@ main() {
   show_script_intro_and_wait "$@" # 先显示用途，再解析模式并处理执行确认。
   initialize_runtime # 确认后再初始化日志和运行环境。
   validate_environment # 校验工程根目录和 Podfile。
-  run_preflight_tasks # 确认后生成本地依赖报告并按需补齐 dot。
   run_post_integrate_tasks # 安装完成后依次确认 PIF 和地图操作。
   print_summary_and_return_status # 返回辅助任务状态，由 Podfile 保留安装结果。
 }

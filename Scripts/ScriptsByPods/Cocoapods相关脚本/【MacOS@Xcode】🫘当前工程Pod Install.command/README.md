@@ -34,14 +34,14 @@
 | `--xcode-path` | 明确指定现存 `.xcworkspace` 或 `.xcodeproj` 的绝对路径，优先于 Xcode 环境。 |
 | `--check` | 只读显示工程与 Podfile 目录；不运行 `pod`、不执行 Podfile、不写日志或工程文件、不打开终端。 |
 | `--help` / `-h` | 打印参数说明并退出。 |
-| 基础安装（空回车） | 复用现有 [**CocoaPods**](https://cocoapods.org/)，运行 `pod install`，集成完成后自动恢复 Xcode PIF 会话。跳过版本检查、附加探测、报告和其他可选辅助任务。 |
+| 基础安装（空回车） | 复用现有 [**CocoaPods**](https://cocoapods.org/)，运行 `pod install`，集成完成后自动恢复 Xcode PIF 会话。跳过版本检查、附加探测和其他可选辅助任务，仍同步官网依赖数据。 |
 | 完整流程（大写 `YES`） | 按原流程检查 `pod --version` 后执行 `pod install`；保留目标 Podfile 的辅助任务、既有环境开关和子脚本确认。 |
 
 - 从工程所在目录逐级向上寻找最近的 `Podfile`，不越过最近的 `.git` 边界或用户主目录，不递归其它子工程。`.xcodeproj/project.xcworkspace` 会归一到所属 `.xcodeproj`。
 - 拒绝 `Pods.xcodeproj`、`Pods` / `.swiftpm` 生成工程和明确只声明非 iOS 平台的 Podfile。平台检查只读文本，不运行 [**Ruby**](https://www.ruby-lang.org)；动态 DSL 或未明确声明的平台不会被猜测判定，需核对终端显示的工程。
 - 确认前不调用 `pod`。无可交互输入时，通过私有一次性启动器把精确目标传给 Terminal，启动器使用后删除；不能取得真实终端输入时停止。
 - 入口只复用已有 CocoaPods，不安装或升级 CocoaPods、Ruby、[**Homebrew**](https://brew.sh/)，不额外运行 `pod update` 或全局 Specs 更新命令；完整模式中的辅助脚本仍按各自提示确认工具安装、升级或验证。
-- 两种模式的 `pod install` 均可能下载依赖、更新 `Pods/`、`Podfile.lock` 和工作空间。Podfile 在集成完成后自动恢复并验证 Xcode PIF 会话，恢复或验证失败时 `pod install` 返回非零退出码。基础模式保留正常依赖声明、Podfile 工程配置与集成逻辑。若工程集成 Flutter，其必需的 Ruby helper 仍可加载。基础模式跳过附加网络 / 选源探测、源码归档回退、依赖报告、CodeGraph 及本工程可选的 Flutter / Unity / SPM 准备或门禁。完整模式保留原有挂载顺序、交互和失败策略，`YES` 不代替子脚本自身的确认。
+- 两种模式的 `pod install` 均可能下载依赖、更新 `Pods/`、`Podfile.lock` 和工作空间。Podfile 在集成完成后自动恢复并验证 Xcode PIF 会话，恢复或验证失败时 `pod install` 返回非零退出码。基础模式保留正常依赖声明、Podfile 工程配置与集成逻辑。若工程集成 Flutter，其必需的 Ruby helper 仍可加载。基础模式跳过附加网络 / 选源探测、源码归档回退、CodeGraph 及本工程可选的 Flutter / Unity / SPM 准备或门禁。完整模式保留原有挂载顺序、交互和失败策略，`YES` 不代替子脚本自身的确认。
 - 基础模式仅为本次 `pod install` 子进程设置 `JOBS_POD_INSTALL_PURE=1`、`JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS=1`、`JOBS_POD_NETWORK_ADAPT=0`、`JOBS_POD_GITHUB_ARCHIVE_FALLBACK=0`。公共 Specs 适配器保留本地配置与锁文件处理，不调用 Shell 测速；完整模式不注入这四项，用户已有的禁用开关仍生效。不修改父终端、全局环境或持久配置。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、Xcode 配置与日常使用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

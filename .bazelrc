@@ -1,0 +1,27 @@
+common --enable_bzlmod
+common --incompatible_autoload_externally=
+build --symlink_prefix=/
+build --action_env=PATH
+build --action_env=HOME
+build --action_env=DEVELOPER_DIR
+build --action_env=RUSTUP_TOOLCHAIN
+build --action_env=RUSTUP_HOME
+build --action_env=CARGO_HOME
+build --action_env=JOBS_OCR_ORT_ARCHIVE
+build --action_env=JOBS_OCR_CARGO_TARGET_DIR
+build --action_env=JOBS_OCR_OFFLINE
+build --action_env=LC_ALL
+build --action_env=LANG
+build --action_env=LC_COLLATE
+build --action_env=JOBS_BAZEL_DERIVED_DATA
+build --action_env=JOBS_BAZEL_LOG_DIR
+
+# Only native simulator rules opt in. The installed Xcode workspace remains local.
+build:ios --platforms=@apple_support//platforms:ios_sim_arm64
+build:ios --ios_multi_cpus=sim_arm64
+build:ios --ios_minimum_os=16.6
+build:ios --disk_cache=.jobs-bazel-cache
+build:ios --jobs=4
+build:rules_xcodeproj --jobs=4
+build:rules_xcodeproj --disk_cache=.jobs-bazel-cache
+test:ios --ios_simulator_device="iPhone 16 Pro"

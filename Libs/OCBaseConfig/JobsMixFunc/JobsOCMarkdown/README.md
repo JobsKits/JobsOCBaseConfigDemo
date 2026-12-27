@@ -18,7 +18,7 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：36（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：37（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、能力 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -44,11 +44,13 @@ Markdown 和被引用的本地资源写入 App 内的 `JobsMarkdownDocuments.bun
 打包器会主动把 Xcode 非交互 Shell 返回的文件系统路径规范为 UTF-8，中文目录
 不会因为构建进程缺少 `LANG` / `LC_ALL` 而导致清单 JSON 生成失败。
 
-打包器固定排除 `Products`、`Intermediates`、自有验证树
-`work/JobsPodsStability/full`，以及任意位置的 `JobsMarkdownDocuments.bundle`
-组件，避免旧构建文档再次进入清单。文档扫描和本地引用资源共用这组静态规则；
-普通 `worknotes` / `work/notes` 文档及构建树外的 proof JSON 仍按原规则复制，
-不整体排除 `work`。新旧主工程沿用三个构建参数，无须临时环境变量。
+打包器在进入目录前跳过 `Products`、`Intermediates`、`.jobs-bazel-cache`、
+`JobsOCBazel.xcodeproj`、`JobsMarkdownDocuments.bundle` 和 `work/JobsPodsStability/full`。
+扫描文档和收集本地附件时共用排除规则，均不进入目录软链。普通 `worknotes`、
+`work/notes` 文档及构建树外的 proof JSON 仍会按原规则复制。
+
+文档按仓库相对路径排序。除生成时间外，清单、文件列表和文件内容都相同时，
+打包器保留原 Bundle 和生成时间。新旧主工程沿用三个构建参数，无须临时环境变量。
 
 文档图片只复制主工程 `JobsOCBaseConfigDemo/其他/libs/` 或 `JobsByPods/<Pod名>@Pods/` 内的图片，扩展名不区分大小写；既有第三方排除规则优先。主工程 libs 外和仓库根 `assets/` 的示意图不随文档进入 App，原 Markdown 正文、图片替代文字和链接不改写，JSON、音视频等非图片附件继续按原规则复制。
 

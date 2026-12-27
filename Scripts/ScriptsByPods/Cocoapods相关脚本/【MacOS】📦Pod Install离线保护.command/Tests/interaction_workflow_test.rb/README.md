@@ -18,15 +18,16 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：15（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：16（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-用真实伪终端和假子脚本验证挂载链路，不调用安装器或工程工具。使用临时文件模拟 Homebrew 路径，验证回传只在当前安装内有效，并覆盖输入结束、旧环境值和可执行权限失效。
+用真实伪终端和假子脚本验证挂载链路，不调用安装器或工程工具。覆盖解析前静默、首行输入保留、旧参数、收尾任务顺序和失败结果。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、用途与依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- 运行时：[**Ruby**](https://www.ruby-lang.org/)；不因在 macOS 执行而使用 `【MacOS】` 前缀。
-- 依赖：Ruby 标准库、`minitest` gem。
-- 回归入口，失败时返回非零退出码；测试临时目录由脚本清理，不添加业务确认提示，以免阻塞测试。
+- 运行时：Ruby；命名按实际解释器区分，Ruby 不加 `【MacOS】`，系统 zsh 使用 `【MacOS】`。
+- 回归入口，失败时返回非零退出码；不添加业务确认提示，以免阻塞测试。
+- 通过临时工程中的失败替身检查解析前没有子任务。旧参数 `--preflight` 单独调用时不等待、不写日志，与 `--post-integrate` 同用时保留后者。
+- 收尾用例核对 PIF 与 CodeGraph 的执行顺序、输入透传、显式离线禁装、只读和纯净模式、避免重复恢复、子任务失败后继续及最终告警。官网依赖数据的退出回调由 Podfile 管理，未在本套用例内执行。
 - 本脚本用于隔离回归；测试数据与替身命令由实现创建，不作为真实安装或构建入口。先阅读脚本中的夹具与断言，再按下列命令运行。
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、运行与验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

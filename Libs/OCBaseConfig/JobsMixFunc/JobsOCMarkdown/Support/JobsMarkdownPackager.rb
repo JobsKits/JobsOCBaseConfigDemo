@@ -248,6 +248,7 @@ end
 
 require 'digest'
 require 'fileutils'
+require 'find'
 require 'json'
 require 'pathname'
 require 'time'
@@ -262,6 +263,8 @@ class JobsMarkdownPackager
     '.codegraph',
     '.dart_tool',
     '.build',
+    '.jobs-bazel-cache',
+    'JobsOCBazel.xcodeproj',
     '.DerivedDataUnity',
     'Pods',
     'node_modules',
@@ -288,12 +291,12 @@ class JobsMarkdownPackager
     @documents = []
     @missing_resources = []
     @copied_resources = {}
+    @sources = {}
   end
 
   # 编排参数校验、Markdown 扫描、资源复制和清单写入。
   def run
     validate_paths!
-    prepare_output
     markdown_paths.each { |path| package_document(path) }
     write_manifest
     puts "✅ Markdown 文档已打包：#{@documents.length} 个，缺失本地资源 #{@missing_resources.length} 个"
@@ -337,21 +340,30 @@ class JobsMarkdownPackager
     FileUtils.mkdir_p(documents_root)
   end
 
-  # 返回排除第三方、构建产物和生成目录后的 Markdown 文件。
+  # Find 使用 lstat，不递归进入目录软链；遇到排除项时直接跳过整棵子树。
   def markdown_paths
-    Dir.glob(@project_root.join('**', '*').to_s, File::FNM_DOTMATCH)
-       .map { |path| Pathname(utf8_string(path, '扫描路径')) }
-       .select(&:file?)
-       .select { |path| path.extname.casecmp('.md').zero? }
-       .reject { |path| excluded?(relative_path(path)) }
-       .sort_by { |path| relative_path(path) }
+    root = @project_root.to_s
+    prefix = "#{root}/"
+    paths = []
+    Find.find(root) do |path|
+      next if path == root
+
+      relative = path.delete_prefix(prefix)
+      Find.prune if excluded_component?(File.basename(path)) || EXCLUDED_PREFIXES.include?(relative)
+      next unless File.extname(path).casecmp('.md').zero? && File.file?(path)
+
+      paths << relative
+    end
+    paths.sort.map { |relative| @project_root.join(relative) }
   end
 
-  # 判定相对路径是否落入明确排除范围。
+  def excluded_component?(name)
+    EXCLUDED_COMPONENTS.include?(name) || name.match?(/\AManualBy.*Pods@Pods\z/)
+  end
+
+  # 引用资源可能直接指向已跳过的子目录，需逐级核对。
   def excluded?(relative)
-    components = Pathname(relative).each_filename.to_a
-    return true if (components & EXCLUDED_COMPONENTS).any?
-    return true if components.any? { |component| component.match?(/\AManualBy.*Pods@Pods\z/) }
+    return true if Pathname(relative).each_filename.any? { |name| excluded_component?(name) }
 
     EXCLUDED_PREFIXES.any? { |prefix| relative == prefix || relative.start_with?("#{prefix}/") }
   end
@@ -365,12 +377,11 @@ class JobsMarkdownPackager
     true
   end
 
-  # 复制单个 Markdown，生成标题，并继续收集它引用的本地资源。
+  # 收集文档、标题和引用资源，确认需要更新后统一复制。
   def package_document(source_path)
     relative = relative_path(source_path)
     content = read_text(source_path)
-    destination = documents_root.join(relative)
-    copy_file(source_path, destination)
+    @sources[relative] = source_path
     @documents << {
       id: Digest::SHA256.hexdigest(relative),
       title: document_title(content, source_path),
@@ -460,11 +471,15 @@ class JobsMarkdownPackager
     path.to_s == @project_root.to_s || path.to_s.start_with?("#{@project_root}/")
   end
 
-  # 复制被 Markdown 引用的本地文件，并记录找不到的引用。
+  # 收集被 Markdown 引用的本地文件，并记录找不到的引用。
   def package_resource(source_path, document_relative_path)
     key = source_path.to_s
     return if @copied_resources[key]
     @copied_resources[key] = true
+    source_path.dirname.ascend do |directory|
+      break if directory == @project_root
+      return if directory.symlink?
+    end
     unless source_path.file?
       @missing_resources << "#{document_relative_path} -> #{relative_path(source_path)}"
       return
@@ -472,13 +487,37 @@ class JobsMarkdownPackager
     relative = relative_path(source_path)
     return if excluded?(relative) || excluded_image_resource?(relative)
 
-    copy_file(source_path, documents_root.join(relative))
+    @sources[relative] = source_path
   end
 
   # 创建父目录并保留文件时间戳复制。
   def copy_file(source, destination)
     FileUtils.mkdir_p(destination.dirname)
     FileUtils.copy_file(source, destination, true)
+  end
+
+  # 仅忽略生成时间。文件增删、同长度内容变更或输出软链都触发重建。
+  def unchanged?(manifest)
+    path = @output_bundle.join('manifest.json')
+    return false if @output_bundle.symlink? || documents_root.symlink? || path.symlink?
+    return false unless path.file? && documents_root.directory?
+
+    previous = JSON.parse(path.read(encoding: 'UTF-8'), symbolize_names: true)
+    return false unless previous.is_a?(Hash) && previous[:generatedAt].is_a?(String)
+    return false unless previous == manifest.merge(generatedAt: previous[:generatedAt])
+
+    pending = @sources.dup
+    prefix = "#{documents_root}/"
+    Find.find(@output_bundle.to_s, ignore_error: false) do |file|
+      return false if File.symlink?(file)
+      next if File.directory?(file) || file == path.to_s
+
+      source = pending.delete(file.delete_prefix(prefix))
+      return false unless source && File.file?(file) && FileUtils.compare_file(source, file)
+    end
+    pending.empty?
+  rescue JSON::ParserError, SystemCallError
+    false
   end
 
   # 写入稳定排序、便于原生端解析的 JSON 清单。
@@ -490,6 +529,10 @@ class JobsMarkdownPackager
       documents: @documents,
       missingResources: @missing_resources.uniq.sort
     }
+    return if unchanged?(manifest)
+
+    prepare_output
+    @sources.each { |relative, source| copy_file(source, documents_root.join(relative)) }
     @output_bundle.join('manifest.json').open('w:UTF-8') do |file|
       file.write(JSON.pretty_generate(manifest))
     end

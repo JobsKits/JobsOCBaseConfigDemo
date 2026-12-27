@@ -40,6 +40,8 @@ const meta=(name,detail=false)=>{
 <link rel="stylesheet" href="${prefix}Site.css">
 <script defer src="${prefix}Three.js"></script>
 <script defer src="${prefix}Directory.js"></script>
+<script defer src="${prefix}LanguageData.js"></script>
+<script defer src="${prefix}Language.js"></script>
 </head>
 <body id="top">
 <header><div class="wrap bar">
@@ -143,7 +145,7 @@ function guide(rows){
     .map(([k,n])=>sourceName[k]+' '+n+' 个').join('，')
   const name=brand+(branch?' · '+branch:'')
   const online='https://jobskits.github.io/Jobs'+profile.platform+'BaseConfigDemo/'+(branch?branch+'/':'')+basename(base)+'/'
-  const lines=['<!-- catalog -->','**['+name+' 汇总官网]('+online+')** · [本地目录](./官网/index.html)　共 '+rows.length+' 个组件，'+stats+'。可按功能和名称筛选，点击组件在新标签页查看详情。']
+  const lines=['<!-- catalog -->','**['+name+' 汇总官网]('+online+')** · [本地目录](./官网/index.html)　共 '+rows.length+' 个组件，'+stats+'。可按功能和名称筛选，点击组件在新标签页查看详情。顶栏可并排选择主题和语言，默认跟随系统，浏览器允许时会保留选择。']
   if(!profile.pub){
     lines.push('','| 组件 | 用途 | 使用方式 | 官网 |','| --- | --- | --- | --- |')
     for(const k of kinds){
@@ -173,7 +175,7 @@ export function buildCatalog(check=false){
   const rows=inventory()
   const files=new Map([['index.html',directory(rows)],['../README.md',guide(rows)]])
   for(const m of rows.filter(m=>m.origin==='manual'))files.set(m.href,manualPage(m))
-  for(const file of ['Site.css','Three.js','Directory.js']){
+  for(const file of ['Site.css','Three.js','Directory.js','LanguageData.js','Language.js']){
     if(!existsSync(join(web,file)))throw Error('缺少目录资源 '+file)
   }
   const detail=join(web,'接入')

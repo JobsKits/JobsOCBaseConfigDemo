@@ -18,18 +18,32 @@ if(current.platform==='Swift'){
   assert.notEqual(paired.branch,current.branch)
   console.log(paired)
   const cards=[current,paired].sort((a,b)=>b.local-a.local).map(({branch,route,manual,local})=>
-    '<a href="./'+route+'"><strong>'+branch+' <span>↗</span></strong><small>'+
+    '<a href="./'+(existsSync(join(branch===current.branch?host:join(host,'paired'),'官网/index.html'))?branch+'/':route)+'"><strong>'+branch+' <span>↗</span></strong><small>'+
     (local?local+' 个自建组件 · ':'')+manual+' 个手工接入组件</small></a>')
   writeFileSync(home,`<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OC/JobsByPods · 选择分支</title>
+<title>OC/JobsByPods</title>
+<script>try{const v=localStorage.getItem('jobs-component-theme');if(['light','dark'].includes(v))document.documentElement.dataset.mode=v}catch{}</script>
+<script defer src="./${current.route}LanguageData.js"></script>
+<script defer src="./${current.route}Language.js"></script>
 <style>
 :root{color-scheme:light dark;font:16px system-ui;color:light-dark(#172134,#f1f3fa);background:light-dark(#f8fafc,#10141e)}
-body{margin:auto;max-width:48rem;padding:16vh 6vw}h1{font-size:clamp(26px,6vw,56px);letter-spacing:-.04em;margin:.2em 0 1em}
+[data-mode=light]{color-scheme:light}[data-mode=dark]{color-scheme:dark}
+header{display:flex;justify-content:flex-end;position:sticky;top:0;padding:16px 0;background:light-dark(#f8fafc,#10141e)}
+body{margin:auto;max-width:48rem;padding:0 6vw}main{padding:8vh 0}h1{font-size:clamp(26px,6vw,56px);letter-spacing:-.04em;margin:.2em 0 1em}
 nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px}
 a{display:grid;gap:18px;padding:26px;color:inherit;text-decoration:none;border:1px solid light-dark(#d5dce8,#45485a);border-radius:14px;background:light-dark(white,#1f2636)}
-p,span,a:hover{color:light-dark(#ac3a1a,#ffaa88)}strong{font-size:24px}span{float:right}small{font-size:15px}
-</style><main><p>Objective-C · 组件目录</p><h1>OC/JobsByPods</h1><nav aria-label="选择分支">${cards.join('')}</nav></main></html>`,{flag:'wx'})
+p,a span,a:hover{color:light-dark(#ac3a1a,#ffaa88)}strong{font-size:24px}a span{float:right}small{font-size:15px}
+</style><header><select id="theme" aria-label="主题"><option value="system">跟随系统</option><option value="light">白天</option><option value="dark">黑夜</option></select></header>
+<script>
+const theme=document.getElementById('theme')
+theme.value=document.documentElement.dataset.mode||'system'
+theme.onchange=()=>{
+  document.documentElement.dataset.mode=theme.value
+  try{localStorage.setItem('jobs-component-theme',theme.value)}catch{}
+}
+</script>
+<main><p>Objective-C · <b>选择分支</b></p><h1>OC/JobsByPods</h1><nav aria-label="选择分支">${cards.join('')}</nav></main></html>`,{flag:'wx'})
 }else{
   const route='./'+current.route
   writeFileSync(home,'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>'+current.platform+' 组件目录</title>'+

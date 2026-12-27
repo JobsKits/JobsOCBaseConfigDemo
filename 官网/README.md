@@ -1,0 +1,53 @@
+# JobsOCBaseConfigDemo · 依赖数据中心
+
+![Jobs出品，必属精品](../icon.png)
+
+<!-- jobs-toc:start -->
+<!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
+<details>
+<summary>📚 目录（点击展开 / 收起）</summary>
+
+- [🔥 前言](#%E5%89%8D%E8%A8%80)
+- [一、数据同步](#sync)
+- [二、发布与核对](#publish)
+
+</details>
+<!-- jobs-toc:end -->
+
+---
+
+## 🔥 <span id="前言">前言</span>
+
+[主站](./index.html) · [组件目录](../JobsByPods/官网/index.html) · [数据底稿](./Dependencies/graph.json) · [项目规约](../AGENTS.md) · [Pages 工作流](../.github/workflows/website-pages.yml)
+
+从主工程追踪手工接入的 Pod，区分源码集成和外部依赖。 点击立方体或名称原地展开，可以切换依赖项与使用方。箭头由使用方指向依赖方。拖动或按左右键旋转，双指或加减键缩放，Home 复位。图中最多预览六个直连节点，下方清单可查看全部及间接关系。无 WebGL 时仍可操作标签和清单。
+
+在工程根目录运行[网页列出的命令](./index.html#bazel)。`main` 按宿主目标编译组件，`//:JobsBluetooth` 对应主工程中的蓝牙源码。网页的依赖图只统计 Pod 关系。更新 [**Bazel**](https://bazel.build/) 构建入口时，请按[根目录构建说明](../README.md#bazel)核对命令和本分支的目标名称。
+
+右上角的日月图标切换白天、黑夜或跟随系统。地球图标显示当前语言，可选简体中文、繁体中文、藏文、英文、日文、法文、西班牙文、德文、俄文、韩文或跟随系统。两项默认跟随系统，浏览器允许时在本地保存。语言按浏览器偏好顺序匹配，无匹配时显示简体中文。切换时保留图谱、搜索和筛选，包名、路径和命令保持原文。
+
+[构建流程](./index.html#bazel)分别展示原工作区、一键构建和原生组件工程。本分支只通过 SwiftPM 引入 ObjectBox。一键入口默认执行 `install_ocr`、`prepare`、`assemble`，使用 `--quick` 时只构建宿主。原生构建无须 Pods 或 OCR。运行 `./bazelw run //:xcodeproj` 聚焦头像示例，运行 `./bazelw run //:xcodeproj_all` 展示全部原生组件和测试。两个命令都写入 `JobsOCBazel.xcodeproj`，后一次生成会切换视图。完整 App 继续使用原工作区。模拟器工作流只跨次复用原生库的磁盘缓存，工作区产物留在本机。
+
+图表由工程自带的 [**Mermaid**](https://mermaid.js.org/) 预渲染成内嵌 SVG，离线查看无须安装额外工具。修改流程时编辑 [页面](./index.html)内的 `language-mermaid` 源码，再用装有 [**Google Chrome**](https://www.google.com/chrome/) 和 [**Playwright**](https://playwright.dev/) 的开发环境执行 `node 官网/Tools/render-build.mjs`。脚本从 `playwright-core` 启动 Chrome，可用 `CHROME_PATH` 指定浏览器可执行文件。检查重渲染结果及各语言下的说明，再运行下方只读核对。
+
+## 一、<span id="sync">数据同步</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+来源为 `**/*.podspec · Podfile.lock`。pod install 或 pod update 成功退出后读取最终锁文件。跳过、只读和失败路径保留上一版。 锁文件由本机管理。无锁检出仅核对声明，锁定图以最近一次成功同步为准。
+
+在仓库根执行第一条命令生成，第二条只读检查。图谱未变时保留文件。双击主站时读取本地派生缓存，新检出可用 `node 官网/Tools/site.mjs --offline` 从底稿生成缓存，或直接在网页选取当前工程的 graph.json。HTTP 访问直接读取该 JSON。
+
+```shell
+ruby 'Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/generate_graph.rb' --root .
+ruby 'Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/generate_graph.rb' --root . --check
+node 官网/Tools/site.mjs --check
+```
+
+AI 先校验 schemaVersion 为 1。nodes 为节点名，internal 为本仓标识，specs 记录声明位置，edges 每一对按使用方、依赖方排列。resolved 存放锁定结果，direct 对应宿主直接引入，versions 按节点名查版本。没有解析结果时只展示声明，缺失字段表示无数据。节点数量包含依赖和宿主时不能当作自研组件数。修改时从 Git 差异追踪受影响的入口、组件和说明。
+
+## 二、<span id="publish">发布与核对</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+[Pages 目标地址](https://jobskits.github.io/JobsOCBaseConfigDemo/main/) 在 main 分支推送后由工作流导出，先构建组件站，再用 jobs-pages 属性和固定文件清单导出主站。main 与 byPods 共享同一份发布制品，各分支保留自己的目录。本地生成不提交、不部署。发布后检查同一提交的运行结论、真实页面与下载内容。
+
+场景使用 [Three.js](https://threejs.org/) r180，本地 MIT 许可随脚本保留。几何与关系线由本站按选中节点绘制。验收时分别检查手机和桌面布局、三种主题、语言、搜索、点击、触控、键盘、无 WebGL 回退和原组件链接。浏览器模拟与真机结果分开记录。
+
+<a id="🔚" href="#前言">我是有底线的➤点我回到首页</a>

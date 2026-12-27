@@ -23,7 +23,7 @@ main 分支的自建能力随主工程源码集成。下表只统计[宿主清�
 ## 一、<span id="sites">按组件查阅</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
 <!-- catalog -->
-**[OC/JobsByPods · main 汇总官网](https://jobskits.github.io/JobsOCBaseConfigDemo/main/JobsByPods/)** · [本地目录](./官网/index.html)　共 3 个组件，手工接入 3 个。可按功能和名称筛选，点击组件在新标签页查看详情。
+**[OC/JobsByPods · main 汇总官网](https://jobskits.github.io/JobsOCBaseConfigDemo/main/JobsByPods/)** · [本地目录](./官网/index.html)　共 3 个组件，手工接入 3 个。可按功能和名称筛选，点击组件在新标签页查看详情。顶栏可并排选择主题和语言，默认跟随系统，浏览器允许时会保留选择。
 
 | 组件 | 用途 | 使用方式 | 官网 |
 | --- | --- | --- | --- |

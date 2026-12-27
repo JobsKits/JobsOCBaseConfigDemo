@@ -90,6 +90,63 @@ jobs:
           ruby --version
           pod --version
 
+      - name: Verify the pinned Bazel toolchain
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/BuildDiagnostics"
+          ./bazelw --version 2>&1 | tee "${RUNNER_TEMP}/BuildDiagnostics/bazel-version.log"
+          grep -Fxq "bazel $(<.bazelversion)" "${RUNNER_TEMP}/BuildDiagnostics/bazel-version.log" || {
+            echo "::error::Bazel does not match .bazelversion"
+            exit 1
+          }
+
+      - name: Fingerprint native simulator toolchain
+        id: native_scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            sw_vers -buildVersion
+            xcodebuild -version
+            xcrun --sdk iphonesimulator --show-sdk-build-version
+            xcrun clang --version
+            shasum -a 256 .bazelversion .bazelrc MODULE.bazel
+          } | tee "${RUNNER_TEMP}/BuildDiagnostics/native-toolchain.txt"
+          fingerprint="$(shasum -a 256 "${RUNNER_TEMP}/BuildDiagnostics/native-toolchain.txt" | cut -d ' ' -f 1)"
+          echo "prefix=oc-native-v1-${GITHUB_BASE_REF:-$GITHUB_REF_NAME}-${RUNNER_OS}-${RUNNER_ARCH}-${fingerprint}-" >> "${GITHUB_OUTPUT}"
+
+      - name: Restore native Bazel actions
+        id: native_cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/JobsOCNativeCache
+          key: ${{ steps.native_scope.outputs.prefix }}${{ github.sha }}
+          restore-keys: ${{ steps.native_scope.outputs.prefix }}
+
+      - name: Build native Objective-C simulator modules
+        timeout-minutes: 30
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h "${RUNNER_TEMP}"
+          ./bazelw build --config=ios //:native_modules --disk_cache="${RUNNER_TEMP}/JobsOCNativeCache" \
+            2>&1 | tee "${RUNNER_TEMP}/BuildDiagnostics/bazel-native.log"
+          du -sh "${RUNNER_TEMP}/JobsOCNativeCache"
+          df -h "${RUNNER_TEMP}"
+
+      - name: Save native Bazel actions on trusted pushes
+        if: >-
+          success() && github.event_name == 'push' &&
+          github.repository == 'JobsKits/JobsOCBaseConfigDemo' &&
+          (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/byPods') &&
+          steps.native_cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/JobsOCNativeCache
+          key: ${{ steps.native_scope.outputs.prefix }}${{ github.sha }}
+
       - name: Prepare test Simulator
         timeout-minutes: 10
         run: |
@@ -119,15 +176,31 @@ jobs:
 
       - name: Install CocoaPods dependencies
         timeout-minutes: 20
+        shell: bash
         env:
           JOBS_SPECS_SOURCE: cdn
         run: |
-          set -o pipefail
-          mkdir -p "${RUNNER_TEMP}/BuildDiagnostics"
-          {
-            pod install --no-repo-update || pod install --repo-update
-          } 2>&1 | tee "${RUNNER_TEMP}/BuildDiagnostics/pod-install.log"
+          set -euo pipefail
+          (
+            ./bazelw run //:prepare -- --no-repo-update || {
+              status=$?
+              # 取消任务后不再尝试第二次安装。
+              if (( status == 8 || status >= 128 )); then
+                exit "${status}"
+              fi
+              ./bazelw run //:prepare -- --repo-update
+            }
+          ) 2>&1 | tee "${RUNNER_TEMP}/BuildDiagnostics/pod-install.log"
           ruby Scripts/Tests/SimulatorPods/dependency_regression.rb --installed-root "${GITHUB_WORKSPACE}"
+
+      - name: Verify Bazel modules and analyze the complete graph
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./bazelw run //:verify 2>&1 | tee "${RUNNER_TEMP}/BuildDiagnostics/bazel-verify.log"
+          # 编译仍在后面的正式阶段执行，避免重复占用 CI 磁盘。
+          ./bazelw build --nobuild //:all_modules 2>&1 | tee "${RUNNER_TEMP}/BuildDiagnostics/bazel-analysis.log"
 
       - name: Record ReactiveObjC build configuration
         timeout-minutes: 5
@@ -166,7 +239,7 @@ jobs:
       - name: Run integrated component XCTest and production harnesses
         timeout-minutes: 200
         run: |
-          ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
+          ./bazelw run //:stability -- \
             --phase tests --architecture "${SIMULATOR_ARCH}" \
             --build-timeout 4800 \
             --simulator "${JOBS_STABILITY_SIMULATOR}" \
@@ -180,7 +253,7 @@ jobs:
           diagnostics_path="${RUNNER_TEMP}/BuildDiagnostics"
           mkdir -p "${diagnostics_path}"
 
-          xcodebuild \
+          ./bazelw run //:app -- \
             -workspace "${WORKSPACE}" \
             -scheme "${SCHEME}" \
             -configuration "${CONFIGURATION}" \

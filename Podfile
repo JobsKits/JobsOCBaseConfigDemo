@@ -23,6 +23,8 @@ JobsPodInstallOfflineGuard.guard!(__dir__)
 
 # ⚠️ 与 post_install 保持一致
 platform :ios, '16.6'
+# 根目录还会生成 JobsOCBazel.xcodeproj，Pods 始终挂在原宿主。
+project 'JobsOCBaseConfigDemo.xcodeproj'
 
 # 同步准备当前安装进程的网络链路，让选源和后续源码下载继承同一配置。
 jobs_pod_network_dir = File.join(__dir__, 'Scripts/ScriptsByPods', 'Cocoapods相关脚本', '【MacOS】🌐CocoaPods网络适配.command')
@@ -574,10 +576,43 @@ rescue SystemCallError => error
   warn "[ScriptsByAI] 无法启动安装入口：#{error.message}"
 end
 
+# post_integrate 在锁文件落盘前执行，成功退出时再按最终版本生成官网数据。
+def jobs_schedule_dependency_sync
+  return unless File.basename($PROGRAM_NAME) == 'pod'
+  return unless %w[install update].include?(ARGV.find { |arg| !arg.start_with?('-') })
+  return unless JobsPodInstallOfflineGuard.interaction_mode == 'interactive'
+
+  at_exit do
+    failure = $!
+    next unless failure.nil? || (failure.is_a?(SystemExit) && failure.success?)
+
+    begin
+      unless File.file?(File.join(__dir__, 'Podfile.lock'))
+        warn '[PodGraph] 未写入 Podfile.lock，保留上次依赖数据。'
+        next
+      end
+      # 共用当前 Ruby 进程，精简模式也不启动外部工具或网络请求。
+      generator = File.join(__dir__, 'Scripts/ScriptsByPods', 'Cocoapods相关脚本',
+                            '【MacOS】🔍查询Xcode工程依赖关系.command', 'generate_graph.rb', 'generate_graph.rb')
+      unless File.file?(generator) && !File.symlink?(generator)
+        warn '[PodGraph] 生成器缺失或不是普通文件，保留上次依赖数据。'
+        next
+      end
+      require generator
+      unless ::PodGraph.run(['--root', __dir__]).zero?
+        warn '[PodGraph] 官网依赖数据未同步，请检查 Podspec 和锁文件。'
+      end
+    rescue LoadError, SyntaxError, StandardError => error
+      warn "[PodGraph] 官网数据更新失败，保留安装结果：#{error.message}"
+    end
+  end
+end
+
 post_integrate do |installer|
   protect_jobs_host_privacy_manifest
   patch_pods_project_podfile_references(installer)
   recover_xcode_pif_after_pod_install! unless installer.update
   run_pod_install_post_scripts(pif_recovered: !installer.update)
   jobs_install_project_ai_skills unless installer.update
+  jobs_schedule_dependency_sync
 end

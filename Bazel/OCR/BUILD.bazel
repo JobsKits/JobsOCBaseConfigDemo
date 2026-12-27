@@ -1,0 +1,4 @@
+exports_files(["build.rb", "install.rb"])
+
+# The standalone product has no consumer SDK and carries these two inputs here.
+exports_files(glob(["BuildRustOCR.command", "ONNXRuntime.json"], allow_empty = True))
