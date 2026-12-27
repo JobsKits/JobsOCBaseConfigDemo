@@ -1,6 +1,22 @@
 const $ = id => document.getElementById(id)
 // 列顺序和 preferences.js 的 languages 保持一致。包名、路径与命令不翻译。
 const words = {
+  labLimited: ["可查看目录与源码","Directory and source only","可查看目錄與原始碼","དཀར་ཆག་དང་ཁུངས་ཨང་ཁོ་ན།","一覧とソースのみ","Catalogue et code uniquement","Solo catálogo y código","Nur Verzeichnis und Quellcode","Только каталог и код","목록과 소스만 제공"],
+  lab: ["交互体验","Playground","互動體驗","སྤེལ་རེས་ཉམས་མྱོང་།","体験ラボ","Démonstration","Práctica","Ausprobieren","Демонстрация","체험하기"],
+  labIntro: ["在手机里打开示例，或从下方目录搜索 {n} 个入口。","Try a demo on the phone or search all {n} entries below.","在手機中開啟範例，或從下方目錄搜尋 {n} 個入口。","ཁ་པར་ནང་དཔེ་མཚོན་ཁ་ཕྱེ་བའམ་གཤམ་གྱི་དཀར་ཆག་ {n} ནས་འཚོལ།","端末で操作するか、下の一覧から {n} 件のデモを検索できます。","Essayez une démo sur le téléphone ou explorez les {n} entrées ci-dessous.","Prueba un ejemplo en el teléfono o busca entre las {n} entradas.","Direkt am Gerät ausprobieren oder unten alle {n} Einträge durchsuchen.","Откройте пример на телефоне или найдите его в списке из {n} пунктов.","휴대폰에서 직접 체험하거나 아래에서 {n}개 항목을 검색하세요."],
+  labHome: ["首页","Home","首頁","གཙོ་ངོས།","ホーム","Accueil","Inicio","Start","Главная","홈"],
+  labBack: ["返回","Back","返回","ཕྱིར་ལོག","戻る","Retour","Volver","Zurück","Назад","뒤로"],
+  labRotate: ["拖动边框旋转，点此复位","Drag the frame to rotate. Tap to reset.","拖曳邊框旋轉，點此重設","མཐའ་འཐེན་ནས་སྐོར། མནན་ནས་བསྐྱར་སྒྲིག","枠をドラッグで回転、タップでリセット","Faites pivoter le cadre ou cliquez pour le réinitialiser","Arrastra el marco para girar o pulsa para restablecer","Zum Drehen Rahmen ziehen, zum Zurücksetzen klicken","Тяните за рамку для поворота. Нажмите для сброса.","테두리를 끌어 회전하고 눌러서 초기화하세요."],
+  labGroup: ["全部分组","All groups","全部群組","ཚོགས་པ་ཚང་མ།","すべてのグループ","Tous les groupes","Todos los grupos","Alle Gruppen","Все группы","모든 그룹"],
+  labSearch: ["搜索示例或路由","Search demos or routes","搜尋範例或路由","དཔེ་མཚོན་འཚོལ།","デモやルートを検索","Rechercher une démo","Buscar ejemplos o rutas","Beispiel oder Route suchen","Поиск примеров и путей","예제 또는 경로 검색"],
+  labEmpty: ["没有匹配的示例","No matching demos","沒有符合的範例","མཐུན་པའི་དཔེ་མཚོན་མེད།","該当するデモがありません","Aucune démo trouvée","No hay resultados","Keine Treffer","Нет совпадений","일치하는 예제 없음"],
+  labSource: ["查看源码","View source","查看原始碼","འབྱུང་ཁུངས་ལྟ།","ソースを見る","Voir le code","Ver código","Quellcode","Исходный код","소스 보기"],
+  labMode: ["网页模拟","Web simulation","網頁模擬","དྲ་ངོས་ལད་ཟློས།","ウェブ上の再現","Simulation web","Simulación web","Websimulation","Веб-симуляция","웹 시뮬레이션"],
+  labWeb: ["应用 Web 版","Web app","應用程式網頁版","དྲ་ངོས་མཉེན་ཆས།","ウェブ版","Application web","Aplicación web","Webanwendung","Веб-приложение","웹 앱"],
+  labCaution: ["设备权限、原生服务和联网结果以实际运行环境为准。请使用示例数据。","Use sample data. Permissions, native services and network results depend on the actual device.","裝置權限、原生服務和連線結果以實際執行環境為準。請使用範例資料。","དཔེ་མཚོན་གྱི་གཞི་གྲངས་སྤྱོད། ཆོག་མཆན་དང་དྲ་རྒྱ་སྒྲིག་ཆས་ལ་རག་ལས།","サンプルデータをご利用ください。権限や通信、端末の機能は実機でご確認ください。","Utilisez des données fictives. Les autorisations, services natifs et connexions dépendent de l’appareil.","Usa datos de prueba. Los permisos, los servicios y la red dependen del dispositivo.","Bitte Beispieldaten verwenden. Berechtigungen, Systemdienste und Netzwerk auf dem Gerät prüfen.","Используйте тестовые данные. Разрешения, системные службы и сеть зависят от устройства.","예시 데이터를 사용하세요. 권한, 기기 기능, 네트워크 결과는 실제 기기에서 확인하세요."],
+  labMore: ["同组示例","In this group","同組範例","ཚོགས་གཅིག་གི་དཔེ།","同じグループのデモ","Dans ce groupe","En este grupo","In dieser Gruppe","В этой группе","같은 그룹"],
+  labGroups: ["功能分组","Groups","功能分組","སྡེ་ཚན།","グループ","Groupes","Grupos","Gruppen","Группы","그룹"],
+  labDemos: ["示例入口","Demos","範例入口","དཔེ་མཚོན།","デモ","Exemples","Ejemplos","Beispiele","Примеры","예제"],
   workspaceBuild: ["工作区构建","Xcode workspace","工作區建置","Xcode ལས་ཁུལ།","ワークスペース","Espace de travail","Área de trabajo","Xcode-Arbeitsbereich","Рабочая область","Xcode 작업 공간"],
   batchBuild: ["一键构建","One-command build","一鍵建置","གཅིག་གནོན་བཟོ་སྐྲུན།","一括ビルド","Commande unique","Un solo comando","Ein Befehl","Сборка одной командой","한 번에 빌드"],
   nativeBuild: ["原生 Bazel","Native Bazel","原生 Bazel","Bazel ཐད་ཀར།","Bazel ネイティブ","Bazel natif","Bazel nativo","Natives Bazel","Нативный Bazel","네이티브 Bazel"],
@@ -83,7 +99,7 @@ function limits() {
   $('last').disabled=scrollY>=max-1
 }
 function translate() {
-  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t))
+  document.querySelectorAll('[data-t]:not(.phone-app *)').forEach(el=>el.textContent=t(el.dataset.t))
   for (const key of ['language','theme','map','scope','search','first','last','in','out','reset']) {
     $(key).setAttribute('aria-label', t(key))
     $(key).title=t(key)

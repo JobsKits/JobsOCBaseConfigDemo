@@ -1,0 +1,24 @@
+.reel {
+  --stroke:var(--border,var(--line));
+  --highlight:var(--key,var(--accent));
+  --surface:var(--panel,var(--paper));
+  margin-top:26px;
+  max-width:590px;
+  container-type:inline-size;
+}
+.reel .reel-bar{display:flex;align-items:center;gap:3px;margin-bottom:10px}
+.reel-bar strong{margin-right:auto;font-size:14px;line-height:1.4;font-weight:600;color:var(--light,var(--muted))}
+.reel .reel-bar button{display:grid;place-items:center;border-radius:50%;color:var(--ink);background:var(--surface);border:1px solid var(--stroke);width:33px;height:33px;flex:none;padding:0}
+.reel .reel-bar button:hover{color:var(--highlight);border-color:currentColor}
+.reel .reel-track{display:flex;position:relative;overflow:auto hidden;gap:14px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 0}
+.reel-track::-webkit-scrollbar{display:none}
+.reel .reel-track button{display:block;flex:0 0 calc((100% - 28px)/3);min-width:0;overflow:hidden;scroll-snap-align:start;background:var(--surface);border-radius:14px;border:1px solid var(--stroke);padding:0;text-align:left;color:var(--ink)}
+.reel .reel-track button:focus-visible{outline-offset:-3px}
+.reel-track img{display:block;object-position:top;object-fit:cover;width:100%;height:clamp(115px,28cqw,176px);background:var(--soft)}
+.reel-track span{display:block;padding:9px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:13px;line-height:1.5;border-top:1px solid var(--stroke)}
+.reel .reel-track button:is(:hover,:focus-visible){color:var(--highlight);border-color:currentColor}
+@container (max-width:420px){
+  .reel .reel-track button{flex-basis:calc((100% - 14px)/2)}
+  .reel-bar strong{font-size:12px}
+  .reel-track img{height:126px}
+}

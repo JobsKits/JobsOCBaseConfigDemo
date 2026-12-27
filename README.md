@@ -269,7 +269,7 @@
 
 [项目概览](#project-overview) · [Bazel 构建实践](#bazel) · [项目统计与接手运行](#project-statistics)
 
-[项目官网](./官网/index.html) · [依赖数据](./官网/Dependencies/graph.json) · [更新及校验](./官网/README.md) · [项目规约](./AGENTS.md) · [Pages 目标地址](https://jobskits.github.io/JobsOCBaseConfigDemo/main/)
+[项目官网](./官网/index.html) · [交互体验](./官网/index.html#lab) · [依赖数据](./官网/Dependencies/graph.json) · [更新及校验](./官网/README.md) · [项目规约](./AGENTS.md) · [Pages 目标地址](https://jobskits.github.io/JobsOCBaseConfigDemo/main/)
 
 <span id="component-sites">**[OC/JobsByPods · main](./JobsByPods/官网/index.html)**</span> · [在线组件目录](https://jobskits.github.io/JobsOCBaseConfigDemo/main/JobsByPods/)　3 个手工接入的 Pod。可按用途或名称筛选，点击组件在新标签页打开官网或本工程的接入说明。自建功能随主工程源码集成。[目录与维护说明](./JobsByPods/README.md)
 

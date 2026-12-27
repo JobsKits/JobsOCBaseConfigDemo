@@ -5,12 +5,16 @@ import {fileURLToPath} from 'node:url'
 import assert from 'node:assert/strict'
 import {Script} from 'node:vm'
 
-// 只从项目自己的 Git 属性与固定清单取交集。构建产物与离线脚本不参与发布。
+// 只从项目自己的 Git 属性与固定清单取交集。未登记的构建产物与离线缓存不参与发布。
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const local = '../JobsByPods/官网/'
 const published = './JobsByPods/'
 const site = join(root, '官网')
 const files = ['index.html','style.css','preferences.js','scene.js','explorer.js','Dependencies/graph.json']
+files.push('lab.js','lab.css','phone.js','phone.css','reel.js','reel.css')
+files.push('Phone/icon.png','Phone/routes.js','Reel/1.jpg','Reel/2.jpg','Reel/3.jpg','Reel/4.jpg','Reel/5.jpg','Reel/6.jpg')
+files.push('Phone/Remote.html')
+assert.equal(files.length, new Set(files).size)
 const [mode, output] = process.argv.slice(2)
 assert((['--check','--offline'].includes(mode) && !output) || (mode==='--export' && output),'使用 --check、--offline 或 --export 组件导出目录')
 const git = (...args) => execFileSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:64*1024*1024})
@@ -21,14 +25,16 @@ const payload = new Map()
 for (const [i, file] of files.entries()) {
   const path = join(site,file)
   assert(lstatSync(path).isFile() && realpathSync(path)===join(realpathSync(root),names[i]),file)
-  const raw = readFileSync(path,'utf8')
-  assert(raw.length && !raw.includes('file:///Users/') && !raw.includes('/Users/jobs/'),file)
-  if (file.endsWith('.js')) new Script(raw,{filename:file})
-  if (mode==='--export') {
-    const staged=git('show',':'+names[i])
-    assert.equal(raw===staged,true,'清单文件未与 Git 索引同步 '+file)
+  const bytes = readFileSync(path)
+  assert(bytes.length && !bytes.includes('file:///Users/') && !bytes.includes('/Users/jobs/'),file)
+  if (file.endsWith('.js') && (!file.includes('/') || file==='Phone/routes.js')) {
+    new Script(bytes.toString('utf8'),{filename:file})
   }
-  payload.set(file,raw)
+  if (mode==='--export') {
+    const staged=execFileSync('git',['show',':'+names[i]],{cwd:root,maxBuffer:64*1024*1024})
+    assert(bytes.equals(staged),'清单文件未与 Git 索引同步 '+file)
+  }
+  payload.set(file,/\.(?:gif|jpe?g|webp|png|wasm|mp4|wav|otf|ttf|bin)$/.test(file) ? bytes : bytes.toString('utf8'))
 }
 const g = JSON.parse(payload.get('Dependencies/graph.json'))
 assert.equal(g.schemaVersion,1)
@@ -57,6 +63,17 @@ if (mode!=='--export' && existsSync(cache)) {
   assert.deepEqual(JSON.parse(script.replace(/^window\.JobsGraph\s*=\s*/,'').trim().replace(/;$/,'')),g)
 }
 const html=payload.get('index.html')
+const previews=JSON.parse(html.match(/data-previews='([^']+)'/)[1])
+assert.equal(new Set(previews).size,6)
+const routes=payload.get('Phone/routes.js')
+for (const [i,id] of previews.entries()) {
+  assert(routes.includes(JSON.stringify(id)),id)
+  const image=payload.get('Reel/'+(i+1)+'.jpg')
+  assert(image.readUInt16BE(0)===0xffd8 && image.readUInt16BE(image.length-2)===0xffd9,id)
+}
+for (const id of ['stage','lab','device','route-search','route-group','phone-template']) {
+  assert.equal(html.split('id="'+id+'"').length,2,id)
+}
 // 本地检查与导出共同校验主站菜单和每个词条，防止退回只提供中英选项的页面。
 function menu(id) {
   const source = html.split('<select id="' + id + '"')[1]?.split('</select>')[0]
@@ -92,11 +109,19 @@ if (output) {
   if (existsSync(home)) {
     assert(lstatSync(home).isFile() && /http-equiv="refresh"/i.test(readFileSync(home,'utf8')),'禁止覆盖已有主页')
   }
-  const dir=join(dest,'Dependencies')
-  if (!existsSync(dir)) mkdirSync(dir)
-  assert(lstatSync(dir).isDirectory())
-  for(const [file,raw] of payload) {
-    if (file!=='index.html') writeFileSync(join(dest,file),raw,{flag:'wx'})
+  // 所有新增资源目录都必须是新目录，避免跟随目标中已有的软链接。
+  const created = new Set()
+  for (const [file,raw] of payload) {
+    if (file==='index.html') continue
+    let folder = dest
+    for (const part of file.split('/').slice(0,-1)) {
+      folder = join(folder,part)
+      if (!created.has(folder)) {
+        mkdirSync(folder)
+        created.add(folder)
+      }
+    }
+    writeFileSync(join(dest,file),raw,{flag:'wx'})
   }
   const page=html.replaceAll(local,published)
   verifyPaths(dest,page)
