@@ -36,6 +36,7 @@
   - [Swift Package 组件资源查找](#oc-spm-resource-lookup)
 - [七、离线消息恢复与确认去重](#jobs-mobile-db)
 - [JobsRemoteKits 离线授权练习](#jobs-remote-kits)
+- [八、官网双入口交互体验](#website-lab)
 
 </details>
 <!-- jobs-toc:end -->
@@ -48,7 +49,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：299（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：307（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <span id="oc-bazel">**2026-12-27 · [Bazel 构建入口](../README.md#bazel)**</span>　[目标清单](../BUILD.bazel)与[工作区命令](../Bazel/workspace.rb)保留原工作区、安装钩子与构建阶段。默认使用 Debug 模拟器，测试用临时签名，跳过 IPA 快照。App 页面、默认值、持久化和生命周期无变更。
 
@@ -532,6 +533,18 @@ Xcode 27.2、iPhone 17／iOS 27.2 已通过主 App 构建、独立 Pod 的 7 项
 | 数据与退出 | 仅用[本地页面](<../JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据、网络与文本/Demo@JobsRemoteKits/JobsRemoteKitsDemo.html>)中的 [**WebAssembly**](https://webassembly.org/) 核心。状态不落库，停止或离开页面后清除练习画面。无需账号、网络、录屏、相机或麦克风权限。 |
 | 差异 | 练习桌面在 [**WebKit**](https://developer.apple.com/documentation/webkit) 内执行。没有系统输入、跨设备传输或原生采集。页面内容为简体中文，支持明暗主题。 |
 | 验证 | Xcode 27.3 本地工程编译通过。iPhone 17 Pro 模拟器 iOS 27.3 用调试路由 `JobsRemoteDemoVC` 直达页面，自动点击通过未授权拦截、拒绝、允许、坐标反馈、收回再拦截和停止。30 秒自然到期待验。首页手点和真机待验。 |
+
+## 八、<span id="website-lab">官网双入口交互体验</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
+
+> 2026-12-27 按 OC · byPods 的[首页控制器](<../JobsOCBaseConfigDemo/业务逻辑/控制器/ViewController@1/ViewController@1.m>)核对。范围限官网，不改应用目标、原生权限或系统数据。
+
+| 项目 | 入口、实现与验证边界 |
+| --- | --- |
+| 入口 | [官网首屏](../官网/index.html#overview)轮播旁的手机和[交互体验](../官网/index.html#lab)各自导航。上方原地进入、返回，下面可从目录检索和切换页面。由 [Three.js 投影与目录](../官网/lab.js)、[屏内交互](../官网/phone.js)和[手机样式](../官网/phone.css)实现。 |
+| 目录与默认值 | [导出工具](../官网/Tools/routes.mjs)从本工程生成[离线数据](../官网/Phone/routes.js)。13 组、129 个首页入口，默认折叠。保留调试示例、置顶和搜索。编号、顺序与标题由本分支控制器生成。 |
+| 持久化和退出 | 默认跟随官网外观，悬浮时间可见，抽屉半屏跟随。普通 Demo 返回默认收缩，可在设置中关闭。两处浏览器演示分别保存设置、最近 30 项、搜索历史和排序，存储不可用时仅保留本页状态。普通示例编辑内容在页面内存中，返回后停止计时并释放文件预览。 |
+| 运行差异 | [JobsRemoteKits](../官网/Phone/Remote.html)复用本仓离线授权练习，离页卸载。PDF 仅本机选文件预览，OCR 回放固定样本文字。示例数据库、音频进度和设备行为采用本地模拟，原始示例文字保留原文。124 项含内容预览或交互，ARKit、Core Motion、设备安全检测、录制视频和直播推流 5 项仅提供目录及源码位置。 |
+| 实验结果 | Chrome 对全部目录 ID 开页和返回，桌面检查搜索、抽屉与外观，350 像素宽核对无整页横向溢出。另实测步进、系统倒计时、手势设置与解锁、离线授权练习启停。路由可达不代表每项业务行为均等效，未逐页对照真机，也未验证线上部署。 |
 
 <a id="🔚" href="#前言">返回首页</a>
 

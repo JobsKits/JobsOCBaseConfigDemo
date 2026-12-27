@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'">
+<title>JobsRemoteKits · 授权练习</title>
+<style>
+:root{color-scheme:light dark;--paper:#f4f6fa;--ink:#17253b;--note:#4a5870;--soft:#dae3f2;--line:#b5c6da}
+@media(prefers-color-scheme:dark){:root{--paper:#101625;--ink:#f3f6ff;--note:#bdc8df;--soft:#273754;--line:#455778}}
+*{box-sizing:border-box}
+body{font:16px/1.52 system-ui,sans-serif;color:var(--ink);background:var(--paper);margin:0 auto;padding:20px 16px;max-width:640px}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+small,p{color:var(--note)}h1{font-size:26px;letter-spacing:-.03em;margin:15px 0 3px}
+p{margin:6px 0 16px;font-size:14px}canvas{display:block;width:100%;height:auto;border-radius:18px;background:#172842;touch-action:manipulation;cursor:crosshair}
+nav{margin:16px 0}button{background:var(--soft);color:inherit;border:none;border-radius:11px;min-height:46px;padding:10px 14px;font:bold 15px system-ui;flex:auto;cursor:pointer}
+#primary{background:#2856cb;color:white}#stop{background:#a72b41;color:white}
+output{display:block;border-top:1px solid var(--line);padding:14px 0;font:14px/1.7 ui-monospace,monospace}
+</style>
+<header><b>JobsRemoteKits</b><small>本机练习 · 离线</small></header>
+<h1 id="state">正在加载核心</h1>
+<p>轮流扮演观看者和共享者。授权后点击画面移动光标，收回后再次点击验证拦截。仅操作练习画布。</p>
+<canvas width="880" height="495" aria-label="练习桌面。按回车测试中心点" tabindex="0"></canvas>
+<nav><button id="primary" disabled>开始共享</button><button id="deny" hidden>拒绝</button><button id="stop" hidden>停止共享</button></nav>
+<output aria-live="polite" id="result">无需摄像头、麦克风或录屏权限</output>
+<script>
+// Each sharing device owns a private instance. No handles leave this process.
+class ScreenSession {
+    #api
+    #handle
+    #clock
+
+    static async open(bytes, clock = () => performance.now()) {
+        const {instance} = await WebAssembly.instantiate(bytes)
+        return new ScreenSession(instance.exports, clock)
+    }
+    constructor(api, clock) {
+        this.#api = api
+        this.#clock = clock
+        this.#handle = api.jr_new()
+        if (!this.#handle) throw Error('会话资源不足')
+    }
+    get state() { return this.#api.jr_state(this.#handle, this.#clock()) }
+    start() { return !!this.#api.jr_start(this.#handle) }
+    request() { return !!this.#api.jr_request(this.#handle) }
+    grant(duration = 30000) {
+        return this.#api.jr_grant(this.#handle, this.#clock(), duration) >>> 0
+    }
+    deny() { return !!this.#api.jr_deny(this.#handle) }
+    revoke() { return !!this.#api.jr_revoke(this.#handle) }
+    stop() { return !!this.#api.jr_stop(this.#handle) }
+    dispose() {
+        if (!this.#handle) return
+        this.stop()
+        this.#api.jr_free(this.#handle)
+        this.#handle = 0
+    }
+    point(event, element, width, height) {
+        const r = element.getBoundingClientRect()
+        const scale = Math.min(r.width / width, r.height / height)
+        const x = this.#api.jr_map(event.clientX - r.left - (r.width - width*scale)/2, width*scale)
+        const y = this.#api.jr_map(event.clientY - r.top - (r.height - height*scale)/2, height*scale)
+        return x < 0 || y < 0 ? null : {x, y}
+    }
+    accept({grant, sequence, x, y}, width, height) {
+        const valid = n => Number.isInteger(n) && n > 0 && n <= 0xffffffff
+        if (![grant, sequence, width, height].every(valid) ||
+            !Number.isFinite(x) || !Number.isFinite(y)) return null
+        const px = this.#api.jr_pixel(x, width), py = this.#api.jr_pixel(y, height)
+        if (px < 0 || py < 0 || !this.#api.jr_accept(this.#handle, grant, sequence, this.#clock())) return null
+        return {x:px, y:py}
+    }
+}
+
+const $ = id => document.getElementById(id)
+const board = document.querySelector('canvas'), ctx = board.getContext('2d')
+function draw(p, active) {
+    ctx.fillStyle = '#12223e'
+    ctx.fillRect(0,0,880,495)
+    for (let x=24;x<880;x+=32) for(let y=24;y<495;y+=32) {
+        ctx.fillStyle='#355176'
+        ctx.fillRect(x,y,3,3)
+    }
+    ctx.fillStyle='#d2e9ff'
+    ctx.font='bold 25px system-ui'
+    ctx.fillText(active ? '练习桌面  /  880 × 495' : '等待共享',34,54)
+    if (!active) return
+    ctx.fillStyle='#7cf1cc'
+    ctx.beginPath()
+    ctx.arc(p.x,p.y,15,0,Math.PI*2)
+    ctx.fill()
+    ctx.strokeStyle='#7cf1cc'
+    ctx.beginPath()
+    ctx.arc(p.x,p.y,27,0,Math.PI*2)
+    ctx.stroke()
+}
+async function main() {
+    const s = await ScreenSession.open(Uint8Array.from(atob("AGFzbQEAAAABKwdgBH9/f3wBf2ABfwF/YAN/fHwBf2AAAX9gAn98AX9gAnx8AXxgAnx/AX8DDQwAAQECAwEBAQQBBQYFAwEAAgYIAX8BQYCABAsHiwENBm1lbW9yeQIACWpyX2FjY2VwdAAAB2pyX2RlbnkAAQdqcl9mcmVlAAIIanJfZ3JhbnQAAwZqcl9uZXcABApqcl9yZXF1ZXN0AAUJanJfcmV2b2tlAAYIanJfc3RhcnQABwhqcl9zdGF0ZQAIB2pyX3N0b3AACQZqcl9tYXAACghqcl9waXhlbAALCuwNDM8BAQJ/AkAgAA0AQQAPCyAAQf8BcUEobEGIgISAAGohBANAIAQgBC0AICIFQQEgBRs6ACAgBQ0AC0EAIQUCQCAEKAIQIABHDQBBACEFIAQoAhxBA0cNAAJAAkAgAyAEKwMAZkUNACADIAQrAwhjDQELIARCADcDACAEQgA3AhQgBEIANwMIIARBATYCHCAEQQA6ACBBAA8LIAQgAzkDAEEAIQUgASAEKAIURw0AQQAhBSACIAQoAhhNDQAgBCACNgIYQQEhBQsgBEEAOgAgIAULgAEBAn8CQCAADQBBAA8LIABB/wFxQShsQYiAhIAAaiEBA0AgASABLQAgIgJBASACGzoAICACDQALQQAhAgJAIAEoAhAgAEcNAEEAIQIgASgCHEECRw0AIAFCADcDACABQgA3AhQgAUIANwMIQQEhAiABQQE2AhwLIAFBADoAICACC3IBAn8CQCAADQBBAA8LIABB/wFxQShsQYiAhIAAaiEBA0AgASABLQAgIgJBASACGzoAICACDQALQQAhAgJAIAEoAhAgAEcNACABQgA3AxggAUIANwMQIAFCADcDCCABQgA3AwBBASECCyABQQA6ACAgAgu8AgEEfwJAIAANAEEADwsgAEH/AXFBKGxBiICEgABqIQMDQCADIAMtACAiBEEBIAQbOgAgIAQNAAtBACEFAkAgAygCECAARw0AQQAhBSACRAAAAABAd0tBZUUNAEEAIQUgAkQAAAAAAAAAAGRFDQBBACEFIAFEAAAAAAAAAABmRQ0AQQAhBSADKAIcQQJHDQBBACEFIAEgAqAiAkQAAAAAAADwf2QgAkQAAAAAAADwf2NyQQFHDQBBACEFIAIgAWRFDQBBACEFQQAoAoCAhIAAIQQDQCAEQQBIDQFBACAEQQFqQQAoAoCAhIAAIgAgACAERhs2AoCAhIAAIAAgBEchBiAAIQQgBg0ACyAARQ0AIAMgADYCFCADQoCAgIAwNwMYIAMgAjkDCCADIAE5AwAgACEFCyADQQA6ACAgBQu7AQEFf0EAIQADQCAAQQFqIQBBACgChICEgAAhAQJAA0BBACECIAFBAEgNAUEAIAFBAWpBACgChICEgAAiAyADIAFGGzYChICEgAAgAyABRyEEIAMhASAEDQALIANFDQAgA0H/AXFBKGxBiICEgABqIQQDQCAEIAQtACAiAUEBIAEbOgAgIAENAAsCQCAEKAIQDQAgBEEAOgAgIAQgAzYCECADDwtBACECIARBADoAICAAQYACRw0BCwsgAgtzAQJ/AkAgAA0AQQAPCyAAQf8BcUEobEGIgISAAGohAQNAIAEgAS0AICICQQEgAhs6ACAgAg0AC0EAIQICQCABKAIQIABHDQACQCABKAIcIgJBAUcNAEECIQIgAUECNgIcCyACQQJGIQILIAFBADoAICACC34BAn8CQCAADQBBAA8LIABB/wFxQShsQYiAhIAAaiEBA0AgASABLQAgIgJBASACGzoAICACDQALQQAhAgJAIAEoAhAgAEcNAEEAIQIgASgCHEUNACABQgA3AwAgAUIANwIUIAFCADcDCEEBIQIgAUEBNgIcCyABQQA6ACAgAgtoAQJ/AkAgAA0AQQAPCyAAQf8BcUEobEGIgISAAGohAQNAIAEgAS0AICICQQEgAhs6ACAgAg0AC0EAIQICQCABKAIQIABHDQBBASECIAEoAhwNAEEBIQIgAUEBNgIcCyABQQA6ACAgAguqAQECfwJAIAANAEEADwsgAEH/AXFBKGxBiICEgABqIQIDQCACIAItACAiA0EBIAMbOgAgIAMNAAtBACEDAkAgAigCECAARw0AIAIoAhwiA0EDRw0AAkACQCABIAIrAwBmRQ0AIAEgAisDCGMNAQsgAkIANwMAIAJCADcCFCACQgA3AwggAkEBNgIcIAJBADoAIEEBDwsgAiABOQMAQQMhAwsgAkEAOgAgIAMLcgECfwJAIAANAEEADwsgAEH/AXFBKGxBiICEgABqIQEDQCABIAEtACAiAkEBIAIbOgAgIAINAAtBACECAkAgASgCECAARw0AIAFBADYCHCABQgA3AhQgAUIANwMAIAFCADcDCEEBIQILIAFBADoAICACC18BAXxEAAAAAAAA8L8hAgJAIAFEAAAAAAAAAABkRQ0AIAAgAWVFDQAgAEQAAAAAAAAAAGZFDQAgAUQAAAAAAADwf2QgAUQAAAAAAADwf2NyQQFHDQAgACABoyECCyACC04BAX9BfyECAkAgAEQAAAAAAAAAAGZFDQAgAEQAAAAAAADwP2VFDQAgAUEBSA0AIAFBf2ogACABuKL8AiAARAAAAAAAAPA/YRshAgsgAgsLEAEAQYCABAsIAQAAAAEAAAA="), c=>c.charCodeAt(0)))
+    let grant=0, seq=0, point={x:440,y:247}, last=-1, expiry=0
+    function show(msg) {
+        const state=s.state
+        $('state').textContent=['尚未共享','仅观看','等待共享者确认','可控制 · '+Math.max(0,Math.ceil((expiry-performance.now())/1000))+' 秒'][state]
+        $('primary').textContent=['开始共享','申请控制','允许 30 秒','收回控制'][state]
+        $('primary').disabled=false
+        $('deny').hidden=state!==2
+        $('stop').hidden=state===0
+        if(msg) $('result').textContent=msg
+        else if (last===3 && state===1) $('result').textContent='授权已到期，旧输入已失效'
+        if(state!==last) draw(point,state!==0)
+        last=state
+    }
+    $('primary').onclick=()=>{
+        switch(s.state) {
+        case 0: s.start(); show('已共享练习桌面，未授权控制');break
+        case 1: s.request(); show('请共享者选择是否授权');break
+        case 2: grant=s.grant();expiry=performance.now()+30000;show('可点击练习画面，控制权随时可收回');break
+        case 3: s.revoke();show('已收回控制，画面继续共享');break
+        }
+    }
+    $('deny').onclick=()=>{s.deny();show('已拒绝，保留观看')}
+    const stop=()=>{s.stop();point={x:440,y:247};show('已停止共享并清除画面')}
+    $('stop').onclick=stop
+    function test(pos) {
+        const accepted=pos && s.accept({...pos,grant,sequence:++seq},880,495)
+        if (!accepted) return show('输入已拦截 · 没有有效控制许可')
+        point=accepted
+        draw(point,true)
+        show('输入已接受 · X '+point.x+'  Y '+point.y)
+    }
+    board.onclick=e=>test(s.point(e,board,880,495))
+    board.onkeydown=e=>{if(e.key==='Enter') test({x:.5,y:.5})}
+    document.addEventListener('visibilitychange',()=>{if(document.hidden) stop()})
+    addEventListener('pagehide',stop)
+    setInterval(()=>{if(last===3) show()},250)
+    show()
+}
+main().catch(()=>{$('state').textContent='核心不可用';$('result').textContent='请使用支持 WebAssembly 的系统浏览器'})
+</script></html>
