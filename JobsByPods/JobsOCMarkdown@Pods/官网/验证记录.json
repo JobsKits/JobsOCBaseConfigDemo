@@ -1,10 +1,10 @@
 {
   "package": "JobsOCMarkdown@Pods",
   "hostTests": [],
-  "digest": "e304c1362b52b1ab8e94c734b503efcde6aa27e0f7acd7a4d9ab24106248c4d3",
+  "digest": "e6f19d056a9df0bcf3550a7080bba4a4d99a1447e65174d9cc8ee0fd195e58af",
   "runs": [
     {
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
       "kind": "XCTest",
       "scope": "验证 Markdown 文档链式调用不会重入，且未启动的视图可以正常释放。",

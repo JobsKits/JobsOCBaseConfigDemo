@@ -1,0 +1,28 @@
+#!/usr/bin/ruby
+# Keep local and CI builds on the same verified Bazel binary.
+require 'digest'
+require 'fileutils'
+require 'tempfile'
+
+Dir.chdir(File.dirname(File.realpath(__FILE__)))
+version = File.read('.bazelversion').strip
+checksums = {
+  '8.5.0-darwin-arm64' => 'a89f446641ab1cce603691cb7030865d1fb014e260ee5710615516e3cacd2414',
+  '8.5.0-darwin-x86_64' => '84e1b822b6d076151a9a5b7a962e8230f565a17207196056bfe35303077b8147'
+}
+platform = "#{version}-#{`/usr/bin/uname -s`.strip.downcase}-#{`/usr/bin/uname -m`.strip}"
+sha = checksums.fetch(platform) { abort "Unsupported Bazel version or platform: #{platform}" }
+filename = "bazel-#{platform}"
+cache = File.join(Dir.home, 'Library', 'Caches', 'JobsBazel')
+FileUtils.mkdir_p(cache)
+binary = File.join(cache, filename)
+unless File.executable?(binary) && Digest::SHA256.file(binary).hexdigest == sha
+  Tempfile.create(filename, cache) do |download|
+    url = "https://releases.bazel.build/#{version}/release/#{filename}"
+    abort "Cannot download #{url}" unless system('/usr/bin/curl', '-fsSL', '--retry', '3', '-o', download.path, url)
+    abort "Checksum mismatch for #{filename}" unless Digest::SHA256.file(download.path).hexdigest == sha
+    download.chmod(0755)
+    File.rename(download.path, binary)
+  end
+end
+exec binary, *ARGV

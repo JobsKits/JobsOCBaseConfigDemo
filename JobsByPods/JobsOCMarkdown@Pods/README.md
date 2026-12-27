@@ -28,7 +28,7 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：126（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：127（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
 <span id="component-guide"></span>**本地 Markdown 阅读器**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCMarkdown/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
@@ -87,7 +87,7 @@ flowchart LR
 | 入口与授权 | 15 / 15 | JobsOCMarkdown.podspec 可查。LICENSE 可查。 |
 | 宿主接入 | 20 / 20 | JobsByPods/JobsOCMarkdown@Pods 已出现在宿主依赖清单。 |
 | 使用说明 | 15 / 15 | 提供安装、调用、边界说明和两张可编辑图。 |
-| 自动化验证 | 25 / 25 | 2026-12-26 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 2 项，失败 0，跳过 0。验证 Markdown 文档链式调用不会重入，且未启动的视图可以正常释放。 |
+| 自动化验证 | 25 / 25 | 2026-12-27 · iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug。XCTest 通过 2 项，失败 0，跳过 0。验证 Markdown 文档链式调用不会重入，且未启动的视图可以正常释放。 |
 | 应用联验 | 0 / 5 |  **待验证宿主流程「本地网页渲染 → 显示可滚动文档」。** |
 <!-- /component-guide -->
 
@@ -146,11 +146,13 @@ Markdown 和被引用的本地资源写入 App 内的 `JobsMarkdownDocuments.bun
 OC `main` 分支不依赖本 Pod，而是把同一组 Objective-C 源码、资源和打包器直接集成
 进主工程。
 
-打包器固定排除 `Products`、`Intermediates`、自有验证树
-`work/JobsPodsStability/full`，以及任意位置的 `JobsMarkdownDocuments.bundle`
-组件，避免旧构建文档再次进入清单。文档扫描和本地引用资源共用这组静态规则；
-普通 `worknotes` / `work/notes` 文档及构建树外的 proof JSON 仍按原规则复制，
-不整体排除 `work`。新旧主工程沿用三个构建参数，无须临时环境变量。
+打包器在进入目录前跳过 `Products`、`Intermediates`、`.jobs-bazel-cache`、
+`JobsOCBazel.xcodeproj`、`JobsMarkdownDocuments.bundle` 和 `work/JobsPodsStability/full`。
+扫描文档和收集本地附件时共用排除规则，均不进入目录软链。普通 `worknotes`、
+`work/notes` 文档及构建树外的 proof JSON 仍会按原规则复制。
+
+文档按仓库相对路径排序。除生成时间外，清单、文件列表和文件内容都相同时，
+打包器保留原 Bundle 和生成时间。新旧主工程沿用三个构建参数，无须临时环境变量。
 
 文档图片只复制主工程 `JobsOCBaseConfigDemo/其他/libs/` 或 `JobsByPods/<Pod名>@Pods/` 内的图片，扩展名不区分大小写；既有第三方排除规则优先。主工程 libs 外和仓库根 `assets/` 的示意图不随文档进入 App，原 Markdown 正文、图片替代文字和链接不改写，JSON、音视频等非图片附件继续按原规则复制。
 

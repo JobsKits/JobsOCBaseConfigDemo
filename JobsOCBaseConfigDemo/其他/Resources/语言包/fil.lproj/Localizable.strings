@@ -1860,3 +1860,16 @@
 "从手机相册选择" = "Pumili mula sa Photo Library";
 "拍摄" = "Kumuha";
 "照片或视频" = "Larawan o video";
+
+"仅模拟本机来电，30 秒后自动结束。不注册推送，不采集音频。" = "Gayahin ang tawag sa device nang hanggang 30 segundo. Walang pagpaparehistro ng push o pagrekord ng audio.";
+"模拟系统来电" = "Gayahin ang papasok na tawag";
+"结束模拟" = "Tapusin ang pagsubok";
+"请求系统来电" = "Humihiling ng tawag";
+"等待接听" = "Naghihintay ng sagot";
+"已接听模拟来电" = "Nasagot ang tawag";
+"系统音频会话已激活" = "Aktibo ang audio session";
+"模拟已结束" = "Tapos na ang pagsubok";
+"模拟 VoIP 载荷" = "Gayahin ang VoIP payload";
+"测试过期载荷" = "Subukan ang nag-expire na payload";
+"载荷已过期或格式无效" = "Nag-expire o hindi wasto ang payload";
+"本地载荷解码成功" = "Na-decode ang lokal na payload";

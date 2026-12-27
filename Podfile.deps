@@ -201,6 +201,7 @@ def byJobsDo
   pod 'JobsOCMediaSourceSheet',      :path => './JobsByPods/JobsOCMediaSourceSheet@Pods',                       :testspecs => ['Stability']
   pod 'JobsImageRotation',           :path => './JobsByPods/JobsImageRotation@Pods',                            :testspecs => ['Stability']
   pod 'JobsOCUILabelScrolling',      :path => './JobsByPods/JobsOCUILabelScrolling@Pods',                       :testspecs => ['Stability']
+  pod 'JobsOCCallKit',               :path => './JobsByPods/JobsOCCallKit@Pods',                                :testspecs => ['Stability']
   pod 'JobsOCVoicePlayback',         :path => './JobsByPods/JobsOCVoicePlayback@Pods',                          :testspecs => ['Stability']
   pod 'JobsAvatarInitials',          :path => './JobsByPods/JobsAvatarInitials@Pods',                           :testspecs => ['Stability']
   pod 'JobsContactIndex',            :path => './JobsByPods/JobsContactIndex@Pods',                             :testspecs => ['Stability']

@@ -63,6 +63,7 @@
     "JobsOCAudioRecorder",
     "JobsOCAvatarHistory",
     "JobsOCCalendar",
+    "JobsOCCallKit",
     "JobsOCComment",
     "JobsOCCountryCodeCtrl",
     "JobsOCDSL",
@@ -408,6 +409,11 @@
       "sha256": "7c9cad158521a624260a3523c2a41fe901475ca437e9238939aefa5f043d0cfb",
       "normalized_sha256": "9ba2e89eb0beec06b770b319d027c0548861d851852e5efa5a2e2c51f80fc1d8",
       "reason": "本轮逐Pod真实求值与构建采用的现有helper指纹；19个版本均显式记录，任何新增/行为变化必须复审。"
+    },
+    "JobsByPods/JobsOCCallKit@Pods/JobsPodspecKit.rb": {
+      "sha256": "0763eb401d48cd772c824b85476ee2b577d9b4e80022d09f9786de4a37f56d87",
+      "normalized_sha256": "1bd961476ca070069ff7f21d32eeca19fcb965ba58b4373c9a0ac0e13001d761",
+      "reason": "2026-12-27 核对 JobsOCCallKit 的文件排除、模块定义和头搜索路径。生产入口只含聚合头与 Core，Tests 由 Stability 测试规格单独编译。"
     },
     "JobsByPods/JobsOCComment@Pods/JobsPodspecKit.rb": {
       "sha256": "3cf0420a0a3df44f9e3340bdf0eb97ce5b71bf593f91aab2681db9648f8d0c73",

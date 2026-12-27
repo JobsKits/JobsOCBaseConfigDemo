@@ -1860,3 +1860,16 @@
 "从手机相册选择" = "Elegir de la fototeca";
 "拍摄" = "Capturar";
 "照片或视频" = "Foto o video";
+
+"仅模拟本机来电，30 秒后自动结束。不注册推送，不采集音频。" = "Simula una llamada local durante 30 segundos como máximo. Sin registro de notificaciones ni captura de audio.";
+"模拟系统来电" = "Simular llamada entrante";
+"结束模拟" = "Finalizar simulación";
+"请求系统来电" = "Solicitando llamada entrante";
+"等待接听" = "Esperando respuesta";
+"已接听模拟来电" = "Llamada simulada atendida";
+"系统音频会话已激活" = "Sesión de audio activa";
+"模拟已结束" = "Simulación finalizada";
+"模拟 VoIP 载荷" = "Simular una carga VoIP";
+"测试过期载荷" = "Probar una carga caducada";
+"载荷已过期或格式无效" = "Carga caducada o no válida";
+"本地载荷解码成功" = "Carga local decodificada";

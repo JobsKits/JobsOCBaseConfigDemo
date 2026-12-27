@@ -443,7 +443,7 @@ end
 puts [project.root_object.isa, target&amp;.name].join(&quot; | &quot;)
 RUBY</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div><ul>
 <li>若执行 <code>pod install</code>，还要确认 <code>Development Pods &gt; JobsTabBarCtrl</code> 能展开到 <code>Core</code> 和 <code>Support Files</code>。</li>
-<li>若本机环境暂不适合执行 <a href="https://cocoapods.org/" target="_blank" rel="noopener noreferrer"><strong>CocoaPods</strong></a> 流程，至少保留未执行声明，并检查 <code>PodspecDependencyReport</code> 后续是否刷新。</li>
+<li>若本机环境暂不适合执行 <a href="https://cocoapods.org/" target="_blank" rel="noopener noreferrer"><strong>CocoaPods</strong></a> 流程，至少保留未执行声明，并检查 <code>官网/Dependencies/graph.json</code> 后续是否刷新。</li>
 </ul></article><article id="topic-14" class="topic"><h3>本轮单元验证</h3><p>当前结果：<strong>Debug / Release 单 Pod 编译已完成；本 Pod 无独立 Stability 回归；整体验收记录见根 <a target="_blank" rel="noopener noreferrer">JobsByPods升级实施与编译验证.md</a></strong>。生产源码、测试源码、资源与工程配置的指纹一致且命令真实退出成功，才可复用对应验证记录。</p><p>该 Pod 维持既有内核，纳入统一逐 Pod 和主工程编译；没有以新增代码数量作为升级验收依据。</p><p>从本 README 所在目录回到工程根目录，再运行该 Pod 的 Debug / Release 单元编译：</p><div class="code"><details open><summary>shell</summary><pre><code>cd ../..
 ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
   --phase pods --pod JobsTabBarCtrl</code></pre></details><button type="button" class="copy" aria-live="polite">复制</button></div><p>当前没有 <code>Stability</code> test_spec；单独 Pod 的编译覆盖不能等同于行为测试通过，集成场景由宿主验收。</p><p>运行前应已安装工程依赖；runner 的 <code>--phase pods</code> 默认分别编译 Debug / Release，<code>--phase tests</code> 默认运行 Debug（JobsOCSnowflake 默认 Debug / Release），并将命令、源码指纹、日志和退出码保存到工程 <code>work/JobsPodsStability/</code>。如需固定输出目录，使用 runner 的 <code>--output</code>。</p></article></div></div></section>

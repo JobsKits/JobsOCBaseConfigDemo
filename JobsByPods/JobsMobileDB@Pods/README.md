@@ -135,7 +135,7 @@ NSDictionary *result = JMDBDemoExecute(@{
 ## 三、<span id="verification">核验与来源</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - [模块测试](./Tests/JobsMobileDBStabilityTests/JobsMobileDBStabilityTests.m)在临时目录覆盖非法输入、重开、重复确认、分页、事务回滚、账号隔离与重置。[首页测试](../../JobsOCBaseConfigDemoUITests/JobsOCBaseConfigDemoUITests.m)通过 `testJobsMobileDBFromHome` 从首页搜索进入，终止并重启应用后再次读取待发状态。[资产盘点与验收范围](<../../.项目相关报告/App骨架功能盘点.md#jobs-mobile-db>) · [首页实测](<../../.项目相关报告/JobsMobileDB/实测记录.tsv>) · [构建与测试记录](<../../.项目相关报告/JobsMobileDB/验证记录.json>)
-- 缺少模块时检查[工程依赖声明](../../Podfile.deps)和[模块配置](./JobsMobileDB.podspec)。变更依赖后重新生成[工程依赖报告](../../PodspecDependencyReport/PodspecDependencies.md)。链接失败时先按目标平台核对静态库切片。
+- 缺少模块时检查[工程依赖声明](../../Podfile.deps)和[模块配置](./JobsMobileDB.podspec)。变更依赖后重新生成[工程依赖报告](../../官网/Dependencies/graph.json)。链接失败时先按目标平台核对静态库切片。
 - [核心源码包](<../../.项目相关报告/JobsMobileDB/Source.tar.gz>)中的 `Demo/Demo.cpp` 定义操作规则。[组件许可](./LICENSE)与[第三方许可说明](<../../.项目相关报告/JobsMobileDB/ThirdPartyNotices.txt>)随仓保留。以下命令从本目录执行，按[校验清单](<../../.项目相关报告/JobsMobileDB/SHA256SUMS>)检查文件。
 
   ```shell

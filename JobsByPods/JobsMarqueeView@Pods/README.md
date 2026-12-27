@@ -181,7 +181,7 @@ ruby -c JobsMarqueeView.podspec
 pod install --no-repo-update
 ```
 
-修改依赖后应检查 `PodspecDependencyReport`，确认 `JobsMarqueeView -> JobsOCTimerMgr -> JobsOCTimer` 没有循环依赖。
+修改依赖后应检查 `官网/Dependencies/graph.json`，确认 `JobsMarqueeView -> JobsOCTimerMgr -> JobsOCTimer` 没有循环依赖。
 
 ## <span id="jobs-toc-heading-8" data-jobs-toc="v2">七、风险说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

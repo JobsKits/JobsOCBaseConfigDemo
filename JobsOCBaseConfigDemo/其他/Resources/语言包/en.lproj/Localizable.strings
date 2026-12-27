@@ -1878,3 +1878,16 @@
 "从手机相册选择" = "Choose from Photo Library";
 "拍摄" = "Capture";
 "照片或视频" = "Photo or video";
+
+"仅模拟本机来电，30 秒后自动结束。不注册推送，不采集音频。" = "Simulate a local call for up to 30 seconds. No push registration or audio capture.";
+"模拟系统来电" = "Simulate incoming call";
+"结束模拟" = "End simulation";
+"请求系统来电" = "Requesting incoming call";
+"等待接听" = "Waiting for answer";
+"已接听模拟来电" = "Simulated call answered";
+"系统音频会话已激活" = "System audio session active";
+"模拟已结束" = "Simulation ended";
+"模拟 VoIP 载荷" = "Simulate a VoIP payload";
+"测试过期载荷" = "Test an expired payload";
+"载荷已过期或格式无效" = "Expired or invalid payload";
+"本地载荷解码成功" = "Local payload decoded";

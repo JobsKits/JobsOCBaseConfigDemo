@@ -1,0 +1,23 @@
+load("//Bazel/OCR:defs.bzl", "jobs_ocr_ios")
+load("//Bazel/OCR:inputs.bzl", "jobs_ocr_inputs")
+load("//Bazel:commands.bzl", "workspace_tool")
+load("//Bazel:modules.bzl", "jobs_modules")
+load("//Bazel:native.bzl", "jobs_native_modules")
+load("//Bazel:registry.bzl", "MODULES")
+
+SDK = "JobsByPods/JobsRustOCR@Pods"
+
+jobs_ocr_ios(
+    sdk = SDK,
+    srcs = jobs_ocr_inputs(SDK),
+)
+
+workspace_tool(name = "prepare")
+workspace_tool(name = "verify")
+workspace_tool(name = "modules")
+workspace_tool(name = "app")
+workspace_tool(name = "tests")
+workspace_tool(name = "stability")
+
+jobs_modules(MODULES)
+jobs_native_modules(MODULES)

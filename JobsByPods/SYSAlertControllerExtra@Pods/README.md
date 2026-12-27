@@ -232,7 +232,7 @@ pod lib lint SYSAlertControllerExtra.podspec --allow-warnings --verbose
 pod install --no-repo-update
 ```
 
-- 如果本机 [**Ruby**](https://www.ruby-lang.org) / [**CocoaPods**](https://cocoapods.org/) 环境不适合实际执行，至少保留未执行声明，并检查 `PodspecDependencyReport` 里的依赖链路。
+- 如果本机 [**Ruby**](https://www.ruby-lang.org) / [**CocoaPods**](https://cocoapods.org/) 环境不适合实际执行，至少保留未执行声明，并检查 `官网/Dependencies/graph.json` 里的依赖链路。
 - 增删依赖后重点排查循环引用、公开头暴露和 `Support` 泄漏。
 
 ## <span id="jobs-toc-heading-15" data-jobs-toc="v2">九、风险说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -241,7 +241,7 @@ pod install --no-repo-update
 - `Support` 只服务当前 Pod；App 层或其它 Pod 不应依赖 `Support/**/*.h` 的搜索路径命中。
 - 登录弹窗输入变化通过 `onJobsEvent(UIControlEventEditingChanged, block)` 传入真实 `targetVC`，避免把 `UIEvent` 误当成业务控制器参数。
 - 第三方手动托管 Pod 要保留上游来源信息，只做本地托管适配，不抹掉作者、homepage 和 license。
-- 执行 `pod install` 成功后，如生成了新的 `PodspecDependencyReport`，以报告为准继续校正上下依赖关系。
+- 执行 `pod install` 成功后，核对 `官网/Dependencies/graph.json` 中的声明与锁定关系。
 
 <a id="jobs-architecture"></a>
 

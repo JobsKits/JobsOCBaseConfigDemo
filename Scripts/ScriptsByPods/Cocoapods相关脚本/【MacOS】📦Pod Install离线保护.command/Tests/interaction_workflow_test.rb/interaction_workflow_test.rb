@@ -246,14 +246,14 @@ require 'pty'
 require 'timeout'
 require 'tmpdir'
 
-# 用途：验证 Pod Install 离线保护的终端确认、阶段顺序、输入传递与纯安装／只读／跳过分支。
-# 运行：终端用 ruby 执行本文件，Minitest 测试挂载入口和 Ruby 调度器；不加入主 App 或 XCTest Target。
-# 边界：用真实伪终端和临时假子脚本验证链路，不调用真实安装器或工程工具。
+# 用途：验证 Pod Install 离线保护的解析前静默、子任务顺序、终端输入透传、只读 / 跳过模式与失败结果传播。
+# 运行：在本文件目录执行 ruby ./interaction_workflow_test.rb；保留所属工具的完整目录和相对依赖。
+# 边界：以真实伪终端和假子脚本操作临时工程，不执行真实 pod install、工具安装或工程构建；不是 App 源码。
+
 class PodInstallInteractionWorkflowTest < Minitest::Test
   SCRIPT_NAME = '【MacOS】📦Pod Install离线保护.command'
   SCRIPT = File.expand_path("../../#{SCRIPT_NAME}", __dir__)
   CHILDREN = {
-    'dependency' => '【MacOS】🔍查询Xcode工程依赖关系.command',
     'pif' => '【MacOS】🧹恢复Xcode PIF构建会话.command',
     'codegraph' => '【MacOS】codegraph_init.command'
   }.freeze
@@ -264,8 +264,13 @@ class PodInstallInteractionWorkflowTest < Minitest::Test
     @trace = File.join(@temporary, 'children.log')
     FileUtils.mkdir_p(@project)
     File.write(File.join(@project, 'Podfile'), "# 隔离测试工程\n")
+    # 若恢复旧的依赖查询调用，此替身会直接留下失败证据。
+    name = '【MacOS】🔍查询Xcode工程依赖关系.command'
+    trap = File.join(@project, 'Scripts/ScriptsByPods', 'Cocoapods相关脚本', name, name)
+    FileUtils.mkdir_p(File.dirname(trap))
+    File.write(trap, 'echo unexpected-dependency-call >> "$FIXTURE_TRACE"; exit 45')
     CHILDREN.each do |label, script_name|
-      path = File.join(@project, 'Scripts/ScriptsByPods', label == 'dependency' ? 'Cocoapods相关脚本' : '自动化测试相关脚本', script_name, script_name)
+      path = File.join(@project, 'Scripts/ScriptsByPods', '自动化测试相关脚本', script_name, script_name)
       FileUtils.mkdir_p(File.dirname(path))
       File.write(path, child_source(label))
     end
@@ -280,6 +285,8 @@ class PodInstallInteractionWorkflowTest < Minitest::Test
       'CODEGRAPH_AUTO_INIT' => '1',
       'JOBS_POD_INSTALL_OFFLINE' => '0',
       'JOBS_SKIP_CODEGRAPH' => '0',
+      'JOBS_POD_INSTALL_PIF_RECOVERED' => '0',
+      'CODEGRAPH_ALLOW_INSTALL' => '1',
       'JOBS_POD_INSTALL_PURE' => '0',
       'JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS' => '0',
       'JOBS_POD_INSTALL_POST_SCRIPTS_CHECK_ONLY' => '0'
@@ -293,7 +300,7 @@ class PodInstallInteractionWorkflowTest < Minitest::Test
   def test_terminal_preserves_child_input_and_task_order
     result = terminal
     assert result[:status].success?, result[:output]
-    assert_equal %w[dependency pif codegraph], written_events.map { |event| event.split(':').first }
+    assert_equal %w[pif codegraph], written_events.map { |event| event.split(':').first }
     CHILDREN.each_key do |label|
       assert_includes written_events, "#{label}:#{label}-answer:interactive:0", result[:output]
     end
@@ -331,7 +338,7 @@ class PodInstallInteractionWorkflowTest < Minitest::Test
     assert_empty written_events, output + error
   end
 
-  def test_pure_mode_skips_both_phases_even_when_check_only_was_requested
+  def test_pure_mode_skips_tasks_even_when_check_only_was_requested
     %w[JOBS_POD_INSTALL_PURE JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS].each do |key|
       output, error, status = capture(key => '1', 'JOBS_POD_INSTALL_INTERACTION' => 'check-only')
       assert status.success?, output + error
@@ -339,10 +346,20 @@ class PodInstallInteractionWorkflowTest < Minitest::Test
     end
   end
 
-  def test_preflight_runs_only_the_dependency_report
+  def test_retired_option_neither_prompts_nor_writes
+    before = Dir.children(@temporary).sort
     result = terminal({}, arguments: ['--preflight'])
     assert result[:status].success?, result[:output]
-    assert_equal ['dependency'], written_events.map { |event| event.split(':').first }
+    assert_includes result[:output], '官网/Dependencies/graph.json'
+    refute_includes result[:output], '按回车继续'
+    assert_empty events
+    assert_equal before, Dir.children(@temporary).sort
+  end
+
+  def test_retired_option_preserves_an_explicit_post_integrate_request
+    output, error, status = capture({}, '', '--preflight', '--post-integrate', '--check-only')
+    assert status.success?, output + error
+    assert_equal %w[pif:check codegraph:check], events
   end
 
   def test_post_integrate_runs_only_recovery_and_codegraph
@@ -360,16 +377,29 @@ class PodInstallInteractionWorkflowTest < Minitest::Test
     assert_equal ['codegraph'], written_events.map { |event| event.split(':').first }
   end
 
+  def test_skip_codegraph_preserves_pif
+    result = terminal({ 'JOBS_SKIP_CODEGRAPH' => '1' })
+    assert result[:status].success?, result[:output]
+    assert_equal ['pif:pif-answer:interactive:0'], events
+  end
+
   def test_explicit_offline_is_propagated_without_disabling_terminal_input
     result = terminal({ 'JOBS_POD_INSTALL_OFFLINE' => '1' })
     assert result[:status].success?, result[:output]
-    assert_includes written_events, 'dependency:dependency-answer:interactive:1'
+    assert_includes written_events, 'pif:pif-answer:interactive:1'
+    assert_includes written_events, 'codegraph:codegraph-answer:interactive:1'
+  end
+
+  def test_offline_flag_disables_tool_installs
+    result = terminal({ 'FIXTURE_REQUIRE_OFFLINE' => '1' }, arguments: ['--offline'])
+    assert result[:status].success?, result[:output]
+    assert_equal %w[pif codegraph], written_events.map { |event| event.split(':').first }
   end
 
   def test_failed_child_is_reported_and_remaining_children_still_run
     result = terminal({ 'FIXTURE_FAIL' => 'pif' })
     refute result[:status].success?, result[:output]
-    assert_equal %w[dependency pif codegraph], written_events.map { |event| event.split(':').first }
+    assert_equal %w[pif codegraph], written_events.map { |event| event.split(':').first }
     assert_match(/pif|PIF/, result[:output])
     assert_match(/警告|失败/, result[:output])
   end
@@ -389,6 +419,9 @@ class PodInstallInteractionWorkflowTest < Minitest::Test
       if [[ "${JOBS_POD_INSTALL_INTERACTION:-interactive}" == 'check-only' ]]; then
         print -r -- '#{label}:check' >> "$FIXTURE_TRACE"
         exit 0
+      fi
+      if [[ '#{label}' == codegraph && ( "$FIXTURE_REQUIRE_OFFLINE" == 1 || "$JOBS_POD_INSTALL_OFFLINE" == 1 ) ]]; then
+        [[ "$CODEGRAPH_ALLOW_INSTALL" == 0 ]] || exit 63
       fi
       print -r -- 'fixture-confirm:#{label}'
       answer=''
@@ -446,16 +479,18 @@ class PodInstallInteractionWorkflowTest < Minitest::Test
   end
 end
 
-# 实际加载 Ruby 挂载器，检查父进程等待与标准输入传递。
+# 实际加载 Ruby 挂载器，确认后续 Podfile 交互仍能读取第一行输入。
 class PodInstallGuardInteractionTest < Minitest::Test
   GUARD = File.expand_path('../../jobs_pod_install_offline_guard.rb/jobs_pod_install_offline_guard.rb', __dir__)
   SCRIPT_NAME = '【MacOS】📦Pod Install离线保护.command'
   RUBY_ENTRY = <<~RUBY.freeze
     require ENV.fetch('FIXTURE_GUARD')
     $PROGRAM_NAME = 'pod'
-    ARGV.replace(['install'])
+    ARGV.replace([ENV.fetch('FIXTURE_COMMAND', 'install')])
     JobsPodInstallOfflineGuard.guard!(ENV.fetch('FIXTURE_PROJECT'))
     puts 'fixture-reused:' + ENV['JOBS_POD_CHECKED_BREW'] if ENV['JOBS_POD_CHECKED_BREW']
+    puts 'fixture-mode:' + JobsPodInstallOfflineGuard.interaction_mode
+    puts 'fixture-input:' + STDIN.gets.to_s.chomp if ENV['FIXTURE_READ_NEXT'] == '1'
     puts 'fixture-parent-finished'
   RUBY
 
@@ -464,26 +499,13 @@ class PodInstallGuardInteractionTest < Minitest::Test
     @trace = File.join(@temporary, 'guard.log')
     directory = File.join(@temporary, 'Scripts/ScriptsByPods', 'Cocoapods相关脚本', SCRIPT_NAME)
     FileUtils.mkdir_p(directory)
-    File.write(File.join(directory, SCRIPT_NAME), <<~ZSH)
-      #!/bin/zsh
-      for argument in "$@"; do
-        if [[ "$argument" == '--check-only' ]]; then
-          print -r -- 'guard-check' >> "$FIXTURE_TRACE"
-          exit 0
-        fi
-      done
-      print -r -- 'guard-start' >> "$FIXTURE_TRACE"
-      print -r -- 'fixture-guard-confirm'
-      answer=''
-      IFS= read -r answer || exit 61
-      if [[ -n "$FIXTURE_BREW" && "$JOBS_POD_BREW_RECEIPT_FD" == 8 ]]; then
-        print -ru8 -- "$FIXTURE_BREW"
-      fi
-      print -r -- "guard-finish:${answer}" >> "$FIXTURE_TRACE"
-    ZSH
+    File.write(File.join(directory, SCRIPT_NAME), 'echo unexpected-guard-call >> "$FIXTURE_TRACE"; exit 45')
     @environment = {
       'FIXTURE_GUARD' => GUARD,
       'FIXTURE_PROJECT' => @temporary,
+      'FIXTURE_COMMAND' => 'install',
+      'FIXTURE_READ_NEXT' => '0',
+      'JOBS_POD_INSTALL_OFFLINE' => '0',
       'FIXTURE_TRACE' => @trace,
       'JOBS_POD_INSTALL_INTERACTION' => 'interactive',
       'JOBS_POD_INSTALL_POST_SCRIPTS_CHECK_ONLY' => '0',
@@ -498,32 +520,29 @@ class PodInstallGuardInteractionTest < Minitest::Test
     FileUtils.remove_entry(@temporary) if @temporary && File.directory?(@temporary)
   end
 
-  def test_guard_waits_and_preserves_terminal_input
+  def test_guard_does_not_consume_the_first_terminal_answer
+    @environment['FIXTURE_READ_NEXT'] = '1'
     result = guard_terminal
     assert result[:status].success?, result[:output]
-    assert_equal ['guard-start', 'guard-finish:guard-answer'], events
+    assert_empty events, result[:output]
+    assert_includes result[:output], 'fixture-input:next-answer'
     assert_includes result[:output], 'fixture-parent-finished'
   end
 
-  # 用临时 brew 模拟前置回传，未确认、路径不可执行和上次运行的环境值均不能复用。
-  def test_checked_brew_is_scoped_to_one_preflight
-    brew = File.join(@temporary, '带空格 prefix', 'bin', 'brew')
-    FileUtils.mkdir_p(File.dirname(brew))
-    File.write(brew, "#!/bin/sh\nexit 99\n")
-    File.chmod(0700, brew)
-    @environment['JOBS_POD_CHECKED_BREW'] = brew
-    refute_includes guard_terminal[:output], 'fixture-reused:'
-    @environment['FIXTURE_BREW'] = brew
-    assert_includes guard_terminal[:output], "fixture-reused:#{brew}"
-    refute_includes guard_terminal(eof: true)[:output], 'fixture-reused:'
-    File.chmod(0600, brew)
-    refute_includes guard_terminal[:output], 'fixture-reused:'
+  def test_install_discards_an_old_checked_brew_without_probing
+    @environment['JOBS_POD_CHECKED_BREW'] = '/stale/bin/brew'
+    result = guard_terminal
+    assert result[:status].success?, result[:output]
+    refute_includes result[:output], 'fixture-reused:'
+    assert_empty events
   end
 
-  def test_guard_eof_does_not_authorize_child_writes
+  def test_guard_eof_does_not_start_a_child
+    @environment['FIXTURE_READ_NEXT'] = '1'
     result = guard_terminal(eof: true)
-    assert_equal ['guard-start'], events, result[:output]
-    assert_match(/失败/, result[:output])
+    assert result[:status].success?, result[:output]
+    assert_includes result[:output], 'fixture-parent-finished'
+    assert_empty events
   end
 
   def test_guard_has_no_writes_without_tty_even_with_piped_yes
@@ -545,16 +564,16 @@ class PodInstallGuardInteractionTest < Minitest::Test
     end
   end
 
-  def test_guard_explicit_check_only_propagates_to_child_without_tty
-    output, error, status = capture('JOBS_POD_INSTALL_INTERACTION' => 'check-only')
-    assert status.success?, output + error
-    assert_equal ['guard-check'], events
-  end
-
-  def test_guard_legacy_check_only_propagates_to_child_without_tty
-    output, error, status = capture('JOBS_POD_INSTALL_POST_SCRIPTS_CHECK_ONLY' => '1')
-    assert status.success?, output + error
-    assert_equal ['guard-check'], events
+  def test_guard_preserves_check_only_modes_without_starting_a_child
+    [
+      { 'JOBS_POD_INSTALL_INTERACTION' => 'check-only' },
+      { 'JOBS_POD_INSTALL_POST_SCRIPTS_CHECK_ONLY' => '1' }
+    ].each do |extra|
+      output, error, status = capture(extra)
+      assert status.success?, output + error
+      assert_includes output, 'fixture-mode:check-only'
+      assert_empty events
+    end
   end
 
   private
@@ -563,25 +582,18 @@ class PodInstallGuardInteractionTest < Minitest::Test
     Open3.capture3(@environment.merge(extra), RbConfig.ruby, '-e', RUBY_ENTRY, stdin_data: input)
   end
 
-  # 等待子脚本提示后确认 Ruby 父进程尚未结束，再发送输入。
+  # 仅在模拟下游确认时预置输入，挂载器不得读取或更改它。
   def guard_terminal(eof: false)
     output = +''
-    delivered = false
     process_status = nil
     PTY.spawn(@environment, RbConfig.ruby, '-e', RUBY_ENTRY) do |reader, writer, pid|
+      writer.write(eof ? "\u0004" : "next-answer\n") if @environment['FIXTURE_READ_NEXT'] == '1'
       begin
         Timeout.timeout(8) do
-          loop do
-            output << reader.readpartial(4096)
-            next if delivered || !output.include?('fixture-guard-confirm')
-
-            assert_nil Process.waitpid(pid, Process::WNOHANG), 'Ruby 挂载器没有等待子脚本'
-            writer.write(eof ? "\u0004" : "guard-answer\n")
-            delivered = true
-          end
+          loop { output << reader.readpartial(4096) }
         end
       rescue EOFError, Errno::EIO
-        # 只在临时进程中运行假调度器。
+        # macOS 与 Linux 的 PTY 分别使用 EOF 和 EIO。
       rescue Timeout::Error
         Process.kill('TERM', pid) rescue nil
         flunk "Ruby 挂载器未在时限内结束：#{output.force_encoding(Encoding::UTF_8)}"

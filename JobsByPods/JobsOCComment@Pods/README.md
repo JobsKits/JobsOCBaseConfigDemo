@@ -195,7 +195,7 @@ ruby -c JobsOCComment.podspec
 pod install --no-repo-update
 ```
 
-- 增删依赖后重点检查 `PodspecDependencyReport`，避免循环依赖和公开头泄漏。
+- 增删依赖后重点检查 `官网/Dependencies/graph.json`，避免循环依赖和公开头泄漏。
 - 如果没有执行 `pod install`，`Podfile.lock`、`Pods/` 和依赖报告不会包含最新 Pod 状态。
 
 ## <span id="jobs-toc-heading-10" data-jobs-toc="v2">九、风险说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

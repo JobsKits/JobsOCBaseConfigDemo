@@ -88,6 +88,26 @@ static CGRect JobsAsyncUIKitSnapshotFrame(id<XCUIElementSnapshot> element, NSStr
     self.continueAfterFailure = NO;
 }
 
+- (void)testVoIPDemoRejectsExpiredPayloadFromHome {
+    XCUIApplication *app = JobsLaunchDemoFromSearch(@"CallKit", @"CallKit · PushKit");
+    XCUIElement *valid = app.buttons[@"jobs.voip.payload"];
+    XCUIElement *expired = app.buttons[@"jobs.voip.expired"];
+    XCUIElement *local = app.buttons[@"jobs.parity.primaryAction"];
+    XCTAssertTrue([valid waitForExistenceWithTimeout:8]);
+    XCTAssertTrue(expired.exists);
+    XCTAssertTrue(local.exists);
+    [expired tap];
+    XCUIElement *status = app.staticTexts[@"jobs.parity.status"];
+    NSPredicate *rejection = [NSPredicate predicateWithFormat:@"label CONTAINS %@ OR label CONTAINS %@",
+                              @"载荷已过期或格式无效", @"Expired or invalid payload"];
+    [self expectationForPredicate:rejection evaluatedWithObject:status handler:nil];
+    [self waitForExpectationsWithTimeout:5 handler:nil];
+    XCTAssertTrue(valid.enabled);
+    XCTAssertTrue(expired.enabled);
+    XCTAssertTrue(local.enabled);
+    JobsKeepAsyncUIKitScreenshot(self, @"VoIP · Expired payload");
+}
+
 - (void)testJobsMobileDBFromHome {
     XCUIApplication *app = JobsLaunchDemoFromSearch(@"JobsMobileDB", @"JobsMobileDB");
     XCUIElement *list = app.tables[@"jmdb.list"];

@@ -214,7 +214,7 @@ RUBY
 ```
 
 - 若执行 `pod install`，还要确认 `Development Pods > JobsTabBarCtrl` 能展开到 `Core` 和 `Support Files`。
-- 若本机环境暂不适合执行 [**CocoaPods**](https://cocoapods.org/) 流程，至少保留未执行声明，并检查 `PodspecDependencyReport` 后续是否刷新。
+- 若本机环境暂不适合执行 [**CocoaPods**](https://cocoapods.org/) 流程，至少保留未执行声明，并检查 `官网/Dependencies/graph.json` 后续是否刷新。
 
 ## <span id="jobs-toc-heading-13" data-jobs-toc="v2">八、风险说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

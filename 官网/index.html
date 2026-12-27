@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobsOCBaseConfigDemo · byPods</title>
+<link rel="stylesheet" href="style.css">
+<script src="preferences.js"></script>
+<script defer src="../JobsByPods/官网/Three.js"></script>
+<script defer src="scene.js"></script>
+<script defer src="explorer.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#overview">
+      <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path fill="currentColor" d="M18 1 34 10 18 19 2 10Z"/>
+        <path fill="currentColor" opacity=".74" d="M2 15 18 24 34 15V20L18 29 2 20Z"/>
+        <path fill="currentColor" opacity=".43" d="M2 24 18 33 34 24V28L18 37 2 28Z"/>
+      </svg>Jobs<span>Objective-C</span>
+    </a>
+    <nav>
+      <a href="#graph" data-t="graph"></a>
+      <a href="#bazel">Bazel</a>
+      <a href="#sources" data-t="sources"></a>
+    </nav>
+    <div class="prefs">
+      <select id="theme"><option value="auto" data-t="system"></option><option value="day" data-t="day"></option><option value="night" data-t="night"></option></select>
+      <select id="language"><option value="auto" data-t="auto"></option><option value="zh">中文</option><option value="en">English</option></select>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div id="overview">
+    <div class="intro">
+      <div class="kicker">iOS <b> / </b> byPods</div>
+      <h1>Jobs<span>OC</span>BaseConfigDemo</h1>
+      <p data-t="lede"></p>
+      <div class="build-badges">
+        <a href="#bazel">Bazel</a>
+        <a href="#graph">CocoaPods</a>
+        <a href="#bazel">SPM · JobsAllPods</a>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="primary" href="../JobsByPods/官网/index.html" target="_blank" rel="noopener noreferrer"><span data-t="catalog"></span> ↗</a>
+      <a href="https://github.com/JobsKits/JobsOCBaseConfigDemo" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </div>
+  <aside id="notice" hidden><label><span data-t="missing"></span> <input id="load" type="file" accept=".json,application/json"></label></aside>
+  <section id="graph">
+    <div class="heading">
+      <h2 data-t="graph"></h2>
+      <div class="tabs">
+        <button id="declared" data-t="declared"></button>
+        <button id="resolved" data-t="resolved"></button>
+      </div>
+      <span id="stats" aria-live="polite"></span>
+    </div>
+    <div class="workbench">
+      <div class="browser">
+        <label class="field">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="search" type="search" autocomplete="off">
+        </label>
+        <div class="filters">
+          <select id="scope"><option value="all" data-t="all"></option><option value="local" data-t="local"></option><option value="other" data-t="other"></option><option value="direct" data-t="direct"></option><option value="indirect" data-t="indirect"></option></select>
+          <span id="total"></span>
+        </div>
+        <div id="results"></div>
+      </div>
+      <article>
+        <div class="summary">
+          <div><h3 id="name"></h3><small id="meta"></small></div>
+          <button id="copy" data-t="copy"></button>
+        </div>
+        <div class="visual">
+          <div id="map" tabindex="0">
+            <canvas aria-hidden="true"></canvas>
+            <svg aria-hidden="true" id="edges"></svg>
+            <div id="labels"></div>
+          </div>
+          <div class="legend"><span data-t="used"></span><span data-t="uses"></span></div>
+          <div class="controls"><button id="out">−</button><button id="reset">⟲</button><button id="in">＋</button></div>
+          <div class="hint" data-t="hint"></div>
+        </div>
+        <div class="neighbors">
+          <div class="pick">
+            <button id="down"></button><button id="up"></button>
+            <label><input type="checkbox" id="deep"> <span data-t="deep"></span></label>
+          </div>
+          <div id="related"></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="bazel">
+    <div class="heading"><h2>Bazel</h2><a class="download" href="https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/byPods/README.md#bazel" target="_blank" rel="noopener noreferrer">README ↗</a></div>
+    <div class="routes">
+      <figure>
+        <figcaption id="route0Title" data-t="workspaceBuild"></figcaption>
+        <p data-t="workspaceMode"></p>
+        <div class="drawing">
+          <!-- route-svg -->
+          <svg width="100%" xmlns="http://www.w3.org/2000/svg" class="flowchart" viewBox="0 0 257.640625 244" role="img" aria-labelledby="route0Title"><g><marker id="route0_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths">
+          <path d="M128.82,44L128.82,46.333C128.82,48.667,128.82,53.333,128.82,57.333C128.82,61.333,128.82,64.667,128.82,66.333L128.82,68" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route0_flowchart-v2-pointEnd)"></path>
+          <path d="M128.82,108L128.82,110.333C128.82,112.667,128.82,117.333,128.82,121.333C128.82,125.333,128.82,128.667,128.82,130.333L128.82,132" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route0_flowchart-v2-pointEnd)"></path>
+          <path d="M128.82,172L128.82,174.333C128.82,176.667,128.82,181.333,128.82,185.333C128.82,189.333,128.82,192.667,128.82,194.333L128.82,196" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route0_flowchart-v2-pointEnd)"></path></g>
+          <g class="nodes">
+          <g class="node default" transform="translate(128.8203125, 26)"><rect class="basic label-container" x="-66.21875" y="-17.999999523162842" width="132.4375" height="35.999999046325684"></rect><text y="0">pod install</text></g>
+          <g class="node default" transform="translate(128.8203125, 90)"><rect class="basic label-container" x="-70.4140625" y="-17.999999523162842" width="140.828125" height="35.999999046325684"></rect><text y="0">.xcworkspace</text></g>
+          <g class="node default" transform="translate(128.8203125, 154)"><rect class="basic label-container" x="-41.0078125" y="-17.999999523162842" width="82.015625" height="35.999999046325684"></rect><text y="0">Xcode</text></g>
+          <g class="node default" transform="translate(128.8203125, 218)"><rect class="basic label-container" x="-120.8203125" y="-17.999999523162842" width="241.640625" height="35.999999046325684"></rect><text y="0">JobsOCBaseConfigDemo.app</text></g></g></g></g></svg>
+          <!-- end-route -->
+        </div>
+        <details>
+          <summary data-t="mermaidSource"></summary>
+          <pre><code class="language-mermaid">flowchart TD
+    Pods["pod install"] --&gt; WS[".xcworkspace"]
+    WS --&gt; Xcode["Xcode"]
+    Xcode --&gt; Product["JobsOCBaseConfigDemo.app"]</code></pre>
+        </details>
+      </figure>
+      <figure>
+        <figcaption id="route1Title" data-t="batchBuild"></figcaption>
+        <p data-t="quickMode"></p>
+        <div class="drawing">
+          <!-- route-svg -->
+          <svg width="100%" xmlns="http://www.w3.org/2000/svg" class="flowchart" viewBox="0 0 282.2646484375 308.3017578125" role="img" aria-labelledby="route1Title"><g><marker id="route1_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths">
+          <path d="M110.986,44L106.26,46.333C101.534,48.667,92.083,53.333,87.357,57.333C82.632,61.333,82.632,64.667,82.632,66.333L82.632,68" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route1_flowchart-v2-pointEnd)"></path>
+          <path d="M82.632,108.302L82.632,110.635C82.632,112.968,82.632,117.635,82.632,121.635C82.632,125.635,82.632,128.968,82.632,130.635L82.632,132.302" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route1_flowchart-v2-pointEnd)"></path>
+          <path d="M82.632,172.302L82.632,174.635C82.632,176.968,82.632,181.635,82.632,185.635C82.632,189.635,82.632,192.968,82.632,194.635L82.632,196.302" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route1_flowchart-v2-pointEnd)"></path>
+          <path d="M82.632,236.302L82.632,238.635C82.632,240.968,82.632,245.635,82.632,249.635C82.632,253.635,82.632,256.968,82.632,258.635L82.632,260.302" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route1_flowchart-v2-pointEnd)"></path>
+          <path d="M183.895,44L188.621,46.333C193.347,48.667,202.798,53.333,207.523,57.358C212.249,61.384,212.249,64.767,212.249,66.459L212.249,68.151" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route1_flowchart-v2-pointEnd)"></path>
+          <path d="M212.249,108.151L212.249,110.509C212.249,112.868,212.249,117.585,212.249,121.61C212.249,125.635,212.249,128.968,212.249,130.635L212.249,132.302" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route1_flowchart-v2-pointEnd)"></path></g>
+          <g class="nodes">
+          <g class="node default" transform="translate(147.4404296875, 26)"><rect class="basic label-container" x="-91.4140625" y="-17.999999523162842" width="182.828125" height="35.999999046325684"></rect><text y="0">build-ios.command</text></g>
+          <g class="node default" transform="translate(82.6318359375, 90.15087890625)"><rect class="basic label-container" x="-66.2109375" y="-18.15087890625" width="132.421875" height="36.3017578125"></rect><text y="0">install_ocr</text></g>
+          <g class="node default" transform="translate(82.6318359375, 154.3017578125)"><rect class="basic label-container" x="-49.40625" y="-17.999999523162842" width="98.8125" height="35.999999046325684"></rect><text y="0">prepare</text></g>
+          <g class="node default" transform="translate(82.6318359375, 218.3017578125)"><rect class="basic label-container" x="-53.609375" y="-17.999999523162842" width="107.21875" height="35.999999046325684"></rect><text y="0">assemble</text></g>
+          <g class="node default" transform="translate(82.6318359375, 282.3017578125)"><rect class="basic label-container" x="-74.6318359375" y="-17.999999523162842" width="149.263671875" height="35.999999046325684"></rect><text y="0">App + modules</text></g>
+          <g class="node default" transform="translate(212.2490234375, 90.15087890625)"><rect class="basic label-container" x="-49.40625" y="-17.999999523162842" width="98.8125" height="35.999999046325684"></rect><text y="0">--quick</text></g>
+          <g class="node default" transform="translate(212.2490234375, 154.3017578125)"><rect class="basic label-container" x="-62.015625" y="-17.999999523162842" width="124.03125" height="35.999999046325684"></rect><text y="0">run //:app</text></g></g></g></g></svg>
+          <!-- end-route -->
+        </div>
+        <details>
+          <summary data-t="mermaidSource"></summary>
+          <pre><code class="language-mermaid">flowchart TD
+    Start["build-ios.command"] --&gt; OCR["install_ocr"]
+    OCR --&gt; Pods["prepare"]
+    Pods --&gt; Host["assemble"]
+    Host --&gt; Output["App + modules"]
+    Start --&gt; Quick["--quick"]
+    Quick --&gt; App["run //:app"]</code></pre>
+        </details>
+      </figure>
+      <figure>
+        <figcaption id="route2Title" data-t="nativeBuild"></figcaption>
+        <p data-t="nativeMode"></p>
+        <div class="drawing">
+          <!-- route-svg -->
+          <svg width="100%" xmlns="http://www.w3.org/2000/svg" class="flowchart" viewBox="0 0 345.25 308.603515625" role="img" aria-labelledby="route2Title"><g><marker id="route2_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath"></path></marker><marker id="route2_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+          <path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths">
+          <path d="M86.813,44.151L86.813,46.509C86.813,48.868,86.813,53.585,91.54,58.01C96.267,62.434,105.722,66.567,110.45,68.633L115.177,70.7" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route2_flowchart-v2-pointEnd)"></path>
+          <path d="M233.234,44.302L233.234,46.635C233.234,48.968,233.234,53.635,228.507,58.035C223.78,62.434,214.325,66.567,209.597,68.633L204.87,70.7" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route2_flowchart-v2-pointEnd)"></path>
+          <path d="M111.754,108.302L105.497,110.635C99.24,112.968,86.725,117.635,80.468,121.635C74.211,125.635,74.211,128.968,74.211,130.635L74.211,132.302" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route2_flowchart-v2-pointEnd)"></path>
+          <path d="M208.293,108.302L214.55,110.635C220.807,112.968,233.322,117.635,239.579,121.635C245.836,125.635,245.836,128.968,245.836,130.635L245.836,132.302" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route2_flowchart-v2-pointEnd)"></path>
+          <path d="M245.836,172.302L245.836,174.635C245.836,176.968,245.836,181.635,245.836,185.635C245.836,189.635,245.836,192.968,245.836,194.635L245.836,196.302" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route2_flowchart-v2-pointEnd)"></path>
+          <path d="M245.836,240.604L245.836,242.27C245.836,243.937,245.836,247.27,245.836,250.604C245.836,253.937,245.836,257.27,245.836,258.937L245.836,260.604" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-start="url(#route2_flowchart-v2-pointStart)" marker-end="url(#route2_flowchart-v2-pointEnd)"></path></g>
+          <g class="nodes">
+          <g class="node default" transform="translate(86.8125, 26.15087890625)"><rect class="basic label-container" x="-57.8125" y="-17.999999523162842" width="115.625" height="35.999999046325684"></rect><text y="0">xcodeproj</text></g>
+          <g class="node default" transform="translate(160.0234375, 90.3017578125)"><rect class="basic label-container" x="-108.21875" y="-17.999999523162842" width="216.4375" height="35.999999046325684"></rect><text y="0">JobsOCBazel.xcodeproj</text></g>
+          <g class="node default" transform="translate(233.234375, 26.15087890625)"><rect class="basic label-container" x="-74.609375" y="-18.15087890625" width="149.21875" height="36.3017578125"></rect><text y="0">xcodeproj_all</text></g>
+          <g class="node default" transform="translate(74.2109375, 154.3017578125)"><rect class="basic label-container" x="-66.2109375" y="-17.999999523162842" width="132.421875" height="35.999999046325684"></rect><text y="0">JobsOCBazel</text></g>
+          <g class="node default" transform="translate(245.8359375, 154.3017578125)"><rect class="basic label-container" x="-91.4140625" y="-17.999999523162842" width="182.828125" height="35.999999046325684"></rect><text y="0">JobsOCNativeTests</text></g>
+          <g class="node default" transform="translate(245.8359375, 218.45263671875)"><rect class="basic label-container" x="-78.8125" y="-18.15087890625" width="157.625" height="36.3017578125"></rect><text y="0">native_modules</text></g>
+          <g class="node default" transform="translate(245.8359375, 282.603515625)"><rect class="basic label-container" x="-74.609375" y="-17.999999523162842" width="149.21875" height="35.999999046325684"></rect><text y="0">actions/cache</text></g></g></g></g></svg>
+          <!-- end-route -->
+        </div>
+        <details>
+          <summary data-t="mermaidSource"></summary>
+          <pre><code class="language-mermaid">flowchart TD
+    X["xcodeproj"] --&gt; IDE["JobsOCBazel.xcodeproj"]
+    All["xcodeproj_all"] --&gt; IDE
+    IDE --&gt; Demo["JobsOCBazel"]
+    IDE --&gt; Tests["JobsOCNativeTests"]
+    Tests --&gt; Libs["native_modules"]
+    Libs &lt;--&gt; Cache["actions/cache"]</code></pre>
+        </details>
+      </figure>
+    </div>
+    <dl>
+      <dt data-t="quickCommands"></dt>
+      <dd>
+        <code>./build-ios.command</code>
+        <code>./build-ios.command --quick</code>
+      </dd>
+      <dt data-t="componentCommands"></dt>
+      <dd>
+        <code>./bazelw run //:install_ocr</code>
+        <code>./bazelw run //:prepare -- --no-repo-update</code>
+        <code>./bazelw run //:verify</code>
+        <code>./bazelw build //:JobsBluetooth</code>
+        <code>./bazelw build //:all_modules</code>
+        <code>./bazelw build //:assemble</code>
+        <code>./bazelw run //:app</code>
+        <code>./bazelw run //:tests</code>
+      </dd>
+      <dt data-t="nativeCommands"></dt>
+      <dd>
+        <code>./bazelw build --config=ios //:native_modules</code>
+        <code>./bazelw test --config=ios //:JobsOCNativeTests</code>
+        <code>./bazelw build --config=ios //:JobsOCBazel</code>
+        <code>./bazelw run //:xcodeproj</code>
+        <code>./bazelw run //:xcodeproj_all</code>
+      </dd>
+      <dt data-t="cacheScope"></dt><dd data-t="cacheNote"></dd>
+    </dl>
+  </section>
+  <section id="sources">
+    <div class="heading"><h2 data-t="sources"></h2><a class="download" href="./Dependencies/graph.json" download="graph.json">↓ graph.json</a></div>
+    <dl>
+      <dt data-t="basis"></dt><dd>JobsByPods/**/*.podspec · JobsSwiftUICodeGraphHook.podspec · Podfile.lock<div id="notes"></div></dd>
+      <dt data-t="trigger"></dt><dd data-t="hook"></dd>
+      <dt data-t="verify"></dt><dd><code>ruby 'Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/generate_graph.rb' --root . --check</code></dd>
+      <dt data-t="docs"></dt><dd><a href="https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/byPods/README.md" target="_blank" rel="noopener noreferrer">README ↗</a> · <a href="https://github.com/JobsKits/JobsOCBaseConfigDemo/blob/byPods/AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS ↗</a> · <a href="https://github.com/JobsKits/JobsOCBaseConfigDemo/actions" target="_blank" rel="noopener noreferrer">Actions ↗</a></dd>
+    </dl>
+  </section>
+</main>
+<footer class="wrap">JobsOCBaseConfigDemo <span>byPods</span></footer>
+<div id="jump"><button id="first">↑</button><button id="last">↓</button></div>
+</body>
+</html>

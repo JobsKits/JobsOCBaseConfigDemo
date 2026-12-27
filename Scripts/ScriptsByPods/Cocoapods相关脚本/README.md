@@ -31,7 +31,7 @@
 | [CocoaPods 网络适配](./【MacOS】🌐CocoaPods网络适配.command/README.md) | 当前安装进程的网络和官方源码下载回退 |
 | [CocoaPods 源自动选择](./【MacOS】🌐CocoaPods源自动选择.command/README.md) | 同步选择当前可用公共 Specs 源 |
 | [Pod Install 离线保护](<./【MacOS】📦Pod Install离线保护.command/README.md>) | 安装前检查与集成后的辅助任务调度 |
-| [Xcode 工程依赖报告](./【MacOS】🔍查询Xcode工程依赖关系.command/README.md) | 生成依赖报告，保留实际工具与确认边界 |
+| [Xcode 工程依赖图谱](./【MacOS】🔍查询Xcode工程依赖关系.command/README.md) | 从本地 Podspec 与锁文件离线生成官网数据并同步本机缓存 |
 | [Pod 边界审计](./pod_boundary_audit.rb/README.md) | 审计自建 Pod 的 Core、Support 和公开依赖 |
 | [实现文件本地头导入修复](./fix_local_m_import.rb/README.md) | 检查同名头导入；修改前可使用 `--dry-run` |
 

@@ -83,7 +83,7 @@ ruby pod_boundary_audit.rb
 默认会把报告写到：
 
 ```text
-PodspecDependencyReport/PodBoundaryAudit.md
+.项目相关报告/PodBoundaryAudit.md
 ```
 
 ### <span id="jobs-toc-heading-8" data-jobs-toc="v2">3.4、扫描并自动修整安全候选 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -103,7 +103,7 @@ ruby pod_boundary_audit.rb --fix-safe-core-support-imports --dry-run
 ```shell
 ruby pod_boundary_audit.rb \
   --root JobsByPods \
-  --report PodspecDependencyReport/PodBoundaryAudit.md \
+  --report .项目相关报告/PodBoundaryAudit.md \
   --fix-safe-core-support-imports
 ```
 
@@ -140,7 +140,7 @@ ruby pod_boundary_audit.rb \
 - 看审计报告：
 
   ```shell
-  open PodspecDependencyReport/PodBoundaryAudit.md
+  open .项目相关报告/PodBoundaryAudit.md
   ```
 
 - 看源码差异：

@@ -245,13 +245,12 @@ require 'fileutils'
 require 'open3'
 require 'pty'
 require 'timeout'
-require 'base64'
+require 'shellwords'
 
-# 用途：验证工程依赖报告与 PIF 恢复入口的确认／取消、工具选路、输出目录及路径保护。
-# 运行：终端用 ruby 执行本文件，Minitest 驱动真实脚本函数和伪终端；不加入主 App 或 XCTest Target。
-# 边界：依赖命令和进程探测均用临时替身，不安装工具、不触碰真实 PIF 进程。
+# 使用临时目录、伪终端与替身命令验证依赖图入口。保留相邻 PIF 脚本的隔离授权回归。
 class JobsPodReportInteractionTest < Minitest::Test
-  REPORT = File.expand_path('../../【MacOS】🔍查询Xcode工程依赖关系.command', __dir__)
+  PACKAGE = File.expand_path('../..', __dir__)
+  REPORT = File.join(PACKAGE, File.basename(PACKAGE))
   PIF = File.expand_path('../../../../自动化测试相关脚本/【MacOS】🧹恢复Xcode PIF构建会话.command/【MacOS】🧹恢复Xcode PIF构建会话.command', __dir__)
 
   def setup
@@ -259,78 +258,23 @@ class JobsPodReportInteractionTest < Minitest::Test
     @project = File.join(@temporary, '工程 空格 (测试)')
     @trace = File.join(@temporary, 'trace')
     @bin = File.join(@temporary, 'bin')
-    FileUtils.mkdir_p([@project, @bin, File.join(@temporary, 'brew/Cellar'), File.join(@temporary, 'brew/bin'),
-                      File.join(@temporary, 'brew/opt'), File.join(@temporary, 'brew/var/homebrew/linked')])
+    @output = File.join(@project, '官网/Dependencies/graph.json')
+    FileUtils.mkdir_p([@project, @bin])
     File.write(File.join(@project, 'Podfile'), '# fixture')
-    File.binwrite(File.join(@temporary, 'fixture.png'),
-                  Base64.strict_decode64('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aB1kAAAAASUVORK5CYII='))
-    @libraries = {}
-    { report: REPORT, pif: PIF }.each do |kind, path|
-      library = File.join(@temporary, "#{kind}.zsh")
-      File.write(library, File.read(path).sub(/\nmain "\$@"\s*\z/, "\n"))
-      @libraries[kind] = library
+    File.write(File.join(@project, 'Fixture.podspec'), "s.name = 'Fixture'")
+    @libraries = { pif: File.join(@temporary, 'pif.zsh') }
+    File.write(@libraries[:pif], File.read(PIF).sub(/\nmain "\$@"\s*\z/, "\n"))
+    %w[brew curl dot gem pod].each do |name|
+      write_tool(name, %(print "#{name}" >> "$FIXTURE_TRACE"\nexit 94))
     end
-    write_tool('brew', <<~'ZSH')
-      [[ -f "$HOME/brew-ready" ]] || exit 1
-      print -r -- "brew:$*" >> "$FIXTURE_TRACE"
-      case "$1" in
-        --version|-v) print -r -- 'Homebrew fixture' ;;
-        --prefix) print -r -- "$HOME/brew" ;;
-        --cellar) print -r -- "$HOME/brew/Cellar" ;;
-        shellenv) print -r -- 'export FIXTURE_SHELLENV=activated' ;;
-        config) exit 0 ;;
-        list) [[ -f "$HOME/graphviz-ready" ]] ;;
-        deps) [[ "$*" == 'deps --formula graphviz' ]] || exit 72; print -r -- harfbuzz ;;
-        info)
-          [[ "$*" == 'info --json=v2 --formula harfbuzz' ]] || exit 72
-          print -r -- '{"formulae":[{"name":"harfbuzz","versions":{"stable":"15.2.0"},"revision":0}]}'
-          ;;
-        reinstall)
-          if [[ "$*" == "reinstall graphviz" ]]; then
-            [[ "$HOMEBREW_NO_AUTO_UPDATE" == 1 && "$HOMEBREW_NO_INSTALL_CLEANUP" == 1 ]] || exit 72
-            /bin/rm -f "$HOME/broken-png"
-            exit $?
-          fi
-          [[ "$*" == 'reinstall --formula harfbuzz' && "$HOMEBREW_NO_INSTALL_CLEANUP" == 1 ]] || exit 72
-          /bin/mkdir -p "$HOME/brew/Cellar/harfbuzz/15.2.0" || exit 72
-          /usr/bin/touch "$HOME/brew/Cellar/harfbuzz/15.2.0/INSTALL_RECEIPT.json"
-          ;;
-        link)
-          [[ "$*" == 'link --formula graphviz' ]] || exit 72
-          [[ "${MOCK_LINK_FAIL:-0}" != 1 ]] || exit 28
-          /bin/ln -s -- "$HOME/brew/opt/graphviz/bin/dot" "$HOME/brew/bin/dot"
-          ;;
-        install|upgrade)
-          [[ "${MOCK_GRAPHVIZ_FAIL:-0}" != 1 ]] || exit 23
-          /usr/bin/touch "$HOME/graphviz-ready"
-          [[ "$HOMEBREW_NO_AUTO_UPDATE" == 1 ]] || exit 72
-          /bin/ln -sf -- "$FIXTURE_BIN/fixture-dot" "$HOME/brew/bin/dot"
-          ;;
-        update|cleanup|doctor) exit 0 ;;
-        *) exit 72 ;;
-      esac
-    ZSH
-    write_tool('fixture-dot', <<~'ZSH')
-      print -r -- "dot:$*" >> "$FIXTURE_TRACE"
-      [[ -f "$HOME/graphviz-ready" ]] || exit 1
-      [[ "${MOCK_DOT_FAIL:-0}" != 1 ]] || exit 24
-      [[ "${MOCK_GRAPHVIZ_NEEDS_HARFBUZZ:-0}" != 1 || -d "$HOME/brew/opt/harfbuzz" ]] || exit 25
-      if [[ "$1" != -V ]]; then
-        if [[ -f "$HOME/broken-png" || "${MOCK_BAD_PNG:-0}" == 1 ]]; then
-          print -r -- invalid > "${@: -1}"
-        else
-          /bin/cp -- "$HOME/fixture.png" "${@: -1}"
-        fi
-      fi
-    ZSH
     @environment = {
       'HOME' => @temporary, 'TMPDIR' => @temporary, 'FIXTURE_PROJECT' => @project,
       'FIXTURE_TRACE' => @trace, 'FIXTURE_BIN' => @bin, 'JOBS_PROJECT_ROOT' => @project,
       'PATH' => "#{@bin}:/usr/bin:/bin:/usr/sbin:/sbin", 'NO_COLOR' => '1',
       'JOBS_POD_INSTALL_HOOK' => '1', 'JOBS_SKIP_README' => '1',
       'JOBS_POD_INSTALL_PURE' => nil, 'JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS' => nil,
-      'JOBS_HOMEBREW_BIN' => nil, 'JOBS_HOMEBREW_PREFIX' => nil,
-      'JOBS_POD_INSTALL_INTERACTION' => 'interactive', 'JOBS_POD_INSTALL_OFFLINE' => '0'
+      'JOBS_POD_INSTALL_INTERACTION' => 'interactive', 'TERM' => 'xterm-256color',
+      'TERM_PROGRAM' => 'Apple_Terminal'
     }
   end
 
@@ -338,325 +282,65 @@ class JobsPodReportInteractionTest < Minitest::Test
     FileUtils.remove_entry(@temporary)
   end
 
-  def test_optional_tool_failure_still_generates_reports_but_returns_failure
-    output, status = shell(:report, <<~'ZSH')
-      SELECTED_TARGET_DIR="$FIXTURE_PROJECT"
-      ensure_graphviz() { return 23; }
-      prepare_report_dir() { print -r -- "$1/PodspecDependencyReport"; }
-      write_generator_script() { print -r -- GENERATOR_READY; }
-      run_generator() { print -r -- REPORT_GENERATED; }
-      generate_graphviz_png() { return 0; }
-      open_outputs() { return 0; }
-      generate_dependency_reports
-    ZSH
-    assert_equal 23, status.exitstatus, output
-    assert_includes output, 'REPORT_GENERATED'
-  end
-
-  def test_report_hook_without_terminal_does_not_write
-    output, status = shell(:report, 'main')
-    assert status.success?, output
-    assert_includes output, '无可交互终端'
-    assert_empty Dir.glob(File.join(@temporary, '*.log'))
-    refute File.exist?(@trace)
-  end
-
-  def test_report_hook_still_requires_return_and_cancel_has_no_log
-    output, status = shell(:report, 'show_script_intro_and_wait; print -r -- CONTINUED', input: "cancel\n")
-    assert status.success?, output
-    assert_includes output, '准备好后按 Enter'
-    refute_includes output, 'CONTINUED'
-    assert_empty Dir.glob(File.join(@temporary, '*.log'))
-  end
-
-  def test_report_eof_cancels_before_writing
-    output, status = shell(:report, 'show_script_intro_and_wait; print -r -- CONTINUED', input: "\u0004")
-    assert status.success?, output
-    refute_includes output, 'CONTINUED'
-    assert_empty Dir.glob(File.join(@temporary, '*.log'))
-  end
-
-  def test_report_readonly_finds_project_without_writing
-    output, status = shell(:report, 'main', environment: { 'JOBS_POD_INSTALL_INTERACTION' => 'check-only' })
-    assert status.success?, output
-    assert_includes output, @project
-    assert_equal ['Podfile'], Dir.children(@project)
-    assert_empty Dir.glob(File.join(@temporary, '*.log'))
-  end
-
-  def test_report_directory_symlink_is_rejected
-    elsewhere = File.join(@temporary, 'elsewhere')
-    FileUtils.mkdir_p(elsewhere)
-    File.symlink(elsewhere, File.join(@project, 'PodspecDependencyReport'))
-    output, status = shell(:report, 'prepare_report_dir "$FIXTURE_PROJECT"')
-    refute status.success?, output
-    assert_empty Dir.children(elsewhere)
-  end
-
-  def test_report_output_symlink_is_rejected_and_other_files_are_preserved
-    directory = File.join(@project, 'PodspecDependencyReport')
-    FileUtils.mkdir_p(directory)
-    File.write(File.join(directory, 'user-note.txt'), 'preserve')
-    outside = File.join(@temporary, 'outside')
-    File.write(outside, 'original')
-    File.symlink(outside, File.join(directory, 'PodspecDependencies.md'))
-    output, status = shell(:report, 'prepare_report_dir "$FIXTURE_PROJECT"')
-    refute status.success?, output
-    assert_equal 'original', File.read(outside)
-    assert_equal 'preserve', File.read(File.join(directory, 'user-note.txt'))
-  end
-
-  def test_report_existing_directory_preserves_unrelated_files
-    directory = File.join(@project, 'PodspecDependencyReport')
-    FileUtils.mkdir_p(directory)
-    File.write(File.join(directory, 'user-note.txt'), 'preserve')
-    output, status = shell(:report, 'prepare_report_dir "$FIXTURE_PROJECT"')
-    assert status.success?, output
-    assert_equal 'preserve', File.read(File.join(directory, 'user-note.txt'))
-  end
-
-  def test_invalid_report_root_does_not_create_output
-    output, status = shell(:report, 'prepare_report_dir "$HOME/not-a-project"')
-    refute status.success?, output
-    refute File.exist?(File.join(@temporary, 'not-a-project'))
-  end
-
-  def test_brew_current_process_activation_never_changes_profile
-    File.write(File.join(@temporary, 'brew-ready'), '')
-    profile = File.join(@temporary, '.zprofile')
-    File.write(profile, 'preserve')
-    output, status = shell(:report, brew_fixture + 'install_homebrew; print -r -- "activated=$FIXTURE_SHELLENV"', input: "\n")
-    assert status.success?, output
-    assert_includes output, 'activated=activated'
-    assert_equal 'preserve', File.read(profile)
-    refute events.any? { |entry| entry.match?(/brew:(update|upgrade|cleanup)/) }
-  end
-
-  def test_brew_missing_return_skips_install
-    output, status = shell(:report, brew_fixture + 'install_homebrew', input: "\n")
-    refute status.success?, output
-    refute events.any? { |entry| entry.start_with?('install:') }
-    refute File.exist?(File.join(@temporary, '.zprofile'))
-  end
-
-  def test_brew_missing_nonempty_then_yes_selects_system
-    output, status = shell(:report, brew_fixture + 'install_homebrew', input: "go\nYES\n")
-    assert status.success?, output
-    assert_includes events, 'install:system'
-    refute_includes events, 'install:user'
-  end
-
-  def test_brew_other_path_input_selects_user_without_sudo
-    output, status = shell(:report, brew_fixture + 'install_homebrew', input: "go\n\n")
-    assert status.success?, output
-    assert_includes events, 'install:user'
-    refute_includes events, 'install:system'
-  end
-
-  def test_brew_install_failure_does_not_switch_path
-    output, status = shell(:report, brew_fixture + 'install_homebrew', input: "go\nYES\n",
-                           environment: { 'MOCK_BREW_INSTALL_FAIL' => '1' })
-    refute status.success?, output
-    assert_includes events, 'install:system'
-    refute_includes events, 'install:user'
-  end
-
-  def test_brew_eof_at_operation_or_path_choice_cancels_installation
-    ["\u0004", "go\n\u0004"].each do |input|
-      output, status = shell(:report, brew_fixture + 'install_homebrew; print -r -- CONTINUED', input: input)
-      assert status.success?, output
-      refute_includes output, 'CONTINUED'
-      refute events.any? { |entry| entry.start_with?('install:') }
+  def test_no_terminal_skip_and_read_only_never_write
+    rows = [{}, { 'JOBS_POD_INSTALL_INTERACTION' => 'check-only' }, { 'JOBS_POD_INSTALL_INTERACTION' => 'skip' },
+            { 'JOBS_POD_INSTALL_PURE' => '1' }, { 'JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS' => '1' }]
+    rows.each do |env|
+      out, err, status = Open3.capture3(@environment.merge(env), '/bin/zsh', REPORT)
+      assert status.success?, out + err
     end
-  end
-
-  def test_brew_update_requires_nonempty_input
-    File.write(File.join(@temporary, 'brew-ready'), '')
-    output, status = shell(:report, brew_fixture + 'install_homebrew', input: "go\n")
-    assert status.success?, output
-    %w[update upgrade cleanup doctor].each { |action| assert_includes events, "brew:#{action}" }
-  end
-
-  def test_missing_dot_installs_without_a_second_confirmation_and_generates_both_pngs
-    File.write(File.join(@temporary, 'brew-ready'), '')
-    fixture = brew_fixture + <<~'ZSH'
-      ensure_graphviz && generate_graphviz_png "$FIXTURE_PROJECT"
-    ZSH
-    output, status = shell(:report, fixture, input: "\n")
-    assert status.success?, output
-    assert_equal ['brew:install graphviz'], events.grep(/^brew:(?:install|reinstall|link|upgrade|update)\b/)
-    refute_includes output, '是否通过 Homebrew'
-    %w[all internal].each do |kind|
-      assert File.size?(File.join(@project, "PodspecDependencies_#{kind}.png")), output
-    end
-  end
-
-  def test_declined_homebrew_install_reuses_external_dot
-    enable_external_dot
-    output, status = shell(:report, brew_fixture + 'ensure_graphviz', input: "\n")
-    assert status.success?, output
-    assert_includes output, File.join(@bin, 'dot')
-    refute events.any? { |entry| entry.start_with?('brew:', 'install:') }
-  end
-
-  def test_pure_mode_does_not_start_a_tool_check
-    File.write(File.join(@temporary, 'brew-ready'), '')
-    output, status = shell(:report, brew_fixture + 'main', input: "\n\n\n",
-                           environment: { 'JOBS_POD_INSTALL_PURE' => '1' })
-    assert status.success?, output
-    assert_empty events
-    assert_equal ['Podfile'], Dir.children(@project)
-  end
-
-  def test_offline_unlinked_dot_is_reused_without_linking
-    enable_unlinked_dot
-    output, status = shell(:report, brew_fixture + 'ensure_graphviz',
-                           environment: { 'JOBS_POD_INSTALL_OFFLINE' => '1',
-                                          'JOBS_HOMEBREW_PREFIX' => File.join(@temporary, 'brew') })
-    assert status.success?, output
-    assert_includes output, 'opt/graphviz/bin/dot'
-    refute events.any? { |entry| entry.start_with?('brew:') }
-    refute File.exist?(File.join(@temporary, 'brew/bin/dot'))
-  end
-
-  def test_healthy_dot_keeps_upgrade_optional
-    enable_brew_dot
-    output, status = shell(:report, brew_fixture + 'ensure_graphviz', input: "\n\n")
-    assert status.success?, output
-    assert_includes output, '已跳过 Graphviz upgrade'
-    assert_empty events.grep(/^brew:(?:install|reinstall|link|upgrade|update)\b/)
-  end
-
-  def test_external_dot_works_without_a_homebrew_formula
-    File.write(File.join(@temporary, 'brew-ready'), '')
-    enable_external_dot
-    output, status = shell(:report, brew_fixture + 'ensure_graphviz', input: "\n")
-    assert status.success?, output
-    assert_includes output, File.join(@bin, 'dot')
-    assert_empty events.grep(/^brew:(?:install|reinstall|link|upgrade|update)\b/)
-  end
-
-  def test_upgrade_failure_is_reported_and_preserves_existing_dot
-    enable_brew_dot
-    output, status = shell(:report, brew_fixture + 'ensure_graphviz', input: "\ngo\n",
-                           environment: { 'MOCK_GRAPHVIZ_FAIL' => '1' })
-    assert_equal 23, status.exitstatus, output
-    assert_includes output, 'Graphviz upgrade 失败'
-    assert_includes output, '已有 Graphviz 仍可用'
-  end
-
-  def test_installed_but_unlinked_dot_is_linked_without_download
-    enable_unlinked_dot
-    fixture = brew_fixture + <<~'ZSH'
-      jobs_brew_prepare_network() { return 19; }
-      ensure_graphviz
-    ZSH
-    output, status = shell(:report, fixture, input: "\n")
-    assert status.success?, output
-    assert_equal ['brew:link --formula graphviz'], events.grep(/^brew:(?:install|reinstall|link|upgrade)\b/)
-    assert_includes output, File.join(@temporary, 'brew/bin/dot')
-    assert_equal 2, events.grep(/^dot:-Tpng /).size
-  end
-
-  def test_link_failure_keeps_valid_opt_renderer_and_failure_status
-    enable_unlinked_dot
-    fixture = brew_fixture + <<~'ZSH'
-      ensure_graphviz
-      result=$?
-      generate_graphviz_png "$FIXTURE_PROJECT" || exit 1
-      exit "$result"
-    ZSH
-    output, status = shell(:report, fixture, input: "\n", environment: { 'MOCK_LINK_FAIL' => '1' })
-    assert_equal 28, status.exitstatus, output
-    assert_includes output, 'opt/graphviz/bin/dot'
-    assert_includes output, '已生成 Graphviz PNG'
-    assert_empty events.grep(/^brew:(?:install|reinstall|upgrade) /)
-  end
-
-  def test_broken_png_renderer_triggers_reinstall_even_when_version_works
-    enable_brew_dot
-    File.write(File.join(@temporary, 'broken-png'), '')
-    output, status = shell(:report, brew_fixture + 'ensure_graphviz', input: "\n")
-    assert status.success?, output
-    assert_equal ['brew:reinstall graphviz'], events.grep(/^brew:(?:install|reinstall|link|upgrade)\b/)
-    assert_includes output, 'Graphviz 可用'
-  end
-
-  def test_post_install_png_failure_is_not_reported_as_success
-    File.write(File.join(@temporary, 'brew-ready'), '')
-    output, status = shell(:report, brew_fixture + 'ensure_graphviz', input: "\n",
-                           environment: { 'MOCK_BAD_PNG' => '1' })
-    refute status.success?, output
-    assert_equal 1, events.count('brew:install graphviz')
-    assert_includes output, '未通过 PNG 渲染复检'
-    refute_includes output, 'Graphviz 可用'
-  end
-
-  def test_missing_dot_install_failure_keeps_text_reports_and_returns_brew_status
-    File.write(File.join(@temporary, 'brew-ready'), '')
-    File.write(File.join(@project, 'Local.podspec'), "Pod::Spec.new do |s|\n  s.name = 'Local'\nend\n")
-    output, status = shell(:report, brew_fixture + 'main', input: "\n\n\n",
-                           environment: { 'LC_ALL' => 'C', 'MOCK_GRAPHVIZ_FAIL' => '1' })
-    assert_equal 23, status.exitstatus, output
-    assert_includes output, 'Graphviz install 失败'
-    directory = File.join(@project, 'PodspecDependencyReport')
-    %w[PodspecDependencies.md PodspecDependencies_interactive.html].each do |file|
-      assert File.size?(File.join(directory, file)), output
-    end
-    assert_empty Dir.glob(File.join(directory, '*.png'))
-  end
-
-  def test_missing_dot_in_offline_mode_never_installs
-    File.write(File.join(@temporary, 'brew-ready'), '')
-    output, status = shell(:report, brew_fixture + 'ensure_graphviz',
-                           environment: { 'JOBS_POD_INSTALL_OFFLINE' => '1' })
-    assert status.success?, output
-    assert_includes output, '离线模式未发现健康 dot'
+    _, _, status = Open3.capture3(@environment, '/bin/zsh', REPORT, '--check')
+    refute status.success?
+    refute File.exist?(File.join(@project, '官网'))
     assert_empty events
   end
 
-  def test_automatic_repair_checks_dependency_before_linking
-    enable_unlinked_dot
-    brew = File.join(@temporary, 'brew')
-    previous = File.join(brew, 'Cellar/harfbuzz/15.1.0')
-    FileUtils.mkdir_p(previous)
-    File.write(File.join(previous, 'INSTALL_RECEIPT.json'), '{}')
-    File.symlink('../Cellar/harfbuzz/15.2.0', File.join(brew, 'opt/harfbuzz'))
-    File.symlink('../../../Cellar/harfbuzz/15.2.0', File.join(brew, 'var/homebrew/linked/harfbuzz'))
-    environment = { 'MOCK_GRAPHVIZ_NEEDS_HARFBUZZ' => '1' }
-    output, status = shell(:report, brew_fixture + 'ensure_graphviz', input: "\n", environment: environment)
-    assert status.success?, output
-    assert_equal ['brew:reinstall --formula harfbuzz', 'brew:link --formula graphviz'],
-                 events.grep(/^brew:(?:reinstall|link) /)
-    refute_includes events, 'brew:upgrade graphviz'
-    assert_equal 2, events.grep(/^dot:-Tpng /).size
-    assert File.file?(File.join(previous, 'INSTALL_RECEIPT.json'))
-    assert File.directory?(File.join(brew, 'var/homebrew/linked/harfbuzz'))
+  def test_confirmation_nonempty_then_cancel_and_no_log
+    text, status = interactive(["x\n", "\u0004"])
+    refute status.success?
+    assert_includes text, '空回车'
+    refute_includes text, "\e[1;31m"
+    refute File.exist?(@output)
+    assert_empty Dir.glob(File.join(@temporary, '【MacOS】*'))
   end
 
-  def test_eof_at_brew_prompt_cancels_before_automatic_installation
-    File.write(File.join(@temporary, 'brew-ready'), '')
-    output, status = shell(:report, brew_fixture + 'ensure_graphviz; print -r -- CONTINUED', input: "\u0004")
-    assert status.success?, output
-    refute_includes output, 'CONTINUED'
-    refute_includes events, 'brew:install graphviz'
+  def test_confirm_from_unrelated_directory_and_validate
+    text, result = interactive(["\n"], env: { 'NO_COLOR' => nil })
+    assert result.success?, text
+    assert_includes text, "\e[1;31m按空回车继续，Ctrl+C 或 Ctrl+D 取消。\e[0m"
+    assert File.file?(@output)
+    assert_empty events
+    out, err, status = Open3.capture3(@environment, '/bin/zsh', REPORT, '--check')
+    assert status.success?, out + err
+    assert_includes out, '内容一致'
   end
 
-  def test_png_failure_propagates_and_never_claims_success
-    enable_external_dot
-    output, status = shell(:report, 'REPORT_DOT_BIN="$FIXTURE_BIN/dot"; generate_graphviz_png "$FIXTURE_PROJECT"',
-                           environment: { 'MOCK_DOT_FAIL' => '1' })
-    refute status.success?, output
-    assert_includes output, 'PNG 生成失败'
-    refute_includes output, '已生成 Graphviz PNG'
+  def test_relocated_package_and_dragged_directory
+    copied = File.join(@temporary, '移动后 目录')
+    FileUtils.cp_r(PACKAGE, copied)
+    other = File.join(copied, File.basename(REPORT))
+    text, status = interactive(["\n", "\e[D", "\n", Shellwords.escape(@project) + "\n"],
+                               script: other, env: { 'JOBS_PROJECT_ROOT' => nil })
+    assert status.success?, text
+    assert_equal 2, text.scan('请拖入包含 Podfile').length
+    assert File.file?(@output)
+    assert_empty events
   end
 
-  def test_ruby_generator_failure_propagates
-    generator = File.join(@temporary, 'generator.rb')
-    File.write(generator, 'exit 17')
-    output, status = shell(:report, 'run_generator "$HOME/generator.rb" "$FIXTURE_PROJECT" "$FIXTURE_PROJECT"')
-    assert_equal 17, status.exitstatus, output
-    refute File.exist?(generator)
+  def test_generator_failure_survives_log_pipeline
+    write_tool('ruby', 'exit 17')
+    _, status = interactive(["\n"])
+    assert_equal 17, status.exitstatus
+    refute File.exist?(@output)
+  end
+
+  def test_discovery_from_nested_package
+    moved = File.join(@project, 'Scripts', 'ScriptsByPods', 'Cocoapods相关脚本', '替换脚本名')
+    FileUtils.mkdir_p(File.dirname(moved))
+    FileUtils.cp_r(PACKAGE, moved)
+    text, status = interactive(["\n"], script: File.join(moved, File.basename(REPORT)), env: { 'JOBS_PROJECT_ROOT' => nil })
+    assert status.success?, text
+    assert File.file?(@output)
   end
 
   def test_pif_hook_without_terminal_never_mutates
@@ -666,11 +350,12 @@ class JobsPodReportInteractionTest < Minitest::Test
     assert_empty Dir.glob(File.join(@temporary, '*.log'))
   end
 
-  def test_pif_nonempty_input_and_eof_cancel
-    [" \n", "YES\n", "yes\n", "x\n", "\u0004"].each do |input|
+  def test_pif_nonempty_input_reprompts_and_eof_cancels
+    [" \n", "YES\n", "yes\n", "x\n", ""].each do |prefix|
+      input = prefix + "\u0004"
       output, status = shell(:pif, 'show_script_intro_and_wait; print -r -- CONTINUED', input: input)
-      assert status.success?, output
-      assert_includes output, '已取消，未修改任何进程'
+      assert_equal 130, status.exitstatus, output
+      assert_equal(prefix.empty? ? 1 : 2, output.scan('按回车继续，Ctrl+C 取消。').length)
       refute_includes output, 'CONTINUED'
       assert_empty Dir.glob(File.join(@temporary, '*.log'))
     end
@@ -699,6 +384,8 @@ class JobsPodReportInteractionTest < Minitest::Test
 
   def test_pif_install_hook_reports_active_build_without_signalling_services
     fixture = pif_fixture + <<~'ZSH'
+      # 只推进测试子进程的时间，保留活动构建超时保护。
+      function /bin/sleep() { (( SECONDS += 31 )); }
       function /bin/ps() {
         mock_pif_process_snapshot
         print -r -- "901 1 501 Fri Dec 4 00:00:00 2026 S $XCODE_APP_ROOT/Contents/Developer/usr/bin/xcodebuild"
@@ -732,7 +419,7 @@ class JobsPodReportInteractionTest < Minitest::Test
   def test_pif_empty_return_reaches_approved_mock_actions
     output, status = shell(:pif, pif_fixture + 'main --project-root "$FIXTURE_PROJECT" --skip-verify', input: "\n")
     assert status.success?, output
-    assert_includes output, '直接回车恢复 Xcode PIF 构建会话，输入任意字符后回车取消'
+    assert_includes output, '按回车继续，Ctrl+C 取消。'
     refute_includes output, '输入全大写 YES'
     assert_includes events, 'kill:-TERM 900'
   end
@@ -759,72 +446,34 @@ class JobsPodReportInteractionTest < Minitest::Test
     refute events.any? { |entry| entry.start_with?('kill:') }
   end
 
-  def test_brew_network_preflight_failure_stops_update_and_reports_existing_graphviz_separately
-    enable_brew_dot
-    fixture = brew_fixture + <<~'ZSH'
-      jobs_brew_prepare_network() { print -r -- network:prepare >> "$FIXTURE_TRACE"; return 19; }
-    ZSH
-    output, status = shell(:report, fixture + 'ensure_graphviz', input: "go\n")
-    assert_equal 19, status.exitstatus, output
-    assert_equal 1, events.count('network:prepare')
-    refute events.any? { |entry| entry.match?(/^brew:(?:update|upgrade)/) }
-    assert_includes output, 'Homebrew 安装或维护未完成'
-    assert_includes output, '已有 Graphviz 仍可用'
-    refute_includes output, 'Graphviz 步骤未完成'
-  end
-
-  def test_declined_brew_update_does_not_prepare_network
-    File.write(File.join(@temporary, 'brew-ready'), '')
-    fixture = brew_fixture + <<~'ZSH'
-      jobs_brew_prepare_network() { print -r -- network:prepare >> "$FIXTURE_TRACE"; return 19; }
-    ZSH
-    output, status = shell(:report, fixture + 'install_homebrew', input: "\n")
-    assert status.success?, output
-    refute_includes events, 'network:prepare'
-  end
-
-  def test_offline_graphviz_does_not_prepare_network_or_maintain_brew
-    enable_external_dot
-    fixture = brew_fixture + <<~'ZSH'
-      jobs_brew_prepare_network() { print -r -- network:prepare >> "$FIXTURE_TRACE"; return 19; }
-    ZSH
-    output, status = shell(:report, fixture + 'ensure_graphviz', environment: { 'JOBS_POD_INSTALL_OFFLINE' => '1' })
-    assert status.success?, output
-    refute_includes events, 'network:prepare'
-    refute events.any? { |entry| entry.start_with?('brew:') }
-  end
-
-  def test_automatic_graphviz_install_checks_network_after_skipping_update
-    File.write(File.join(@temporary, 'brew-ready'), '')
-    fixture = brew_fixture + <<~'ZSH'
-      jobs_brew_prepare_network() { print -r -- network:prepare >> "$FIXTURE_TRACE"; return 19; }
-    ZSH
-    output, status = shell(:report, fixture + 'ensure_graphviz', input: "\n")
-    assert_equal 19, status.exitstatus, output
-    assert_equal 1, events.count('network:prepare')
-    refute_includes events, 'brew:install graphviz'
-    assert_includes output, 'Graphviz install 失败'
-  end
 
   private
 
-  def enable_external_dot
-    File.write(File.join(@temporary, 'graphviz-ready'), '')
-    File.symlink(File.join(@bin, 'fixture-dot'), File.join(@bin, 'dot'))
-  end
-
-  def enable_brew_dot
-    %w[brew-ready graphviz-ready].each { |name| File.write(File.join(@temporary, name), '') }
-    File.symlink(File.join(@bin, 'fixture-dot'), File.join(@temporary, 'brew/bin/dot'))
-  end
-
-  def enable_unlinked_dot
-    %w[brew-ready graphviz-ready].each { |name| File.write(File.join(@temporary, name), '') }
-    brew = File.join(@temporary, 'brew')
-    graphviz = File.join(brew, 'Cellar/graphviz/16.1.2')
-    FileUtils.mkdir_p(File.join(graphviz, 'bin'))
-    File.symlink('../Cellar/graphviz/16.1.2', File.join(brew, 'opt/graphviz'))
-    File.symlink(File.join(@bin, 'fixture-dot'), File.join(graphviz, 'bin/dot'))
+  def interactive(inputs, script: REPORT, env: {})
+    output = +''
+    child = nil
+    status = nil
+    Timeout.timeout(15) do
+      PTY.spawn(@environment.merge(env), '/bin/zsh', '-f', script, chdir: @temporary) do |reader, writer, pid|
+        child = pid
+        inputs.each do |input|
+          prompt = +''
+          prompt << reader.readpartial(4096) until prompt.include?('取消。'.b)
+          output << prompt
+          writer.write(input)
+        end
+        begin
+          loop { output << reader.readpartial(4096) }
+        rescue EOFError, Errno::EIO
+          # 伪终端在子进程退出后结束。
+        end
+        _, status = Process.wait2(pid)
+        child = nil
+      end
+    end
+    [output.force_encoding('UTF-8'), status]
+  ensure
+    Process.kill('TERM', child) if child
   end
 
   def events
@@ -835,30 +484,6 @@ class JobsPodReportInteractionTest < Minitest::Test
     path = File.join(@bin, name)
     File.write(path, "#!/bin/zsh\n" + body)
     File.chmod(0o755, path)
-  end
-
-  def brew_fixture
-    <<~'ZSH'
-      # 这里只验证交互与安装编排；网络路由另由 network_regression 覆盖。
-      jobs_brew_prepare_network() { return 0; }
-      jobs_brew_run_network() { "$@"; }
-      jobs_brew_find() {
-        jobs_brew_candidate_ok "$FIXTURE_BIN/brew" || return 1
-        print -r -- "$FIXTURE_BIN/brew"
-      }
-      jobs_brew_install_system() {
-        print -r -- install:system >> "$FIXTURE_TRACE"
-        [[ "${MOCK_BREW_INSTALL_FAIL:-0}" != 1 ]] || return 1
-        /usr/bin/touch "$HOME/brew-ready"
-        JOBS_HOMEBREW_BIN="$FIXTURE_BIN/brew"
-      }
-      jobs_brew_install_user() {
-        print -r -- install:user >> "$FIXTURE_TRACE"
-        [[ "${MOCK_BREW_INSTALL_FAIL:-0}" != 1 ]] || return 1
-        /usr/bin/touch "$HOME/brew-ready"
-        JOBS_HOMEBREW_BIN="$FIXTURE_BIN/brew"
-      }
-    ZSH
   end
 
   def pif_fixture

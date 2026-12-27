@@ -176,7 +176,7 @@ pod install --no-repo-update
 ```
 
 - 修改 `Podfile.deps` 后需要重新执行 `pod install --no-repo-update` 才会进入 `Pods.xcodeproj`。
-- 若未执行 `pod install`，`Podfile.lock`、`Pods/` 和 `PodspecDependencyReport` 仍可能保留旧状态。
+- 若未执行 `pod install`，`Podfile.lock`、`Pods/` 和 `官网/Dependencies/graph.json` 仍可能保留旧状态。
 
 ## <span id="jobs-toc-heading-10" data-jobs-toc="v2">六、风险说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

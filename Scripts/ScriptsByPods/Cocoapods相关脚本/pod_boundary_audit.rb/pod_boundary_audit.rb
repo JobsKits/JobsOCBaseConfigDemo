@@ -249,7 +249,7 @@ require 'optparse'
 
 OPTIONS = {
   root: File.expand_path('../../../../JobsByPods', __dir__),
-  report: File.expand_path('../../../../PodspecDependencyReport/PodBoundaryAudit.md', __dir__),
+  report: File.expand_path('../../../../.项目相关报告/PodBoundaryAudit.md', __dir__),
   fix_safe_core_support_imports: false,
   dry_run: false
 }.freeze
@@ -263,7 +263,7 @@ opts = OPTIONS.dup
 OptionParser.new do |parser|
   parser.banner = <<~TEXT
     用法：
-      ruby pod_boundary_audit.rb [--root JobsByPods] [--report PodspecDependencyReport/PodBoundaryAudit.md]
+      ruby pod_boundary_audit.rb [--root JobsByPods] [--report .项目相关报告/PodBoundaryAudit.md]
                                  [--fix-safe-core-support-imports] [--dry-run]
   TEXT
 

@@ -1,0 +1,87 @@
+import {execFileSync} from 'node:child_process'
+import {renameSync, unlinkSync, readFileSync, writeFileSync, mkdirSync, lstatSync, existsSync, realpathSync} from 'node:fs'
+import {resolve, join} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import assert from 'node:assert/strict'
+import {Script} from 'node:vm'
+
+// 只从项目自己的 Git 属性与固定清单取交集。构建产物与离线脚本不参与发布。
+const root = fileURLToPath(new URL('../../', import.meta.url))
+const local = '../JobsByPods/官网/'
+const published = './JobsByPods/'
+const site = join(root, '官网')
+const files = ['index.html','style.css','preferences.js','scene.js','explorer.js','Dependencies/graph.json']
+const [mode, output] = process.argv.slice(2)
+assert((['--check','--offline'].includes(mode) && !output) || (mode==='--export' && output),'使用 --check、--offline 或 --export 组件导出目录')
+const git = (...args) => execFileSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:64*1024*1024})
+const names = files.map(file=>'官网/'+file)
+const attrs = git('check-attr','-z','jobs-pages','--',...names,'官网/Dependencies/offline.js','官网/README.md','官网/Tools/site.mjs')
+assert.deepEqual(attrs.split('\0').filter((_,i)=>i%3===2),[...files.map(()=>'set'),'unspecified','unspecified','unspecified'])
+const payload = new Map()
+for (const [i, file] of files.entries()) {
+  const path = join(site,file)
+  assert(lstatSync(path).isFile() && realpathSync(path)===join(realpathSync(root),names[i]),file)
+  const raw = readFileSync(path,'utf8')
+  assert(raw.length && !raw.includes('file:///Users/') && !raw.includes('/Users/jobs/'),file)
+  if (file.endsWith('.js')) new Script(raw,{filename:file})
+  if (mode==='--export') {
+    const staged=git('show',':'+names[i])
+    assert.equal(raw===staged,true,'清单文件未与 Git 索引同步 '+file)
+  }
+  payload.set(file,raw)
+}
+const g = JSON.parse(payload.get('Dependencies/graph.json'))
+assert.equal(g.schemaVersion,1)
+assert(Array.isArray(g.specs) && Array.isArray(g.internal))
+for (const spec of g.specs) assert(!/^(?:[A-Za-z]:|\/)|(?:^|\/)\.\.(?:\/|$)/.test(spec.path))
+for (const data of [g,g.resolved].filter(Boolean)) {
+  const nodes = new Set(data.nodes)
+  assert(nodes.size && nodes.size===data.nodes.length && data.nodes.every(n=>typeof n==='string'&&n))
+  for(const edge of data.edges) assert(edge.length===2&&edge.every(n=>nodes.has(n)))
+  for(const name of data.direct||[]) assert(nodes.has(name))
+}
+const cache=join(site,'Dependencies/offline.js')
+if (mode==='--offline') {
+  const bytes = 'window.JobsGraph = '+payload.get('Dependencies/graph.json')
+  if (existsSync(cache)) assert(lstatSync(cache).isFile())
+  if (!existsSync(cache) || readFileSync(cache,'utf8')!==bytes) {
+    const temp=cache+'.'+process.pid+'.tmp'
+    writeFileSync(temp,bytes,{flag:'wx'})
+    try { renameSync(temp,cache) } catch (error) { unlinkSync(temp);throw error }
+  }
+}
+if (mode!=='--export' && existsSync(cache)) {
+  assert(lstatSync(cache).isFile())
+  const script = readFileSync(cache,'utf8')
+  assert.match(script,/^window\.JobsGraph\s*=\s*/)
+  assert.deepEqual(JSON.parse(script.replace(/^window\.JobsGraph\s*=\s*/,'').trim().replace(/;$/,'')),g)
+}
+const html=payload.get('index.html')
+assert(html.includes(local+'index.html'))
+function verifyPaths(base, page) {
+  for(const [, url] of page.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (/^(https:\/\/|#)/.test(url)) continue
+    assert(lstatSync(resolve(base,url)).isFile(),url)
+  }
+}
+verifyPaths(site,html)
+if (output) {
+  // 组件脚本先建站，主站只能取代该制品中原来的跳转页。
+  const dest = realpathSync(output)
+  assert(![realpathSync(root),realpathSync(site)].includes(dest))
+  const home = join(dest,'index.html')
+  assert(lstatSync(join(dest,published,'index.html')).isFile())
+  if (existsSync(home)) {
+    assert(lstatSync(home).isFile() && /http-equiv="refresh"/i.test(readFileSync(home,'utf8')),'禁止覆盖已有主页')
+  }
+  const dir=join(dest,'Dependencies')
+  if (!existsSync(dir)) mkdirSync(dir)
+  assert(lstatSync(dir).isDirectory())
+  for(const [file,raw] of payload) {
+    if (file!=='index.html') writeFileSync(join(dest,file),raw,{flag:'wx'})
+  }
+  const page=html.replaceAll(local,published)
+  verifyPaths(dest,page)
+  writeFileSync(home,page)
+}
+console.log('JobsOCBaseConfigDemo · byPods',g.nodes.length,'个声明节点',g.edges.length,'条依赖',mode)

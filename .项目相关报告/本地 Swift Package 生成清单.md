@@ -71,6 +71,7 @@
 | JobsOCAudioRecorder | 已生成库产品 | 资源已声明；CocoaPods 命名 bundle 的运行时查找路径需要回归；最低 iOS 随依赖调整到 14.0 |
 | JobsOCAvatarHistory | 已生成库产品 |  |
 | JobsOCCalendar | 已生成库产品 | 最低 iOS 随依赖调整到 14.0 |
+| JobsOCCallKit | 已生成库产品 |  |
 | JobsOCComment | 已生成库产品 | 最低 iOS 随依赖调整到 14.0 |
 | JobsOCCountryCodeCtrl | 已生成库产品 | 最低 iOS 随依赖调整到 14.0 |
 | JobsOCDSL | 已生成库产品 | 最低 iOS 随依赖调整到 14.0 |
