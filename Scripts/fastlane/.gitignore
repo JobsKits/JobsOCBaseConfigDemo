@@ -1,0 +1,20 @@
+# 本工程 Fastlane 的本地环境及产物。保留锁文件以复现依赖。
+!/Gemfile.lock
+/.bundle/
+/vendor/bundle/
+/.env
+/.env.*
+# 签名和服务凭据只在本机使用。
+*.p8
+*.p12
+*.mobileprovision
+*.keystore
+*.jks
+/service-account*.json
+# 测试报告、截图与各次本地构建。
+/report.xml
+/Preview.html
+/test_output/
+/screenshots/
+/artifacts/
+/logs/

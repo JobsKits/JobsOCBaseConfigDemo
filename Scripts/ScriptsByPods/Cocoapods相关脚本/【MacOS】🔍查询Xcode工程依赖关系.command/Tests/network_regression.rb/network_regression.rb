@@ -272,7 +272,7 @@ class JobsDependencyGraphTest < Minitest::Test
     @base = Dir.mktmpdir('jobs-offline-')
     @project = File.join(@base, '工程 (中文 空格)')
     @lock = File.join(@project, 'Podfile.lock')
-    @output = File.join(@project, '官网/Dependencies/graph.json')
+    @output = File.join(@project, '.官网/Dependencies/graph.json')
     @spec = File.join(@project, 'A.podspec')
     FileUtils.mkdir_p(@project)
     File.write(File.join(@project, 'Podfile'), 'abort "不得读取 Podfile 中的代码"')
@@ -395,7 +395,7 @@ class JobsDependencyGraphTest < Minitest::Test
 
   def test_idempotent_publication_and_lock_refresh
     generate('--check', success: false)
-    refute File.exist?(File.join(@project, '官网'))
+    refute File.exist?(File.join(@project, '.官网'))
     generate
     File.utime(100, 100, @output)
     original = File.stat(@output)
@@ -453,7 +453,7 @@ class JobsDependencyGraphTest < Minitest::Test
 
   def test_symlinks_never_redirect_reads_or_writes
     generate
-    [File.join(File.dirname(@output), 'offline.js'), @output, File.dirname(@output), File.join(@project, '官网'), @lock, @spec, File.join(@project, 'Podfile')].each do |path|
+    [File.join(File.dirname(@output), 'offline.js'), @output, File.dirname(@output), File.join(@project, '.官网'), @lock, @spec, File.join(@project, 'Podfile')].each do |path|
       original = path + '.backup'
       File.rename(path, original)
       File.symlink(original, path)

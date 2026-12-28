@@ -79,7 +79,10 @@ iOSInjectionProject/
 *.swp
 
 # Local generated reports
+# 组件稳定性巡检生成的配置审计、构建日志和测试结果只留在本机。
+work/
 # Graphify 代码分析报告可按需重建。
+.graphify-out/
 graphify-out/
 
 # Build-time AppIcon variants generated from the original asset catalog.

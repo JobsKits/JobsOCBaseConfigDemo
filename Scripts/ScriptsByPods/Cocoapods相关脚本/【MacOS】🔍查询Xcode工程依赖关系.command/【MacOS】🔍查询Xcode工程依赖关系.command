@@ -1,6 +1,6 @@
 #!/bin/zsh
 # 用途：离线查看 Xcode 工程依赖，从本地声明和锁文件生成官网图谱。
-# 范围：交互模式空回车确认后只更新 官网/Dependencies/graph.json，并保留独立临时日志。
+# 范围：交互模式空回车确认后只更新 .官网/Dependencies/graph.json，并保留独立临时日志。
 # Ctrl+C 或输入结束取消，--check 只读校验；自动生成使用同包内的 Ruby 入口。
 # shell: zsh
 
@@ -444,7 +444,7 @@ show_script_intro_and_wait() {
   local result
   while true; do
     printf '%s%s%s\n' "$green" '🔍 查询 Xcode 工程依赖关系' "$reset"
-    printf '%s%s%s\n' "$green" '离线解析 Podspec 和 Podfile.lock，更新 官网/Dependencies/graph.json 和本地离线缓存。' "$reset"
+    printf '%s%s%s\n' "$green" '离线解析 Podspec 和 Podfile.lock，更新 .官网/Dependencies/graph.json 和本地离线缓存。' "$reset"
     printf '%s%s%s\n' "$green" '缺锁时保留既有锁定快照。确认后在系统临时目录创建独立日志。' "$reset"
     if [[ -n "$PROJECT_ROOT" ]]; then
       printf '工程目录 %s\n' "$PROJECT_ROOT"

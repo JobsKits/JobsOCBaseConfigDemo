@@ -20,7 +20,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-离线解析 [**Xcode**](https://developer.apple.com/xcode) 工程的本地 Podspec 和 `Podfile.lock`，在工程内更新 [官网依赖图数据](../../../../官网/Dependencies/graph.json)。手动入口与安装后的自动刷新共用[同一个生成器](./generate_graph.rb/README.md)。无需安装工具或联网，不改 Podfile、业务源码和旧报告。
+离线解析 [**Xcode**](https://developer.apple.com/xcode) 工程的本地 Podspec 和 `Podfile.lock`，在工程内更新 [官网依赖图数据](../../../../.官网/Dependencies/graph.json)。手动入口与安装后的自动刷新共用[同一个生成器](./generate_graph.rb/README.md)。无需安装工具或联网，不改 Podfile、业务源码和旧报告。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、查看依赖 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 

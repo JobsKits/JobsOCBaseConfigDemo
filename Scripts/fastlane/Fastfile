@@ -1,0 +1,132 @@
+# 所有路径取自当前 Fastfile。项目可独立检出，名称和 Scheme 对应宿主。
+require "json"
+require "tmpdir"
+
+skip_docs
+default_platform(:ios)
+
+scheme = "JobsOCBaseConfigDemo"
+folder = File.realpath(__dir__)
+root = File.expand_path("../..", folder)
+workspace = File.join(root, "#{scheme}.xcworkspace")
+project = File.join(root, "#{scheme}.xcodeproj")
+artifacts = File.join(folder, "artifacts")
+
+# 体检可独立运行。真正调用宿主之前严格校验沙盒，避免在错误的依赖上构建。
+ready = lambda do
+  files = [File.join(workspace, "contents.xcworkspacedata"),
+           File.join(project, "project.pbxproj"),
+           File.join(root, "Pods/Pods.xcodeproj/project.pbxproj"),
+           File.join(project, "xcshareddata/xcschemes/#{scheme}.xcscheme")]
+  missing = files.find { |file| !File.file?(file) }
+  next "缺少 #{missing}" if missing
+  lock = File.join(root, "Podfile.lock")
+  manifest = File.join(root, "Pods/Manifest.lock")
+  next "缺少 Podfile.lock 或 Pods/Manifest.lock" unless File.file?(lock) && File.file?(manifest)
+  next "Podfile.lock 与 Pods/Manifest.lock 不一致" unless File.binread(lock) == File.binread(manifest)
+  nil
+end
+
+simulator = lambda do
+  data = sh("xcrun", "simctl", "list", "devices", "available", "-j", log: false, separate_stderr: true)
+  phones = JSON.parse(data).fetch("devices").values.flatten.select do |device|
+    device["deviceTypeIdentifier"].to_s.include?(".iPhone-")
+  end
+  requested = ENV["JOBS_STABILITY_SIMULATOR"].to_s
+  selected = if requested.empty?
+               phones.find { |device| device["state"] == "Booted" } || phones.last
+             else
+               phones.find { |device| device["udid"] == requested }
+             end
+  UI.user_error!("未找到可用的 iPhone 模拟器，请核对 JOBS_STABILITY_SIMULATOR") unless selected
+  UI.message("模拟器 #{selected.fetch('name')} · #{selected.fetch('udid')}")
+  selected.fetch("udid")
+end
+
+# 每次保留独立结果。跳过宿主的快照阶段，防止它替换项目根 build/。
+run_build = lambda do |task|
+  issue = ready.call
+  UI.user_error!("#{issue}，请先在项目根目录完成 pod install") if issue
+  FileUtils.mkdir_p(artifacts)
+  output = Dir.mktmpdir("#{task}-", artifacts)
+  UI.message("本次输出 #{output}")
+  derived = File.join(artifacts, "DerivedData")
+  args = ["xcodebuild", "-workspace", workspace, "-scheme", scheme,
+          "-derivedDataPath", derived, "-jobs", "4", "-resultBundlePath", File.join(output, "#{task}.xcresult"),
+          "JOBS_SKIP_BUILD_IPA=YES"]
+  if %w[archive ipa].include?(task)
+    archive_path = File.join(output, "#{scheme}.xcarchive")
+    sh(*args, "-configuration", "Release", "-destination", "generic/platform=iOS",
+       "-archivePath", archive_path, "archive")
+    UI.user_error!("归档中未找到主 App") unless File.directory?(File.join(archive_path, "Products/Applications/#{scheme}.app"))
+    if task == "ipa"
+      export = File.join(output, "export")
+      sh("xcodebuild", "-exportArchive", "-archivePath", archive_path,
+         "-exportPath", export, "-exportOptionsPlist", File.join(folder, "ExportOptions.plist"))
+      file = Dir.children(export).find { |name| name.end_with?(".ipa") }
+      UI.user_error!("未找到导出的 IPA") unless file && File.size?(File.join(export, file))
+      UI.success(File.join(export, file))
+    end
+  else
+    args.concat(%w[-configuration Debug -sdk iphonesimulator ONLY_ACTIVE_ARCH=YES])
+    if task == "build"
+      sh(*args, "-destination", "generic/platform=iOS Simulator", "CODE_SIGNING_ALLOWED=NO", "build")
+      app = File.join(derived, "Build/Products/Debug-iphonesimulator/#{scheme}.app")
+      UI.user_error!("未找到 #{app}") unless File.directory?(app)
+      UI.success(app)
+    else
+      suffix = task == "ui_test" ? "UITests" : "Tests"
+      sh(*args, "-destination", "platform=iOS Simulator,id=#{simulator.call}",
+         "CODE_SIGNING_ALLOWED=YES", "CODE_SIGNING_REQUIRED=YES", "CODE_SIGN_IDENTITY=-",
+         "-only-testing:#{scheme}#{suffix}", "test")
+    end
+  end
+  UI.success("结果目录 #{output}")
+end
+
+platform :ios do
+  desc "检查工作区、工具链、模拟器和依赖状态"
+  lane :check do
+    sh("xcode-select", "-p")
+    sh("xcrun", "--find", "xcodebuild")
+    sh("xcrun", "--sdk", "iphonesimulator", "--show-sdk-version")
+    simulator.call
+    issue = ready.call
+    if issue
+      UI.user_error!("宿主构建暂不可用。#{issue}，请在项目根目录检查 pod install")
+    else
+      UI.success("#{scheme} 工作区与 Pods 锁文件检查通过")
+    end
+  end
+
+  desc "读取主 App 的 Release 版本"
+  lane :version do
+    value = get_version_number(xcodeproj: project, target: scheme, configuration: "Release")
+    UI.success("#{scheme} Release #{value}")
+  end
+
+  desc "构建 Debug 模拟器 App"
+  lane :build do
+    run_build.call("build")
+  end
+
+  desc "执行主工程单元测试"
+  lane :test do
+    run_build.call("test")
+  end
+
+  desc "执行主工程 UI 测试"
+  lane :ui_test do
+    run_build.call("ui_test")
+  end
+
+  desc "本机签名并生成 Release 归档"
+  lane :archive do
+    run_build.call("archive")
+  end
+
+  desc "本机归档并导出开发调试 IPA"
+  lane :export_ipa do
+    run_build.call("ipa")
+  end
+end

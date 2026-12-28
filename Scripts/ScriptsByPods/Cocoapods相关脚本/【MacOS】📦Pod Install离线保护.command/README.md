@@ -59,7 +59,7 @@
 
 ### <span id="jobs-toc-heading-6" data-jobs-toc="v2">2.3、成功退出后同步官网依赖图 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- `post_integrate` 时锁文件可能尚未落盘。[Podfile](../../../../Podfile) 在该阶段登记退出回调，等 `pod install` 或 `pod update` 成功退出时读取最终的 `Podfile.lock`。输入 `YES` 的完整流程和未输入 `YES` 的精简流程都在当前 Ruby 进程内调用[生成器](<../【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/generate_graph.rb>)一次，同步[官网依赖数据](../../../../官网/Dependencies/graph.json)。不另起脚本、不请求网络，也无需再次确认。
+- `post_integrate` 时锁文件可能尚未落盘。[Podfile](../../../../Podfile) 在该阶段登记退出回调，等 `pod install` 或 `pod update` 成功退出时读取最终的 `Podfile.lock`。输入 `YES` 的完整流程和未输入 `YES` 的精简流程都在当前 Ruby 进程内调用[生成器](<../【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/generate_graph.rb>)一次，同步[官网依赖数据](../../../../.官网/Dependencies/graph.json)。不另起脚本、不请求网络，也无需再次确认。
 - `JOBS_POD_INSTALL_INTERACTION=skip`、`JOBS_POD_INSTALL_INTERACTION=check-only` 或 `JOBS_POD_INSTALL_POST_SCRIPTS_CHECK_ONLY=1` 禁止写入依赖图。纯净模式的限制针对外部脚本，默认交互策略下仍会执行进程内同步。命令失败或缺少锁文件时保留原数据，图谱同步失败只告警。
 - 独立运行收尾入口只处理 PIF 和 CodeGraph，不会触发上述退出回调。
 

@@ -509,7 +509,7 @@ parse_arguments() {
   done
 
   if (( legacy )); then
-    print -r -- "依赖数据已改为 pod install 或 pod update 成功退出后同步到 官网/Dependencies/graph.json。"
+    print -r -- "依赖数据已改为 pod install 或 pod update 成功退出后同步到 .官网/Dependencies/graph.json。"
     (( post )) || exit 0
   fi
   is_truthy "${JOBS_POD_INSTALL_OFFLINE:-}" && OFFLINE_MODE=1

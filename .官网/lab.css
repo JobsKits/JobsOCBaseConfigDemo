@@ -1,0 +1,182 @@
+/* 延续主站色板。交互区复用主题，首屏按工程品牌区分。 */
+main[data-shell] {
+  --lab-color:var(--lab-day);
+  --lab-wash:color-mix(in srgb,var(--lab-color) 9%,var(--paper));
+}
+:root[data-theme=night] main[data-shell]{--lab-color:var(--lab-night)}
+body>header nav{min-width:0;overflow-x:auto;scrollbar-width:thin;white-space:nowrap}
+body>header nav a{flex:none}
+#overview, #lab {--key:var(--lab-color)}
+#overview{
+  position:relative;isolation:isolate;
+  display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);
+  align-items:center;gap:0;padding:0;border-bottom:1px solid var(--border);
+}
+#overview::before{
+  content:"";position:absolute;inset:0 -4vw;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 34% 63% at 76% 49%,color-mix(in srgb,var(--key) 17%,transparent),transparent);
+}
+#overview .intro{align-self:center;padding:34px 0;min-width:0}
+#overview h1{font:730 clamp(22px,4.1vw,58px)/1.15 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;letter-spacing:-.043em;margin:18px 0}
+#overview .kicker{display:flex;flex-wrap:wrap;align-items:center;font-size:13px;letter-spacing:.04em}
+#lab-intro{max-width:33em;font-size:clamp(16px,1.32vw,19px);line-height:1.7;text-wrap:pretty}
+#overview .actions{margin-top:22px;flex-wrap:wrap}
+#overview .actions a{display:flex;align-items:center;gap:8px;line-height:1.4;padding:12px 17px;min-height:46px}
+#overview .actions .primary{background:var(--key);border-color:transparent;color:var(--paper)}
+#overview .actions .primary:hover{filter:brightness(1.12)}
+#overview .art{position:relative;min-width:0;padding:18px 0 16px}
+#overview .art::before{
+  content:"";position:absolute;inset:0 -4vw 0 -13%;z-index:-1;pointer-events:none;
+  background:repeating-radial-gradient(ellipse 78% 43% at 0 6%,transparent 0 12px,var(--key) 12px 13px);
+  opacity:.16;mask-image:radial-gradient(ellipse 60% 41% at 53% 54%,#000 48%,transparent);
+}
+#overview .art::after{content:"";width:54%;height:38px;position:absolute;bottom:9%;left:24%;filter:blur(16px);background:#112b4824;border-radius:50%;z-index:-1}
+.projection{
+  position:relative;isolation:isolate;overflow:clip;cursor:grab;
+  touch-action:pan-y;user-select:none;outline-offset:-4px;
+}
+.projection:active{cursor:grabbing}
+#stage .projection{height:clamp(540px,46vw,665px)}
+.handset{
+  position:absolute;left:50%;top:50%;margin:-446px -209px;width:418px;height:892px;
+  transform-style:preserve-3d;transform:scale(.6);border-radius:57px;touch-action:pan-y;
+}
+.phone-edge,.phone-front{position:absolute;inset:0;border-radius:inherit}
+.phone-edge {
+  transform:translateZ(calc(-2px * var(--depth)));
+  background:linear-gradient(162deg,#868d94,#2e353f 9%,#b3b8bc 24%,#535d6a 66%,#252934 92%,#878f97);
+}
+.phone-edge:first-child{box-shadow:1px 14px 38px #0217303b}
+.phone-front {
+  background:linear-gradient(125deg,#d5dadd,#39414c 25%,#91999d 50%,#eee 70%,#4a505a);
+  border:1px solid #242832;box-shadow:inset 0 0 0 2px #171b21, inset 0 0 2px 4px #cfd3da;
+  padding:13px;transform:translateZ(0);
+}
+.phone-front::before{
+  content:"";position:absolute;inset:5px;border-radius:51px;background:#07080b;
+}
+.phone-front::after{
+  content:"";position:absolute;top:188px;right:-4px;width:4px;height:87px;
+  border-radius:4px;background:linear-gradient(90deg,#313339,#999);
+  box-shadow:-420px -40px 0 #686d76,-420px 54px 0 #686d76;
+}
+.phone-display{
+  position:relative;display:grid;grid-template-rows:36px 800px 28px;
+  border-radius:44px;overflow:hidden;background:var(--paper);color:var(--ink);
+  isolation:isolate;
+}
+.phone-status{display:flex;align-items:center;justify-content:space-between;position:relative;padding:4px 29px 0}
+.phone-status,.phone-handle{touch-action:none}
+.phone-time{font-size:15px;font-weight:680;font-variant-numeric:tabular-nums}
+.phone-status::after{content:"";position:absolute;left:50%;transform:translateX(-50%);height:13px;width:13px;background:#030407;border-radius:28px;box-shadow:inset 0 0 3px #454750}
+.phone-app{position:relative;overflow:hidden;width:390px;height:800px;user-select:auto;cursor:auto;touch-action:auto;isolation:isolate;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.phone-app :where(header,nav,section,article,aside,figure,footer,h1,h2,h3,p,dl,dt,dd,small,code,button,select,canvas){
+  margin:0;padding:0;background:transparent;color:inherit;font:inherit;letter-spacing:normal;
+  border:0;box-shadow:none;position:static;width:auto;height:auto;max-width:none;display:revert;pointer-events:auto;
+}
+.phone-app :where(button,select){cursor:pointer}
+.phone-app button:hover:not(:disabled),.phone-app select:hover{color:inherit}
+.phone-app :focus-visible{outline-offset:-2px}
+.phone-handle{width:168px;height:28px;margin:auto;display:grid;place-items:center;padding:0 0 2px}
+.phone-handle::before{content:"";width:122px;height:5px;background:currentColor;border-radius:6px}
+.phone-handle:focus-visible{outline-offset:-4px}
+[data-shell=ios] .phone-status::after{height:24px;width:97px}
+[data-shell=android] .handset{border-radius:42px}
+[data-shell=android] .phone-display{border-radius:29px}
+[data-shell=android] .phone-front::before{border-radius:37px}
+#lab .heading{justify-content:space-between}
+.lab-mark,.lab-info,.lab-info>div{display:flex;align-items:center;gap:9px}
+.lab-mark svg{flex-shrink:0;width:22px;height:22px;color:var(--key)}
+.lab-info{gap:24px;font-size:14px;color:var(--light)}
+.lab-info b{font-size:19px;font-variant-numeric:tabular-nums;color:var(--key)}
+.lab-grid{
+  display:grid;grid-template-columns:minmax(244px,1fr) minmax(390px,1.5fr) minmax(230px,1fr);
+  background:var(--paper);border:1px solid var(--border);border-radius:20px;overflow:hidden;
+}
+.route-menu,.demo-detail{padding:clamp(16px,1.6vw,24px);min-width:0}
+.route-menu{display:flex;flex-direction:column;gap:12px}
+.route-menu .field{gap:5px}
+.route-menu .field svg{flex:none}
+.select-inset{position:relative;display:block;min-width:0}
+.select-inset select{
+  display:block;appearance:none;width:100%;padding-inline-end:38px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.select-inset::after{
+  content:"";position:absolute;inset-inline-end:16px;top:50%;pointer-events:none;
+  width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  transform:translateY(-70%) rotate(45deg);
+}
+.select-inset:focus-within::after,.select-inset:hover::after{color:var(--key)}
+.filters .select-inset{max-width:calc(100% - 44px)}
+.filters .select-inset select{padding-inline-end:38px}
+#route-results{min-height:0;height:0;flex:1;overflow:auto;position:relative;overscroll-behavior:contain;scrollbar-width:thin;color:var(--light);font-size:14px}
+#route-results button,#demo-nearby button{
+  display:block;width:100%;padding:12px;color:var(--ink);border-radius:11px;
+  text-align:left;font-weight:560;overflow-wrap:anywhere;line-height:1.45;outline-offset:-3px;
+}
+#route-results button:hover,#demo-nearby button:hover{background:var(--soft)}
+#route-results button[aria-current]{background:var(--lab-wash);color:var(--key)}
+#route-results small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:12px/1.65 ui-monospace,monospace}
+#device{
+  min-width:0;padding:12px 0;background:radial-gradient(circle,var(--border) 1px,transparent 1.2px) center/18px 18px,var(--bg);
+  border-inline:1px solid var(--border);
+}
+#device .projection{height:clamp(520px,calc(100svh - 230px),800px)}
+.demo-detail{overflow-wrap:anywhere}
+#demo-group,#demo-id{display:block;color:var(--light);font-size:13px}
+#demo-name{margin:12px 0 4px}
+#demo-source{display:inline-block;color:var(--key);font-size:14px;font-weight:580;margin-top:12px}
+#demo-source[hidden]{display:none}
+#demo-source:hover{text-decoration:underline}
+#demo-mode{display:block;font-size:14px;margin:22px 0 4px;color:var(--key)}
+.demo-detail p,#demo-nearby{font-size:14px;line-height:1.65}
+#demo-more{margin:24px 0 6px;padding-top:18px;border-top:1px solid var(--border);font-size:15px}
+#demo-nearby button{position:relative;padding:10px 18px 10px 0}
+#demo-nearby button::after{content:"›";position:absolute;right:6px;top:6px;font-size:20px;color:var(--key)}
+#graph .graph-intro{margin:0 0 14px;font-size:14px}
+/* 由中间设备决定网格行高。搜索和分组固定，列表和详情各自滚动。 */
+@media(width > 760px){
+  .route-menu{contain:size;min-height:0}
+  .route-menu>.field,.route-menu>.select-inset{flex:none}
+}
+@media(width > 1050px){
+  .route-menu,.demo-detail{padding-block:clamp(28px,3.5svh,33px)}
+  .demo-detail{contain:size;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+}
+@media(max-width:1050px){
+  .lab-grid{grid-template-columns:36% minmax(0,1fr)}
+  .demo-detail{grid-column:1/-1;border-top:1px solid var(--border)}
+  #device{border-right:0}
+  #demo-nearby{display:grid;grid-template-columns:1fr 1fr}
+  #overview .actions a{padding:10px 12px}
+}
+@media(max-width:800px){
+  #overview{grid-template-columns:minmax(0,1fr);gap:0}
+  #overview .intro{padding:26px 0 0}
+  #overview h1{font-size:7.5vw;letter-spacing:-.045em}
+  #overview::before{background:radial-gradient(ellipse 63% 32% at 50% 75%,var(--lab-wash),transparent)}
+  #stage .projection{height:min(145vw,615px)}
+  #overview .art{padding-top:12px}
+}
+@media(max-width:760px){
+  body>header nav{gap:20px;scrollbar-width:none}
+  #lab .heading{display:flex;min-height:58px;height:auto;gap:6px;flex-wrap:wrap;padding-block:8px}
+  .lab-info{gap:10px;font-size:12px;flex-wrap:wrap}
+  .lab-info>div{gap:4px}
+  .lab-info b{font-size:16px}
+  .lab-grid{display:block}
+  .route-menu{padding:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(106px,34%);gap:8px}
+  .route-menu .field{padding:7px}
+  .route-menu select{padding:6px 31px 6px 8px;height:100%}
+  .route-menu .select-inset::after{inset-inline-end:14px}
+  #route-results{grid-column:1/-1;display:flex;gap:4px;height:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+  #route-results button{width:fit-content;min-width:95px;max-width:186px;flex:none;scroll-snap-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:8px 10px}
+  #device{border:0;border-block:1px solid var(--border);padding:4px 0 10px}
+  #device .projection{height:min(172vw,690px)}
+  #demo-nearby{display:block}
+  #jump{right:2px}
+}
+@media(max-width:430px) {
+  .lab-mark{flex:none}
+}

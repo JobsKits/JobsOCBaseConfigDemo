@@ -1,6 +1,8 @@
 {
   "version": 1,
   "files": [
+    "Scripts/fastlane/README.md",
+    "Scripts/fastlane/【MacOS】🚀Fastlane.command/README.md",
     "Scripts/README.md",
     "Scripts/ScriptsByPods/自动化测试相关脚本/README.md",
     "Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】gitee_snapshot.command/README.md",
@@ -26,7 +28,7 @@
     "OCDoc.md/iOS Framework 与 XCFramework 打包指南.md/README.md",
     "OCDoc.md/iOS测试Target入门与使用指南.md/iOS测试Target入门与使用指南.md",
     "AGENTS.md",
-    "官网/README.md",
+    ".官网/README.md",
     "Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/README.md",
     "README.md",
     "Scripts/ScriptsByPods/自动化测试相关脚本/save_device_ipa_after_build.command/README.md",
@@ -55,7 +57,6 @@
     "Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】📦Pod Install离线保护.command/README.md",
     "Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/README.md",
     "Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】🧹恢复Xcode PIF构建会话.command/README.md",
-    "fastlane/README.md",
     "Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】codegraph_init.command/Tests/init_workflow_test.rb/README.md",
     "Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】codegraph_init.command/Tests/interaction_test.rb/README.md",
     "Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods源自动选择.command/Tests/run_regression.rb/README.md",

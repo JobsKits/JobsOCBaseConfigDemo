@@ -241,6 +241,7 @@ jobs:
         run: |
           ./bazelw run //:stability -- \
             --phase tests --architecture "${SIMULATOR_ARCH}" \
+            --implicit-clang-modules \
             --build-timeout 4800 \
             --simulator "${JOBS_STABILITY_SIMULATOR}" \
             --output "${RUNNER_TEMP}/JobsComponentsStability"
@@ -263,6 +264,7 @@ jobs:
             -resultBundlePath "${diagnostics_path}/Build.xcresult" \
             -showBuildTimingSummary \
             -jobs 2 \
+            CLANG_ENABLE_EXPLICIT_MODULES=NO \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \

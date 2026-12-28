@@ -249,6 +249,23 @@ assert = lambda do |condition, message|
   raise message unless condition
   checks += 1
 end
+# 按真实 App 目录取表，避免资源迁移后到构建完宿主时才发现路径失效。
+languages = JobsSearcherLanguageArtifact.sources(DEFAULT_ROOT).map { |row| row.fetch('language') }
+assert.call((%w[en zh-Hans] - languages).empty?, 'Searcher 缺少真实 App 的必需语言表')
+%w[en zh-Hans].each do |only|
+  Dir.mktmpdir('jobs-searcher-languages-') do |folder|
+    directory = File.join(folder, JobsSearcherLanguageArtifact::SOURCE, "#{only}.lproj")
+    FileUtils.mkdir_p(directory)
+    File.write(File.join(directory, 'Localizable.strings'), '"key" = "value";')
+    begin
+      JobsSearcherLanguageArtifact.sources(folder)
+      raise 'Searcher 接受了不完整的语言表'
+    rescue RuntimeError => error
+      assert.call(error.message == '真实App语言表缺少en或zh-Hans', error.message)
+    end
+  end
+end
+
 Dir.mktmpdir('jobs-readme-evidence-tests-') do |folder|
   log = File.join(folder, 'test.log')
   File.write(log, 'fixture result evidence')

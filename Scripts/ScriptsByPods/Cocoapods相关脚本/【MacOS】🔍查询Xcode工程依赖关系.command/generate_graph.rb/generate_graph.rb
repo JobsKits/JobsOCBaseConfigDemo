@@ -14,7 +14,7 @@ require 'tsort'
 module PodGraph
   class Invalid < StandardError; end
 
-  OUTPUT = '官网/Dependencies/graph.json'
+  OUTPUT = '.官网/Dependencies/graph.json'
   SKIP = %w[.git .codegraph .dart_tool .symlinks .build node_modules Pods build DerivedData
             __MACOSX PodspecDependencyReport].freeze
 

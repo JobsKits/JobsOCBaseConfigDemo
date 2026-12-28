@@ -1,0 +1,7 @@
+check	检查工具链、工作区、依赖和模拟器
+version	读取主 App 的 Release 版本
+test	在模拟器上执行单元测试，输出 xcresult
+ui_test	在模拟器上执行 UI 测试，可能修改测试数据
+build	编译 Debug 模拟器 App
+archive	用现有签名生成 Release 归档
+export_ipa	归档并导出开发调试 IPA，仅保存在本机

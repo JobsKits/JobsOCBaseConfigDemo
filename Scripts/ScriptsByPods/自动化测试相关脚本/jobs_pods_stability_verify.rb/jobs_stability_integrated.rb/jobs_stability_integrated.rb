@@ -474,6 +474,13 @@ module JobsStabilityIntegrated
     0
   end
 
+  def simulator_build_settings(options)
+    settings = []
+    settings += ["ARCHS=#{options[:architecture]}", 'ONLY_ACTIVE_ARCH=YES'] if options[:architecture]
+    settings << 'CLANG_ENABLE_EXPLICIT_MODULES=NO' if options[:implicit_clang_modules]
+    settings
+  end
+
   def run(arguments, root)
     options = { phase: 'all', configurations: %w[Debug Release], names: [], output: File.join(root, 'work', 'JobsComponentsStability', Time.now.strftime('%Y%m%d-%H%M%S')), build_timeout: 1800, test_timeout: 600, simulator: ENV['JOBS_STABILITY_SIMULATOR'] }
     OptionParser.new do |parser|
@@ -481,6 +488,7 @@ module JobsStabilityIntegrated
       parser.on('--phase PHASE', %w[all pods tests app]) { |value| options[:phase] = value }
       parser.on('--configuration NAME', %w[Debug Release]) { |value| options[:configurations] = [value] }
       parser.on('--architecture ARCH', %w[arm64 x86_64]) { |value| options[:architecture] = value }
+      parser.on('--implicit-clang-modules', '改由 Clang 按需构建模块，避免显式扫描大型前缀头') { options[:implicit_clang_modules] = true }
       parser.on('--pod NAME') { |value| options[:names] << value }
       parser.on('--component NAME') { |value| options[:names] << value }
       parser.on('--simulator UDID') { |value| options[:simulator] = value }
@@ -562,10 +570,10 @@ module JobsStabilityIntegrated
       row
     end
     plan = prepare_plan(root, options[:output])
+    build_settings = simulator_build_settings(options)
     base = lambda do |configuration, destination|
       args = ['xcodebuild', '-quiet', '-workspace', plan['workspace'], '-scheme', plan['scheme'], '-configuration', configuration, '-sdk', 'iphonesimulator', '-destination', destination, '-parallel-testing-enabled', 'NO', '-derivedDataPath', File.join(options[:output], 'DerivedData'), "SYMROOT=#{File.join(options[:output], 'Products')}", "OBJROOT=#{File.join(options[:output], 'Intermediates')}", "BUILD_DIR=#{File.join(options[:output], 'Products')}"]
-      args += ["ARCHS=#{options[:architecture]}", 'ONLY_ACTIVE_ARCH=YES'] if options[:architecture]
-      args
+      args + build_settings
     end
     prepared = {}
     if %w[all pods tests].include?(options[:phase])
@@ -600,8 +608,7 @@ module JobsStabilityIntegrated
     if %w[all app].include?(options[:phase])
       options[:configurations].each do |configuration|
         args = ['xcodebuild', '-quiet', '-workspace', File.join(root, APP + '.xcworkspace'), '-scheme', APP, '-configuration', configuration, '-sdk', 'iphonesimulator', '-destination', 'generic/platform=iOS Simulator', '-derivedDataPath', File.join(options[:output], 'AppDerivedData'), 'CODE_SIGNING_ALLOWED=NO']
-        args += ["ARCHS=#{options[:architecture]}", 'ONLY_ACTIVE_ARCH=YES'] if options[:architecture]
-        execute.call('app', APP, configuration, args + ['build'])
+        execute.call('app', APP, configuration, args + build_settings + ['build'])
       end
     end
     ensure_source.call

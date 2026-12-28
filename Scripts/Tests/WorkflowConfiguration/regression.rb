@@ -102,6 +102,8 @@ def verify_integrated_budget(workflow)
   arguments = Shellwords.split(stability.fetch('run'))
   positions = arguments.each_index.select { |index| arguments[index] == '--build-timeout' }
   app = steps.find { |step| step['name'] == 'Build Simulator app' }
+  check(arguments.count('--implicit-clang-modules') == 1 && app && Shellwords.split(app.fetch('run')).count('CLANG_ENABLE_EXPLICIT_MODULES=NO') == 1,
+        'The integrated suites and simulator app must use the same implicit Clang module mode')
   check(positions.size == 1 && arguments[positions.first + 1] == '4800' && stability['timeout-minutes'] == 200 && job['timeout-minutes'] == 360 && app && app['timeout-minutes'] == 120, 'Integrated cold builds require the explicit finite CI budget')
 end
 

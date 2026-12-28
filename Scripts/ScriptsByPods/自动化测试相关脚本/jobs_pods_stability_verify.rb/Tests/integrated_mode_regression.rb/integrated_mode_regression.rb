@@ -237,11 +237,19 @@ class IntegratedModeRegression < Minitest::Test
     assert_match(/App缺少测试对应配置/, assert_raises(RuntimeError) { JobsStabilityIntegrated.installed_test_configuration(@root, ['Debug']) }.message)
   end
 
+  def test_implicit_clang_modules_is_opt_in_and_preserves_architecture
+    options = { architecture: 'arm64' }
+    defaults = %w[ARCHS=arm64 ONLY_ACTIVE_ARCH=YES]
+    assert_equal defaults, JobsStabilityIntegrated.simulator_build_settings(options)
+    assert_equal defaults + ['CLANG_ENABLE_EXPLICIT_MODULES=NO'],
+                 JobsStabilityIntegrated.simulator_build_settings(options.merge(implicit_clang_modules: true))
+  end
+
   def test_audit_only_without_installed_pods_remains_read_only
     build_fixture
     before = snapshot(@root)
     output = File.join(@temporary, 'audit-only')
-    assert_equal 0, JobsStabilityIntegrated.run(['--audit-only', '--output', output], @root)
+    assert_equal 0, JobsStabilityIntegrated.run(['--audit-only', '--implicit-clang-modules', '--output', output], @root)
     assert_equal before, snapshot(@root)
     refute File.exist?(File.join(output, 'installed-test-configuration.json'))
   end

@@ -2,7 +2,7 @@
 
 [![Objective-C · UIKit](https://img.shields.io/badge/Objective--C-UIKit-2267b2?logo=apple&logoColor=white)](./JobsOCBaseConfigDemo.xcodeproj/project.pbxproj) [![主 App 最低 iOS 版本](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsOCBaseConfigDemo/main/Podfile&search=platform%20%3Aios%2C%20%27%28%5B0-9.%5D%2B%29%27&replace=%241%2B&label=iOS&color=0369a1)](./Podfile) [![CI 默认 Xcode](https://img.shields.io/badge/dynamic/regex?url=https://raw.githubusercontent.com/JobsKits/JobsOCBaseConfigDemo/main/.github/workflows/build_simulator_app.yml&search=runs-on%3A%20xcode-%28%5B0-9%5D%2B%29&replace=%241&label=Xcode%20CI&color=1666ac&logo=xcode&logoColor=white)](./.github/workflows/build_simulator_app.yml) [![Bazel 构建](https://img.shields.io/badge/Bazel-8.5.0-43A047?logo=bazel&logoColor=white)](#bazel) [![CocoaPods 依赖](https://img.shields.io/badge/CocoaPods-dependencies-9b3b3b?logo=cocoapods&logoColor=white)](./Podfile) [![SPM · ObjectBox](https://img.shields.io/badge/SPM-ObjectBox-F05138?logo=swift&logoColor=white)](./JobsOCBaseConfigDemo.xcodeproj/project.pbxproj) [![构建 · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsOCBaseConfigDemo/build_simulator_app.yml?branch=main&label=main&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/workflows/build_simulator_app.yml?query=branch%3Amain) [![构建 · byPods](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsOCBaseConfigDemo/build_simulator_app.yml?branch=byPods&label=byPods&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/workflows/build_simulator_app.yml?query=branch%3AbyPods) [![Graph · main](https://img.shields.io/github/actions/workflow/status/JobsKits/JobsOCBaseConfigDemo/generate_oc_protocol_graph.yml?branch=main&label=Graph&logo=githubactions&logoColor=white)](https://github.com/JobsKits/JobsOCBaseConfigDemo/actions/workflows/generate_oc_protocol_graph.yml?query=branch%3Amain) [![GitHub Stars](https://img.shields.io/github/stars/JobsKits/JobsOCBaseConfigDemo?style=flat&logo=github&logoColor=white&color=a66c00)](https://github.com/JobsKits/JobsOCBaseConfigDemo) [![GitHub Forks](https://img.shields.io/github/forks/JobsKits/JobsOCBaseConfigDemo?style=flat&color=2563a9)](https://github.com/JobsKits/JobsOCBaseConfigDemo/forks) [![GitHub Watchers](https://img.shields.io/github/watchers/JobsKits/JobsOCBaseConfigDemo?style=flat&color=0f766e)](https://github.com/JobsKits/JobsOCBaseConfigDemo) [![未关闭的 Issue](https://img.shields.io/github/issues/JobsKits/JobsOCBaseConfigDemo?color=c05621)](https://github.com/JobsKits/JobsOCBaseConfigDemo/issues) [![开放的 PR](https://img.shields.io/github/issues-pr/JobsKits/JobsOCBaseConfigDemo?label=PRs&color=6554b9)](https://github.com/JobsKits/JobsOCBaseConfigDemo/pulls) [![最近提交](https://img.shields.io/github/last-commit/JobsKits/JobsOCBaseConfigDemo?color=b43671)](https://github.com/JobsKits/JobsOCBaseConfigDemo/commits/main/) [![GitHub 按代码字节统计的主要语言占比](https://img.shields.io/github/languages/top/JobsKits/JobsOCBaseConfigDemo?color=0f766e)](https://github.com/JobsKits/JobsOCBaseConfigDemo) [![GitHub 统计的代码大小](https://img.shields.io/github/languages/code-size/JobsKits/JobsOCBaseConfigDemo?color=0369a1)](https://github.com/JobsKits/JobsOCBaseConfigDemo/tree/main) [![许可证](https://img.shields.io/github/license/JobsKits/JobsOCBaseConfigDemo?color=31783f)](./LICENSE)
 
-![Jobs出品，必属精品](https://picsum.photos/1500/400)
+![Jobs出品，必属精品](./.github/assets/JobsOCBaseConfigDemo.gif)
 
 <!-- jobs-toc:start -->
 <!-- jobs-toc:source {"v":2,"token":"[toc]"} -->
@@ -265,13 +265,15 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：9158（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：9159（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+[**Fastlane**](https://fastlane.tools/)　双击[本地任务菜单](./Scripts/fastlane/【MacOS】🚀Fastlane.command/【MacOS】🚀Fastlane.command)检查环境、读取版本、测试、编译模拟器 App 或导出开发 IPA。[使用说明与签名条件](./Scripts/fastlane/README.md)
 
 [项目概览](#project-overview) · [Bazel 构建实践](#bazel) · [项目统计与接手运行](#project-statistics)
 
-[项目官网](./官网/index.html) · [交互体验](./官网/index.html#lab) · [依赖数据](./官网/Dependencies/graph.json) · [更新及校验](./官网/README.md) · [项目规约](./AGENTS.md) · [Pages 目标地址](https://jobskits.github.io/JobsOCBaseConfigDemo/main/)
+[项目官网](./.官网/index.html) · [交互体验](./.官网/index.html#lab) · [依赖数据](./.官网/Dependencies/graph.json) · [更新及校验](./.官网/README.md) · [项目规约](./AGENTS.md) · [Pages 目标地址](https://jobskits.github.io/JobsOCBaseConfigDemo/main/)
 
-<span id="component-sites">**[OC/JobsByPods · main](./JobsByPods/官网/index.html)**</span> · [在线组件目录](https://jobskits.github.io/JobsOCBaseConfigDemo/main/JobsByPods/)　3 个手工接入的 Pod。可按用途或名称筛选，点击组件在新标签页打开官网或本工程的接入说明。自建功能随主工程源码集成。[目录与维护说明](./JobsByPods/README.md)
+<span id="component-sites">**[OC/JobsByPods · main](./JobsByPods/.官网/index.html)**</span> · [在线组件目录](https://jobskits.github.io/JobsOCBaseConfigDemo/main/JobsByPods/)　3 个手工接入的 Pod。可按用途或名称筛选，点击组件在新标签页打开官网或本工程的接入说明。自建功能随主工程源码集成。[目录与维护说明](./JobsByPods/README.md)
 
 ## 一、<span id="project-overview">🎯项目白皮书</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -714,7 +716,7 @@ JobsIconfont 只暴露语义资源，远程地址、字体名称与 Unicode 均�
 | --- | --- | --- |
 | `pod install` / `pod update` 读取 Podfile 时，公共 Specs 选源前 | [CocoaPods 网络适配](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods网络适配.command/README.md>)同步探测并注册归档回退 | 验证当前链路与已有代理，供本次下载继承；只有已审发布请求可在 Git 网络失败后回退官方归档，不写独立持久配置 |
 | `pod install` / `pod update` 读取 Podfile 时，`source` 声明前 | [CocoaPods 源自动选择](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods源自动选择.command/README.md>)同步测速 | 测试当前网络并决定本次公共 Specs 源；结果与理由写入系统临时日志 |
-| `pod install` 或 `pod update` 成功退出 | [依赖数据生成器](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/README.md>) | `post_integrate` 登记退出回调，等待锁文件写入。基础与完整流程均在当前 Ruby 进程中同步[官网依赖图谱](./官网/Dependencies/graph.json)，异常只告警 |
+| `pod install` 或 `pod update` 成功退出 | [依赖数据生成器](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/README.md>) | `post_integrate` 登记退出回调，等待锁文件写入。基础与完整流程均在当前 Ruby 进程中同步[官网依赖图谱](./.官网/Dependencies/graph.json)，异常只告警 |
 | `pod install` 集成完成后，`post_integrate` | [恢复 PIF 构建会话](<./Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】🧹恢复Xcode PIF构建会话.command/README.md>) 的 `--pod-install-hook` | 遇到活动构建时最多等待 30 秒。空闲后同步回收当前用户在所选 Xcode 中的空闲 GUI 构建服务，并用 `xcodebuild -list` 验证工作区。等待超时或恢复失败时安装返回非零，诊断写入系统临时目录 |
 | PIF 流程结束后，同一前台收尾 | [CodeGraph 初始化脚本](./Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】codegraph_init.command/【MacOS】codegraph_init.command) | 完整工具链体检、经确认补齐缺失组件、建立 / 更新代码地图并导出 Markdown；等待结束并显示真实状态，工程锁避免并发更新 |
 
@@ -728,7 +730,7 @@ JobsIconfont 只暴露语义资源，远程地址、字体名称与 Unicode 均�
 
 `JOBS_POD_INSTALL_HOOK`、`JOBS_SKIP_README` 和 `CODEGRAPH_AUTO_INIT` 描述可选脚本的调用上下文。CodeGraph 保留原有回车确认、取消和输入结束处理。
 
-依赖数据同步只读取普通 Podspec 与 `Podfile.lock`，保留直接、传递、版本及测试规格边界。只更新 `官网/Dependencies/graph.json` 及本机 `offline.js` 缓存，不下载绘图工具。两种模式读取同一份最终锁文件，内容相同不改写。命令失败、缺锁、`skip` 或只读模式均保留上次结果。生成器失败或缺失会在当前安装输出中告警，不阻断 CocoaPods。迁移时保留[同名脚本包](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/README.md>)。
+依赖数据同步只读取普通 Podspec 与 `Podfile.lock`，保留直接、传递、版本及测试规格边界。只更新 `.官网/Dependencies/graph.json` 及本机 `offline.js` 缓存，不下载绘图工具。两种模式读取同一份最终锁文件，内容相同不改写。命令失败、缺锁、`skip` 或只读模式均保留上次结果。生成器失败或缺失会在当前安装输出中告警，不阻断 CocoaPods。迁移时保留[同名脚本包](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/README.md>)。
 
 手动选择工程时，拖入路径提示的 `←` 返回自述；Homebrew 安装位置页的 `←` 返回安装确认。返回会放弃当前页输入。 Homebrew 尚未安装时，安装位置页按 `←` 返回安装确认页，安装确认页按 `←` 返回自述。 复用已有 Homebrew 时，首次软件源更新选择也可以返回自述。已发现旧索引需要全量重建时，可在精确 `YES` 提示按 `←` 返回地图更新选择。已经尝试增量同步后出现的失败确认沿用恢复流程。
 

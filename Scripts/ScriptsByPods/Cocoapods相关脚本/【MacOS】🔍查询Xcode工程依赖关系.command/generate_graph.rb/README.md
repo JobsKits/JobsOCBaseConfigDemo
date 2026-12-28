@@ -33,7 +33,7 @@ ruby ./generate_graph.rb --root ../../../../.. --check
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、数据口径 <a href="#前言">🔼</a> <a href="#🔚">🔽</a></span><!-- jobs-toc:heading-end -->
 
-遇到重名根 Pod 时停止生成，保留上次输出。请先核对重复副本与组件身份。固定输出为工程内的 `官网/Dependencies/graph.json`，`schemaVersion` 为 1。所有依赖边均为去重后的 `[使用方, 依赖方]`，去除根 Pod 自环。
+遇到重名根 Pod 时停止生成，保留上次输出。请先核对重复副本与组件身份。固定输出为工程内的 `.官网/Dependencies/graph.json`，`schemaVersion` 为 1。所有依赖边均为去重后的 `[使用方, 依赖方]`，去除根 Pod 自环。
 
 | 字段 | 含义 |
 | --- | --- |
