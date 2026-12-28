@@ -49,7 +49,7 @@
 > 当前总行数：177（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**强类型回调定义**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsBlock/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+<span id="component-guide"></span>**强类型回调定义**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsBlock/) · [本地官网](./.官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 把常用参数和返回值组合成可复用的 Block 类型，让不同模块共享回调签名。
 
@@ -95,7 +95,7 @@ flowchart LR
 
 **数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
 
-**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./.官网/验证记录.json)
 
 | 维度 | 得分 / 满分 | 证据与扣分原因 |
 | --- | ---: | --- |
@@ -120,7 +120,7 @@ flowchart LR
 | 版本 | `1.0.4` |
 | 平台 | `ios 12.0` |
 | 摘要 | Objective-C block type definitions for Jobs projects. |
-| 首页 | [组件官网](./官网/index.html) |
+| 首页 | [组件官网](./.官网/index.html) |
 | 许可证 | `MIT / LICENSE` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
 | podspec | `JobsByPods/JobsBlock@Pods/JobsBlock.podspec` |
@@ -260,7 +260,7 @@ pod lib lint JobsBlock.podspec --allow-warnings --verbose
 pod install --no-repo-update
 ```
 
-- 如果本机 [**Ruby**](https://www.ruby-lang.org) / [**CocoaPods**](https://cocoapods.org/) 环境不适合实际执行，至少保留未执行声明，并检查 `官网/Dependencies/graph.json` 里的依赖链路。
+- 如果本机 [**Ruby**](https://www.ruby-lang.org) / [**CocoaPods**](https://cocoapods.org/) 环境不适合实际执行，至少保留未执行声明，并检查 `.官网/Dependencies/graph.json` 里的依赖链路。
 - 增删依赖后重点排查循环引用、公开头暴露和 `Support` 泄漏。
 
 ## <span id="jobs-toc-heading-15" data-jobs-toc="v2">九、风险说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -269,7 +269,7 @@ pod install --no-repo-update
 - `Support` 只服务当前 Pod；App 层或其它 Pod 不应依赖 `Support/**/*.h` 的搜索路径命中。
 - 第三方手动托管 Pod 要保留上游来源信息，只做本地托管适配，不抹掉作者、homepage 和 license。
 - 第三方 DSL Block typedef 只在对应第三方头文件可见时启用；调用方应由 `JobsOCDSL` 这类上层 Pod 持有第三方依赖，不要反向要求 `JobsBlock` 兜底安装所有第三方 Pod。
-- 执行 `pod install` 成功后，核对 `官网/Dependencies/graph.json` 中的声明与锁定关系。
+- 执行 `pod install` 成功后，核对 `.官网/Dependencies/graph.json` 中的声明与锁定关系。
 
 ## <span id="jobs-toc-heading-16" data-jobs-toc="v2">十、目录计数与安装边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

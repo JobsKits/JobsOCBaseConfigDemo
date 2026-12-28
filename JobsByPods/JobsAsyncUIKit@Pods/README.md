@@ -5,7 +5,7 @@
 > 当前总行数：46（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**异步图文渲染**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsAsyncUIKit/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+<span id="component-guide"></span>**异步图文渲染**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsAsyncUIKit/) · [本地官网](./.官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 在 UIKit 视图中显示文字和图片，将耗时的绘制工作交给异步渲染组件。
 
@@ -50,7 +50,7 @@ flowchart LR
 
 **数据库与版本**　图像视图可读取本地 URL，系统文档选择器的导入方式由调用方决定，不独立建业务库。
 
-**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./.官网/验证记录.json)
 
 | 维度 | 得分 / 满分 | 证据与扣分原因 |
 | --- | ---: | --- |

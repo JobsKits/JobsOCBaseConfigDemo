@@ -115,7 +115,7 @@ export function component(dir, input) {
   const installLang=m.pub?'yaml':'ruby'
   const rubric='清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。'
   // 独立副本保留宿主本地入口，在线链接只指向对应的发布源。
-  const config=join(dirname(dir),'官网','工程.json')
+  const config=join(dirname(dir),'.官网','工程.json')
   const profile=existsSync(config)?JSON.parse(read(config)):null
   const project=profile?.platform??(m.pub?'Flutter':m.platform==='Objective-C'?'OC':'Swift')
   const route=project==='OC'?(profile?.branch??'byPods')+'/JobsByPods/':m.pub?'JobsByPubs/':'JobsByPods/'
@@ -124,7 +124,7 @@ export function component(dir, input) {
     '[Swift 官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/JobsMobileDB/) · [SwiftUI 官网](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/JobsMobileDB/)':
     '[组件官网]('+online+')'
   const markdown=`<!-- component-guide -->
-<span id="component-guide"></span>**${title}**　${publicLink} · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+<span id="component-guide"></span>**${title}**　${publicLink} · [本地官网](./.官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 ${summary}
 
@@ -152,7 +152,7 @@ ${code('mermaid',graphs[1])}
 
 **数据库与版本**　${storage}
 
-**工程评分 · 接入就绪度 ${score}/100**　${rubric}${record?' [验证记录](./官网/验证记录.json)':''}
+**工程评分 · 接入就绪度 ${score}/100**　${rubric}${record?' [验证记录](./.官网/验证记录.json)':''}
 
 | 维度 | 得分 / 满分 | 证据与扣分原因 |
 | --- | ---: | --- |

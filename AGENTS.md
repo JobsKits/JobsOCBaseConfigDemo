@@ -20,12 +20,12 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-本规约适用于 byPods 分支的本地 Pod集成工程。先读[工程说明](./README.md)、[官网维护说明](./官网/README.md)和变更目录的下级规约。两个分支共享远端，独立维护集成形态及证据。
+本规约适用于 byPods 分支的本地 Pod集成工程。先读[工程说明](./README.md)、[官网维护说明](./.官网/README.md)和变更目录的下级规约。两个分支共享远端，独立维护集成形态及证据。
 
 ## 一、<span id="sync">按实际差异同步官网</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
 1. 每次改动项目代码，都在同一任务内检查 `git status --short`、`git diff --name-status`、`git diff --cached --name-status` 及未跟踪文件。跨版本使用明确的基线与目标提交，必要时通过 `git log -p -- 路径` 查清原因。保留用户已有改动。
-2. 从变更定位消费方及[官网](./官网/index.html)中对应的入口、示例、数据、评分、图表或说明，仅同步受影响部分并逐项复验。内部调整没有改变公开事实时记录核对依据，无须全站重审或改日期。
+2. 从变更定位消费方及[官网](./.官网/index.html)中对应的入口、示例、数据、评分、图表或说明，仅同步受影响部分并逐项复验。内部调整没有改变公开事实时记录核对依据，无须全站重审或改日期。
 3. 页面、入口、默认项、资源或行为改变时同步[资产盘点](./.项目相关报告/App骨架功能盘点.md)。按需求对齐原地交互和返回路径，保持项目全名及分支可识别，核对窄屏、桌面、浅色与深色。区分网页模拟、源码可见、模拟器及真机实测。
 4. 脚本、安装模式和构建阶段改变时，对照 [Podfile](./Podfile)、[依赖声明](./Podfile.deps)、[工程配置](./JobsOCBaseConfigDemo.xcodeproj/project.pbxproj)、[脚本入口](./Scripts/ScriptsByPods/README.md) 和根说明的「特色一览」。分开核对安装、更新和各自完整与精简分支。
 
@@ -33,12 +33,12 @@
 
 - 自建能力由 `JobsByPods/<组件名>@Pods` 承载。核对 Podspec、公开头、Core、Support、资源、测试规格和宿主实际接入。沿用组件级 [AGENTS.md](./JobsByPods/AGENTS.md) 及各包规约，按本包 [生成器说明](./Scripts/组件官网.mjs/README.md) 同步受影响的组件说明、接入代码、评分、子站与组件目录。
 - 同名能力在 `main` 对应主工程或 `Libs/` 的现有实现。仅同步 Jobs 自维护能力、文档和样例。不要向老工程增添本地 Pod 或复制整个目录。核对 Swift Package 清单及实际消费方，不手改派生结果。
-- 各仓根 `官网/` 维护工程入口和结构化数据，[组件官网](./JobsByPods/官网/index.html) 维护本分支组件。`Scripts/` 放工程脚本，同名脚本目录就近保留说明。盘点和内部专项报告放 `.项目相关报告/`，不挂入 Xcode 工作区、目标、资源或构建阶段。
+- 各仓根 `.官网/` 维护工程入口和结构化数据，[组件官网](./JobsByPods/.官网/index.html) 维护本分支组件。`Scripts/` 放工程脚本，同名脚本目录就近保留说明。盘点和内部专项报告放 `.项目相关报告/`，不挂入 Xcode 工作区、目标、资源或构建阶段。
 - 仅改 Jobs 自维护或明确接管内容。排除 `Pods/`、`ManualByOCPods@Pods/`、其他手工第三方、供应商和生成源码。用真实入口和相对路径定位资源。保护本机数据、密钥、无关改动和 Git 忽略边界。
 
 ## 三、<span id="dependency-data">依赖数据中心</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-1. 人通过官网查看上下游、版本与直接或传递关系。AI 读取唯一底稿 [graph.json](./官网/Dependencies/graph.json)，先查 `schemaVersion`。顶层汇总本地声明，边按使用方、依赖方排列。`specs[].path` 定位原文，`testOnly` 标出仅来自 Ruby 测试规格的边。核实动态声明、子规格与循环路径。`resolved` 来自本机 `Podfile.lock`，不代表宿主直接集成代码的完整调用图。
+1. 人通过官网查看上下游、版本与直接或传递关系。AI 读取唯一底稿 [graph.json](./.官网/Dependencies/graph.json)，先查 `schemaVersion`。顶层汇总本地声明，边按使用方、依赖方排列。`specs[].path` 定位原文，`testOnly` 标出仅来自 Ruby 测试规格的边。核实动态声明、子规格与循环路径。`resolved` 来自本机 `Podfile.lock`，不代表宿主直接集成代码的完整调用图。
 2. [生成器](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/README.md>) 由 `post_integrate` 注册，在 `pod install` 或 `pod update` 成功退出时读取最终锁文件。完整和精简模式均离线同步，内容相同不写入。只读、跳过、失败或未写锁文件时保留原数据。缺锁检出只核实声明，锁定快照须在实际同步后另验。
 3. 在工程根运行下方只读校验。需要重建时移除 `--check`。不手写图谱、不恢复根目录长报告。双击浏览用 `offline.js` 仅为本机派生缓存。按分支复核真实 Podspec、版本、组件目录和图谱间的差异，不将绝对路径、私有源或未授权文件带入发布。
 

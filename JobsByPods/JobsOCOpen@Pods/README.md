@@ -41,7 +41,7 @@
 > 当前总行数：160（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**链接打开与页面跳转**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCOpen/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+<span id="component-guide"></span>**链接打开与页面跳转**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCOpen/) · [本地官网](./.官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 通过统一配置选择应用内网页或系统打开方式，并指定来源控制器和标题。
 
@@ -49,7 +49,7 @@
 
 最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
 
-**清单依赖**　[JobsBaseUI](../JobsBaseUI@Pods/官网/index.html)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsGetWindow](../JobsGetWindow@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)、[JobsStringUtils](../JobsStringUtils@Pods/官网/index.html)。
+**清单依赖**　[JobsBaseUI](../JobsBaseUI@Pods/.官网/index.html)、[JobsBlock](../JobsBlock@Pods/.官网/index.html)、[JobsGetWindow](../JobsGetWindow@Pods/.官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/.官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/.官网/index.html)、[JobsStringUtils](../JobsStringUtils@Pods/.官网/index.html)。
 
 **接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
 
@@ -89,7 +89,7 @@ flowchart LR
 
 **数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
 
-**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./.官网/验证记录.json)
 
 | 维度 | 得分 / 满分 | 证据与扣分原因 |
 | --- | ---: | --- |
@@ -112,7 +112,7 @@ flowchart LR
 | 版本 | `1.0.0` |
 | 平台 | `ios 12.0` |
 | 摘要 | Objective-C URL opening component for Jobs projects. |
-| 首页 | [组件官网](./官网/index.html) |
+| 首页 | [组件官网](./.官网/index.html) |
 | 许可证 | `MIT / LICENSE` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
 | podspec | `JobsByPods/JobsOCOpen@Pods/JobsOCOpen.podspec` |

@@ -258,7 +258,7 @@ class JobsPodReportInteractionTest < Minitest::Test
     @project = File.join(@temporary, '工程 空格 (测试)')
     @trace = File.join(@temporary, 'trace')
     @bin = File.join(@temporary, 'bin')
-    @output = File.join(@project, '官网/Dependencies/graph.json')
+    @output = File.join(@project, '.官网/Dependencies/graph.json')
     FileUtils.mkdir_p([@project, @bin])
     File.write(File.join(@project, 'Podfile'), '# fixture')
     File.write(File.join(@project, 'Fixture.podspec'), "s.name = 'Fixture'")
@@ -291,7 +291,7 @@ class JobsPodReportInteractionTest < Minitest::Test
     end
     _, _, status = Open3.capture3(@environment, '/bin/zsh', REPORT, '--check')
     refute status.success?
-    refute File.exist?(File.join(@project, '官网'))
+    refute File.exist?(File.join(@project, '.官网'))
     assert_empty events
   end
 

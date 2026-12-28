@@ -48,7 +48,7 @@ Demo 主题入口通过 `JobsThemeCenter` 选择白天、黑夜或跟随系统�
 > 当前总行数：204（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**基础视图与按钮**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsBaseUI/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+<span id="component-guide"></span>**基础视图与按钮**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsBaseUI/) · [本地官网](./.官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 为业务页面提供可复用的按钮、单元格和视图基类，例如进入编辑态时抖动的图标按钮。
 
@@ -56,7 +56,7 @@ Demo 主题入口通过 `JobsThemeCenter` 选择白天、黑夜或跟随系统�
 
 最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
 
-**清单依赖**　[Masonry](https://github.com/SnapKit/Masonry)、[MJRefresh](https://github.com/CoderMJLee/MJRefresh)、[lottie-ios](https://github.com/airbnb/lottie-ios)、[XYColorOC](https://github.com/RayJiang16/XYColor)、[SZTextViewExtra](../SZTextViewExtra@Pods/官网/index.html)、[XZMRefresh](https://github.com/xiezhongmin/XZMRefresh)、[MJExtension](https://github.com/CoderMJLee/MJExtension)、[TABAnimated](https://github.com/tigerAndBull/TABAnimated)、[ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC)、[GKNavigationBar](https://github.com/QuintGao/GKNavigationBar)、[MJRefreshExtra](../MJRefreshExtra@Pods/官网/index.html)、[WHToastExtra](../WHToastExtra@Pods/官网/index.html)、[JobsModelDSL](../JobsModelDSL@Pods/官网/index.html)、[JobsClass](../JobsClass@Pods/官网/index.html)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)、[JobsMakes](../JobsMakes@Pods/官网/index.html)、[JobsNavBar](../JobsNavBar@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsAppTools](../JobsAppTools@Pods/官网/index.html)、[JobsTimeUtils](../JobsTimeUtils@Pods/官网/index.html)、[JobsDeviceInfo](../JobsDeviceInfo@Pods/官网/index.html)、[JobsStringUtils](../JobsStringUtils@Pods/官网/index.html)、[JobsRandomUtils](../JobsRandomUtils@Pods/官网/index.html)、[JobsOCProtocols](../JobsOCProtocols@Pods/官网/index.html)、[JobsLoadingImage](../JobsLoadingImage@Pods/官网/index.html)、[JobsBasePopupView](../JobsBasePopupView@Pods/官网/index.html)、[JobsRichTextUtils](../JobsRichTextUtils@Pods/官网/index.html)、[JobsOCRuntimeKits](../JobsOCRuntimeKits@Pods/官网/index.html)、[JobsLanMgr](../JobsLanMgr@Pods/官网/index.html)、[This](../This@Pods/官网/index.html)。
+**清单依赖**　[Masonry](https://github.com/SnapKit/Masonry)、[MJRefresh](https://github.com/CoderMJLee/MJRefresh)、[lottie-ios](https://github.com/airbnb/lottie-ios)、[XYColorOC](https://github.com/RayJiang16/XYColor)、[SZTextViewExtra](../SZTextViewExtra@Pods/.官网/index.html)、[XZMRefresh](https://github.com/xiezhongmin/XZMRefresh)、[MJExtension](https://github.com/CoderMJLee/MJExtension)、[TABAnimated](https://github.com/tigerAndBull/TABAnimated)、[ReactiveObjC](https://github.com/ReactiveCocoa/ReactiveObjC)、[GKNavigationBar](https://github.com/QuintGao/GKNavigationBar)、[MJRefreshExtra](../MJRefreshExtra@Pods/.官网/index.html)、[WHToastExtra](../WHToastExtra@Pods/.官网/index.html)、[JobsModelDSL](../JobsModelDSL@Pods/.官网/index.html)、[JobsClass](../JobsClass@Pods/.官网/index.html)、[JobsBlock](../JobsBlock@Pods/.官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/.官网/index.html)、[JobsMakes](../JobsMakes@Pods/.官网/index.html)、[JobsNavBar](../JobsNavBar@Pods/.官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/.官网/index.html)、[JobsAppTools](../JobsAppTools@Pods/.官网/index.html)、[JobsTimeUtils](../JobsTimeUtils@Pods/.官网/index.html)、[JobsDeviceInfo](../JobsDeviceInfo@Pods/.官网/index.html)、[JobsStringUtils](../JobsStringUtils@Pods/.官网/index.html)、[JobsRandomUtils](../JobsRandomUtils@Pods/.官网/index.html)、[JobsOCProtocols](../JobsOCProtocols@Pods/.官网/index.html)、[JobsLoadingImage](../JobsLoadingImage@Pods/.官网/index.html)、[JobsBasePopupView](../JobsBasePopupView@Pods/.官网/index.html)、[JobsRichTextUtils](../JobsRichTextUtils@Pods/.官网/index.html)、[JobsOCRuntimeKits](../JobsOCRuntimeKits@Pods/.官网/index.html)、[JobsLanMgr](../JobsLanMgr@Pods/.官网/index.html)、[This](../This@Pods/.官网/index.html)。
 
 **接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
 
@@ -94,7 +94,7 @@ flowchart LR
 
 **数据库与版本**　UserDefaults 记录调试提示开关，辅助接口可访问钥匙串与 WebKit 网站数据，图片由 SDWebImage 缓存，不独立建业务库。
 
-**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./.官网/验证记录.json)
 
 | 维度 | 得分 / 满分 | 证据与扣分原因 |
 | --- | ---: | --- |
@@ -119,7 +119,7 @@ flowchart LR
 | 版本 | `1.0.0` |
 | 平台 | `ios 12.0` |
 | 摘要 | Base UI component library for Jobs projects. |
-| 首页 | [组件官网](./官网/index.html) |
+| 首页 | [组件官网](./.官网/index.html) |
 | 许可证 | `MIT / LICENSE` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
 | podspec | `JobsByPods/JobsBaseUI@Pods/JobsBaseUI.podspec` |
@@ -264,7 +264,7 @@ pod lib lint JobsBaseUI.podspec --allow-warnings --verbose
 pod install --no-repo-update
 ```
 
-- 如果本机 [**Ruby**](https://www.ruby-lang.org) / [**CocoaPods**](https://cocoapods.org/) 环境不适合实际执行，至少保留未执行声明，并检查 `官网/Dependencies/graph.json` 里的依赖链路。
+- 如果本机 [**Ruby**](https://www.ruby-lang.org) / [**CocoaPods**](https://cocoapods.org/) 环境不适合实际执行，至少保留未执行声明，并检查 `.官网/Dependencies/graph.json` 里的依赖链路。
 - 增删依赖后重点排查循环引用、公开头暴露和 `Support` 泄漏。
 
 ## <span id="jobs-toc-heading-15" data-jobs-toc="v2">九、风险说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -279,7 +279,7 @@ pod install --no-repo-update
 - `JobsHeaderFooterView` 的数据驱动入口要同时兼容单个 `UIViewModel` 和 `NSArray<UIViewModel *>`；`JobsHotLabelByMultiLine` 这类 supplementary view 会直接传 `JobsHeaderFooterViewModel`，不能无条件当数组调用 `count`。
 - `UITableViewHeaderFooterView` 的数据驱动入口允许上层传空模型占位，类型判断必须使用 `[model isKindOfClass:...]` 这类系统消息写法；不要写 `model.isKindOfClass(...)`，避免空模型返回 nil block 后被调用导致 `EXC_BAD_ACCESS`。
 - 第三方手动托管 Pod 要保留上游来源信息，只做本地托管适配，不抹掉作者、homepage 和 license。
-- 执行 `pod install` 成功后，核对 `官网/Dependencies/graph.json` 中的声明与锁定关系。
+- 执行 `pod install` 成功后，核对 `.官网/Dependencies/graph.json` 中的声明与锁定关系。
 
 ## <span id="jobs-toc-heading-16" data-jobs-toc="v2">十、明暗主题契约 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

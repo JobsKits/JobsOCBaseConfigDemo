@@ -261,7 +261,7 @@ TEST_BUILD_IDENTITY_KEYS = %w[kind name configuration source_fingerprint executi
 
 # 直接携带 App 的真实语言表，避免独立 Pod 宿主缺表时把语言回归跳过。
 module JobsSearcherLanguageArtifact
-  SOURCE = 'JobsOCBaseConfigDemo/其他/libs/语言包'.freeze
+  SOURCE = 'JobsOCBaseConfigDemo/其他/Resources/语言包'.freeze
   HOST = 'AppHost-JobsOCSearcher-Unit-Tests'.freeze
   BUNDLE = 'org.cocoapods.AppHost-JobsOCSearcher-Unit-Tests'.freeze
   REQUIRED = %w[en zh-Hans].freeze

@@ -31,7 +31,7 @@
 > 当前总行数：127（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**本地 Markdown 阅读器**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCMarkdown/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+<span id="component-guide"></span>**本地 Markdown 阅读器**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCMarkdown/) · [本地官网](./.官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 在应用内渲染 Markdown 文本或打包文档，支持锚点定位和页内查找。
 
@@ -39,7 +39,7 @@
 
 最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
 
-**清单依赖**　[JobsMakes](../JobsMakes@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[Masonry](https://github.com/SnapKit/Masonry)。
+**清单依赖**　[JobsMakes](../JobsMakes@Pods/.官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/.官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/.官网/index.html)、[JobsBlock](../JobsBlock@Pods/.官网/index.html)、[Masonry](https://github.com/SnapKit/Masonry)。
 
 **接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
 
@@ -79,7 +79,7 @@ flowchart LR
 
 **数据库与版本**　从本地文件读取文档清单，目录与正文资源由宿主提供，不独立建业务库。
 
-**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./.官网/验证记录.json)
 
 | 维度 | 得分 / 满分 | 证据与扣分原因 |
 | --- | ---: | --- |
@@ -146,7 +146,7 @@ Markdown 和被引用的本地资源写入 App 内的 `JobsMarkdownDocuments.bun
 OC `main` 分支不依赖本 Pod，而是把同一组 Objective-C 源码、资源和打包器直接集成
 进主工程。
 
-打包器在进入目录前跳过 `Products`、`Intermediates`、`.jobs-bazel-cache`、
+本分支的打包器在进入目录前跳过 `graphify-out`、`.graphify-out`、`Products`、`Intermediates`、`.jobs-bazel-cache`、
 `JobsOCBazel.xcodeproj`、`JobsMarkdownDocuments.bundle` 和 `work/JobsPodsStability/full`。
 扫描文档和收集本地附件时共用排除规则，均不进入目录软链。普通 `worknotes`、
 `work/notes` 文档及构建树外的 proof JSON 仍会按原规则复制。

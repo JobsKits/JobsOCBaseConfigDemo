@@ -46,7 +46,7 @@ def jobs_modules(registry):
             srcs = native.glob(
                 patterns,
                 exclude = [
-                    "**/Tests/**", "**/Test/**", "**/官网/**", "**/SPMSupport/**",
+                    "**/Tests/**", "**/Test/**", "**/.官网/**", "**/SPMSupport/**",
                     "**/target/**", "**/.build/**", "**/.build-rust-ocr/**",
                     "**/DerivedData/**", "**/build/**", "**/.DS_Store", "**/*.md",
                 ],

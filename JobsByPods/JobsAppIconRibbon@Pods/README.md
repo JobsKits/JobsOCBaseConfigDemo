@@ -38,7 +38,7 @@
 > 当前总行数：161（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**构建环境图标绶带**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsAppIconRibbon/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+<span id="component-guide"></span>**构建环境图标绶带**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsAppIconRibbon/) · [本地官网](./.官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 按 Xcode 构建配置生成带环境标记的派生图标，方便在桌面区分安装包。
 
@@ -81,7 +81,7 @@ flowchart LR
 
 **数据库与版本**　构建时读取图标源文件和配置，将派生图标写入资源目录，应用运行时无此步骤，不独立建业务库。
 
-**工程评分 · 接入就绪度 90/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+**工程评分 · 接入就绪度 90/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./.官网/验证记录.json)
 
 | 维度 | 得分 / 满分 | 证据与扣分原因 |
 | --- | ---: | --- |

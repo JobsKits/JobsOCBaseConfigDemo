@@ -37,13 +37,13 @@ function prepare(parent,output){
   check(inspect(parent,output).isDirectory(),'输出路径无效 '+output)
 }
 
-export function exportSites(host,output){
+export function exportSites(host,output,website='.官网'){
   host=resolve(host)
   output=resolve(output)
-  const matches=['JobsByPods','JobsByPubs'].filter(d=>existsSync(join(host,d,'官网','工程.json')))
+  const matches=['JobsByPods','JobsByPubs'].filter(d=>existsSync(join(host,d,website,'工程.json')))
   check(matches.length===1,'无法唯一定位工程.json '+host)
   const collection=matches[0]
-  const root=join(host,collection,'官网')
+  const root=join(host,collection,website)
   const profile=JSON.parse(read(host,join(root,'工程.json')))
   const {platform}=profile
   const branch=platform==='OC'?profile.branch:'main'
@@ -73,7 +73,12 @@ export function exportSites(host,output){
     return html
   }
   const index=page(join(root,'index.html'),'index.html')
-  for(const asset of ['Site.css','Directory.js','Three.js']){
+  const assets=['Site.css','Directory.js','Three.js']
+  // OC 配对分支可能尚未切换模板，只导出页面实际引用的独立语言资源。
+  for(const file of ['LanguageData.js','Language.js']){
+    if(index.includes('src="./'+file+'"'))assets.push(file)
+  }
+  for(const asset of assets){
     const file=join(root,asset)
     register(file,asset,read(host,file))
   }
@@ -93,14 +98,14 @@ export function exportSites(host,output){
     if(kind==='shared'){
       const source=relative(host,resolve(file,'../..'))
       check(source.startsWith('../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/')&&
-        file===resolve(host,source,'官网/index.html')&&shared.get(name)===source,'共享清单不匹配 '+href)
+        file===resolve(host,source,website,'index.html')&&shared.get(name)===source,'共享清单不匹配 '+href)
       register(file,'https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/'+name+'/')
     }else if(kind==='manual'){
       check(Object.hasOwn(profile.manual||{},name)&&file===join(root,'接入',name+'.html'),'手工接入页不匹配 '+href)
       page(file,'接入/'+name+'.html',name)
     }else{
       const dir=resolve(file,'../..')
-      check(dirname(dir)===dirname(root)&&file===join(dir,'官网/index.html'),'组件入口路径不符 '+href)
+      check(dirname(dir)===dirname(root)&&file===join(dir,website,'index.html'),'组件入口路径不符 '+href)
       const spec=join(dir,profile.pub?'pubspec.yaml':name+'.podspec')
       // 允许单独发布已登记的文档。源码入库后自动使用真实清单和代码链接。
       if(!existsSync(spec)&&profile.docsOnly?.includes(name)){

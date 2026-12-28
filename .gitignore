@@ -77,14 +77,15 @@ iOSInjectionProject/
 
 # Local generated reports
 # Graphify 代码分析报告可按需重建。
+.graphify-out/
 graphify-out/
 
 # Build-time AppIcon variants generated from the original asset catalog.
 # 构建时从原始图标派生的角标资源。
 **/JobsAppIconRibbon-*.appiconset/
 
-# Jobs Pod 稳定性校验的本地日志与 xcresult
-/work/JobsPodsStability/
+# Pod 稳定性巡检等任务生成的日志、测试结果和临时工程只留在本机。
+work/
 
 # Generated native simulator project and local Bazel action cache.
 /.jobs-bazel-cache/

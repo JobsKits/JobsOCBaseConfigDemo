@@ -37,7 +37,7 @@
 | [CocoaPods 网络适配](<./Cocoapods相关脚本/【MacOS】🌐CocoaPods网络适配.command/README.md>) | Podfile 顶部、选源前 | 同步验证当前链路与已启用代理，注册已审发布请求的官方归档回退；仅影响当前安装进程与子进程 |
 | [CocoaPods 源自动选择](<./Cocoapods相关脚本/【MacOS】🌐CocoaPods源自动选择.command/README.md>) | Podfile 的 `source` 声明前 | 同步选择当前可用公共 Specs 源，保留私有源与锁定版本 |
 | [本地 Swift Package 清单生成](./jobs_podspec_to_spm.rb/README.md) | `pod install` 启动及成功退出 | 同步生成本地适配包、各库清单和根汇总包。基础模式也执行，生成失败仅告警 |
-| [官网依赖数据](<./Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/README.md>) | `post_integrate` 注册退出回调 | 安装与更新在成功退出时用最终锁文件生成 `官网/Dependencies/graph.json`。精简与完整模式均同步，显式跳过、只读、失败或缺锁时保留上一份 |
+| [官网依赖数据](<./Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/README.md>) | `post_integrate` 注册退出回调 | 安装与更新在成功退出时用最终锁文件生成 `.官网/Dependencies/graph.json`。精简与完整模式均同步，显式跳过、只读、失败或缺锁时保留上一份 |
 | [恢复 Xcode PIF 构建会话](<./自动化测试相关脚本/【MacOS】🧹恢复Xcode PIF构建会话.command/README.md>) | `pod install` 的 `post_integrate` | 工作区集成后自动解锁并验证，失败时安装返回非零 |
 | 同一保护入口 `--post-integrate` | PIF 解锁完成后按可选模式执行 | 在当前终端同步调用 CodeGraph |
 | [CodeGraph 初始化](./自动化测试相关脚本/【MacOS】codegraph_init.command/README.md) | 集成完成后的前台收尾 | 完整体检工具链、按需补齐依赖，更新工程根目录下的 `.codegraph/codegraph.db`，并调用 [Markdown 导出](./自动化测试相关脚本/【MacOS】codegraph_export_md.command/README.md) 更新 `.codegraph/codegraph.md/`。等待本次任务结束，辅助失败告警并保留 CocoaPods 自身结果 |

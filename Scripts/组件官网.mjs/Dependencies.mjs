@@ -24,7 +24,7 @@ function ownSite(folder,key,pub){
   const text=read(join(folder,manifest))
   const name=pub?parse(text).name:text.match(/^\s*\w+\.name\s*=\s*['"]([^'"]+)['"]/m)?.[1]
   if(name!==key)throw Error('依赖与清单名不一致 '+key+' → '+folder)
-  return join(folder,'官网','index.html')
+  return join(folder,'.官网','index.html')
 }
 
 export function dependencies(dir,m){
@@ -38,7 +38,7 @@ export function dependencies(dir,m){
     if(folder&&(!m.pub||basename(dirname(folder))==='JobsByPubs')){
       const site=ownSite(folder,key,m.pub)
       if(!existsSync(site)&&!existsSync(join(folder,'AGENTS.md')))throw Error('自建依赖缺少官网 '+key)
-      return {name,kind:'owned',href:relative(join(dir,'官网'),site),markdown:relative(dir,site)}
+      return {name,kind:'owned',href:relative(join(dir,'.官网'),site),markdown:relative(dir,site)}
     }
     const href=upstream[key]
     if(!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+(?:\/(?:tree|blob)\/[^\s?#]+)?$/.test(href))

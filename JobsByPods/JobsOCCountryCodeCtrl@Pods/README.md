@@ -49,7 +49,7 @@
 > 当前总行数：147（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**国家与电话区号**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCCountryCodeCtrl/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+<span id="component-guide"></span>**国家与电话区号**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCCountryCodeCtrl/) · [本地官网](./.官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 在注册或绑定手机号时选择国家，把国家名、旗帜和区号格式化为表单文案。
 
@@ -57,7 +57,7 @@
 
 最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
 
-**清单依赖**　[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsByOCPods](../JobsByOCPods@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsLanMgr](../JobsLanMgr@Pods/官网/index.html)、[XYColorOC](https://github.com/RayJiang16/XYColor)。
+**清单依赖**　[JobsBlock](../JobsBlock@Pods/.官网/index.html)、[JobsByOCPods](../JobsByOCPods@Pods/.官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/.官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/.官网/index.html)、[JobsLanMgr](../JobsLanMgr@Pods/.官网/index.html)、[XYColorOC](https://github.com/RayJiang16/XYColor)。
 
 **接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
 
@@ -94,7 +94,7 @@ flowchart LR
 
 **数据库与版本**　从随包资源读取国旗与区号信息，所选结果交给宿主，不独立建业务库。
 
-**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./.官网/验证记录.json)
 
 | 维度 | 得分 / 满分 | 证据与扣分原因 |
 | --- | ---: | --- |
@@ -117,7 +117,7 @@ flowchart LR
 | 版本 | `1.0.0` |
 | 平台 | `ios 12.0` |
 | 摘要 | Country code selector controller for Jobs Objective-C projects. |
-| 首页 | [组件官网](./官网/index.html) |
+| 首页 | [组件官网](./.官网/index.html) |
 | 许可证 | `MIT / LICENSE` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
 | podspec | `JobsByPods/JobsOCCountryCodeCtrl@Pods/JobsOCCountryCodeCtrl.podspec` |
@@ -228,7 +228,7 @@ ruby -c JobsOCCountryCodeCtrl.podspec
 pod install --no-repo-update
 ```
 
-- 修改依赖后检查 `官网/Dependencies/graph.json`，重点确认没有形成循环依赖。
+- 修改依赖后检查 `.官网/Dependencies/graph.json`，重点确认没有形成循环依赖。
 - 若只改源码和 podspec，至少执行 Ruby 语法检查并扫描 OC `};return` 收口残留。
 
 ## <span id="jobs-toc-heading-15" data-jobs-toc="v2">九、风险说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

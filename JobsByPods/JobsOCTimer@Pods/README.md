@@ -56,7 +56,7 @@
 > 当前总行数：213（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**多内核计时器**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCTimer/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+<span id="component-guide"></span>**多内核计时器**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/JobsOCTimer/) · [本地官网](./.官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 用统一的计时接口实现倒计时、周期刷新或逐帧更新，支持切换定时内核。
 
@@ -64,7 +64,7 @@
 
 最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
 
-**清单依赖**　[WHToast](https://github.com/remember17/WHToast)、[SDWebImage](https://github.com/SDWebImage/SDWebImage)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[JobsStringUtils](../JobsStringUtils@Pods/官网/index.html)、[JobsOCProtocols](../JobsOCProtocols@Pods/官网/index.html)、[JobsLanMgr](../JobsLanMgr@Pods/官网/index.html)、[JobsMakes](../JobsMakes@Pods/官网/index.html)、[WHToastExtra](../WHToastExtra@Pods/官网/index.html)。
+**清单依赖**　[WHToast](https://github.com/remember17/WHToast)、[SDWebImage](https://github.com/SDWebImage/SDWebImage)、[JobsBlock](../JobsBlock@Pods/.官网/index.html)、[JobsOCDefs](../JobsOCDefs@Pods/.官网/index.html)、[JobsStringUtils](../JobsStringUtils@Pods/.官网/index.html)、[JobsOCProtocols](../JobsOCProtocols@Pods/.官网/index.html)、[JobsLanMgr](../JobsLanMgr@Pods/.官网/index.html)、[JobsMakes](../JobsMakes@Pods/.官网/index.html)、[WHToastExtra](../WHToastExtra@Pods/.官网/index.html)。
 
 **接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
 
@@ -107,7 +107,7 @@ flowchart LR
 
 **数据库与版本**　此接入流程不要求独立的业务数据库。业务数据的持久化和迁移策略由宿主决定。
 
-**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+**工程评分 · 接入就绪度 95/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./.官网/验证记录.json)
 
 | 维度 | 得分 / 满分 | 证据与扣分原因 |
 | --- | ---: | --- |
@@ -132,7 +132,7 @@ flowchart LR
 | 版本 | `1.0.0` |
 | 平台 | `ios 12.0` |
 | 摘要 | Timer utilities for Jobs. |
-| 首页 | [组件官网](./官网/index.html) |
+| 首页 | [组件官网](./.官网/index.html) |
 | 许可证 | `MIT / LICENSE` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
 | podspec | `JobsByPods/JobsOCTimer@Pods/JobsOCTimer.podspec` |
@@ -269,7 +269,7 @@ pod lib lint JobsOCTimer.podspec --allow-warnings --verbose
 pod install --no-repo-update
 ```
 
-- 如果本机 [**Ruby**](https://www.ruby-lang.org) / [**CocoaPods**](https://cocoapods.org/) 环境不适合实际执行，至少保留未执行声明，并检查 `官网/Dependencies/graph.json` 里的依赖链路。
+- 如果本机 [**Ruby**](https://www.ruby-lang.org) / [**CocoaPods**](https://cocoapods.org/) 环境不适合实际执行，至少保留未执行声明，并检查 `.官网/Dependencies/graph.json` 里的依赖链路。
 - 增删依赖后重点排查循环引用、公开头暴露和 `Support` 泄漏。
 
 ## <span id="jobs-toc-heading-16" data-jobs-toc="v2">九、风险说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -282,7 +282,7 @@ pod install --no-repo-update
 - 一次性或倒计时终态先失效底层引擎，再在同一回调队列按 `tick`、`finish` 顺序派发；重复 timer 的排队回调执行前会再次校验 generation。
 - 应用状态暂停必须走独立的自动暂停路径；不要在通知回调里先写标记再调用公共 `pause`，否则手动 / 自动暂停语义会互相覆盖。
 - 第三方手动托管 Pod 要保留上游来源信息，只做本地托管适配，不抹掉作者、homepage 和 license。
-- 执行 `pod install` 成功后，核对 `官网/Dependencies/graph.json` 中的声明与锁定关系。
+- 执行 `pod install` 成功后，核对 `.官网/Dependencies/graph.json` 中的声明与锁定关系。
 - `JobsOCBaseConfigDemoTests` 覆盖 inactive→active 自动恢复和手动暂停不被误恢复。
 
 ## <span id="jobs-toc-heading-17" data-jobs-toc="v2">十、系统计时机制对比与选型 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

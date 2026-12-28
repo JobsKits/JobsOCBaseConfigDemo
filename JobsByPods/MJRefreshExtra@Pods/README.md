@@ -51,7 +51,7 @@
 > 当前总行数：162（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 <!-- component-guide -->
-<span id="component-guide"></span>**刷新控件样式扩展**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/MJRefreshExtra/) · [本地官网](./官网/index.html) · [AI 维护规约](./AGENTS.md)
+<span id="component-guide"></span>**刷新控件样式扩展**　[组件官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/MJRefreshExtra/) · [本地官网](./.官网/index.html) · [AI 维护规约](./AGENTS.md)
 
 为 MJRefresh 页头和页尾封装配置入口，支持状态样式、动图和动画刷新控件。
 
@@ -59,7 +59,7 @@
 
 最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。
 
-**清单依赖**　[TABAnimated](https://github.com/tigerAndBull/TABAnimated)、[MJRefresh](https://github.com/CoderMJLee/MJRefresh)、[JobsModelDSL](../JobsModelDSL@Pods/官网/index.html)、[XYColorOC](https://github.com/RayJiang16/XYColor)、[JobsMakes](../JobsMakes@Pods/官网/index.html)、[JobsBlock](../JobsBlock@Pods/官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/官网/index.html)、[lottie-ios](https://github.com/airbnb/lottie-ios)、[JobsOCDefs](../JobsOCDefs@Pods/官网/index.html)、[XZMRefresh](https://github.com/xiezhongmin/XZMRefresh)、[WHToastExtra](../WHToastExtra@Pods/官网/index.html)、[JobsDeviceInfo](../JobsDeviceInfo@Pods/官网/index.html)、[JobsOCProtocols](../JobsOCProtocols@Pods/官网/index.html)、[JobsStringUtils](../JobsStringUtils@Pods/官网/index.html)、[JobsLoadingImage](../JobsLoadingImage@Pods/官网/index.html)、[JobsRichTextUtils](../JobsRichTextUtils@Pods/官网/index.html)、[JobsOCRuntimeKits](../JobsOCRuntimeKits@Pods/官网/index.html)、[JobsLanMgr](../JobsLanMgr@Pods/官网/index.html)。
+**清单依赖**　[TABAnimated](https://github.com/tigerAndBull/TABAnimated)、[MJRefresh](https://github.com/CoderMJLee/MJRefresh)、[JobsModelDSL](../JobsModelDSL@Pods/.官网/index.html)、[XYColorOC](https://github.com/RayJiang16/XYColor)、[JobsMakes](../JobsMakes@Pods/.官网/index.html)、[JobsBlock](../JobsBlock@Pods/.官网/index.html)、[JobsOCDSL](../JobsOCDSL@Pods/.官网/index.html)、[lottie-ios](https://github.com/airbnb/lottie-ios)、[JobsOCDefs](../JobsOCDefs@Pods/.官网/index.html)、[XZMRefresh](https://github.com/xiezhongmin/XZMRefresh)、[WHToastExtra](../WHToastExtra@Pods/.官网/index.html)、[JobsDeviceInfo](../JobsDeviceInfo@Pods/.官网/index.html)、[JobsOCProtocols](../JobsOCProtocols@Pods/.官网/index.html)、[JobsStringUtils](../JobsStringUtils@Pods/.官网/index.html)、[JobsLoadingImage](../JobsLoadingImage@Pods/.官网/index.html)、[JobsRichTextUtils](../JobsRichTextUtils@Pods/.官网/index.html)、[JobsOCRuntimeKits](../JobsOCRuntimeKits@Pods/.官网/index.html)、[JobsLanMgr](../JobsLanMgr@Pods/.官网/index.html)。
 
 **接入示例**　在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。
 
@@ -98,7 +98,7 @@ flowchart LR
 
 **数据库与版本**　内部视图辅助代码可读取本地图片，网络图片缓存沿用 SDWebImage 配置，不独立建业务库。
 
-**工程评分 · 接入就绪度 90/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./官网/验证记录.json)
+**工程评分 · 接入就绪度 90/100**　清单、入口、接入与说明共 70 分。可复核检查占 5 分，自动化通过率占 15 分，全过且无跳过再得 5 分，应用联验占 5 分。网页模拟不计分。 [验证记录](./.官网/验证记录.json)
 
 | 维度 | 得分 / 满分 | 证据与扣分原因 |
 | --- | ---: | --- |
@@ -121,7 +121,7 @@ flowchart LR
 | 版本 | `0.0.1` |
 | 平台 | `ios 12.0` |
 | 摘要 | MJRefresh extra categories and protocols. |
-| 首页 | [组件官网](./官网/index.html) |
+| 首页 | [组件官网](./.官网/index.html) |
 | 许可证 | `MIT` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
 | podspec | `JobsByPods/MJRefreshExtra@Pods/MJRefreshExtra.podspec` |
@@ -239,7 +239,7 @@ pod lib lint MJRefreshExtra.podspec --allow-warnings --verbose
 pod install --no-repo-update
 ```
 
-- 如果本机 [**Ruby**](https://www.ruby-lang.org) / [**CocoaPods**](https://cocoapods.org/) 环境不适合实际执行，至少保留未执行声明，并检查 `官网/Dependencies/graph.json` 里的依赖链路。
+- 如果本机 [**Ruby**](https://www.ruby-lang.org) / [**CocoaPods**](https://cocoapods.org/) 环境不适合实际执行，至少保留未执行声明，并检查 `.官网/Dependencies/graph.json` 里的依赖链路。
 - 增删依赖后重点排查循环引用、公开头暴露和 `Support` 泄漏。
 
 ## <span id="jobs-toc-heading-15" data-jobs-toc="v2">九、风险说明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -247,7 +247,7 @@ pod install --no-repo-update
 - 只有 podspec 指定的公开头进入外部 API 边界；新增 import 时要确认不会把私有实现细节暴露给外部。
 - `Support` 只服务当前 Pod；App 层或其它 Pod 不应依赖 `Support/**/*.h` 的搜索路径命中。
 - 第三方手动托管 Pod 要保留上游来源信息，只做本地托管适配，不抹掉作者、homepage 和 license。
-- 执行 `pod install` 成功后，核对 `官网/Dependencies/graph.json` 中的声明与锁定关系。
+- 执行 `pod install` 成功后，核对 `.官网/Dependencies/graph.json` 中的声明与锁定关系。
 
 ## <span id="jobs-toc-heading-16" data-jobs-toc="v2">十、明暗主题契约 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

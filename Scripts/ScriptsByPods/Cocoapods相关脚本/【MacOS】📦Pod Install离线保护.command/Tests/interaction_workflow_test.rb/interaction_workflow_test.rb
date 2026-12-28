@@ -350,7 +350,7 @@ class PodInstallInteractionWorkflowTest < Minitest::Test
     before = Dir.children(@temporary).sort
     result = terminal({}, arguments: ['--preflight'])
     assert result[:status].success?, result[:output]
-    assert_includes result[:output], '官网/Dependencies/graph.json'
+    assert_includes result[:output], '.官网/Dependencies/graph.json'
     refute_includes result[:output], '按回车继续'
     assert_empty events
     assert_equal before, Dir.children(@temporary).sort

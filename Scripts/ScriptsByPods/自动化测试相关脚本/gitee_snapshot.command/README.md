@@ -27,7 +27,7 @@
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、文件与配置 <a href="#前言" style="font-size:17px; color:green;">🔼</a> <a href="#🔚" style="font-size:17px; color:green;">🔽</a></span><!-- jobs-toc:heading-end -->
 
-快照包含 `byPods` 当前提交中的全部文件，包括已跟踪的 `官网/Dependencies/graph.json`；既有 `.gitignore` 保持原样。未提交、未跟踪和已忽略的文件不会进入快照。这里的“全跟踪”是保留工程现有跟踪范围，不会把 `Pods`、构建缓存等原本忽略的内容加入 Git。
+快照包含 `byPods` 当前提交中的全部文件，包括已跟踪的 `.官网/Dependencies/graph.json`；既有 `.gitignore` 保持原样。未提交、未跟踪和已忽略的文件不会进入快照。这里的“全跟踪”是保留工程现有跟踪范围，不会把 `Pods`、构建缓存等原本忽略的内容加入 Git。
 
 | 文件 | 职责 |
 | --- | --- |

@@ -279,13 +279,15 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：9194（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：9195（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
+[**Fastlane**](https://fastlane.tools/)　双击[本地任务菜单](./Scripts/fastlane/【MacOS】🚀Fastlane.command/【MacOS】🚀Fastlane.command)检查 byPods 工作区、读取版本、测试、编译模拟器 App 或导出开发 IPA。[使用说明与签名条件](./Scripts/fastlane/README.md)
 
 [项目概览](#project-overview) · [Bazel 构建实践](#bazel) · [项目统计与接手运行](#project-statistics)
 
-[项目官网](./官网/index.html) · [交互体验](./官网/index.html#lab) · [依赖数据](./官网/Dependencies/graph.json) · [更新及校验](./官网/README.md) · [项目规约](./AGENTS.md) · [Pages 目标地址](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/)
+[项目官网](./.官网/index.html) · [交互体验](./.官网/index.html#lab) · [依赖数据](./.官网/Dependencies/graph.json) · [更新及校验](./.官网/README.md) · [项目规约](./AGENTS.md) · [Pages 目标地址](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/)
 
-<span id="component-sites">**[OC/JobsByPods · byPods](./JobsByPods/官网/index.html)**</span> · [在线组件目录](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/)　126 个本地组件和 14 个手工接入的 Pod。可按用途或名称筛选，点击组件在新标签页打开官网或本工程的接入说明。[目录与维护说明](./JobsByPods/README.md)
+<span id="component-sites">**[OC/JobsByPods · byPods](./JobsByPods/.官网/index.html)**</span> · [在线组件目录](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/JobsByPods/)　126 个本地组件和 14 个手工接入的 Pod。可按用途或名称筛选，点击组件在新标签页打开官网或本工程的接入说明。[目录与维护说明](./JobsByPods/README.md)
 
 ## 一、<span id="project-overview">🎯项目白皮书</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -409,7 +411,7 @@ Apple Silicon Mac 上安装 Xcode 与 iOS 模拟器运行时后，从工程根�
 ./bazelw run //:stability -- --audit-only
 ```
 
-`byPods` 从 [Pod 声明](./官网/Dependencies/graph.json)定位自建组件，再用 `Podfile.lock` 还原本地生产依赖。单库命令把选中的组件和本地传递依赖交给已安装的 Pods 工程批量编译。`JobsBluetooth` 会同时构建 `JobsBlock`、`JobsOCDefs`、`JobsGetWindow` 和 `JobsStringUtils`。`Stability` 测试依赖只用于测试。保留单库 SwiftPM、根 `JobsAllPods`、原有 Pod 名和目录。
+`byPods` 从 [Pod 声明](./.官网/Dependencies/graph.json)定位自建组件，再用 `Podfile.lock` 还原本地生产依赖。单库命令把选中的组件和本地传递依赖交给已安装的 Pods 工程批量编译。`JobsBluetooth` 会同时构建 `JobsBlock`、`JobsOCDefs`、`JobsGetWindow` 和 `JobsStringUtils`。`Stability` 测试依赖只用于测试。保留单库 SwiftPM、根 `JobsAllPods`、原有 Pod 名和目录。
 
 [根目标](./BUILD.bazel)由 [工作区命令](./Bazel/workspace.rb)调用原有工具。`prepare` 原样转交 `pod install` 的参数、环境和交互，保留安装钩子。`app` 和 `tests` 默认使用原工作区的 Debug 模拟器配置，保留 Build Phases，跳过 IPA 快照。测试使用模拟器临时签名，只执行 `JobsOCBaseConfigDemoTests`。可用 `JOBS_STABILITY_SIMULATOR` 指定模拟器 UDID。若在这两个命令的 `--` 后传入参数，请提供完整的 `xcodebuild` 参数。`stability` 将参数转交原稳定性脚本，`--audit-only` 只检查配置。
 
@@ -727,7 +729,7 @@ JobsIconfont 只暴露语义资源，远程地址、字体名称与 Unicode 均�
 | `pod install` 启动及成功退出 | [本地 Swift Package 清单生成](./Scripts/ScriptsByPods/jobs_podspec_to_spm.rb/README.md) | 基础、完整和无交互安装均同步运行。启动读取现有沙盒，成功退出后根据本次锁文件刷新本地适配包、单库清单和根汇总包。[生成清单](<./.项目相关报告/本地 Swift Package 生成清单.md>)记录各库的适配状态。摘要写入安装终端，生成失败仅告警 |
 | `pod install` / `pod update` 读取 Podfile 时，公共 Specs 选源前 | [CocoaPods 网络适配](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods网络适配.command/README.md>)同步探测并注册归档回退 | 验证当前链路与已有代理，供本次下载继承；只有已审发布请求可在 Git 网络失败后回退官方归档，不写独立持久配置 |
 | `pod install` / `pod update` 读取 Podfile 时，`source` 声明前 | [CocoaPods 源自动选择](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🌐CocoaPods源自动选择.command/README.md>)同步测速 | 测试当前网络并决定本次公共 Specs 源；结果与理由写入系统临时日志 |
-| `pod install` 或 `pod update` 成功退出 | [依赖数据生成器](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/README.md>) | `post_integrate` 登记退出回调，等待锁文件写入。基础与完整流程均在当前 Ruby 进程中同步[官网依赖图谱](./官网/Dependencies/graph.json)，异常只告警 |
+| `pod install` 或 `pod update` 成功退出 | [依赖数据生成器](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/README.md>) | `post_integrate` 登记退出回调，等待锁文件写入。基础与完整流程均在当前 Ruby 进程中同步[官网依赖图谱](./.官网/Dependencies/graph.json)，异常只告警 |
 | 工程集成完成后，`post_integrate` | [Podfile](./Podfile) 的 `protect_jobs_host_privacy_manifest` | 基础与完整模式均同步校验主 App 的 [隐私清单](./JobsOCBaseConfigDemo/启动配置/PrivacyInfo.xcprivacy)，并在宿主 Pods 资源脚本末尾维护唯一恢复段。构建时在 Pods 复制资源后将宿主清单复制回 App，归档安装时同步恢复安装目录。宿主资源脚本存在但清单缺失时，安装钩子或构建脚本向当前日志报错并中止 |
 | `pod install` 集成完成后，`post_integrate` | [恢复 PIF 构建会话](<./Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】🧹恢复Xcode PIF构建会话.command/README.md>) 的 `--pod-install-hook` | 遇到活动构建时最多等待 30 秒。空闲后同步回收当前用户在所选 Xcode 中的空闲 GUI 构建服务，并用 `xcodebuild -list` 验证工作区。等待超时或恢复失败时安装返回非零，诊断写入系统临时目录 |
 | PIF 流程结束后，同一前台收尾 | [CodeGraph 初始化脚本](./Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】codegraph_init.command/【MacOS】codegraph_init.command) | 完整工具链体检、经确认补齐缺失组件、建立 / 更新代码地图并导出 Markdown；等待结束并显示真实状态，工程锁避免并发更新 |
@@ -742,7 +744,7 @@ JobsIconfont 只暴露语义资源，远程地址、字体名称与 Unicode 均�
 
 `JOBS_POD_INSTALL_HOOK`、`JOBS_SKIP_README` 和 `CODEGRAPH_AUTO_INIT` 描述可选脚本的调用上下文。CodeGraph 保留原有回车确认、取消和输入结束处理。
 
-依赖数据同步只读取普通 Podspec 与 `Podfile.lock`，保留直接、传递、版本及测试规格边界。只更新 `官网/Dependencies/graph.json` 及本机 `offline.js` 缓存，不下载绘图工具。两种模式读取同一份最终锁文件，内容相同不改写。命令失败、缺锁、`skip` 或只读模式均保留上次结果。生成器失败或缺失会在当前安装输出中告警，不阻断 CocoaPods。迁移时保留[同名脚本包](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/README.md>)。
+依赖数据同步只读取普通 Podspec 与 `Podfile.lock`，保留直接、传递、版本及测试规格边界。只更新 `.官网/Dependencies/graph.json` 及本机 `offline.js` 缓存，不下载绘图工具。两种模式读取同一份最终锁文件，内容相同不改写。命令失败、缺锁、`skip` 或只读模式均保留上次结果。生成器失败或缺失会在当前安装输出中告警，不阻断 CocoaPods。迁移时保留[同名脚本包](<./Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/README.md>)。
 
 手动选择工程时，拖入路径提示的 `←` 返回自述；Homebrew 安装位置页的 `←` 返回安装确认。返回会放弃当前页输入。 Homebrew 尚未安装时，安装位置页按 `←` 返回安装确认页，安装确认页按 `←` 返回自述。 复用已有 Homebrew 时，首次软件源更新选择也可以返回自述。已发现旧索引需要全量重建时，可在精确 `YES` 提示按 `←` 返回地图更新选择。已经尝试增量同步后出现的失败确认沿用恢复流程。
 

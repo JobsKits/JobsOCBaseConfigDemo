@@ -719,7 +719,7 @@ manager.byConfig(jobsMakeOCKeyboardConfig(^(__kindof JobsOCKeyboardConfig *confi
 ├── Scripts/ScriptsByPods/            # Podfile 调用的工程脚本
 ├── Podfile                           # 安装策略、Build Settings 与安装钩子
 ├── Podfile.deps                      # 按能力分组声明依赖
-├── 官网/Dependencies/graph.json      # 自动同步的依赖数据
+├── .官网/Dependencies/graph.json      # 自动同步的依赖数据
 ├── OCDoc.md/OC工程项目框架配置方案@Jobs.md/
 └── .github/workflows/                # CI
 ```
@@ -762,7 +762,7 @@ flowchart TD
 
 - 自建 API 以当前实现和公开头为准；README、本文和 CodeSnippets 是消费说明，不是第二份实现。
 - 文件位于 `JobsByPods/` 不代表一定属于 Jobs；版权、文件头、上游路径或历史显示为第三方时仍然排除。
-- 依赖关系以 `*.podspec` 和 `官网/Dependencies/graph.json` 为证据；本文不复制一份容易漂移的全量 Pod 清单。老工程的集成关系还需对照聚合头、实际文件、Xcode 目标成员与资源拷贝阶段。
+- 依赖关系以 `*.podspec` 和 `.官网/Dependencies/graph.json` 为证据；本文不复制一份容易漂移的全量 Pod 清单。老工程的集成关系还需对照聚合头、实际文件、Xcode 目标成员与资源拷贝阶段。
 - 没有执行依赖生成流程时，不手工伪造 `Podfile.lock`、Pods 工程或依赖图谱的一致性。
 
 ## <span id="jobs-toc-heading-36" data-jobs-toc="v2">八、启动、根容器与全局 UI <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -1224,7 +1224,7 @@ header.byShowsInfo(YES)
 
 ### <span id="jobs-toc-heading-58" data-jobs-toc="v2">11.2、依赖图、CodeGraph 与 CI <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- `官网/Dependencies/graph.json` 在安装或更新成功后同步，声明图包含测试规格。结合锁定关系、`specs[].testOnly` 与实际使用点判定影响。老工程的直接集成关系以主工程和实际调用为准。
+- `.官网/Dependencies/graph.json` 在安装或更新成功后同步，声明图包含测试规格。结合锁定关系、`specs[].testOnly` 与实际使用点判定影响。老工程的直接集成关系以主工程和实际调用为准。
 - 仓库存在 `.codegraph/` 时，理解符号、调用路径和改动影响优先使用 CodeGraph；索引不能替代编译器和测试。
 - 从 [工程辅助脚本](../../Scripts/ScriptsByPods/README.md) 查找当前工程实际提供的依赖分析、边界审计与自动化测试入口，按各脚本 README 的适用条件执行。
 - GitHub Actions 通过 workspace + App Scheme 构建 iOS Simulator，并独立生成 OC 协议关系图。

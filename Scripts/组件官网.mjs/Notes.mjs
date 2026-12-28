@@ -70,6 +70,24 @@ export function organize({html,meta}){
           (key==='首页'&&v==='组件官网'&&row.querySelector('a[href="#top"]')))row.remove()
     }
   }
+  // 去重后才改正文，保留链接、代码、部署目标和实测版本。
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
+  while(walker.nextNode()){
+    const node=walker.currentNode
+    if(node.parentElement.closest('code,pre'))continue
+    const link=node.previousSibling
+    const prefix=link?.previousSibling
+    if(link?.nodeName==='A'&&link.textContent==='iOS'&&prefix?.nodeType===3&&/最低 $/.test(prefix.data)&&/^ [\d.]+/.test(node.data)){
+      prefix.data=prefix.data.replace(/最低 $/,'适用 ')
+      node.data=node.data.replace(/^ (\d+(?:\.\d+)*)/,' [$1, +∞)')
+    }
+    node.data=node.data
+      .replace(/\b(iOS|macOS|Swift|Xcode) (\d+(?:\.\d+)*)(?:\+(?![\w.])|\s*(?:及以上|或更高|以上))/g,'$1 [$2, +∞)')
+      .replace(/最低(?:支持)? iOS (\d+(?:\.\d+)*)/g,'适用 iOS [$1, +∞)')
+      .replace(/最低(?:要求|支持声明为) iOS([\d.]+)／([Mm]acOS)([\d.]+)/g,'支持 iOS [$1, +∞)／$2 [$3, +∞)')
+      // 跨大版本的说明包含末版的全部小版本。
+      .replace(/\biOS (\d+)–(\d+)(?![\d.])/g,(_,start,end)=>'iOS ['+start+', '+(Number(end)+1)+')')
+  }
   // 空锚点通常紧挨在源码节标题之前，必须跟随新标题一同移动。
   const parts=[]
   let part={title:'',nodes:[],anchors:[]},pending=[]

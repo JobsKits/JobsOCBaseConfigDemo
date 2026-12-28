@@ -27,7 +27,7 @@ jobs:
       - name: Verify project dependency data
         run: |
           ruby 'Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工程依赖关系.command/generate_graph.rb/generate_graph.rb' --root . --check
-          node 官网/Tools/site.mjs --check
+          node .官网/Tools/site.mjs --check
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.ref == 'refs/heads/main' && 'byPods' || 'main' }}
@@ -35,6 +35,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             JobsByPods
+            .官网
             官网
       - name: Export component sites and check links
         shell: bash
@@ -48,9 +49,11 @@ jobs:
           OTHER: ${{ github.ref == 'refs/heads/main' && 'byPods' || 'main' }}
         run: |
           set -euo pipefail
-          node 官网/Tools/site.mjs --export "$RUNNER_TEMP/site/$CURRENT"
-          if [[ -f paired/官网/index.html ]]; then
-            (cd paired && node 官网/Tools/site.mjs --export "$RUNNER_TEMP/site/$OTHER")
+          node .官网/Tools/site.mjs --export "$RUNNER_TEMP/site/$CURRENT"
+          paired_site=.官网
+          if [[ ! -d paired/JobsByPods/.官网 ]]; then paired_site=官网; fi
+          if [[ -f "paired/$paired_site/index.html" ]]; then
+            (cd paired && node "$paired_site/Tools/site.mjs" --export "$RUNNER_TEMP/site/$OTHER")
           fi
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

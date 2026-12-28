@@ -12854,38 +12854,6 @@
       ]
     },
     {
-      "id": "JobsOCMarkdownDocumentDemoVC.1ba4f5577de699f2136d648fd7fb1182345124e83396c77760ee1d254e0ec80c",
-      "title": "Graph Report - JobsOCBaseConfigDemo@ByPods (2026-06-04)",
-      "source": "graphify-out/GRAPH_REPORT.md",
-      "implementationSource": "JobsOCBaseConfigDemo/业务逻辑/功能模块/Demo@JobsOCMarkdown/JobsOCMarkdownDocumentsDemoVC/JobsOCMarkdownDocumentsDemoVC.m",
-      "documentPath": "graphify-out/GRAPH_REPORT.md",
-      "documentID": "1ba4f5577de699f2136d648fd7fb1182345124e83396c77760ee1d254e0ec80c",
-      "className": "JobsOCMarkdownDocumentDemoVC",
-      "kind": "page",
-      "parentRoute": "JobsOCMarkdownDocumentsDemoVC",
-      "navigationSteps": [
-        {
-          "kind": "type",
-          "target": "id:jobs.coverage.markdown.search",
-          "value": "graphify-out/GRAPH_REPORT.md"
-        },
-        {
-          "kind": "pressReturn",
-          "target": "id:jobs.coverage.markdown.search"
-        },
-        {
-          "kind": "tap",
-          "target": "id:jobs.coverage.open.JobsOCMarkdownDocumentDemoVC.1ba4f5577de699f2136d648fd7fb1182345124e83396c77760ee1d254e0ec80c"
-        },
-        {
-          "kind": "expect",
-          "target": "id:jobs.coverage.page.JobsOCMarkdownDocumentDemoVC",
-          "attribute": "value",
-          "value": "document:1ba4f5577de699f2136d648fd7fb1182345124e83396c77760ee1d254e0ec80c"
-        }
-      ]
-    },
-    {
       "id": "JobsOCMarkdownDocumentDemoVC.3eeb1c04b369ced6100ef844f8c997707452bd43f1f01e8e9dadb8897c9f6c34",
       "title": "OC新工程 App骨架功能盘点",
       "source": ".项目相关报告/App骨架功能盘点.md",
@@ -13743,7 +13711,6 @@
     "Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】🧪iOS自动巡检.command/README.md": "0bed334e765fae86fe4c9bc339badd32dadfbb7cec829e1380995cde347d5551",
     "Scripts/ScriptsByPods/自动化测试相关脚本/【MacOS】🧹恢复Xcode PIF构建会话.command/README.md": "59c3086cc05111210ef011f8066aec5f4efe63441848e9dbbebd3f218d1bae66",
     "fastlane/README.md": "dd992406d11d557654d8bdbfa437efa59961e7d43948340f580ce35c9f216f9b",
-    "graphify-out/GRAPH_REPORT.md": "92595687f60489e5af4df982ae04ac053ee04e44a02d10b8de5892c6342090aa",
     ".项目相关报告/App骨架功能盘点.md": "cea64a428a164ab449751a97fec9f6628db3f7f98bf707f428447079394d3c95",
     ".项目相关报告/JobsByPods升级实施与编译验证.md": "95ddd22448221a56b6e788c5597ec2073df70b462f871450c03896c5b2eada76",
     ".项目相关报告/JobsByPods自建Pod稳定性与升级评估报告.md": "97bebe385ec75f04c2769552aaca1600de90b1f4f36763cc288a6410e744ca3b"

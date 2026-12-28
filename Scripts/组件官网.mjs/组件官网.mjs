@@ -35,14 +35,14 @@ let failures=0
 try {
   for(const dir of dirs){
     try{
-      const file=join(dir,'README.md'),out=join(dir,'官网')
+      const file=join(dir,'README.md'),out=join(dir,'.官网')
       if(!['JobsByPods','JobsByPubs'].includes(basename(dirname(dir)))||
           /^ManualBy/.test(basename(dir))||lstatSync(dir).isSymbolicLink()||
           (existsSync(out)&&lstatSync(out).isSymbolicLink()))throw Error('组件边界不符')
       const rules=readdirSync(dir).filter(name=>/^agents?\.md$/i.test(name))
       if(rules.length!==1||rules[0]!=='AGENTS.md')throw Error('组件根目录应只保留 AGENTS.md 作为 AI 维护规约')
       const guide=read(join(dir,'AGENTS.md'))
-      if(!guide.includes('./官网/index.html')||!guide.includes('./README.md'))throw Error('请在 AGENTS.md 中核对组件官网与 README 链接')
+      if(!guide.includes('./.官网/index.html')||!guide.includes('./README.md'))throw Error('请在 AGENTS.md 中核对组件官网与 README 链接')
       const before=read(file)
       const m=component(dir,inputs(before))
       const md=lineCount(before.replace(block,()=>m.markdown))
@@ -70,7 +70,7 @@ if(!failures){
   const catalogs=new Set()
   if(dirs.some(dir=>dirname(dir)===base))catalogs.add(base)
   for(const path of catalogs){
-    const {buildCatalog}=await import(pathToFileURL(join(path,'官网','生成目录.mjs')).href)
+    const {buildCatalog}=await import(pathToFileURL(join(path,'.官网','生成目录.mjs')).href)
     buildCatalog(values.check)
   }
 }

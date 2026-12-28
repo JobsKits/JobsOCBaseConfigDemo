@@ -261,6 +261,8 @@ class JobsMarkdownPackager
     '.git',
     '.gitkeep',
     '.codegraph',
+    'graphify-out',
+    '.graphify-out',
     '.dart_tool',
     '.build',
     '.jobs-bazel-cache',

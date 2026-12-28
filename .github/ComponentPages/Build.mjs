@@ -13,12 +13,15 @@ const home=join(target,'index.html')
 if(current.platform==='Swift'){
   assert(existsSync(home),'请先构建 Swift 主站')
 }else if(current.platform==='OC'){
-  const paired=exportSites(realpathSync(join(host,'paired')),target)
+  // 两条分支可以分批迁移，配对分支沿用其实际目录。
+  const pairedRoot=realpathSync(join(host,'paired'))
+  const pairedSite=existsSync(join(pairedRoot,'JobsByPods','.官网'))?'.官网':'官网'
+  const paired=exportSites(pairedRoot,target,pairedSite)
   assert.equal(paired.platform,'OC')
   assert.notEqual(paired.branch,current.branch)
   console.log(paired)
   const cards=[current,paired].sort((a,b)=>b.local-a.local).map(({branch,route,manual,local})=>
-    '<a href="./'+(existsSync(join(branch===current.branch?host:join(host,'paired'),'官网/index.html'))?branch+'/':route)+'"><strong>'+branch+' <span>↗</span></strong><small>'+
+    '<a href="./'+(existsSync(join(host,branch===current.branch?'.官网':'paired/'+pairedSite,'index.html'))?branch+'/':route)+'"><strong>'+branch+' <span>↗</span></strong><small>'+
     (local?local+' 个自建组件 · ':'')+manual+' 个手工接入组件</small></a>')
   writeFileSync(home,`<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

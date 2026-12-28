@@ -33,6 +33,7 @@
 !Pods/**/*.pbxproj
 
 # 排除 Graphify 输出
+.graphify-out/
 graphify-out/
 
 # 排除版本控制和构建产物

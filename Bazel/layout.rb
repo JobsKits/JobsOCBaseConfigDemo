@@ -8,7 +8,7 @@ module JobsLayout
   # dependencies that the static website scanner cannot always resolve.
   def entries
     JobsRegistry.check_install
-    graph = JSON.parse(File.read('官网/Dependencies/graph.json'))
+    graph = JSON.parse(File.read('.官网/Dependencies/graph.json'))
     abort 'Unexpected Pod graph schema' unless graph.fetch('schemaVersion') == 1
     paths = Dir['JobsByPods/*@Pods/*.podspec'].reject { |path| path.start_with?('JobsByPods/ManualBy') }
     specs = graph.fetch('specs').select { |spec| paths.include?(spec.fetch('path')) }

@@ -1,3 +1,4 @@
+import {requirements} from './VersionRange.mjs'
 import {organize} from './Notes.mjs'
 import {demoFor} from './Demos.mjs'
 import {read,block} from './Component.mjs'
@@ -62,7 +63,7 @@ async function renderDiagrams(page,graphs,documentHTML) {
     c.querySelectorAll('[id]').forEach(el=>el.id='doc-'+el.id)
     c.querySelectorAll('a[href]').forEach(el=>{
       const href=el.getAttribute('href')
-      if(href==='./官网/index.html'){el.setAttribute('href','#top')} else if(href.startsWith('#')){
+      if(href==='./.官网/index.html'){el.setAttribute('href','#top')} else if(href.startsWith('#')){
         el.setAttribute('href',href==='#前言'?'#top':href==='#🔚'?'#bottom':href==='#component-guide'?'#install':'#doc-'+href.slice(1))
       } else if(/^https?:\/\//.test(href)||!/^(?:\/|[a-z]+:)/i.test(href)){
         if(!href.startsWith('http')) el.setAttribute('href','../'+href)
@@ -113,13 +114,13 @@ function dependencyList(links){
 
 function environment(m){
   const cards=[[m.version,'组件版本']]
-  for(const constraint of m.runtime.split(' · ')){
+  for(const constraint of requirements(m.runtime).split(' · ')){
     const [platform,...range]=constraint.split(' ')
-    cards.push([range.join(' ').replace(' 及以上','+'),platform==='iOS'?'最低 iOS 版本':platform+' 版本'])
+    cards.push([range.join(' '),platform+' 版本'])
   }
   cards.push([String(m.deps.length),'清单依赖数'])
   return `<div class="facts">${cards.map(([value,label])=>`<div><strong>${esc(value)}</strong>${esc(label)}</div>`).join('')}</div>
-<div class="conditions"><p><b>运行条件</b>${esc(m.variant||m.runtime)}</p>
+<div class="conditions"><p><b>运行条件</b>${esc(requirements(m.variant||m.runtime))}</p>
 ${dependencyList(m.links)}
 <p id="storage"><b>数据库与版本</b>${esc(m.storage)}</p></div>`
 }
