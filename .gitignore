@@ -102,3 +102,7 @@ graphify-out/
 # Generated native simulator project and local Bazel action cache.
 /.jobs-bazel-cache/
 /JobsOCBazel.xcodeproj/
+
+# 独立演示的锁文件与共享 Scheme。
+!/TelegramOCKitDemo/Podfile.lock
+!/TelegramOCKitDemo/TelegramOCKitDemo.xcodeproj/xcshareddata/xcschemes/TelegramOCKitDemo.xcscheme

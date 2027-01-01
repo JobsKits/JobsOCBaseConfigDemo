@@ -5,7 +5,7 @@
   "scope": "Jobs自维护Stability测试与宿主测试；不含第三方",
   "files": [
     {
-      "source": "JobsModules/FMDatabaseExtra@Pods/Tests/FMDatabaseExtraStabilityTests/FMDatabaseExtraStabilityTests.h",
+      "source": "JobsOCModules/FMDatabaseExtra@Pods/Tests/FMDatabaseExtraStabilityTests/FMDatabaseExtraStabilityTests.h",
       "destination": "Tests/ComponentStability/FMDatabaseExtra/FMDatabaseExtraStabilityTests/FMDatabaseExtraStabilityTests.h",
       "source_sha256": "31819f7cc0bb4e669bf7589d2f99b9ed22e18801a7908404a64dca32cfe877ed",
       "adaptations": [
@@ -17,7 +17,7 @@
       "destination_sha256": "43d68b6d9da2a99511629447e69668d9a8579908e08e4ac7932e28018d642019"
     },
     {
-      "source": "JobsModules/FMDatabaseExtra@Pods/Tests/FMDatabaseExtraStabilityTests/FMDatabaseExtraStabilityTests.m",
+      "source": "JobsOCModules/FMDatabaseExtra@Pods/Tests/FMDatabaseExtraStabilityTests/FMDatabaseExtraStabilityTests.m",
       "destination": "Tests/ComponentStability/FMDatabaseExtra/FMDatabaseExtraStabilityTests/FMDatabaseExtraStabilityTests.m",
       "source_sha256": "c80e343216c1377e1c0d928292fe37550c533582e909e0d492ea2e7a593e4cb0",
       "adaptations": [
@@ -32,7 +32,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/FMDatabaseExtra@Pods/Tests/run_regression.rb",
+      "source": "JobsOCModules/FMDatabaseExtra@Pods/Tests/run_regression.rb",
       "destination": "Tests/ComponentStability/FMDatabaseExtra/run_regression.rb",
       "source_sha256": "ae3441eafdabe94190a8bc35796433ba2ba8b0a62cd7e78c5e3f1fea2dad29f4",
       "adaptations": [
@@ -44,7 +44,7 @@
       "destination_sha256": "cfe1ea5f0e546e3f90314e6d55a95624f8a88689e65e57956831010a2b0e9653"
     },
     {
-      "source": "JobsModules/FileFolderHandleTool@Pods/Tests/FileFolderHandleToolStabilityTests/FileFolderHandleToolStabilityTests.h",
+      "source": "JobsOCModules/FileFolderHandleTool@Pods/Tests/FileFolderHandleToolStabilityTests/FileFolderHandleToolStabilityTests.h",
       "destination": "Tests/ComponentStability/FileFolderHandleTool/FileFolderHandleToolStabilityTests/FileFolderHandleToolStabilityTests.h",
       "source_sha256": "6360d4fc779da04f6ce873a05577b58133257ce752bf2016b58f0ec0ef5a70f5",
       "adaptations": [
@@ -56,7 +56,7 @@
       "destination_sha256": "bc8b1ebb9de18015fa2b276aea3ce9cdac053f904d592bf4ab36b45a8a6715f5"
     },
     {
-      "source": "JobsModules/FileFolderHandleTool@Pods/Tests/FileFolderHandleToolStabilityTests/FileFolderHandleToolStabilityTests.m",
+      "source": "JobsOCModules/FileFolderHandleTool@Pods/Tests/FileFolderHandleToolStabilityTests/FileFolderHandleToolStabilityTests.m",
       "destination": "Tests/ComponentStability/FileFolderHandleTool/FileFolderHandleToolStabilityTests/FileFolderHandleToolStabilityTests.m",
       "source_sha256": "73fdc6c1616ab754780b9b11ee24a33643dc5c838d204668120e2fa5230c9816",
       "adaptations": [
@@ -72,7 +72,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsAPIs@Pods/Tests/JobsAPIRequestConstraintFixture/JobsAPIRequestConstraintFixture.h",
+      "source": "JobsOCModules/JobsAPIs@Pods/Tests/JobsAPIRequestConstraintFixture/JobsAPIRequestConstraintFixture.h",
       "destination": "Tests/ComponentStability/JobsAPIs/JobsAPIRequestConstraintFixture/JobsAPIRequestConstraintFixture.h",
       "source_sha256": "671c1b8d1a70e1d362fdd0a83ae1a35ea9b182b453809c0495bdd4cbd20c87e9",
       "adaptations": [
@@ -84,7 +84,7 @@
       "destination_sha256": "a33fedfdada54ff4b8242786929e192ee9bcd857ce719d254d846e10e9576a59"
     },
     {
-      "source": "JobsModules/JobsAPIs@Pods/Tests/JobsAPIRequestConstraintFixture/JobsAPIRequestConstraintFixture.m",
+      "source": "JobsOCModules/JobsAPIs@Pods/Tests/JobsAPIRequestConstraintFixture/JobsAPIRequestConstraintFixture.m",
       "destination": "Tests/ComponentStability/JobsAPIs/JobsAPIRequestConstraintFixture/JobsAPIRequestConstraintFixture.m",
       "source_sha256": "6fd166942b5aa7722fc761ebe85e7ffad52016b20f16d3503b8a4bbb970f0592",
       "adaptations": [
@@ -96,7 +96,7 @@
       "destination_sha256": "6fd166942b5aa7722fc761ebe85e7ffad52016b20f16d3503b8a4bbb970f0592"
     },
     {
-      "source": "JobsModules/JobsAPIs@Pods/Tests/JobsAPIRequestProtocolFixture/JobsAPIRequestProtocolFixture.h",
+      "source": "JobsOCModules/JobsAPIs@Pods/Tests/JobsAPIRequestProtocolFixture/JobsAPIRequestProtocolFixture.h",
       "destination": "Tests/ComponentStability/JobsAPIs/JobsAPIRequestProtocolFixture/JobsAPIRequestProtocolFixture.h",
       "source_sha256": "6bdd1ea496b36b1e356530486e495dd1dcfc3d07827b3b536d3b1bf26450ceeb",
       "adaptations": [
@@ -108,7 +108,7 @@
       "destination_sha256": "6bdd1ea496b36b1e356530486e495dd1dcfc3d07827b3b536d3b1bf26450ceeb"
     },
     {
-      "source": "JobsModules/JobsAPIs@Pods/Tests/JobsAPIRequestProtocolFixture/JobsAPIRequestProtocolFixture.m",
+      "source": "JobsOCModules/JobsAPIs@Pods/Tests/JobsAPIRequestProtocolFixture/JobsAPIRequestProtocolFixture.m",
       "destination": "Tests/ComponentStability/JobsAPIs/JobsAPIRequestProtocolFixture/JobsAPIRequestProtocolFixture.m",
       "source_sha256": "76d50f69c1fdd50b5cf78ff698235745201a4aeae78f84090350dcf6d1aa8a18",
       "adaptations": [
@@ -120,7 +120,7 @@
       "destination_sha256": "76d50f69c1fdd50b5cf78ff698235745201a4aeae78f84090350dcf6d1aa8a18"
     },
     {
-      "source": "JobsModules/JobsAPIs@Pods/Tests/JobsAPIUploadConstraintFixture/JobsAPIUploadConstraintFixture.h",
+      "source": "JobsOCModules/JobsAPIs@Pods/Tests/JobsAPIUploadConstraintFixture/JobsAPIUploadConstraintFixture.h",
       "destination": "Tests/ComponentStability/JobsAPIs/JobsAPIUploadConstraintFixture/JobsAPIUploadConstraintFixture.h",
       "source_sha256": "5c25e487af97693587ca2687a4f2d3bf4a689a3613ccd5e5fe434a63bbd8ade1",
       "adaptations": [
@@ -132,7 +132,7 @@
       "destination_sha256": "ac3c6db42cf5f4db7c1fd32c8f51697b56303356465e2510af2133fa4323b877"
     },
     {
-      "source": "JobsModules/JobsAPIs@Pods/Tests/JobsAPIUploadConstraintFixture/JobsAPIUploadConstraintFixture.m",
+      "source": "JobsOCModules/JobsAPIs@Pods/Tests/JobsAPIUploadConstraintFixture/JobsAPIUploadConstraintFixture.m",
       "destination": "Tests/ComponentStability/JobsAPIs/JobsAPIUploadConstraintFixture/JobsAPIUploadConstraintFixture.m",
       "source_sha256": "0d126217fc4addfe7488974c9f405c368aacd675e2025d79df9d03c048fffb7f",
       "adaptations": [
@@ -144,7 +144,7 @@
       "destination_sha256": "0d126217fc4addfe7488974c9f405c368aacd675e2025d79df9d03c048fffb7f"
     },
     {
-      "source": "JobsModules/JobsAPIs@Pods/Tests/JobsAPIsStabilityTests/JobsAPIsStabilityTests.h",
+      "source": "JobsOCModules/JobsAPIs@Pods/Tests/JobsAPIsStabilityTests/JobsAPIsStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsAPIs/JobsAPIsStabilityTests/JobsAPIsStabilityTests.h",
       "source_sha256": "32be86043baf1e7732f22b6b56204380bc768ee4b089283f0a0175e5b7dc6eee",
       "adaptations": [
@@ -156,7 +156,7 @@
       "destination_sha256": "f1f0d2c31bf634b6711182828adf1539dedac1cc1b335ebb59a589020f144234"
     },
     {
-      "source": "JobsModules/JobsAPIs@Pods/Tests/JobsAPIsStabilityTests/JobsAPIsStabilityTests.m",
+      "source": "JobsOCModules/JobsAPIs@Pods/Tests/JobsAPIsStabilityTests/JobsAPIsStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsAPIs/JobsAPIsStabilityTests/JobsAPIsStabilityTests.m",
       "source_sha256": "89c3c86f0a81c506482e18806a8bf8db8fc0846e62545fcb34c9f6964dae2fb0",
       "adaptations": [
@@ -185,11 +185,11 @@
 
       ],
       "destination_sha256": "3401f094c09530113b6625d320822db3841a8bd22da81af15e3e7198abced8f9",
-      "original_source": "JobsModules/JobsAppIconRibbon@Pods/Tests/run_regression.rb",
+      "original_source": "JobsOCModules/JobsAppIconRibbon@Pods/Tests/run_regression.rb",
       "current_source_sha256": "9beaa85754eb6c5ef6a1a15067c280b2177974068ddb98ca28d9314c47ec8554"
     },
     {
-      "source": "JobsModules/JobsAppTools@Pods/Tests/JobsAppToolsResetTests/JobsAppToolsResetTests.h",
+      "source": "JobsOCModules/JobsAppTools@Pods/Tests/JobsAppToolsResetTests/JobsAppToolsResetTests.h",
       "destination": "Tests/ComponentStability/JobsAppTools/JobsAppToolsResetTests/JobsAppToolsResetTests.h",
       "source_sha256": "eae906e087d99701b90f6085c099b3b1bc46bba76886eea9fb45223e5e3bfea8",
       "adaptations": [
@@ -201,7 +201,7 @@
       "destination_sha256": "2ab7cfebaaa5dc491b4f3f0a8e4db823fd0debe4cc3ada89338dc43b214156f9"
     },
     {
-      "source": "JobsModules/JobsAppTools@Pods/Tests/JobsAppToolsResetTests/JobsAppToolsResetTests.m",
+      "source": "JobsOCModules/JobsAppTools@Pods/Tests/JobsAppToolsResetTests/JobsAppToolsResetTests.m",
       "destination": "Tests/ComponentStability/JobsAppTools/JobsAppToolsResetTests/JobsAppToolsResetTests.m",
       "source_sha256": "c259d65b66ed4c9182040e4aec2717a0530cbbf1c6d86ef95345590f21944344",
       "adaptations": [
@@ -216,7 +216,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsBaseUI@Pods/Tests/JobsKeychainIdentityTests/JobsKeychainIdentityTests.h",
+      "source": "JobsOCModules/JobsBaseUI@Pods/Tests/JobsKeychainIdentityTests/JobsKeychainIdentityTests.h",
       "destination": "Tests/ComponentStability/JobsBaseUI/JobsKeychainIdentityTests/JobsKeychainIdentityTests.h",
       "source_sha256": "fe01e45faae1f0d342c203f4a3cfa4bb4240f1415e25943a438b2c4f3eea6c5d",
       "adaptations": [
@@ -228,7 +228,7 @@
       "destination_sha256": "6bd6ff177375025eec445d1d766acafcc53ed34170910bc6fcaf7610769f9805"
     },
     {
-      "source": "JobsModules/JobsBaseUI@Pods/Tests/JobsKeychainIdentityTests/JobsKeychainIdentityTests.m",
+      "source": "JobsOCModules/JobsBaseUI@Pods/Tests/JobsKeychainIdentityTests/JobsKeychainIdentityTests.m",
       "destination": "Tests/ComponentStability/JobsBaseUI/JobsKeychainIdentityTests/JobsKeychainIdentityTests.m",
       "source_sha256": "ca3460a4a2fcf1cfcd40a844d93d6cae8692207d2bc21a2b611758de8780357a",
       "adaptations": [
@@ -244,7 +244,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsBaseUI@Pods/Tests/run_regression.rb",
+      "source": "JobsOCModules/JobsBaseUI@Pods/Tests/run_regression.rb",
       "destination": "Tests/ComponentStability/JobsBaseUI/run_regression.rb",
       "source_sha256": "c4cc0b0310a61744b1fd7fa189cda4db9677a65325c9a9fbeae352abe9eb03b8",
       "adaptations": [
@@ -256,7 +256,7 @@
       "destination_sha256": "3e37c58efd9e59bba1fe169169058899d1955a770a062335fb29162ad9afcab8"
     },
     {
-      "source": "JobsModules/JobsBioKit@Pods/Tests/JobsBioKitStabilityTests/JobsBioKitStabilityTests.h",
+      "source": "JobsOCModules/JobsBioKit@Pods/Tests/JobsBioKitStabilityTests/JobsBioKitStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsBioKit/JobsBioKitStabilityTests/JobsBioKitStabilityTests.h",
       "source_sha256": "ffad6e540d51fcee4ea80b69662f050eb61f6388a0e89489e7f3e513fe6dae26",
       "adaptations": [
@@ -268,7 +268,7 @@
       "destination_sha256": "c34e7d3c2cb3e81a40b28f69b333e759dbf5fe7a9da385b4c3309ff449fe3cb1"
     },
     {
-      "source": "JobsModules/JobsBioKit@Pods/Tests/JobsBioKitStabilityTests/JobsBioKitStabilityTests.m",
+      "source": "JobsOCModules/JobsBioKit@Pods/Tests/JobsBioKitStabilityTests/JobsBioKitStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsBioKit/JobsBioKitStabilityTests/JobsBioKitStabilityTests.m",
       "source_sha256": "e74006106febee632787f3d40bfa1821950c4b1946e8aea38a79b182551441c5",
       "adaptations": [
@@ -282,7 +282,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsBitsMonitor@Pods/Tests/JobsBitsMonitorStabilityTests/JobsBitsMonitorStabilityTests.h",
+      "source": "JobsOCModules/JobsBitsMonitor@Pods/Tests/JobsBitsMonitorStabilityTests/JobsBitsMonitorStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsBitsMonitor/JobsBitsMonitorStabilityTests/JobsBitsMonitorStabilityTests.h",
       "source_sha256": "46c8fdb776b5e73b589072649edca12d52e83eba5267f64134949228636591bf",
       "adaptations": [
@@ -294,7 +294,7 @@
       "destination_sha256": "b6674c22973cedfedeedb286be2952dd9ee219cf499b786473e2b8aa116bd950"
     },
     {
-      "source": "JobsModules/JobsBitsMonitor@Pods/Tests/JobsBitsMonitorStabilityTests/JobsBitsMonitorStabilityTests.m",
+      "source": "JobsOCModules/JobsBitsMonitor@Pods/Tests/JobsBitsMonitorStabilityTests/JobsBitsMonitorStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsBitsMonitor/JobsBitsMonitorStabilityTests/JobsBitsMonitorStabilityTests.m",
       "source_sha256": "fb165050645942be0e9acaa1a2cfe30939092df5393f6dd83250484ddb089392",
       "adaptations": [
@@ -309,7 +309,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsBluetooth@Pods/Tests/JobsBluetoothStabilityTests/JobsBluetoothStabilityTests.h",
+      "source": "JobsOCModules/JobsBluetooth@Pods/Tests/JobsBluetoothStabilityTests/JobsBluetoothStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsBluetooth/JobsBluetoothStabilityTests/JobsBluetoothStabilityTests.h",
       "source_sha256": "fdb06e44f2ad9c97e26868615da3a378448ddefe03cf33c84243b1764b5559a5",
       "adaptations": [
@@ -321,7 +321,7 @@
       "destination_sha256": "4687c1f41c1ee3702db0846f91a0096641eb38b7a405c941a60328beb69cdb06"
     },
     {
-      "source": "JobsModules/JobsBluetooth@Pods/Tests/JobsBluetoothStabilityTests/JobsBluetoothStabilityTests.m",
+      "source": "JobsOCModules/JobsBluetooth@Pods/Tests/JobsBluetoothStabilityTests/JobsBluetoothStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsBluetooth/JobsBluetoothStabilityTests/JobsBluetoothStabilityTests.m",
       "source_sha256": "7526d7dec45b72a3af9b8497f20669744e4b6f17404ab40acb1cf99fff6a3c36",
       "adaptations": [
@@ -339,7 +339,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsBluetooth@Pods/Tests/JobsBluetoothWriteFixture/JobsBluetoothWriteFixture.h",
+      "source": "JobsOCModules/JobsBluetooth@Pods/Tests/JobsBluetoothWriteFixture/JobsBluetoothWriteFixture.h",
       "destination": "Tests/ComponentStability/JobsBluetooth/JobsBluetoothWriteFixture/JobsBluetoothWriteFixture.h",
       "source_sha256": "271c733f4757de1a4e224412c2aa50ec13bb2625bdaacaaedbadc48c95f7390f",
       "adaptations": [
@@ -351,7 +351,7 @@
       "destination_sha256": "271c733f4757de1a4e224412c2aa50ec13bb2625bdaacaaedbadc48c95f7390f"
     },
     {
-      "source": "JobsModules/JobsBluetooth@Pods/Tests/JobsBluetoothWriteFixture/JobsBluetoothWriteFixture.m",
+      "source": "JobsOCModules/JobsBluetooth@Pods/Tests/JobsBluetoothWriteFixture/JobsBluetoothWriteFixture.m",
       "destination": "Tests/ComponentStability/JobsBluetooth/JobsBluetoothWriteFixture/JobsBluetoothWriteFixture.m",
       "source_sha256": "466d51341fc21a98c8c6b17897b03be9a5f50b6f5c013a440134439016296bc0",
       "adaptations": [
@@ -363,7 +363,7 @@
       "destination_sha256": "466d51341fc21a98c8c6b17897b03be9a5f50b6f5c013a440134439016296bc0"
     },
     {
-      "source": "JobsModules/JobsByOCPods@Pods/Tests/JobsUIKitRegistrationTests/JobsRegistrationFixtureCell.xib",
+      "source": "JobsOCModules/JobsByOCPods@Pods/Tests/JobsUIKitRegistrationTests/JobsRegistrationFixtureCell.xib",
       "destination": "Tests/ComponentStability/JobsByOCPods/JobsUIKitRegistrationTests/JobsRegistrationFixtureCell.xib",
       "source_sha256": "f6015d7bab3543735c62095f940d9bb072954aa3bde04b56861abaf159fd399a",
       "adaptations": [
@@ -375,7 +375,7 @@
       "destination_sha256": "f6015d7bab3543735c62095f940d9bb072954aa3bde04b56861abaf159fd399a"
     },
     {
-      "source": "JobsModules/JobsByOCPods@Pods/Tests/JobsUIKitRegistrationTests/JobsUIKitRegistrationTests.h",
+      "source": "JobsOCModules/JobsByOCPods@Pods/Tests/JobsUIKitRegistrationTests/JobsUIKitRegistrationTests.h",
       "destination": "Tests/ComponentStability/JobsByOCPods/JobsUIKitRegistrationTests/JobsUIKitRegistrationTests.h",
       "source_sha256": "ba04cbff443ae74604f5de0d3a95d4d836b0f92898fdf6549e878ca46c722e53",
       "adaptations": [
@@ -387,7 +387,7 @@
       "destination_sha256": "4fe0e7ef62d69d88f633259bf44ca82e6ab707e880321d42d73df67561de8986"
     },
     {
-      "source": "JobsModules/JobsByOCPods@Pods/Tests/JobsUIKitRegistrationTests/JobsUIKitRegistrationTests.m",
+      "source": "JobsOCModules/JobsByOCPods@Pods/Tests/JobsUIKitRegistrationTests/JobsUIKitRegistrationTests.m",
       "destination": "Tests/ComponentStability/JobsByOCPods/JobsUIKitRegistrationTests/JobsUIKitRegistrationTests.m",
       "source_sha256": "826cd599738e2811b1739af45f273e501fe91cbf69e15186d29ef88f3335b078",
       "adaptations": [
@@ -412,7 +412,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsCallBackBlockDSL@Pods/Tests/JobsCallbackLifecycleTests/JobsCallbackLifecycleTests.h",
+      "source": "JobsOCModules/JobsCallBackBlockDSL@Pods/Tests/JobsCallbackLifecycleTests/JobsCallbackLifecycleTests.h",
       "destination": "Tests/ComponentStability/JobsCallBackBlockDSL/JobsCallbackLifecycleTests/JobsCallbackLifecycleTests.h",
       "source_sha256": "e69b25907e8b7af3e26f1ab3c7695430cf448aba16932a8c4cd4a40a4bd73969",
       "adaptations": [
@@ -424,7 +424,7 @@
       "destination_sha256": "5930e8057cb8b7f91bdcd0f1585b2a6e66e81f4afb6401e14e852c670d1022b9"
     },
     {
-      "source": "JobsModules/JobsCallBackBlockDSL@Pods/Tests/JobsCallbackLifecycleTests/JobsCallbackLifecycleTests.m",
+      "source": "JobsOCModules/JobsCallBackBlockDSL@Pods/Tests/JobsCallbackLifecycleTests/JobsCallbackLifecycleTests.m",
       "destination": "Tests/ComponentStability/JobsCallBackBlockDSL/JobsCallbackLifecycleTests/JobsCallbackLifecycleTests.m",
       "source_sha256": "79a7e3d3d8871d8d596f3539e7b5df5adab1ad46242592dd466310a2117762d0",
       "adaptations": [
@@ -439,7 +439,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsClass@Pods/Tests/JobsClassLifecycleTests/JobsClassLifecycleTests.h",
+      "source": "JobsOCModules/JobsClass@Pods/Tests/JobsClassLifecycleTests/JobsClassLifecycleTests.h",
       "destination": "Tests/ComponentStability/JobsClass/JobsClassLifecycleTests/JobsClassLifecycleTests.h",
       "source_sha256": "01aa4faf143af7d6a68ba500a17d9dcf673874ee203c9384d53ca51322455ceb",
       "adaptations": [
@@ -451,7 +451,7 @@
       "destination_sha256": "af4083db33178c015ab3c2ea8c6dbc909da5a2035de00e28f6a287bd8ed11203"
     },
     {
-      "source": "JobsModules/JobsClass@Pods/Tests/JobsClassLifecycleTests/JobsClassLifecycleTests.m",
+      "source": "JobsOCModules/JobsClass@Pods/Tests/JobsClassLifecycleTests/JobsClassLifecycleTests.m",
       "destination": "Tests/ComponentStability/JobsClass/JobsClassLifecycleTests/JobsClassLifecycleTests.m",
       "source_sha256": "479c3e804d85928ba43ef9589433be6400114f28a08de3d4b4aff638709ae2d8",
       "adaptations": [
@@ -465,7 +465,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsClockView@Pods/Tests/JobsClockViewStabilityTests/JobsClockViewStabilityTests.h",
+      "source": "JobsOCModules/JobsClockView@Pods/Tests/JobsClockViewStabilityTests/JobsClockViewStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsClockView/JobsClockViewStabilityTests/JobsClockViewStabilityTests.h",
       "source_sha256": "b7f6ff18187c97bbd2f2d196837464a29d4ccb895321064288c1ce959c4cd8c1",
       "adaptations": [
@@ -477,7 +477,7 @@
       "destination_sha256": "17b5c6d9a14a34d6cc61e9dfb722c6bc43554c157dc02c523d8b126f728f8390"
     },
     {
-      "source": "JobsModules/JobsClockView@Pods/Tests/JobsClockViewStabilityTests/JobsClockViewStabilityTests.m",
+      "source": "JobsOCModules/JobsClockView@Pods/Tests/JobsClockViewStabilityTests/JobsClockViewStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsClockView/JobsClockViewStabilityTests/JobsClockViewStabilityTests.m",
       "source_sha256": "b57fe327ed12e0217b805edab7de695488898797c91b90514fc06d3f6ce4293d",
       "adaptations": [
@@ -493,7 +493,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsCryptography@Pods/Tests/JobsCipherCompatibilityTests/JobsCipherCompatibilityTests.h",
+      "source": "JobsOCModules/JobsCryptography@Pods/Tests/JobsCipherCompatibilityTests/JobsCipherCompatibilityTests.h",
       "destination": "Tests/ComponentStability/JobsCryptography/JobsCipherCompatibilityTests/JobsCipherCompatibilityTests.h",
       "source_sha256": "802c8a93e7b2dd9e8303dbe125097041f2a78f91f5d5f7b479b75864d8aacb77",
       "adaptations": [
@@ -505,7 +505,7 @@
       "destination_sha256": "8ed4c567ce4ea1b398ebfea473f78d3b2f4bc88aba91ed42d56eda4bc96d0dee"
     },
     {
-      "source": "JobsModules/JobsCryptography@Pods/Tests/JobsCipherCompatibilityTests/JobsCipherCompatibilityTests.m",
+      "source": "JobsOCModules/JobsCryptography@Pods/Tests/JobsCipherCompatibilityTests/JobsCipherCompatibilityTests.m",
       "destination": "Tests/ComponentStability/JobsCryptography/JobsCipherCompatibilityTests/JobsCipherCompatibilityTests.m",
       "source_sha256": "7c5bc28ab2efe1bb48946659407fde60b560a63f698fc3cc9da4a565cdf2984d",
       "adaptations": [
@@ -521,7 +521,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsCryptography@Pods/Tests/run_regression.rb",
+      "source": "JobsOCModules/JobsCryptography@Pods/Tests/run_regression.rb",
       "destination": "Tests/ComponentStability/JobsCryptography/run_regression.rb",
       "source_sha256": "037b72de751775b293b0640d31631bea49259ce2138d877f7e4c180183630cbb",
       "adaptations": [
@@ -533,7 +533,7 @@
       "destination_sha256": "84964334362254a439c4743b26ab08b5fd6223d5be724de1b7fc2b3182b2d5c4"
     },
     {
-      "source": "JobsModules/JobsDebug@Pods/Tests/JobsDebugJSONTests/JobsDebugJSONTests.h",
+      "source": "JobsOCModules/JobsDebug@Pods/Tests/JobsDebugJSONTests/JobsDebugJSONTests.h",
       "destination": "Tests/ComponentStability/JobsDebug/JobsDebugJSONTests/JobsDebugJSONTests.h",
       "source_sha256": "02d70554fe60e37a54a6424858dc26262caae1fbf36cac597da3e44260660b1f",
       "adaptations": [
@@ -545,7 +545,7 @@
       "destination_sha256": "f6c2d97274ee86d6d73b91a4c6730eb5639c212ed3cb7136b9e3c0315be3fe2d"
     },
     {
-      "source": "JobsModules/JobsDebug@Pods/Tests/JobsDebugJSONTests/JobsDebugJSONTests.m",
+      "source": "JobsOCModules/JobsDebug@Pods/Tests/JobsDebugJSONTests/JobsDebugJSONTests.m",
       "destination": "Tests/ComponentStability/JobsDebug/JobsDebugJSONTests/JobsDebugJSONTests.m",
       "source_sha256": "91bc9e9ce81eefc3bba2218eb612a529d2f6bda04737b56e42d53670a4ca7375",
       "adaptations": [
@@ -560,7 +560,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsDeviceInfo@Pods/Tests/run_regression.rb",
+      "source": "JobsOCModules/JobsDeviceInfo@Pods/Tests/run_regression.rb",
       "destination": "Tests/ComponentStability/JobsDeviceInfo/run_regression.rb",
       "source_sha256": "7a3d2c177c864acb01386e6b9283615205c95970f4876d8f31d7d3e48c296e1b",
       "adaptations": [
@@ -572,7 +572,7 @@
       "destination_sha256": "fc89941c1c797f0a6c280bedda2d5fdcc282049bc1a3c5978d7275a023e68c1d"
     },
     {
-      "source": "JobsModules/JobsGetWindow@Pods/Tests/JobsWindowFixture/JobsWindowFixture.h",
+      "source": "JobsOCModules/JobsGetWindow@Pods/Tests/JobsWindowFixture/JobsWindowFixture.h",
       "destination": "Tests/ComponentStability/JobsGetWindow/JobsWindowFixture/JobsWindowFixture.h",
       "source_sha256": "49ec41b18eadd14915555278b841b98f6114ab18b9837ae32ce19676c711ca50",
       "adaptations": [
@@ -584,7 +584,7 @@
       "destination_sha256": "49ec41b18eadd14915555278b841b98f6114ab18b9837ae32ce19676c711ca50"
     },
     {
-      "source": "JobsModules/JobsGetWindow@Pods/Tests/JobsWindowFixture/JobsWindowFixture.m",
+      "source": "JobsOCModules/JobsGetWindow@Pods/Tests/JobsWindowFixture/JobsWindowFixture.m",
       "destination": "Tests/ComponentStability/JobsGetWindow/JobsWindowFixture/JobsWindowFixture.m",
       "source_sha256": "6c3c03861c35fdd658f0ab6cb4ba3224ef6d3f147a217aea1c864e2e95538dc5",
       "adaptations": [
@@ -596,7 +596,7 @@
       "destination_sha256": "6c3c03861c35fdd658f0ab6cb4ba3224ef6d3f147a217aea1c864e2e95538dc5"
     },
     {
-      "source": "JobsModules/JobsGetWindow@Pods/Tests/JobsWindowSceneFixture/JobsWindowSceneFixture.h",
+      "source": "JobsOCModules/JobsGetWindow@Pods/Tests/JobsWindowSceneFixture/JobsWindowSceneFixture.h",
       "destination": "Tests/ComponentStability/JobsGetWindow/JobsWindowSceneFixture/JobsWindowSceneFixture.h",
       "source_sha256": "941353578e22cdcde99f47cefadf684539aa51df9ebbf84473fd730f73705c32",
       "adaptations": [
@@ -608,7 +608,7 @@
       "destination_sha256": "941353578e22cdcde99f47cefadf684539aa51df9ebbf84473fd730f73705c32"
     },
     {
-      "source": "JobsModules/JobsGetWindow@Pods/Tests/JobsWindowSceneFixture/JobsWindowSceneFixture.m",
+      "source": "JobsOCModules/JobsGetWindow@Pods/Tests/JobsWindowSceneFixture/JobsWindowSceneFixture.m",
       "destination": "Tests/ComponentStability/JobsGetWindow/JobsWindowSceneFixture/JobsWindowSceneFixture.m",
       "source_sha256": "d2027030a361acf4e8c0983da574eeddfd29c4253db2910907db938f9b3dec5f",
       "adaptations": [
@@ -620,7 +620,7 @@
       "destination_sha256": "d2027030a361acf4e8c0983da574eeddfd29c4253db2910907db938f9b3dec5f"
     },
     {
-      "source": "JobsModules/JobsGetWindow@Pods/Tests/JobsWindowSelectionTests/JobsWindowSelectionTests.h",
+      "source": "JobsOCModules/JobsGetWindow@Pods/Tests/JobsWindowSelectionTests/JobsWindowSelectionTests.h",
       "destination": "Tests/ComponentStability/JobsGetWindow/JobsWindowSelectionTests/JobsWindowSelectionTests.h",
       "source_sha256": "a4fe91b2e23705b31fc0b2d4b2b121c655e53504ced579807f88ff88da56d989",
       "adaptations": [
@@ -632,7 +632,7 @@
       "destination_sha256": "bb366dc7ca2adaa1db1a5af0f09f0a10020fd6b497d12817f85ca89686d6149f"
     },
     {
-      "source": "JobsModules/JobsGetWindow@Pods/Tests/JobsWindowSelectionTests/JobsWindowSelectionTests.m",
+      "source": "JobsOCModules/JobsGetWindow@Pods/Tests/JobsWindowSelectionTests/JobsWindowSelectionTests.m",
       "destination": "Tests/ComponentStability/JobsGetWindow/JobsWindowSelectionTests/JobsWindowSelectionTests.m",
       "source_sha256": "e7eb18d05bf6246b7095222fddee5cd966b570c99910f6e703151582ced661ee",
       "adaptations": [
@@ -647,7 +647,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsIconfont@Pods/Tests/JobsIconfontLifecycleTests/JobsIconfontLifecycleTests.h",
+      "source": "JobsOCModules/JobsIconfont@Pods/Tests/JobsIconfontLifecycleTests/JobsIconfontLifecycleTests.h",
       "destination": "Tests/ComponentStability/JobsIconfont/JobsIconfontLifecycleTests/JobsIconfontLifecycleTests.h",
       "source_sha256": "adb7b33f7831d208c7cb8d63b718b805913ba094d0befe6b58cd90f6ef57ab13",
       "adaptations": [
@@ -659,7 +659,7 @@
       "destination_sha256": "5bdf028b85628cbd32d154e955e1e94ac93d223d659f20c7570e3a0a3b914554"
     },
     {
-      "source": "JobsModules/JobsIconfont@Pods/Tests/JobsIconfontLifecycleTests/JobsIconfontLifecycleTests.m",
+      "source": "JobsOCModules/JobsIconfont@Pods/Tests/JobsIconfontLifecycleTests/JobsIconfontLifecycleTests.m",
       "destination": "Tests/ComponentStability/JobsIconfont/JobsIconfontLifecycleTests/JobsIconfontLifecycleTests.m",
       "source_sha256": "e2bcc835a5ae48f262241df8921ef50a395e966608dac84facd4b321c69b68b6",
       "adaptations": [
@@ -676,7 +676,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsImageNumberView@Pods/Tests/JobsImageNumberViewStabilityTests/JobsImageNumberViewStabilityTests.h",
+      "source": "JobsOCModules/JobsImageNumberView@Pods/Tests/JobsImageNumberViewStabilityTests/JobsImageNumberViewStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsImageNumberView/JobsImageNumberViewStabilityTests/JobsImageNumberViewStabilityTests.h",
       "source_sha256": "70ad16a55f7909e0a0f24048ef391386374d0cdde73c24e88d31347194860fb9",
       "adaptations": [
@@ -688,7 +688,7 @@
       "destination_sha256": "bd0195a3eb74e2059762c8bf5fd939a19e3f08b694a73491486e38c2c972f3ee"
     },
     {
-      "source": "JobsModules/JobsImageNumberView@Pods/Tests/JobsImageNumberViewStabilityTests/JobsImageNumberViewStabilityTests.m",
+      "source": "JobsOCModules/JobsImageNumberView@Pods/Tests/JobsImageNumberViewStabilityTests/JobsImageNumberViewStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsImageNumberView/JobsImageNumberViewStabilityTests/JobsImageNumberViewStabilityTests.m",
       "source_sha256": "f7db2e89df09a5abcf331c2a9a04fcdd33d09022f0fa974d3ef82c218a98e90c",
       "adaptations": [
@@ -702,7 +702,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsImageRotation@Pods/Tests/JobsImageRotationStabilityTests/JobsImageRotationStabilityTests.h",
+      "source": "JobsOCModules/JobsImageRotation@Pods/Tests/JobsImageRotationStabilityTests/JobsImageRotationStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsImageRotation/JobsImageRotationStabilityTests/JobsImageRotationStabilityTests.h",
       "source_sha256": "cd65a562f5572ccbb2971bb2f4d76ec40b6b5ac4100f27bfdf88f4826a2ec01c",
       "adaptations": [
@@ -714,7 +714,7 @@
       "destination_sha256": "15b47b14b4808bc81cebf4c7cc3a4daf19d69263f699d9c5a0fdf5fcf248c04a"
     },
     {
-      "source": "JobsModules/JobsImageRotation@Pods/Tests/JobsImageRotationStabilityTests/JobsImageRotationStabilityTests.m",
+      "source": "JobsOCModules/JobsImageRotation@Pods/Tests/JobsImageRotationStabilityTests/JobsImageRotationStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsImageRotation/JobsImageRotationStabilityTests/JobsImageRotationStabilityTests.m",
       "source_sha256": "41ec2f79a27af157cedee9029ac601757fd13eb8c32c618d89c0b173645aeed0",
       "adaptations": [
@@ -729,7 +729,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsMarqueeView@Pods/Tests/JobsMarqueeViewStabilityTests/JobsMarqueeViewStabilityTests.h",
+      "source": "JobsOCModules/JobsMarqueeView@Pods/Tests/JobsMarqueeViewStabilityTests/JobsMarqueeViewStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsMarqueeView/JobsMarqueeViewStabilityTests/JobsMarqueeViewStabilityTests.h",
       "source_sha256": "c4c718e4517bc4e9cbc822abd75135d9825378c43e427bebce967192513fbab4",
       "adaptations": [
@@ -741,7 +741,7 @@
       "destination_sha256": "c9d81f6c6eacb422a04a39f5ec7bfb4832e32827f1bebce81c79eb945dbf635b"
     },
     {
-      "source": "JobsModules/JobsMarqueeView@Pods/Tests/JobsMarqueeViewStabilityTests/JobsMarqueeViewStabilityTests.m",
+      "source": "JobsOCModules/JobsMarqueeView@Pods/Tests/JobsMarqueeViewStabilityTests/JobsMarqueeViewStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsMarqueeView/JobsMarqueeViewStabilityTests/JobsMarqueeViewStabilityTests.m",
       "source_sha256": "46a04934ef0b4fcbf945061922c03dd6fb9934348c34c876fc049252f8190af9",
       "adaptations": [
@@ -755,7 +755,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsModel@Pods/Tests/JobsModelTimestampTests/JobsModelTimestampTests.h",
+      "source": "JobsOCModules/JobsModel@Pods/Tests/JobsModelTimestampTests/JobsModelTimestampTests.h",
       "destination": "Tests/ComponentStability/JobsModel/JobsModelTimestampTests/JobsModelTimestampTests.h",
       "source_sha256": "072ba0dee0ba4af3595d6cd829dd54b128489a8a2d65697ae9d424cedb335e90",
       "adaptations": [
@@ -767,7 +767,7 @@
       "destination_sha256": "897c74b7d46dad091e72869fac3e51f75c48c5660ba8eb14c513e31f28a4d40b"
     },
     {
-      "source": "JobsModules/JobsModel@Pods/Tests/JobsModelTimestampTests/JobsModelTimestampTests.m",
+      "source": "JobsOCModules/JobsModel@Pods/Tests/JobsModelTimestampTests/JobsModelTimestampTests.m",
       "destination": "Tests/ComponentStability/JobsModel/JobsModelTimestampTests/JobsModelTimestampTests.m",
       "source_sha256": "533bbceec7a88e88ad2e31e329ddff2d1d338011ed3039510e65f92f95057f45",
       "adaptations": [
@@ -782,7 +782,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsModel@Pods/Tests/run_regression.rb",
+      "source": "JobsOCModules/JobsModel@Pods/Tests/run_regression.rb",
       "destination": "Tests/ComponentStability/JobsModel/run_regression.rb",
       "source_sha256": "ab6766f21679b41c7849f89bd379ab1f12786eaa482d3d1e005b54e0ab7ee73d",
       "adaptations": [
@@ -794,7 +794,7 @@
       "destination_sha256": "602e043dfadd44f858871baa83bc3adf9b0b9cc01f7d91bf763599421c04a651"
     },
     {
-      "source": "JobsModules/JobsNavigationTransitionMgr@Pods/Tests/JobsNavigationTransitionMgrStabilityTests/JobsNavigationTransitionMgrStabilityTests.h",
+      "source": "JobsOCModules/JobsNavigationTransitionMgr@Pods/Tests/JobsNavigationTransitionMgrStabilityTests/JobsNavigationTransitionMgrStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsNavigationTransitionMgr/JobsNavigationTransitionMgrStabilityTests/JobsNavigationTransitionMgrStabilityTests.h",
       "source_sha256": "cccd66aa2e7bca1cdf82c5a4686e6c36fb4acc41801e6cc34837ff70dcf4ee19",
       "adaptations": [
@@ -806,7 +806,7 @@
       "destination_sha256": "768b7100a571f552b96d101bf44a9bd3755c34a8148a5d0ffceb63a360b3c5d3"
     },
     {
-      "source": "JobsModules/JobsNavigationTransitionMgr@Pods/Tests/JobsNavigationTransitionMgrStabilityTests/JobsNavigationTransitionMgrStabilityTests.m",
+      "source": "JobsOCModules/JobsNavigationTransitionMgr@Pods/Tests/JobsNavigationTransitionMgrStabilityTests/JobsNavigationTransitionMgrStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsNavigationTransitionMgr/JobsNavigationTransitionMgrStabilityTests/JobsNavigationTransitionMgrStabilityTests.m",
       "source_sha256": "6f40b242524ecef842de33c32239d52d74aa79150961bc96c87a9a85509ff071",
       "adaptations": [
@@ -822,7 +822,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsNavigationTransitionMgr@Pods/Tests/JobsNavigationTransitionMgrStabilityTests/JobsNavigationTransitionTestContext/JobsNavigationTransitionTestContext.h",
+      "source": "JobsOCModules/JobsNavigationTransitionMgr@Pods/Tests/JobsNavigationTransitionMgrStabilityTests/JobsNavigationTransitionTestContext/JobsNavigationTransitionTestContext.h",
       "destination": "Tests/ComponentStability/JobsNavigationTransitionMgr/JobsNavigationTransitionMgrStabilityTests/JobsNavigationTransitionTestContext/JobsNavigationTransitionTestContext.h",
       "source_sha256": "b436555b061e361a2bc6c43b46a32a6541e5d8b248e06a51dd6c8d6d3d527837",
       "adaptations": [
@@ -834,7 +834,7 @@
       "destination_sha256": "b436555b061e361a2bc6c43b46a32a6541e5d8b248e06a51dd6c8d6d3d527837"
     },
     {
-      "source": "JobsModules/JobsNavigationTransitionMgr@Pods/Tests/JobsNavigationTransitionMgrStabilityTests/JobsNavigationTransitionTestContext/JobsNavigationTransitionTestContext.m",
+      "source": "JobsOCModules/JobsNavigationTransitionMgr@Pods/Tests/JobsNavigationTransitionMgrStabilityTests/JobsNavigationTransitionTestContext/JobsNavigationTransitionTestContext.m",
       "destination": "Tests/ComponentStability/JobsNavigationTransitionMgr/JobsNavigationTransitionMgrStabilityTests/JobsNavigationTransitionTestContext/JobsNavigationTransitionTestContext.m",
       "source_sha256": "767e15a3a23686217866a8a6f46bba46d1cf73e2996bdc885870052499817a2c",
       "adaptations": [
@@ -846,7 +846,7 @@
       "destination_sha256": "767e15a3a23686217866a8a6f46bba46d1cf73e2996bdc885870052499817a2c"
     },
     {
-      "source": "JobsModules/JobsNetWorkTools@Pods/Tests/JobsNetWorkToolsStabilityTests/JobsNetWorkToolsStabilityTests.h",
+      "source": "JobsOCModules/JobsNetWorkTools@Pods/Tests/JobsNetWorkToolsStabilityTests/JobsNetWorkToolsStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsNetWorkTools/JobsNetWorkToolsStabilityTests/JobsNetWorkToolsStabilityTests.h",
       "source_sha256": "6b2ff039a88baf2b5d5f6dea86b28e9e9a330c5459db01d6f7bbe22a241ec397",
       "adaptations": [
@@ -858,7 +858,7 @@
       "destination_sha256": "10e72f87fa2ac7793b250737f61222c54d0e4f5edaf4272cb15b8abb67a15f3c"
     },
     {
-      "source": "JobsModules/JobsNetWorkTools@Pods/Tests/JobsNetWorkToolsStabilityTests/JobsNetWorkToolsStabilityTests.m",
+      "source": "JobsOCModules/JobsNetWorkTools@Pods/Tests/JobsNetWorkToolsStabilityTests/JobsNetWorkToolsStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsNetWorkTools/JobsNetWorkToolsStabilityTests/JobsNetWorkToolsStabilityTests.m",
       "source_sha256": "9f169aecb8e3cc6e6949608bda3817f66b61bf1d54a31f5b54018e5f4c067330",
       "adaptations": [
@@ -874,7 +874,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsOCAudioRecorder@Pods/Tests/JobsAudioPlayerInitializationFixture/JobsAudioPlayerInitializationFixture.h",
+      "source": "JobsOCModules/JobsOCAudioRecorder@Pods/Tests/JobsAudioPlayerInitializationFixture/JobsAudioPlayerInitializationFixture.h",
       "destination": "Tests/ComponentStability/JobsOCAudioRecorder/JobsAudioPlayerInitializationFixture/JobsAudioPlayerInitializationFixture.h",
       "source_sha256": "cbcf37a9e9a30a9c111d5d9525d1366b515242c08b9bc9889d8762e2aa53d508",
       "adaptations": [
@@ -886,7 +886,7 @@
       "destination_sha256": "cbcf37a9e9a30a9c111d5d9525d1366b515242c08b9bc9889d8762e2aa53d508"
     },
     {
-      "source": "JobsModules/JobsOCAudioRecorder@Pods/Tests/JobsAudioPlayerInitializationFixture/JobsAudioPlayerInitializationFixture.m",
+      "source": "JobsOCModules/JobsOCAudioRecorder@Pods/Tests/JobsAudioPlayerInitializationFixture/JobsAudioPlayerInitializationFixture.m",
       "destination": "Tests/ComponentStability/JobsOCAudioRecorder/JobsAudioPlayerInitializationFixture/JobsAudioPlayerInitializationFixture.m",
       "source_sha256": "5a43e5167beb2c54e39325c9f51764af1c515b4c6c178606ee69bd3099839e4f",
       "adaptations": [
@@ -898,7 +898,7 @@
       "destination_sha256": "5a43e5167beb2c54e39325c9f51764af1c515b4c6c178606ee69bd3099839e4f"
     },
     {
-      "source": "JobsModules/JobsOCAudioRecorder@Pods/Tests/JobsAudioRecorderInitializationFixture/JobsAudioRecorderInitializationFixture.h",
+      "source": "JobsOCModules/JobsOCAudioRecorder@Pods/Tests/JobsAudioRecorderInitializationFixture/JobsAudioRecorderInitializationFixture.h",
       "destination": "Tests/ComponentStability/JobsOCAudioRecorder/JobsAudioRecorderInitializationFixture/JobsAudioRecorderInitializationFixture.h",
       "source_sha256": "26749ea31fd6fffdb18c6d0f9b6caeb167849cc178fae3a6874e42fedc47a106",
       "adaptations": [
@@ -910,7 +910,7 @@
       "destination_sha256": "26749ea31fd6fffdb18c6d0f9b6caeb167849cc178fae3a6874e42fedc47a106"
     },
     {
-      "source": "JobsModules/JobsOCAudioRecorder@Pods/Tests/JobsAudioRecorderInitializationFixture/JobsAudioRecorderInitializationFixture.m",
+      "source": "JobsOCModules/JobsOCAudioRecorder@Pods/Tests/JobsAudioRecorderInitializationFixture/JobsAudioRecorderInitializationFixture.m",
       "destination": "Tests/ComponentStability/JobsOCAudioRecorder/JobsAudioRecorderInitializationFixture/JobsAudioRecorderInitializationFixture.m",
       "source_sha256": "4d6f42cea726d7555f8441efc198762de90876629c347f458d5a5f97c104b0ba",
       "adaptations": [
@@ -922,7 +922,7 @@
       "destination_sha256": "4d6f42cea726d7555f8441efc198762de90876629c347f458d5a5f97c104b0ba"
     },
     {
-      "source": "JobsModules/JobsOCAudioRecorder@Pods/Tests/JobsAudioSessionFixture/JobsAudioSessionFixture.h",
+      "source": "JobsOCModules/JobsOCAudioRecorder@Pods/Tests/JobsAudioSessionFixture/JobsAudioSessionFixture.h",
       "destination": "Tests/ComponentStability/JobsOCAudioRecorder/JobsAudioSessionFixture/JobsAudioSessionFixture.h",
       "source_sha256": "7753fc5e17143e96c69499b4ed457f2d7ea552794c76158e3d8bb38c46c6c339",
       "adaptations": [
@@ -934,7 +934,7 @@
       "destination_sha256": "e6cc58722eae14915a015995d5e99bf2c1603a081cb9dd479b52356ccd9015a5"
     },
     {
-      "source": "JobsModules/JobsOCAudioRecorder@Pods/Tests/JobsAudioSessionFixture/JobsAudioSessionFixture.m",
+      "source": "JobsOCModules/JobsOCAudioRecorder@Pods/Tests/JobsAudioSessionFixture/JobsAudioSessionFixture.m",
       "destination": "Tests/ComponentStability/JobsOCAudioRecorder/JobsAudioSessionFixture/JobsAudioSessionFixture.m",
       "source_sha256": "86a1bd772713e86d410a50a6a70974060149210a18778e141853ffde62d0c1e3",
       "adaptations": [
@@ -946,7 +946,7 @@
       "destination_sha256": "86a1bd772713e86d410a50a6a70974060149210a18778e141853ffde62d0c1e3"
     },
     {
-      "source": "JobsModules/JobsOCAudioRecorder@Pods/Tests/JobsOCAudioRecorderStabilityTests/JobsOCAudioRecorderStabilityTests.h",
+      "source": "JobsOCModules/JobsOCAudioRecorder@Pods/Tests/JobsOCAudioRecorderStabilityTests/JobsOCAudioRecorderStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsOCAudioRecorder/JobsOCAudioRecorderStabilityTests/JobsOCAudioRecorderStabilityTests.h",
       "source_sha256": "7c6a5cbe4bb0d7c924b208d4a68306b63016bf2fe283c6753279a1ddfbfda1b8",
       "adaptations": [
@@ -958,7 +958,7 @@
       "destination_sha256": "8a540218695db96a10f3c0e150cafe1708b381afd71f8ca2ccb9e254c6c94157"
     },
     {
-      "source": "JobsModules/JobsOCAudioRecorder@Pods/Tests/JobsOCAudioRecorderStabilityTests/JobsOCAudioRecorderStabilityTests.m",
+      "source": "JobsOCModules/JobsOCAudioRecorder@Pods/Tests/JobsOCAudioRecorderStabilityTests/JobsOCAudioRecorderStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsOCAudioRecorder/JobsOCAudioRecorderStabilityTests/JobsOCAudioRecorderStabilityTests.m",
       "source_sha256": "d0b3c765732a7e171f925652bf262a7c18ed2a03cdd3fee11bdd4d02750500d5",
       "adaptations": [
@@ -975,7 +975,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsOCAudioRecorder@Pods/Tests/run_regression.rb",
+      "source": "JobsOCModules/JobsOCAudioRecorder@Pods/Tests/run_regression.rb",
       "destination": "Tests/ComponentStability/JobsOCAudioRecorder/run_regression.rb",
       "source_sha256": "da93f4a23e569359a87005fc85678991dd2778476586369594060ab91d6fa3b4",
       "adaptations": [
@@ -987,7 +987,7 @@
       "destination_sha256": "82e8c44499ea7e7691466d156bb495f4ebe6b669709d125dd5b199a04d2cf3b7"
     },
     {
-      "source": "JobsModules/JobsOCDSL@Pods/Tests/JobsOCDSLAnimatedNumberStabilityTests/JobsOCDSLAnimatedNumberStabilityTests.h",
+      "source": "JobsOCModules/JobsOCDSL@Pods/Tests/JobsOCDSLAnimatedNumberStabilityTests/JobsOCDSLAnimatedNumberStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsOCDSL/JobsOCDSLAnimatedNumberStabilityTests/JobsOCDSLAnimatedNumberStabilityTests.h",
       "source_sha256": "dbb8af1d191b36ca0f12b94d6db5c9f74a86bbd2778183987e0203f1fe89000d",
       "adaptations": [
@@ -999,7 +999,7 @@
       "destination_sha256": "d1e11ea71394a4f3e3d474812c3693f828190cb5d5eb1c9fd525abbab4dc613a"
     },
     {
-      "source": "JobsModules/JobsOCDSL@Pods/Tests/JobsOCDSLAnimatedNumberStabilityTests/JobsOCDSLAnimatedNumberStabilityTests.m",
+      "source": "JobsOCModules/JobsOCDSL@Pods/Tests/JobsOCDSLAnimatedNumberStabilityTests/JobsOCDSLAnimatedNumberStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsOCDSL/JobsOCDSLAnimatedNumberStabilityTests/JobsOCDSLAnimatedNumberStabilityTests.m",
       "source_sha256": "b1e38b719fdd2473e67a14062b3463a1c576beb84d774e345e4410d7b4287d4d",
       "adaptations": [
@@ -1017,7 +1017,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsOCDeviceGuard@Pods/Tests/JobsOCDeviceGuardTests/JobsOCDeviceGuardTests.h",
+      "source": "JobsOCModules/JobsOCDeviceGuard@Pods/Tests/JobsOCDeviceGuardTests/JobsOCDeviceGuardTests.h",
       "destination": "Tests/ComponentStability/JobsOCDeviceGuard/JobsOCDeviceGuardTests/JobsOCDeviceGuardTests.h",
       "source_sha256": "2bd7a08368303c79a2c0288aad4ba5dad138543afeab6126042742115065a794",
       "adaptations": [
@@ -1029,7 +1029,7 @@
       "destination_sha256": "4ed3e9eccbb9e83986cdbc9066d4a2042ab44f2158c368804bd1541a9963a346"
     },
     {
-      "source": "JobsModules/JobsOCDeviceGuard@Pods/Tests/JobsOCDeviceGuardTests/JobsOCDeviceGuardTests.m",
+      "source": "JobsOCModules/JobsOCDeviceGuard@Pods/Tests/JobsOCDeviceGuardTests/JobsOCDeviceGuardTests.m",
       "destination": "Tests/ComponentStability/JobsOCDeviceGuard/JobsOCDeviceGuardTests/JobsOCDeviceGuardTests.m",
       "source_sha256": "705fa932dab59dfa7c4f23166d33627b942afc7f9a167bf4e67fcab460d0dfd8",
       "adaptations": [
@@ -1049,7 +1049,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsOCExcel@Pods/Tests/JobsOCExcelStabilityTests/JobsOCExcelStabilityTests.h",
+      "source": "JobsOCModules/JobsOCExcel@Pods/Tests/JobsOCExcelStabilityTests/JobsOCExcelStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsOCExcel/JobsOCExcelStabilityTests/JobsOCExcelStabilityTests.h",
       "source_sha256": "11ba0ea4cc0a42d0aebbfac14a4827365c146cc995fb34188fe20407cdabb29c",
       "adaptations": [
@@ -1061,7 +1061,7 @@
       "destination_sha256": "31fd00df139c39930d97b0cb20c98eaa3d9b7524b43dfdef27ab0c60181be1f3"
     },
     {
-      "source": "JobsModules/JobsOCExcel@Pods/Tests/JobsOCExcelStabilityTests/JobsOCExcelStabilityTests.m",
+      "source": "JobsOCModules/JobsOCExcel@Pods/Tests/JobsOCExcelStabilityTests/JobsOCExcelStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsOCExcel/JobsOCExcelStabilityTests/JobsOCExcelStabilityTests.m",
       "source_sha256": "d59a6ed6228707491b88c74abbe3259606faf7efe7a3f16aa17cf92f405e4fa7",
       "adaptations": [
@@ -1077,7 +1077,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsOCKeyboardMgr@Pods/Tests/JobsOCKeyboardMgrStabilityTests/JobsOCKeyboardMgrStabilityTests.h",
+      "source": "JobsOCModules/JobsOCKeyboardMgr@Pods/Tests/JobsOCKeyboardMgrStabilityTests/JobsOCKeyboardMgrStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsOCKeyboardMgr/JobsOCKeyboardMgrStabilityTests/JobsOCKeyboardMgrStabilityTests.h",
       "source_sha256": "23fb7cf0303083fa815494406e139982255486a771ce0853eadcaf41e1f1e00f",
       "adaptations": [
@@ -1089,7 +1089,7 @@
       "destination_sha256": "7f938c69831a43b1e9c52ac0605fd1c346a87b5f7b08f0d40c93cff105876669"
     },
     {
-      "source": "JobsModules/JobsOCKeyboardMgr@Pods/Tests/JobsOCKeyboardMgrStabilityTests/JobsOCKeyboardMgrStabilityTests.m",
+      "source": "JobsOCModules/JobsOCKeyboardMgr@Pods/Tests/JobsOCKeyboardMgrStabilityTests/JobsOCKeyboardMgrStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsOCKeyboardMgr/JobsOCKeyboardMgrStabilityTests/JobsOCKeyboardMgrStabilityTests.m",
       "source_sha256": "71d0859a4f1a69a2a3871a86f1228f2a29269f11e41cfd92a3d9b734ddcf5832",
       "adaptations": [
@@ -1103,7 +1103,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsOCMarkdown@Pods/Tests/JobsOCMarkdownStabilityTests/JobsOCMarkdownStabilityTests.h",
+      "source": "JobsOCModules/JobsOCMarkdown@Pods/Tests/JobsOCMarkdownStabilityTests/JobsOCMarkdownStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsOCMarkdown/JobsOCMarkdownStabilityTests/JobsOCMarkdownStabilityTests.h",
       "source_sha256": "26e603d167e8cbcfb06999209d119fd2c1ad56edb901f0e898ec2aef9b7e2fb4",
       "adaptations": [
@@ -1115,7 +1115,7 @@
       "destination_sha256": "3021cfacaa25d90ea26cbcbdf75d058d51df5331812825003027d4c504877ee5"
     },
     {
-      "source": "JobsModules/JobsOCMarkdown@Pods/Tests/JobsOCMarkdownStabilityTests/JobsOCMarkdownStabilityTests.m",
+      "source": "JobsOCModules/JobsOCMarkdown@Pods/Tests/JobsOCMarkdownStabilityTests/JobsOCMarkdownStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsOCMarkdown/JobsOCMarkdownStabilityTests/JobsOCMarkdownStabilityTests.m",
       "source_sha256": "a9d6c53f9ea2f93b25cf494dd6f39d9ecf221ddcacbf8bfba09723658711c775",
       "adaptations": [
@@ -1130,7 +1130,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsOCNumberStepper@Pods/Tests/JobsOCNumberStepperStabilityTests/JobsOCNumberStepperStabilityTests.h",
+      "source": "JobsOCModules/JobsOCNumberStepper@Pods/Tests/JobsOCNumberStepperStabilityTests/JobsOCNumberStepperStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsOCNumberStepper/JobsOCNumberStepperStabilityTests/JobsOCNumberStepperStabilityTests.h",
       "source_sha256": "441f213353f6f73dc4fe647bb05c8146a95f0ee6a9f645710df29dbf35759701",
       "adaptations": [
@@ -1142,7 +1142,7 @@
       "destination_sha256": "74c2550b10c5fadfc7891104808919f016709e85a5bc625f1385739e528a85b9"
     },
     {
-      "source": "JobsModules/JobsOCNumberStepper@Pods/Tests/JobsOCNumberStepperStabilityTests/JobsOCNumberStepperStabilityTests.m",
+      "source": "JobsOCModules/JobsOCNumberStepper@Pods/Tests/JobsOCNumberStepperStabilityTests/JobsOCNumberStepperStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsOCNumberStepper/JobsOCNumberStepperStabilityTests/JobsOCNumberStepperStabilityTests.m",
       "source_sha256": "58f55aa143c9b25be305756a496b9aa7ac43d5fa8340e821cd6778306f441e39",
       "adaptations": [
@@ -1156,7 +1156,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsOCPatch@Pods/Tests/JobsPatchRollbackTests/JobsPatchRollbackTests.h",
+      "source": "JobsOCModules/JobsOCPatch@Pods/Tests/JobsPatchRollbackTests/JobsPatchRollbackTests.h",
       "destination": "Tests/ComponentStability/JobsOCPatch/JobsPatchRollbackTests/JobsPatchRollbackTests.h",
       "source_sha256": "38cf3809d3edb5882f7a592d2778eced5caa000c0ceb4ec6c366082b36380c6b",
       "adaptations": [
@@ -1168,7 +1168,7 @@
       "destination_sha256": "ab4699b82f5fa5f40723203f9d33d6f687cbf55d084cc85382836aa57f6bb828"
     },
     {
-      "source": "JobsModules/JobsOCPatch@Pods/Tests/JobsPatchRollbackTests/JobsPatchRollbackTests.m",
+      "source": "JobsOCModules/JobsOCPatch@Pods/Tests/JobsPatchRollbackTests/JobsPatchRollbackTests.m",
       "destination": "Tests/ComponentStability/JobsOCPatch/JobsPatchRollbackTests/JobsPatchRollbackTests.m",
       "source_sha256": "d1e606f37ae364cc838e578cee345aec0e733ed5feeed754bb81d4993a6a8a68",
       "adaptations": [
@@ -1186,7 +1186,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsOCRefresher@Pods/Tests/JobsOCRefresherStabilityTests/JobsOCRefresherStabilityTests.h",
+      "source": "JobsOCModules/JobsOCRefresher@Pods/Tests/JobsOCRefresherStabilityTests/JobsOCRefresherStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsOCRefresher/JobsOCRefresherStabilityTests/JobsOCRefresherStabilityTests.h",
       "source_sha256": "ba023051938b99f7c1e5a0bd06d01fe0e87c7399224edf0563d6892cacc1dd5a",
       "adaptations": [
@@ -1198,7 +1198,7 @@
       "destination_sha256": "ad3f815ef5984ba0bbf0ba0e2f5e62132b14db79d7f7a554ea78cb1f60647637"
     },
     {
-      "source": "JobsModules/JobsOCRefresher@Pods/Tests/JobsOCRefresherStabilityTests/JobsOCRefresherStabilityTests.m",
+      "source": "JobsOCModules/JobsOCRefresher@Pods/Tests/JobsOCRefresherStabilityTests/JobsOCRefresherStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsOCRefresher/JobsOCRefresherStabilityTests/JobsOCRefresherStabilityTests.m",
       "source_sha256": "2f6edbf3da7e8968a2b504d330718ed423fb547d38809f560d76e2daa43d2d77",
       "adaptations": [
@@ -1214,7 +1214,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsOCRuntimeKits@Pods/Tests/JobsRuntimeSafetyTests/JobsRuntimeSafetyTests.h",
+      "source": "JobsOCModules/JobsOCRuntimeKits@Pods/Tests/JobsRuntimeSafetyTests/JobsRuntimeSafetyTests.h",
       "destination": "Tests/ComponentStability/JobsOCRuntimeKits/JobsRuntimeSafetyTests/JobsRuntimeSafetyTests.h",
       "source_sha256": "56464124c977d0d02e9007e8ea5d76abe3b8ec1990fe19e834d222f6e42f2e66",
       "adaptations": [
@@ -1226,7 +1226,7 @@
       "destination_sha256": "468894fc8b4ef327ad9f29267cc12eb8dc5491748a0594d2be6cdd2dce3916f7"
     },
     {
-      "source": "JobsModules/JobsOCRuntimeKits@Pods/Tests/JobsRuntimeSafetyTests/JobsRuntimeSafetyTests.m",
+      "source": "JobsOCModules/JobsOCRuntimeKits@Pods/Tests/JobsRuntimeSafetyTests/JobsRuntimeSafetyTests.m",
       "destination": "Tests/ComponentStability/JobsOCRuntimeKits/JobsRuntimeSafetyTests/JobsRuntimeSafetyTests.m",
       "source_sha256": "95608b20a6bf7ff482081fad81ff9a35900bba4a8da03011a4138f48ea9801fd",
       "adaptations": [
@@ -1243,7 +1243,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsOCRuntimeKits@Pods/Tests/run_regression.rb",
+      "source": "JobsOCModules/JobsOCRuntimeKits@Pods/Tests/run_regression.rb",
       "destination": "Tests/ComponentStability/JobsOCRuntimeKits/run_regression.rb",
       "source_sha256": "2d2f11b78846242d243c07009500dcffc70b9d4f4506dca2250ed2fe67657d80",
       "adaptations": [
@@ -1255,7 +1255,7 @@
       "destination_sha256": "12a84a6f3f0fa47495069189ebe8f388399c214c4a4d1b039991c9378263217f"
     },
     {
-      "source": "JobsModules/JobsOCSearcher@Pods/Tests/JobsOCSearcherStabilityTests/JobsOCSearcherStabilityTests.h",
+      "source": "JobsOCModules/JobsOCSearcher@Pods/Tests/JobsOCSearcherStabilityTests/JobsOCSearcherStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsOCSearcher/JobsOCSearcherStabilityTests/JobsOCSearcherStabilityTests.h",
       "source_sha256": "278c4b322083f2dcc022e7291cee4b99b4bd7d4fe7c52bfda310e8812425f86c",
       "adaptations": [
@@ -1267,7 +1267,7 @@
       "destination_sha256": "278c4b322083f2dcc022e7291cee4b99b4bd7d4fe7c52bfda310e8812425f86c"
     },
     {
-      "source": "JobsModules/JobsOCSearcher@Pods/Tests/JobsOCSearcherStabilityTests/JobsOCSearcherStabilityTests.m",
+      "source": "JobsOCModules/JobsOCSearcher@Pods/Tests/JobsOCSearcherStabilityTests/JobsOCSearcherStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsOCSearcher/JobsOCSearcherStabilityTests/JobsOCSearcherStabilityTests.m",
       "source_sha256": "51fabe891d8a0d8e7b4f59d2291544f99d5464331491425407e7ca827737b7c3",
       "adaptations": [
@@ -1286,7 +1286,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsOCSkeletonView@Pods/Tests/JobsOCSkeletonViewStabilityTests/JobsOCSkeletonViewStabilityTests.h",
+      "source": "JobsOCModules/JobsOCSkeletonView@Pods/Tests/JobsOCSkeletonViewStabilityTests/JobsOCSkeletonViewStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsOCSkeletonView/JobsOCSkeletonViewStabilityTests/JobsOCSkeletonViewStabilityTests.h",
       "source_sha256": "8acca1fc66e59a88a26906d64991d7b8975f33b99dfb217b2cf9f6f4ce4d31f4",
       "adaptations": [
@@ -1298,7 +1298,7 @@
       "destination_sha256": "27a78b0604a234d537e4c6ce608d19ce72ce5181acf2ff1a3f26e10a8db7f6df"
     },
     {
-      "source": "JobsModules/JobsOCSkeletonView@Pods/Tests/JobsOCSkeletonViewStabilityTests/JobsOCSkeletonViewStabilityTests.m",
+      "source": "JobsOCModules/JobsOCSkeletonView@Pods/Tests/JobsOCSkeletonViewStabilityTests/JobsOCSkeletonViewStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsOCSkeletonView/JobsOCSkeletonViewStabilityTests/JobsOCSkeletonViewStabilityTests.m",
       "source_sha256": "83dfd7329b4e5ea2daa5c19763f2474afa17ce47a0047e031e47405b94fe1c75",
       "adaptations": [
@@ -1312,7 +1312,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsOCSnowflake@Pods/Tests/JobsOCSnowflakeStabilityTests/JobsOCSnowflakeStabilityTests.h",
+      "source": "JobsOCModules/JobsOCSnowflake@Pods/Tests/JobsOCSnowflakeStabilityTests/JobsOCSnowflakeStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsOCSnowflake/JobsOCSnowflakeStabilityTests/JobsOCSnowflakeStabilityTests.h",
       "source_sha256": "2b14162340896b35b63b41e0d8771cb1954e6ebc3e07353a373e3725448f8790",
       "adaptations": [
@@ -1324,7 +1324,7 @@
       "destination_sha256": "348406a499cb7becf9b892c495d0694288d7dae464eb4446c4314f10e122ee74"
     },
     {
-      "source": "JobsModules/JobsOCSnowflake@Pods/Tests/JobsOCSnowflakeStabilityTests/JobsOCSnowflakeStabilityTests.m",
+      "source": "JobsOCModules/JobsOCSnowflake@Pods/Tests/JobsOCSnowflakeStabilityTests/JobsOCSnowflakeStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsOCSnowflake/JobsOCSnowflakeStabilityTests/JobsOCSnowflakeStabilityTests.m",
       "source_sha256": "09d9ef2702706d8c3cf17f4d2412b519d51c77cf5b4929034a86f75798de412b",
       "adaptations": [
@@ -1341,7 +1341,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsOCSplash@Pods/Tests/JobsOCSplashStabilityTests/JobsOCSplashStabilityTests.h",
+      "source": "JobsOCModules/JobsOCSplash@Pods/Tests/JobsOCSplashStabilityTests/JobsOCSplashStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsOCSplash/JobsOCSplashStabilityTests/JobsOCSplashStabilityTests.h",
       "source_sha256": "aa2413ae33fb82035533c555a4e0a6d8dffbc80bc61ec123a7dcf5fbba7613f2",
       "adaptations": [
@@ -1353,7 +1353,7 @@
       "destination_sha256": "ca802f50e0704b3da82fb219875460d97b54e39bd2feee21886caf08c60f3285"
     },
     {
-      "source": "JobsModules/JobsOCSplash@Pods/Tests/JobsOCSplashStabilityTests/JobsOCSplashStabilityTests.m",
+      "source": "JobsOCModules/JobsOCSplash@Pods/Tests/JobsOCSplashStabilityTests/JobsOCSplashStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsOCSplash/JobsOCSplashStabilityTests/JobsOCSplashStabilityTests.m",
       "source_sha256": "d8cbef48afa74bd9b2f11d8e8328cce4e164ad031f20e729d914b4ed153b0dc9",
       "adaptations": [
@@ -1371,7 +1371,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsOCSplash@Pods/Tests/JobsSplashCacheFixture/JobsSplashCacheFixture.h",
+      "source": "JobsOCModules/JobsOCSplash@Pods/Tests/JobsSplashCacheFixture/JobsSplashCacheFixture.h",
       "destination": "Tests/ComponentStability/JobsOCSplash/JobsSplashCacheFixture/JobsSplashCacheFixture.h",
       "source_sha256": "41753ab0a6623bf6f2b8002f21fa8356ed601c5d64f8167789656352815e27b3",
       "adaptations": [
@@ -1383,7 +1383,7 @@
       "destination_sha256": "04f8ee217a3d6863974997c3256e0538c7726efd720480ac3ee32a14e970c8d0"
     },
     {
-      "source": "JobsModules/JobsOCSplash@Pods/Tests/JobsSplashCacheFixture/JobsSplashCacheFixture.m",
+      "source": "JobsOCModules/JobsOCSplash@Pods/Tests/JobsSplashCacheFixture/JobsSplashCacheFixture.m",
       "destination": "Tests/ComponentStability/JobsOCSplash/JobsSplashCacheFixture/JobsSplashCacheFixture.m",
       "source_sha256": "85e613b77e2ee2057fa3cd8826dc38fc75b858a0dab1669728249c0507c82f87",
       "adaptations": [
@@ -1395,7 +1395,7 @@
       "destination_sha256": "85e613b77e2ee2057fa3cd8826dc38fc75b858a0dab1669728249c0507c82f87"
     },
     {
-      "source": "JobsModules/JobsOCSplash@Pods/Tests/JobsSplashTransferTaskFixture/JobsSplashTransferTaskFixture.h",
+      "source": "JobsOCModules/JobsOCSplash@Pods/Tests/JobsSplashTransferTaskFixture/JobsSplashTransferTaskFixture.h",
       "destination": "Tests/ComponentStability/JobsOCSplash/JobsSplashTransferTaskFixture/JobsSplashTransferTaskFixture.h",
       "source_sha256": "9511f8d50b54f977102cd747c49c5c26451dafccc765ca4b945e056b9764a35e",
       "adaptations": [
@@ -1407,7 +1407,7 @@
       "destination_sha256": "9511f8d50b54f977102cd747c49c5c26451dafccc765ca4b945e056b9764a35e"
     },
     {
-      "source": "JobsModules/JobsOCSplash@Pods/Tests/JobsSplashTransferTaskFixture/JobsSplashTransferTaskFixture.m",
+      "source": "JobsOCModules/JobsOCSplash@Pods/Tests/JobsSplashTransferTaskFixture/JobsSplashTransferTaskFixture.m",
       "destination": "Tests/ComponentStability/JobsOCSplash/JobsSplashTransferTaskFixture/JobsSplashTransferTaskFixture.m",
       "source_sha256": "0758b78991d8962b836c0fc479e1cf457ca6a8fc6750c3835d9483dbaf013a94",
       "adaptations": [
@@ -1419,7 +1419,7 @@
       "destination_sha256": "0758b78991d8962b836c0fc479e1cf457ca6a8fc6750c3835d9483dbaf013a94"
     },
     {
-      "source": "JobsModules/JobsOCSplash@Pods/Tests/run_regression.rb",
+      "source": "JobsOCModules/JobsOCSplash@Pods/Tests/run_regression.rb",
       "destination": "Tests/ComponentStability/JobsOCSplash/run_regression.rb",
       "source_sha256": "6074881039fde2fd88b5fa700ccc5dd2ba3efe20a96ec64c6ac253253c10917d",
       "adaptations": [
@@ -1431,7 +1431,7 @@
       "destination_sha256": "38519183fd2525d4bc7a729f1e0ffcc57ac65af225deb23b4245fcbee791ba9e"
     },
     {
-      "source": "JobsModules/JobsOCTimerMgr@Pods/Tests/JobsTimerMgrStabilityTests/JobsTimerMgrStabilityTests.h",
+      "source": "JobsOCModules/JobsOCTimerMgr@Pods/Tests/JobsTimerMgrStabilityTests/JobsTimerMgrStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsOCTimerMgr/JobsTimerMgrStabilityTests/JobsTimerMgrStabilityTests.h",
       "source_sha256": "0f509ab10cbf9cb4edf45f902c796d042396b78b3de84446f75e737726bd87e7",
       "adaptations": [
@@ -1443,7 +1443,7 @@
       "destination_sha256": "189cb2da4d9a68b885c02b91fd5c961f5d0c3b7f00197cff4d514c18421d31a4"
     },
     {
-      "source": "JobsModules/JobsOCTimerMgr@Pods/Tests/JobsTimerMgrStabilityTests/JobsTimerMgrStabilityTests.m",
+      "source": "JobsOCModules/JobsOCTimerMgr@Pods/Tests/JobsTimerMgrStabilityTests/JobsTimerMgrStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsOCTimerMgr/JobsTimerMgrStabilityTests/JobsTimerMgrStabilityTests.m",
       "source_sha256": "462884eb81422315d41ace48c4df4ea49a187a1dd690528ed72e1653374700a0",
       "adaptations": [
@@ -1458,7 +1458,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsOCTools@Pods/Tests/JobsCrashLogImportStabilityTests/JobsCrashLogImportStabilityTests.h",
+      "source": "JobsOCModules/JobsOCTools@Pods/Tests/JobsCrashLogImportStabilityTests/JobsCrashLogImportStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsOCTools/JobsCrashLogImportStabilityTests/JobsCrashLogImportStabilityTests.h",
       "source_sha256": "57251d03fac95d40b338646bc0b67789fe2baf635245322027d72b58b7b4cc13",
       "adaptations": [
@@ -1470,7 +1470,7 @@
       "destination_sha256": "2b6535d2288f556651c9411d920238bd54d6178a551739079292b5c2788447de"
     },
     {
-      "source": "JobsModules/JobsOCTools@Pods/Tests/JobsCrashLogImportStabilityTests/JobsCrashLogImportStabilityTests.m",
+      "source": "JobsOCModules/JobsOCTools@Pods/Tests/JobsCrashLogImportStabilityTests/JobsCrashLogImportStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsOCTools/JobsCrashLogImportStabilityTests/JobsCrashLogImportStabilityTests.m",
       "source_sha256": "b9d832725d25f2ecc373d80a3d37b022149841c3a748edd31d754c5004f163da",
       "adaptations": [
@@ -1486,7 +1486,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsOCTools@Pods/Tests/JobsCrashSignalRecorderTests/JobsCrashSignalRecorderTests.c",
+      "source": "JobsOCModules/JobsOCTools@Pods/Tests/JobsCrashSignalRecorderTests/JobsCrashSignalRecorderTests.c",
       "destination": "Tests/ComponentStability/JobsOCTools/JobsCrashSignalRecorderTests/JobsCrashSignalRecorderTests.c",
       "source_sha256": "fdba0eeb805b6daea2c9cb586ee346b5216423d3a6f0076b99e40ca9272b0ef6",
       "adaptations": [
@@ -1498,7 +1498,7 @@
       "destination_sha256": "fdba0eeb805b6daea2c9cb586ee346b5216423d3a6f0076b99e40ca9272b0ef6"
     },
     {
-      "source": "JobsModules/JobsOCTools@Pods/Tests/JobsImageCodeViewStabilityTests/JobsImageCodeViewStabilityTests.h",
+      "source": "JobsOCModules/JobsOCTools@Pods/Tests/JobsImageCodeViewStabilityTests/JobsImageCodeViewStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsOCTools/JobsImageCodeViewStabilityTests/JobsImageCodeViewStabilityTests.h",
       "source_sha256": "a9affd5b93385dfd1ec7955f56dd9caa55d5c5f577e897376aac30e434b85fda",
       "adaptations": [
@@ -1510,7 +1510,7 @@
       "destination_sha256": "82a711bc39731d0de0e9b1ccdfcb6014da02a9fc04a8ba838198165e4ae9f96c"
     },
     {
-      "source": "JobsModules/JobsOCTools@Pods/Tests/JobsImageCodeViewStabilityTests/JobsImageCodeViewStabilityTests.m",
+      "source": "JobsOCModules/JobsOCTools@Pods/Tests/JobsImageCodeViewStabilityTests/JobsImageCodeViewStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsOCTools/JobsImageCodeViewStabilityTests/JobsImageCodeViewStabilityTests.m",
       "source_sha256": "c2757f0438b3a3c2d3c462f1a927afba4c881d17237a26c9781eb4f4bb08b533",
       "adaptations": [
@@ -1524,7 +1524,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsOCTools@Pods/Tests/run_regression.rb",
+      "source": "JobsOCModules/JobsOCTools@Pods/Tests/run_regression.rb",
       "destination": "Tests/ComponentStability/JobsOCTools/run_regression.rb",
       "source_sha256": "13e67cd76d450790903d0de0d4b516191055ee940438ee54c20390aa98aa880a",
       "adaptations": [
@@ -1536,7 +1536,7 @@
       "destination_sha256": "51539230ffe66147dc483bdfdd245c62626907ccbd2313c03f1f2d9a097dcac8"
     },
     {
-      "source": "JobsModules/JobsOCUILabelScrolling@Pods/Tests/JobsOCUILabelScrollingStabilityTests/JobsOCUILabelScrollingStabilityTests.h",
+      "source": "JobsOCModules/JobsOCUILabelScrolling@Pods/Tests/JobsOCUILabelScrollingStabilityTests/JobsOCUILabelScrollingStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsOCUILabelScrolling/JobsOCUILabelScrollingStabilityTests/JobsOCUILabelScrollingStabilityTests.h",
       "source_sha256": "8b5911bf47adc2f1735f8dea92e446ab7fb42b687e5400187a570b911872244c",
       "adaptations": [
@@ -1548,7 +1548,7 @@
       "destination_sha256": "7720477faa3b9551150732fd86722beb7bf92019ac10c6fba38d939ad43e44d6"
     },
     {
-      "source": "JobsModules/JobsOCUILabelScrolling@Pods/Tests/JobsOCUILabelScrollingStabilityTests/JobsOCUILabelScrollingStabilityTests.m",
+      "source": "JobsOCModules/JobsOCUILabelScrolling@Pods/Tests/JobsOCUILabelScrollingStabilityTests/JobsOCUILabelScrollingStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsOCUILabelScrolling/JobsOCUILabelScrollingStabilityTests/JobsOCUILabelScrollingStabilityTests.m",
       "source_sha256": "179cf05e200e1977b73bab44fde4a24141f6f9791084a0ca2c5af63de9362898",
       "adaptations": [
@@ -1563,7 +1563,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsOCVideoRecorder@Pods/Tests/JobsOCVideoRecorderStabilityTests/JobsOCVideoRecorderStabilityTests.h",
+      "source": "JobsOCModules/JobsOCVideoRecorder@Pods/Tests/JobsOCVideoRecorderStabilityTests/JobsOCVideoRecorderStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsOCVideoRecorder/JobsOCVideoRecorderStabilityTests/JobsOCVideoRecorderStabilityTests.h",
       "source_sha256": "c99c9ee78404dd02a98e6ce0df2746cfcdd70250bd21a0c90a5e21db72a55283",
       "adaptations": [
@@ -1575,7 +1575,7 @@
       "destination_sha256": "5c054466998d8959154f1bf5fd1f58a50813bc48190203c6acb39aa220ea75e3"
     },
     {
-      "source": "JobsModules/JobsOCVideoRecorder@Pods/Tests/JobsOCVideoRecorderStabilityTests/JobsOCVideoRecorderStabilityTests.m",
+      "source": "JobsOCModules/JobsOCVideoRecorder@Pods/Tests/JobsOCVideoRecorderStabilityTests/JobsOCVideoRecorderStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsOCVideoRecorder/JobsOCVideoRecorderStabilityTests/JobsOCVideoRecorderStabilityTests.m",
       "source_sha256": "4d5e5c9810fa23a9fc58b382dc18f8d018b031a2136a489cab00821efe4a6b45",
       "adaptations": [
@@ -1589,7 +1589,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsOCWebSocket@Pods/Tests/JobsOCWebSocketStabilityTests/JobsOCWebSocketStabilityTests.h",
+      "source": "JobsOCModules/JobsOCWebSocket@Pods/Tests/JobsOCWebSocketStabilityTests/JobsOCWebSocketStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsOCWebSocket/JobsOCWebSocketStabilityTests/JobsOCWebSocketStabilityTests.h",
       "source_sha256": "0129d68793d24c4b286c98f2f4780955f2ac0577fdba6cf97644c787120ad651",
       "adaptations": [
@@ -1601,7 +1601,7 @@
       "destination_sha256": "d75ef0f8b5529ff0959b58c9e1db5212b06efab93f3b29a2d8855d90649b0fab"
     },
     {
-      "source": "JobsModules/JobsOCWebSocket@Pods/Tests/JobsOCWebSocketStabilityTests/JobsOCWebSocketStabilityTests.m",
+      "source": "JobsOCModules/JobsOCWebSocket@Pods/Tests/JobsOCWebSocketStabilityTests/JobsOCWebSocketStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsOCWebSocket/JobsOCWebSocketStabilityTests/JobsOCWebSocketStabilityTests.m",
       "source_sha256": "1c6b4dfae4ab4eafa73eff87e144ad55c99af5fdfd36b7f9d31487a411d40095",
       "adaptations": [
@@ -1617,7 +1617,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsOCWebSocket@Pods/Tests/JobsWebSocketTransportFixture/JobsWebSocketTransportFixture.h",
+      "source": "JobsOCModules/JobsOCWebSocket@Pods/Tests/JobsWebSocketTransportFixture/JobsWebSocketTransportFixture.h",
       "destination": "Tests/ComponentStability/JobsOCWebSocket/JobsWebSocketTransportFixture/JobsWebSocketTransportFixture.h",
       "source_sha256": "22f5edc51d59db3f21fdcd27efea7a28c54e06e7788cdfde02c6ca7ab1c1adef",
       "adaptations": [
@@ -1629,7 +1629,7 @@
       "destination_sha256": "34fa0208c005210f3521d2cf91355764331417d946eedd1ede2a5eb45f0da2e4"
     },
     {
-      "source": "JobsModules/JobsOCWebSocket@Pods/Tests/JobsWebSocketTransportFixture/JobsWebSocketTransportFixture.m",
+      "source": "JobsOCModules/JobsOCWebSocket@Pods/Tests/JobsWebSocketTransportFixture/JobsWebSocketTransportFixture.m",
       "destination": "Tests/ComponentStability/JobsOCWebSocket/JobsWebSocketTransportFixture/JobsWebSocketTransportFixture.m",
       "source_sha256": "38ec70200877de27cfc3459fc9eec0aad4e17d91eeebe08846ac77af4f323c2a",
       "adaptations": [
@@ -1641,7 +1641,7 @@
       "destination_sha256": "38ec70200877de27cfc3459fc9eec0aad4e17d91eeebe08846ac77af4f323c2a"
     },
     {
-      "source": "JobsModules/JobsProgressBar@Pods/Tests/JobsProgressBarStabilityTests/JobsProgressBarStabilityTests.h",
+      "source": "JobsOCModules/JobsProgressBar@Pods/Tests/JobsProgressBarStabilityTests/JobsProgressBarStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsProgressBar/JobsProgressBarStabilityTests/JobsProgressBarStabilityTests.h",
       "source_sha256": "b648c63992322dfcc68913fc7d1acf433f30a6eea636e1b949dbfd2eab93759f",
       "adaptations": [
@@ -1653,7 +1653,7 @@
       "destination_sha256": "ffa4e863ac8f0ea6fb5116cb05f139fb7636309d0d6077217f20b40b9972bebd"
     },
     {
-      "source": "JobsModules/JobsProgressBar@Pods/Tests/JobsProgressBarStabilityTests/JobsProgressBarStabilityTests.m",
+      "source": "JobsOCModules/JobsProgressBar@Pods/Tests/JobsProgressBarStabilityTests/JobsProgressBarStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsProgressBar/JobsProgressBarStabilityTests/JobsProgressBarStabilityTests.m",
       "source_sha256": "0d6382a61e98ae1883347823a7efb7392df73a80c5e63f1baddc289a67b7e878",
       "adaptations": [
@@ -1668,7 +1668,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsRandomUtils@Pods/Tests/JobsRandomUtilsStabilityTests/JobsRandomUtilsStabilityTests.h",
+      "source": "JobsOCModules/JobsRandomUtils@Pods/Tests/JobsRandomUtilsStabilityTests/JobsRandomUtilsStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsRandomUtils/JobsRandomUtilsStabilityTests/JobsRandomUtilsStabilityTests.h",
       "source_sha256": "3ce4788cee81feb7f55850a3afc7fac30dd50f073aa79a4ca3bf01f8e55c5de2",
       "adaptations": [
@@ -1680,7 +1680,7 @@
       "destination_sha256": "6bf03bd96cd927a0de018e1c30b734561e985456c91398ca6d8bd20bcee558ca"
     },
     {
-      "source": "JobsModules/JobsRandomUtils@Pods/Tests/JobsRandomUtilsStabilityTests/JobsRandomUtilsStabilityTests.m",
+      "source": "JobsOCModules/JobsRandomUtils@Pods/Tests/JobsRandomUtilsStabilityTests/JobsRandomUtilsStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsRandomUtils/JobsRandomUtilsStabilityTests/JobsRandomUtilsStabilityTests.m",
       "source_sha256": "fbed8fefe52ac14923708a4813c2d1361ece520cee0eee636573e9ea732ac9a0",
       "adaptations": [
@@ -1695,7 +1695,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsRichTextUtils@Pods/Tests/JobsRichTextUtilsStabilityTests/JobsRichTextUtilsStabilityTests.h",
+      "source": "JobsOCModules/JobsRichTextUtils@Pods/Tests/JobsRichTextUtilsStabilityTests/JobsRichTextUtilsStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsRichTextUtils/JobsRichTextUtilsStabilityTests/JobsRichTextUtilsStabilityTests.h",
       "source_sha256": "d95b7cd1a64a969cd5448b4267a3659dd0e4460149841cbce8b4688274e4f1c7",
       "adaptations": [
@@ -1707,7 +1707,7 @@
       "destination_sha256": "fd39cc6d87efc893f5bda76e9666cb8bfeea4c938ae7e953d15d7328cc59aad1"
     },
     {
-      "source": "JobsModules/JobsRichTextUtils@Pods/Tests/JobsRichTextUtilsStabilityTests/JobsRichTextUtilsStabilityTests.m",
+      "source": "JobsOCModules/JobsRichTextUtils@Pods/Tests/JobsRichTextUtilsStabilityTests/JobsRichTextUtilsStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsRichTextUtils/JobsRichTextUtilsStabilityTests/JobsRichTextUtilsStabilityTests.m",
       "source_sha256": "8bf32cadf71bf8a4bf8d6144c45df206e55783e456393d4b47b008d4f648acd4",
       "adaptations": [
@@ -1721,7 +1721,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsStringUtils@Pods/Tests/JobsStringUtilsStabilityTests/JobsStringUtilsStabilityTests.h",
+      "source": "JobsOCModules/JobsStringUtils@Pods/Tests/JobsStringUtilsStabilityTests/JobsStringUtilsStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsStringUtils/JobsStringUtilsStabilityTests/JobsStringUtilsStabilityTests.h",
       "source_sha256": "b2f17b3a7066e46211752f4cfb0ec581b9e70738e852dbc969b24f980e121b5e",
       "adaptations": [
@@ -1733,7 +1733,7 @@
       "destination_sha256": "16b5356aea5087839f3d896427f029983b269822f4a8bb817dd4dbacf265f1f2"
     },
     {
-      "source": "JobsModules/JobsStringUtils@Pods/Tests/JobsStringUtilsStabilityTests/JobsStringUtilsStabilityTests.m",
+      "source": "JobsOCModules/JobsStringUtils@Pods/Tests/JobsStringUtilsStabilityTests/JobsStringUtilsStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsStringUtils/JobsStringUtilsStabilityTests/JobsStringUtilsStabilityTests.m",
       "source_sha256": "965da0468bb1ec85912e13949d87d3161eade9c9c8b071422ebe0db24936bf53",
       "adaptations": [
@@ -1747,7 +1747,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsSuspend@Pods/Tests/JobsSuspendStabilityTests/JobsSuspendStabilityTests.h",
+      "source": "JobsOCModules/JobsSuspend@Pods/Tests/JobsSuspendStabilityTests/JobsSuspendStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsSuspend/JobsSuspendStabilityTests/JobsSuspendStabilityTests.h",
       "source_sha256": "e12169f96275f23046a358be1244a2e0183d16499d46bb69e64cb12b5243ea77",
       "adaptations": [
@@ -1759,7 +1759,7 @@
       "destination_sha256": "70d756ea6ddce8cc721455910144dae0e643cc9b5d59b2f68a382306d80fd133"
     },
     {
-      "source": "JobsModules/JobsSuspend@Pods/Tests/JobsSuspendStabilityTests/JobsSuspendStabilityTests.m",
+      "source": "JobsOCModules/JobsSuspend@Pods/Tests/JobsSuspendStabilityTests/JobsSuspendStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsSuspend/JobsSuspendStabilityTests/JobsSuspendStabilityTests.m",
       "source_sha256": "740396aa0136d4284507ed02b59c604e878c5cbd3f6b659a22f10db281000c01",
       "adaptations": [
@@ -1773,7 +1773,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsTimeUtils@Pods/Tests/JobsTimeUtilsStabilityTests/JobsTimeUtilsStabilityTests.h",
+      "source": "JobsOCModules/JobsTimeUtils@Pods/Tests/JobsTimeUtilsStabilityTests/JobsTimeUtilsStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsTimeUtils/JobsTimeUtilsStabilityTests/JobsTimeUtilsStabilityTests.h",
       "source_sha256": "d268bd81d3be58dbbf9069d212098cb7bdbc414b614234ce717c8198b1745954",
       "adaptations": [
@@ -1785,7 +1785,7 @@
       "destination_sha256": "039bfbd7726a44af60eff30126670273fd39dae637df1804ee10c0e15eebf0a7"
     },
     {
-      "source": "JobsModules/JobsTimeUtils@Pods/Tests/JobsTimeUtilsStabilityTests/JobsTimeUtilsStabilityTests.m",
+      "source": "JobsOCModules/JobsTimeUtils@Pods/Tests/JobsTimeUtilsStabilityTests/JobsTimeUtilsStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsTimeUtils/JobsTimeUtilsStabilityTests/JobsTimeUtilsStabilityTests.m",
       "source_sha256": "bc4b03acf9aee5a6ddf3923c4f6fc19b098d7d2da373ee2ee5904ca53e69a532",
       "adaptations": [
@@ -1800,7 +1800,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/JobsUploadingProgressView@Pods/Tests/JobsUploadingProgressViewStabilityTests/JobsUploadingProgressViewStabilityTests.h",
+      "source": "JobsOCModules/JobsUploadingProgressView@Pods/Tests/JobsUploadingProgressViewStabilityTests/JobsUploadingProgressViewStabilityTests.h",
       "destination": "Tests/ComponentStability/JobsUploadingProgressView/JobsUploadingProgressViewStabilityTests/JobsUploadingProgressViewStabilityTests.h",
       "source_sha256": "dd0a4d1e3a1a7508d4981b3f5a9b3cb6d9b3985260acfceff61ce914e8c1d723",
       "adaptations": [
@@ -1812,7 +1812,7 @@
       "destination_sha256": "2d790aa5eba8b7deaa5ac60e385eaffc0dddedb6d7ccbf7a3d1837b0a6a0c3fc"
     },
     {
-      "source": "JobsModules/JobsUploadingProgressView@Pods/Tests/JobsUploadingProgressViewStabilityTests/JobsUploadingProgressViewStabilityTests.m",
+      "source": "JobsOCModules/JobsUploadingProgressView@Pods/Tests/JobsUploadingProgressViewStabilityTests/JobsUploadingProgressViewStabilityTests.m",
       "destination": "Tests/ComponentStability/JobsUploadingProgressView/JobsUploadingProgressViewStabilityTests/JobsUploadingProgressViewStabilityTests.m",
       "source_sha256": "881ec96b5d6d9f62fca4c7387553f452607e610b18a3136d60c234eb8c63a5fa",
       "adaptations": [
@@ -1827,7 +1827,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/MJRefreshExtra@Pods/Tests/MJRefreshExtraStabilityTests/MJRefreshExtraStabilityTests.h",
+      "source": "JobsOCModules/MJRefreshExtra@Pods/Tests/MJRefreshExtraStabilityTests/MJRefreshExtraStabilityTests.h",
       "destination": "Tests/ComponentStability/MJRefreshExtra/MJRefreshExtraStabilityTests/MJRefreshExtraStabilityTests.h",
       "source_sha256": "f2e7c18907c77e9eb37c23946ecc9c3aa2041793ad1a1e38afd9f3d561d7e098",
       "adaptations": [
@@ -1840,7 +1840,7 @@
       "destination_sha256": "08d4e924f0667be45ae29b216ab3a09d1f39bed7f21e51d5bc79d964e2e6c498"
     },
     {
-      "source": "JobsModules/MJRefreshExtra@Pods/Tests/MJRefreshExtraStabilityTests/MJRefreshExtraStabilityTests.m",
+      "source": "JobsOCModules/MJRefreshExtra@Pods/Tests/MJRefreshExtraStabilityTests/MJRefreshExtraStabilityTests.m",
       "destination": "Tests/ComponentStability/MJRefreshExtra/MJRefreshExtraStabilityTests/MJRefreshExtraStabilityTests.m",
       "source_sha256": "fd870cd7b2137d6466928520cb417cac04c5f8d580bb9cd5b54a2c6e25a97b20",
       "adaptations": [
@@ -1859,7 +1859,7 @@
       "test_implementation_unchanged": true
     },
     {
-      "source": "JobsModules/UIBaseTextFieldDSL@Pods/Tests/UIBaseTextFieldDSLStabilityTests/UIBaseTextFieldDSLStabilityTests.h",
+      "source": "JobsOCModules/UIBaseTextFieldDSL@Pods/Tests/UIBaseTextFieldDSLStabilityTests/UIBaseTextFieldDSLStabilityTests.h",
       "destination": "Tests/ComponentStability/UIBaseTextFieldDSL/UIBaseTextFieldDSLStabilityTests/UIBaseTextFieldDSLStabilityTests.h",
       "source_sha256": "7ea1b5f87c44293fecbebc31ff0d89b148061924c755ba00cdfc8c95b1b0c542",
       "adaptations": [
@@ -1871,7 +1871,7 @@
       "destination_sha256": "0856d96aef52655868772e624bba1b4664ff3441140f879ba84facec0668f714"
     },
     {
-      "source": "JobsModules/UIBaseTextFieldDSL@Pods/Tests/UIBaseTextFieldDSLStabilityTests/UIBaseTextFieldDSLStabilityTests.m",
+      "source": "JobsOCModules/UIBaseTextFieldDSL@Pods/Tests/UIBaseTextFieldDSLStabilityTests/UIBaseTextFieldDSLStabilityTests.m",
       "destination": "Tests/ComponentStability/UIBaseTextFieldDSL/UIBaseTextFieldDSLStabilityTests/UIBaseTextFieldDSLStabilityTests.m",
       "source_sha256": "8ac9ee526b994d725e8c94a8d3602c64bfcfa0dfcf4ceec264d6beaa34faa1e8",
       "adaptations": [

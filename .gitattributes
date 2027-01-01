@@ -188,8 +188,8 @@
 "/JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@直播项目相关/Demo@Douyin_ZFPlayer/View/JobsPlayerTBVCell/For_Douyin_ZFPlayerVC_1.md/README.md" filter=jobs-markdown-toc
 "/JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@直播项目相关/Demo@Douyin_ZFPlayer/View/JobsRightBtnsView/For_Douyin_ZFPlayerVC_2.md/README.md" filter=jobs-markdown-toc
 "/JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@直播项目相关/Demo@Douyin_ZFPlayer/View/JobsVideoTBVCell/For_Douyin_ZFPlayerVC_2.md/README.md" filter=jobs-markdown-toc
-"/JobsModules/AGENTS.md" filter=jobs-markdown-toc
-"/JobsModules/README.md" filter=jobs-markdown-toc
+"/JobsOCModules/AGENTS.md" filter=jobs-markdown-toc
+"/JobsOCModules/README.md" filter=jobs-markdown-toc
 "/Scripts/【MacOS】🚀Bazel一键构建.command/README.md" filter=jobs-markdown-toc
 "/.项目相关报告/项目白皮书.md" filter=jobs-markdown-toc
 "/Scripts/fastlane/README.md" filter=jobs-markdown-toc

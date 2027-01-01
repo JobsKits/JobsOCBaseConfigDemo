@@ -18,9 +18,12 @@
 
 ---
 
+
+> 聚合工作区与原工作区共用根 Podfile。确认执行模式后，[fzf 选择应用](../jobs_pod_targets.rb/README.md)，默认全部，向下可选原应用或 Telegram Demo。回车执行，Esc 取消。
+
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
 
-> 当前总行数：44（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：45（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 本包随 iOS 工程保存在 `ScriptsByPods` 内，主脚本与说明集中在同一目录。各工程使用相同的通用实现与一个名为 `🫘当前工程 · Pod Install` 的 Xcode Behavior，识别当前打开的工程并运行 `pod install`。
 

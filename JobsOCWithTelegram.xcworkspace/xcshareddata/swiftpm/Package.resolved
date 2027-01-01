@@ -1,0 +1,15 @@
+{
+  "originHash" : "d91c45d18c9e5f4b8246bf5cc22f4d849dc3a8b81b56ae58cccb5c801e6952a8",
+  "pins" : [
+    {
+      "identity" : "objectbox-swift-spm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/objectbox/objectbox-swift-spm.git",
+      "state" : {
+        "revision" : "eb4238dad6e07ca4f7d99e47ff2936fb837c0c39",
+        "version" : "5.3.0"
+      }
+    }
+  ],
+  "version" : 3
+}

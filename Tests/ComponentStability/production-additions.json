@@ -54,7 +54,7 @@
   "source_pairs": [
     {
       "component": "JobsModel",
-      "source": "JobsModules/JobsModel@Pods/Core/Foundation/NSString+JobsModelTime/NSString+JobsModelTime.h",
+      "source": "JobsOCModules/JobsModel@Pods/Core/Foundation/NSString+JobsModelTime/NSString+JobsModelTime.h",
       "destination": "Libs/OCBaseConfig/JobsMixFunc/JobsModel/NSString+JobsModelTime/NSString+JobsModelTime.h",
       "source_sha256": "808c1d690e08528530a31efd90dc19f531cf995d72cefb12322d23a809829f54",
       "destination_sha256": "808c1d690e08528530a31efd90dc19f531cf995d72cefb12322d23a809829f54",
@@ -62,7 +62,7 @@
     },
     {
       "component": "JobsModel",
-      "source": "JobsModules/JobsModel@Pods/Core/Foundation/NSString+JobsModelTime/NSString+JobsModelTime.m",
+      "source": "JobsOCModules/JobsModel@Pods/Core/Foundation/NSString+JobsModelTime/NSString+JobsModelTime.m",
       "destination": "Libs/OCBaseConfig/JobsMixFunc/JobsModel/NSString+JobsModelTime/NSString+JobsModelTime.m",
       "source_sha256": "0f74c2133adffdca8d06405ef0cbca55cd78645cf8cc0006c2a0e051134e572b",
       "destination_sha256": "0f74c2133adffdca8d06405ef0cbca55cd78645cf8cc0006c2a0e051134e572b",
@@ -70,7 +70,7 @@
     },
     {
       "component": "FMDatabaseExtra",
-      "source": "JobsModules/FMDatabaseExtra@Pods/Core/FMDatabase+Manager/FMDatabase+Manager.h",
+      "source": "JobsOCModules/FMDatabaseExtra@Pods/Core/FMDatabase+Manager/FMDatabase+Manager.h",
       "destination": "Libs/OCBaseConfig/JobsMixFunc/FMDatabaseExtra/FMDatabase+Manager/FMDatabase+Manager.h",
       "source_sha256": "379e51059e1b0cc3dda5584ca037d53b24980f126a0495f51d8ef15957adf129",
       "destination_sha256": "79323c396e6510584616c1a79167d7b5fa0f170d910dad820cac0e8183488c61",
@@ -78,7 +78,7 @@
     },
     {
       "component": "FMDatabaseExtra",
-      "source": "JobsModules/FMDatabaseExtra@Pods/Core/FMDatabase+Manager/FMDatabase+Manager.m",
+      "source": "JobsOCModules/FMDatabaseExtra@Pods/Core/FMDatabase+Manager/FMDatabase+Manager.m",
       "destination": "Libs/OCBaseConfig/JobsMixFunc/FMDatabaseExtra/FMDatabase+Manager/FMDatabase+Manager.m",
       "source_sha256": "1b8cbdbd4f7ce6b9f9acac71f62dfbde719ed85ae71f189b295deb1a098fa6f8",
       "destination_sha256": "9dc19d62ecabbc93d4601cd5d54aec511d4a9b65080904316ffc72cbefbaab2f",
@@ -86,7 +86,7 @@
     },
     {
       "component": "JobsUploadingProgressView",
-      "source": "JobsModules/JobsUploadingProgressView@Pods/Core/JobsUploadingProgressView/JobsUploadingProgressView.h",
+      "source": "JobsOCModules/JobsUploadingProgressView@Pods/Core/JobsUploadingProgressView/JobsUploadingProgressView.h",
       "destination": "Libs/OCBaseConfig/JobsMixFunc/JobsUploadingProgressView/JobsUploadingProgressView/JobsUploadingProgressView.h",
       "source_sha256": "3087609fc6673ebcf4e07e8b2a80db43fededdbc91137fe01ee53390e545e269",
       "destination_sha256": "3087609fc6673ebcf4e07e8b2a80db43fededdbc91137fe01ee53390e545e269",
@@ -94,7 +94,7 @@
     },
     {
       "component": "JobsUploadingProgressView",
-      "source": "JobsModules/JobsUploadingProgressView@Pods/Core/JobsUploadingProgressView/JobsUploadingProgressView.m",
+      "source": "JobsOCModules/JobsUploadingProgressView@Pods/Core/JobsUploadingProgressView/JobsUploadingProgressView.m",
       "destination": "Libs/OCBaseConfig/JobsMixFunc/JobsUploadingProgressView/JobsUploadingProgressView/JobsUploadingProgressView.m",
       "source_sha256": "f923966fd452682eace05df31797cd1c5a5622daa1512a73377d8e49ceb86694",
       "destination_sha256": "f923966fd452682eace05df31797cd1c5a5622daa1512a73377d8e49ceb86694",
@@ -102,7 +102,7 @@
     },
     {
       "component": "AES",
-      "source": "JobsModules/JobsCryptography@Pods/Core/加密（编码）算法/AES/AES/AES.h",
+      "source": "JobsOCModules/JobsCryptography@Pods/Core/加密（编码）算法/AES/AES/AES.h",
       "destination": "Libs/OCBaseConfig/JobsMixFunc/JobsCryptography/AES/AES.h",
       "source_sha256": "813a951ad9caccb391d9f42f69b79e31d622524d0415c5fd24cfa258c0387dd5",
       "destination_sha256": "5927ee4c2885270150399fe686263a2e554b095e93f990bba55daac739a6e34e",
@@ -110,7 +110,7 @@
     },
     {
       "component": "AES",
-      "source": "JobsModules/JobsCryptography@Pods/Core/加密（编码）算法/AES/AES/AES.m",
+      "source": "JobsOCModules/JobsCryptography@Pods/Core/加密（编码）算法/AES/AES/AES.m",
       "destination": "Libs/OCBaseConfig/JobsMixFunc/JobsCryptography/AES/AES.m",
       "source_sha256": "1bd4af4f400a27c06f61564ad2c75d76a442358d56c15baea57a4f02c4f196be",
       "destination_sha256": "18c69dd8fc39787b253616b344c247e5fab11fb8bd8325b18e8f74d4a90fa605",
@@ -118,7 +118,7 @@
     },
     {
       "component": "AESCipher",
-      "source": "JobsModules/JobsCryptography@Pods/Core/加密（编码）算法/AES/AESCipher/AESCipher.h",
+      "source": "JobsOCModules/JobsCryptography@Pods/Core/加密（编码）算法/AES/AESCipher/AESCipher.h",
       "destination": "Libs/OCBaseConfig/JobsMixFunc/JobsCryptography/AESCipher/AESCipher.h",
       "source_sha256": "001148aad73581718a98f13e76ab0cf0bccfdb0c3d1965b88fb69e5a2358b25d",
       "destination_sha256": "a9aba1b35e36528d4faa30b536579dc730c0798238350ca10b7d3ca7b85d6107",
@@ -126,7 +126,7 @@
     },
     {
       "component": "AESCipher",
-      "source": "JobsModules/JobsCryptography@Pods/Core/加密（编码）算法/AES/AESCipher/AESCipher.m",
+      "source": "JobsOCModules/JobsCryptography@Pods/Core/加密（编码）算法/AES/AESCipher/AESCipher.m",
       "destination": "Libs/OCBaseConfig/JobsMixFunc/JobsCryptography/AESCipher/AESCipher.m",
       "source_sha256": "dd01974937ee3c4951d290d41e9b5a05a1c918ec10c74205591e7257d5689c0e",
       "destination_sha256": "dd01974937ee3c4951d290d41e9b5a05a1c918ec10c74205591e7257d5689c0e",
@@ -134,7 +134,7 @@
     },
     {
       "component": "JobsNavigationTransitionMgr",
-      "source": "JobsModules/JobsNavigationTransitionMgr@Pods/Core/JobsNavigationTransitionMgr/JobsNavigationTransitionMgr.h",
+      "source": "JobsOCModules/JobsNavigationTransitionMgr@Pods/Core/JobsNavigationTransitionMgr/JobsNavigationTransitionMgr.h",
       "destination": "Libs/OCBaseConfig/JobsMixFunc/JobsNavigationTransitionMgr/JobsNavigationTransitionMgr/JobsNavigationTransitionMgr.h",
       "source_sha256": "979a477ba61fedc50027551803d494746c5ed6efd60a85f8d208cc480eef6300",
       "destination_sha256": "94637aaa4e59133ea2ca8d096e9b01c41bc01f1c99d29f832c3ae471657d9e7c",
@@ -142,7 +142,7 @@
     },
     {
       "component": "JobsNavigationTransitionMgr",
-      "source": "JobsModules/JobsNavigationTransitionMgr@Pods/Core/JobsNavigationTransitionMgr/JobsNavigationTransitionMgr.m",
+      "source": "JobsOCModules/JobsNavigationTransitionMgr@Pods/Core/JobsNavigationTransitionMgr/JobsNavigationTransitionMgr.m",
       "destination": "Libs/OCBaseConfig/JobsMixFunc/JobsNavigationTransitionMgr/JobsNavigationTransitionMgr/JobsNavigationTransitionMgr.m",
       "source_sha256": "ff0d13c397fd42aeb06d4a9b5febd6bea911db7a940f462aedcdfc4102a6212b",
       "destination_sha256": "52c0683bfd0b3bdfcbc489cddf6a8174234649c7086807afe5fc7f28b7ccfa71",
@@ -150,7 +150,7 @@
     },
     {
       "component": "JobsClockView",
-      "source": "JobsModules/JobsClockView@Pods/Core/JobsClockView/JobsClockView.h",
+      "source": "JobsOCModules/JobsClockView@Pods/Core/JobsClockView/JobsClockView.h",
       "destination": "Libs/OCBaseConfig/JobsMixFunc/JobsClockView/JobsClockView/JobsClockView.h",
       "source_sha256": "805559bd19df48f5a9171c100798f4e053686f7f7b593458d92e8d1408ee6e93",
       "destination_sha256": "485f618f99ed8c958caa21a05ff07c76533731796fa44dfb17a905c7811a4544",
@@ -158,7 +158,7 @@
     },
     {
       "component": "JobsClockView",
-      "source": "JobsModules/JobsClockView@Pods/Core/JobsClockView/JobsClockView.m",
+      "source": "JobsOCModules/JobsClockView@Pods/Core/JobsClockView/JobsClockView.m",
       "destination": "Libs/OCBaseConfig/JobsMixFunc/JobsClockView/JobsClockView/JobsClockView.m",
       "source_sha256": "ff29ff97632ec958a954b3637a7d6efd8475aea7c5897e3678a7eaaf84aa1449",
       "destination_sha256": "c5da4937ce8edc9ebc9e549939824c61ffdc5c4704dc16ac3736d033f9a617b4",
@@ -178,8 +178,8 @@
   "block_declaration_sync": {
     "component": "JobsUploadingProgressView",
     "source_declarations": [
-      "JobsModules/JobsBlock@Pods/JobsBlock.h: JobsRetJobsUploadingProgressViewByCorBlock",
-      "JobsModules/JobsBlock@Pods/Core/确定参数的Block/ReturnByCertainParametersBlock/ReturnByCertainParametersBlock.h: JobsRetJobsUploadingProgressViewByCAKeyframeAnimationBlock"
+      "JobsOCModules/JobsBlock@Pods/JobsBlock.h: JobsRetJobsUploadingProgressViewByCorBlock",
+      "JobsOCModules/JobsBlock@Pods/Core/确定参数的Block/ReturnByCertainParametersBlock/ReturnByCertainParametersBlock.h: JobsRetJobsUploadingProgressViewByCAKeyframeAnimationBlock"
     ],
     "destination_dependencies": [
       {
@@ -202,17 +202,17 @@
     {
       "path": "Libs/JobsOCBaseCustomizeUIKitCore/UIButton/UIButton+Category/UIButtonMake/UIButton+TextView/UIButton+TextView.h",
       "sha256": "88a70866e619296fa6c676f2291f44b0a31020f590ae9d44d2834a4e33b50697",
-      "source": "JobsModules/MJRefreshExtra@Pods/Support/UIKit/UIButton/UIButton+TextView/UIButton+TextView.h"
+      "source": "JobsOCModules/MJRefreshExtra@Pods/Support/UIKit/UIButton/UIButton+TextView/UIButton+TextView.h"
     },
     {
       "path": "Libs/JobsOCBaseCustomizeUIKitCore/UIButton/UIButton+Category/UIButtonMake/UIButton+TextView/UIButton+TextView.m",
       "sha256": "d4933039d368993ee482ab60f11a672592a1881886380ae401fd9482effc6192",
-      "source": "JobsModules/MJRefreshExtra@Pods/Support/UIKit/UIButton/UIButton+TextView/UIButton+TextView.m"
+      "source": "JobsOCModules/MJRefreshExtra@Pods/Support/UIKit/UIButton/UIButton+TextView/UIButton+TextView.m"
     }
   ],
   "keyboard_stop_declaration_sync": {
     "old": "Libs/OCBaseConfig/JobsMixFunc/JobsOCKeyboardMgr/JobsOCKeyboardMgr.h",
-    "new": "JobsModules/JobsOCKeyboardMgr@Pods/JobsOCKeyboardMgr.h",
+    "new": "JobsOCModules/JobsOCKeyboardMgr@Pods/JobsOCKeyboardMgr.h",
     "old_sha256": "19b92efe580cf1f81efcc8dddebf30b5536a7fe6268b17e96455cf735231f5c3",
     "new_sha256": "ffef25b397dcffa26a1b7c3f77cfa8ce81d140376dd9a98907d7c96a004e1718",
     "scope": "两侧同一public声明调整；NSObject/RAC继承TimerProtocol时点语法解析到Block stop，保留既有弱Block getter/selector，不改测试方法或断言",

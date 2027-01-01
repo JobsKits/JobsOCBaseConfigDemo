@@ -5,7 +5,7 @@ load("//Bazel:modules.bzl", "jobs_assemble", "jobs_modules")
 load("//Bazel:native.bzl", "jobs_native_app", "jobs_native_libraries")
 load("//Bazel:registry.bzl", "MODULES")
 
-package(default_visibility = ["//JobsModules:__pkg__"])
+package(default_visibility = ["//JobsOCModules:__pkg__"])
 
 SDK = "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR"
 
@@ -25,3 +25,21 @@ jobs_modules(MODULES)
 jobs_assemble()
 jobs_native_libraries(MODULES)
 jobs_native_app()
+
+# 仅传递演示需要的本地源文件。排除 CocoaPods 安装结果及个人配置。
+filegroup(
+    name = "telegram_sources",
+    srcs = glob(
+        ["TelegramOCKit/**", "TelegramOCKitDemo/**"],
+        exclude = [
+            "**/.DS_Store",
+            "**/.官网/**",
+            "**/README.md",
+            "**/xcuserdata/**",
+            "TelegramOCKit/export.mjs",
+            "TelegramOCKitDemo/Pods/**",
+            "TelegramOCKitDemo/build/**",
+        ],
+    ),
+    visibility = ["//TelegramBazel:__pkg__"],
+)

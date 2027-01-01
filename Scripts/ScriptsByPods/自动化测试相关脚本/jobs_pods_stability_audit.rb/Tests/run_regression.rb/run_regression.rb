@@ -306,8 +306,8 @@ def evaluate(root, baseline, expected_codes, label)
 end
 
 Dir.mktmpdir('jobs-pods-stability-audit-') do |root|
-  block = 'JobsModules/JobsBlock@Pods'
-  fixture = 'JobsModules/Fixture@Pods'
+  block = 'JobsOCModules/JobsBlock@Pods'
+  fixture = 'JobsOCModules/Fixture@Pods'
   baseline = { 'expected_pods' => %w[Fixture JobsBlock], 'helpers' => {}, 'exceptions' => {} }
   write_fixture(root, "#{block}/JobsBlock.podspec", specification('JobsBlock'))
   write_fixture(root, "#{fixture}/Fixture.podspec", specification('Fixture'))

@@ -260,7 +260,7 @@ Dir.mktmpdir('jobs-test-phase-') do |root|
     FileUtils.cp_r(File.expand_path('../../' + name, __dir__), File.join(scripts, name))
   end
   %w[FixtureA FixtureB].each do |name|
-    folder = File.join(root, 'JobsModules', "#{name}@Pods")
+    folder = File.join(root, 'JobsOCModules', "#{name}@Pods")
     FileUtils.mkdir_p(File.join(folder, 'Tests'))
     File.write(File.join(folder, "#{name}.podspec"), "spec.test_spec 'Stability'\n")
     File.write(File.join(folder, 'Tests', 'run_regression.rb'), "File.write(ENV.fetch('JOBS_FIXTURE_HARNESS'), 'executed')\n")
@@ -320,7 +320,7 @@ Dir.mktmpdir('jobs-split-test-phase-') do |root|
     (name == 'JobsOCSnowflake' ? %w[Debug Release] : ['Debug']).map { |configuration| [name, configuration] }
   end
   fixture_pods.each do |name|
-    folder = File.join(root, 'JobsModules', "#{name}@Pods")
+    folder = File.join(root, 'JobsOCModules', "#{name}@Pods")
     FileUtils.mkdir_p(File.join(folder, 'Tests'))
     File.write(File.join(folder, "#{name}.podspec"), "spec.test_spec 'Stability'\n")
     File.write(File.join(folder, 'Tests', 'run_regression.rb'),
@@ -528,7 +528,7 @@ Dir.mktmpdir('jobs-application-phase-') do |root|
       end
     end
   ADAPTER
-  pod = File.join(root, 'JobsModules', 'Fixture@Pods')
+  pod = File.join(root, 'JobsOCModules', 'Fixture@Pods')
   FileUtils.mkdir_p(File.join(pod, 'Tests'))
   File.write(File.join(pod, 'Fixture.podspec'), "spec.test_spec 'Stability'\n")
   File.write(File.join(pod, 'Tests/run_regression.rb'), "puts 'fixture production harness'\n")

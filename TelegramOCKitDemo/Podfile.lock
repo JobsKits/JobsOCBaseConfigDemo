@@ -1,0 +1,362 @@
+PODS:
+  - TelegramOCAppBundle (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCAsyncDisplayKit (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCAudioFeatureExtraction (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCBroadcastPlayback (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCChatListV2Model (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCChatNavigationButton (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCChatOverscrollIslandLayout (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCChatSwipeToReplyRecognizer (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCComponentFlow (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCCoreList (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCDeviceProximity (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCDirectionalPanGesture (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCDisplay (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCEmoji (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCFastBlur (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCGraphCore (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCGZip (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCHierarchyTrackingLayer (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCHLSPlayback (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCImageBlur (1.0.0):
+    - TelegramOCFastBlur
+    - TelegramOCSupport
+  - TelegramOCMarkdown (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCMediaGrid (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCMediaGridPhotoLibrary (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCMergeLists (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCMimeTypes (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCMonotonicTime (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCMosaicLayout (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCMotionBake (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCNotificationsPresentationData (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCNumberPluralizationForm (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCObjCRuntimeUtils (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCPassRenderer (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCProfileModel (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCProfileMusicAnalysis (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCRangeSet (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCReactionContextGeometry (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCRichTextEditorCore (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCRingBuffer (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCRoundedRectWithTailPath (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCSettingsModel (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCShelfPack (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCSpeak (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCSSignalKit (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCStoryCaptionsModel (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCStreamingTextReveal (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCStringTransliteration (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCSunrise (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCSupport (1.0.0)
+  - TelegramOCSwiftSignalKit (1.0.0):
+    - TelegramOCSSignalKit
+    - TelegramOCSupport
+  - TelegramOCSwipeToDismissGesture (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCTabSelectionRecognizer (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCTinyThumbnail (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCTouchDownGesture (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCTuples (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCUIKitRuntimeUtils (1.0.0):
+    - TelegramOCAsyncDisplayKit
+    - TelegramOCObjCRuntimeUtils
+    - TelegramOCSupport
+  - TelegramOCUrlEscaping (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCWidgetCoreValues (1.0.0):
+    - TelegramOCSupport
+  - TelegramOCWidgetItems (1.0.0):
+    - TelegramOCSupport
+
+DEPENDENCIES:
+  - TelegramOCAppBundle (from `../TelegramOCKit/AppBundle`)
+  - TelegramOCAsyncDisplayKit (from `../TelegramOCKit/AsyncDisplayKit`)
+  - TelegramOCAudioFeatureExtraction (from `../TelegramOCKit/AudioFeatureExtraction`)
+  - TelegramOCBroadcastPlayback (from `../TelegramOCKit/BroadcastPlayback`)
+  - TelegramOCChatListV2Model (from `../TelegramOCKit/ChatListV2Model`)
+  - TelegramOCChatNavigationButton (from `../TelegramOCKit/ChatNavigationButton`)
+  - TelegramOCChatOverscrollIslandLayout (from `../TelegramOCKit/ChatOverscrollIslandLayout`)
+  - TelegramOCChatSwipeToReplyRecognizer (from `../TelegramOCKit/ChatSwipeToReplyRecognizer`)
+  - TelegramOCComponentFlow (from `../TelegramOCKit/ComponentFlow`)
+  - TelegramOCCoreList (from `../TelegramOCKit/CoreList`)
+  - TelegramOCDeviceProximity (from `../TelegramOCKit/DeviceProximity`)
+  - TelegramOCDirectionalPanGesture (from `../TelegramOCKit/DirectionalPanGesture`)
+  - TelegramOCDisplay (from `../TelegramOCKit/Display`)
+  - TelegramOCEmoji (from `../TelegramOCKit/Emoji`)
+  - TelegramOCFastBlur (from `../TelegramOCKit/FastBlur`)
+  - TelegramOCGraphCore (from `../TelegramOCKit/GraphCore`)
+  - TelegramOCGZip (from `../TelegramOCKit/GZip`)
+  - TelegramOCHierarchyTrackingLayer (from `../TelegramOCKit/HierarchyTrackingLayer`)
+  - TelegramOCHLSPlayback (from `../TelegramOCKit/HLSPlayback`)
+  - TelegramOCImageBlur (from `../TelegramOCKit/ImageBlur`)
+  - TelegramOCMarkdown (from `../TelegramOCKit/Markdown`)
+  - TelegramOCMediaGrid (from `../TelegramOCKit/MediaGrid`)
+  - TelegramOCMediaGridPhotoLibrary (from `../TelegramOCKit/MediaGridPhotoLibrary`)
+  - TelegramOCMergeLists (from `../TelegramOCKit/MergeLists`)
+  - TelegramOCMimeTypes (from `../TelegramOCKit/MimeTypes`)
+  - TelegramOCMonotonicTime (from `../TelegramOCKit/MonotonicTime`)
+  - TelegramOCMosaicLayout (from `../TelegramOCKit/MosaicLayout`)
+  - TelegramOCMotionBake (from `../TelegramOCKit/MotionBake`)
+  - TelegramOCNotificationsPresentationData (from `../TelegramOCKit/NotificationsPresentationData`)
+  - TelegramOCNumberPluralizationForm (from `../TelegramOCKit/NumberPluralizationForm`)
+  - TelegramOCObjCRuntimeUtils (from `../TelegramOCKit/ObjCRuntimeUtils`)
+  - TelegramOCPassRenderer (from `../TelegramOCKit/PassRenderer`)
+  - TelegramOCProfileModel (from `../TelegramOCKit/ProfileModel`)
+  - TelegramOCProfileMusicAnalysis (from `../TelegramOCKit/ProfileMusicAnalysis`)
+  - TelegramOCRangeSet (from `../TelegramOCKit/RangeSet`)
+  - TelegramOCReactionContextGeometry (from `../TelegramOCKit/ReactionContextGeometry`)
+  - TelegramOCRichTextEditorCore (from `../TelegramOCKit/RichTextEditorCore`)
+  - TelegramOCRingBuffer (from `../TelegramOCKit/RingBuffer`)
+  - TelegramOCRoundedRectWithTailPath (from `../TelegramOCKit/RoundedRectWithTailPath`)
+  - TelegramOCSettingsModel (from `../TelegramOCKit/SettingsModel`)
+  - TelegramOCShelfPack (from `../TelegramOCKit/ShelfPack`)
+  - TelegramOCSpeak (from `../TelegramOCKit/Speak`)
+  - TelegramOCSSignalKit (from `../TelegramOCKit/SSignalKit`)
+  - TelegramOCStoryCaptionsModel (from `../TelegramOCKit/StoryCaptionsModel`)
+  - TelegramOCStreamingTextReveal (from `../TelegramOCKit/StreamingTextReveal`)
+  - TelegramOCStringTransliteration (from `../TelegramOCKit/StringTransliteration`)
+  - TelegramOCSunrise (from `../TelegramOCKit/Sunrise`)
+  - TelegramOCSupport (from `../TelegramOCKit/_Support`)
+  - TelegramOCSwiftSignalKit (from `../TelegramOCKit/SwiftSignalKit`)
+  - TelegramOCSwipeToDismissGesture (from `../TelegramOCKit/SwipeToDismissGesture`)
+  - TelegramOCTabSelectionRecognizer (from `../TelegramOCKit/TabSelectionRecognizer`)
+  - TelegramOCTinyThumbnail (from `../TelegramOCKit/TinyThumbnail`)
+  - TelegramOCTouchDownGesture (from `../TelegramOCKit/TouchDownGesture`)
+  - TelegramOCTuples (from `../TelegramOCKit/Tuples`)
+  - TelegramOCUIKitRuntimeUtils (from `../TelegramOCKit/UIKitRuntimeUtils`)
+  - TelegramOCUrlEscaping (from `../TelegramOCKit/UrlEscaping`)
+  - TelegramOCWidgetCoreValues (from `../TelegramOCKit/WidgetCoreValues`)
+  - TelegramOCWidgetItems (from `../TelegramOCKit/WidgetItems`)
+
+EXTERNAL SOURCES:
+  TelegramOCAppBundle:
+    :path: "../TelegramOCKit/AppBundle"
+  TelegramOCAsyncDisplayKit:
+    :path: "../TelegramOCKit/AsyncDisplayKit"
+  TelegramOCAudioFeatureExtraction:
+    :path: "../TelegramOCKit/AudioFeatureExtraction"
+  TelegramOCBroadcastPlayback:
+    :path: "../TelegramOCKit/BroadcastPlayback"
+  TelegramOCChatListV2Model:
+    :path: "../TelegramOCKit/ChatListV2Model"
+  TelegramOCChatNavigationButton:
+    :path: "../TelegramOCKit/ChatNavigationButton"
+  TelegramOCChatOverscrollIslandLayout:
+    :path: "../TelegramOCKit/ChatOverscrollIslandLayout"
+  TelegramOCChatSwipeToReplyRecognizer:
+    :path: "../TelegramOCKit/ChatSwipeToReplyRecognizer"
+  TelegramOCComponentFlow:
+    :path: "../TelegramOCKit/ComponentFlow"
+  TelegramOCCoreList:
+    :path: "../TelegramOCKit/CoreList"
+  TelegramOCDeviceProximity:
+    :path: "../TelegramOCKit/DeviceProximity"
+  TelegramOCDirectionalPanGesture:
+    :path: "../TelegramOCKit/DirectionalPanGesture"
+  TelegramOCDisplay:
+    :path: "../TelegramOCKit/Display"
+  TelegramOCEmoji:
+    :path: "../TelegramOCKit/Emoji"
+  TelegramOCFastBlur:
+    :path: "../TelegramOCKit/FastBlur"
+  TelegramOCGraphCore:
+    :path: "../TelegramOCKit/GraphCore"
+  TelegramOCGZip:
+    :path: "../TelegramOCKit/GZip"
+  TelegramOCHierarchyTrackingLayer:
+    :path: "../TelegramOCKit/HierarchyTrackingLayer"
+  TelegramOCHLSPlayback:
+    :path: "../TelegramOCKit/HLSPlayback"
+  TelegramOCImageBlur:
+    :path: "../TelegramOCKit/ImageBlur"
+  TelegramOCMarkdown:
+    :path: "../TelegramOCKit/Markdown"
+  TelegramOCMediaGrid:
+    :path: "../TelegramOCKit/MediaGrid"
+  TelegramOCMediaGridPhotoLibrary:
+    :path: "../TelegramOCKit/MediaGridPhotoLibrary"
+  TelegramOCMergeLists:
+    :path: "../TelegramOCKit/MergeLists"
+  TelegramOCMimeTypes:
+    :path: "../TelegramOCKit/MimeTypes"
+  TelegramOCMonotonicTime:
+    :path: "../TelegramOCKit/MonotonicTime"
+  TelegramOCMosaicLayout:
+    :path: "../TelegramOCKit/MosaicLayout"
+  TelegramOCMotionBake:
+    :path: "../TelegramOCKit/MotionBake"
+  TelegramOCNotificationsPresentationData:
+    :path: "../TelegramOCKit/NotificationsPresentationData"
+  TelegramOCNumberPluralizationForm:
+    :path: "../TelegramOCKit/NumberPluralizationForm"
+  TelegramOCObjCRuntimeUtils:
+    :path: "../TelegramOCKit/ObjCRuntimeUtils"
+  TelegramOCPassRenderer:
+    :path: "../TelegramOCKit/PassRenderer"
+  TelegramOCProfileModel:
+    :path: "../TelegramOCKit/ProfileModel"
+  TelegramOCProfileMusicAnalysis:
+    :path: "../TelegramOCKit/ProfileMusicAnalysis"
+  TelegramOCRangeSet:
+    :path: "../TelegramOCKit/RangeSet"
+  TelegramOCReactionContextGeometry:
+    :path: "../TelegramOCKit/ReactionContextGeometry"
+  TelegramOCRichTextEditorCore:
+    :path: "../TelegramOCKit/RichTextEditorCore"
+  TelegramOCRingBuffer:
+    :path: "../TelegramOCKit/RingBuffer"
+  TelegramOCRoundedRectWithTailPath:
+    :path: "../TelegramOCKit/RoundedRectWithTailPath"
+  TelegramOCSettingsModel:
+    :path: "../TelegramOCKit/SettingsModel"
+  TelegramOCShelfPack:
+    :path: "../TelegramOCKit/ShelfPack"
+  TelegramOCSpeak:
+    :path: "../TelegramOCKit/Speak"
+  TelegramOCSSignalKit:
+    :path: "../TelegramOCKit/SSignalKit"
+  TelegramOCStoryCaptionsModel:
+    :path: "../TelegramOCKit/StoryCaptionsModel"
+  TelegramOCStreamingTextReveal:
+    :path: "../TelegramOCKit/StreamingTextReveal"
+  TelegramOCStringTransliteration:
+    :path: "../TelegramOCKit/StringTransliteration"
+  TelegramOCSunrise:
+    :path: "../TelegramOCKit/Sunrise"
+  TelegramOCSupport:
+    :path: "../TelegramOCKit/_Support"
+  TelegramOCSwiftSignalKit:
+    :path: "../TelegramOCKit/SwiftSignalKit"
+  TelegramOCSwipeToDismissGesture:
+    :path: "../TelegramOCKit/SwipeToDismissGesture"
+  TelegramOCTabSelectionRecognizer:
+    :path: "../TelegramOCKit/TabSelectionRecognizer"
+  TelegramOCTinyThumbnail:
+    :path: "../TelegramOCKit/TinyThumbnail"
+  TelegramOCTouchDownGesture:
+    :path: "../TelegramOCKit/TouchDownGesture"
+  TelegramOCTuples:
+    :path: "../TelegramOCKit/Tuples"
+  TelegramOCUIKitRuntimeUtils:
+    :path: "../TelegramOCKit/UIKitRuntimeUtils"
+  TelegramOCUrlEscaping:
+    :path: "../TelegramOCKit/UrlEscaping"
+  TelegramOCWidgetCoreValues:
+    :path: "../TelegramOCKit/WidgetCoreValues"
+  TelegramOCWidgetItems:
+    :path: "../TelegramOCKit/WidgetItems"
+
+SPEC CHECKSUMS:
+  TelegramOCAppBundle: 4be0f10c751e3d5d7b70be423baeadf2ae4c5e42
+  TelegramOCAsyncDisplayKit: 8d2ed12f7fc0d9b18c9c95ea255fb1574f9ea6c0
+  TelegramOCAudioFeatureExtraction: e1ca12b50d665782f833c0e9377ef474d11fe6ef
+  TelegramOCBroadcastPlayback: 13a0144ae8f656615c0b9cd5094fd90c9b1f9799
+  TelegramOCChatListV2Model: 8dc76717ab490bfc513e70235ca6c2f9005f95fb
+  TelegramOCChatNavigationButton: f8307bbf7460196e6675c7b1062faf8cdf135794
+  TelegramOCChatOverscrollIslandLayout: 2a786fd29f37f170628533717f59c840e587fd84
+  TelegramOCChatSwipeToReplyRecognizer: 386d72c3689f9b8086012be2e573b818c1d20572
+  TelegramOCComponentFlow: dc2fff4960d0f4f2d0964250dfdd52c41504ee53
+  TelegramOCCoreList: e1bfcb507263a2630387707bd25552924c7722fd
+  TelegramOCDeviceProximity: bd22469e8318c3be1c3433cf44d7402773920b20
+  TelegramOCDirectionalPanGesture: 7263902dd5d52163a2bffd0c9db9c6f4b1e6df49
+  TelegramOCDisplay: 7f5214e9562547a08263d7ce35dce502be17746d
+  TelegramOCEmoji: cd739353fb90216c94c48c3875aebe39ccb80fd5
+  TelegramOCFastBlur: 5ca9519dd92a04e17bbd81813cfb275505827451
+  TelegramOCGraphCore: 1937b5d9d7f294a9ca98016791ab768a4dd4e9be
+  TelegramOCGZip: 109a9a64a60bacd77a7f776de23d5aacc5797aa3
+  TelegramOCHierarchyTrackingLayer: c5ec2fdf35fb3bfac3ad26d87da4e88ec39e2186
+  TelegramOCHLSPlayback: ec5d1665f441bf949e481906fb73ea40e1fc9e33
+  TelegramOCImageBlur: 2966b0f30daadf56d225a409c1d6aaf7159a7ef6
+  TelegramOCMarkdown: 1685d083fbbe7d5f8c7e7dea96155f7a1a6fc42b
+  TelegramOCMediaGrid: 7f8f49d97c2f01e85162f3c64f5ac0e22730f826
+  TelegramOCMediaGridPhotoLibrary: 3ae0174f04731175e24f7de5e763d06d7092a98a
+  TelegramOCMergeLists: 2f898b1fb0414441c30579bbf05f570cd16c6945
+  TelegramOCMimeTypes: 356692ab454a41d1b69582ff9e6cd35a43a4bb09
+  TelegramOCMonotonicTime: b871cebd0f8afd50b1347f1f1fe58f59a4053151
+  TelegramOCMosaicLayout: dbbd5d878c9f1351585183142b9e2204615c2e9b
+  TelegramOCMotionBake: 047d1f26ef197b0c9eb5c0e8a20339c5cfd8bb11
+  TelegramOCNotificationsPresentationData: 7a61f596dc1fe8012bb3074a1d8f7f475fe4c94f
+  TelegramOCNumberPluralizationForm: 856c944f9a450066fc252fc5f27f7baa46bb1b3a
+  TelegramOCObjCRuntimeUtils: cca61e8987758e2dd64323160c4c90d0279cc57f
+  TelegramOCPassRenderer: 06346c2c782f4a9bf882bb4e3491f6bf5dd84257
+  TelegramOCProfileModel: e5faaaa739fdc97e456245423ff2a167b1030d61
+  TelegramOCProfileMusicAnalysis: 4c3e1ba7e2f50f9ebad61071be0bb15d63897466
+  TelegramOCRangeSet: eeb8d93540ad0ce3a0d321d8572134eb236d240c
+  TelegramOCReactionContextGeometry: f287c4b48f4f8ab8a5b0de09f30a2ad937cbf831
+  TelegramOCRichTextEditorCore: 4dbef050927b20fa3b9daf10b4a15c31f5ed39a5
+  TelegramOCRingBuffer: 7cc1d4d4e9ffb5441c2495de777961577fc9c151
+  TelegramOCRoundedRectWithTailPath: 63482bb796cd5959a2f9c17e46bc0d4685adf235
+  TelegramOCSettingsModel: f565033bdee6c3224ec8f78c77f69334be99f37d
+  TelegramOCShelfPack: 1589fb44f493e8703dde8778fe9773ca2b48987e
+  TelegramOCSpeak: 143a13dac6b45744cfaf34c3bd807bbf010ce2dc
+  TelegramOCSSignalKit: e7cda1bbcccb21d48c74d2472f755890cda3e15d
+  TelegramOCStoryCaptionsModel: d1e3d5e386a98c523b29288bbdcb0d832923a48c
+  TelegramOCStreamingTextReveal: a91d70f36ac491ab32d7b3343d17f38428764593
+  TelegramOCStringTransliteration: aebad7b78602838131026518cb50b71f74c69b4d
+  TelegramOCSunrise: 18732f0d381394e524dffb1c78cc6d62ef722cac
+  TelegramOCSupport: 891a003f7b7e88b1aad0696299280148165ca639
+  TelegramOCSwiftSignalKit: 0098ab8f6eddae18be9f3c0263fa96aca331a5bb
+  TelegramOCSwipeToDismissGesture: 7e78e4ba87446bcd357c1d938e82cb9578bd64b6
+  TelegramOCTabSelectionRecognizer: 214cd37449cd4e4a0f5bd35e31686208a91af8fd
+  TelegramOCTinyThumbnail: ea2e6a469d10745956a348fd25afc64b219eee63
+  TelegramOCTouchDownGesture: 1b6a44ac27456e8b42b464732108d830247fa89c
+  TelegramOCTuples: c0e9a3ac68b2bbf6c61309641989f932bc435f22
+  TelegramOCUIKitRuntimeUtils: b77b9280d075ebd5063e563594c557c4d4bbeebe
+  TelegramOCUrlEscaping: da21a338ed6aa495e56c81a03aac849138539c45
+  TelegramOCWidgetCoreValues: ee2d0e8844f4f2faf7eb9116ec9a716d5302161a
+  TelegramOCWidgetItems: 75cbe314af09db54870e338fd0e03eb712b8eafe
+
+PODFILE CHECKSUM: 51b7c293c7d1c147da7d122d2a8d19b85dbcfd6a
+
+COCOAPODS: 1.17.0

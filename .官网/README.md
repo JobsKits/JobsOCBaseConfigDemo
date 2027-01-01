@@ -8,6 +8,7 @@
 <summary>📚 目录（点击展开 / 收起）</summary>
 
 - [🔥 前言](#%E5%89%8D%E8%A8%80)
+  - [TelegramOCKit 与演示站](#jobs-toc-heading-2)
 - [一、数据同步](#sync)
 - [二、发布与核对](#publish)
 
@@ -18,9 +19,9 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：27（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：28（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-[主站](./index.html) · [组件目录](../JobsModules/.官网/index.html) · [数据底稿](./Dependencies/graph.json) · [项目规约](../AGENTS.md) · [Pages 工作流](../.github/workflows/website-pages.yml)
+[主站](./index.html) · [组件目录](../JobsOCModules/.官网/index.html) · [数据底稿](./Dependencies/graph.json) · [项目规约](../AGENTS.md) · [Pages 工作流](../.github/workflows/website-pages.yml)
 
 **[首屏手机](./index.html#overview) · [交互体验](./index.html#lab) · [直接试用示例](./index.html#lab/JobsMicroAppDemoVC)**
 
@@ -38,13 +39,18 @@
 
 从主工程追踪手工接入的 Pod，区分源码集成和外部依赖。 点击立方体或名称原地展开，可以切换依赖项与使用方。箭头由使用方指向依赖方。拖动或按左右键旋转，双指或加减键缩放，Home 复位。图中最多预览六个直连节点，下方清单可查看全部及间接关系。无 WebGL 时仍可操作标签和清单。
 
-在工程根目录运行[网页列出的命令](./index.html#bazel)。`main` 按宿主目标编译组件，`//JobsModules:JobsBluetooth` 对应主工程中的蓝牙源码。网页的依赖图只统计 Pod 关系。更新 [**Bazel**](https://bazel.build/) 构建入口时，请按[根目录构建说明](../README.md#bazel)核对命令和本分支的目标名称。
+在工程根目录运行[网页列出的命令](./index.html#bazel)。`main` 按宿主目标编译组件，`//JobsOCModules:JobsBluetooth` 对应主工程中的蓝牙源码。网页的依赖图只统计 Pod 关系。更新 [**Bazel**](https://bazel.build/) 构建入口时，请按[根目录构建说明](../README.md#bazel)核对命令和本分支的目标名称。
 
 右上角的日月图标切换白天、黑夜或跟随系统。地球图标显示当前语言，可选简体中文、繁体中文、藏文、英文、日文、法文、西班牙文、德文、俄文、韩文或跟随系统。两项默认跟随系统，浏览器允许时在本地保存。语言按浏览器偏好顺序匹配，无匹配时显示简体中文。切换时保留图谱、搜索和筛选，包名、路径和命令保持原文。
 
 [构建流程](./index.html#bazel)分别展示原工作区、一键构建和原生组件工程。本分支只通过 SwiftPM 引入 ObjectBox。一键入口默认执行 `install_ocr`、`prepare`、`assemble`，使用 `--quick` 时只构建宿主。运行 `./build-ios.command --native` 编译 6 个原生库和头像示例，无须 Pods 或 OCR。运行 `./build-ios.command --xcode` 聚焦头像示例，运行 `./build-ios.command --xcode-all` 展示全部原生组件和测试。两个命令都写入 `JobsOCBazel.xcodeproj`，后一次生成会切换视图。完整 App 继续使用原工作区。[模拟器工作流](../.github/workflows/build_simulator_app.yml)编译原生库和示例，生成聚焦工程并核对 `JobsOCBazel` Scheme。只跨次复用原生构建的磁盘缓存，工作区产物留在本机。
 
 图表由工程自带的 [**Mermaid**](https://mermaid.js.org/) 预渲染成内嵌 SVG，离线查看无须安装额外工具。修改流程时编辑 [页面](./index.html)内的 `language-mermaid` 源码，再用装有 [**Google Chrome**](https://www.google.com/chrome/) 和 [**Playwright**](https://playwright.dev/) 的开发环境执行 `node .官网/Tools/render-build.mjs`。脚本从 `playwright-core` 启动 Chrome，可用 `CHROME_PATH` 指定浏览器可执行文件。检查重渲染结果及各语言下的说明，再运行下方只读核对。
+
+
+### <span id="jobs-toc-heading-2" data-jobs-toc="v2">TelegramOCKit 与演示站</span><!-- jobs-toc:heading-end -->
+
+[工作区说明](../README.md#telegram-workspace)对应[组件目录](../TelegramOCKit/.官网/index.html)和[演示站](../TelegramOCKitDemo/.官网/index.html)。在仓库根执行 `node TelegramOCKit/export.mjs <主站输出目录>`，公开路径为 [TelegramOCKit/site/](https://jobskits.github.io/JobsOCBaseConfigDemo/main/TelegramOCKit/site/)。发布器只复制文档及页面资源，源文件和 Pods 留在工程里。
 
 ## 一、<span id="sync">数据同步</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 

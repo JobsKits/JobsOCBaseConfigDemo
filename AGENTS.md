@@ -33,7 +33,7 @@
 
 - 自建能力在宿主 `JobsOCBaseConfigDemo/` 和 `Libs/` 内集成。按实际源码、头文件、资源、目标成员及 Build Phases 定位使用方。组件目录只收录真实 Pod，不能把宿主能力虚拟成独立 Pod 来填图。
 - 同名能力在 `byPods` 可能下沉到本地 Pod。按实际业务行为、公开入口、样例、测试和文档逐项对齐。保留宿主装配方式，不照搬新仓 Pod 目录或新增对应 Pod 依赖。
-- 各仓根 `.官网/` 维护工程入口和结构化数据，[组件官网](./JobsModules/.官网/index.html) 维护本分支组件。`Scripts/` 放工程脚本，同名脚本目录就近保留说明。盘点和内部专项报告放 `.项目相关报告/`，不挂入 Xcode 工作区、目标、资源或构建阶段。
+- 各仓根 `.官网/` 维护工程入口和结构化数据，[组件官网](./JobsOCModules/.官网/index.html) 维护本分支组件。`Scripts/` 放工程脚本，同名脚本目录就近保留说明。盘点和内部专项报告放 `.项目相关报告/`，不挂入 Xcode 工作区、目标、资源或构建阶段。
 - 仅改 Jobs 自维护或明确接管内容。排除 `Pods/`、`ManualByOCPods@Pods/`、其他手工第三方、供应商和生成源码。用真实入口和相对路径定位资源。保护本机数据、密钥、无关改动和 Git 忽略边界。
 
 ## 三、<span id="dependency-data">依赖数据中心</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
@@ -51,7 +51,7 @@ ruby 'Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工�
 - 对照代码差异、官网改动与回归证据。按需检查 [Markdown 过滤器](./.jobs-markdown-toc/README.md)、双击与 HTTP 入口、组件链接、依赖图谱、脚本隔离测试和受影响的应用行为。将未执行、跳过与通过分别记录。
 - 提交、推送及更新父仓指针须有对应授权。发布前核对 [Pages 部署](./.github/workflows/website-pages.yml) 与本分支实际路径，保留另一分支内容。发布后核对同一提交的工作流、站点和[模拟器任务](./.github/workflows/build_simulator_app.yml)，不把本地验证当作远端通过。
 
-- **[Bazel 构建](./README.md#bazel)**　按实际 Xcode target membership 维护 [宿主源码映射](./Bazel/main_sources.rb)，保留主工程集成。不要为注册组件添加本地 Pod，或把导出库再次链接进 App。组件归属或依赖变更时，运行 `ruby Bazel/registry.rb` 更新本仓注册表，再执行 `./bazelw run //:verify`。按改动验证单库、全量、App、测试和模拟器工作流。两分支在 [JobsModules](./JobsModules/BUILD.bazel) 统一提供 `//JobsModules:组件名`，保留根目标兼容入口。原生库由 [native.bzl](./Bazel/native.bzl) 从本分支注册表选源。改动时核对单库、原生测试、示例 App 和两种工程视图。完整构建使用一次 `//:assemble`，勿串联批编与宿主。
+- **[Bazel 构建](./README.md#bazel)**　按实际 Xcode target membership 维护 [宿主源码映射](./Bazel/main_sources.rb)，保留主工程集成。不要为注册组件添加本地 Pod，或把导出库再次链接进 App。组件归属或依赖变更时，运行 `ruby Bazel/registry.rb` 更新本仓注册表，再执行 `./bazelw run //:verify`。按改动验证单库、全量、App、测试和模拟器工作流。两分支在 [JobsOCModules](./JobsOCModules/BUILD.bazel) 统一提供 `//JobsOCModules:组件名`，保留根目标兼容入口。原生库由 [native.bzl](./Bazel/native.bzl) 从本分支注册表选源。改动时核对单库、原生测试、示例 App 和两种工程视图。完整构建使用一次 `//:assemble`，勿串联批编与宿主。
 
 - **JobsOCR 双向维护**　任一使用端或产品仓修改共享实现时，AI 在同一任务内核对产品与全部已接入的副本。逐项合并 Rust 核心、CLI、C 接口、测试、Cargo 依赖及锁、许可和 [Bazel 规则](./Bazel/OCR/defs.bzl)。用产品仓的 `Bazel/check_consumers.rb` 传入各 SDK 目录做只读比对。保留宿主的打包方式、目录和独立改动，冲突未判明时保留两侧并列出差异。构建只用仓内文件，禁止引入本机产品仓路径、跨仓软链接或自动覆盖脚本。
 

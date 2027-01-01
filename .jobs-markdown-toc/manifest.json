@@ -134,8 +134,8 @@
     "Scripts/【MacOS】启动JSON_SERVER.command/README.md",
     ".项目相关报告/头像伸缩与历史轮播需求.md",
     ".项目相关报告/语音消息与倍速播放需求.md",
-    "JobsModules/AGENTS.md",
-    "JobsModules/README.md"
+    "JobsOCModules/AGENTS.md",
+    "JobsOCModules/README.md"
   ],
   "countOnly": [
     "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@Excel/Excel-JobsExcelView/View/JobsExcelView/JobsExcelView的使用.md/README.md",
