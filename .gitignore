@@ -90,3 +90,8 @@ work/
 # Generated native simulator project and local Bazel action cache.
 /.jobs-bazel-cache/
 /JobsOCBazel.xcodeproj/
+
+# JobsModules 随仓分发数据库的两个静态库和 OCR 的 Rust 依赖锁。
+!/JobsModules/JobsMobileDB@Pods/Frameworks/JobsMobileDBCore.xcframework/ios-arm64/libJobsMobileDBCore.a
+!/JobsModules/JobsMobileDB@Pods/Frameworks/JobsMobileDBCore.xcframework/ios-arm64_x86_64-simulator/libJobsMobileDBCore.a
+!/JobsModules/JobsRustOCR@Pods/Source/JobsOCR/Cargo.lock

@@ -1,0 +1,22 @@
+{
+  "package": "JobsOCMarkdown@Pods",
+  "hostTests": [],
+  "digest": "dc29a3873d3b36502a99940fe5af5bd776e36cc387ad4b7467b695cf2ccf483d",
+  "runs": [
+    {
+      "date": "2026-12-31",
+      "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证 Markdown 文档链式调用不会重入，且未启动的视图可以正常释放。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testMarkdownDocumentChainDoesNotReenter",
+        "testUnstartedViewReleasesWithoutWeakRegistrationInDealloc"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsOCMarkdown-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\" -parallel-testing-enabled NO -jobs 3 -derivedDataPath \"$TEST_DERIVED_DATA\""
+    }
+  ]
+}

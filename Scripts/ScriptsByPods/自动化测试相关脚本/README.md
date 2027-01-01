@@ -27,7 +27,7 @@
 
 ### <span id="jobs-toc-heading-3" data-jobs-toc="v2">[【MacOS】🧪iOS自动巡检.command](./【MacOS】🧪iOS自动巡检.command/README.md)</span><!-- jobs-toc:heading-end -->
 
-> 自动操作 iPhone 真机或 iOS 模拟器中已安装的本工程 App，保存点击路径、截图、测试结果和可取得的异常退出诊断。
+> 自动操作 iPhone 和 iPad 的真机或模拟器中已安装的本工程 App，保存点击路径、截图、测试结果和可取得的异常退出诊断。
 
 - 先用 [**Xcode**](https://developer.apple.com/xcode/) 在目标设备运行当前工程 App，确认能打开；建议停止调试以避免断点干扰，脚本也会自行结束并重新启动 App。脚本自动复用当前主 App 的签名团队，多个候选用菜单，不要求抄填 Team ID。
 - 双击包内真实 `.command`，回车后选择“平台 → 设备 → 完整清单”；真机再用菜单选择 Runner 签名方式。普通菜单用方向键或 Tab 移动、回车或空格确认，也有取消行；设备页和强度页可按 `←` 返回。

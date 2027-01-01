@@ -19,11 +19,11 @@ function surface(width,height,paint){
     if(fill){ctx.fillStyle=fill;ctx.fill()}
     if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.5;ctx.stroke()}
   }
-  function label(text,x,y,size,color=white,weight=500,align='center'){
+  function label(text,x,y,size,color=white,weight=500,align='center',maxWidth=width-40){
     ctx.fillStyle=color
     ctx.font=weight+' '+size+'px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif'
     ctx.textAlign=align
-    ctx.fillText(text,x,y)
+    ctx.fillText(window.jobsTranslate?.(text)??text,x,y,maxWidth)
   }
   function path(d,color,fill=false,width=2){
     const p=new Path2D(d)
@@ -70,7 +70,7 @@ function screen(login,ui,night){
     if(!ui){
       rect(116,565,112,37,20,'#09112cb0','#f3f5ff91')
       path('M132 584v-1a9 9 0 0 1 18 0v3q0 7-7 7 M132 581v6h3v-6z M150 581v6h-3v-6z',white)
-      label('在线客服',185,584,16)
+      label('在线客服',188,584,16,white,500,'center',68)
     }
   })
 }
@@ -119,7 +119,15 @@ function form(mode,variant,rail,night,remember){
         const start=mode?0:284
         rect(start,0,38,height,13,mode?gold:'#54324c')
         const title=mode?'返回登录':'去注册'
-        Array.from(title).forEach((char,i)=>label(char,start+19,height/2+27*(i-(title.length-1)/2),21,mode?ink:gold,650))
+        if(document.documentElement.lang.startsWith('zh')){
+          Array.from(title).forEach((char,i)=>label(char,start+19,height/2+27*(i-(title.length-1)/2),21,mode?ink:gold,650))
+        }else{
+          ctx.save()
+          ctx.translate(start+19,height/2)
+          ctx.rotate(-Math.PI/2)
+          label(title,0,0,21,mode?ink:gold,650,'center',height-30)
+          ctx.restore()
+        }
         hits.push({x:start,y:0,w:38,h:height,target:mode?0:1})
       }
     }
@@ -133,13 +141,13 @@ function form(mode,variant,rail,night,remember){
       let value=field
       if(!mode)value=i?'••••••••':'Jobs'
       if(field==='手机号')value='🇨🇳 +86  手机号'
-      label(value,x+45,y+1,19,!mode?fg:muted,500,'left')
+      label(value,x+45,y+1,19,!mode?fg:muted,500,'left',w-(field.includes('验证码')?155:85))
       if(field.includes('密码')){
         ctx.save()
         ctx.translate(x+w-24,y)
         path('M-11 0Q0-14 11 0Q0 14-11 0ZM-3 0a3 3 0 1 1 6 0a3 3 0 1 1-6 0',muted)
         ctx.restore()
-      }else if(field==='验证码')label('获取验证码',x+w-58,y,17,accent,600)
+      }else if(field==='验证码')label('获取验证码',x+w-58,y,17,accent,600,'center',98)
       else if(field==='图形验证码'){
         rect(x+w-95,y-15,85,30,5,'#eaf2ff')
         label('J 6 A 2',x+w-53,y,17,'#294594',750)
@@ -154,8 +162,8 @@ function form(mode,variant,rail,night,remember){
       }else{
         rect(x+1,y-10,19,19,5,remember?gold:null,remember?gold:muted)
         if(remember)path('M'+(x+5)+' '+y+'l4 5 7-10',ink)
-        label('记住我',x+60,y,18,fg)
-        label('忘记密码',x+w-46,y,18,accent,600)
+        label('记住我',x+76,y,18,fg,500,'center',96)
+        label('忘记密码',x+w-60,y,18,accent,600,'center',116)
         hits.push({x:c,y:y-24,w:w/2,h:48,target:2})
       }
       hits.push({x,y:y-24,w:ui?w:w/2,h:48,target:'remember'})
@@ -376,6 +384,7 @@ export function appDoor(stage,demo){
   }
   setAvailable(available)
   const recolor=()=>available?refresh():change(index,false)
+  addEventListener('jobs-site-language',recolor)
   new MutationObserver(recolor).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']})
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',recolor)
   const reset=({start=0})=>{remember=false;change(start,false)}

@@ -40,7 +40,7 @@ function prepare(parent,output){
 export function exportSites(host,output,website='.官网'){
   host=resolve(host)
   output=resolve(output)
-  const matches=['JobsByPods','JobsByPubs'].filter(d=>existsSync(join(host,d,website,'工程.json')))
+  const matches=['JobsModules','JobsByPods','JobsByPubs'].filter(d=>existsSync(join(host,d,website,'工程.json')))
   check(matches.length===1,'无法唯一定位工程.json '+host)
   const collection=matches[0]
   const root=join(host,collection,website)
@@ -97,9 +97,9 @@ export function exportSites(host,output,website='.官网'){
     const file=resolve(root,decodeURIComponent(href))
     if(kind==='shared'){
       const source=relative(host,resolve(file,'../..'))
-      check(source.startsWith('../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsByPods/')&&
+      check(source.startsWith('../JobsBaseConfig@JobsSwiftBaseConfigDemo/JobsModules/')&&
         file===resolve(host,source,website,'index.html')&&shared.get(name)===source,'共享清单不匹配 '+href)
-      register(file,'https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/'+name+'/')
+      register(file,'https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsModules/'+name+'/')
     }else if(kind==='manual'){
       check(Object.hasOwn(profile.manual||{},name)&&file===join(root,'接入',name+'.html'),'手工接入页不匹配 '+href)
       page(file,'接入/'+name+'.html',name)
@@ -116,7 +116,11 @@ export function exportSites(host,output,website='.官网'){
         const manifest=read(host,spec)
         check(manifest.match(/(?:\.name\s*=\s*|^name:\s*)['"]?([\w.+-]+)/m)?.[1]===name,'清单名不匹配 '+href)
       }
-      page(file,name+'/index.html',name)
+      const html=page(file,name+'/index.html',name)
+      if(platform==='OC'&&branch==='byPods'&&collection==='JobsModules'&&!localOnly.has(file)){
+        check(html.includes('href="../Package.swift"')&&html.includes('./bazelw build //JobsModules:'+name+'</code>'),
+          '缺少 SwiftPM 或 Bazel 接入入口 '+name)
+      }
       const asset=join(dirname(file),'Site.js')
       register(asset,'Site.js',read(host,asset))
       const evidence=join(dirname(file),'验证记录.json')
@@ -174,6 +178,19 @@ export function exportSites(host,output,website='.官网'){
     const file=join(dest,target)
     prepare(dest,dirname(file))
     writeFileSync(file,content,{flag:'wx'})
+  }
+  // 已发布的分支链接仍可访问。兼容页只存在于 Pages 产物。
+  if(platform==='OC'&&collection==='JobsModules'){
+    const legacy=join(output,branch,'JobsByPods')
+    mkdirSync(legacy)
+    for(const target of files.keys()){
+      if(!target.endsWith('.html'))continue
+      const file=join(legacy,target)
+      const url=relative(dirname(file),join(dest,target)).replace(/index\.html$/,'')
+      prepare(legacy,dirname(file))
+      writeFileSync(file,'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>JobsModules</title>'+
+        '<meta http-equiv="refresh" content="0;url='+url+'"><a href="'+url+'">继续访问组件官网</a></html>',{flag:'wx'})
+    }
   }
   return {platform,branch,repo,route,...counts}
 }

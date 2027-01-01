@@ -1,0 +1,44 @@
+{
+  "package": "SYSAlertControllerExtra@Pods",
+  "hostTests": [],
+  "digest": "c2f45d48a2a11adc92e33229747e0de8230bc5c7e9eff8fe324a0b3ecff2758a",
+  "runs": [
+    {
+      "date": "2026-12-31",
+      "environment": "iPad Air 13 英寸（M4）模拟器 · iOS 27.3 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "在 iPad 实际弹出两次系统菜单，检查按钮锚点和移出窗口后的中心回退，另验登录确认按钮启用条件。",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testActionSheetFollowsSenderAndFallsBackAfterRemoval",
+        "testLoginAlertRequiresBothFieldsBeforeEnablingConfirmation"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme SYSAlertControllerExtra-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\" -parallel-testing-enabled NO -jobs 2 -derivedDataPath \"$TEST_DERIVED_DATA\"",
+      "note": "初测在前一个菜单尚未退出时再次展示。改为等待系统完成展示和收起后，两次展示和登录弹窗复测通过。"
+    }
+  ],
+  "history": [
+    {
+      "digest": "286c7070b7ecd23f93a6ddba01577cc47f061faab452f491afc737afd4f3259a",
+      "runs": [
+        {
+          "date": "2026-12-26",
+          "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+          "kind": "XCTest",
+          "scope": "验证登录弹窗仅在两个输入框都有内容后启用确认按钮。",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "cases": [
+            "testLoginAlertRequiresBothFieldsBeforeEnablingConfirmation"
+          ],
+          "root": "OC 基础工程",
+          "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme SYSAlertControllerExtra-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+        }
+      ]
+    }
+  ]
+}

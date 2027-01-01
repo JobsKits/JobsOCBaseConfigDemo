@@ -25,9 +25,9 @@ export function fingerprint(dir,hostTests=[]){
   const allowed=[
     /^test\/[\w/-]+\.dart$/,
     /^Podfile(?:\.deps|\.lock)?$/,
-    /^JobsByPods\/\.官网\/验证\/(?:复验消费方\.rb|用例\/\w+\/\w+\.swift\.txt)$/,
+    /^JobsModules\/\.官网\/验证\/(?:复验消费方\.rb|用例\/\w+\/\w+\.swift\.txt)$/,
     /^JobsByPubs\/\.官网\/联验\/(?:验证\.mjs|组件联验\.dart)$/,
-    /^JobsByPods\/BRPickerView(?:Swift|Extra)@Pods\/\.官网\/验证\/(?:Verify\.rb|PickerHost\.(?:m|swift)\.in|PickerUITests\.swift\.in)$/
+    /^JobsModules\/BRPickerView(?:Swift|Extra)@Pods\/\.官网\/验证\/(?:Verify\.rb|PickerHost\.(?:m|swift)\.in|PickerUITests\.swift\.in)$/
   ]
   for(const name of hostTests){
     if(!allowed.some(pattern=>pattern.test(name))||name.split('/').some(n=>!n||n==='.'||n==='..'))throw Error('宿主测试路径不合法 '+name)
@@ -67,7 +67,7 @@ export function validation(dir,m){
   const file=join(dir,'.官网','验证记录.json')
   const record=existsSync(file)?JSON.parse(readFileSync(file,'utf8')):null
   if(!record||record.package!==basename(dir)||!record.digest||record.digest!==fingerprint(dir,record.hostTests)){
-    return {rows:[['验证记录',0,30,'当前版本没有匹配的运行证据。',record?'源码、清单或测试有变化，请重新验证。':'请在本包执行针对性检查并登记结果。']]}
+    return {historical:record?.package===basename(dir),rows:[['验证记录',0,30,'当前版本没有匹配的运行证据。',record?'源码、清单或测试有变化，请重新验证。':'请在本包执行针对性检查并登记结果。']]}
   }
   const {runs,integration}=record
   if(!runs?.length||!runs.every(r=>r.date&&r.environment&&r.scope&&r.command&&

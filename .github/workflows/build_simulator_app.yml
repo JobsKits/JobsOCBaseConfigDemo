@@ -97,7 +97,7 @@ jobs:
             xcodebuild -version
             xcrun --sdk iphonesimulator --show-sdk-build-version
             xcrun clang --version
-            shasum -a 256 .bazelversion .bazelrc MODULE.bazel
+            shasum -a 256 .bazelversion .bazelrc MODULE.bazel MODULE.bazel.lock bazelw
           } | tee "${RUNNER_TEMP}/BuildDiagnostics/native-toolchain.txt"
           fingerprint="$(shasum -a 256 "${RUNNER_TEMP}/BuildDiagnostics/native-toolchain.txt" | cut -d ' ' -f 1)"
           echo "prefix=oc-native-v1-${GITHUB_BASE_REF:-$GITHUB_REF_NAME}-${RUNNER_OS}-${RUNNER_ARCH}-${fingerprint}-" >> "${GITHUB_OUTPUT}"
@@ -110,16 +110,30 @@ jobs:
           key: ${{ steps.native_scope.outputs.prefix }}${{ github.sha }}
           restore-keys: ${{ steps.native_scope.outputs.prefix }}
 
-      - name: Build native Objective-C simulator modules
+      - name: Build native Objective-C simulator modules and demo app
         timeout-minutes: 30
         shell: bash
         run: |
           set -euo pipefail
           df -h "${RUNNER_TEMP}"
-          ./bazelw build --config=ios //:native_modules --disk_cache="${RUNNER_TEMP}/JobsOCNativeCache" \
+          ./bazelw build --config=ios //JobsModules:native_modules //:JobsOCBazel --disk_cache="${RUNNER_TEMP}/JobsOCNativeCache" \
             2>&1 | tee "${RUNNER_TEMP}/BuildDiagnostics/bazel-native.log"
           du -sh "${RUNNER_TEMP}/JobsOCNativeCache"
           df -h "${RUNNER_TEMP}"
+
+      - name: Generate the focused Bazel Xcode project and verify its app scheme
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          set -euo pipefail
+          diagnostics="${RUNNER_TEMP}/BuildDiagnostics"
+          ./bazelw run --disk_cache="${RUNNER_TEMP}/JobsOCNativeCache" //:xcodeproj \
+            2>&1 | tee "${diagnostics}/bazel-xcodeproj.log"
+          test -s JobsOCBazel.xcodeproj/project.pbxproj
+          xcodebuild -list -json -project JobsOCBazel.xcodeproj | tee "${diagnostics}/bazel-schemes.json"
+          ruby -rjson -e 'schemes = JSON.parse(File.read(ARGV.fetch(0))).fetch("project").fetch("schemes")
+            abort "Missing JobsOCBazel app scheme" unless schemes.include?("JobsOCBazel")' \
+            "${diagnostics}/bazel-schemes.json"
 
       - name: Save native Bazel actions on trusted pushes
         if: >-
@@ -161,7 +175,7 @@ jobs:
         env:
           RUSTUP_TOOLCHAIN: '1.95.0'
           JOBS_OCR_CACHE_DIR: ${{ runner.temp }}/JobsOCRSourceCache-${{ github.run_id }}-${{ github.run_attempt }}
-        run: /bin/zsh "JobsByPods/JobsRustOCR@Pods/Scripts/BuildRustOCR.command" --non-interactive --ios-only
+        run: /bin/zsh "JobsModules/JobsRustOCR@Pods/Scripts/BuildRustOCR.command" --non-interactive --ios-only
 
       - name: Reclaim exported OCR source cache
         timeout-minutes: 5
@@ -199,7 +213,7 @@ jobs:
           set -euo pipefail
           ./bazelw run //:verify 2>&1 | tee "${RUNNER_TEMP}/BuildDiagnostics/bazel-verify.log"
           # 编译仍在后面的正式阶段执行，避免重复占用 CI 磁盘。
-          ./bazelw build --nobuild //:all_modules 2>&1 | tee "${RUNNER_TEMP}/BuildDiagnostics/bazel-analysis.log"
+          ./bazelw build --nobuild //JobsModules:all_modules //:assemble 2>&1 | tee "${RUNNER_TEMP}/BuildDiagnostics/bazel-analysis.log"
 
       - name: Skip Jobs local Xcode build timer hook in CI
         run: |
@@ -226,7 +240,7 @@ jobs:
           ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/command_timeout_regression.rb/command_timeout_regression.rb
           ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/host_entitlements_regression.rb/host_entitlements_regression.rb
           ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/pod_batch_regression.rb/pod_batch_regression.rb
-          ruby JobsByPods/ZFPlayerExtra@Pods/Tests/public_ipv6_compat_regression.rb
+          ruby JobsModules/ZFPlayerExtra@Pods/Tests/public_ipv6_compat_regression.rb
 
       - name: Record ReactiveObjC build configuration
         timeout-minutes: 5

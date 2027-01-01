@@ -7,17 +7,20 @@ import {Script} from 'node:vm'
 
 // 只从项目自己的 Git 属性与固定清单取交集。未登记的构建产物与离线缓存不参与发布。
 const root = fileURLToPath(new URL('../../', import.meta.url))
-const local = '../JobsByPods/.官网/'
-const published = './JobsByPods/'
+const local = '../JobsModules/.官网/'
+const published = './JobsModules/'
 const site = join(root, '.官网')
 const files = ['index.html','style.css','preferences.js','scene.js','explorer.js','Dependencies/graph.json']
 files.push('lab.js','lab.css','phone.js','phone.css')
 files.push('Phone/icon.png','Phone/routes.js')
-files.push('Phone/Remote.html')
+files.push('Phone/Remote.html','Phone/Bridge.html')
 assert.equal(files.length, new Set(files).size)
 const [mode, output] = process.argv.slice(2)
 assert((['--check','--offline'].includes(mode) && !output) || (mode==='--export' && output),'使用 --check、--offline 或 --export 组件导出目录')
-const git = (...args) => execFileSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:64*1024*1024})
+const gitExe = process.platform === 'win32'
+  ? (await import('./GitHealth.mjs')).ensureWindowsGit({ localOnly: mode === '--check' || mode === '--offline' })
+  : 'git'
+const git = (...args) => execFileSync(gitExe,args,{cwd:root,encoding:'utf8',maxBuffer:64*1024*1024})
 const names = files.map(file=>'.官网/'+file)
 const attrs = git('check-attr','-z','jobs-pages','--',...names,'.官网/Dependencies/offline.js','.官网/README.md','.官网/Tools/site.mjs')
 assert.deepEqual(attrs.split('\0').filter((_,i)=>i%3===2),[...files.map(()=>'set'),'unspecified','unspecified','unspecified'])
@@ -31,7 +34,7 @@ for (const [i, file] of files.entries()) {
     new Script(bytes.toString('utf8'),{filename:file})
   }
   if (mode==='--export') {
-    const staged=execFileSync('git',['show',':'+names[i]],{cwd:root,maxBuffer:64*1024*1024})
+    const staged=execFileSync(gitExe,['show',':'+names[i]],{cwd:root,maxBuffer:64*1024*1024})
     assert(bytes.equals(staged),'清单文件未与 Git 索引同步 '+file)
   }
   payload.set(file,/\.(?:gif|jpe?g|webp|png|wasm|mp4|wav|otf|ttf|bin)$/.test(file) ? bytes : bytes.toString('utf8'))

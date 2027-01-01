@@ -9,7 +9,7 @@ const {chromium}=createRequire(import.meta.url)('playwright-core')
 const root=fileURLToPath(new URL('../../',import.meta.url))
 const file=resolve(root,'.官网/index.html')
 const source=readFileSync(file,'utf8')
-const runtime=resolve(root,'JobsByPods/JobsOCMarkdown@Pods/Resource/Vendor/mermaid.min.js')
+const runtime=resolve(root,'JobsModules/JobsOCMarkdown@Pods/Resource/Vendor/mermaid.min.js')
 const browser=await chromium.launch({
   ...(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH} : {channel:'chrome'}),
   headless:true

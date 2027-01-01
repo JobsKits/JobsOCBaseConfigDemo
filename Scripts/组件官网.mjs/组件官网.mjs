@@ -15,7 +15,7 @@ if(values.help||(!values.all&&!positionals.length)){
   process.exit(values.help?0:1)
 }
 const root=resolve(import.meta.dirname,'../..')
-const base=join(root,existsSync(join(root,'JobsByPubs'))?'JobsByPubs':'JobsByPods')
+const base=join(root,existsSync(join(root,'JobsByPubs'))?'JobsByPubs':'JobsModules')
 const dirs=values.all?readdirSync(base,{withFileTypes:true}).filter(x=>x.isDirectory()&&!x.name.startsWith('ManualBy')&&/(ByPub|@Pods)$/.test(x.name)).map(x=>join(base,x.name)):
   positionals.map(x=>resolve(x))
 if(!dirs.length)throw Error('未找到组件目录')
@@ -26,7 +26,13 @@ function save(file,text) {
   mkdirSync(dirname(file),{recursive:true})
   writeFileSync(file,text)
 }
-const js=await bundle()
+// 子站可脱离汇总目录双击打开，所有组件共用同一套词典和偏好逻辑。
+const resources=join(base,'.官网')
+const languageFiles=['LanguageData.js','Language.js'].map(name=>join(resources,name))
+if(lstatSync(resources).isSymbolicLink()||languageFiles.some(file=>!lstatSync(file).isFile())){
+  throw Error('请核对组件目录下的语言资源')
+}
+const js=[await bundle(),...languageFiles.map(read)].join('\n;\n')
 const {engine,page}=await browser()
 const preview=values.check?await engine.newPage({offline:true,reducedMotion:'reduce'}):null
 const errors=[]
@@ -36,7 +42,7 @@ try {
   for(const dir of dirs){
     try{
       const file=join(dir,'README.md'),out=join(dir,'.官网')
-      if(!['JobsByPods','JobsByPubs'].includes(basename(dirname(dir)))||
+      if(!['JobsModules','JobsByPubs'].includes(basename(dirname(dir)))||
           /^ManualBy/.test(basename(dir))||lstatSync(dir).isSymbolicLink()||
           (existsSync(out)&&lstatSync(out).isSymbolicLink()))throw Error('组件边界不符')
       const rules=readdirSync(dir).filter(name=>/^agents?\.md$/i.test(name))

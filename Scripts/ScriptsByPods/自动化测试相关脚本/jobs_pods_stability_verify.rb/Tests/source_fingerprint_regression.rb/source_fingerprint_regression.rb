@@ -256,8 +256,8 @@ Dir.mktmpdir('jobs-stability-sources-') do |root|
   source = File.join(catalog, 'AppIcon.appiconset')
   debug = File.join(catalog, 'JobsAppIconRibbon-Debug.appiconset')
   release = File.join(catalog, 'JobsAppIconRibbon-Release.appiconset')
-  ordinary = File.join(root, 'JobsByPods', 'Fixture@Pods', 'Resource', 'JobsAppIconRibbon-Debug.appiconset')
-  generator = File.join(root, 'JobsByPods', 'JobsAppIconRibbon@Pods', 'Scripts', 'Generator.swift')
+  ordinary = File.join(root, 'JobsModules', 'Fixture@Pods', 'Resource', 'JobsAppIconRibbon-Debug.appiconset')
+  generator = File.join(root, 'JobsModules', 'JobsAppIconRibbon@Pods', 'Scripts', 'Generator.swift')
   FileUtils.mkdir_p([source, debug, release, ordinary, File.dirname(generator)])
   [source, debug, release, ordinary].each do |folder|
     File.write(File.join(folder, 'Contents.json'), '{}')
@@ -304,7 +304,7 @@ Dir.mktmpdir('jobs-stability-sources-') do |root|
   # 在隔离工程执行真实 runner，以替身 xcodebuild 复现构建改写派生图标和原始图标两条分支。
   scripts = File.join(root, 'Scripts/ScriptsByPods', '自动化测试相关脚本', 'jobs_pods_stability_verify.rb')
   tools = File.join(root, 'tools')
-  pod = File.join(root, 'JobsByPods', 'Fixture@Pods')
+  pod = File.join(root, 'JobsModules', 'Fixture@Pods')
   FileUtils.mkdir_p([scripts, tools, File.join(root, 'Pods', 'Pods.xcodeproj')])
   %w[jobs_pods_stability_verify.rb jobs_stability_command.rb jobs_stability_host_entitlements.rb jobs_stability_sources.rb].each do |name|
     FileUtils.cp_r(File.expand_path('../../' + name, __dir__), File.join(scripts, name))
@@ -371,7 +371,7 @@ end
 
 
 Dir.mktmpdir('jobs-mobile-db-fingerprint-') do |root|
-  package = File.join(root, 'JobsByPods/JobsMobileDB@Pods/Frameworks/JobsMobileDBCore.xcframework')
+  package = File.join(root, 'JobsModules/JobsMobileDB@Pods/Frameworks/JobsMobileDBCore.xcframework')
   inputs = [File.join(package, 'Info.plist')]
   %w[ios-arm64 ios-arm64_x86_64-simulator].each do |slice|
     headers = File.join(package, slice, 'Headers')

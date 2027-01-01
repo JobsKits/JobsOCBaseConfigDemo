@@ -18,18 +18,21 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：28（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：36（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-在 Finder 双击工程根目录的 [build-ios.command](../../build-ios.command)，阅读提示后按回车。也可以直接运行[脚本本体](./【MacOS】🚀Bazel一键构建.command)。入口编译模拟器 App，运行与断点调试仍从 [Xcode 工作区](../../JobsOCBaseConfigDemo.xcworkspace/)进入。
+在 Finder 双击工程根目录的 [build-ios.command](../../build-ios.command)，阅读提示后按回车。也可以直接运行[脚本本体](./【MacOS】🚀Bazel一键构建.command)。入口编译可在 iPhone 和 iPad 模拟器运行的 App，运行与断点调试仍从 [Xcode 工作区](../../JobsOCBaseConfigDemo.xcworkspace/)进入。
 
 ## 一、<span id="commands">常用操作</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-在工程根目录任选一条命令。首次使用、修改 OCR 或依赖后选完整构建。
+在工程根目录任选一条命令。首次构建宿主、修改 OCR 或依赖后选完整构建。各构建模式互斥。
 
 ```shell
 ./build-ios.command
 ./build-ios.command --quick
 ./build-ios.command --quick --yes
+./build-ios.command --native
+./build-ios.command --xcode
+./build-ios.command --xcode-all
 ./build-ios.command --help
 ```
 
@@ -37,14 +40,21 @@
 | --- | --- |
 | 不带参数 | 用 [bazelw](../../bazelw) 依次执行 `run //:install_ocr`、`run //:prepare`、`build //:assemble` |
 | `--quick` | 仅执行 `run //:app`，适合已准备好依赖、只改 Objective-C 代码的情况 |
-| `--yes` | 免去入口的回车确认，可与快速模式组合。原有 Podfile 钩子仍按各自策略运行 |
+| `--native` | 执行 `build --config=ios //JobsModules:native_modules //:JobsOCBazel`，编译六个原生组件并打包独立头像示例 App |
+| `--xcode` | 执行 `run //:xcodeproj`，生成聚焦头像示例的独立工程 |
+| `--xcode-all` | 执行 `run //:xcodeproj_all`，在同一工程中展示全部原生组件和测试 |
+| `--yes` | 免去入口的回车确认，可与任一模式组合。原有 Podfile 钩子仍按各自策略运行 |
 | `-h`、`--help` | 输出用法后退出 |
 
 ## 二、<span id="environment">环境与影响</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
 使用 [**MacOS**](https://www.apple.com/macos/) 系统 `/bin/zsh`，由工程的 Ruby 启动器下载并校验 [**Bazel**](https://bazel.build/)。按[工程准备说明](../../README.md#bazel)配置 Xcode、CocoaPods 和 rustup。
 
-完整构建会安装 iOS OCR 库，旧产物有差异时备份到该 SDK 的 `.build-rust-ocr`。随后运行 `pod install` 及安装钩子，用原工作区一次构建宿主并导出全部组件。两种模式都保留原有 Xcode 构建阶段，默认跳过 IPA 快照。
+原生编译与工程生成模式需要 Apple Silicon、完整的 [**Xcode**](https://developer.apple.com/xcode/) 和模拟器 SDK，首次运行需联网获取工具链依赖，无需准备 Pods 和 OCR。`--native` 复用 `.jobs-bazel-cache/`，不自动安装或启动 App。`--xcode` 与 `--xcode-all` 都会覆盖工程根目录下的 `JobsOCBazel.xcodeproj`，保留原工作区。打开生成的工程，选择 `JobsOCBazel` 和 iPhone 或 iPad 模拟器即可调试头像示例。
+
+完整构建会安装 iOS OCR 库，旧产物有差异时备份到该 SDK 的 `.build-rust-ocr`。随后运行 `pod install` 及安装钩子，用原工作区一次构建宿主并导出全部组件。完整和快速模式都保留原有 Xcode 构建阶段，默认跳过 IPA 快照。
+
+从旧目录切换到 `JobsModules` 后，若提示 `Missing local Pod`，在工程根目录运行 `./bazelw run //:prepare` 刷新本地路径，再执行 `--quick`。即使两个锁文件相同，[安装检查](../../Bazel/registry.rb)也会核对本地 Pod 是否存在。
 
 宿主通过已安装的 Pods 编译自建组件，按当次依赖图导出框架、资源包、公开头和绶带工具。在 `./bazelw info bazel-bin` 返回的目录下打开 `assemble.products/`，里面有 `JobsOCBaseConfigDemo.app`、`modules.json` 和各组件。导出的 App 保留 Widget，排除测试插件。快速模式只在 DerivedData 内构建。
 

@@ -34,6 +34,7 @@ jobs:
           path: paired
           persist-credentials: false
           sparse-checkout: |
+            JobsModules
             JobsByPods
             .官网
             官网
@@ -51,7 +52,7 @@ jobs:
           set -euo pipefail
           node .官网/Tools/site.mjs --export "$RUNNER_TEMP/site/$CURRENT"
           paired_site=.官网
-          if [[ ! -d paired/JobsByPods/.官网 ]]; then paired_site=官网; fi
+          if [[ ! -d paired/JobsModules/.官网 && ! -d paired/JobsByPods/.官网 ]]; then paired_site=官网; fi
           if [[ -f "paired/$paired_site/index.html" ]]; then
             (cd paired && node "$paired_site/Tools/site.mjs" --export "$RUNNER_TEMP/site/$OTHER")
           fi

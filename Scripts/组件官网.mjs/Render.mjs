@@ -13,6 +13,7 @@ const here=import.meta.dirname
 const require=createRequire(import.meta.url)
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const css=read(join(here,'Site.css'))
+const githubCSS=read(join(here,'GitHub.css'))
 const menu=[['environment','适用环境'],['install','接入示例'],['design','架构与流程'],['score','工程评分']]
 const ext='target="_blank" rel="noopener noreferrer"'
 
@@ -63,6 +64,7 @@ async function renderDiagrams(page,graphs,documentHTML) {
     c.querySelectorAll('[id]').forEach(el=>el.id='doc-'+el.id)
     c.querySelectorAll('a[href]').forEach(el=>{
       const href=el.getAttribute('href')
+      if(/^GitHub(?:\s|$)/i.test(el.textContent.trim()))el.classList.add('github-mark')
       if(href==='./.官网/index.html'){el.setAttribute('href','#top')} else if(href.startsWith('#')){
         el.setAttribute('href',href==='#前言'?'#top':href==='#🔚'?'#bottom':href==='#component-guide'?'#install':'#doc-'+href.slice(1))
       } else if(/^https?:\/\//.test(href)||!/^(?:\/|[a-z]+:)/i.test(href)){
@@ -149,6 +151,7 @@ export async function site(page,m,md,dir) {
   }
   const [primary,light]=m.pub?['#006656','#60e6c9']:m.platform==='Swift'?['#234cd0','#98b3ff']:['#ab3a1b','#ffa487']
   const demo=demoFor(m)
+  const hasGitHub=m.links.some(link=>link.kind==='external')||detail.includes('class="github-mark"')
   const wheel=demo.kind==='wheel'
   const badge=m.pub?'Dart / Flutter':m.platform+' / iOS'
   return `<!doctype html>
@@ -159,7 +162,7 @@ export async function site(page,m,md,dir) {
 <meta name="description" content="${esc(m.summary)}">
 <title>${esc(m.name)}</title>
 <script>try{const mode=localStorage.getItem('jobs-component-theme');if(['light','dark'].includes(mode))document.documentElement.dataset.mode=mode}catch{}</script>
-<style>${css}</style>
+<style>${css}${hasGitHub?githubCSS:''}</style>
 <script defer src="./Site.js"></script>
 </head>
 <body id="top">
@@ -186,10 +189,12 @@ export async function site(page,m,md,dir) {
 <div class="steps"><button class="prev" aria-label="上一项">${wheel?'↑':'‹'}</button><button class="next" aria-label="下一项">${wheel?'↓':'›'}</button><button class="act">${esc(demo.states[0].action)}</button></div></div>
 </figure></div>
 ${group(0,environment(m))}
-${group(1,`<div class="columns"><div><h3>安装到宿主${m.pub?'':' <a class="installer" href="https://cocoapods.org/" '+ext+'>CocoaPods ↗</a>'}</h3><p>${esc(m.instruction)}</p>${code(m.pub?'pubspec.yaml':'Podfile',m.install)}</div>
+${group(1,`<div class="columns"><div><h3>安装到宿主${m.pub?'':' <a class="installer" href="https://cocoapods.org/" '+ext+'>CocoaPods ↗</a>'}</h3><p>${esc(m.instruction)}</p>${code(m.pub?'pubspec.yaml':'Podfile',m.install)}${m.bazel?`
+<h3>Swift Package Manager <a class="installer" href="../Package.swift" ${ext}>Package.swift ↗</a></h3><p>${esc(m.packageUse)}</p>
+<h3>Bazel</h3><p>在 OC byPods 工程根目录运行。首次构建先执行 <code>./bazelw run //:install_ocr</code>，再执行 <code>./bazelw run //:prepare</code>。</p>${code('Shell',m.bazel)}`:''}</div>
 <div><h3>调用示例</h3><p>${esc(m.note)}</p>${code(m.lang,m.example)}</div></div>`)}
 ${group(2,'<div class="charts">'+chart('架构图',svg[0],m.graphs[0])+chart('关键流程',svg[1]+(svg[2]??''),m.graphs[1])+'</div>')}
-${group(3,`<div class="marks"><div><strong>接入就绪度</strong><div class="total">${m.score}<small> / 100</small></div><p class="rubric">${m.rubric}</p>${m.record?' <a href="./验证记录.json" '+ext+'>查看验证记录 ↗</a>':''}</div>
+${group(3,`<div class="marks"><div><strong>接入就绪度</strong><div class="total">${m.score}<small> / 100</small></div><p class="rubric">${m.rubric}</p>${m.evidenceTitle?' <a href="./验证记录.json" '+ext+'>查看'+esc(m.evidenceTitle)+' ↗</a>':''}</div>
 <div>${m.scores.map(([title,value,max,why,gap])=>`<div class="row"><strong>${esc(title)}</strong><span class="points">${value} / ${max}</span><div>${esc(why)}${gap?'<mark>'+esc(gap)+'</mark>':''}</div></div>`).join('')}</div></div>`)}
 </main>
 <footer class="wrap" id="bottom"><span>${esc(m.name)} · ${esc(m.version)}</span><span>Three.js r180 · Mermaid 11.17.2</span><a href="../README.md" ${ext}>README.md ↗</a></footer>

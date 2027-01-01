@@ -3,7 +3,7 @@ exports_files(["build_modules.rb"])
 filegroup(
     name = "tools",
     srcs = glob(["*.rb"]) + ["registry.bzl"],
-    visibility = ["//:__pkg__"],
+    visibility = ["//:__pkg__", "//JobsModules:__pkg__"],
 )
 
 exports_files(

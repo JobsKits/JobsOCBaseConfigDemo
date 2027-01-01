@@ -1,0 +1,66 @@
+{
+  "package": "JobsByOCPods@Pods",
+  "hostTests": [],
+  "digest": "7f35e8fbd430b88952f7d120361e098c8dcf6d672c13bb0f66139682fdd187aa",
+  "runs": [
+    {
+      "date": "2026-12-31",
+      "environment": "iPad Air 13 英寸（M4）模拟器 · iOS 27.3 · Xcode 27.3 · Debug",
+      "kind": "XCTest",
+      "scope": "验证视图由 1194 × 834 缩至 375 × 834 时的方向与宽高，另验列表注册、导航、退出通知、语言及资源加载。",
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "cases": [
+        "testArbitraryNibAndSupplementaryRegistrationPreserveUIKitViews",
+        "testClassAndNibRegistrationAndNilReset",
+        "testExternalWeakTargetsDoNotRetainTheirControllerOwnedViews",
+        "testLanguageBundleMatchesRealHostLocalizationsAndMissingKeyFallsBack",
+        "testLanguageChangeFromBackgroundDeliversTheRealUINotificationOnMain",
+        "testLayoutUsesCurrentViewBoundsWithoutSwappingAxes",
+        "testLogoutPopupFirstAccessReuseAndConfirmedNotification",
+        "testPlistReadRejectsInvalidNamesAndLoadsExistingBundleDictionary",
+        "testPopToRootHandlesAnimatedAndEmptyStacks",
+        "testRealLanguageManagerAllowsConcurrentFoundationReadsAndWrites",
+        "testReleasedLogoutOwnerMakesCallbackInert",
+        "testSavedGestureFactoryActionsReturnNilAfterTheirViewReleases",
+        "testWeakTargetZeroesAndDoesNotRetainSelf"
+      ],
+      "root": "OC 基础工程",
+      "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsByOCPods-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,id=$SIMULATOR_UDID\" -parallel-testing-enabled NO -jobs 2 -derivedDataPath \"$TEST_DERIVED_DATA\"",
+      "note": "初测发现同名分类按首个场景判断方向。统一读取当前窗口后，复测宽窗、窄窗和空视图通过。"
+    }
+  ],
+  "history": [
+    {
+      "digest": "871011f86af233694fe054d301b417b8ba63d7f768063c2a4843d482d4360398",
+      "runs": [
+        {
+          "date": "2026-12-26",
+          "environment": "iOS 27.3 · iPhone 17 模拟器 · Xcode 27.3 · Debug",
+          "kind": "XCTest",
+          "scope": "验证列表注册、导航返回、退出通知、语言切换、资源读取及弱引用释放。",
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0,
+          "cases": [
+            "testArbitraryNibAndSupplementaryRegistrationPreserveUIKitViews",
+            "testClassAndNibRegistrationAndNilReset",
+            "testExternalWeakTargetsDoNotRetainTheirControllerOwnedViews",
+            "testLanguageBundleMatchesRealHostLocalizationsAndMissingKeyFallsBack",
+            "testLanguageChangeFromBackgroundDeliversTheRealUINotificationOnMain",
+            "testLogoutPopupFirstAccessReuseAndConfirmedNotification",
+            "testPlistReadRejectsInvalidNamesAndLoadsExistingBundleDictionary",
+            "testPopToRootHandlesAnimatedAndEmptyStacks",
+            "testRealLanguageManagerAllowsConcurrentFoundationReadsAndWrites",
+            "testReleasedLogoutOwnerMakesCallbackInert",
+            "testSavedGestureFactoryActionsReturnNilAfterTheirViewReleases",
+            "testWeakTargetZeroesAndDoesNotRetainSelf"
+          ],
+          "root": "OC 基础工程",
+          "command": "xcodebuild test -project Pods/Pods.xcodeproj -scheme JobsByOCPods-Unit-Stability -configuration Debug -destination \"platform=iOS Simulator,name=iPhone 17,OS=27.3\" -parallel-testing-enabled NO"
+        }
+      ]
+    }
+  ]
+}

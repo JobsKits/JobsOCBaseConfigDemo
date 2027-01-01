@@ -21,13 +21,21 @@ module JobsHost
   end
 
   def simulator
-    return ENV['JOBS_STABILITY_SIMULATOR'] unless ENV['JOBS_STABILITY_SIMULATOR'].to_s.empty?
     available = IO.popen(%w[xcrun simctl list devices available -j], &:read)
-    phones = JSON.parse(available).fetch('devices').select { |os, _| os.include?('.iOS-') }
-                 .values.flatten.select { |device| device['deviceTypeIdentifier'].to_s.include?('.iPhone-') }
-    phone = phones.find { |device| device['state'] == 'Booted' } || phones.last
-    abort 'No available iPhone simulator. Set JOBS_STABILITY_SIMULATOR to a simulator UDID.' unless phone
-    phone.fetch('udid')
+    candidates = JSON.parse(available).fetch('devices').values.flatten.select do |device|
+      device['deviceTypeIdentifier'].to_s.match?(/\.(iPhone|iPad)-/)
+    end
+    requested = ENV['JOBS_STABILITY_SIMULATOR'].to_s
+    selected = if requested.empty?
+                 phones, tablets = candidates.partition { |device| device['deviceTypeIdentifier'].include?('.iPhone-') }
+                 phones.find { |device| device['state'] == 'Booted' } ||
+                   tablets.find { |device| device['state'] == 'Booted' } ||
+                   phones.last || tablets.last
+               else
+                 candidates.find { |device| device['udid'] == requested }
+               end
+    abort 'No matching iPhone or iPad simulator. Check JOBS_STABILITY_SIMULATOR.' unless selected
+    selected.fetch('udid')
   end
 
   def arguments(derived, tests: false)

@@ -265,7 +265,7 @@ fixture = lambda do |root|
     FileUtils.cp_r(File.join(source, name), scripts)
   end
   %w[HeaderOwned NativeOwned ScriptOwned].each do |name|
-    folder = File.join(root, 'JobsByPods', "#{name}@Pods")
+    folder = File.join(root, 'JobsModules', "#{name}@Pods")
     FileUtils.mkdir_p(folder)
     File.write(File.join(folder, "#{name}.podspec"), 'Pod::Spec.new {}')
   end
@@ -383,9 +383,9 @@ Dir.mktmpdir('jobs batch（中文）-') do |folder|
       env['JOBS_BATCH_STARTUP_DELAY'] = '2' if scenario == 'startup-timeout'
       args += ['--build-timeout', '0.1']
     when 'source-change'
-      env['JOBS_BATCH_MUTATE'] = File.join(test[:root], 'JobsByPods', 'NativeOwned@Pods', 'NativeOwned.podspec')
+      env['JOBS_BATCH_MUTATE'] = File.join(test[:root], 'JobsModules', 'NativeOwned@Pods', 'NativeOwned.podspec')
     when 'failed-source-change'
-      env['JOBS_BATCH_MUTATE'] = File.join(test[:root], 'JobsByPods', 'NativeOwned@Pods', 'NativeOwned.podspec')
+      env['JOBS_BATCH_MUTATE'] = File.join(test[:root], 'JobsModules', 'NativeOwned@Pods', 'NativeOwned.podspec')
       env['JOBS_BATCH_EXIT'] = '65'
     end
     status, record, calls, message = run.call(test, args, env)

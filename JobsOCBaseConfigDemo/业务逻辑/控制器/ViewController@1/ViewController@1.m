@@ -7,6 +7,7 @@
 
 #import "ViewController@1.h"
 #import "JobsOCAppSwitchDemoVC.h"
+#import "JobsBridgeDemoVC.h"
 #import "JobsOCAvatarHistoryDemoVC.h"
 #import "JobsOCContactIndexDemoVC.h"
 #import "JobsOCCallDemoVC.h"
@@ -870,6 +871,9 @@ Prop_assign()JobsOCDemoListCellTextDisplayStrategy appliedCellTextDisplayStrateg
         if (!self) return;
         BOOL visible = self.showsSuspendTimeButton() && !self.homeSplashVisible && self.homeInteractive && !self.demoSearchEnabled;
         self.suspendTimeBtn.byHidden(!visible || self.demoSearchEnabled);
+        if (self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiomPad) {
+            [self.view setNeedsLayout];
+        }
         if (visible) {
             JobsTimerMgr.shared().byResume(self.suspendTimeTimerIdentifier);
         }else{
@@ -1047,6 +1051,19 @@ Prop_assign()JobsOCDemoListCellTextDisplayStrategy appliedCellTextDisplayStrateg
         }
         self->_suspendTimeAvailableBounds = availableBounds;
         self->_suspendTimeDockEdges = edges;
+        /// iPad 首组随列表滚出浮钟下方，搜索、关闭或手动拖走后收回留白。
+        UITableView *table = self->_tableView;
+        if (self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiomPad &&
+            table && !self.demoSearchEnabled && !dragging) {
+            BOOL atDefaultPosition = !self->_suspendTimeManuallyDocked && self.showsSuspendTimeButton();
+            CGFloat height = atDefaultPosition ? size.height + 8 : 0;
+            if (fabs(CGRectGetHeight(table.tableHeaderView.frame) - height) > 0.5) {
+                UIView *spacer = height > 0 ? jobsMakeView(^(__kindof UIView * _Nullable view) {
+                    view.byFrame(CGRectMake(0, 0, CGRectGetWidth(table.bounds), height));
+                }) : nil;
+                table.byTableHeaderView(spacer);
+            }
+        }
         /// 浮钟允许进入导航区域，保持在导航上方；菜单与搜索仍按原覆盖顺序。
         if (!self.demoSearchEnabled && !self.demoSideMenuOpen && !self->_suspendTimeBtn.hidden) {
             self.view.byBringSubviewToFront(self->_suspendTimeBtn);
@@ -1261,7 +1278,7 @@ Prop_assign()JobsOCDemoListCellTextDisplayStrategy appliedCellTextDisplayStrateg
 
 - (CGFloat)tableView:(UITableView *)tableView
 heightForRowAtIndexPath:(NSIndexPath *)indexPath{
-    if (tableView == _demoSideMenuTableView) return JobsWidth(64);
+    if (tableView == _demoSideMenuTableView) return tableView.rowHeight;
     if (tableView == _functionMenuTableView) {
         return self.functionMenuRowHeight();
     }
@@ -1343,6 +1360,9 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
     if (tableView == _demoSideMenuTableView) {
         UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:JobsOCDemoSideMenuCellReuseIdentifier
                                                                 forIndexPath:indexPath];
+        if (self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiomPad) {
+            cell.byLayoutMargins(UIEdgeInsetsMake(0, 16, 0, 16));
+        }
         NSString *symbolName = indexPath.row < self.demoSideMenuSymbolNames().count ? self.demoSideMenuSymbolNames()[indexPath.row] : @"square.grid.2x2";
 #if DEBUG
         NSArray<NSString *> *coverageMenuKeys = @[@"userInfo", @"crashLog", @"recent", @"settings", @"about"];
@@ -2021,7 +2041,7 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
             tableView.byDelegate(self)
                 .byDataSource(self)
                 .bySeparatorStyle(UITableViewCellSeparatorStyleNone)
-                .byRowHeight(JobsWidth(64))
+                .byRowHeight(self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiomPad ? 64 : JobsWidth(64))
                 .byTableHeaderView(self.demoSideMenuHeaderView)
                 .byEstimatedRowHeight(0)
                 .byEstimatedSectionHeaderHeight(0)
@@ -3227,6 +3247,7 @@ forRowAtIndexPath:(NSIndexPath *)indexPath{
             return @"数据库".jobsTr();
         }
         if (viewModel.cls == JobsRemoteDemoVC.class ||
+            viewModel.cls == JobsBridgeDemoVC.class ||
             @"RustOCR".inStr(key) ||
             @"YTK".inStr(key) ||
             @"WebSocket".inStr(key) ||
@@ -4306,6 +4327,11 @@ static UIImage *JobsOCDemoRowIconNamed(NSString *name){
                 model.byTitle(@"JobsRemoteKits")
                      .bySubTitle(@"Rust · WebAssembly")
                      .byCls(JobsRemoteDemoVC.class);
+            })));
+            data.add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
+                model.byTitle(@"Unity · Web · Flutter")
+                     .bySubTitle(@"WKWebView · WebGL · Flutter Web")
+                     .byCls(JobsBridgeDemoVC.class);
             })));
             data.add(self.makeDatas(jobsMakeDecorationModel(^(__kindof JobsDecorationModel * _Nullable model) {
                 model.byTitle(@"Rust 离线 OCR".jobsTr())

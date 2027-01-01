@@ -46,13 +46,15 @@ export function model(group, {kind,states,topic}, index, accent) {
     const canvas=document.createElement('canvas')
     const ctx=canvas.getContext('2d')
     const font='600 112px -apple-system, "PingFang SC", system-ui, sans-serif'
+    // 模型的数值计算和分支仍使用示例原值，只翻译画布文字。
+    const caption=window.jobsTranslate?.(text)??text
     ctx.font=font
-    canvas.width=Math.ceil(ctx.measureText(text).width)+24
+    canvas.width=Math.ceil(ctx.measureText(caption).width)+24
     canvas.height=160
     ctx.font=font
     ctx.textBaseline='middle'
     ctx.fillStyle=c
-    ctx.fillText(text,12,82)
+    ctx.fillText(caption,12,82)
     const texture=new T.CanvasTexture(canvas)
     texture.colorSpace=T.SRGBColorSpace
     texture.anisotropy=4

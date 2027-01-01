@@ -834,6 +834,7 @@ JobsKey(JobsJobsOCRootFoldTableCellModernTraitsRegistrationKey)
                 @"JobsWCDBDemoVC": @"cylinder.split.1x2",
                 @"JobsMobileDBDemoVC": @"externaldrive.badge.checkmark",
                 @"JobsRemoteDemoVC": @"rectangle.on.rectangle",
+                @"JobsBridgeDemoVC": @"point.3.connected.trianglepath.dotted",
                 @"JobsObjectBoxDemoVC": @"shippingbox",
                 @"PointLabTestVC": @"list.bullet",
                 @"WidgetVC": @"apps.iphone",

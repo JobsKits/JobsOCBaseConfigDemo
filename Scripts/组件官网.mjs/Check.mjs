@@ -9,11 +9,31 @@ export async function checkPage(page,file,m) {
     if(item.kind==='owned'&&!existsSync(resolve(dirname(file),item.href)))throw Error('找不到依赖官网 '+item.name)
   }
   await page.goto(pathToFileURL(file).href)
-  await page.evaluate(async({name,score,demo,links})=>{
+  await page.evaluate(async({name,title,score,demo,links})=>{
     const one=selector=>document.querySelector(selector)
     const many=selector=>Array.from(document.querySelectorAll(selector))
     function check(value,reason){
       if(!value)throw Error(reason)
+    }
+    const language=one('header #language-choice')
+    const codes=['system','zh-CN','zh-TW','bo','en','ja','fr','es','de','ru','ko']
+    check(language&&Array.from(language.options,opt=>opt.value).join()===codes.join(),'语言选项不完整')
+    const navigation=new Set()
+    const example=one('pre code').textContent
+    // 切回简体再校验演示原文。避免依赖维护机的系统语言。
+    for(const code of [...codes.slice(2),'zh-CN']){
+      language.value=code
+      language.dispatchEvent(new Event('change',{bubbles:true}))
+      check(document.documentElement.lang===code,'语言未生效 '+code)
+      navigation.add(one('nav').textContent)
+      check(many('nav a').every(a=>one(a.hash+' > h2')?.textContent===a.textContent),'译文导航与章节不符 '+code)
+      check(one('pre code').textContent===example,'代码示例被改写 '+code)
+      if(code==='en')check(one('h1').textContent===window.jobsSiteWords[title]?.[2],'组件标题未随语言更新')
+    }
+    check(navigation.size===10,'导航未完整翻译')
+    for(const el of [one('h1'),one('.intro')]){
+      const row=window.jobsSiteWords[el.textContent.trim()]
+      check(row?.length===9&&row.every(text=>text.trim()),'组件标题或简介缺少译文')
     }
     check(document.title===name&&one('.brand').textContent===name,'组件名不一致')
     check(!one('#reference, h2 small')&&many('main > section').length===4,'章节未合并或仍含序号')
@@ -90,7 +110,7 @@ export async function checkPage(page,file,m) {
       }
     }
     check(one('.stage').dataset.state==='0','演示无法重置')
-  },{name:m.name,score:m.score,demo:demoFor(m),links:m.links})
+  },{name:m.name,title:m.title,score:m.score,demo:demoFor(m),links:m.links})
   for(const width of [375,1280]){
     await page.setViewportSize({width,height:880})
     const fits=await page.evaluate(()=>{

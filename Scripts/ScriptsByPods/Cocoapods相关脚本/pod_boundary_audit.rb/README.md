@@ -31,7 +31,7 @@
 
 > 当前总行数：56（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-`pod_boundary_audit.rb` 是一个面向 `JobsByPods` 的 [**Ruby**](https://www.ruby-lang.org) 审计脚本，用来按当前约定扫描本地 Pod 的 `Core / Support` 边界问题，并可选择性地自动修整一批安全改动。
+`pod_boundary_audit.rb` 是一个面向 `JobsModules` 的 [**Ruby**](https://www.ruby-lang.org) 审计脚本，用来按当前约定扫描本地 Pod 的 `Core / Support` 边界问题，并可选择性地自动修整一批安全改动。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -102,7 +102,7 @@ ruby pod_boundary_audit.rb --fix-safe-core-support-imports --dry-run
 
 ```shell
 ruby pod_boundary_audit.rb \
-  --root JobsByPods \
+  --root JobsModules \
   --report .项目相关报告/PodBoundaryAudit.md \
   --fix-safe-core-support-imports
 ```
@@ -146,13 +146,13 @@ ruby pod_boundary_audit.rb \
 - 看源码差异：
 
   ```shell
-  git diff -- JobsByPods
+  git diff -- JobsModules
   ```
 
 - 对重点 Pod 做最小静态验证，例如：
 
   ```shell
-  ruby -c JobsByPods/JobsBaseUI@Pods/JobsBaseUI.podspec
+  ruby -c JobsModules/JobsBaseUI@Pods/JobsBaseUI.podspec
   ```
 
 ## <span id="jobs-toc-heading-14" data-jobs-toc="v2">七、未执行声明 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

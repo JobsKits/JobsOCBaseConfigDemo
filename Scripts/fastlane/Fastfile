@@ -21,7 +21,7 @@ ready = lambda do
            File.join(project, "xcshareddata/xcschemes/#{scheme}.xcscheme")]
   missing = files.find { |file| !File.file?(file) }
   next "缺少 #{missing}" if missing
-  next "未找到本地组件目录 JobsByPods" unless File.directory?(File.join(root, "JobsByPods"))
+  next "未找到本地组件目录 JobsModules" unless File.directory?(File.join(root, "JobsModules"))
   lock = File.join(root, "Podfile.lock")
   manifest = File.join(root, "Pods/Manifest.lock")
   next "缺少 Podfile.lock 或 Pods/Manifest.lock" unless File.file?(lock) && File.file?(manifest)
@@ -31,16 +31,19 @@ end
 
 simulator = lambda do
   data = sh("xcrun", "simctl", "list", "devices", "available", "-j", log: false, separate_stderr: true)
-  phones = JSON.parse(data).fetch("devices").values.flatten.select do |device|
-    device["deviceTypeIdentifier"].to_s.include?(".iPhone-")
+  candidates = JSON.parse(data).fetch("devices").values.flatten.select do |device|
+    device["deviceTypeIdentifier"].to_s.match?(/\.(iPhone|iPad)-/)
   end
   requested = ENV["JOBS_STABILITY_SIMULATOR"].to_s
   selected = if requested.empty?
-               phones.find { |device| device["state"] == "Booted" } || phones.last
+               phones, tablets = candidates.partition { |device| device["deviceTypeIdentifier"].include?(".iPhone-") }
+               phones.find { |device| device["state"] == "Booted" } ||
+                 tablets.find { |device| device["state"] == "Booted" } ||
+                 phones.last || tablets.last
              else
-               phones.find { |device| device["udid"] == requested }
+               candidates.find { |device| device["udid"] == requested }
              end
-  UI.user_error!("未找到可用的 iPhone 模拟器，请核对 JOBS_STABILITY_SIMULATOR") unless selected
+  UI.user_error!("未找到可用的 iPhone 或 iPad 模拟器，请核对 JOBS_STABILITY_SIMULATOR") unless selected
   UI.message("模拟器 #{selected.fetch('name')} · #{selected.fetch('udid')}")
   selected.fetch("udid")
 end

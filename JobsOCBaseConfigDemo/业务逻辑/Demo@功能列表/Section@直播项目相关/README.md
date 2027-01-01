@@ -27,6 +27,6 @@
 - [Demo@Douyin_ZFPlayer](<./Demo@Douyin_ZFPlayer>)，入口 `JobsZFPlayerDemoListVC`。
 - [Demo@直播间滚动留言模块](<./Demo@直播间滚动留言模块>)，入口 `JobsLiveCommentDemoVC`。
 - [Demo@直播推流](<./Demo@直播推流>)，入口 `JobsLiveStreamDemoVC`。
-- [JobsOCVideoRecorderVC](<../../../../JobsByPods/JobsOCVideoRecorder@Pods/Core/JobsOCVideoRecorderVC/JobsOCVideoRecorderVC.m>) 由此 Section 直接打开，源码跟随共享模块维护。
+- [JobsOCVideoRecorderVC](<../../../../JobsModules/JobsOCVideoRecorder@Pods/Core/JobsOCVideoRecorderVC/JobsOCVideoRecorderVC.m>) 由此 Section 直接打开，源码跟随共享模块维护。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

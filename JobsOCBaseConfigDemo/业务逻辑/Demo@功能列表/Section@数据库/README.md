@@ -29,7 +29,7 @@
 
 ## 二、<span id="jobs-mobile-db">离线消息恢复与确认去重</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-在「原生数据库」点 [**JobsMobileDB**](<./Demo@数据库/JobsMobileDB/JobsMobileDBDemoVC/JobsMobileDBDemoVC.m>)。0.1.0-dev 由[本地模块](<../../../../JobsByPods/JobsMobileDB@Pods/README.md>)静态链接，内置 [**SQLite**](https://www.sqlite.org/) 3.53.0，无需另行下载数据库。
+在「原生数据库」点 [**JobsMobileDB**](<./Demo@数据库/JobsMobileDB/JobsMobileDBDemoVC/JobsMobileDBDemoVC.m>)。0.1.0-dev 由[本地模块](<../../../../JobsModules/JobsMobileDB@Pods/README.md>)静态链接，内置 [**SQLite**](https://www.sqlite.org/) 3.53.0，无需另行下载数据库。
 
 - 首次进入默认读取空账号 A。点「生成 1,000 条消息」，再点「离线发送一条」。退出应用并重新进入，确认总数为 1,001，待发为 1。
 - 点「重开数据库」，再点「重复确认两次」。待发应为 0，已发送为 1，总数仍为 1,001。点「验证事务回滚」，总数应保持不变。

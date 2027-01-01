@@ -1,7 +1,7 @@
 #!/bin/zsh
 # shell: zsh
 # Bazel 一键构建 Objective-C 模拟器 App。默认安装 OCR、准备 Pods，再从同一次宿主构建导出组件。
-# 双击后按回车继续。已有依赖时用 --quick 仅编译宿主，自动化用 --yes 确认本入口。
+# 双击后按回车继续。--quick 仅编译宿主，--native 编译原生组件和示例，--xcode 和 --xcode-all 生成独立工程。
 # >>> Jobs terminal style protection v1 >>>
 # 临时保护当前终端配色，业务进程自行管理原有退出清理。
 jobs_terminal_style_run() {
@@ -540,11 +540,12 @@ message() {
 show_script_intro_and_wait() {
     local answer
     message 32 'Bazel · Objective-C 模拟器构建'
-    if (( quick )); then
-        message 32 '快速构建只编译宿主，复用当前 OCR 和 Pods。'
-    else
-        message 32 '安装 iOS OCR（旧产物会备份），运行 pod install 及原钩子，从同一次构建导出 App 和组件。'
-    fi
+    case "$mode" in
+        quick) message 32 '快速构建只编译宿主，复用当前 OCR 和 Pods。' ;;
+        native) message 32 '编译原生 Objective-C 组件和独立模拟器示例 App，复用本地磁盘缓存。' ;;
+        xcode|xcode-all) message 32 '生成独立的 JobsOCBazel.xcodeproj，会覆盖对该工程的手动修改，保留原工作区。' ;;
+        full) message 32 '安装 iOS OCR（旧产物会备份），运行 pod install 及原钩子，从同一次构建导出 App 和组件。' ;;
+    esac
     message 32 'Ctrl+C 取消。阶段日志写入系统临时目录，终端显示构建结果和日志路径。'
     (( confirmed )) && return 0
     if [[ ! -t 0 ]]; then
@@ -572,8 +573,10 @@ prepare_workspace() {
     LOG_FILE="$(umask 077; mktemp "${TMPDIR:-/tmp}/build-ios.XXXXXXXX")" || return 1
     message 32 "阶段日志 $LOG_FILE"
     # Finder 启动的终端可能没有加载开发者的 PATH。
-    path+=(/opt/homebrew/bin /usr/local/bin "${CARGO_HOME:-$HOME/.cargo}/bin")
-    if (( ! quick )) && ! command -v pod >/dev/null; then
+    if [[ $mode == full || $mode == quick ]]; then
+        path+=(/opt/homebrew/bin /usr/local/bin "${CARGO_HOME:-$HOME/.cargo}/bin")
+    fi
+    if [[ $mode == full ]] && ! command -v pod >/dev/null; then
         message 31 '✖ 未找到 CocoaPods，请检查 pod 的安装路径。'
         return 127
     fi
@@ -591,30 +594,41 @@ run_stage() {
     fi
     message 32 "✔ $label 完成"
 }
-# 复用原目标，参数只控制这次调用。
+# 每次只运行一种模式，避免工程生成误触发完整构建。
 main() {
-    local quick=0 confirmed=0 option
+    local mode=full confirmed=0 option
     for option in "$@"; do
         case "$option" in
-            --quick) quick=1 ;;
+            --quick|--native|--xcode|--xcode-all)
+                if [[ $mode != full ]]; then
+                    message 31 '✖ 每次只能选一个构建模式，请查看 --help。'
+                    return 2
+                fi
+                mode="${option#--}" ;;
             --yes) confirmed=1 ;;
             -h|--help)
-                print -r -- '用法  ./build-ios.command [--quick] [--yes]'
+                print -r -- '用法  ./build-ios.command [--quick|--native|--xcode|--xcode-all] [--yes]'
                 print -r -- '默认依次安装 OCR、准备 Pods、从一次工作区构建导出模拟器 App 与组件。'
-                print -r -- '--quick  仅编译 App，适合依赖未变时使用。'
-                print -r -- '--yes    跳过本入口的回车确认，保留 Podfile 自身的交互策略。'
+                print -r -- '--quick      仅编译宿主 App，适合依赖未变时使用。'
+                print -r -- '--native     编译原生 Objective-C 组件和独立模拟器示例 App。'
+                print -r -- '--xcode      生成聚焦头像示例的 JobsOCBazel.xcodeproj。'
+                print -r -- '--xcode-all  在同一工程中展示全部原生组件和测试。'
+                print -r -- '--yes        跳过本入口的回车确认，保留 Podfile 自身的交互策略。'
                 return 0 ;;
             *) message 31 "✖ 未知参数 $option，请查看 --help。"; return 2 ;;
         esac
     done
     show_script_intro_and_wait || return $?
     prepare_workspace || return $?
-    if (( quick )); then
-        run_stage '模拟器 App' run //:app
-        return $?
-    fi
-    run_stage '1/3 OCR' run //:install_ocr || return $?
-    run_stage '2/3 Pods' run //:prepare || return $?
-    run_stage '3/3 模拟器 App 和组件' build //:assemble
+    case "$mode" in
+        quick) run_stage '模拟器 App' run //:app ;;
+        native) run_stage '原生组件和示例 App' build --config=ios //JobsModules:native_modules //:JobsOCBazel ;;
+        xcode) run_stage '生成聚焦工程' run //:xcodeproj ;;
+        xcode-all) run_stage '生成原生全量工程' run //:xcodeproj_all ;;
+        full)
+            run_stage '1/3 OCR' run //:install_ocr || return $?
+            run_stage '2/3 Pods' run //:prepare || return $?
+            run_stage '3/3 模拟器 App 和组件' build //:assemble ;;
+    esac
 }
 main "$@"

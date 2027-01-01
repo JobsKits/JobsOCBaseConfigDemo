@@ -4,7 +4,7 @@
 
 > 当前总行数：7（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-工程根目录的 [Package.swift](../Package.swift) 使用这里的文件组装 `JobsAllPods` 汇总产品。自研库源码继续在 `JobsByPods/` 维护，每个库自己的清单与 `.podspec` 同级。
+工程根目录的 [Package.swift](../Package.swift) 使用这里的文件组装 `JobsAllPods` 汇总产品。自研库源码继续在 `JobsModules/` 维护，每个库自己的清单与 `.podspec` 同级。
 
 ## 一、<span id="files">文件职责与依赖生成</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

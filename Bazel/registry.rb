@@ -1,6 +1,7 @@
 # The checked-in registry lets //:prepare load even before installing CocoaPods.
 require 'json'
 require 'fileutils'
+require 'yaml'
 require_relative 'host'
 require_relative 'layout'
 
@@ -14,6 +15,15 @@ module JobsRegistry
       File.file?('Pods/Manifest.lock') && File.file?('Podfile.lock') &&
       FileUtils.compare_file('Podfile.lock', 'Pods/Manifest.lock') &&
       File.file?('Pods/Pods.xcodeproj/project.pbxproj')
+
+    # Both lockfiles can still agree after moving development Pods to a new directory.
+    lock = YAML.safe_load(File.read('Podfile.lock'), permitted_classes: [Symbol])
+    lock.fetch('EXTERNAL SOURCES', {}).each do |name, source|
+      path = source[:path]
+      next unless path && !File.exist?(path)
+      abort "Missing local Pod #{name} at #{path}. Run ./bazelw run //:prepare to refresh the workspace."
+    end
+    lock
   end
 
   def modules

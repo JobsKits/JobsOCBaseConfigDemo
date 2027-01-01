@@ -59,6 +59,8 @@ def jobs_modules(registry):
         batch = True,
         deps = [":" + dep for dep in registry],
     )
+
+def jobs_assemble():
     # Read the dependency provider only. No standalone component action runs here.
     _module(
         name = "assemble",

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Unity · Web · Flutter</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#f5f7fa;--paper:#fff;--ink:#142840;--secondary:#4d6076;--line:#cbd6df;--accent:#006c65;--tint:#dbf5ef;--on:white;--error:#aa3419}
+:root.dark{color-scheme:dark;--bg:#101822;--paper:#192534;--ink:#f0f5fc;--secondary:#bbc9db;--line:#42576c;--accent:#70dfcf;--tint:#133c40;--on:#10202a;--error:#ffb5a4}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.45 system-ui,-apple-system,sans-serif}
+main{max-width:680px;margin:auto;padding:clamp(12px,4vw,26px);overflow-wrap:anywhere}
+button,input{font:inherit;min-height:46px;min-width:0;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:inherit;padding:9px 12px}
+button{font-weight:620;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.58;cursor:wait}
+nav{display:flex;gap:4px;padding:4px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+nav button{flex:1;padding:6px;border:none}
+button[aria-pressed=true],#send{color:var(--on);background:var(--accent);border-color:transparent}
+p{margin:8px 0;color:var(--secondary);font-size:14px}
+#hint{margin:15px 0}
+#connect{display:flex;flex-wrap:wrap;gap:8px}
+input{flex:1 1 150px;width:100%}
+#state{font-weight:640;color:var(--accent)}
+#state.problem{color:var(--error)}
+#stage{background:var(--tint);border-radius:15px;overflow:hidden}
+#preview{display:grid;min-height:146px;place-content:center;justify-items:center;gap:8px;padding:10px}
+#preview b{font:650 50px/1.12 ui-monospace,monospace;letter-spacing:-.05em;color:var(--accent)}
+#preview span{font-size:14px;text-align:center}
+iframe{width:100%;height:202px;border:none;display:block}
+#send{width:100%;margin:12px 0 8px}
+footer{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-top:8px}
+footer b{font-variant-numeric:tabular-nums}
+ol{list-style:none;padding:0;margin:6px 0}
+li{padding:8px 0;border-top:1px solid var(--line);font:13px/1.55 ui-monospace,monospace;color:var(--secondary)}
+li:first-child{color:var(--ink)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <button data-tab="web" aria-pressed="true">Web</button>
+    <button data-tab="unity" aria-pressed="false">Unity</button>
+    <button data-tab="flutter" aria-pressed="false">Flutter</button>
+  </nav>
+  <p id="hint"></p>
+  <form id="connect" hidden>
+    <input type="url" aria-label="URL" placeholder="https://" required autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button id="toggle"></button>
+  </form>
+  <p id="state" role="status"></p>
+  <section id="stage">
+    <div id="preview"><b>0</b><span></span></div>
+  </section>
+  <button id="send"></button>
+  <footer><strong></strong><b id="count" aria-live="polite"></b></footer>
+  <ol aria-live="polite"></ol>
+</main>
+<script>
+'use strict'
+const $ = selector => document.querySelector(selector)
+const tabs = [...document.querySelectorAll('[data-tab]')]
+const media = matchMedia('(prefers-color-scheme: dark)')
+const strings = {
+  zh: '点按发送，宿主收到网页消息后把累计次数传回这里。|填入示例构建地址并连接。也可先在本地练习消息往返。|连接|断开|本地演练 · 未加载引擎|等待引擎就绪…|已连接|仅支持 HTTPS 或本机回环地址|未收到回执，请检查连接后重试|发送 +1|消息记录|宿主回执|本地网页|独立预览|演练 +1',
+  tw: '點按傳送，宿主收到網頁訊息後把累計次數傳回這裡。|填入範例建置網址並連線。也可先在本機練習訊息往返。|連線|中斷|本機演練 · 未載入引擎|等待引擎就緒…|已連線|只支援 HTTPS 或本機回環位址|沒有回覆，請檢查連線後重試|傳送 +1|訊息記錄|宿主回覆|本機網頁|獨立預覽|演練 +1',
+  tl: 'Ipadala ang mensahe para makita ang bilang ng natanggap ng host.|Ikonekta ang URL ng demo o subukan muna ang lokal na palitan ng mensahe.|Ikonekta|Idiskonekta|Lokal na pagsubok · Walang engine|Hinihintay ang engine…|Konektado|Gumamit ng HTTPS o loopback URL|Walang tugon. Suriin ang koneksyon.|Ipadala +1|Mga mensahe|Tugon ng host|Lokal na pahina|Sariling preview|Subukan +1',
+  en: 'Tap send. The host returns the number of messages it has received.|Connect to the sample build URL or rehearse the message flow locally.|Connect|Disconnect|Local rehearsal · No engine loaded|Waiting for engine…|Connected|Use HTTPS or a loopback URL|No reply. Check the connection and retry.|Send +1|Messages|Host replies|Local web page|Standalone preview|Rehearse +1',
+  bo: 'བསྐུར་ན་གཙོ་འཁོར་གྱིས་འཕྲིན་གྲངས་ཕྱིར་སྐུར།|དཔེ་མཚོན་གྱི་དྲ་གནས་སྦྲེལ་བའམ་རང་སར་ཚོད་ལྟ་བྱོས།|སྦྲེལ།|གཅོད།|རང་སར་ཚོད་ལྟ། འཕྲུལ་ཆས་ཁ་ཕྱེ་མེད།|སྒུག་བཞིན་པ།|སྦྲེལ་ཟིན།|HTTPS ཡང་ན་རང་སའི་དྲ་གནས།|ལན་མེད། ཡང་བསྐྱར་ཚོད་ལྟ་བྱོས།|སྐུར། +1|འཕྲིན་ཐོ།|གཙོ་འཁོར་གྱི་ལན།|རང་སའི་དྲ་ངོས།|སྔོན་ལྟ།|ཚོད་ལྟ། +1',
+  ja: '送信するとホストが受信した件数を返します。|サンプルの URL に接続するか、ローカルで通信を試します。|接続|切断|ローカル練習 · エンジン未起動|起動待ち…|接続済み|HTTPS またはループバックのみ|応答がありません。接続を確認してください。|送信 +1|メッセージ|ホスト応答|ローカルページ|単独プレビュー|練習 +1',
+  fr: 'Envoyez un message pour recevoir le total compté par l’hôte.|Connectez la démo via son URL ou testez les échanges en local.|Connecter|Déconnecter|Essai local · Aucun moteur chargé|En attente du moteur…|Connecté|HTTPS ou boucle locale uniquement|Pas de réponse. Vérifiez la connexion.|Envoyer +1|Messages|Réponses de l’hôte|Page locale|Aperçu autonome|Essayer +1',
+  es: 'Envía un mensaje para ver el total recibido por el anfitrión.|Conecta la URL del ejemplo o prueba el intercambio localmente.|Conectar|Desconectar|Prueba local · Sin motor|Esperando al motor…|Conectado|Usa HTTPS o la interfaz local|Sin respuesta. Comprueba la conexión.|Enviar +1|Mensajes|Respuestas del anfitrión|Página local|Vista independiente|Probar +1',
+  de: 'Beim Senden meldet der Host die Zahl empfangener Nachrichten zurück.|Beispiel per URL verbinden oder lokal testen.|Verbinden|Trennen|Lokaler Test · Keine Engine geladen|Warte auf Engine…|Verbunden|Nur HTTPS oder Loopback|Keine Antwort. Verbindung prüfen.|Senden +1|Nachrichten|Host-Antworten|Lokale Seite|Einzelvorschau|Testen +1',
+  ru: 'Отправьте запрос. Хост вернёт число принятых сообщений.|Подключите сборку по URL или проверьте обмен локально.|Подключить|Отключить|Локальная проба · Движок не запущен|Ожидание движка…|Подключено|Только HTTPS или локальный адрес|Нет ответа. Проверьте соединение.|Послать +1|Сообщения|Ответы хоста|Локальная страница|Предпросмотр|Проба +1',
+  ko: '전송하면 호스트가 받은 메시지 수를 돌려줍니다.|예제 빌드 주소에 연결하거나 로컬에서 연습하세요.|연결|연결 끊기|로컬 연습 · 엔진 미실행|엔진 대기 중…|연결됨|HTTPS 또는 루프백 주소만 사용하세요|응답 없음. 연결을 확인하세요.|전송 +1|메시지|호스트 응답|로컬 페이지|독립 미리보기|연습 +1'
+}
+const addresses = {unity:'http://127.0.0.1:8766/',flutter:'http://127.0.0.1:8767/'}
+let tab = 'web', status = 12, count = 0, serial = 0, language, mode, labels
+let frame, origin, timer, pending, ready = false
+const standalone = parent === window && !window.JobsBridge && !window.webkit?.messageHandlers?.jobsBridge && !window.ReactNativeWebView
+function paint() {
+  const web = tab === 'web'
+  for (const button of tabs) button.setAttribute('aria-pressed', String(button.dataset.tab === tab))
+  $('#connect').hidden = web
+  $('input').disabled = !!frame
+  $('#toggle').textContent = labels[frame ? 3 : 2]
+  $('#hint').textContent = labels[web ? 0 : 1]
+  $('#state').textContent = labels[status]
+  $('#state').classList.toggle('problem', status === 7 || status === 8)
+  $('#send').textContent = labels[web || ready ? 9 : 14]
+  $('#send').disabled = !!pending || (!!frame && !ready)
+  $('#preview').hidden = !!frame
+  $('#preview b').textContent = count
+  $('#preview span').textContent = labels[standalone ? 13 : 11]
+  $('strong').textContent = labels[10]
+  $('#count').textContent = labels[standalone ? 13 : 11] + ' · ' + count
+}
+window.jobsAppearance = (locale, theme) => {
+  language = locale
+  mode = theme
+  const code = [locale === 'fil' ? 'tl' : locale,...(navigator.languages || []),navigator.language].filter(Boolean)
+    .map(s => /^zh[-_](tw|hk|mo|hant)/i.test(s) ? 'tw' : s.toLowerCase().split(/[-_]/)[0])
+    .find(key => Object.hasOwn(strings, key)) || 'en'
+  document.documentElement.lang = code === 'tw' ? 'zh-Hant' : code === 'zh' ? 'zh-Hans' : code
+  document.documentElement.classList.toggle('dark', theme === 'dark' || (theme !== 'light' && media.matches))
+  labels = strings[code].split('|')
+  paint()
+}
+media.addEventListener('change', () => window.jobsAppearance(language, mode))
+function log(line) {
+  const li = document.createElement('li')
+  li.textContent = line
+  $('ol').prepend(li)
+  while ($('ol').children.length > 8) $('ol').lastChild.remove()
+}
+function cancel() {
+  clearTimeout(timer)
+  pending = null
+}
+function disconnect() {
+  cancel()
+  frame?.remove()
+  frame = null
+  ready = false
+  status = tab === 'web' ? 12 : 4
+  paint()
+}
+window.jobsSelect = name => {
+  if (!tabs.some(button => button.dataset.tab === name) || name === tab) return
+  tab = name
+  disconnect()
+  $('input').value = addresses[tab] || ''
+}
+for (const button of tabs) button.onclick = () => window.jobsSelect(button.dataset.tab)
+$('input').oninput = () => { addresses[tab] = $('input').value }
+function timeout(delay) {
+  clearTimeout(timer)
+  timer = setTimeout(() => {
+    if (frame && !ready) disconnect()
+    cancel()
+    status = 8
+    paint()
+  }, delay)
+}
+function toEngine(type, id) {
+  frame.contentWindow.postMessage({bridge:'jobs.v1',engine:tab,type,id}, origin)
+}
+$('#connect').onsubmit = event => {
+  event.preventDefault()
+  if (frame) return disconnect()
+  let url
+  try { url = new URL($('input').value) } catch {}
+  const loopback = url?.protocol === 'http:' && ['localhost','127.0.0.1','[::1]'].includes(url.hostname)
+  if (!url || url.username || url.password || !(url.protocol === 'https:' || loopback)) {
+    status = 7
+    return paint()
+  }
+  cancel()
+  origin = url.origin
+  frame = document.createElement('iframe')
+  frame.title = tab === 'unity' ? 'Unity WebGL' : 'Flutter Web'
+  frame.sandbox = 'allow-scripts allow-same-origin'
+  frame.referrerPolicy = 'no-referrer'
+  frame.src = url.href
+  frame.onload = event => {
+    if (event.target !== frame) return
+    ready = false
+    cancel()
+    status = 5
+    paint()
+    toEngine('hello', 0)
+    timeout(30000)
+  }
+  $('#stage').append(frame)
+  status = 5
+  timeout(30000)
+  paint()
+}
+function notifyHost(id, action) {
+  pending = {id,phase:'host'}
+  const message = 'jobs:' + id + ':' + tab + ':' + action
+  log('→ ' + message)
+  timeout(5000)
+  paint()
+  const bridge = window.webkit?.messageHandlers?.jobsBridge || window.ReactNativeWebView || window.JobsBridge
+  if (bridge) {
+    // ArkWeb 的同步代理直接返回累计值，其他宿主异步回调。
+    const reply = bridge.postMessage(message)
+    if (typeof reply === 'string' && /^[1-9][0-9]{0,8}$/.test(reply)) window.jobsHostAck(id, Number(reply))
+  } else if (parent !== window) parent.postMessage(message, '*')
+  else window.jobsHostAck(id, count + 1)
+}
+window.jobsHostAck = (id, total) => {
+  if (pending?.phase !== 'host' || pending.id !== id || !Number.isSafeInteger(total) || total < 1) return
+  cancel()
+  count = total
+  log('← ' + (standalone ? 'preview' : 'host') + ' · #' + id + ' · ' + total)
+  status = ready ? 6 : tab === 'web' ? 12 : 4
+  paint()
+}
+$('#send').onclick = () => {
+  if (pending || (frame && !ready)) return
+  const id = ++serial
+  if (!frame) return notifyHost(id, 'click')
+  pending = {id,phase:'engine'}
+  log('→ ' + tab + ' · increment #' + id)
+  toEngine('increment', id)
+  timeout(5000)
+  paint()
+}
+window.addEventListener('message', event => {
+  const data = event.data
+  if (parent !== window && event.source === parent && typeof data === 'string') {
+    const route = /^jobs:select:(web|unity|flutter)$/.exec(data)
+    if (route) window.jobsSelect(route[1])
+    const ack = /^jobs:ack:([1-9]\d{0,8}):([1-9]\d{0,8})$/.exec(data)
+    if (ack) window.jobsHostAck(+ack[1], +ack[2])
+    const settings = /^jobs:appearance:([\w-]{1,32}):(light|dark|auto|system)$/.exec(data)
+    if (settings) window.jobsAppearance(settings[1], settings[2])
+    return
+  }
+  if (!frame || event.source !== frame.contentWindow || event.origin !== origin ||
+      data?.bridge !== 'jobs.v1' || data.engine !== tab) return
+  if (!ready && data.type === 'ready' && data.id === 0) {
+    cancel()
+    ready = true
+    log('← ' + tab + ' · ready')
+    status = 6
+    paint()
+  } else if (ready && data.type === 'result' && pending?.phase === 'engine' && data.id === pending.id &&
+             Number.isSafeInteger(data.value) && data.value >= 0) {
+    log('← ' + tab + ' · #' + data.id + ' · ' + data.value)
+    notifyHost(data.id, 'reply')
+  }
+})
+window.addEventListener('pagehide', disconnect)
+window.jobsAppearance()
+window.jobsSelect(location.hash.slice(1))
+</script>
+</body>
+</html>

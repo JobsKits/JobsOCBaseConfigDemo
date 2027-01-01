@@ -601,7 +601,7 @@ module JobsPodsAudit
     @global_headers = Hash.new { |hash, key| hash[key] = [] }
     @resource_names = Hash.new { |hash, key| hash[key] = [] }
     @bundle_names = Hash.new { |hash, key| hash[key] = [] }
-    paths = (Dir.glob(@root.join('JobsByPods', '*', '*.podspec').to_s) + Dir.glob(@root.join('Libs', '**', '*@Pods', '*.podspec').to_s)).uniq.reject { |path| excluded?(path) }.sort
+    paths = (Dir.glob(@root.join('JobsModules', '*', '*.podspec').to_s) + Dir.glob(@root.join('Libs', '**', '*@Pods', '*.podspec').to_s)).uniq.reject { |path| excluded?(path) }.sort
     rows = paths.map { |path| inspect_spec(Pathname(path)) }
     expected = @baseline.fetch('expected_pods', [])
     actual = @graph.keys.sort

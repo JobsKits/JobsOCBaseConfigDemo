@@ -180,12 +180,35 @@ static CGRect JobsAsyncUIKitSnapshotFrame(id<XCUIElementSnapshot> element, NSStr
         [self waitForExpectationsWithTimeout:10 handler:nil];
         CGRect bounds = table.frame;
         XCTAssertEqualWithAccuracy(CGRectGetMinY(clock.frame), CGRectGetMinY(bounds) + 8, 2);
+        if (UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPad) {
+            XCTAssertGreaterThanOrEqual(CGRectGetMinY(table.cells.firstMatch.frame), CGRectGetMaxY(clock.frame));
+        }
         XCTAssertEqualWithAccuracy(CGRectGetMidX(spin.frame), CGRectGetMaxX(bounds) - 40, 2);
         XCTAssertEqualWithAccuracy(CGRectGetMidX(fuse.frame), CGRectGetMinX(bounds) + 40, 2);
         XCTAssertEqualWithAccuracy(CGRectGetMidY(spin.frame), CGRectGetMaxY(bounds) - 45, 2);
         XCTAssertEqualWithAccuracy(CGRectGetMidY(fuse.frame), CGRectGetMaxY(bounds) - 45, 2);
     };
     checkLayout(CGRectNull);
+    if (UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPad) {
+        XCUIDevice *device = XCUIDevice.sharedDevice;
+        UIDeviceOrientation initial = device.orientation;
+        @try {
+            device.orientation = UIDeviceOrientationPortrait;
+            checkLayout(CGRectNull);
+            JobsKeepAsyncUIKitScreenshot(self, @"iPad-home-portrait");
+            CGRect portrait = table.frame;
+            device.orientation = UIDeviceOrientationLandscapeLeft;
+            checkLayout(portrait);
+            JobsKeepAsyncUIKitScreenshot(self, @"iPad-home-landscape");
+            [app.buttons[@"jobs.coverage.open.sideMenu"] tap];
+            XCUIElement *settings = app.cells[@"jobs.coverage.open.side.settings"];
+            XCTAssertTrue([settings waitForExistenceWithTimeout:5]);
+            XCTAssertEqualWithAccuracy(CGRectGetHeight(settings.frame), 64, 1);
+            JobsKeepAsyncUIKitScreenshot(self, @"iPad-drawer");
+        } @finally {
+            device.orientation = initial;
+        }
+    }
 #if TARGET_OS_SIMULATOR && __has_include(<XCUIAutomation/XCUIHinge.h>)
     XCUIHinge *hinge = XCUIDevice.sharedDevice.hinge;
     if (hinge) {
@@ -203,6 +226,25 @@ static CGRect JobsAsyncUIKitSnapshotFrame(id<XCUIElementSnapshot> element, NSStr
         }
     }
 #endif
+}
+
+- (void)testProfileChoicesOpenFromEachRow {
+    XCUIApplication *app = JobsLaunchDemoFromSearch(@"EditProfile", @"编辑个人资料");
+    for (NSString *key in @[@"性别", @"情感"]) {
+        XCUIElement *row = app.cells[[@"jobs.profile.row." stringByAppendingString:key]];
+        XCTAssertTrue([row waitForExistenceWithTimeout:8]);
+        if (UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPad) {
+            XCTAssertEqualWithAccuracy(CGRectGetHeight(row.frame), 52, 1);
+            XCTAssertLessThanOrEqual(CGRectGetWidth(row.frame), 761);
+        }
+        [row tap];
+        XCUIElement *choice = app.buttons[@"不想透露"].firstMatch;
+        XCTAssertTrue([choice waitForExistenceWithTimeout:5]);
+        JobsKeepAsyncUIKitScreenshot(self, [@"profile-" stringByAppendingString:key]);
+        [choice tap];
+        XCTAssertTrue([choice waitForNonExistenceWithTimeout:5]);
+        XCTAssertTrue(row.hittable);
+    }
 }
 
 - (void)testHomeClockDragOpenHideAndRestore {

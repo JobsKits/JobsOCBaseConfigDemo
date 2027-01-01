@@ -175,6 +175,15 @@ function logo(stage) {
   renderer=new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true})
   renderer.setPixelRatio(Math.min(devicePixelRatio,2))
   spin=model(group,demo,0,stage.dataset.color)
+  let language=document.documentElement.lang
+  // 重绘语言相关的纹理，保留滚轮位置、确认结果和当前步骤。
+  addEventListener('jobs-site-language',({detail})=>{
+    if(language===detail)return
+    language=detail
+    clear(group)
+    spin=model(group,demo,index,stage.dataset.color)
+    schedule()
+  })
   canvas.addEventListener('webglcontextlost',()=>available(false))
   canvas.addEventListener('webglcontextrestored',()=>{available(true);resize()})
   new ResizeObserver(resize).observe(canvas)
