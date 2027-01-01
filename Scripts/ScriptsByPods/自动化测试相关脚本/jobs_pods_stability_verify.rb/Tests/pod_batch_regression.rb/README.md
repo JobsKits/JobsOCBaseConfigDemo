@@ -33,7 +33,7 @@
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、运行与验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-在本目录执行：
+夹具还验证普通测试的批次边界、特殊宿主排除、目标标识、停用成员和缺失产物。请在本目录执行以下命令。
 
 ```shell
 ruby './pod_batch_regression.rb'

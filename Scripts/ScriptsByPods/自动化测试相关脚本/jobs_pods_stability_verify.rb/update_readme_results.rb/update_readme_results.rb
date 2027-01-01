@@ -452,7 +452,12 @@ def require_test(errors, record, fingerprint, root, name, configuration)
       end
       expected_test_policy = name == 'JobsOCSearcher' ? row.dig('language_artifact', 'signing_policy') : expected_signing_policy
       command = preparation['command']
-      valid_preparation = preparation['execution_mode'] == 'separate-test-build' &&
+      preparation_mode_valid = preparation['execution_mode'] == 'separate-test-build'
+      if preparation['execution_mode'] == 'test-build-member'
+        batch = latest_result(record, fingerprint, 'test_build', preparation['batch_name'], configuration)
+        preparation_mode_valid = JobsStabilityTestBatch.valid_member?(batch, preparation, root)
+      end
+      valid_preparation = preparation_mode_valid &&
         preparation['exit_status'] == 0 && preparation['timed_out'] == false &&
         preparation['source_consistent'] == true && preparation['process_status_collected'] == true &&
         preparation['process_exit_status'] == 0 && preparation['process_signal'].nil? &&

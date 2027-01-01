@@ -268,6 +268,7 @@ OptionParser.new do |parser|
   parser.on('--architecture ARCH', %w[arm64 x86_64], '定向模拟器架构；省略时保留双架构') { |value| options[:architecture] = value }
   parser.on('--batch-pods', '所选自建 Pod 每配置共用一次构建；默认仍逐 Pod') { options[:batch_pods] = true }
   parser.on('--audit-only', '只执行配置门禁，不构建或运行测试') { options[:audit_only] = true }
+  parser.on('--batch-test-builds', '普通 Debug 单测分批准备，保留逐套执行') { options[:batch_test_builds] = true }
   parser.on('--separate-test-builds', '逐套先构建测试包，再独立执行 XCTest；构建与运行分别限时') { options[:separate_test_builds] = true }
   parser.on('--pod NAME', '定向重跑，可重复指定') { |value| options[:pods] << value }
   parser.on('--simulator UDID', '测试模拟器 UUID') { |value| options[:simulator] = value }
@@ -275,6 +276,9 @@ OptionParser.new do |parser|
   parser.on('--build-timeout SECONDS', Float, '每次Pod/App构建超时，默认1800秒') { |value| options[:build_timeout] = value }
   parser.on('--test-timeout SECONDS', Float, '每次XCTest命令超时，默认600秒') { |value| options[:test_timeout] = value }
 end.parse!
+if options[:batch_test_builds] && (!options[:separate_test_builds] || !%w[all tests].include?(options[:phase]))
+  raise OptionParser::InvalidArgument, '--batch-test-builds 需要 tests 阶段和 --separate-test-builds'
+end
 %i[build_timeout test_timeout].each do |key|
   value = options.fetch(key)
   raise OptionParser::InvalidArgument, "#{key}必须是有限正数" unless value.finite? && value.positive?
@@ -381,7 +385,7 @@ execute = lambda do |kind, name, configuration, args, evidence = {}|
       current_signature.dig('compiled_permissions', 'binary_sha256') == previous.dig('host_signature', 'compiled_permissions', 'binary_sha256') &&
       cached_status.success? && cached_summary.values_at('result', 'totalTestCount', 'passedTests', 'failedTests', 'skippedTests') == ['Passed', expected_application_tests, expected_application_tests, 0, 0]
   end
-  if previous && mode_matches && batch_cache_valid && preparation_cache_valid && test_cache_valid && strict_test_cache_valid && application_cache_valid && previous['exit_status'] == 0 && !previous['timed_out'] && previous['signing_policy'] == signing_policy && (!%w[test test_build].include?(kind) || previous['simulator'] == options[:simulator])
+  if evidence['execution_mode'] != 'test-build-batch' && previous && mode_matches && batch_cache_valid && preparation_cache_valid && test_cache_valid && strict_test_cache_valid && application_cache_valid && previous['exit_status'] == 0 && !previous['timed_out'] && previous['signing_policy'] == signing_policy && (!%w[test test_build].include?(kind) || previous['simulator'] == options[:simulator])
     puts "PASS (cached) #{kind} #{name} #{configuration}"
     next true
   end
@@ -589,6 +593,12 @@ end
 
 if %w[all tests].include?(options[:phase]) && passed
   raise '--simulator UDID 或 JOBS_STABILITY_SIMULATOR 必须给出测试目标' unless options[:simulator]
+  batches = {}
+  prepared = {}
+  if options[:batch_test_builds] && options[:configurations].first == 'Debug'
+    require_relative 'jobs_stability_pod_batch.rb/jobs_stability_pod_batch'
+    batches = JobsStabilityTestBatch.plans(root, pods, options[:output])
+  end
   pods.each do |name, spec|
     next unless File.read(spec).match?(/\.test_spec\s+['"]Stability['"]/) 
     configurations = name == 'JobsOCSnowflake' ? options[:configurations] : [options[:configurations].first]
@@ -603,9 +613,36 @@ if %w[all tests].include?(options[:phase]) && passed
       evidence = {}
       action = 'test'
       if options[:separate_test_builds] || name == 'JobsOCSearcher'
-        preparation_mode = { 'execution_mode' => 'separate-test-build' }
-        ok = execute.call('test_build', name, configuration,
-          common_args + ['-showBuildTimingSummary', 'build-for-testing'], preparation_mode)
+        plan = configuration == 'Debug' ? batches[name] : nil
+        if plan
+          scheme = plan.fetch('scheme')
+          unless prepared.key?(scheme)
+            digest = JobsStabilityTestBatch.verify_plan!(plan, root)
+            batch_args = ['-workspace', plan.fetch('workspace'), '-scheme', scheme,
+                          '-destination', destination, '-parallel-testing-enabled', 'NO', '-jobs', '3'] +
+                         build_base.call('Debug') + ['-showBuildTimingSummary', 'build-for-testing']
+            success = execute.call('test_build', scheme, 'Debug', batch_args,
+              { 'execution_mode' => 'test-build-batch', 'plan' => plan, 'scheme_sha256' => digest })
+            unless success
+              passed = false
+              break
+            end
+            raise '构建期间测试批次发生变化' unless JobsStabilityTestBatch.verify_plan!(plan, root) == digest
+            JobsStabilityTestBatch.verify_products!(options[:output], plan.fetch('targets').keys)
+            prepared[scheme] = record.fetch('results').last
+          end
+          # 成员引用同一条真实命令和 PID，不重复计入构建耗时。
+          batch = prepared.fetch(scheme)
+          preparation_mode = { 'execution_mode' => 'test-build-member' }
+          record['results'] << batch.reject { |key, _| key == 'plan' }.merge(preparation_mode).merge(
+            'name' => name, 'batch_name' => scheme, 'target_uuid' => plan.fetch('targets').fetch(name), 'seconds' => nil)
+          save.call
+          ok = true
+        else
+          preparation_mode = { 'execution_mode' => 'separate-test-build' }
+          ok = execute.call('test_build', name, configuration,
+            common_args + ['-showBuildTimingSummary', 'build-for-testing'], preparation_mode)
+        end
         unless ok
           passed = false
           break

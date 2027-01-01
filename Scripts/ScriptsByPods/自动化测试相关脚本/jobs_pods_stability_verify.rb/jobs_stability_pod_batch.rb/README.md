@@ -20,7 +20,7 @@
 
 > 当前总行数：12（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-CI 的单一依赖图只包含选中的自建 Pod，保留 aggregate / header-only target 的原始语义。
+生产批次仅包含选中的自建 Pod，保留 aggregate 和 header-only target 的原始语义。测试准备使用独立的 `JobsStabilityTestBatch`，按真实单测 UUID 生成临时工作区并检查单测可执行文件。成员复用同批命令和进程标识，耗时仅记在批次。批量准备不会改写 Pods 工程或合并测试结果。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、用途与依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

@@ -504,5 +504,44 @@ Dir.mktmpdir('jobs batch（中文）-') do |folder|
     end
     assert.call(rejected, "resource/test/host target accepted: #{name}")
   end
+  # 普通单测仅合并准备，特殊宿主与无测试的 Pod 不进入临时 Scheme。
+  scope = fixture.call(File.join(folder, 'test preparation'))
+  root = scope[:root]
+  output = scope[:output]
+  specs = {}
+  project = Xcodeproj::Project.open(File.dirname(scope[:project]))
+  names = ['NativeOwned'] + (1..16).map { |i| "Group#{i}" }
+  (names + %w[JobsBaseUI JobsOCSearcher NoTests]).each do |name|
+    specs[name] = File.join(root, "#{name}.podspec")
+    File.write(specs[name], name == 'NoTests' ? '' : "s.test_spec 'Stability'")
+    next unless name.start_with?('Group')
+    project.new_target(:unit_test_bundle, "#{name}-Unit-Stability", :ios, '15.6')
+  end
+  project.save
+  plans = JobsStabilityTestBatch.plans(root, specs, output)
+  assert.call(plans.keys.sort == names.sort && plans.values.uniq.map { |plan| plan['targets'].size } == [16, 1],
+              'shared test batches dropped a target or included a special host')
+  plan = plans.fetch('NativeOwned')
+  hash = JobsStabilityTestBatch.verify_plan!(plan, root)
+  batch = { 'execution_mode' => 'test-build-batch', 'name' => plan['scheme'], 'plan' => plan,
+            'scheme_sha256' => hash, 'configuration' => 'Debug', 'signing_policy' => 'unsigned',
+            'command' => ['xcodebuild', '-workspace', plan['workspace'], '-scheme', plan['scheme'], 'build-for-testing'] }
+  member = batch.merge('name' => 'NativeOwned', 'execution_mode' => 'test-build-member',
+                       'batch_name' => plan['scheme'], 'target_uuid' => plan['targets'].fetch('NativeOwned'))
+  assert.call(JobsStabilityTestBatch.valid_member?(batch, member, root), 'real member unavailable')
+  {'target_uuid' => 'wrong', 'configuration' => 'Release', 'name' => 'JobsBaseUI', 'seconds' => 1}.each do |field, value|
+    assert.call(!JobsStabilityTestBatch.valid_member?(batch, member.merge(field => value), root),
+                "invalid preparation evidence accepted: #{field}")
+  end
+  path = File.join(plan['workspace'], 'xcshareddata', 'xcschemes', "#{plan['scheme']}.xcscheme")
+  File.write(path, File.read(path).sub('skipped = "NO"', 'skipped = "YES"'))
+  assert.call(!JobsStabilityTestBatch.valid_member?(batch, member, root), 'disabled test accepted')
+  missing_product = false
+  begin
+    JobsStabilityTestBatch.verify_products!(output, names)
+  rescue RuntimeError
+    missing_product = true
+  end
+  assert.call(missing_product, 'missing test product accepted')
 end
 puts "PASS #{checks} isolated batch checks; no real xcodebuild, pod install or project mutation"

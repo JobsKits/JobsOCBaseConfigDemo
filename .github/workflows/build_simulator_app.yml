@@ -284,7 +284,7 @@ jobs:
         timeout-minutes: 180
         run: |
           ./bazelw run //:stability -- \
-            --phase tests --separate-test-builds \
+            --phase tests --separate-test-builds --batch-test-builds \
             --build-timeout 1800 --test-timeout 600 \
             --architecture arm64 --simulator "${SIMULATOR_ID}" --output "${RUNNER_TEMP}/JobsOCStability"
 

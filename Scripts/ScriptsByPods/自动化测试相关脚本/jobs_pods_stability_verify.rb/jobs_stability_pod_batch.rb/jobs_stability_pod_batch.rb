@@ -169,3 +169,110 @@ module JobsStabilityPodBatch
     errors
   end
 end
+
+# 只共享普通 Debug 测试的构建图。签名宿主、语言产物和 Release 保留各自的构建命令。
+module JobsStabilityTestBatch
+  LIMIT = 16
+  INDIVIDUAL = %w[JobsBaseUI JobsOCSearcher ApplicationTests].freeze
+  module_function
+
+  def plans(root, pods, output)
+    names = pods.select { |name, spec| !INDIVIDUAL.include?(name) && File.read(spec).match?(/\.test_spec\s+['"]Stability['"]/) }.keys.sort
+    return {} if names.empty?
+
+    require 'xcodeproj'
+    path = File.realpath(File.join(root, 'Pods', 'Pods.xcodeproj'))
+    project = Xcodeproj::Project.open(path)
+    index = project.targets.group_by(&:name)
+    plans = {}
+    names.each_slice(LIMIT) do |group|
+      targets = group.map do |name|
+        matches = index.fetch("#{name}-Unit-Stability", [])
+        target = matches.first
+        unless matches.size == 1 && target.isa == 'PBXNativeTarget' &&
+               target.product_type == 'com.apple.product-type.bundle.unit-test' &&
+               target.product_reference.path == "#{target.name}.xctest"
+          raise "缺少唯一的 Stability 单测 target：#{name}"
+        end
+        target
+      end
+      plan = write_plan(path, output, group.zip(targets).to_h)
+      group.each { |name| plans[name] = plan }
+    end
+    plans
+  end
+
+  def write_plan(path, output, targets)
+    ids = targets.transform_values(&:uuid)
+    name = "JobsUnitPreparation-#{Digest::SHA256.hexdigest(JSON.generate(ids))[0, 16]}"
+    folder = File.join(output, 'OwnedPodsBatch', name)
+    workspace = File.join(folder, "#{name}.xcworkspace")
+    relative = Pathname.new(path).relative_path_from(Pathname.new(folder)).to_s
+    scheme = Xcodeproj::XCScheme.new
+    targets.each_value do |target|
+      scheme.add_build_target(target)
+      scheme.add_test_target(target)
+    end
+    scheme.doc.elements.each('//BuildableReference') do |node|
+      node.attributes['ReferencedContainer'] = "container:#{relative}"
+    end
+    document = REXML::Document.new
+    document.add_element('Workspace', { 'version' => '1.0' })
+      .add_element('FileRef', { 'location' => "group:#{relative}" })
+    FileUtils.mkdir_p(workspace)
+    File.write(File.join(workspace, 'contents.xcworkspacedata'), document.to_s + "\n")
+    scheme.save_as(workspace, name, true)
+    { 'scheme' => name, 'workspace' => workspace, 'targets' => ids }
+  end
+
+  def verify_plan!(plan, root)
+    ids = plan.fetch('targets')
+    unless ids.size.between?(1, LIMIT) && ids.values.uniq.size == ids.size && (ids.keys & INDIVIDUAL).empty?
+      raise '测试批次存在非法或重复的成员'
+    end
+    workspace = plan.fetch('workspace')
+    relative = Pathname.new(File.realpath(File.join(root, 'Pods', 'Pods.xcodeproj')))
+      .relative_path_from(Pathname.new(File.dirname(workspace))).to_s
+    references = REXML::Document.new(File.read(File.join(workspace, 'contents.xcworkspacedata')))
+      .get_elements('Workspace/FileRef').map { |node| node.attributes['location'] }
+    raise '测试批次工程引用不符' unless references == ["group:#{relative}"]
+    file = File.join(workspace, 'xcshareddata', 'xcschemes', "#{plan.fetch('scheme')}.xcscheme")
+    doc = REXML::Document.new(File.read(file))
+    expected = ids.map { |name, uuid| ["#{name}-Unit-Stability", uuid, "#{name}-Unit-Stability.xctest", "container:#{relative}"] }
+    ['BuildAction/BuildActionEntries/BuildActionEntry', 'TestAction/Testables/TestableReference'].each do |section|
+      actual = doc.get_elements("Scheme/#{section}").map do |entry|
+        enabled = entry.name == 'BuildActionEntry' ? entry.attributes['buildForTesting'] == 'YES' : entry.attributes['skipped'] == 'NO'
+        raise '测试批次存在停用成员' unless enabled
+        ref = entry.elements['BuildableReference']
+        %w[BlueprintName BlueprintIdentifier BuildableName ReferencedContainer].map { |key| ref.attributes[key] }
+      end
+      raise '测试批次成员与真实单测目标不符' unless actual == expected
+    end
+    Digest::SHA256.file(file).hexdigest
+  end
+
+  def valid_member?(batch, member, root)
+    return false unless batch && batch['execution_mode'] == 'test-build-batch' &&
+      member['configuration'] == 'Debug' && member['seconds'].nil? && member['signing_policy'] == 'unsigned'
+    plan = batch.fetch('plan')
+    command = batch.fetch('command')
+    scheme = plan.fetch('scheme')
+    return false unless batch['name'] == scheme && member['batch_name'] == scheme &&
+      member['target_uuid'] == plan.fetch('targets').fetch(member.fetch('name')) &&
+      command.take(5) == ['xcodebuild', '-workspace', plan.fetch('workspace'), '-scheme', scheme] &&
+      command.last == 'build-for-testing' && verify_plan!(plan, root) == batch.fetch('scheme_sha256')
+    batch.all? { |key, value| %w[plan name seconds execution_mode].include?(key) || member.fetch(key) == value }
+  rescue StandardError
+    false
+  end
+
+  def verify_products!(output, names)
+    products = File.join(output, 'Products', 'Debug-iphonesimulator')
+    names.each do |name|
+      executable = "#{name}-Unit-Stability"
+      locations = [products, File.join(products, "AppHost-#{name}-Unit-Tests.app", 'PlugIns')]
+      binaries = locations.map { |base| File.join(base, "#{executable}.xctest", executable) }
+      raise "未生成单测可执行文件：#{name}" unless binaries.any? { |path| File.file?(path) && File.size?(path) }
+    end
+  end
+end

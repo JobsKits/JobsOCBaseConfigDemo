@@ -89,14 +89,14 @@ def verify_xcode(root, workflow, directory)
   check(result.exitstatus == 73, 'xcodebuild failure must propagate unchanged')
 end
 
-# 已观测 Pod suites 约99分钟，后续AppTests仍有30+10分钟内限；外层须容纳串行阶段。
+# 核对各阶段的硬时限和测试入口。冷构建耗时由当次运行记录确认。
 def verify_execution_budgets(workflow)
   job = workflow.fetch('jobs').fetch('build-simulator-app')
   check(job.fetch('timeout-minutes') == 360, 'Full simulator job must retain the 360-minute budget')
   steps = job.fetch('steps')
   required = {
     'Build every Jobs Pod in Debug and Release' => [120, { '--phase' => 'pods', '--build-timeout' => '3300' }, ['--batch-pods']],
-    'Run each Pod regression suite' => [180, { '--phase' => 'tests', '--build-timeout' => '1800', '--test-timeout' => '600' }, ['--separate-test-builds']],
+    'Run each Pod regression suite' => [180, { '--phase' => 'tests', '--build-timeout' => '1800', '--test-timeout' => '600' }, %w[--separate-test-builds --batch-test-builds]],
     'Build Simulator app' => [125, { '--phase' => 'app', '--build-timeout' => '3600' }, []]
   }
   positions = required.map do |name, (minutes, values, switches)|
@@ -109,11 +109,12 @@ def verify_execution_budgets(workflow)
       argument_index = arguments.index(flag)
       check(arguments.count(flag) == 1 && arguments[argument_index + 1] == value, "Coverage or internal deadline changed: #{name}/#{flag}")
     end
-    check(switches.all? { |flag| arguments.count(flag) == 1 }, "Coverage switch missing or repeated: #{name}")
+    switches.each do |flag|
+      check(arguments.count(flag) == 1, "Coverage switch missing or repeated: #{name}/#{flag}")
+    end
     step_index
   end
   check(positions == positions.sort, 'Keep Pods, complete suites/ApplicationTests and main App in order')
-  check(180 >= 99 + 1800 / 60 + 600 / 60, 'Suite budget cannot contain observed Pods plus declared ApplicationTests deadlines')
 end
 
 def verify_budget_regressions(workflow)
@@ -125,7 +126,8 @@ def verify_budget_regressions(workflow)
     'missing main App' => lambda { |job| job.fetch('steps').reject! { |step| step['name'] == 'Build Simulator app' } },
     'short main App' => lambda { |job| job.fetch('steps').find { |step| step['name'] == 'Build Simulator app' }['timeout-minutes'] = 120 },
     'weakened test deadline' => lambda { |job| job.fetch('steps').find { |step| step['name'] == 'Run each Pod regression suite' }['run'].sub!('--test-timeout 600', '--test-timeout 60') },
-    'lost separate preparation' => lambda { |job| job.fetch('steps').find { |step| step['name'] == 'Run each Pod regression suite' }['run'].sub!('--separate-test-builds', '') }
+    'lost separate preparation' => lambda { |job| job.fetch('steps').find { |step| step['name'] == 'Run each Pod regression suite' }['run'].sub!('--separate-test-builds', '') },
+    'lost batch test preparation' => lambda { |job| job.fetch('steps').find { |step| step['name'] == 'Run each Pod regression suite' }['run'].sub!('--batch-test-builds', '') }
   }
   # 数值前缀相同或重复参数不能通过精确CLI合同。
   {
@@ -147,6 +149,9 @@ def verify_budget_regressions(workflow)
   end
   mutations['duplicate preparation switch'] = lambda do |job|
     job.fetch('steps').find { |step| step['name'] == 'Run each Pod regression suite' }['run'] << ' --separate-test-builds'
+  end
+  mutations['duplicate batch test preparation switch'] = lambda do |job|
+    job.fetch('steps').find { |step| step['name'] == 'Run each Pod regression suite' }['run'] << ' --batch-test-builds'
   end
   mutations['reversed serial stages'] = lambda do |job|
     steps = job.fetch('steps')
@@ -203,6 +208,7 @@ def verify_artifact_regressions(workflow)
   puts 'PASS validation artifacts real workflow positive'
   mutations = {
     'missing ApplicationTests bundle' => lambda { |step| step.fetch('with')['path'].sub!(/^.*\/ApplicationTests\/\*\.xcresult\n?/, '') },
+    'missing batch workspaces' => lambda { |step| step.fetch('with')['path'].sub!(/^.*\/JobsOCStability\/OwnedPodsBatch\n?/, '') },
     'missing always condition' => lambda { |step| step['if'] = 'success()' },
     'broad ApplicationTests directory' => lambda { |step| step.fetch('with')['path'].sub!('ApplicationTests/*.xcresult', 'ApplicationTests') },
     'missing root Pod bundles' => lambda { |step| step.fetch('with')['path'].sub!(/^.*\/JobsOCStability\/\*\.xcresult\n?/, '') }

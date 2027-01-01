@@ -48,7 +48,7 @@ ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verif
 
 批量构建保留全部自建 Pod 的 Debug / Release 覆盖，交给 Xcode 在单图中合并共享依赖；每次最多并行 2 个构建任务。CI 为整图显式设置 `--build-timeout 3300`，每配置最多 55 分钟，两配置共用原有的 120 分钟步骤时限；本地默认单次构建仍为 1800 秒。未加 `--batch-pods` 时继续逐 Pod 模式，也可结合 `--pod` 定向排错。批次失败或超时就停止后续配置、测试与主工程流程；源码变更门禁及安装模式、架构身份继续生效。
 
-CI 的 Pod suites 与后续主工程 ApplicationTests 共用 180 分钟步骤时限，整 job 为 360 分钟；已观测的 51 组 Pod 测试约 99 分钟，后续仍需容纳既有测试构建 1800 秒和测试 600 秒的串行预算。双配置 Pods 步骤的 120 分钟、主 App 步骤的 125 分钟及各内部时限保持；外层余量不代表已证明未来冷构建性能上界。
+CI 的 Pod 单测、生产 harness 和主工程 ApplicationTests 共享 180 分钟，整个 job 最长 360 分钟。双配置 Pods 和主 App 步骤分别保留 120 分钟与 125 分钟的外层限制。按实际 Pod 清单和配置数核对用时，不能把历史的小规模测试耗时当成当前上限。
 
 Stability 测试显式使用 `<Pod>-Unit-Stability` scheme：仅含头文件的 Pod 聚合 scheme 可能没有 test action；逐 Pod 编译仍使用原 `<Pod>` scheme。
 
@@ -81,16 +81,16 @@ ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verif
 
 本地默认不设置 `JOBS_SIMULATOR_ONLY`。仅模拟器 CI 在整个 job 设置 `JOBS_SIMULATOR_ONLY=1`，安装时排除只有真机 arm64 slice 的 IJK，保留 AVPlayer / ControlView；切换模式必须重新 `pod install`，所有后续审计和验证沿用相同环境。`installation_mode` 写入结果与源码指纹，回填会注明仅模拟器依赖图，不把此验收描述成真机 IJK 验收。安装后的[依赖图回归](../../../../.github/tests/SimulatorPods/dependency_regression.rb)检查真实锁文件、Pods targets、ZFPlayer 编译源码和生成 umbrella，提前拒绝 IJK 混入。
 
-CI 在安装前按当前 Simulator SDK 主版本选择可用 arm64 iPhone 并启动，不让旧系统的已启动设备抢占。完整保留 49 个 Stability Pod（Snowflake 两配置，共 50 配置）及各 macOS harness；测试阶段预算 120 分钟。任何 XCTest 失败、零执行或链接失败即停止后续测试与 harness，保留失败结果；成功路径仍执行完整矩阵。[首错与完整路径回归](./Tests/test_phase_regression.rb/test_phase_regression.rb)验证这个边界，控制台失败摘要保留真实 `ld:` 原因。
+CI 在安装前按当前 Simulator SDK 主版本选择可用 arm64 iPhone 并启动，不让旧系统的已启动设备抢占。对全部声明 Stability 的 Pod 运行单测，JobsOCSnowflake 增跑 Release。未声明单测的 Pod 也保留原有 macOS harness。任何 XCTest 失败、零执行或链接失败即停止后续测试与 harness，保留失败结果；成功路径仍执行完整矩阵。[首错与完整路径回归](./Tests/test_phase_regression.rb/test_phase_regression.rb)验证这个边界，控制台失败摘要保留真实 `ld:` 原因。
 
-CI 测试阶段显式启用 `--separate-test-builds`。每个 Stability scheme 先以 `build-for-testing` 准备同一配置、模拟器、输出目录及签名策略的测试 bundle 和宿主，使用 `--build-timeout`（默认 1800 秒）；成功后再以 `test-without-building` 执行原用例，使用 `--test-timeout`（默认 600 秒）。准备记录为 `kind=test_build`，测试仍为 `kind=test`；准备日志保留完整构建输出和 `-showBuildTimingSummary`，测试继续保存独立 `.xcresult`。准备失败或超时就停止后续测试与 harness，不能用准备成功代替实际测试通过。分离模式与默认 `test` 模式的成功缓存不混用，测试证据关联当次成功准备记录。
+CI 同时启用 `--separate-test-builds` 和 `--batch-test-builds`。普通 Debug 单测每批最多 16 个，用临时工作区执行一次 `build-for-testing`。每套仍用原 Scheme 单独执行 `test-without-building`，各自保存日志与 `.xcresult`。JobsBaseUI 的签名、JobsOCSearcher 的语言资源、Release 和主工程测试分别准备。每次准备最多 1800 秒，每次执行最多 600 秒。失败即停，批次准备成功不能代替用例通过。
 
 CI 主 App 阶段单独使用 `--phase app --build-timeout 3600`，Debug / Release 每配置最多 60 分钟，外层步骤 125 分钟，为 Release 优化编译保留预算。Pod 批量构建、测试准备与测试执行沿用各自期限；本地默认构建期限仍为 1800 秒，超时仍失败并保留日志。
 
 ```shell
 ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/jobs_pods_stability_verify.rb \
   --phase tests \
-  --separate-test-builds \
+  --separate-test-builds --batch-test-builds \
   --pod JobsOCDeviceGuard \
   --architecture arm64 \
   --simulator '<UDID>' \
