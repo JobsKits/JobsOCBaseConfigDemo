@@ -79,12 +79,15 @@ static NSData *JobsMomentRenderedPixels(UIView *label) {
             XCTAssertEqual(surface.superview, sheet.view);
             if (!UIAccessibilityIsReduceMotionEnabled()) {
                 [self assertBackdrop:backdrop fadesWhileSurfaceMoves:surface];
-                NSPredicate *settled = [NSPredicate predicateWithBlock:^BOOL(id object, NSDictionary *bindings) {
-                    CALayer *layer = surface.layer.presentationLayer;
-                    return layer && fabs(layer.affineTransform.ty) < 0.5;
-                }];
-                XCTNSPredicateExpectation *entrance = [[XCTNSPredicateExpectation alloc] initWithPredicate:settled object:surface];
-                XCTAssertEqual([XCTWaiter waitForExpectations:@[entrance] timeout:1], XCTWaiterResultCompleted);
+                // 首次谓词轮询可能已到 1 秒边界，按同一截止时间直接检查呈现层。
+                CFTimeInterval deadline = CACurrentMediaTime() + 1.0;
+                CALayer *layer = surface.layer.presentationLayer;
+                while ((!layer || fabs(layer.affineTransform.ty) >= 0.5) && CACurrentMediaTime() < deadline) {
+                    [NSRunLoop.mainRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.008]];
+                    layer = surface.layer.presentationLayer;
+                }
+                XCTAssertNotNil(layer);
+                XCTAssertLessThan(fabs(layer.affineTransform.ty), 0.5);
             }
             [sheet.view layoutIfNeeded];
             [self assertBackdropFrame:backdrop.frame matchesViewport:sheet.view.bounds];
@@ -292,6 +295,16 @@ static NSData *JobsMomentRenderedPixels(UIView *label) {
     label.byStopTextScroll();
 }
 
+// 独立验收宿主不会执行 AppDelegate 的配色初始化。
+- (void)loadApplicationThemeForCenter:(JobsThemeCenter *)center {
+    NSError *error = nil;
+    BOOL loaded = [center configureWithResource:@"JobsThemeResources"
+                                 fileExtension:@"json"
+                                        bundle:NSBundle.mainBundle
+                                         error:&error];
+    XCTAssertTrue(loaded, @"无法载入应用的主题资源包：%@", error);
+}
+
 - (void)testMomentsAuthorAndBodyRerenderWithTheme {
     Class postClass = NSClassFromString(@"JobsAsyncUIKitMomentPost");
     Class cellClass = NSClassFromString(@"JobsAsyncUIKitMomentCell");
@@ -323,10 +336,12 @@ static NSData *JobsMomentRenderedPixels(UIView *label) {
         @"JobsTheme.followingSystem": [defaults objectForKey:@"JobsTheme.followingSystem"] ?: NSNull.null
     };
     @try {
+        [self loadApplicationThemeForCenter:center];
         NSData *previousAuthor;
         NSData *previousBody;
         for (JobsThemeStyle style in @[JobsThemeStyleLight, JobsThemeStyleDark, JobsThemeStyleLight]) {
             center.setStyle(style);
+            XCTAssertEqualObjects(center.effectiveStyle, style);
             [author layoutIfNeeded];
             [body layoutIfNeeded];
             UIColor *expected = center.resolvedColorForKey(JobsThemeColorKeyTextPrimary);
@@ -734,8 +749,10 @@ static NSData *JobsMomentRenderedPixels(UIView *label) {
             @"JobsTheme.followingSystem": [defaults objectForKey:@"JobsTheme.followingSystem"] ?: NSNull.null
         };
         @try {
+            [self loadApplicationThemeForCenter:center];
             for (JobsThemeStyle style in @[JobsThemeStyleLight, JobsThemeStyleDark, JobsThemeStyleLight]) {
                 center.setStyle(style);
+                XCTAssertEqualObjects(center.effectiveStyle, style);
                 XCTAssertEqualObjects(cell.backgroundColor, center.resolvedColorForKey(JobsThemeColorKeyBackgroundGroupedSecondary));
                 XCTAssertEqualObjects(cell.textLabel.textColor, center.resolvedColorForKey(JobsThemeColorKeyTextPrimary));
                 XCTAssertEqualObjects(cell.detailTextLabel.textColor, center.resolvedColorForKey(JobsThemeColorKeyTextSecondary));
