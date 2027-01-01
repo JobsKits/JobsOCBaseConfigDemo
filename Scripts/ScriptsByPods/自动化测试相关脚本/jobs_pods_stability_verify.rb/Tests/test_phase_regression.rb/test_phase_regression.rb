@@ -404,7 +404,7 @@ Dir.mktmpdir('jobs-split-test-phase-') do |root|
       'JOBS_FIXTURE_FAIL_ACTION' => failure_action, 'JOBS_FIXTURE_SUMMARY' => summary }
     command = [RbConfig.ruby, File.join(scripts, 'jobs_pods_stability_verify.rb'),
       '--phase', 'tests', '--architecture', 'arm64', '--simulator', 'fixture-udid',
-      '--build-timeout', '1800', '--test-timeout', '600', '--output', output]
+      '--build-timeout', '1800', '--application-build-timeout', '3600', '--test-timeout', '600', '--output', output]
     command << '--separate-test-builds' if separate
     message, status = Open3.capture2e(env, *command)
     rows = JSON.parse(File.read(record_path)).fetch('results')
@@ -595,6 +595,7 @@ Dir.mktmpdir('jobs-application-phase-') do |root|
     command = [env, RbConfig.ruby, File.join(scripts, 'jobs_pods_stability_verify.rb'),
       '--phase', 'tests', '--architecture', 'arm64', '--simulator', 'AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE',
       '--build-timeout', '10', '--test-timeout', '10', '--output', output]
+    command.concat(['--application-build-timeout', '20']) if label == 'valid'
     execution = File.open(fixture_log, 'w') do |log|
       JobsStabilityCommand.run(command, chdir: '/', output: log, timeout_seconds: 30, grace_seconds: 2)
     end
@@ -604,6 +605,7 @@ Dir.mktmpdir('jobs-application-phase-') do |root|
     record = JSON.parse(File.read(File.join(output, 'results.json')))
     rows = record.fetch('results').select { |row| row['name'] == 'ApplicationTests' }
     if label == 'valid'
+      assert.call(rows.map { |row| row['timeout_seconds'] } == [20, 10], 'application build deadline leaked into XCTest')
       assert.call(status.success?, "valid 24-case stage failed: #{message}")
       assert.call(rows.map { |row| row['kind'] } == %w[test_build test], 'application did not build then run actual test action')
       assert.call(rows.all? { |row| row['signing_policy'] == 'simulator-adhoc-application-tests-v1' && row['expected_test_count'] == 24 }, 'application stage lost count/signing policy')
@@ -614,6 +616,9 @@ Dir.mktmpdir('jobs-application-phase-') do |root|
       assert.call(arguments.all? { |args| !args.any? { |arg| arg.start_with?('SRCROOT=', 'PROJECT_DIR=') } && args.fetch(args.index('-derivedDataPath') + 1).include?('/ApplicationTests/') }, 'application stage overrides Pods roots or reuses Pod derived data')
       baseline = record
     else
+      if label == 'failed-preparation'
+        assert.call(rows.first.fetch('timeout_seconds') == 10, 'application preparation did not inherit --build-timeout')
+      end
       assert.call(!status.success?, "invalid application stage passed: #{label}")
       assert.call(rows.none? { |row| row['kind'] == 'test' }, 'application test ran after failed preparation/inventory') if %w[failed-preparation bad-inventory missing-configuration].include?(label)
       if label == 'body-mutated'

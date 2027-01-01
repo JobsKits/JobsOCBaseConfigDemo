@@ -19,7 +19,7 @@ ruby .github/tests/WorkflowConfiguration/regression.rb --graph-only
 
 完整模式验证 runner 与 Xcode 27 选择、中文空格路径、拒绝其它主版本、`xcodebuild` 子命令失败传递，以及 Rust 1.95.0 准备、OCR 构建进程版本隔离、随仓源码／锁文件存在及源码构建先于 CocoaPods 安装。协议图模式验证真实头文件、输出目录、push／pull_request 触发路径、真实 Mermaid 生成，以及缺失／空目录的失败结果；Linux 图表 job 只执行该模式。
 
-完整模式检查整个 job 的 360 分钟上限及串行顺序。双配置 Pods 构建限 120 分钟，逐套回归与主工程 `ApplicationTests` 合计限 180 分钟，后续主 App 构建限 125 分钟。内部单次命令上限分别为 Pods 构建 3300 秒、测试准备 1800 秒、测试执行 600 秒和主 App 构建 3600 秒。冷构建能否按时完成以当次运行记录为准。
+完整模式检查整个 job 的 360 分钟上限及串行顺序。双配置 Pods 构建限 120 分钟，逐套回归与主工程 `ApplicationTests` 合计限 200 分钟，后续主 App 构建限 125 分钟。内部单次命令上限分别为 Pods 构建 3300 秒、Pod 测试准备 1800 秒、主工程签名测试宿主构建 3600 秒、测试执行 600 秒和主 App 构建 3600 秒。冷构建能否按时完成以当次运行记录为准。
 
 测试阶段同时启用 `--separate-test-builds` 和 `--batch-test-builds`。普通免签名 Debug 测试每批最多准备 16 套，`JobsBaseUI`、`JobsOCSearcher` 和 Release 仍单独准备。各套测试独立执行并保留各自的 `.xcresult`，批次工作区随原有 `OwnedPodsBatch` 目录归档。配置回归用 `Shellwords` 检查两个开关各出现一次，拒绝开关缺失或重复、阶段缺失或错序、时限缩短、参数重复、数值前缀相同的扩大值和批次归档缺失。
 

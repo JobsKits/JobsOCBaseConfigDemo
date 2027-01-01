@@ -274,12 +274,14 @@ OptionParser.new do |parser|
   parser.on('--simulator UDID', '测试模拟器 UUID') { |value| options[:simulator] = value }
   parser.on('--output PATH', '日志与结果目录；成功且源码指纹一致的记录可复用') { |value| options[:output] = File.expand_path(value) }
   parser.on('--build-timeout SECONDS', Float, '每次Pod/App构建超时，默认1800秒') { |value| options[:build_timeout] = value }
+  parser.on('--application-build-timeout SECONDS', Float, '单独构建主工程测试宿主的时限，默认沿用 --build-timeout') { |value| options[:application_build_timeout] = value }
   parser.on('--test-timeout SECONDS', Float, '每次XCTest命令超时，默认600秒') { |value| options[:test_timeout] = value }
 end.parse!
 if options[:batch_test_builds] && (!options[:separate_test_builds] || !%w[all tests].include?(options[:phase]))
   raise OptionParser::InvalidArgument, '--batch-test-builds 需要 tests 阶段和 --separate-test-builds'
 end
-%i[build_timeout test_timeout].each do |key|
+options[:application_build_timeout] ||= options.fetch(:build_timeout)
+%i[build_timeout application_build_timeout test_timeout].each do |key|
   value = options.fetch(key)
   raise OptionParser::InvalidArgument, "#{key}必须是有限正数" unless value.finite? && value.positive?
 end
@@ -395,7 +397,14 @@ execute = lambda do |kind, name, configuration, args, evidence = {}|
   started = Time.now
   status = nil
   command_result = nil
-  timeout_seconds = kind == 'test' ? options[:test_timeout] : options[:build_timeout]
+  timeout_seconds =
+    if kind == 'test'
+      options.fetch(:test_timeout)
+    elsif kind == 'test_build' && name == 'ApplicationTests'
+      options.fetch(:application_build_timeout)
+    else
+      options.fetch(:build_timeout)
+    end
   File.open(log, 'w') do |output|
     output.puts(JSON.generate({ command: command, source_fingerprint: revision, started_at: started.iso8601, timeout_seconds: timeout_seconds }))
     output.flush

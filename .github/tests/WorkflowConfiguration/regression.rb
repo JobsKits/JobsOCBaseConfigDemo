@@ -96,7 +96,7 @@ def verify_execution_budgets(workflow)
   steps = job.fetch('steps')
   required = {
     'Build every Jobs Pod in Debug and Release' => [120, { '--phase' => 'pods', '--build-timeout' => '3300' }, ['--batch-pods']],
-    'Run each Pod regression suite' => [180, { '--phase' => 'tests', '--build-timeout' => '1800', '--test-timeout' => '600' }, %w[--separate-test-builds --batch-test-builds]],
+    'Run each Pod regression suite' => [200, { '--phase' => 'tests', '--build-timeout' => '1800', '--application-build-timeout' => '3600', '--test-timeout' => '600' }, %w[--separate-test-builds --batch-test-builds]],
     'Build Simulator app' => [125, { '--phase' => 'app', '--build-timeout' => '3600' }, []]
   }
   positions = required.map do |name, (minutes, values, switches)|
@@ -122,17 +122,18 @@ def verify_budget_regressions(workflow)
   puts 'PASS budget real workflow positive'
   mutations = {
     'short job' => lambda { |job| job['timeout-minutes'] = 320 },
-    'short suites' => lambda { |job| job.fetch('steps').find { |step| step['name'] == 'Run each Pod regression suite' }['timeout-minutes'] = 120 },
+    'short suites' => lambda { |job| job.fetch('steps').find { |step| step['name'] == 'Run each Pod regression suite' }['timeout-minutes'] = 180 },
     'missing main App' => lambda { |job| job.fetch('steps').reject! { |step| step['name'] == 'Build Simulator app' } },
     'short main App' => lambda { |job| job.fetch('steps').find { |step| step['name'] == 'Build Simulator app' }['timeout-minutes'] = 120 },
     'weakened test deadline' => lambda { |job| job.fetch('steps').find { |step| step['name'] == 'Run each Pod regression suite' }['run'].sub!('--test-timeout 600', '--test-timeout 60') },
+    'missing application deadline' => lambda { |job| job.fetch('steps').find { |step| step['name'] == 'Run each Pod regression suite' }['run'].sub!('--application-build-timeout 3600', '') },
     'lost separate preparation' => lambda { |job| job.fetch('steps').find { |step| step['name'] == 'Run each Pod regression suite' }['run'].sub!('--separate-test-builds', '') },
     'lost batch test preparation' => lambda { |job| job.fetch('steps').find { |step| step['name'] == 'Run each Pod regression suite' }['run'].sub!('--batch-test-builds', '') }
   }
   # 数值前缀相同或重复参数不能通过精确CLI合同。
   {
     'Build every Jobs Pod in Debug and Release' => { '--build-timeout' => '3300' },
-    'Run each Pod regression suite' => { '--build-timeout' => '1800', '--test-timeout' => '600' },
+    'Run each Pod regression suite' => { '--build-timeout' => '1800', '--application-build-timeout' => '3600', '--test-timeout' => '600' },
     'Build Simulator app' => { '--build-timeout' => '3600' }
   }.each do |stage, deadlines|
     deadlines.each do |flag, value|

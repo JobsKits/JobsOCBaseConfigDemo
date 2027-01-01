@@ -20,7 +20,7 @@
 
 > 当前总行数：16（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-隔离执行真实 runner，验证测试首错停止、链接根因可见与成功路径完整覆盖。
+隔离执行真实 runner，验证测试首错停止、链接根因可见与成功路径完整覆盖。分别核对 Pod 准备、主工程测试宿主构建和 XCTest 执行时限，检查省略宿主专用参数时能否沿用通用构建时限。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、用途与依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

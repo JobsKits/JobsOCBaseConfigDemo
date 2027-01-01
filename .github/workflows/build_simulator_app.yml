@@ -281,11 +281,11 @@ jobs:
             "${GITHUB_WORKSPACE}" "${RUNNER_TEMP}/ReactiveObjCDiagnosticsAfterBuild"
 
       - name: Run each Pod regression suite
-        timeout-minutes: 180
+        timeout-minutes: 200
         run: |
           ./bazelw run //:stability -- \
             --phase tests --separate-test-builds --batch-test-builds \
-            --build-timeout 1800 --test-timeout 600 \
+            --build-timeout 1800 --application-build-timeout 3600 --test-timeout 600 \
             --architecture arm64 --simulator "${SIMULATOR_ID}" --output "${RUNNER_TEMP}/JobsOCStability"
 
       - name: Audit built Keychain test host

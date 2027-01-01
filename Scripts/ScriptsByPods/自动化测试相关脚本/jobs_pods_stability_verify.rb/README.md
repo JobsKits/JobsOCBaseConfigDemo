@@ -48,7 +48,7 @@ ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verif
 
 批量构建保留全部自建 Pod 的 Debug / Release 覆盖，交给 Xcode 在单图中合并共享依赖；每次最多并行 2 个构建任务。CI 为整图显式设置 `--build-timeout 3300`，每配置最多 55 分钟，两配置共用原有的 120 分钟步骤时限；本地默认单次构建仍为 1800 秒。未加 `--batch-pods` 时继续逐 Pod 模式，也可结合 `--pod` 定向排错。批次失败或超时就停止后续配置、测试与主工程流程；源码变更门禁及安装模式、架构身份继续生效。
 
-CI 的 Pod 单测、生产 harness 和主工程 ApplicationTests 共享 180 分钟，整个 job 最长 360 分钟。双配置 Pods 和主 App 步骤分别保留 120 分钟与 125 分钟的外层限制。按实际 Pod 清单和配置数核对用时，不能把历史的小规模测试耗时当成当前上限。
+CI 的 Pod 单测、生产 harness 和主工程 ApplicationTests 共享 200 分钟，整个 job 最长 360 分钟。双配置 Pods 和主 App 步骤分别保留 120 分钟与 125 分钟的外层限制。按实际 Pod 清单和配置数核对用时，不能把历史的小规模测试耗时当成当前上限。
 
 Stability 测试显式使用 `<Pod>-Unit-Stability` scheme：仅含头文件的 Pod 聚合 scheme 可能没有 test action；逐 Pod 编译仍使用原 `<Pod>` scheme。
 
@@ -83,7 +83,7 @@ ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verif
 
 CI 在安装前按当前 Simulator SDK 主版本选择可用 arm64 iPhone 并启动，不让旧系统的已启动设备抢占。对全部声明 Stability 的 Pod 运行单测，JobsOCSnowflake 增跑 Release。未声明单测的 Pod 也保留原有 macOS harness。任何 XCTest 失败、零执行或链接失败即停止后续测试与 harness，保留失败结果；成功路径仍执行完整矩阵。[首错与完整路径回归](./Tests/test_phase_regression.rb/test_phase_regression.rb)验证这个边界，控制台失败摘要保留真实 `ld:` 原因。
 
-CI 同时启用 `--separate-test-builds` 和 `--batch-test-builds`。普通 Debug 单测每批最多 16 个，用临时工作区执行一次 `build-for-testing`。每套仍用原 Scheme 单独执行 `test-without-building`，各自保存日志与 `.xcresult`。JobsBaseUI 的签名、JobsOCSearcher 的语言资源、Release 和主工程测试分别准备。每次准备最多 1800 秒，每次执行最多 600 秒。失败即停，批次准备成功不能代替用例通过。
+CI 同时启用 `--separate-test-builds` 和 `--batch-test-builds`。普通 Debug 单测每批最多 16 个，用临时工作区执行一次 `build-for-testing`。每套仍用原 Scheme 单独执行 `test-without-building`，各自保存日志与 `.xcresult`。JobsBaseUI 的签名、JobsOCSearcher 的语言资源、Release 和主工程测试分别准备。Pod 测试每次准备最多 1800 秒。主工程测试宿主要在独立目录编译并签名，CI 用 `--application-build-timeout 3600` 单独限制这次构建。每次 XCTest 执行仍限 600 秒。失败即停，批次准备成功不能代替用例通过。
 
 CI 主 App 阶段单独使用 `--phase app --build-timeout 3600`，Debug / Release 每配置最多 60 分钟，外层步骤 125 分钟，为 Release 优化编译保留预算。Pod 批量构建、测试准备与测试执行沿用各自期限；本地默认构建期限仍为 1800 秒，超时仍失败并保留日志。
 
@@ -99,7 +99,7 @@ ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verif
   --output "$PWD/work/JobsPodsStability/full"
 ```
 
-`--build-timeout SECONDS`、`--test-timeout SECONDS` 只接受有限正数。未启用分离时，原 `test` 动作的构建与执行仍共用 600 秒；需要单独约束冷依赖构建时使用上述分离开关，测试宿主连接异常也不会无限挂住后续验收。
+`--build-timeout SECONDS`、`--application-build-timeout SECONDS`、`--test-timeout SECONDS` 只接受有限正数。省略主工程测试宿主时限时沿用 `--build-timeout`。未启用分离时，原 `test` 动作的构建与执行仍共用 600 秒；需要单独约束冷依赖构建时使用上述分离开关，测试宿主连接异常也不会无限挂住后续验收。
 
 [jobs_stability_command.rb](./jobs_stability_command.rb/jobs_stability_command.rb) 为每次构建 / XCTest 命令建立独立进程组，以单调时钟检查截止时间。超时先向该组发送 TERM，最多等待 5 秒，再尝试向仍存在的组发送 KILL；组长已退出而同组子进程仍在运行时仍处理原组。`kill(0)` 返回 EPERM 表示组仍存在，信号权限失败记入 `termination_diagnostics`；仅在确认本次直接 child 尚未被领取时尝试直接 child 信号，不遍历其它任务。最终通过实际 `wait2(WNOHANG)` 最多再等待 5 秒；若状态仍无法领取，`process_status_collected=false`，实际 `process_exit_status` / `process_signal` 为 null，保留 `process_pid` 和诊断，不声称进程已清理。超时验证状态为 124，源码变动状态 75 优先；即使 TERM handler 返回 0，超时仍失败，不读取部分 `.xcresult` 作为成功证据，也不复用超时缓存。脱离该组的系统服务 / 模拟器 AppHost 不在此清理范围，避免影响其它任务。
 
