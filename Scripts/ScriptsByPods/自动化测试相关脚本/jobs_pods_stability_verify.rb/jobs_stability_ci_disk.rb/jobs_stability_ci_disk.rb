@@ -135,7 +135,7 @@ module JobsStabilityCIDisk
     end
     # 构建器已把归档/Headers复制到SDK；逐文件回执及资源不允许指向缓存。
     def verify_sdk!(ios_only: false)
-      sdk = File.join(@root, 'JobsModules/JobsRustOCR@Pods')
+      sdk = File.join(@root, 'JobsOCModules/JobsRustOCR@Pods')
       framework = File.join(sdk, 'Frameworks/JobsOCRCore.xcframework')
       receipt = File.join(sdk, 'Frameworks/.JobsOCRCore-build.sha256')
       inputs = [framework, File.join(sdk, 'Resource/JobsRustOCRResources.bundle'), File.join(sdk, 'Source/JobsOCR/include'), File.join(sdk, 'Core')]
@@ -244,7 +244,7 @@ module JobsStabilityCIDisk
           report['minimum_free_bytes'] = BUILD_FLOOR
         when 'tests'
           baseline = JSON.parse(File.read(File.join(@root, BASELINE)))
-          specs = Dir.glob(File.join(@root, 'JobsModules/*@Pods/*.podspec')).reject { |path| path.include?('/ManualBy') }
+          specs = Dir.glob(File.join(@root, 'JobsOCModules/*@Pods/*.podspec')).reject { |path| path.include?('/ManualBy') }
           test_pods = specs.select { |path| File.read(path).match?(/\.test_spec\s+['"]Stability['"]/) }
                            .map { |path| File.basename(path, '.podspec') }
           exemptions = baseline.fetch('stability_exemptions')

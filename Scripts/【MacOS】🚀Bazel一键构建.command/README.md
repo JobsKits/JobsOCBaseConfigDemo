@@ -40,7 +40,7 @@
 | --- | --- |
 | 不带参数 | 用 [bazelw](../../bazelw) 依次执行 `run //:install_ocr`、`run //:prepare`、`build //:assemble` |
 | `--quick` | 仅执行 `run //:app`，适合已准备好依赖、只改 Objective-C 代码的情况 |
-| `--native` | 执行 `build --config=ios //JobsModules:native_modules //:JobsOCBazel`，编译六个原生组件并打包独立头像示例 App |
+| `--native` | 执行 `build --config=ios //JobsOCModules:native_modules //:JobsOCBazel`，编译六个原生组件并打包独立头像示例 App |
 | `--xcode` | 执行 `run //:xcodeproj`，生成聚焦头像示例的独立工程 |
 | `--xcode-all` | 执行 `run //:xcodeproj_all`，在同一工程中展示全部原生组件和测试 |
 | `--yes` | 免去入口的回车确认，可与任一模式组合。原有 Podfile 钩子仍按各自策略运行 |
@@ -54,7 +54,7 @@
 
 完整构建会安装 iOS OCR 库，旧产物有差异时备份到该 SDK 的 `.build-rust-ocr`。随后运行 `pod install` 及安装钩子，用原工作区一次构建宿主并导出全部组件。完整和快速模式都保留原有 Xcode 构建阶段，默认跳过 IPA 快照。
 
-从旧目录切换到 `JobsModules` 后，若提示 `Missing local Pod`，在工程根目录运行 `./bazelw run //:prepare` 刷新本地路径，再执行 `--quick`。即使两个锁文件相同，[安装检查](../../Bazel/registry.rb)也会核对本地 Pod 是否存在。
+从旧目录切换到 `JobsOCModules` 后，若提示 `Missing local Pod`，在工程根目录运行 `./bazelw run //:prepare` 刷新本地路径，再执行 `--quick`。即使两个锁文件相同，[安装检查](../../Bazel/registry.rb)也会核对本地 Pod 是否存在。
 
 宿主通过已安装的 Pods 编译自建组件，按当次依赖图导出框架、资源包、公开头和绶带工具。在 `./bazelw info bazel-bin` 返回的目录下打开 `assemble.products/`，里面有 `JobsOCBaseConfigDemo.app`、`modules.json` 和各组件。导出的 App 保留 Widget，排除测试插件。快速模式只在 DerivedData 内构建。
 

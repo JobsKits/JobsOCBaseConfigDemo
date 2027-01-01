@@ -622,7 +622,7 @@ main() {
     prepare_workspace || return $?
     case "$mode" in
         quick) run_stage '模拟器 App' run //:app ;;
-        native) run_stage '原生组件和示例 App' build --config=ios //JobsModules:native_modules //:JobsOCBazel ;;
+        native) run_stage '原生组件和示例 App' build --config=ios //JobsOCModules:native_modules //:JobsOCBazel ;;
         xcode) run_stage '生成聚焦工程' run //:xcodeproj ;;
         xcode-all) run_stage '生成原生全量工程' run //:xcodeproj_all ;;
         full)

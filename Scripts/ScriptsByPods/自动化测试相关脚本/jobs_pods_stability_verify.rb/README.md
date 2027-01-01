@@ -22,7 +22,7 @@
 
 > 当前总行数：72（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-按真实 [**Xcode**](https://developer.apple.com/xcode) scheme 验证 `JobsModules` 中的自建模块，再执行 [**XCTest**](https://developer.apple.com/documentation/xctest) 和主工程构建。排除 `ManualBy*`，不修改供应商源码；日志留在 `work/JobsPodsStability`，不会被工程的 `build/` 打包清理。
+按真实 [**Xcode**](https://developer.apple.com/xcode) scheme 验证 `JobsOCModules` 中的自建模块，再执行 [**XCTest**](https://developer.apple.com/documentation/xctest) 和主工程构建。排除 `ManualBy*`，不修改供应商源码；日志留在 `work/JobsPodsStability`，不会被工程的 `build/` 打包清理。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、运行方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -141,7 +141,7 @@ README 不在编译源码指纹内；主 App 文档浏览器保存构建时的 M
 
 ## <span id="jobs-toc-heading-5" data-jobs-toc="v2">四、验证边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-稳定性 Scene 类由本地 [JobsOCStabilitySupport](../../../../JobsModules/JobsOCStabilitySupport@Pods/README.md) 管理；`Podfile` 安装 hook 将静态框架、构建依赖和 `-ObjC` 接入每个 `AppHost-*-Unit-Tests`，不再向宿主逐份加入 Scene 源码。主 App 的 Scene 配置不受影响。
+稳定性 Scene 类由本地 [JobsOCStabilitySupport](../../../../JobsOCModules/JobsOCStabilitySupport@Pods/README.md) 管理；`Podfile` 安装 hook 将静态框架、构建依赖和 `-ObjC` 接入每个 `AppHost-*-Unit-Tests`，不再向宿主逐份加入 Scene 源码。主 App 的 Scene 配置不受影响。
 
 模拟器构建覆盖实际编译和链接。蓝牙外设 ACK、录音权限/硬件、相机、Keychain 签名权限和真机前后台体验仍按各模块 README 做集成验收；模拟器通过不能替代硬件结果。测试宿主由 Podfile 挂载 Jobs 自有 Scene delegate，避免新 SDK 对 Scene 生命周期的启动要求影响测试。
 

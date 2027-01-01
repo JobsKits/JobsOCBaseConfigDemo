@@ -100,7 +100,7 @@ def jobs_native_app(package = ""):
         )
 
 def jobs_module_aliases(registry, package):
-    """Expose identical module labels in // and //JobsModules without duplicate actions."""
+    """Expose identical module labels in // and //JobsOCModules without duplicate actions."""
     for name in registry.keys() + ["all_modules", "native_modules"] + ["native_" + name for name in _NATIVE]:
         native.alias(
             name = name,

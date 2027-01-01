@@ -275,7 +275,7 @@ assert = lambda do |condition, message|
   checks += 1
 end
 %w[JobsByOCPods ZFPlayerExtra].each do |name|
-  path = File.join(root, 'JobsModules', "#{name}@Pods", "#{name}.podspec")
+  path = File.join(root, 'JobsOCModules', "#{name}@Pods", "#{name}.podspec")
   regular = dependencies(path, nil)
   simulator = dependencies(path, '1')
   assert.call(regular.include?('ZFPlayer/ijkplayer'), "#{name}: default installation lost device IJK support")

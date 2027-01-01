@@ -6,7 +6,7 @@ on:
       - main
       - byPods
     paths:
-      - JobsModules/JobsOCProtocols@Pods/**/*.h
+      - JobsOCModules/JobsOCProtocols@Pods/**/*.h
       - .github/tests/WorkflowConfiguration/**
       - .github/scripts/generate_objc_protocol_graph.rb
       - .github/workflows/generate_oc_protocol_graph.yml
@@ -15,7 +15,7 @@ on:
       - main
       - byPods
     paths:
-      - JobsModules/JobsOCProtocols@Pods/**/*.h
+      - JobsOCModules/JobsOCProtocols@Pods/**/*.h
       - .github/tests/WorkflowConfiguration/**
       - .github/scripts/generate_objc_protocol_graph.rb
       - .github/workflows/generate_oc_protocol_graph.yml
@@ -34,9 +34,9 @@ jobs:
     timeout-minutes: 20
 
     env:
-      PROTOCOL_SOURCE_DIR: JobsModules/JobsOCProtocols@Pods
+      PROTOCOL_SOURCE_DIR: JobsOCModules/JobsOCProtocols@Pods
       GRAPH_MMD_PATH: /tmp/JobsOCProtocols-ProtocolGraph.mmd
-      GRAPH_PNG_PATH: JobsModules/JobsOCProtocols@Pods/JobsOCProtocols-ProtocolGraph.png
+      GRAPH_PNG_PATH: JobsOCModules/JobsOCProtocols@Pods/JobsOCProtocols-ProtocolGraph.png
       GRAPH_ARTIFACT_NAME: JobsOCProtocols-ProtocolGraph
 
     steps:

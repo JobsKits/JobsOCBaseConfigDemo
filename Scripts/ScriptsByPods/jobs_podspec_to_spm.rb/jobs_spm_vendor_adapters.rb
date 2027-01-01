@@ -159,7 +159,7 @@ class JobsSPMVendorAdapters
   end
 
   def owned_reference(input)
-    pods = @root / 'JobsModules'
+    pods = @root / 'JobsOCModules'
     relative = input.directory.relative_path_from(pods).each_filename.to_a
     return unless relative.length == 1 && relative.first == "#{input.pod}@Pods"
 

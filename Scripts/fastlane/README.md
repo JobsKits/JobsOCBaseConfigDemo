@@ -52,7 +52,7 @@ launcher='./Scripts/fastlane/【MacOS】🚀Fastlane.command/【MacOS】🚀Fast
 
 宿主工作区和 Scheme 都使用 `JobsOCBaseConfigDemo`。若 `Podfile.lock` 与 `Pods/Manifest.lock` 缺失或不一致，先按[项目说明](../../README.md)在项目根目录处理 [**CocoaPods**](https://cocoapods.org/) 依赖。体检不代装依赖、不验证证书。可将 `JOBS_STABILITY_SIMULATOR` 设为 `xcrun simctl list devices available` 中的 iPhone 或 iPad UDID。指定的设备不可用时会报错并停止。未指定时优先选已启动的 iPhone，其次为已启动的 iPad。均未启动时选最后一台可用 iPhone，没有 iPhone 时选最后一台可用 iPad。
 
-本工程从 [JobsModules](../../JobsModules/) 集成本地组件。主 App 的 [Bundle ID](./Appfile) 是 `com.JobsOCBaseConfigDemo.byPods`。与 `JobsBaseConfig` 同级放置时，总菜单选择 `OCByPods`。独立运行无需父仓。共享 Scheme 保留原有的 XBT 计时钩子，换机时请按[工程说明](../../README.md)核对外部脚本路径。测试使用模拟器临时签名，满足钥匙串测试需要。UI 测试会操作模拟器上的 App，请使用测试数据。仅安装过模拟器依赖时，先按[工程说明](../../README.md)恢复真机依赖，再执行归档。
+本工程从 [JobsOCModules](../../JobsOCModules/) 集成本地组件。主 App 的 [Bundle ID](./Appfile) 是 `com.JobsOCBaseConfigDemo.byPods`。与 `JobsBaseConfig` 同级放置时，总菜单选择 `OCByPods`。独立运行无需父仓。共享 Scheme 保留原有的 XBT 计时钩子，换机时请按[工程说明](../../README.md)核对外部脚本路径。测试使用模拟器临时签名，满足钥匙串测试需要。UI 测试会操作模拟器上的 App，请使用测试数据。仅安装过模拟器依赖时，先按[工程说明](../../README.md)恢复真机依赖，再执行归档。
 
 构建共享本目录的 `artifacts/DerivedData`，按任务保留独立 `.xcresult`，请逐次运行。设置 `JOBS_SKIP_BUILD_IPA=YES` 跳过宿主 IPA 快照，保留工程根 `build/`。真机归档和调试包要求主 App 及 Widget 已有可用签名与描述文件，沿用工程团队配置，不传 `-allowProvisioningUpdates`。导出失败会保留归档。开发包仅用于有权限的测试设备。
 

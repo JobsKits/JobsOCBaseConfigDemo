@@ -1,5 +1,8 @@
 # ================================== Podfile ==================================
 # 直连终端共用展示逻辑，Xcode 和 Sourcetree 已有输出管道时不重复接管。
+require_relative 'Scripts/ScriptsByPods/jobs_pod_targets.rb/jobs_pod_targets'
+JobsPodTargets.route!(__dir__)
+
 require_relative 'Scripts/ScriptsByPods/jobs_pod_output.rb/jobs_pod_output.rb'
 JobsPodOutput.attach!
 

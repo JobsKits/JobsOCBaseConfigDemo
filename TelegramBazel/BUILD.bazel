@@ -1,0 +1,7 @@
+load(":app.bzl", "telegram_app")
+
+telegram_app(
+    name = "assemble",
+    scheme = "TelegramOCKitDemo",
+    sources = "//:telegram_sources",
+)

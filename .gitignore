@@ -91,7 +91,11 @@ work/
 /.jobs-bazel-cache/
 /JobsOCBazel.xcodeproj/
 
-# JobsModules 随仓分发数据库的两个静态库和 OCR 的 Rust 依赖锁。
-!/JobsModules/JobsMobileDB@Pods/Frameworks/JobsMobileDBCore.xcframework/ios-arm64/libJobsMobileDBCore.a
-!/JobsModules/JobsMobileDB@Pods/Frameworks/JobsMobileDBCore.xcframework/ios-arm64_x86_64-simulator/libJobsMobileDBCore.a
-!/JobsModules/JobsRustOCR@Pods/Source/JobsOCR/Cargo.lock
+# JobsOCModules 随仓分发数据库的两个静态库和 OCR 的 Rust 依赖锁。
+!/JobsOCModules/JobsMobileDB@Pods/Frameworks/JobsMobileDBCore.xcframework/ios-arm64/libJobsMobileDBCore.a
+!/JobsOCModules/JobsMobileDB@Pods/Frameworks/JobsMobileDBCore.xcframework/ios-arm64_x86_64-simulator/libJobsMobileDBCore.a
+!/JobsOCModules/JobsRustOCR@Pods/Source/JobsOCR/Cargo.lock
+
+# 独立演示的锁文件与共享 Scheme。
+!/TelegramOCKitDemo/Podfile.lock
+!/TelegramOCKitDemo/TelegramOCKitDemo.xcodeproj/xcshareddata/xcschemes/TelegramOCKitDemo.xcscheme

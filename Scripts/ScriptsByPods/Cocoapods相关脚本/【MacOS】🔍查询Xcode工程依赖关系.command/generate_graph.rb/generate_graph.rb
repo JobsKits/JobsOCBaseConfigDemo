@@ -132,6 +132,8 @@ module PodGraph
       next if path == root
 
       file = File.basename(path)
+      # 只统计当前宿主。另一个工作区的子工程有自己的锁文件与依赖目录。
+      Find.prune if File.dirname(path) == root && %w[TelegramOCKit TelegramOCKitDemo].include?(file)
       Find.prune if SKIP.include?(file) || file.start_with?('._')
       next unless file.end_with?('.podspec', '.podspec.json')
 

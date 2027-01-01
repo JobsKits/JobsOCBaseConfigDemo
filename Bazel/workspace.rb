@@ -12,7 +12,7 @@ when 'verify'
 when 'modules'
   labels = ARGV.empty? ? ['all_modules'] : ARGV
   abort 'Expected component names' unless labels.all? { |name| name.match?(/\A[A-Za-z0-9_.+-]+\z/) }
-  exec './bazelw', 'build', *labels.map { |name| "//JobsModules:#{name}" }
+  exec './bazelw', 'build', *labels.map { |name| "//JobsOCModules:#{name}" }
 when 'stability'
   exec 'ruby', JobsHost::STABILITY, *ARGV
 when 'app', 'tests'

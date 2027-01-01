@@ -13,7 +13,7 @@ function podPaths(host){
     const match=line.match(/^\s*pod\s+['"]([^'"/]+)(?:\/[^'"]+)?['"].*?:path\s*=>\s*['"]([^'"]+)['"]/)
     if(!match)continue
     const folder=resolve(host,match[2])
-    if(basename(dirname(folder))==='JobsModules'&&/^(?!ManualBy).+@Pods$/.test(basename(folder)))result.set(match[1],folder)
+    if(basename(dirname(folder))==='JobsOCModules'&&/^(?!ManualBy).+@Pods$/.test(basename(folder)))result.set(match[1],folder)
   }
   return result
 }

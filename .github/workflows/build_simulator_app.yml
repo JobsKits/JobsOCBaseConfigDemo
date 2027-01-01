@@ -24,6 +24,7 @@ jobs:
       contents: read
 
     env:
+      JOBS_POD_SCOPE: app
       WORKSPACE: JobsOCBaseConfigDemo.xcworkspace
       SCHEME: JobsOCBaseConfigDemo
       CONFIGURATION: Debug
@@ -116,7 +117,7 @@ jobs:
         run: |
           set -euo pipefail
           df -h "${RUNNER_TEMP}"
-          ./bazelw build --config=ios //JobsModules:native_modules //:JobsOCBazel --disk_cache="${RUNNER_TEMP}/JobsOCNativeCache" \
+          ./bazelw build --config=ios //JobsOCModules:native_modules //:JobsOCBazel --disk_cache="${RUNNER_TEMP}/JobsOCNativeCache" \
             2>&1 | tee "${RUNNER_TEMP}/BuildDiagnostics/bazel-native.log"
           du -sh "${RUNNER_TEMP}/JobsOCNativeCache"
           df -h "${RUNNER_TEMP}"
@@ -175,7 +176,7 @@ jobs:
         env:
           RUSTUP_TOOLCHAIN: '1.95.0'
           JOBS_OCR_CACHE_DIR: ${{ runner.temp }}/JobsOCRSourceCache-${{ github.run_id }}-${{ github.run_attempt }}
-        run: /bin/zsh "JobsModules/JobsRustOCR@Pods/Scripts/BuildRustOCR.command" --non-interactive --ios-only
+        run: /bin/zsh "JobsOCModules/JobsRustOCR@Pods/Scripts/BuildRustOCR.command" --non-interactive --ios-only
 
       - name: Reclaim exported OCR source cache
         timeout-minutes: 5
@@ -213,7 +214,20 @@ jobs:
           set -euo pipefail
           ./bazelw run //:verify 2>&1 | tee "${RUNNER_TEMP}/BuildDiagnostics/bazel-verify.log"
           # 编译仍在后面的正式阶段执行，避免重复占用 CI 磁盘。
-          ./bazelw build --nobuild //JobsModules:all_modules //:assemble 2>&1 | tee "${RUNNER_TEMP}/BuildDiagnostics/bazel-analysis.log"
+          ./bazelw build --nobuild //JobsOCModules:all_modules //:assemble 2>&1 | tee "${RUNNER_TEMP}/BuildDiagnostics/bazel-analysis.log"
+
+      - name: Verify isolated Telegram Pods and build the simulator app
+        timeout-minutes: 25
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd TelegramOCKitDemo && pod install --deployment --no-repo-update)
+          ruby TelegramBazel/verify.rb
+          xcodebuild -quiet -workspace JobsOCWithTelegram.xcworkspace -scheme TelegramOCKitDemo \
+            -configuration Debug -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/TelegramOCKitDemo" \
+            ARCHS="$(uname -m)" ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build
+          ./bazelw build //TelegramBazel:assemble
 
       - name: Skip Jobs local Xcode build timer hook in CI
         run: |
@@ -240,7 +254,7 @@ jobs:
           ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/command_timeout_regression.rb/command_timeout_regression.rb
           ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/host_entitlements_regression.rb/host_entitlements_regression.rb
           ruby Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_verify.rb/Tests/pod_batch_regression.rb/pod_batch_regression.rb
-          ruby JobsModules/ZFPlayerExtra@Pods/Tests/public_ipv6_compat_regression.rb
+          ruby JobsOCModules/ZFPlayerExtra@Pods/Tests/public_ipv6_compat_regression.rb
 
       - name: Record ReactiveObjC build configuration
         timeout-minutes: 5

@@ -32,6 +32,6 @@
 - [Demo@JobsViewPush](<./Demo@JobsViewPush>)，入口 `JobsViewPushDemoVC`。
 - [Demo@横屏UI切换](<./Demo@横屏UI切换>)，入口 `LandscapeSwitchVC`。
 - [Demo@九宫格](<./Demo@九宫格>)，入口 `JobsOCMediaGridMenuVC`。
-- [JobsScrollViewVC](<../../../../JobsModules/JobsOCTools@Pods/Core/在指定的y区间内滑动视图/JobsScrollViewVC/JobsScrollViewVC.m>) 由此 Section 直接打开，源码跟随共享模块维护。
+- [JobsScrollViewVC](<../../../../JobsOCModules/JobsOCTools@Pods/Core/在指定的y区间内滑动视图/JobsScrollViewVC/JobsScrollViewVC.m>) 由此 Section 直接打开，源码跟随共享模块维护。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

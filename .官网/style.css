@@ -233,3 +233,13 @@ footer{justify-content:space-between;font-size:13px;color:var(--light);padding:0
  #bazel .heading{grid-template:54px/1fr auto;height:54px;min-height:0;padding:0}
  nav{gap:18px}
 }
+
+#telegram-workspace {
+  margin-block-end: 1.5rem;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 761px) {
+  #telegram-workspace {
+    grid-template-columns: minmax(265px, 20rem) minmax(0, 1fr);
+  }
+}

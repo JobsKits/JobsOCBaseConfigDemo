@@ -15,9 +15,12 @@
 
 ---
 
+
+> 聚合工作区与原工作区共用根 Podfile。确认执行模式后，[fzf 选择应用](../jobs_pod_targets.rb/README.md)，默认全部，向下可选原应用或 Telegram Demo。回车执行，Esc 取消。
+
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：6（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：7（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、用途</span><!-- jobs-toc:heading-end -->
 

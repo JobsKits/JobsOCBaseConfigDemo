@@ -1,0 +1,27 @@
+ENV['COCOAPODS_DISABLE_STATS'] = 'true'
+platform :ios, '15.0'
+project 'TelegramOCKitDemo.xcodeproj'
+workspace 'TelegramOCKitDemo'
+install! 'cocoapods', :warn_for_unused_master_specs_repo => false
+
+# 依赖全部来自本地路径，在空缓存环境避免自动下载 trunk 索引。
+local_source = 'telegram-ockit-local'
+Pod::Installer::DEFAULT_PLUGINS[local_source] = {}
+Pod::HooksManager.register(local_source, :source_provider) do |context|
+  if Pod::Config.instance.installation_root.expand_path == Pathname.new(__dir__).expand_path
+    context.add_source(Pod::Source.new(File.expand_path('../TelegramOCKit', __dir__)))
+  end
+end
+
+instance_eval(File.read(File.join(__dir__, 'Podfile.deps')), 'Podfile.deps', 1)
+
+target 'TelegramOCKitDemo' do
+  telegram_oc_pods
+end
+
+# 在宿主工作区并列加载时，当前沙盒使用独立工程名。
+pre_install do |installer|
+  installer.sandbox.define_singleton_method(:project_path) do
+    root + 'TelegramOCPods.xcodeproj'
+  end
+end

@@ -8,6 +8,7 @@
 <summary>📚 目录（点击展开 / 收起）</summary>
 
 - [🔥 前言](#%E5%89%8D%E8%A8%80)
+  - [TelegramOCKit 与演示站](#jobs-toc-heading-2)
 - [一、数据同步](#sync)
 - [二、发布与核对](#publish)
 
@@ -18,9 +19,9 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：27（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：28（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-[主站](./index.html) · [组件目录](../JobsModules/.官网/index.html) · [组件站语言和离线打包](../Scripts/组件官网.mjs/README.md#build) · [数据底稿](./Dependencies/graph.json) · [项目规约](../AGENTS.md) · [Pages 工作流](../.github/workflows/website-pages.yml)
+[主站](./index.html) · [组件目录](../JobsOCModules/.官网/index.html) · [组件站语言和离线打包](../Scripts/组件官网.mjs/README.md#build) · [数据底稿](./Dependencies/graph.json) · [项目规约](../AGENTS.md) · [Pages 工作流](../.github/workflows/website-pages.yml)
 
 **[首屏手机](./index.html#overview) · [交互体验](./index.html#lab) · [直接试用示例](./index.html#lab/JobsMicroAppDemoVC)**
 
@@ -40,15 +41,20 @@
 
 沿着组件间的调用关系，查看本地 Pod 的依赖、使用方和锁定版本。 点击立方体或名称原地展开，可以切换依赖项与使用方。箭头由使用方指向依赖方。拖动或按左右键旋转，双指或加减键缩放，Home 复位。图中最多预览六个直连节点，下方清单可查看全部及间接关系。无 WebGL 时仍可操作标签和清单。
 
-在工程根目录运行[网页列出的命令](./index.html#bazel)。`byPods` 按自建 Pod 编译组件，`//JobsModules:JobsBluetooth` 对应本地蓝牙组件。首次安装时若缺少 OCR 产物，先运行 `./bazelw run //:install_ocr`，再准备依赖。网页的依赖图只统计 Pod 关系。更新 [**Bazel**](https://bazel.build/) 构建入口时，请按[根目录构建说明](../README.md#bazel)核对命令和本分支的目标名称。
+在工程根目录运行[网页列出的命令](./index.html#bazel)。`byPods` 按自建 Pod 编译组件，`//JobsOCModules:JobsBluetooth` 对应本地蓝牙组件。首次安装时若缺少 OCR 产物，先运行 `./bazelw run //:install_ocr`，再准备依赖。网页的依赖图只统计 Pod 关系。更新 [**Bazel**](https://bazel.build/) 构建入口时，请按[根目录构建说明](../README.md#bazel)核对命令和本分支的目标名称。
 
 [构建流程](./index.html#bazel)分别展示原工作区、一键构建和原生组件工程。本分支保留单组件 SwiftPM 清单和 `JobsAllPods` 汇总产品。一键入口默认执行 `install_ocr`、`prepare`、`assemble`，使用 `--quick` 时只构建宿主。运行 `./build-ios.command --native` 编译 6 个原生库和头像示例，无须 Pods 或 OCR。运行 `./build-ios.command --xcode` 聚焦头像示例，运行 `./build-ios.command --xcode-all` 展示全部原生组件和测试。两个命令都写入 `JobsOCBazel.xcodeproj`，后一次生成会切换视图。完整 App 继续使用原工作区。[模拟器工作流](../.github/workflows/build_simulator_app.yml)编译原生库和示例，生成聚焦工程并核对 `JobsOCBazel` Scheme。只跨次复用原生构建的磁盘缓存，工作区产物留在本机。
 
 图表由工程自带的 [**Mermaid**](https://mermaid.js.org/) 预渲染成内嵌 SVG，离线查看无须安装额外工具。修改流程时编辑 [页面](./index.html)内的 `language-mermaid` 源码，再用装有 [**Google Chrome**](https://www.google.com/chrome/) 和 [**Playwright**](https://playwright.dev/) 的开发环境执行 `node .官网/Tools/render-build.mjs`。脚本从 `playwright-core` 启动 Chrome，可用 `CHROME_PATH` 指定浏览器可执行文件。检查重渲染结果及各语言下的说明，再运行下方只读核对。
 
+
+### <span id="jobs-toc-heading-2" data-jobs-toc="v2">TelegramOCKit 与演示站</span><!-- jobs-toc:heading-end -->
+
+[工作区说明](../README.md#telegram-workspace)对应[组件目录](../TelegramOCKit/.官网/index.html)和[演示站](../TelegramOCKitDemo/.官网/index.html)。在仓库根执行 `node TelegramOCKit/export.mjs <主站输出目录>`，公开路径为 [TelegramOCKit/site/](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/TelegramOCKit/site/)。发布器只复制文档及页面资源，源文件和 Pods 留在工程里。
+
 ## 一、<span id="sync">数据同步</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-来源为 `JobsModules/**/*.podspec · JobsSwiftUICodeGraphHook.podspec · Podfile.lock`。pod install 或 pod update 成功退出后读取最终锁文件。跳过、只读和失败路径保留上一版。 锁文件由本机管理。无锁检出仅核对声明，锁定图以最近一次成功同步为准。
+来源为 `JobsOCModules/**/*.podspec · JobsSwiftUICodeGraphHook.podspec · Podfile.lock`。pod install 或 pod update 成功退出后读取最终锁文件。跳过、只读和失败路径保留上一版。 锁文件由本机管理。无锁检出仅核对声明，锁定图以最近一次成功同步为准。
 
 在仓库根执行第一条命令生成，第二条只读检查。图谱未变时保留文件。双击主站时读取本地派生缓存，新检出可用 `node .官网/Tools/site.mjs --offline` 从底稿生成缓存，或直接在网页选取当前工程的 graph.json。HTTP 访问直接读取该 JSON。
 

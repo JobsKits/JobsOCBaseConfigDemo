@@ -48,7 +48,7 @@ module CIDiskRegression
   end
   # 物化SDK真实哈希回执与资源，证明移除cache后导出不受影响。
   def sdk(root, slices: %w[ios-arm64 ios-arm64_x86_64-simulator macos-arm64_x86_64])
-    base = File.join(root, 'JobsModules/JobsRustOCR@Pods')
+    base = File.join(root, 'JobsOCModules/JobsRustOCR@Pods')
     slices.each do |slice|
       put(File.join(base, 'Frameworks/JobsOCRCore.xcframework', slice, 'libJobsOCRCore.a'), 'archive')
       put(File.join(base, 'Frameworks/JobsOCRCore.xcframework', slice, 'Headers/JobsOCRCore.h'), 'header')
@@ -94,12 +94,12 @@ module CIDiskRegression
       manager.verify_sdk!
       output = File.join(temp, 'JobsOCStability')
       names = %w[JobsBaseUI JobsOCSnowflake TestPod1 TestPod2]
-      names.each { |n| put(File.join(root, "JobsModules/#{n}@Pods/#{n}.podspec"), "spec.test_spec 'Stability' do\nend\n") }
+      names.each { |n| put(File.join(root, "JobsOCModules/#{n}@Pods/#{n}.podspec"), "spec.test_spec 'Stability' do\nend\n") }
       put(File.join(root, JobsStabilityCIDisk::BASELINE), JSON.generate(
         'expected_pods' => names + ['ScriptPod'],
         'stability_exemptions' => { 'ScriptPod' => 'Runs its Ruby regression outside Xcode.' }
       ))
-      put(File.join(root, 'JobsModules/ScriptPod@Pods/ScriptPod.podspec'), "spec.script_phase = {}
+      put(File.join(root, 'JobsOCModules/ScriptPod@Pods/ScriptPod.podspec'), "spec.script_phase = {}
 ")
       rows = names.flat_map { |n| (n == 'JobsOCSnowflake' ? %w[Debug Release] : ['Debug']).map { |c| row('test', n, c) } }
       rows << row('test', 'ApplicationTests', 'Debug')
@@ -111,7 +111,7 @@ module CIDiskRegression
       protected << result
       %w[DerivedData Intermediates].each { |d| put(File.join(output, 'ApplicationTests', d, 'obsolete.bin')) }
       before = manager.hashes(protected)
-      required_spec = File.join(root, 'JobsModules/TestPod1@Pods/TestPod1.podspec')
+      required_spec = File.join(root, 'JobsOCModules/TestPod1@Pods/TestPod1.podspec')
       original_spec = File.read(required_spec)
       File.write(required_spec, "spec.source_files = 'Core/**/*.m'
 ")
@@ -165,7 +165,7 @@ module CIDiskRegression
       check(File.read(sentinel) == 'preserve original bytes', 'Foreign sentinel changed')
       File.unlink(File.join(temp, 'JobsOCStability/DerivedData/escape'))
       sdk(root)
-      File.symlink(File.join(temp, 'JobsOCRSourceCache-123-1'), File.join(root, 'JobsModules/JobsRustOCR@Pods/Core/cache'))
+      File.symlink(File.join(temp, 'JobsOCRSourceCache-123-1'), File.join(root, 'JobsOCModules/JobsRustOCR@Pods/Core/cache'))
       reject('SDK cache dependency accepted') { manager.run('rust') }
       check(File.directory?(File.join(temp, 'JobsOCRSourceCache-123-1')), 'Cache deleted despite SDK failure')
       reject('Low disk accepted') { manager.require_space!(1024, 1025) }

@@ -4,11 +4,11 @@ load("//Bazel:modules.bzl", "jobs_assemble")
 load("//Bazel:native.bzl", "jobs_module_aliases", "jobs_native_app")
 load("//Bazel:registry.bzl", "MODULES")
 
-SDK = "JobsModules/JobsRustOCR@Pods"
+SDK = "JobsOCModules/JobsRustOCR@Pods"
 
 jobs_ocr_ios(
     sdk = SDK,
-    srcs = ["//JobsModules:ocr_inputs"],
+    srcs = ["//JobsOCModules:ocr_inputs"],
 )
 
 workspace_tool(name = "prepare")
@@ -18,6 +18,24 @@ workspace_tool(name = "app")
 workspace_tool(name = "tests")
 workspace_tool(name = "stability")
 
-jobs_module_aliases(MODULES, "//JobsModules")
+jobs_module_aliases(MODULES, "//JobsOCModules")
 jobs_assemble()
-jobs_native_app("//JobsModules")
+jobs_native_app("//JobsOCModules")
+
+# 仅传递演示需要的本地源文件。排除 CocoaPods 安装结果及个人配置。
+filegroup(
+    name = "telegram_sources",
+    srcs = glob(
+        ["TelegramOCKit/**", "TelegramOCKitDemo/**"],
+        exclude = [
+            "**/.DS_Store",
+            "**/.官网/**",
+            "**/README.md",
+            "**/xcuserdata/**",
+            "TelegramOCKit/export.mjs",
+            "TelegramOCKitDemo/Pods/**",
+            "TelegramOCKitDemo/build/**",
+        ],
+    ),
+    visibility = ["//TelegramBazel:__pkg__"],
+)

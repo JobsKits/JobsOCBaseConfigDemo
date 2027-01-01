@@ -21,7 +21,7 @@ ready = lambda do
            File.join(project, "xcshareddata/xcschemes/#{scheme}.xcscheme")]
   missing = files.find { |file| !File.file?(file) }
   next "缺少 #{missing}" if missing
-  next "未找到本地组件目录 JobsModules" unless File.directory?(File.join(root, "JobsModules"))
+  next "未找到本地组件目录 JobsOCModules" unless File.directory?(File.join(root, "JobsOCModules"))
   lock = File.join(root, "Podfile.lock")
   manifest = File.join(root, "Pods/Manifest.lock")
   next "缺少 Podfile.lock 或 Pods/Manifest.lock" unless File.file?(lock) && File.file?(manifest)

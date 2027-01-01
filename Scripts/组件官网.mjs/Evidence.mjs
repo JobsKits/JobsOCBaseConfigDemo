@@ -25,9 +25,9 @@ export function fingerprint(dir,hostTests=[]){
   const allowed=[
     /^test\/[\w/-]+\.dart$/,
     /^Podfile(?:\.deps|\.lock)?$/,
-    /^JobsModules\/\.官网\/验证\/(?:复验消费方\.rb|用例\/\w+\/\w+\.swift\.txt)$/,
+    /^JobsOCModules\/\.官网\/验证\/(?:复验消费方\.rb|用例\/\w+\/\w+\.swift\.txt)$/,
     /^JobsByPubs\/\.官网\/联验\/(?:验证\.mjs|组件联验\.dart)$/,
-    /^JobsModules\/BRPickerView(?:Swift|Extra)@Pods\/\.官网\/验证\/(?:Verify\.rb|PickerHost\.(?:m|swift)\.in|PickerUITests\.swift\.in)$/
+    /^JobsOCModules\/BRPickerView(?:Swift|Extra)@Pods\/\.官网\/验证\/(?:Verify\.rb|PickerHost\.(?:m|swift)\.in|PickerUITests\.swift\.in)$/
   ]
   for(const name of hostTests){
     if(!allowed.some(pattern=>pattern.test(name))||name.split('/').some(n=>!n||n==='.'||n==='..'))throw Error('宿主测试路径不合法 '+name)

@@ -42,7 +42,7 @@ module JobsPodsBuild
 
   # The installed script phase generates an icon set beside its input. Give it a private copy.
   def self.ribbon_input(folder)
-    config = File.read("JobsModules/#{RIBBON}@Pods/#{RIBBON}.config")
+    config = File.read("JobsOCModules/#{RIBBON}@Pods/#{RIBBON}.config")
     path = config[/^SOURCE_APPICONSET=(.+)$/, 1].to_s.strip
     unless path.end_with?('.appiconset') && !path.start_with?('/') && !path.split('/').include?('..') &&
            File.directory?(path) && File.realpath(path).start_with?(Dir.pwd + '/')
@@ -85,7 +85,7 @@ module JobsPodsBuild
   def self.export(names, output, products, bundles, arch)
     names.each do |name|
       if name == RIBBON
-        source = "JobsModules/#{name}@Pods/Scripts/#{name}Generator.swift"
+        source = "JobsOCModules/#{name}@Pods/Scripts/#{name}Generator.swift"
         abort "Cannot build #{name}Generator" unless system('xcrun', '--sdk', 'macosx', 'swiftc',
           '-swift-version', '5', source, '-o', File.join(output, "#{name}Generator"))
       elsif HEADER_ONLY.include?(name)

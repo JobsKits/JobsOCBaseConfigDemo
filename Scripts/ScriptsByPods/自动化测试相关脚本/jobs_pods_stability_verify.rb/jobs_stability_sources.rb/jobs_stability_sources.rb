@@ -13,7 +13,7 @@ module JobsStabilitySources
   def self.generated_icon_sets(root)
     config = [
       File.join(root, 'JobsAppIconRibbon.config'),
-      File.join(root, 'JobsModules', 'JobsAppIconRibbon@Pods', 'JobsAppIconRibbon.config'),
+      File.join(root, 'JobsOCModules', 'JobsAppIconRibbon@Pods', 'JobsAppIconRibbon.config'),
       File.join(root, 'Libs', '构建工具', 'JobsAppIconRibbon@Pods', 'JobsAppIconRibbon.config'),
       File.join(root, 'Libs', '构建工具', 'JobsAppIconRibbon', 'JobsAppIconRibbon.config'),
       File.join(root, 'JobsOCBaseConfigDemo', '启动配置', 'JobsAppIconRibbon', 'JobsAppIconRibbon.config')
@@ -45,7 +45,7 @@ module JobsStabilitySources
 
   # 本地 Pod 可按宿主归档到 Libs，磁盘位置不改变 Pod 接入形态。
   def self.podspec_paths(root)
-    paths = Dir.glob(File.join(root, 'JobsModules', '*@Pods', '*.podspec')) +
+    paths = Dir.glob(File.join(root, 'JobsOCModules', '*@Pods', '*.podspec')) +
       Dir.glob(File.join(root, 'Libs', '**', '*@Pods', '*.podspec'))
     paths.reject { |path| path.match?(%r{/(?:ManualBy[^/]*|PodsManual|vendor|Vendor)/}) }.uniq.sort
   end
@@ -53,7 +53,7 @@ module JobsStabilitySources
   # 每次重新枚举，真实源码、配置、原始资源的增删和内容变化均使缓存失效。
   def self.paths(root)
     root = File.expand_path(root)
-    folders = Dir.glob(File.join(root, 'JobsModules', '*@Pods')).reject do |path|
+    folders = Dir.glob(File.join(root, 'JobsOCModules', '*@Pods')).reject do |path|
       File.basename(path).start_with?('ManualBy')
     end
     folders += %w[JobsOCBaseConfigDemo JobsOCBaseConfigDemoTests Libs Tests].map { |path| File.join(root, path) }
@@ -67,7 +67,7 @@ module JobsStabilitySources
     files += Dir.glob(File.join(root, 'Scripts/ScriptsByPods', 'Compatibility', '**', '*.{h,hpp}'))
     files += Dir.glob(File.join(root, 'Pods', 'Target Support Files', '**', '*.{xcconfig,pch,plist,sh,xcfilelist,modulemap,h,m}'))
     # 仅跟踪数据库交付包，避免把其他 SDK 的静态库纳入每次校验。
-    files += Dir.glob(File.join(root, 'JobsModules/JobsMobileDB@Pods/Frameworks/JobsMobileDBCore.xcframework', '**', '*.{a,modulemap,h,plist}'))
+    files += Dir.glob(File.join(root, 'JobsOCModules/JobsMobileDB@Pods/Frameworks/JobsMobileDBCore.xcframework', '**', '*.{a,modulemap,h,plist}'))
     generated = generated_icon_sets(root)
     files.uniq.sort.select do |path|
       File.file?(path) && generated.none? { |folder| path.start_with?(folder + '/') }

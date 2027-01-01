@@ -36,8 +36,8 @@ class JobsPodspecToSPM
 
   def initialize(root)
     @root = root
-    @pods = root / 'JobsModules'
-    @ijk_device = ENV['JOBS_SPM_IJK_DEVICE'] == '1' && (root / 'JobsModules/JobsByOCPods@Pods').directory?
+    @pods = root / 'JobsOCModules'
+    @ijk_device = ENV['JOBS_SPM_IJK_DEVICE'] == '1' && (root / 'JobsOCModules/JobsByOCPods@Pods').directory?
     @external = read_external_packages
     @optional = @external.delete('_optional') || {}
     @extra_dependencies = @external.delete('_dependencies') || {}
@@ -590,9 +590,9 @@ end
 
 if $PROGRAM_NAME == __FILE__
   root = Pathname(__dir__).realpath.ascend.find do |directory|
-    (directory / 'Podfile').file? && (directory / 'JobsModules').directory?
+    (directory / 'Podfile').file? && (directory / 'JobsOCModules').directory?
   end
-  abort '[Jobs SPM] 找不到包含 Podfile 和 JobsModules 的工程根。' unless root
+  abort '[Jobs SPM] 找不到包含 Podfile 和 JobsOCModules 的工程根。' unless root
 
   JobsPodspecToSPM.new(root).run
 end

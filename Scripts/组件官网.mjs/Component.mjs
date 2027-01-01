@@ -44,12 +44,12 @@ function metadata(dir) {
   const swift=field('swift_version')
   const deps=[...new Set(Array.from(source.split(/^\s*\w+\.test_spec\b/m)[0].matchAll(/^\s*\w+\.dependency\s*[( ]?\s*['"]([^'"]+)/gm),m=>m[1]).filter(d=>d.split('/')[0]!==name))]
   const ruby=read(join(host,'Podfile.deps'))
-  const line=ruby.split('\n').find(s=>s.includes('JobsModules/'+folder) && /^\s*pod\s/.test(s))
+  const line=ruby.split('\n').find(s=>s.includes('JobsOCModules/'+folder) && /^\s*pod\s/.test(s))
   const platform = name==='JobsObjectBox'?'Swift':/\.swift\b|\{[^}]*swift\b/.test(source) && !/\.m\b|\{[^}]*\bm\b/.test(source)?'Swift':
     name==='JobsMobileDB' && !ruby.includes('JobsOCDSL')?'Swift': (ruby.includes('JobsOCDSL')?'Objective-C':'Swift')
   const suffix=swift?' · Swift '+swift:''
   if (!name || !version || !ios) throw Error('核对清单名称、版本或平台 '+dir)
-  const install = (line?.replace(/,\s*:testspecs?\s*=>\s*\[[^\]]*\]/,'').trim().replace(/,\s*:path/,', :path').replace(/\s+#.*$/,'') || "pod '"+name+"', :path => 'JobsModules/"+folder+"'")
+  const install = (line?.replace(/,\s*:testspecs?\s*=>\s*\[[^\]]*\]/,'').trim().replace(/,\s*:path/,', :path').replace(/\s+#.*$/,'') || "pod '"+name+"', :path => 'JobsOCModules/"+folder+"'")
   return {pub,spec,folder,name,module,host,version,platform,lang:platform==='Swift'?'swift':'objc',
     runtime:'iOS '+ios+' 及以上'+suffix,variant:'最低系统按组件清单列出。宿主还需满足所选子模块及传递依赖的要求。',
     deps,install,instruction:'在宿主 Podfile 的目标内声明本地路径，补齐本地依赖后运行 pod install，打开生成的工作空间。'}
@@ -78,7 +78,7 @@ function transitiveParents(dir,m,host){
 
 function evidence(dir,m) {
   const host=read(join(m.host,m.pub?'pubspec.yaml':'Podfile.deps'))
-  const path = (m.pub?'JobsByPubs/':'JobsModules/')+m.folder
+  const path = (m.pub?'JobsByPubs/':'JobsOCModules/')+m.folder
   const direct=m.pub?join(m.host,parse(host).dependencies?.[m.name]?.path??'')===dir:
     host.split('\n').some(l=>l.includes(path)&&!/^\s*#/.test(l))
   const parents=m.pub&&!direct?transitiveParents(dir,m,host):[]
@@ -121,17 +121,17 @@ export function component(dir, input) {
   const project=profile?.platform??(m.pub?'Flutter':m.platform==='Objective-C'?'OC':'Swift')
   const collection=basename(dirname(dir))
   const route=(project==='OC'?(profile?.branch??'byPods')+'/':'')+collection+'/'
-  const modules=project==='OC'&&profile?.branch==='byPods'&&collection==='JobsModules'
+  const modules=project==='OC'&&profile?.branch==='byPods'&&collection==='JobsOCModules'
   if(modules&&!existsSync(join(dir,'Package.swift')))throw Error('缺少本地 Swift Package 清单 '+m.name)
   const packageUse=m.name==='JobsAppIconRibbon'?'本包提供 macOS 命令行工具 jobs-app-icon-ribbon。':
     m.name==='JobsMobileDB'?'单独添加本地包并保留随包的 XCFramework。':
     '按本地包路径添加组件，保留仓库中的相对依赖。请勿在同一目标重复引入同名 Pod。'
-  const bazel=modules?'./bazelw build //JobsModules:'+m.name:''
+  const bazel=modules?'./bazelw build //JobsOCModules:'+m.name:''
   const alternative=modules?'\n\n**Swift Package Manager**　[Package.swift](./Package.swift) · '+packageUse+
     '\n\n[**Bazel**](https://bazel.build/)　在 OC byPods 工程根目录运行。首次构建先执行 `./bazelw run //:install_ocr`，再执行 `./bazelw run //:prepare`。\n\n'+code('shell',bazel):''
   const online='https://jobskits.github.io/Jobs'+project+'BaseConfigDemo/'+route+encodeURIComponent(m.name)+'/'
   const publicLink=m.name==='JobsMobileDB'&&project!=='OC'?
-    '[Swift 官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsModules/JobsMobileDB/) · [SwiftUI 官网](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/JobsMobileDB/)':
+    '[Swift 官网](https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsSwiftModules/JobsMobileDB/) · [SwiftUI 官网](https://jobskits.github.io/JobsSwiftUIBaseConfigDemo/JobsByPods/JobsMobileDB/)':
     '[组件官网]('+online+')'
   const markdown=`<!-- component-guide -->
 <span id="component-guide"></span>**${title}**　${publicLink} · [本地官网](./.官网/index.html) · [AI 维护规约](./AGENTS.md)

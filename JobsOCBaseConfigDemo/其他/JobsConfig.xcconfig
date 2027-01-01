@@ -36,4 +36,4 @@ JOBS_IJKMEDIAFRAMEWORK_DEVICE_ONLY = YES
 // MARK: PCH 本地 Pods 兜底
 // PCH 编译发生得很早，部分 Development Pod 的 public header 产物可能尚未生成。
 // 这里只兜底根入口头和 Core 公开头，避免 Support 内部同名头被 App 层误命中。
-HEADER_SEARCH_PATHS = $(inherited) "$(SRCROOT)/JobsModules/*@Pods" "$(SRCROOT)/JobsModules/*@Pods/Core" "$(SRCROOT)/JobsModules/*@Pods/Core/**" "$(SRCROOT)/JobsModules/ManualByOCPods@Pods/*" "$(SRCROOT)/JobsModules/ManualByOCPods@Pods/*/Core" "$(SRCROOT)/JobsModules/ManualByOCPods@Pods/*/Core/**"
+HEADER_SEARCH_PATHS = $(inherited) "$(SRCROOT)/JobsOCModules/*@Pods" "$(SRCROOT)/JobsOCModules/*@Pods/Core" "$(SRCROOT)/JobsOCModules/*@Pods/Core/**" "$(SRCROOT)/JobsOCModules/ManualByOCPods@Pods/*" "$(SRCROOT)/JobsOCModules/ManualByOCPods@Pods/*/Core" "$(SRCROOT)/JobsOCModules/ManualByOCPods@Pods/*/Core/**"

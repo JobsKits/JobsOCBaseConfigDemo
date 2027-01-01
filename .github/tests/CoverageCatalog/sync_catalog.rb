@@ -17,7 +17,7 @@ class JobsCoverageCatalog
   DOCUMENT_CLASS = 'JobsOCMarkdownDocumentDemoVC'.freeze
   DOCUMENT_PREFIX = (DOCUMENT_CLASS + '.').freeze
   SOURCE_KEYS = %w[source implementationSource headerSource documentPath registrationSources].freeze
-  PATH_PREFIX = %r{\A(?:JobsOCBaseConfigDemo|Libs|JobsLibs|JobsModules|JobsByPods|Scripts|ScriptsByPods|ScriptsByDevTools|OCDoc\.md|\.github|\.jobs-markdown-toc|\.agents)/}.freeze
+  PATH_PREFIX = %r{\A(?:JobsOCBaseConfigDemo|Libs|JobsLibs|JobsOCModules|JobsByPods|Scripts|ScriptsByPods|ScriptsByDevTools|OCDoc\.md|\.github|\.jobs-markdown-toc|\.agents)/}.freeze
 
   def initialize(root)
     @root = File.realpath(root)
@@ -38,8 +38,8 @@ class JobsCoverageCatalog
   end
 
   def migrated_path(value)
-    path = value.sub(%r{\AJobsByPods/}, 'JobsModules/')
-    path = path.sub(%r{\A\.项目相关报告/JobsByPods(?=升级实施与编译验证\.md\z|自建Pod稳定性与升级评估报告\.md\z)}, '.项目相关报告/JobsModules')
+    path = value.sub(%r{\AJobsByPods/}, 'JobsOCModules/')
+    path = path.sub(%r{\A\.项目相关报告/JobsByPods(?=升级实施与编译验证\.md\z|自建Pod稳定性与升级评估报告\.md\z)}, '.项目相关报告/JobsOCModules')
     %w[JobsOCBaseCustomize3rdCore JobsOCBaseCustomizeUIKitCore JobsOCDSL OCBaseConfig PodsManual 🔨Manual_Add_ThirdParty（按需引入）].each do |name|
       path = path.sub("JobsOCBaseConfigDemo/#{name}/", "Libs/#{name}/")
     end
@@ -49,7 +49,7 @@ class JobsCoverageCatalog
     path = path.sub(%r{\AJobsOCBaseConfigDemo/启动配置/AppDelegate & SceneDelegate/AppDelegate/}, 'JobsOCBaseConfigDemo/入口/AppDelegate/')
     path = path.sub(%r{\AJobsOCBaseConfigDemo/启动配置/AppDelegate & SceneDelegate/SceneDelegate/}, 'JobsOCBaseConfigDemo/入口/SceneDelegate/')
     path = path.sub(%r{\AJobsOCBaseConfigDemo/启动配置/JobsAppIconRibbon/}, 'Libs/构建工具/JobsAppIconRibbon/')
-    path = path.sub(%r{\ALibs/构建工具/JobsAppIconRibbon@Pods/}, 'JobsModules/JobsAppIconRibbon@Pods/')
+    path = path.sub(%r{\ALibs/构建工具/JobsAppIconRibbon@Pods/}, 'JobsOCModules/JobsAppIconRibbon@Pods/')
     path = path.sub(%r{\AScriptsByDevTools/}, "#{POD_SCRIPTS}/自动化测试相关脚本/")
     path = path.sub(%r{\AScriptsByPods/}, "#{POD_SCRIPTS}/")
     if path.start_with?("#{POD_SCRIPTS}/")
@@ -67,7 +67,7 @@ class JobsCoverageCatalog
       'JobsOCBaseConfigDemo/JobsOCBaseConfigDemo.entitlements' => 'JobsOCBaseConfigDemo/其他/JobsOCBaseConfigDemo.entitlements',
       'JobsOCBaseConfigDemo/JobsOCBaseConfigDemoPrefixHeader.pch' => 'JobsOCBaseConfigDemo/Headers/JobsOCBaseConfigDemoPrefixHeader.pch',
       'JobsOCBaseConfigDemo/启动配置/main.m' => 'JobsOCBaseConfigDemo/入口/main.m',
-      'JobsAppIconRibbon.config' => 'JobsModules/JobsAppIconRibbon@Pods/JobsAppIconRibbon.config'
+      'JobsAppIconRibbon.config' => 'JobsOCModules/JobsAppIconRibbon@Pods/JobsAppIconRibbon.config'
     }.fetch(path, path)
   end
 
@@ -148,7 +148,7 @@ class JobsCoverageCatalog
   def documents
     candidates = [
       'Libs/OCBaseConfig/JobsMixFunc/JobsOCMarkdown/Support/JobsMarkdownPackager.rb',
-      'JobsModules/JobsOCMarkdown@Pods/Support/JobsMarkdownPackager.rb'
+      'JobsOCModules/JobsOCMarkdown@Pods/Support/JobsMarkdownPackager.rb'
     ].select { |path| File.file?(File.join(@root, path)) }
     raise '实际JobsMarkdownPackager入口缺失或不唯一' unless candidates.size == 1
     filename = File.join(@root, candidates.first)

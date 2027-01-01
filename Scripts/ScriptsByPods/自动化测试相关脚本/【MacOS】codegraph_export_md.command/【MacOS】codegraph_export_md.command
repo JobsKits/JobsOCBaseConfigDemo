@@ -768,8 +768,8 @@ module_expr_for() {
   cat <<SQL
 CASE
   WHEN ${alias}.file_path LIKE 'Pods/%' OR ${alias}.file_path LIKE './Pods/%' THEN 'Pods'
-  WHEN ${alias}.file_path LIKE 'JobsModules/%/%' THEN 'JobsModules/' || substr(substr(${alias}.file_path, length('JobsModules/') + 1), 1, instr(substr(${alias}.file_path, length('JobsModules/') + 1), '/') - 1)
-  WHEN ${alias}.file_path LIKE 'JobsModules/%' THEN 'JobsModules/' || substr(${alias}.file_path, length('JobsModules/') + 1)
+  WHEN ${alias}.file_path LIKE 'JobsOCModules/%/%' THEN 'JobsOCModules/' || substr(substr(${alias}.file_path, length('JobsOCModules/') + 1), 1, instr(substr(${alias}.file_path, length('JobsOCModules/') + 1), '/') - 1)
+  WHEN ${alias}.file_path LIKE 'JobsOCModules/%' THEN 'JobsOCModules/' || substr(${alias}.file_path, length('JobsOCModules/') + 1)
   WHEN ${alias}.file_path LIKE 'JobsOCBaseConfigDemo/%' THEN 'App/JobsOCBaseConfigDemo'
   WHEN instr(${alias}.file_path, '/') > 0 THEN substr(${alias}.file_path, 1, instr(${alias}.file_path, '/') - 1)
   ELSE ${alias}.file_path

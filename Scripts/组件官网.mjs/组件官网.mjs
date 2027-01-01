@@ -15,7 +15,7 @@ if(values.help||(!values.all&&!positionals.length)){
   process.exit(values.help?0:1)
 }
 const root=resolve(import.meta.dirname,'../..')
-const base=join(root,existsSync(join(root,'JobsByPubs'))?'JobsByPubs':'JobsModules')
+const base=join(root,existsSync(join(root,'JobsByPubs'))?'JobsByPubs':'JobsOCModules')
 const dirs=values.all?readdirSync(base,{withFileTypes:true}).filter(x=>x.isDirectory()&&!x.name.startsWith('ManualBy')&&/(ByPub|@Pods)$/.test(x.name)).map(x=>join(base,x.name)):
   positionals.map(x=>resolve(x))
 if(!dirs.length)throw Error('未找到组件目录')
@@ -42,7 +42,7 @@ try {
   for(const dir of dirs){
     try{
       const file=join(dir,'README.md'),out=join(dir,'.官网')
-      if(!['JobsModules','JobsByPubs'].includes(basename(dirname(dir)))||
+      if(!['JobsOCModules','JobsByPubs'].includes(basename(dirname(dir)))||
           /^ManualBy/.test(basename(dir))||lstatSync(dir).isSymbolicLink()||
           (existsSync(out)&&lstatSync(out).isSymbolicLink()))throw Error('组件边界不符')
       const rules=readdirSync(dir).filter(name=>/^agents?\.md$/i.test(name))

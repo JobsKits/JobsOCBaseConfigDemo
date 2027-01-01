@@ -1,0 +1,483 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		031AD64579CF2C49CDAEF985 /* Words.json in Resources */ = {isa = PBXBuildFile; fileRef = 9E48A103DBB95FD61B975598 /* Words.json */; };
+		25D56EC2F282D3AF261AF92B /* Catalog.json in Resources */ = {isa = PBXBuildFile; fileRef = 92F86F8EE054E19BE7F24159 /* Catalog.json */; };
+		43A3974717B6ACABE1BE0CFA /* libPods-TelegramOCKitDemo.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 276894E56F4D5807D10141A6 /* libPods-TelegramOCKitDemo.a */; };
+		44CEA8078521845F85E56F4B /* Lab.m in Sources */ = {isa = PBXBuildFile; fileRef = 98AF2F9085EA1CA825880B10 /* Lab.m */; };
+		5B5D880DACAB4031D941FD39 /* LabScene.m in Sources */ = {isa = PBXBuildFile; fileRef = 3C90BEAA952E8DE8F132C909 /* LabScene.m */; };
+		7E6A41483209622533CC4C7F /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 34888600D942EFBC7AA61B99 /* Foundation.framework */; };
+		89D7FDBD0D87AD81BCC7315C /* Registry.m in Sources */ = {isa = PBXBuildFile; fileRef = 49CD5FA045636A3B209678E7 /* Registry.m */; };
+		A85465A878D1B9E912AF4395 /* LabDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 8FC66D096A51752F99FAE019 /* LabDelegate.m */; };
+		CA8DB3BA3DAE338BF9AEBAB1 /* LabCatalog.m in Sources */ = {isa = PBXBuildFile; fileRef = 80131ED80C83482DC0DAAF3B /* LabCatalog.m */; };
+		D2298F2A74C77543DE14F899 /* LabDetail.m in Sources */ = {isa = PBXBuildFile; fileRef = 5FE3F9B2869C3EF8240A4F5E /* LabDetail.m */; };
+		EC417451051463BB58E5421C /* Examples.json in Resources */ = {isa = PBXBuildFile; fileRef = 5EE3FDD359EA01876045F79A /* Examples.json */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1349DB4E9D061E7244D0BF9F /* LabDetail.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = LabDetail.h; path = App/LabDetail/LabDetail.h; sourceTree = "<group>"; };
+		15134125EF0ACDFA54A449CD /* Pods-TelegramOCKitDemo.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TelegramOCKitDemo.debug.xcconfig"; path = "Target Support Files/Pods-TelegramOCKitDemo/Pods-TelegramOCKitDemo.debug.xcconfig"; sourceTree = "<group>"; };
+		1D7A36FBEA3873A01125DC69 /* LabCatalog.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = LabCatalog.h; path = App/LabCatalog/LabCatalog.h; sourceTree = "<group>"; };
+		276894E56F4D5807D10141A6 /* libPods-TelegramOCKitDemo.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-TelegramOCKitDemo.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		34888600D942EFBC7AA61B99 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		3C90BEAA952E8DE8F132C909 /* LabScene.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = LabScene.m; path = App/LabScene/LabScene.m; sourceTree = "<group>"; };
+		49CD5FA045636A3B209678E7 /* Registry.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = Registry.m; path = App/LabDraw/Registry.m; sourceTree = "<group>"; };
+		58CAA7F8085248A80AFC38A9 /* Pods-TelegramOCKitDemo.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TelegramOCKitDemo.release.xcconfig"; path = "Target Support Files/Pods-TelegramOCKitDemo/Pods-TelegramOCKitDemo.release.xcconfig"; sourceTree = "<group>"; };
+		5EE3FDD359EA01876045F79A /* Examples.json */ = {isa = PBXFileReference; includeInIndex = 1; name = Examples.json; path = Resources/Examples.json; sourceTree = "<group>"; };
+		5FE3F9B2869C3EF8240A4F5E /* LabDetail.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = LabDetail.m; path = App/LabDetail/LabDetail.m; sourceTree = "<group>"; };
+		80131ED80C83482DC0DAAF3B /* LabCatalog.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = LabCatalog.m; path = App/LabCatalog/LabCatalog.m; sourceTree = "<group>"; };
+		8459F76AB5DB7CDB2CBDC074 /* LabScene.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = LabScene.h; path = App/LabScene/LabScene.h; sourceTree = "<group>"; };
+		8FC66D096A51752F99FAE019 /* LabDelegate.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = LabDelegate.m; path = App/LabDelegate/LabDelegate.m; sourceTree = "<group>"; };
+		911716CF6DA1F4B729915D9F /* Podfile.deps */ = {isa = PBXFileReference; includeInIndex = 1; path = Podfile.deps; sourceTree = "<group>"; };
+		92F86F8EE054E19BE7F24159 /* Catalog.json */ = {isa = PBXFileReference; includeInIndex = 1; name = Catalog.json; path = Resources/Catalog.json; sourceTree = "<group>"; };
+		94ACC5FF9A8E357EBD92F562 /* LabDelegate.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = LabDelegate.h; path = App/LabDelegate/LabDelegate.h; sourceTree = "<group>"; };
+		98AF2F9085EA1CA825880B10 /* Lab.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = Lab.m; path = App/Lab/Lab.m; sourceTree = "<group>"; };
+		9E48A103DBB95FD61B975598 /* Words.json */ = {isa = PBXFileReference; includeInIndex = 1; name = Words.json; path = Resources/Words.json; sourceTree = "<group>"; };
+		AD33FDCE514FFEF51F0407BA /* Lab.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = Lab.h; path = App/Lab/Lab.h; sourceTree = "<group>"; };
+		C6322DF35A5AD4F4D288F958 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		CC10EAB8BDEBA3844A20BAA8 /* TelegramOCKitDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TelegramOCKitDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E6A66ED21037DABA8E124533 /* Podfile */ = {isa = PBXFileReference; includeInIndex = 1; path = Podfile; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B70FEA1647330398D5B04063 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7E6A41483209622533CC4C7F /* Foundation.framework in Frameworks */,
+				43A3974717B6ACABE1BE0CFA /* libPods-TelegramOCKitDemo.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0DAFAD8C123208AAD38747DC /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				8786E13B314A369386779BFB /* iOS */,
+				276894E56F4D5807D10141A6 /* libPods-TelegramOCKitDemo.a */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		28CEB1E77CF97E37685F5E92 /* LabScene */ = {
+			isa = PBXGroup;
+			children = (
+				8459F76AB5DB7CDB2CBDC074 /* LabScene.h */,
+				3C90BEAA952E8DE8F132C909 /* LabScene.m */,
+			);
+			name = LabScene;
+			sourceTree = "<group>";
+		};
+		3D0C1BE1E3C637D796821E8E /* Lab */ = {
+			isa = PBXGroup;
+			children = (
+				AD33FDCE514FFEF51F0407BA /* Lab.h */,
+				98AF2F9085EA1CA825880B10 /* Lab.m */,
+			);
+			name = Lab;
+			sourceTree = "<group>";
+		};
+		47939983210FADF249F7BB9D /* LabCatalog */ = {
+			isa = PBXGroup;
+			children = (
+				1D7A36FBEA3873A01125DC69 /* LabCatalog.h */,
+				80131ED80C83482DC0DAAF3B /* LabCatalog.m */,
+			);
+			name = LabCatalog;
+			sourceTree = "<group>";
+		};
+		6AD9C8B486C216CD6448246C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CC10EAB8BDEBA3844A20BAA8 /* TelegramOCKitDemo.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		75E66AC0AF3BC3DBAAEDDA06 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				58CAA7F8085248A80AFC38A9 /* Pods-TelegramOCKitDemo.release.xcconfig */,
+				15134125EF0ACDFA54A449CD /* Pods-TelegramOCKitDemo.debug.xcconfig */,
+			);
+			name = Pods;
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		7CDA5012823CD9167F686E49 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				3D0C1BE1E3C637D796821E8E /* Lab */,
+				47939983210FADF249F7BB9D /* LabCatalog */,
+				86937D5DD387BB1680235A2E /* LabDelegate */,
+				DA12ECC8C2CE1C459D121EBF /* LabDetail */,
+				A835087A90900CD7AE540851 /* LabDraw */,
+				28CEB1E77CF97E37685F5E92 /* LabScene */,
+			);
+			name = App;
+			sourceTree = "<group>";
+		};
+		86937D5DD387BB1680235A2E /* LabDelegate */ = {
+			isa = PBXGroup;
+			children = (
+				94ACC5FF9A8E357EBD92F562 /* LabDelegate.h */,
+				8FC66D096A51752F99FAE019 /* LabDelegate.m */,
+			);
+			name = LabDelegate;
+			sourceTree = "<group>";
+		};
+		8786E13B314A369386779BFB /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				34888600D942EFBC7AA61B99 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		A835087A90900CD7AE540851 /* LabDraw */ = {
+			isa = PBXGroup;
+			children = (
+				49CD5FA045636A3B209678E7 /* Registry.m */,
+			);
+			name = LabDraw;
+			sourceTree = "<group>";
+		};
+		AEF40F93BFCBA572D1EC0C87 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				92F86F8EE054E19BE7F24159 /* Catalog.json */,
+				5EE3FDD359EA01876045F79A /* Examples.json */,
+				9E48A103DBB95FD61B975598 /* Words.json */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		DA12ECC8C2CE1C459D121EBF /* LabDetail */ = {
+			isa = PBXGroup;
+			children = (
+				1349DB4E9D061E7244D0BF9F /* LabDetail.h */,
+				5FE3F9B2869C3EF8240A4F5E /* LabDetail.m */,
+			);
+			name = LabDetail;
+			sourceTree = "<group>";
+		};
+		ED121C7E4BD042D57A1049B1 = {
+			isa = PBXGroup;
+			children = (
+				6AD9C8B486C216CD6448246C /* Products */,
+				0DAFAD8C123208AAD38747DC /* Frameworks */,
+				7CDA5012823CD9167F686E49 /* App */,
+				C6322DF35A5AD4F4D288F958 /* Info.plist */,
+				E6A66ED21037DABA8E124533 /* Podfile */,
+				911716CF6DA1F4B729915D9F /* Podfile.deps */,
+				AEF40F93BFCBA572D1EC0C87 /* Resources */,
+				75E66AC0AF3BC3DBAAEDDA06 /* Pods */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0CEA8BB2EC840473EB4AE918 /* TelegramOCKitDemo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F36596483BC3A0E16F12095A /* Build configuration list for PBXNativeTarget "TelegramOCKitDemo" */;
+			buildPhases = (
+				0DD1F72053A75DD8C25E56E0 /* [CP] Check Pods Manifest.lock */,
+				1ACD81E7AA5FEF59E02644A1 /* Sources */,
+				B70FEA1647330398D5B04063 /* Frameworks */,
+				79CBD5308C808B813E54D12C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TelegramOCKitDemo;
+			productName = TelegramOCKitDemo;
+			productReference = CC10EAB8BDEBA3844A20BAA8 /* TelegramOCKitDemo.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8628C1A3D071E2FFF17B9758 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 1437386806AE8D089F9A418A /* Build configuration list for PBXProject "TelegramOCKitDemo" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = ED121C7E4BD042D57A1049B1;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = 6AD9C8B486C216CD6448246C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0CEA8BB2EC840473EB4AE918 /* TelegramOCKitDemo */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		79CBD5308C808B813E54D12C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				25D56EC2F282D3AF261AF92B /* Catalog.json in Resources */,
+				EC417451051463BB58E5421C /* Examples.json in Resources */,
+				031AD64579CF2C49CDAEF985 /* Words.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		0DD1F72053A75DD8C25E56E0 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-TelegramOCKitDemo-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1ACD81E7AA5FEF59E02644A1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				44CEA8078521845F85E56F4B /* Lab.m in Sources */,
+				CA8DB3BA3DAE338BF9AEBAB1 /* LabCatalog.m in Sources */,
+				A85465A878D1B9E912AF4395 /* LabDelegate.m in Sources */,
+				D2298F2A74C77543DE14F899 /* LabDetail.m in Sources */,
+				89D7FDBD0D87AD81BCC7315C /* Registry.m in Sources */,
+				5B5D880DACAB4031D941FD39 /* LabScene.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		710DB1225AF466C80DDFDD3F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		9E686B16D35F40633C125A01 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 15134125EF0ACDFA54A449CD /* Pods-TelegramOCKitDemo.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.jobs.TelegramOCKitDemo;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D3F49A0881A714FE22276E65 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 58CAA7F8085248A80AFC38A9 /* Pods-TelegramOCKitDemo.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.jobs.TelegramOCKitDemo;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F7738A2D595DB3FEECA5C64E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1437386806AE8D089F9A418A /* Build configuration list for PBXProject "TelegramOCKitDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				710DB1225AF466C80DDFDD3F /* Debug */,
+				F7738A2D595DB3FEECA5C64E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F36596483BC3A0E16F12095A /* Build configuration list for PBXNativeTarget "TelegramOCKitDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D3F49A0881A714FE22276E65 /* Release */,
+				9E686B16D35F40633C125A01 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8628C1A3D071E2FFF17B9758 /* Project object */;
+}

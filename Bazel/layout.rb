@@ -8,7 +8,7 @@ module JobsLayout
     lock = JobsRegistry.check_install
     graph = JSON.parse(File.read('.官网/Dependencies/graph.json'))
     abort 'Unexpected Pod graph schema' unless graph.fetch('schemaVersion') == 1
-    paths = Dir['JobsModules/*@Pods/*.podspec'].reject { |path| path.start_with?('JobsModules/ManualBy') }
+    paths = Dir['JobsOCModules/*@Pods/*.podspec'].reject { |path| path.start_with?('JobsOCModules/ManualBy') }
     specs = graph.fetch('specs').select { |spec| paths.include?(spec.fetch('path')) }
     abort 'Refresh the dependency graph after installing Pods' unless specs.map { |s| s['path'] }.sort == paths.sort
     entries = {}
@@ -17,7 +17,7 @@ module JobsLayout
       dir = File.dirname(spec.fetch('path'))
       source = lock.fetch('EXTERNAL SOURCES').fetch(name, {})[:path]
       abort "Wrong development Pod source for #{name}: #{source}" unless
-        dir == "JobsModules/#{name}@Pods" && source && File.expand_path(source) == File.expand_path(dir)
+        dir == "JobsOCModules/#{name}@Pods" && source && File.expand_path(source) == File.expand_path(dir)
       abort "Duplicate component #{name}" if entries.key?(name)
       entries[name] = [[dir], []]
     end

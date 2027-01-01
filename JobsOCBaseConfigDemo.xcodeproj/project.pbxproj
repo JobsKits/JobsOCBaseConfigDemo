@@ -460,7 +460,7 @@
 				C0CA1E0174A86AE25EB6328C /* JobsNetWorkToolsStabilityTests */,
 			);
 			name = "JobsNetWorkTools@Pods";
-			path = "JobsModules/JobsNetWorkTools@Pods/Tests";
+			path = "JobsOCModules/JobsNetWorkTools@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		069191316AEFA31D81543656 /* JobsBluetooth@Pods */ = {
@@ -470,7 +470,7 @@
 				D9F3A98FA296068386D75A22 /* JobsBluetoothWriteFixture */,
 			);
 			name = "JobsBluetooth@Pods";
-			path = "JobsModules/JobsBluetooth@Pods/Tests";
+			path = "JobsOCModules/JobsBluetooth@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		07DF6AB2C60DD8F6BF4D6E63 /* JobsOCSnowflakeStabilityTests */ = {
@@ -488,7 +488,7 @@
 				4E3550B6DACCC01B9F9AB168 /* JobsOCSkeletonViewStabilityTests */,
 			);
 			name = "JobsOCSkeletonView@Pods";
-			path = "JobsModules/JobsOCSkeletonView@Pods/Tests";
+			path = "JobsOCModules/JobsOCSkeletonView@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		08480D273354006295C3E6BE /* JobsTimeUtils@Pods */ = {
@@ -497,7 +497,7 @@
 				2D70D250FCD5A9A58C260E5F /* JobsTimeUtilsStabilityTests */,
 			);
 			name = "JobsTimeUtils@Pods";
-			path = "JobsModules/JobsTimeUtils@Pods/Tests";
+			path = "JobsOCModules/JobsTimeUtils@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		092D35305E5BBFC5AAAD361A /* JobsRichTextUtils@Pods */ = {
@@ -506,7 +506,7 @@
 				5ED9062C012C59499639DCD2 /* JobsRichTextUtilsStabilityTests */,
 			);
 			name = "JobsRichTextUtils@Pods";
-			path = "JobsModules/JobsRichTextUtils@Pods/Tests";
+			path = "JobsOCModules/JobsRichTextUtils@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		0AB296950C5ACE0E32AF6A2B /* JobsMarqueeViewStabilityTests */ = {
@@ -595,7 +595,7 @@
 				803528DDB0C71BA544EBF0AF /* JobsImageRotationStabilityTests */,
 			);
 			name = "JobsImageRotation@Pods";
-			path = "JobsModules/JobsImageRotation@Pods/Tests";
+			path = "JobsOCModules/JobsImageRotation@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		1DBC1C544EC71508122D65AB /* JobsMarqueeView@Pods */ = {
@@ -604,7 +604,7 @@
 				0AB296950C5ACE0E32AF6A2B /* JobsMarqueeViewStabilityTests */,
 			);
 			name = "JobsMarqueeView@Pods";
-			path = "JobsModules/JobsMarqueeView@Pods/Tests";
+			path = "JobsOCModules/JobsMarqueeView@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		26B1FB22E4C3BD9BD4957CED /* JobsModel@Pods */ = {
@@ -614,7 +614,7 @@
 				FD88D73D63326DDA5845DB29 /* run_regression.rb */,
 			);
 			name = "JobsModel@Pods";
-			path = "JobsModules/JobsModel@Pods/Tests";
+			path = "JobsOCModules/JobsModel@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		2B2D5D901B32ED9B0EA682E3 /* JobsOCMarkdownStabilityTests */ = {
@@ -650,7 +650,7 @@
 				AF147D0B9D638ADFA0C0501A /* JobsRandomUtilsStabilityTests */,
 			);
 			name = "JobsRandomUtils@Pods";
-			path = "JobsModules/JobsRandomUtils@Pods/Tests";
+			path = "JobsOCModules/JobsRandomUtils@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		31A17D0B8B1DE2777DCBD046 /* JobsOCRefresher@Pods */ = {
@@ -659,7 +659,7 @@
 				66F0CBFB135CA5A8E87BFF42 /* JobsOCRefresherStabilityTests */,
 			);
 			name = "JobsOCRefresher@Pods";
-			path = "JobsModules/JobsOCRefresher@Pods/Tests";
+			path = "JobsOCModules/JobsOCRefresher@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		34C892A0A47C124DC4D24C95 /* JobsStringUtils@Pods */ = {
@@ -668,7 +668,7 @@
 				C9B73B1F5FC4010A59BA42B4 /* JobsStringUtilsStabilityTests */,
 			);
 			name = "JobsStringUtils@Pods";
-			path = "JobsModules/JobsStringUtils@Pods/Tests";
+			path = "JobsOCModules/JobsStringUtils@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		3AC2E11041FD8C1B51CE9562 /* JobsGetWindow@Pods */ = {
@@ -679,7 +679,7 @@
 				4305106D18F53ECC2AF490AA /* JobsWindowSelectionTests */,
 			);
 			name = "JobsGetWindow@Pods";
-			path = "JobsModules/JobsGetWindow@Pods/Tests";
+			path = "JobsOCModules/JobsGetWindow@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		3B5A9C1C689CBC898DA33A9E /* JobsAPIUploadConstraintFixture */ = {
@@ -719,7 +719,7 @@
 				189769FD2850186DD36727EC /* run_regression.rb */,
 			);
 			name = "JobsOCAudioRecorder@Pods";
-			path = "JobsModules/JobsOCAudioRecorder@Pods/Tests";
+			path = "JobsOCModules/JobsOCAudioRecorder@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		4305106D18F53ECC2AF490AA /* JobsWindowSelectionTests */ = {
@@ -745,7 +745,7 @@
 				BE077B9169C1A949FAFF3FB3 /* JobsOCDeviceGuardTests */,
 			);
 			name = "JobsOCDeviceGuard@Pods";
-			path = "JobsModules/JobsOCDeviceGuard@Pods/Tests";
+			path = "JobsOCModules/JobsOCDeviceGuard@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		47C192C8D719BAF104A3656F /* JobsOCWebSocket@Pods */ = {
@@ -755,7 +755,7 @@
 				3C5799DC04AB51A2C2A5192C /* JobsWebSocketTransportFixture */,
 			);
 			name = "JobsOCWebSocket@Pods";
-			path = "JobsModules/JobsOCWebSocket@Pods/Tests";
+			path = "JobsOCModules/JobsOCWebSocket@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		49E41918E764B43AD73AD39C /* FileFolderHandleTool@Pods */ = {
@@ -764,7 +764,7 @@
 				77696B9E2A845BEDB9969CEA /* FileFolderHandleToolStabilityTests */,
 			);
 			name = "FileFolderHandleTool@Pods";
-			path = "JobsModules/FileFolderHandleTool@Pods/Tests";
+			path = "JobsOCModules/FileFolderHandleTool@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		4D40005D0470156669F797CE /* JobsBaseUI@Pods */ = {
@@ -774,7 +774,7 @@
 				7C2D86E23A275B966B6D904D /* run_regression.rb */,
 			);
 			name = "JobsBaseUI@Pods";
-			path = "JobsModules/JobsBaseUI@Pods/Tests";
+			path = "JobsOCModules/JobsBaseUI@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		4E3550B6DACCC01B9F9AB168 /* JobsOCSkeletonViewStabilityTests */ = {
@@ -793,7 +793,7 @@
 				88F9B3FDD13FB5385CBCD618 /* run_regression.rb */,
 			);
 			name = "FMDatabaseExtra@Pods";
-			path = "JobsModules/FMDatabaseExtra@Pods/Tests";
+			path = "JobsOCModules/FMDatabaseExtra@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		51E44EC6A9B8CEAB61F77C24 /* CI回归测试 */ = {
@@ -821,7 +821,7 @@
 				9289E20616D91E48DD78EBFC /* JobsOCExcelStabilityTests */,
 			);
 			name = "JobsOCExcel@Pods";
-			path = "JobsModules/JobsOCExcel@Pods/Tests";
+			path = "JobsOCModules/JobsOCExcel@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		5935065B07D36407BBC3D316 /* JobsUIKitRegistrationTests */ = {
@@ -858,7 +858,7 @@
 				B3ADBA07341E20C732985D33 /* JobsAppToolsResetTests */,
 			);
 			name = "JobsAppTools@Pods";
-			path = "JobsModules/JobsAppTools@Pods/Tests";
+			path = "JobsOCModules/JobsAppTools@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		5EBA041FB71E5AB7E808B205 /* JobsProgressBarStabilityTests */ = {
@@ -903,7 +903,7 @@
 				9E49D4BD15DCCEA71E3AC5B6 /* UIBaseTextFieldDSLStabilityTests */,
 			);
 			name = "UIBaseTextFieldDSL@Pods";
-			path = "JobsModules/UIBaseTextFieldDSL@Pods/Tests";
+			path = "JobsOCModules/UIBaseTextFieldDSL@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		65396C6DCA5D5E342EDB4180 /* JobsBitsMonitorStabilityTests */ = {
@@ -940,7 +940,7 @@
 				E48477B8B2ED9FCC32493F48 /* run_regression.rb */,
 			);
 			name = "JobsCryptography@Pods";
-			path = "JobsModules/JobsCryptography@Pods/Tests";
+			path = "JobsOCModules/JobsCryptography@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		6CF6F5E76E49D750DFEBCA7A /* JobsOCRuntimeKits@Pods */ = {
@@ -950,7 +950,7 @@
 				D1ACE309811F26C5FDEDB883 /* run_regression.rb */,
 			);
 			name = "JobsOCRuntimeKits@Pods";
-			path = "JobsModules/JobsOCRuntimeKits@Pods/Tests";
+			path = "JobsOCModules/JobsOCRuntimeKits@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		6D41F9049928F8667C0F8ED7 /* JobsAPIs@Pods */ = {
@@ -962,7 +962,7 @@
 				83E441E65B691D938CA62C8E /* JobsAPIsStabilityTests */,
 			);
 			name = "JobsAPIs@Pods";
-			path = "JobsModules/JobsAPIs@Pods/Tests";
+			path = "JobsOCModules/JobsAPIs@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		6FD9104F0B9044942267B4C4 /* JobsOCDSLAnimatedNumberStabilityTests */ = {
@@ -980,7 +980,7 @@
 				768FA869F83DA130BFC22842 /* JobsOCUILabelScrollingStabilityTests */,
 			);
 			name = "JobsOCUILabelScrolling@Pods";
-			path = "JobsModules/JobsOCUILabelScrolling@Pods/Tests";
+			path = "JobsOCModules/JobsOCUILabelScrolling@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		768FA869F83DA130BFC22842 /* JobsOCUILabelScrollingStabilityTests */ = {
@@ -1025,7 +1025,7 @@
 				6A8EC2F163ED3E1EFB0ABC38 /* JobsClassLifecycleTests */,
 			);
 			name = "JobsClass@Pods";
-			path = "JobsModules/JobsClass@Pods/Tests";
+			path = "JobsOCModules/JobsClass@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		7DF5612868A83488F0392429 /* Pods稳定性测试 */ = {
@@ -1109,7 +1109,7 @@
 				E62C4E0507D18B3EB82D4E9D /* JobsIconfontLifecycleTests */,
 			);
 			name = "JobsIconfont@Pods";
-			path = "JobsModules/JobsIconfont@Pods/Tests";
+			path = "JobsOCModules/JobsIconfont@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		826F79EE81750B081593AD9F /* JobsKeychainIdentityTests */ = {
@@ -1146,7 +1146,7 @@
 				5935065B07D36407BBC3D316 /* JobsUIKitRegistrationTests */,
 			);
 			name = "JobsByOCPods@Pods";
-			path = "JobsModules/JobsByOCPods@Pods/Tests";
+			path = "JobsOCModules/JobsByOCPods@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		8C467DD613A06480904B1679 /* JobsPodsStabilityHost */ = {
@@ -1164,7 +1164,7 @@
 				CCFAAA69C95AE05A2B3048CD /* JobsUploadingProgressViewStabilityTests */,
 			);
 			name = "JobsUploadingProgressView@Pods";
-			path = "JobsModules/JobsUploadingProgressView@Pods/Tests";
+			path = "JobsOCModules/JobsUploadingProgressView@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		8E8A738892F88B130D2EF742 /* JobsSuspend@Pods */ = {
@@ -1173,7 +1173,7 @@
 				61F126A79D7F59A50C916B33 /* JobsSuspendStabilityTests */,
 			);
 			name = "JobsSuspend@Pods";
-			path = "JobsModules/JobsSuspend@Pods/Tests";
+			path = "JobsOCModules/JobsSuspend@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		8FD58AF1401EB419F21F5E4D /* JobsOCSplash@Pods */ = {
@@ -1185,7 +1185,7 @@
 				1DA7ED73BDDF14D562AE10D7 /* run_regression.rb */,
 			);
 			name = "JobsOCSplash@Pods";
-			path = "JobsModules/JobsOCSplash@Pods/Tests";
+			path = "JobsOCModules/JobsOCSplash@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		90CC8887322BCF0A0015632F /* 自动化测试 */ = {
@@ -1215,7 +1215,7 @@
 				14C1FD23ADF5739AC8DC6841 /* JobsOCNumberStepperStabilityTests */,
 			);
 			name = "JobsOCNumberStepper@Pods";
-			path = "JobsModules/JobsOCNumberStepper@Pods/Tests";
+			path = "JobsOCModules/JobsOCNumberStepper@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		9289E20616D91E48DD78EBFC /* JobsOCExcelStabilityTests */ = {
@@ -1251,7 +1251,7 @@
 				AB00C36D82BFBBAFA5EC82DD /* JobsBioKitStabilityTests */,
 			);
 			name = "JobsBioKit@Pods";
-			path = "JobsModules/JobsBioKit@Pods/Tests";
+			path = "JobsOCModules/JobsBioKit@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		9E49D4BD15DCCEA71E3AC5B6 /* UIBaseTextFieldDSLStabilityTests */ = {
@@ -1269,7 +1269,7 @@
 				0E6C9AA069C82473BEF660D1 /* JobsOCKeyboardMgrStabilityTests */,
 			);
 			name = "JobsOCKeyboardMgr@Pods";
-			path = "JobsModules/JobsOCKeyboardMgr@Pods/Tests";
+			path = "JobsOCModules/JobsOCKeyboardMgr@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		A5A5869A8428968518B856B6 /* SimulatorPods */ = {
@@ -1287,7 +1287,7 @@
 				005A5C1396A522B04C226A85 /* JobsOCVideoRecorderStabilityTests */,
 			);
 			name = "JobsOCVideoRecorder@Pods";
-			path = "JobsModules/JobsOCVideoRecorder@Pods/Tests";
+			path = "JobsOCModules/JobsOCVideoRecorder@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		AB00C36D82BFBBAFA5EC82DD /* JobsBioKitStabilityTests */ = {
@@ -1323,7 +1323,7 @@
 				173124A1430A7410251B48B9 /* MJRefreshExtraStabilityTests */,
 			);
 			name = "MJRefreshExtra@Pods";
-			path = "JobsModules/MJRefreshExtra@Pods/Tests";
+			path = "JobsOCModules/MJRefreshExtra@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		B3ADBA07341E20C732985D33 /* JobsAppToolsResetTests */ = {
@@ -1341,7 +1341,7 @@
 				65396C6DCA5D5E342EDB4180 /* JobsBitsMonitorStabilityTests */,
 			);
 			name = "JobsBitsMonitor@Pods";
-			path = "JobsModules/JobsBitsMonitor@Pods/Tests";
+			path = "JobsOCModules/JobsBitsMonitor@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		BB060CF8CF7A596F41E5AD7A /* JobsAudioPlayerInitializationFixture */ = {
@@ -1396,7 +1396,7 @@
 				6FD9104F0B9044942267B4C4 /* JobsOCDSLAnimatedNumberStabilityTests */,
 			);
 			name = "JobsOCDSL@Pods";
-			path = "JobsModules/JobsOCDSL@Pods/Tests";
+			path = "JobsOCModules/JobsOCDSL@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		C18F13C8A0DE9EC10B22C1F7 /* JobsClockView@Pods */ = {
@@ -1405,7 +1405,7 @@
 				C7CE19F6B9D555AC783662C7 /* JobsClockViewStabilityTests */,
 			);
 			name = "JobsClockView@Pods";
-			path = "JobsModules/JobsClockView@Pods/Tests";
+			path = "JobsOCModules/JobsClockView@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		C252F32AF5862828350D84FA /* JobsWindowSceneFixture */ = {
@@ -1432,7 +1432,7 @@
 				07DF6AB2C60DD8F6BF4D6E63 /* JobsOCSnowflakeStabilityTests */,
 			);
 			name = "JobsOCSnowflake@Pods";
-			path = "JobsModules/JobsOCSnowflake@Pods/Tests";
+			path = "JobsOCModules/JobsOCSnowflake@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		C50913AA2F85D89000F261DA = {
@@ -1829,7 +1829,7 @@
 				5EBA041FB71E5AB7E808B205 /* JobsProgressBarStabilityTests */,
 			);
 			name = "JobsProgressBar@Pods";
-			path = "JobsModules/JobsProgressBar@Pods/Tests";
+			path = "JobsOCModules/JobsProgressBar@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		C7CE19F6B9D555AC783662C7 /* JobsClockViewStabilityTests */ = {
@@ -1847,7 +1847,7 @@
 				83FEA70044A91B6E3E637081 /* JobsNavigationTransitionMgrStabilityTests */,
 			);
 			name = "JobsNavigationTransitionMgr@Pods";
-			path = "JobsModules/JobsNavigationTransitionMgr@Pods/Tests";
+			path = "JobsOCModules/JobsNavigationTransitionMgr@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		C9B73B1F5FC4010A59BA42B4 /* JobsStringUtilsStabilityTests */ = {
@@ -1892,7 +1892,7 @@
 				91825A39E172465ECE0485F1 /* JobsTimerMgrStabilityTests */,
 			);
 			name = "JobsOCTimerMgr@Pods";
-			path = "JobsModules/JobsOCTimerMgr@Pods/Tests";
+			path = "JobsOCModules/JobsOCTimerMgr@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		D670D6BF74D4129054590D44 /* JobsOCPatch@Pods */ = {
@@ -1901,7 +1901,7 @@
 				F67A89BBEE16EEFA38ADB6C2 /* JobsPatchRollbackTests */,
 			);
 			name = "JobsOCPatch@Pods";
-			path = "JobsModules/JobsOCPatch@Pods/Tests";
+			path = "JobsOCModules/JobsOCPatch@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		D80F30F047B0D0A2C521BF0C /* 测试宿主支持 */ = {
@@ -1920,7 +1920,7 @@
 				193664F3253176A531CDAF0E /* JobsImageNumberViewStabilityTests */,
 			);
 			name = "JobsImageNumberView@Pods";
-			path = "JobsModules/JobsImageNumberView@Pods/Tests";
+			path = "JobsOCModules/JobsImageNumberView@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		D9F3A98FA296068386D75A22 /* JobsBluetoothWriteFixture */ = {
@@ -2002,7 +2002,7 @@
 				2B2D5D901B32ED9B0EA682E3 /* JobsOCMarkdownStabilityTests */,
 			);
 			name = "JobsOCMarkdown@Pods";
-			path = "JobsModules/JobsOCMarkdown@Pods/Tests";
+			path = "JobsOCModules/JobsOCMarkdown@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		ED1B23616BB5765BBACBE1DA /* JobsDeviceInfo@Pods */ = {
@@ -2011,7 +2011,7 @@
 				A5514E78E46BCE65DD8CDBBC /* run_regression.rb */,
 			);
 			name = "JobsDeviceInfo@Pods";
-			path = "JobsModules/JobsDeviceInfo@Pods/Tests";
+			path = "JobsOCModules/JobsDeviceInfo@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		F3F4DD0BF112DD343A5FEAF4 /* JobsSplashCacheFixture */ = {
@@ -2056,7 +2056,7 @@
 				AF4DBC697D463FE1D0AA244F /* JobsCallbackLifecycleTests */,
 			);
 			name = "JobsCallBackBlockDSL@Pods";
-			path = "JobsModules/JobsCallBackBlockDSL@Pods/Tests";
+			path = "JobsOCModules/JobsCallBackBlockDSL@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		FA17CB8C7E2A3A1C8CB914FA /* JobsOCTools@Pods */ = {
@@ -2068,7 +2068,7 @@
 				D42C8B55E6D0D28D9A693EBA /* run_regression.rb */,
 			);
 			name = "JobsOCTools@Pods";
-			path = "JobsModules/JobsOCTools@Pods/Tests";
+			path = "JobsOCModules/JobsOCTools@Pods/Tests";
 			sourceTree = "<group>";
 		};
 		FE6CD3D804A77AA71354F58F /* JobsDebug@Pods */ = {
@@ -2077,7 +2077,7 @@
 				170260C02818E42CEE918C4A /* JobsDebugJSONTests */,
 			);
 			name = "JobsDebug@Pods";
-			path = "JobsModules/JobsDebug@Pods/Tests";
+			path = "JobsOCModules/JobsDebug@Pods/Tests";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -2533,7 +2533,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "/usr/bin/ruby \"${SRCROOT}/JobsModules/JobsOCMarkdown@Pods/Support/JobsMarkdownPackager.rb\" \"${SRCROOT}\" \"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/JobsMarkdownDocuments.bundle\" \"${PRODUCT_NAME}\"\n";
+			shellScript = "/usr/bin/ruby \"${SRCROOT}/JobsOCModules/JobsOCMarkdown@Pods/Support/JobsMarkdownPackager.rb\" \"${SRCROOT}\" \"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/JobsMarkdownDocuments.bundle\" \"${PRODUCT_NAME}\"\n";
 			showEnvVarsInLog = 0;
 		};
 		C8BFBDB36D8EF341D337054A /* [CP] Copy Pods Resources */ = {

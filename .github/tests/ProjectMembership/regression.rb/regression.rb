@@ -347,7 +347,7 @@ end
 # 自动成员与传统 Pod Sources 也接受相同的 Git 精确路径门禁。
 Dir.mktmpdir('jobs-project-membership-automatic-') do |root|
   source='App/Source/ExactName.m'
-  vendor='JobsModules/Fixture@Pods/Core/Source.m'
+  vendor='JobsOCModules/Fixture@Pods/Core/Source.m'
   [source,vendor].each do |path|
     FileUtils.mkdir_p(File.dirname(File.join(root,path)))
     File.write(File.join(root,path),'// fixture source')
@@ -368,20 +368,20 @@ Dir.mktmpdir('jobs-project-membership-automatic-') do |root|
 
   pod_project={ 'objects'=>{
     'root'=>{'isa'=>'PBXGroup','children'=>['pod']},
-    'pod'=>{'isa'=>'PBXGroup','path'=>'../JobsModules/Fixture@Pods/Core','sourceTree'=>'<group>','children'=>['source']},
+    'pod'=>{'isa'=>'PBXGroup','path'=>'../JobsOCModules/Fixture@Pods/Core','sourceTree'=>'<group>','children'=>['source']},
     'source'=>{'isa'=>'PBXFileReference','path'=>'Source.m','sourceTree'=>'<group>'},
     'build'=>{'isa'=>'PBXBuildFile','fileRef'=>'source'},
     'sources'=>{'isa'=>'PBXSourcesBuildPhase','files'=>['build']},
     'target'=>{'isa'=>'PBXNativeTarget','name'=>'Fixture','buildPhases'=>['sources']}
   }}
-  result=JobsProjectMembership.validate(root,pod_project,tracked,source_root:'Pods',include_build_phases:true,only_roots:['JobsModules/'])
+  result=JobsProjectMembership.validate(root,pod_project,tracked,source_root:'Pods',include_build_phases:true,only_roots:['JobsOCModules/'])
   assert.call(result.fetch('checked')==1 && result.fetch('failures').empty?, 'Pod Sources相对根解析未通过')
   pod_project['objects']['source']['path']='source.m'
-  result=JobsProjectMembership.validate(root,pod_project,tracked,source_root:'Pods',include_build_phases:true,only_roots:['JobsModules/'])
+  result=JobsProjectMembership.validate(root,pod_project,tracked,source_root:'Pods',include_build_phases:true,only_roots:['JobsOCModules/'])
   assert.call(result.fetch('failures').length==1 && result.fetch('failures').first.fetch('git_paths')==[vendor], 'Pod Sources大小写差异未指向Git真实路径')
   pod_project['objects']['source']['path']='Source.m'
   File.delete(File.join(root,vendor))
-  result=JobsProjectMembership.validate(root,pod_project,tracked,source_root:'Pods',include_build_phases:true,only_roots:['JobsModules/'])
+  result=JobsProjectMembership.validate(root,pod_project,tracked,source_root:'Pods',include_build_phases:true,only_roots:['JobsOCModules/'])
   assert.call(result.fetch('failures').length==1 && result.fetch('failures').first.fetch('reason').include?('工作区缺失'), 'Pod Sources磁盘缺失未拒绝')
   pod_project['objects']['pod']['path']='../../Outside'
   rejected=false

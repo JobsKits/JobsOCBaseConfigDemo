@@ -31,9 +31,9 @@
 
 ## 二、<span id="structure">目录与双仓边界</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
-- 自建能力由 `JobsModules/<组件名>@Pods` 承载。核对 Podspec、公开头、Core、Support、资源、测试规格和宿主实际接入。沿用组件级 [AGENTS.md](./JobsModules/AGENTS.md) 及各包规约，按本包 [生成器说明](./Scripts/组件官网.mjs/README.md) 同步受影响的组件说明、接入代码、评分、子站与组件目录。
+- 自建能力由 `JobsOCModules/<组件名>@Pods` 承载。核对 Podspec、公开头、Core、Support、资源、测试规格和宿主实际接入。沿用组件级 [AGENTS.md](./JobsOCModules/AGENTS.md) 及各包规约，按本包 [生成器说明](./Scripts/组件官网.mjs/README.md) 同步受影响的组件说明、接入代码、评分、子站与组件目录。
 - 同名能力在 `main` 对应主工程或 `Libs/` 的现有实现。仅同步 Jobs 自维护能力、文档和样例。不要向老工程增添本地 Pod 或复制整个目录。核对 Swift Package 清单及实际消费方，不手改派生结果。
-- 各仓根 `.官网/` 维护工程入口和结构化数据，[组件官网](./JobsModules/.官网/index.html) 维护本分支组件。`Scripts/` 放工程脚本，同名脚本目录就近保留说明。盘点和内部专项报告放 `.项目相关报告/`，不挂入 Xcode 工作区、目标、资源或构建阶段。
+- 各仓根 `.官网/` 维护工程入口和结构化数据，[组件官网](./JobsOCModules/.官网/index.html) 维护本分支组件。`Scripts/` 放工程脚本，同名脚本目录就近保留说明。盘点和内部专项报告放 `.项目相关报告/`，不挂入 Xcode 工作区、目标、资源或构建阶段。
 - 仅改 Jobs 自维护或明确接管内容。排除 `Pods/`、`ManualByOCPods@Pods/`、其他手工第三方、供应商和生成源码。用真实入口和相对路径定位资源。保护本机数据、密钥、无关改动和 Git 忽略边界。
 
 ## 三、<span id="dependency-data">依赖数据中心</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
@@ -51,7 +51,7 @@ ruby 'Scripts/ScriptsByPods/Cocoapods相关脚本/【MacOS】🔍查询Xcode工�
 - 对照代码差异、官网改动与回归证据。按需检查 [Markdown 过滤器](./.jobs-markdown-toc/README.md)、双击与 HTTP 入口、组件链接、依赖图谱、脚本隔离测试和受影响的应用行为。将未执行、跳过与通过分别记录。
 - 提交、推送及更新父仓指针须有对应授权。发布前核对 [Pages 部署](./.github/workflows/website-pages.yml) 与本分支实际路径，保留另一分支内容。发布后核对同一提交的工作流、站点和[模拟器任务](./.github/workflows/build_simulator_app.yml)，不把本地验证当作远端通过。
 
-- **[Bazel 构建](./README.md#bazel)**　保留 JobsModules、单库 SwiftPM、根 JobsAllPods 和原 Xcode 工作区。核对 Podspec、安装锁和实际 Pods 目标，排除 Stability 测试边。组件归属或依赖变更时，运行 `ruby Bazel/registry.rb` 更新本仓注册表，再执行 `./bazelw run //:verify`。按改动验证单库、全量、App、测试和模拟器工作流。两分支在 [JobsModules](./JobsModules/BUILD.bazel) 统一提供 `//JobsModules:组件名`，保留根目标兼容入口。原生库由 [native.bzl](./Bazel/native.bzl) 从本分支注册表选源。改动时核对单库、原生测试、示例 App 和两种工程视图。完整构建使用一次 `//:assemble`，勿串联批编与宿主。
+- **[Bazel 构建](./README.md#bazel)**　保留 JobsOCModules、单库 SwiftPM、根 JobsAllPods 和原 Xcode 工作区。核对 Podspec、安装锁和实际 Pods 目标，排除 Stability 测试边。组件归属或依赖变更时，运行 `ruby Bazel/registry.rb` 更新本仓注册表，再执行 `./bazelw run //:verify`。按改动验证单库、全量、App、测试和模拟器工作流。两分支在 [JobsOCModules](./JobsOCModules/BUILD.bazel) 统一提供 `//JobsOCModules:组件名`，保留根目标兼容入口。原生库由 [native.bzl](./Bazel/native.bzl) 从本分支注册表选源。改动时核对单库、原生测试、示例 App 和两种工程视图。完整构建使用一次 `//:assemble`，勿串联批编与宿主。
 
 - **JobsOCR 双向维护**　任一使用端或产品仓修改共享实现时，AI 在同一任务内核对产品与全部已接入的副本。逐项合并 Rust 核心、CLI、C 接口、测试、Cargo 依赖及锁、许可和 [Bazel 规则](./Bazel/OCR/defs.bzl)。用产品仓的 `Bazel/check_consumers.rb` 传入各 SDK 目录做只读比对。保留宿主的打包方式、目录和独立改动，冲突未判明时保留两侧并列出差异。构建只用仓内文件，禁止引入本机产品仓路径、跨仓软链接或自动覆盖脚本。
 
