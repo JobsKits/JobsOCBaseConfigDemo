@@ -1,6 +1,7 @@
 # Created by Jobs on 2026年11月16日，星期一.
 # 验证 CI 实际使用的路径、Xcode 选择与失败传递，不构建或发布 App。
 require 'fileutils'
+require 'json'
 require 'open3'
 require 'rbconfig'
 require 'shellwords'
@@ -92,6 +93,39 @@ def verify_xcode(root, workflow, directory)
   check(!result.success? && (stdout + stderr).include?('does not provide Xcode 27'), 'Xcode from another major must be rejected')
   _, _, result = Open3.capture3(env.merge('JOBS_TEST_XCODE_EXIT' => '73'), '/bin/bash', '-e', '-c', selection.fetch('run'), chdir: root)
   check(result.exitstatus == 73, 'xcodebuild failure must propagate unchanged')
+end
+
+# 直接检查工程声明，避免递归展开到数千个目录后才在 PCH 超时。
+def verify_integrated_headers(root)
+  app = 'JobsOCBaseConfigDemo'
+  project = File.join(root, "#{app}.xcodeproj/project.pbxproj")
+  data, error, status = Open3.capture3('/usr/bin/plutil', '-convert', 'json', '-o', '-', project)
+  check(status.success?, "Cannot read header settings: #{error}")
+  objects = JSON.parse(data).fetch('objects')
+  settings = lambda do |owner|
+    list = objects.fetch(owner.fetch('buildConfigurationList'))
+    list.fetch('buildConfigurations').map do |id|
+      config = objects.fetch(id)
+      [config.fetch('name'), config.fetch('buildSettings')]
+    end.to_h
+  end
+  shared = settings.call(objects.values.find { |item| item['isa'] == 'PBXProject' })
+  [app, "#{app}Tests"].each do |name|
+    target = objects.values.find { |item| item['isa'] == 'PBXNativeTarget' && item['name'] == name }
+    configs = settings.call(target)
+    %w[Debug Release].each do |mode|
+      label = "#{name} #{mode}"
+      paths = configs.fetch(mode).fetch('HEADER_SEARCH_PATHS')
+      roots = shared.fetch(mode).fetch('JOBS_INTEGRATED_HEADER_PATHS')
+      check(paths.include?('$(inherited)') && paths.include?('$(JOBS_INTEGRATED_HEADER_PATHS)'),
+            "#{label} must inherit Pods and shared headers")
+      check(!roots.empty? && roots.all? { |path| File.directory?(path.sub('$(PROJECT_DIR)', root)) },
+            "#{label} shared header directory missing")
+      recursive = (paths + roots).select { |path| path.end_with?('/**') }
+      allowed = name == app ? [] : ['$(PROJECT_DIR)/Tests/ComponentStability/**']
+      check((recursive - allowed).empty?, "#{label} unexpected recursive header paths: #{recursive - allowed}")
+    end
+  end
 end
 
 def verify_integrated_budget(workflow)
@@ -235,6 +269,7 @@ def main
     unless graph_only
       build = load_workflow(root, 'build_simulator_app.yml')
       verify_xcode(root, build, directory)
+      verify_integrated_headers(root)
       verify_budget_rejections(build, directory)
       verify_installed_receipt_rejection(build, directory)
     end

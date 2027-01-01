@@ -2,7 +2,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-> 当前总行数：10（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+> 当前总行数：11（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 由 [**Ruby**](https://www.ruby-lang.org/) 标准库读取两份 workflow，并运行其中实际的 Xcode 选择代码与协议图生成器；不构建、提交或推送 App。
 
@@ -18,6 +18,8 @@ ruby Scripts/Tests/WorkflowConfiguration/regression.rb --graph-only
 ## 二、<span id="coverage">回归范围与限制</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 完整模式验证 runner 与 Xcode 27 选择、中文空格路径、拒绝其它主版本、`xcodebuild` 子命令失败传递，以及 Rust 1.95.0 准备、OCR 构建进程版本隔离、随仓源码／锁文件存在及源码构建先于 CocoaPods 安装；旧OC集成测试调用按真实命令分词，要求唯一的 `--build-timeout` 下一参数精确为 `4800`，集成步骤200分钟、job360分钟、最终GUI App构建120分钟，并以临时副本验证缺失参数、`48000`或三层外部预算变动均拒绝。4800秒给单次共享构建80分钟，也沿用为每组harness上限；全部Debug／Release共享构建、53次XCTest调用（各600秒）和10组harness仍保留，并共同受200分钟步骤限制，不声称所有子任务都能用满各自上限或必然完成。CI 显式固定官方 Specs CDN，避免小文件测速选择 Git 源后克隆整个索引仓库。协议图模式验证真实头文件、输出目录、push／pull_request 触发路径、真实 Mermaid 生成，以及缺失／空目录的失败结果；Linux 图表 job 只执行该模式。
+
+完整模式还检查主应用与单测的 Debug、Release 头文件设置。两者沿用 Pods 继承和工程级 `JOBS_INTEGRATED_HEADER_PATHS`。普通文件名由 Xcode 头映射解析，带目录的导入按实际需要列出搜索根。只有单测自身的 `Tests/ComponentStability/**` 保留递归。新增目录后需核对两个配置的实际编译结果，避免在仓库根或整个业务目录递归查找。
 
 Xcode 选择的成功／失败分支使用隔离命令夹具，不代表托管 runner 或 App 构建通过。协议 Mermaid 从本仓实际头文件生成到系统临时目录，不改已有 PNG；Chrome 渲染及云端完整流水线另验。CI 的 OCR 构建脚本是必需准备步骤，失败时保留日志并阻止后续测试、打包。
 
