@@ -277,9 +277,9 @@ class JobsMarkdownPackager
     'Unity'
   ].freeze
   EXCLUDED_PREFIXES = [
-    'JobsByPods/ManualByOCPods@Pods',
-    'JobsByPods/ManualBySwiftPods@Pods',
-    'JobsByPods/PodsManual',
+    'JobsModules/ManualByOCPods@Pods',
+    'JobsModules/ManualBySwiftPods@Pods',
+    'JobsModules/PodsManual',
     'work/JobsPodsStability/full'
   ].freeze
 
@@ -372,7 +372,7 @@ class JobsMarkdownPackager
   def excluded_image_resource?(relative)
     return false unless IMAGE_EXTENSIONS.include?(File.extname(relative).downcase)
     return false if relative.start_with?('JobsOCBaseConfigDemo/其他/libs/')
-    return false if relative.match?(%r{\AJobsByPods/[^/]+@Pods/})
+    return false if relative.match?(%r{\AJobsModules/[^/]+@Pods/})
 
     true
   end

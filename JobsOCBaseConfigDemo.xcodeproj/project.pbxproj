@@ -1738,6 +1738,8 @@
 				"业务逻辑/Demo@功能列表/Section@数据、网络与文本/Demo@JobsOCExcel/JobsOCExcelDemoVC/JobsOCExcelDemoVC.m",
 				"业务逻辑/Demo@功能列表/Section@数据、网络与文本/Demo@JobsRemoteKits/JobsRemoteDemoVC.m",
 				"业务逻辑/Demo@功能列表/Section@数据、网络与文本/Demo@JobsRemoteKits/JobsRemoteKitsDemo.html",
+				"业务逻辑/Demo@功能列表/Section@数据、网络与文本/Demo@跨端交互/JobsBridgeDemoVC/JobsBridgeDemoVC.m",
+				"其他/Resources/JobsBridgeDemo.html",
 				"业务逻辑/Demo@功能列表/Section@数据、网络与文本/Demo@OC动态添加类、方法列表、属性列表/OCDynamic/OCDynamic.m",
 				"业务逻辑/Demo@功能列表/Section@数据、网络与文本/Demo@OC动态添加类、方法列表、属性列表/OCDynamicRegisterVC/OCDynamicRegisterVC.m",
 				"业务逻辑/Demo@功能列表/Section@数据、网络与文本/Demo@WebSocket/JobsWebSocketDemoVC/JobsWebSocketDemoVC.m",

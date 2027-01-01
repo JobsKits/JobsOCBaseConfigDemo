@@ -52,7 +52,7 @@ Markdown 和被引用的本地资源写入 App 内的 `JobsMarkdownDocuments.bun
 文档按仓库相对路径排序。除生成时间外，清单、文件列表和文件内容都相同时，
 打包器保留原 Bundle 和生成时间。新旧主工程沿用三个构建参数，无须临时环境变量。
 
-文档图片只复制主工程 `JobsOCBaseConfigDemo/其他/libs/` 或 `JobsByPods/<Pod名>@Pods/` 内的图片，扩展名不区分大小写；既有第三方排除规则优先。主工程 libs 外和仓库根 `assets/` 的示意图不随文档进入 App，原 Markdown 正文、图片替代文字和链接不改写，JSON、音视频等非图片附件继续按原规则复制。
+文档图片只复制主工程 `JobsOCBaseConfigDemo/其他/libs/` 或 `JobsModules/<Pod名>@Pods/` 内的图片，扩展名不区分大小写；既有第三方排除规则优先。主工程 libs 外和仓库根 `assets/` 的示意图不随文档进入 App，原 Markdown 正文、图片替代文字和链接不改写，JSON、音视频等非图片附件继续按原规则复制。
 
 ## <span id="jobs-toc-heading-4" data-jobs-toc="v2">三、读取与渲染 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

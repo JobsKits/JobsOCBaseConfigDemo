@@ -1,7 +1,7 @@
 #!/bin/zsh
 # 脚本自述：
 # - 脚本名称：【MacOS】🧪iOS自动巡检.command
-# - 核心用途：在 iPhone 真机或 iOS 模拟器自动操作当前工程 App，保存异常线索。
+# - 核心用途：在 iPhone、iPad 真机或 iOS 模拟器自动操作当前工程 App，保存异常线索。
 # - 影响范围：只构建独立测试 Runner；会操作测试 App、改变其测试数据并生成报告。
 # - 运行提示：先回车阅读确认，再选择平台、设备和强度；Ctrl+C 停止，结果保存在本包 Reports/。
 # shell: zsh
@@ -542,7 +542,7 @@ stop_run() {
   fi
   exit "$1"
 }
-# 只结束当前测试已报告的 Runner PID，不扫描或终止手机上的其它进程。
+# 只结束当前测试已报告的 Runner PID，不扫描或终止设备上的其它进程。
 stop_device_runner() {
   local event_file="${LOG_FILE:h}/runner-started.json" runner_pid
   local active_log="${COVERAGE_ATTEMPT_FOLDER:-${RUN_DIR}/app}/xcodebuild.log"
@@ -557,7 +557,7 @@ stop_device_runner() {
     return 1
   fi
   if ! xcrun devicectl device process terminate --device "$DEVICE" --pid "$runner_pid" --timeout 5 >> "$LOG_FILE" 2>&1; then
-    log '⚠ 本批真机 Runner 未确认停止；不再启动后续批次，请在 Xcode 停止本轮测试后再使用手机。'
+    log '⚠ 本批真机 Runner 未确认停止；不再启动后续批次，请在 Xcode 停止本轮测试后再使用设备。'
     return 1
   fi
   return 0
@@ -611,7 +611,7 @@ parse_arguments() {
 }
 # 逐层确认 Xcode、SDK、模拟器和选择器可用，不自动修改开发环境。
 check_environment() {
-  [[ "$(uname -s)" == Darwin ]] || die '需要 macOS 和完整 Xcode 驱动 iPhone 真机或 iOS 模拟器。'
+  [[ "$(uname -s)" == Darwin ]] || die '需要 macOS 和完整 Xcode 驱动 iPhone、iPad 真机或 iOS 模拟器。'
   local developer_path
   developer_path="$(xcode-select -p 2>> "$LOG_FILE")" || die '请先安装并打开完整 Xcode。'
   [[ -d "${developer_path}/Platforms/iPhoneSimulator.platform" ]] || die "当前未选择完整 Xcode：${developer_path}。在 Xcode → Settings → Locations 选择 Command Line Tools。"
@@ -669,7 +669,7 @@ check_platform_tools() {
     xcrun simctl list devices available >> "$LOG_FILE" 2>&1 || die '模拟器服务不可用。'
   else
     xcrun --sdk iphoneos --show-sdk-path >> "$LOG_FILE" 2>&1 || die '缺少 iPhoneOS SDK。'
-    xcrun --find devicectl >> "$LOG_FILE" 2>&1 || die '当前 Xcode 缺少 devicectl，请选择完整且支持手机系统版本的 Xcode。'
+    xcrun --find devicectl >> "$LOG_FILE" 2>&1 || die '当前 Xcode 缺少 devicectl，请选择完整且支持设备系统版本的 Xcode。'
     xcrun devicectl device info apps --help 2>> "$LOG_FILE" | /usr/bin/grep -q -- '--bundle-id' || die '当前 devicectl 缺少精确 App 查询能力，请升级匹配的 Xcode。'
   fi
 }
@@ -745,7 +745,7 @@ json_value() {
   value="$(/usr/bin/plutil -extract "$2" raw "${expected_type[@]}" -o - "$1" 2>/dev/null)" || return 1
   print -r -- "$value"
 }
-# 仅列出已连接、已配对、开发者模式启用的 iOS 17+ iPhone。
+# 仅列出已连接、已配对、开发者模式启用的 iOS 17+ iPhone 和 iPadOS 17+ iPad。
 physical_device_options() {
   local metadata="${LOG_FILE:h}/devices.json" index=0 count reality platform kind pairing connection mode udid name version
   xcrun devicectl list devices --timeout 10 --json-output "$metadata" >> "$LOG_FILE" 2>&1 || return 1
@@ -764,12 +764,16 @@ physical_device_options() {
     else
       mode="$(json_value "$metadata" "result.devices.${index}.deviceProperties.developerModeStatus")"
     fi
-    if [[ "$reality" == physical && "$platform" == iOS && "$kind" == iPhone && "$pairing" == paired && "$connection" == connected && "$mode" == enabled ]]; then
+    if [[ "$reality" == physical && "$pairing" == paired && "$connection" == connected && "$mode" == enabled &&
+          ( ( "$kind" == iPhone && "$platform" == iOS ) ||
+            ( "$kind" == iPad && ( "$platform" == iOS || "$platform" == iPadOS ) ) ) ]]; then
       udid="$(device_field "$metadata" "$index" properties:hardware:udid hardwareProperties:udid)"
       name="$(device_field "$metadata" "$index" properties:state:name deviceProperties:name | tr '\t\r\n' '   ')"
       version="$(json_value "$metadata" "result.devices.${index}.properties.software.osVersionNumber.stringValue" || device_field "$metadata" "$index" properties:software:osVersionNumber deviceProperties:osVersionNumber)"
       if [[ "$udid" =~ '^[A-Za-z0-9-]{8,64}$' && "${version%%.*}" == <-> ]] && (( ${version%%.*} >= 17 )); then
-        printf '%s\t%s｜iOS %s｜iPhone 真机（运行前保持解锁）\n' "$udid" "$name" "$version"
+        local os=iOS
+        [[ $kind == iPad ]] && os=iPadOS
+        printf '%s\t%s｜%s %s｜%s 真机（运行前保持解锁）\n' "$udid" "$name" "$os" "$version" "$kind"
       fi
     fi
     (( index += 1 ))
@@ -783,7 +787,7 @@ select_plan() {
     case "$stage" in
       1)
         if [[ -z "$PLATFORM" ]]; then
-          printf 'simulator\tiOS 模拟器\ndevice\tiPhone 真机\n' | pick_one '测试平台' no
+          printf 'simulator\tiOS 模拟器\ndevice\tiPhone 或 iPad 真机\n' | pick_one '测试平台' no
           choice_code=$?
           (( choice_code == 0 )) || cancel_selection "$choice_code"
           PLATFORM="$SELECTION"
@@ -1044,7 +1048,7 @@ confirm_plan() {
   fi
   log "➤ Runner 源码：${SCRIPT_DIR}/Runner；构建及报告：${SCRIPT_DIR}/Reports/"
   if [[ "$PLATFORM" == device ]]; then
-    log "➤ 真机签名：Team=${TEAM}；Runner=${RUNNER_ID}；会在手机安装或更新测试 Runner，请保持解锁并使用测试数据。"
+    log "➤ 真机签名：Team=${TEAM}；Runner=${RUNNER_ID}；会在设备安装或更新测试 Runner，请保持解锁并使用测试数据。"
   fi
   local answer=""
   if (( ALLOW_PROVISIONING )); then
@@ -1114,7 +1118,7 @@ prepare_app() {
     FINAL_CODE=1
   fi
 }
-# 精确查询当前 App，不枚举私人应用或读取手机沙盒。
+# 精确查询当前 App，不枚举私人应用或读取设备沙盒。
 prepare_device_app() {
   local metadata="${LOG_FILE:h}/installed-app.json" installed_bundle count
   xcrun devicectl device info apps --device "$DEVICE" --bundle-id "$BUNDLE_ID" --include-all-apps --timeout 10 --json-output "$metadata" >> "$LOG_FILE" 2>&1 || die '真机 App 预检失败；请解锁并检查信任、连接和开发者模式，不能据此认定 App 未安装。'
@@ -1127,10 +1131,10 @@ prepare_device_app() {
   fi
   if [[ "$installed_bundle" == "$BUNDLE_ID" ]]; then
     APP_READY=1
-    log "✔ iPhone 已安装 ${TARGET_NAME}；请保持手机解锁，接下来由 Xcode 安装或更新签名 Runner。"
+    log "✔ 真机已安装 ${TARGET_NAME}；请保持设备解锁，接下来由 Xcode 安装或更新签名 Runner。"
   else
     FINAL_CODE=1
-    log "⚠ 真机未找到 ${BUNDLE_ID}；先用 Xcode 在该手机运行当前工程。"
+    log "⚠ 真机未找到 ${BUNDLE_ID}；先用 Xcode 在该设备运行当前工程。"
     print -r -- "${TARGET_NAME}：未测试，真机未找到当前工程 App。" >> "${RUN_DIR}/总览.txt"
   fi
 }
@@ -1239,7 +1243,7 @@ collect_crash_reports() {
   local identity_scratch owner_reason owner_code uncertain_folder
   if [[ "$PLATFORM" == device ]]; then
     mkdir -p "${folder}/CrashReports"
-    printf '%s\n' '真机诊断请结合本轮 xcresult、步骤和截图判断。' '本工具不读取整机系统日志或保证自动取得外部 App 的完整崩溃栈。' '从 Xcode Device Hub（旧版 Devices and Simulators）或手机“设置→隐私与安全性→分析与改进→分析数据”导出当前 App、当前时间对应的诊断。' '没有 .ips 文件不能证明没有崩溃。' > "${folder}/CrashReports/真机日志获取.txt"
+    printf '%s\n' '真机诊断请结合本轮 xcresult、步骤和截图判断。' '本工具不读取整机系统日志或保证自动取得外部 App 的完整崩溃栈。' '从 Xcode Device Hub（旧版 Devices and Simulators）或设备“设置→隐私与安全性→分析与改进→分析数据”导出当前 App、当前时间对应的诊断。' '没有 .ips 文件不能证明没有崩溃。' > "${folder}/CrashReports/真机日志获取.txt"
     return 0
   fi
   executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "${app_path}/Info.plist" 2>> "$LOG_FILE")"
@@ -1437,7 +1441,7 @@ runner_setup_matches_plan() {
 recover_runner_signing() {
   local code
   log '⚠ 本机没有当前独立 Runner 的描述文件，尚未开始自动点击；主 App 已安装不代表 Runner 签名已准备好。'
-  log '➤ 可以在本轮准备签名后重试一次；原始失败结果将完整保留，不需要重选工程、手机和强度。'
+  log '➤ 可以在本轮准备签名后重试一次；原始失败结果将完整保留，不需要重选工程、设备和强度。'
   while true; do
     printf 'automatic\t允许 Xcode 自动准备签名并重试（下一屏空格授权）\nsetup\t打开已预填的 Runner 工程，用 Xcode 准备签名\nexisting\t已在 Xcode 完成签名准备，使用已有签名重试一次\n' | pick_one 'Runner 描述文件缺失，选择修复方式' no
     code=$?

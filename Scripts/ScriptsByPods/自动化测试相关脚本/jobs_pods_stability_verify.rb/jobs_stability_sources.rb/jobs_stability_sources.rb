@@ -39,7 +39,7 @@ module JobsStabilitySources
 
   # 本地 Pod 可按宿主归档到 Libs，磁盘位置不改变 Pod 接入形态。
   def self.podspec_paths(root)
-    paths = Dir.glob(File.join(root, 'JobsByPods', '*@Pods', '*.podspec')) +
+    paths = Dir.glob(File.join(root, 'JobsModules', '*@Pods', '*.podspec')) +
       Dir.glob(File.join(root, 'Libs', '**', '*@Pods', '*.podspec'))
     paths.reject { |path| path.match?(%r{/(?:ManualBy[^/]*|PodsManual|vendor|Vendor)/}) }.uniq.sort
   end
@@ -47,7 +47,7 @@ module JobsStabilitySources
   # 每次重新枚举，真实源码、配置、原始资源的增删和内容变化均使缓存失效。
   def self.paths(root)
     root = File.expand_path(root)
-    folders = Dir.glob(File.join(root, 'JobsByPods', '*@Pods')).reject do |path|
+    folders = Dir.glob(File.join(root, 'JobsModules', '*@Pods')).reject do |path|
       File.basename(path).start_with?('ManualBy')
     end
     folders += %w[JobsOCBaseConfigDemo JobsOCBaseConfigDemoTests Libs Tests].map { |path| File.join(root, path) }

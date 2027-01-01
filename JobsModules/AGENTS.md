@@ -1,4 +1,4 @@
-# OC/JobsByPods · main 组件目录维护
+# OC/JobsModules · main 组件目录维护
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
@@ -17,7 +17,7 @@
 
 ## 🔥 <span id="前言">前言</span>
 
-维护[组件目录](./README.md)和[汇总官网](./.官网/index.html)时，以本工程实际清单为准。顶栏、浏览器标题和页脚保留 `OC/JobsByPods`，并标注来源分支 `main`。子站标题使用本包的清单名。
+维护[组件目录](./README.md)和[汇总官网](./.官网/index.html)时，以本工程实际清单为准。顶栏、浏览器标题和页脚保留 `OC/JobsModules`，并标注来源分支 `main`。子站标题使用本包的清单名。
 
 ## 一、<span id="sync">收录与验收</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 

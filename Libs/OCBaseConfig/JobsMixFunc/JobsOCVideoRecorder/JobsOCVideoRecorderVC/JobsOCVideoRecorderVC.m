@@ -281,7 +281,9 @@ JobsOCVideoRecorderVCPropertyDSL(JobsRetJobsOCVideoRecorderVCByBOOLBlock, BOOL, 
     return ^UIInterfaceOrientationMask{
         @jobs_strongify(self)
         if (!self) return (UIInterfaceOrientationMask){0};
-        return UIInterfaceOrientationMaskAllButUpsideDown;
+        return self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiomPad
+            ? UIInterfaceOrientationMaskAll
+            : UIInterfaceOrientationMaskAllButUpsideDown;
     };
 }
 

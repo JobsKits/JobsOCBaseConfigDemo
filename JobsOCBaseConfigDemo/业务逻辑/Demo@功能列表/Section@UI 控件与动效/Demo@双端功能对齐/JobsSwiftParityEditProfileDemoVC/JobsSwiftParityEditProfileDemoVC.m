@@ -12,6 +12,11 @@
 static NSString *const JobsOCEditProfileDefaultsKey = @"JobsSwiftParityEditProfileDemoVC.ProfileValues";
 static NSInteger const JobsOCEditProfileAvatarMaxPixelSize = 512;
 
+/// 平板按点布局，避免头像和单行选项随整屏宽度放大。
+static CGFloat JobsOCProfileLength(UITableView *table, CGFloat points) {
+    return table.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiomPad ? points : JobsWidth(points);
+}
+
 static NSURL *JobsOCEditProfileAvatarURL(void) {
     NSURL *support = [NSFileManager.defaultManager URLsForDirectory:NSApplicationSupportDirectory inDomains:NSUserDomainMask].firstObject;
     return [[support URLByAppendingPathComponent:@"JobsEditProfile" isDirectory:YES]
@@ -116,7 +121,8 @@ Prop_strong()BRDatePickerView *birthdayPicker;
 Prop_assign()NSUInteger avatarSelectionGeneration;
 
 -(void)presentChoices:(NSArray<NSString *> *)choices
-               forKey:(NSString *)key;
+               forKey:(NSString *)key
+           atIndexPath:(NSIndexPath *)indexPath;
 -(jobsByStrBlock _Nonnull)presentTextEditorForKey;
 -(jobsByVoidBlock _Nonnull)saveProfileValues;
 -(jobsByVoidBlock _Nonnull)pickProfileAvatar;
@@ -162,7 +168,8 @@ Prop_assign()NSUInteger avatarSelectionGeneration;
 }
 
 -(void)presentChoices:(NSArray<NSString *> *)choices
-               forKey:(NSString *)key{
+               forKey:(NSString *)key
+           atIndexPath:(NSIndexPath *)indexPath{
     UIAlertController *alertController = [UIAlertController alertControllerWithTitle:key.jobsTr()
                                                                               message:nil
                                                                        preferredStyle:UIAlertControllerStyleActionSheet];
@@ -180,6 +187,12 @@ Prop_assign()NSUInteger avatarSelectionGeneration;
     [alertController addAction:[UIAlertAction actionWithTitle:@"取消".jobsTr()
                                                         style:UIAlertActionStyleCancel
                                                       handler:nil]];
+    UIPopoverPresentationController *popover = alertController.popoverPresentationController;
+    if (popover) {
+        UITableView *table = self.profileTableView;
+        popover.sourceView = table;
+        popover.sourceRect = [table rectForRowAtIndexPath:indexPath];
+    }
     [self presentViewController:alertController
                        animated:YES
                      completion:nil];
@@ -346,19 +359,20 @@ Prop_assign()NSUInteger avatarSelectionGeneration;
         cell.detailTextLabel.byAttributedText(attributedText);
     }
     if ([key isEqualToString:@"头像"]) {
+        CGFloat side = JobsOCProfileLength(tableView, 44);
         jobsMakeImageView(^(__kindof UIImageView * _Nullable imageView) {
             imageView
                 .byImage(self.profileAvatar ?: @"Ani".img ?: @"person.crop.circle.fill".sys_img)
                 .byTag(0x4A415641)
                 .byContentMode(UIViewContentModeScaleAspectFill)
                 .byBgColor(JobsTertiarySystemBackgroundColor)
-                .byCornerRadius(JobsWidth(22))
+                .byCornerRadius(side / 2)
                 .byClipsToBounds(YES)
                 .addOn(cell.contentView)
                 .byAdd(^(MASConstraintMaker *make) {
-                    make.right.equalTo(cell.contentView).offset(-JobsWidth(16));
+                    make.right.equalTo(cell.contentView).offset(-JobsOCProfileLength(tableView, 16));
                     make.centerY.equalTo(cell.contentView);
-                    make.size.mas_equalTo(CGSizeMake(JobsWidth(44), JobsWidth(44)));
+                    make.size.mas_equalTo(CGSizeMake(side, side));
                 });
         });
     };return cell;
@@ -368,12 +382,12 @@ Prop_assign()NSUInteger avatarSelectionGeneration;
 -(CGFloat)tableView:(UITableView *)tableView
 heightForRowAtIndexPath:(NSIndexPath *)indexPath{
     NSString *key = self.profileSectionArr[indexPath.section][indexPath.row];
-    return JobsWidth([key isEqualToString:@"头像"] ? 72 : 52);
+    return JobsOCProfileLength(tableView, [key isEqualToString:@"头像"] ? 72 : 52);
 }
 
 -(CGFloat)tableView:(UITableView *)tableView
 heightForHeaderInSection:(NSInteger)section{
-    return JobsWidth(section == 0 ? 4 : 8);
+    return JobsOCProfileLength(tableView, section == 0 ? 4 : 8);
 }
 
 -(UIView *)tableView:(UITableView *)tableView
@@ -391,10 +405,12 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
         self.pickProfileAvatar();
     }else if ([key isEqualToString:@"性别"]){
         [self presentChoices:@[@"女",@"男",@"不想透露"]
-                      forKey:key];
+                      forKey:key
+                  atIndexPath:indexPath];
     }else if ([key isEqualToString:@"情感"]){
         [self presentChoices:@[@"已婚",@"单身",@"不想透露"]
-                      forKey:key];
+                      forKey:key
+                  atIndexPath:indexPath];
     }else if ([key isEqualToString:@"生日"]){
         self.showBirthdayPicker();
     }else{
@@ -417,11 +433,18 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
                 .bySectionHeaderTopPadding(0)
                 .byEstimatedSectionHeaderHeight(0)
                 .byContentInsetAdjustmentBehavior(UIScrollViewContentInsetAdjustmentNever)
-                .byBgColor(JobsSystemGroupedBackgroundColor)
+                .byBgColor(self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiomPad ? JobsClearColor : JobsSystemGroupedBackgroundColor)
                 .addOn(self.view)
                 .byAdd(^(MASConstraintMaker *make) {
-                    make.top.equalTo(self.gk_navigationBar.mas_bottom).offset(JobsWidth(5));
-                    make.left.right.equalTo(self.view);
+                    make.top.equalTo(self.gk_navigationBar.mas_bottom).offset(JobsOCProfileLength(tableView, 5));
+                    if (self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiomPad) {
+                        make.centerX.equalTo(self.view);
+                        make.left.greaterThanOrEqualTo(self.view.mas_safeAreaLayoutGuideLeft);
+                        make.right.lessThanOrEqualTo(self.view.mas_safeAreaLayoutGuideRight);
+                        make.width.mas_equalTo(760).priorityHigh();
+                    }else{
+                        make.left.right.equalTo(self.view);
+                    }
                     make.bottom.equalTo(self.view.mas_safeAreaLayoutGuideBottom);
                 });
         });

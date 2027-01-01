@@ -464,6 +464,9 @@
           '<details open><summary>典型写法</summary><pre>@protocol Forkable &lt;NSObject&gt;\n@optional\n- (void)fork;\n@end\n\n@defs(Forkable)\n- (void)fork {\n    JobsLog(@"default implementation");\n}\n@end</pre></details>') +
           note('与宿主一样展示协议示例，不执行动态注入。')
       }
+      if (id === 'JobsBridgeDemoVC') {
+        return '<iframe class="jp-local jp-bridge" src="./Phone/Bridge.html" title="Unity · Web · Flutter"></iframe>'
+      }
       if (!flutter && (id === 'jobsRemoteKits' || id === 'JobsRemoteDemoVC')) {
         return '<iframe class="jp-local" src="./Phone/Remote.html" title="JobsRemoteKits" sandbox="allow-scripts"></iframe>'
       }
@@ -1142,6 +1145,28 @@
       }
       rerender()
     }
+    // 仅接收本示例帧的有限消息。文件预览使用不透明来源，仍核对发送窗口。
+    function connectBridge(frame) {
+      const target = location.protocol === 'file:' ? '*' : location.origin
+      let count = 0
+      const receive = event => {
+        if (event.source !== frame.contentWindow || event.origin !== (target === '*' ? 'null' : location.origin) ||
+            typeof event.data !== 'string' || event.data.length > 28) return
+        const match = /^jobs:([1-9][0-9]{0,8}):(web|unity|flutter):(click|reply)$/.exec(event.data)
+        if (match) event.source.postMessage('jobs:ack:' + match[1] + ':' + ++count, target)
+      }
+      const update = () => frame.contentWindow.postMessage('jobs:appearance:' + lang + ':' + root.dataset.appearance, target)
+      window.addEventListener('message', receive)
+      frame.addEventListener('load', update)
+      return {
+        update,
+        close() {
+          window.removeEventListener('message', receive)
+          frame.removeEventListener('load', update)
+        }
+      }
+    }
+    let bridgeSession
     function rerender() { keepPosition(); render() }
     function render() {
       if (pointer?.type === 'corner') finishCorner(pointer)
@@ -1179,6 +1204,14 @@
       const header = state.id === 'search' ? '' : nav(pageTitle,!state.id)
       root.insertAdjacentHTML('afterbegin','<div class="jp-layer">' + header +
         '<div class="jp-body" tabindex="0">' + body + '</div>' + (state.id ? '' : controls()) + '</div>')
+      const bridge = find('.jp-bridge')
+      if (bridge) {
+        bridgeSession = connectBridge(bridge)
+        dispose = () => {
+          bridgeSession.close()
+          bridgeSession = undefined
+        }
+      }
       page().scrollTop = state.scroll
       if (!state.id) restoreCorners()
       if (find('.jp-pad')) draw()
@@ -1544,6 +1577,11 @@
         order = loadOrder()
       }
       dark = options.dark ?? dark
+      if (bridgeSession) {
+        theme()
+        bridgeSession.update()
+        return
+      }
       if (runtime?.active) return runtime.send('style',lang)
       const overlayType = find('.jp-overlay')?.dataset.overlay
       rerender()

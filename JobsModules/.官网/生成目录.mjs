@@ -157,7 +157,7 @@ function guide(rows){
         const link=path.startsWith('../')?path:'./'+path
         const doc=manual?relative(base,join(web,'接入',m.spec)):link.replace(/\.官网\/index\.html$/,'README.md')
         const label=manual?'手工接入':k==='local'?'本地组件':'共享路径'
-        const url=manual?online+m.href:(k==='shared'?'https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsByPods/':online)+encodeURIComponent(m.name)+'/'
+        const url=manual?online+m.href:(k==='shared'?'https://jobskits.github.io/JobsSwiftBaseConfigDemo/JobsModules/':online)+encodeURIComponent(m.name)+'/'
         lines.push('| [`'+m.name+'`](<'+doc+'>) | '+m.title.replaceAll('|','\\|')+' | '+label+' | ['+(manual?'接入说明':'查看官网')+'](<'+url+'>) · [本地](<'+link+'>) |')
       }
     }

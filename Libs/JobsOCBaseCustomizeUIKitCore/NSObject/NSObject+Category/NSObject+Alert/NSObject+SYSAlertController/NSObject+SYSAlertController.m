@@ -106,10 +106,19 @@
     }else @"参数配置错误，请检查".jobsTr().toast();
     if (alertVCBlock) alertVCBlock(alertController);
     UIPopoverPresentationController *popover = alertController.popoverPresentationController;
-    if (popover){
-        popover.bySourceView(config.sender);
-        popover.bySourceRect(config.sender.bounds);
-        popover.byPermittedArrowDirections(UIPopoverArrowDirectionAny);
+    if (popover) {
+        UIView *host = config.targetVC.view;
+        UIView *sender = config.sender;
+        // 触发控件可能已随列表刷新离开当前窗口。
+        if (sender.window && sender.window == host.window && !CGRectIsEmpty(sender.bounds)) {
+            popover.bySourceView(sender);
+            popover.bySourceRect(sender.bounds);
+            popover.byPermittedArrowDirections(UIPopoverArrowDirectionAny);
+        } else {
+            popover.bySourceView(host);
+            popover.bySourceRect(CGRectMake(CGRectGetMidX(host.bounds), CGRectGetMidY(host.bounds), 1, 1));
+            popover.byPermittedArrowDirections(0);
+        }
     }
     [config.targetVC presentViewController:alertController
                                   animated:config.animated

@@ -44,6 +44,10 @@ function publish(platform, routes, translate) {
   const page = resolve(project, '.官网/Phone/Remote.html')
   if (process.argv.includes('--check')) assert.equal(remote, read(page), 'JobsRemoteKits 练习需要同步')
   else writeFileSync(page, remote)
+  const bridge = read('JobsOCBaseConfigDemo/其他/Resources/JobsBridgeDemo.html')
+  const bridgePage = resolve(project, '.官网/Phone/Bridge.html')
+  if (process.argv.includes('--check')) assert.equal(bridge, read(bridgePage), '跨端交互页面需要同步')
+  else writeFileSync(bridgePage, bridge)
   const output = resolve(project, '.官网/Phone/routes.js')
   const code = '// 来源为本仓工程目录。用 node .官网/Tools/routes.mjs 更新。\nwindow.JobsPhoneData = ' +
     JSON.stringify({ platform, routes, labels, searchTerms }, null, 2) + '\n'

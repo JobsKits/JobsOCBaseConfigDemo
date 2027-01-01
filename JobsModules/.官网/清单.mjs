@@ -115,7 +115,7 @@ export function inventory(){
   const lock=profile.pub||!existsSync(lockFile)?'':read(lockFile)
   // 仅接受明确的本地路径，忽略被注释的历史依赖，子规格以真实目录去重。
   for(const line of deps.split('\n')){
-    const match=line.match(/^\s*pod\s+['"]([^'"]+)['"].*?:path\s*=>\s*['"]([^'"]*JobsByPods\/[^'"]+)['"]/)
+    const match=line.match(/^\s*pod\s+['"]([^'"]+)['"].*?:path\s*=>\s*['"]([^'"]*JobsModules\/[^'"]+)['"]/)
     if(!match)continue
     const [,dependency,path]=match
     const dir=realpathSync(resolve(host,path))

@@ -1,0 +1,5 @@
+load("//Bazel:native.bzl", "jobs_module_aliases")
+load("//Bazel:registry.bzl", "MODULES")
+
+# Sources remain members of the original Xcode targets in the root package.
+jobs_module_aliases(MODULES, "//")

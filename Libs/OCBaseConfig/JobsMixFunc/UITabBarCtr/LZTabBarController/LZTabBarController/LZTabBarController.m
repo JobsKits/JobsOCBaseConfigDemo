@@ -273,7 +273,9 @@ didSelectItem:(LZTabBarItem *_Nonnull)item
         @jobs_strongify(self)
         if (!self) return (UIInterfaceOrientationMask){0};
         if (self.isAutoRotation) {
-            return UIInterfaceOrientationMaskAllButUpsideDown;
+            return self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiomPad
+                ? UIInterfaceOrientationMaskAll
+                : UIInterfaceOrientationMaskAllButUpsideDown;
         } else {
             return UIInterfaceOrientationMaskPortrait;
         }

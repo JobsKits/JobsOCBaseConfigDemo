@@ -165,9 +165,9 @@ end
 
 def byJobs
 #  pod 'JobsBlock',      :git => 'https://github.com/JobsKits/JobsBlock.git' ,:tag => '1.0.1'
-  pod 'Texture',         :path => './JobsByPods/ManualByOCPods@Pods/Texture'
-  pod 'BRPickerView',    :path => './JobsByPods/ManualByOCPods@Pods/BRPickerView'
-  pod 'DeviceKitByObjc', :path => './JobsByPods/ManualByOCPods@Pods/DeviceKitByObjc'
+  pod 'Texture',         :path => './JobsModules/ManualByOCPods@Pods/Texture'
+  pod 'BRPickerView',    :path => './JobsModules/ManualByOCPods@Pods/BRPickerView'
+  pod 'DeviceKitByObjc', :path => './JobsModules/ManualByOCPods@Pods/DeviceKitByObjc'
 end
 # ============================== 目标工程（按需保留其一或同时保留） ==============================
 # OC Demo（你刚刚说“同样的”，所以一并给出）

@@ -30,10 +30,10 @@
   "cycles": 0,
   "cyclePaths": [],
   "specs": [
-    {"name":"BRPickerView","path":"JobsByPods/ManualByOCPods@Pods/BRPickerView/BRPickerView.podspec","parser":"ripper","dependencies":[]},
-    {"name":"DeviceKitByObjc","path":"JobsByPods/ManualByOCPods@Pods/DeviceKitByObjc/DeviceKitByObjc.podspec","parser":"ripper","dependencies":[]},
+    {"name":"BRPickerView","path":"JobsModules/ManualByOCPods@Pods/BRPickerView/BRPickerView.podspec","parser":"ripper","dependencies":[]},
+    {"name":"DeviceKitByObjc","path":"JobsModules/ManualByOCPods@Pods/DeviceKitByObjc/DeviceKitByObjc.podspec","parser":"ripper","dependencies":[]},
     {"name":"JobsRustOCR","path":"JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/JobsRustOCR.podspec","parser":"ripper","dependencies":[]},
-    {"name":"Texture","path":"JobsByPods/ManualByOCPods@Pods/Texture/Texture.podspec","parser":"ripper","dependencies":["IGListDiffKit","IGListKit","PINRemoteImage","Yoga"]}
+    {"name":"Texture","path":"JobsModules/ManualByOCPods@Pods/Texture/Texture.podspec","parser":"ripper","dependencies":["IGListDiffKit","IGListKit","PINRemoteImage","Yoga"]}
   ],
   "resolved": {
     "nodes": [

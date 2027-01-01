@@ -1705,8 +1705,11 @@ UITextFieldProtocol_dynamic
         @jobs_strongify(self)
         if (!self) return (DeviceOrientation){0};
         UIView *view = self.jobsGetView();
-        return view ? (view.traitCollection.verticalSizeClass == UIUserInterfaceSizeClassCompact ? DeviceOrientationLandscape : DeviceOrientationPortrait)
-        :DeviceOrientationUnknown;
+        if (!view) return DeviceOrientationUnknown;
+        // iPad 横竖屏都可能是 regular，分屏时以视图所在窗口为准。
+        CGRect bounds = view.window ? view.window.bounds : view.bounds;
+        if (CGRectIsEmpty(bounds)) return DeviceOrientationUnknown;
+        return CGRectGetWidth(bounds) > CGRectGetHeight(bounds) ? DeviceOrientationLandscape : DeviceOrientationPortrait;
     };
 }
 /// 横屏通知的监听

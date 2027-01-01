@@ -295,7 +295,7 @@ if File.file?(File.join(root, 'Tests', 'ComponentStability', 'manifest.json'))
   assert.call((regular - simulator) == ['ZFPlayer'] && (simulator - regular).empty?, 'unexpected integrated dependency change')
 else
   %w[JobsByOCPods ZFPlayerExtra].each do |name|
-    path = File.join(root, 'JobsByPods', "#{name}@Pods", "#{name}.podspec")
+    path = File.join(root, 'JobsModules', "#{name}@Pods", "#{name}.podspec")
     regular = dependencies(path, nil)
     simulator = dependencies(path, '1')
     assert.call(regular.include?('ZFPlayer/ijkplayer'), "#{name}: default installation lost device IJK support")

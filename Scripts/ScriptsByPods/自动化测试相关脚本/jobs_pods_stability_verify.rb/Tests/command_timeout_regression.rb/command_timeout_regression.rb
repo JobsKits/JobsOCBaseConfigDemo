@@ -389,7 +389,7 @@ def test_runner_timeout(folder, source_changes:, permission_failure: false)
   row = nil
   root = File.join(folder, 'fixture-root')
   scripts = File.join(root, 'Scripts/ScriptsByPods', '自动化测试相关脚本', 'jobs_pods_stability_verify.rb')
-  pod_dir = File.join(root, 'JobsByPods', 'Fixture@Pods')
+  pod_dir = File.join(root, 'JobsModules', 'Fixture@Pods')
   tools = File.join(root, 'fixture-bin')
   FileUtils.mkdir_p([scripts, pod_dir, tools, File.join(root, 'Pods', 'Pods.xcodeproj')])
   %w[jobs_pods_stability_verify.rb jobs_stability_command.rb jobs_stability_host_entitlements.rb jobs_stability_sources.rb].each do |name|

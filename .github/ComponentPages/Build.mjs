@@ -15,7 +15,7 @@ if(current.platform==='Swift'){
 }else if(current.platform==='OC'){
   // 两条分支可以分批迁移，配对分支沿用其实际目录。
   const pairedRoot=realpathSync(join(host,'paired'))
-  const pairedSite=existsSync(join(pairedRoot,'JobsByPods','.官网'))?'.官网':'官网'
+  const pairedSite=['JobsModules','JobsByPods'].some(dir=>existsSync(join(pairedRoot,dir,'.官网')))?'.官网':'官网'
   const paired=exportSites(pairedRoot,target,pairedSite)
   assert.equal(paired.platform,'OC')
   assert.notEqual(paired.branch,current.branch)
@@ -25,7 +25,7 @@ if(current.platform==='Swift'){
     (local?local+' 个自建组件 · ':'')+manual+' 个手工接入组件</small></a>')
   writeFileSync(home,`<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OC/JobsByPods</title>
+<title>OC/JobsModules</title>
 <script>try{const v=localStorage.getItem('jobs-component-theme');if(['light','dark'].includes(v))document.documentElement.dataset.mode=v}catch{}</script>
 <script defer src="./${current.route}LanguageData.js"></script>
 <script defer src="./${current.route}Language.js"></script>
@@ -46,7 +46,7 @@ theme.onchange=()=>{
   try{localStorage.setItem('jobs-component-theme',theme.value)}catch{}
 }
 </script>
-<main><p>Objective-C · <b>选择分支</b></p><h1>OC/JobsByPods</h1><nav aria-label="选择分支">${cards.join('')}</nav></main></html>`,{flag:'wx'})
+<main><p>Objective-C · <b>选择分支</b></p><h1>OC/JobsModules</h1><nav aria-label="选择分支">${cards.join('')}</nav></main></html>`,{flag:'wx'})
 }else{
   const route='./'+current.route
   writeFileSync(home,'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>'+current.platform+' 组件目录</title>'+

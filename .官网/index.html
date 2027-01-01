@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="lab.css">
 <link rel="stylesheet" href="phone.css">
 <script src="preferences.js"></script>
-<script defer src="../JobsByPods/.官网/Three.js"></script>
+<script defer src="../JobsModules/.官网/Three.js"></script>
 <script defer src="scene.js"></script>
 <script defer src="explorer.js"></script>
 <script defer src="Phone/routes.js"></script>
@@ -72,8 +72,9 @@
       </div>
       <div class="actions">
         <a class="primary" href="#lab"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1v14L15 8Z"/></svg><span data-t="lab"></span></a>
-        <a href="../JobsByPods/.官网/index.html" target="_blank" rel="noopener noreferrer"><span data-t="catalog"></span> ↗</a>
-        <a href="https://github.com/JobsKits/JobsOCBaseConfigDemo" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="../JobsModules/.官网/index.html" target="_blank" rel="noopener noreferrer"><span data-t="catalog"></span> ↗</a>
+        <!-- GitHub Invertocat / https://thesvg.org/icon/github -->
+        <a href="https://github.com/JobsKits/JobsOCBaseConfigDemo" target="_blank" rel="noopener noreferrer"><svg class="github-mark" width="16" height="16" aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8C0 11.54 2.29 14.53 5.47 15.59C5.87 15.66 6.02 15.42 6.02 15.21C6.02 15.02 6.01 14.39 6.01 13.72C4 14.09 3.48 13.23 3.32 12.78C3.23 12.55 2.84 11.84 2.5 11.65C2.22 11.5 1.82 11.13 2.49 11.12C3.12 11.11 3.57 11.7 3.72 11.94C4.44 13.15 5.59 12.81 6.05 12.6C6.12 12.08 6.33 11.73 6.56 11.53C4.78 11.33 2.92 10.64 2.92 7.58C2.92 6.71 3.23 5.99 3.74 5.43C3.66 5.23 3.38 4.41 3.82 3.31C3.82 3.31 4.49 3.1 6.02 4.13C6.66 3.95 7.34 3.86 8.02 3.86C8.7 3.86 9.38 3.95 10.02 4.13C11.55 3.09 12.22 3.31 12.22 3.31C12.66 4.41 12.38 5.23 12.3 5.43C12.81 5.99 13.12 6.7 13.12 7.58C13.12 10.65 11.25 11.33 9.47 11.53C9.76 11.78 10.01 12.26 10.01 13.01C10.01 14.08 10 14.94 10 15.21C10 15.42 10.15 15.67 10.55 15.59C13.71 14.53 16 11.53 16 8C16 3.58 12.42 0 8 0Z"/></svg>GitHub ↗</a>
       </div>
     </div>
     <div class="art" id="stage"></div>
@@ -226,33 +227,38 @@
         <p data-t="nativeMode"></p>
         <div class="drawing">
           <!-- route-svg -->
-          <svg width="100%" xmlns="http://www.w3.org/2000/svg" class="flowchart" viewBox="0 0 345.25 308.603515625" role="img" aria-labelledby="route2Title"><g><marker id="route2_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+          <svg width="100%" xmlns="http://www.w3.org/2000/svg" class="flowchart" viewBox="0 0 393.2578125 308.3017578125" role="img" aria-labelledby="route2Title"><g><marker id="route2_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
           <path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath"></path></marker><marker id="route2_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
           <path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths">
-          <path d="M86.813,44.151L86.813,46.509C86.813,48.868,86.813,53.585,91.54,58.01C96.267,62.434,105.722,66.567,110.45,68.633L115.177,70.7" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route2_flowchart-v2-pointEnd)"></path>
-          <path d="M233.234,44.302L233.234,46.635C233.234,48.968,233.234,53.635,228.507,58.035C223.78,62.434,214.325,66.567,209.597,68.633L204.87,70.7" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route2_flowchart-v2-pointEnd)"></path>
-          <path d="M111.754,108.302L105.497,110.635C99.24,112.968,86.725,117.635,80.468,121.635C74.211,125.635,74.211,128.968,74.211,130.635L74.211,132.302" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route2_flowchart-v2-pointEnd)"></path>
-          <path d="M208.293,108.302L214.55,110.635C220.807,112.968,233.322,117.635,239.579,121.635C245.836,125.635,245.836,128.968,245.836,130.635L245.836,132.302" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route2_flowchart-v2-pointEnd)"></path>
-          <path d="M245.836,172.302L245.836,174.635C245.836,176.968,245.836,181.635,245.836,185.635C245.836,189.635,245.836,192.968,245.836,194.635L245.836,196.302" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route2_flowchart-v2-pointEnd)"></path>
-          <path d="M245.836,240.604L245.836,242.27C245.836,243.937,245.836,247.27,245.836,250.604C245.836,253.937,245.836,257.27,245.836,258.937L245.836,260.604" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-start="url(#route2_flowchart-v2-pointStart)" marker-end="url(#route2_flowchart-v2-pointEnd)"></path></g>
+          <path d="M114.219,44L114.219,46.333C114.219,48.667,114.219,53.333,118.347,57.705C122.474,62.076,130.73,66.153,134.858,68.191L138.986,70.229" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route2_flowchart-v2-pointEnd)"></path>
+          <path d="M243.836,44L243.836,46.333C243.836,48.667,243.836,53.333,239.708,57.705C235.58,62.076,227.325,66.153,223.197,68.191L219.069,70.229" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route2_flowchart-v2-pointEnd)"></path>
+          <path d="M114.443,108L106.071,110.333C97.699,112.667,80.955,117.333,72.583,125C64.211,132.667,64.211,143.333,64.211,154C64.211,164.667,64.211,175.333,64.747,182.389C65.282,189.444,66.353,192.888,66.889,194.609L67.424,196.331" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route2_flowchart-v2-pointEnd)"></path>
+          <path d="M243.612,108L251.984,110.333C260.356,112.667,277.1,117.333,285.472,121.333C293.844,125.333,293.844,128.667,293.844,130.333L293.844,132" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route2_flowchart-v2-pointEnd)"></path>
+          <path d="M293.844,172L293.844,174.333C293.844,176.667,293.844,181.333,293.316,185.363C292.788,189.393,291.733,192.787,291.205,194.484L290.677,196.18" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route2_flowchart-v2-pointEnd)"></path>
+          <path d="M120.586,172L118.741,174.333C116.896,176.667,113.206,181.333,109.264,185.576C105.322,189.819,101.128,193.638,99.031,195.548L96.934,197.458" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route2_flowchart-v2-pointEnd)"></path>
+          <path d="M173.921,172L178.989,174.333C184.058,176.667,194.195,181.333,204.416,185.75C214.637,190.167,224.942,194.334,230.094,196.417L235.247,198.501" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-end="url(#route2_flowchart-v2-pointEnd)"></path>
+          <path d="M283.844,240.302L283.844,241.968C283.844,243.635,283.844,246.968,283.844,250.302C283.844,253.635,283.844,256.968,283.844,258.635L283.844,260.302" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" marker-start="url(#route2_flowchart-v2-pointStart)" marker-end="url(#route2_flowchart-v2-pointEnd)"></path></g>
           <g class="nodes">
-          <g class="node default" transform="translate(86.8125, 26.15087890625)"><rect class="basic label-container" x="-57.8125" y="-17.999999523162842" width="115.625" height="35.999999046325684"></rect><text y="0">xcodeproj</text></g>
-          <g class="node default" transform="translate(160.0234375, 90.3017578125)"><rect class="basic label-container" x="-108.21875" y="-17.999999523162842" width="216.4375" height="35.999999046325684"></rect><text y="0">JobsOCBazel.xcodeproj</text></g>
-          <g class="node default" transform="translate(233.234375, 26.15087890625)"><rect class="basic label-container" x="-74.609375" y="-18.15087890625" width="149.21875" height="36.3017578125"></rect><text y="0">xcodeproj_all</text></g>
-          <g class="node default" transform="translate(74.2109375, 154.3017578125)"><rect class="basic label-container" x="-66.2109375" y="-17.999999523162842" width="132.421875" height="35.999999046325684"></rect><text y="0">JobsOCBazel</text></g>
-          <g class="node default" transform="translate(245.8359375, 154.3017578125)"><rect class="basic label-container" x="-91.4140625" y="-17.999999523162842" width="182.828125" height="35.999999046325684"></rect><text y="0">JobsOCNativeTests</text></g>
-          <g class="node default" transform="translate(245.8359375, 218.45263671875)"><rect class="basic label-container" x="-78.8125" y="-18.15087890625" width="157.625" height="36.3017578125"></rect><text y="0">native_modules</text></g>
-          <g class="node default" transform="translate(245.8359375, 282.603515625)"><rect class="basic label-container" x="-74.609375" y="-17.999999523162842" width="149.21875" height="35.999999046325684"></rect><text y="0">actions/cache</text></g></g></g></g></svg>
+          <g class="node default" transform="translate(114.21875, 26)"><rect class="basic label-container" x="-49.40625" y="-17.999999523162842" width="98.8125" height="35.999999046325684"></rect><text y="0">--xcode</text></g>
+          <g class="node default" transform="translate(179.02734375, 90)"><rect class="basic label-container" x="-108.21875" y="-17.999999523162842" width="216.4375" height="35.999999046325684"></rect><text y="0">JobsOCBazel.xcodeproj</text></g>
+          <g class="node default" transform="translate(243.8359375, 26)"><rect class="basic label-container" x="-66.2109375" y="-17.999999523162842" width="132.421875" height="35.999999046325684"></rect><text y="0">--xcode-all</text></g>
+          <g class="node default" transform="translate(74.2109375, 218.15087890625)"><rect class="basic label-container" x="-66.2109375" y="-17.999999523162842" width="132.421875" height="35.999999046325684"></rect><text y="0">JobsOCBazel</text></g>
+          <g class="node default" transform="translate(293.84375, 154)"><rect class="basic label-container" x="-91.4140625" y="-17.999999523162842" width="182.828125" height="35.999999046325684"></rect><text y="0">JobsOCNativeTests</text></g>
+          <g class="node default" transform="translate(283.84375, 218.15087890625)"><rect class="basic label-container" x="-78.8125" y="-18.15087890625" width="157.625" height="36.3017578125"></rect><text y="0">native_modules</text></g>
+          <g class="node default" transform="translate(134.8203125, 154)"><rect class="basic label-container" x="-53.609375" y="-17.999999523162842" width="107.21875" height="35.999999046325684"></rect><text y="0">--native</text></g>
+          <g class="node default" transform="translate(283.84375, 282.3017578125)"><rect class="basic label-container" x="-74.609375" y="-17.999999523162842" width="149.21875" height="35.999999046325684"></rect><text y="0">actions/cache</text></g></g></g></g></svg>
           <!-- end-route -->
         </div>
         <details>
           <summary data-t="mermaidSource"></summary>
           <pre><code class="language-mermaid">flowchart TD
-    X["xcodeproj"] --&gt; IDE["JobsOCBazel.xcodeproj"]
-    All["xcodeproj_all"] --&gt; IDE
+    X["--xcode"] --&gt; IDE["JobsOCBazel.xcodeproj"]
+    All["--xcode-all"] --&gt; IDE
     IDE --&gt; Demo["JobsOCBazel"]
     IDE --&gt; Tests["JobsOCNativeTests"]
     Tests --&gt; Libs["native_modules"]
+    N["--native"] --&gt; Demo
+    N --&gt; Libs
     Libs &lt;--&gt; Cache["actions/cache"]</code></pre>
         </details>
       </figure>
@@ -262,26 +268,31 @@
       <dd>
         <code>./build-ios.command</code>
         <code>./build-ios.command --quick</code>
+        <code>./build-ios.command --native</code>
+        <code>./build-ios.command --xcode</code>
+        <code>./build-ios.command --xcode-all</code>
       </dd>
       <dt data-t="componentCommands"></dt>
       <dd>
         <code>./bazelw run //:install_ocr</code>
         <code>./bazelw run //:prepare -- --no-repo-update</code>
         <code>./bazelw run //:verify</code>
-        <code>./bazelw build //:JobsBluetooth</code>
-        <code>./bazelw build //:all_modules</code>
+        <code>./bazelw build //JobsModules:JobsBluetooth</code>
+        <code>./bazelw build //JobsModules:all_modules</code>
         <code>./bazelw build //:assemble</code>
         <code>./bazelw run //:app</code>
         <code>./bazelw run //:tests</code>
       </dd>
       <dt data-t="nativeCommands"></dt>
       <dd>
-        <code>./bazelw build --config=ios //:native_modules</code>
+        <code>./bazelw build --config=ios //JobsModules:native_JobsAvatarInitials</code>
+        <code>./bazelw build --config=ios //JobsModules:native_modules</code>
         <code>./bazelw test --config=ios //:JobsOCNativeTests</code>
         <code>./bazelw build --config=ios //:JobsOCBazel</code>
         <code>./bazelw run //:xcodeproj</code>
         <code>./bazelw run //:xcodeproj_all</code>
       </dd>
+      <dt>CI</dt><dd data-t="nativeCI"></dd>
       <dt data-t="cacheScope"></dt><dd data-t="cacheNote"></dd>
     </dl>
   </section>

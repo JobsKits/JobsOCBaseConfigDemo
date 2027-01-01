@@ -298,13 +298,15 @@ NS_INLINE BOOL isFullScreen(void){
      * iPhone 16 Pro Max                  1320 × 249       83
      * ------------------------------------------------------------------
  */
-#pragma mark —— 屏幕二维长宽数据输出
-NS_INLINE CGSize JobsMainScreen(void){
-    return jobsScreenBoundsForView(nil).size;
-}
-#pragma mark —— 屏幕Frame数据输出
+#pragma mark —— 当前窗口布局尺寸
 NS_INLINE CGRect MainScreenFrame(void){
-    return jobsScreenBoundsForView(nil);
+    // 分屏和浮动窗口不会占满物理屏幕。窗口尚未就绪时沿用原有回退。
+    UIWindow *window = jobsGetMainWindowWithSize();
+    return window ? window.bounds : jobsScreenBoundsForView(nil);
+}
+
+NS_INLINE CGSize JobsMainScreen(void){
+    return MainScreenFrame().size;
 }
 #pragma mark —— 横屏判定
 #warning 横屏的时候，较之于竖屏，宽高会互换
@@ -317,11 +319,13 @@ NS_INLINE CGFloat JobsMainScreen_HEIGHT(void){
 }
 /// 寻找此设备真正的高
 NS_INLINE CGFloat JobsDeviceRealHeight(void){
-    return MAX(JobsMainScreen_WIDTH(), JobsMainScreen_HEIGHT());
+    CGSize size = jobsScreenBoundsForView(nil).size;
+    return MAX(size.width, size.height);
 }
 /// 寻找此设备真正的宽
 NS_INLINE CGFloat JobsDeviceRealWidth(void){
-    return MIN(JobsMainScreen_WIDTH(), JobsMainScreen_HEIGHT());
+    CGSize size = jobsScreenBoundsForView(nil).size;
+    return MIN(size.width, size.height);
 }
 #pragma mark —— 【全局比例尺】
 /// 基准设计尺寸
@@ -334,11 +338,11 @@ NS_INLINE CGFloat JobsDeviceRealWidth(void){
 #endif
 /// 宽度适配（基于设计稿宽度）
 static inline CGFloat ScaleW(CGFloat value) {
-    return value * (jobsScreenBoundsForView(nil).size.width / JobsDesignWidth);
+    return value * (JobsMainScreen_WIDTH() / JobsDesignWidth);
 }
 /// 高度适配（基于设计稿高度）
 static inline CGFloat ScaleH(CGFloat value) {
-    return value * (jobsScreenBoundsForView(nil).size.height / JobsDesignHeight);
+    return value * (JobsMainScreen_HEIGHT() / JobsDesignHeight);
 }
 /// https://www.strerr.com/screen.html
 /// 屏幕像素标准转化：输入原型图上的宽和高，对外输出App对应的移动设备的真实宽高
@@ -350,14 +354,14 @@ static inline CGFloat ScaleH(CGFloat value) {
  */
 /// 以 375pt 作为设计稿宽度基准（自动取短边）
 NS_INLINE CGFloat JobsWidth(CGFloat designWidth) {
-    CGSize screenSize = jobsScreenBoundsForView(nil).size;
+    CGSize screenSize = JobsMainScreen();
     CGFloat screenShortSide = MIN(screenSize.width, screenSize.height);
     static const CGFloat baseWidth = 375.0;
     return (screenShortSide / baseWidth) * designWidth;
 }
 /// 以 812pt 作为设计稿高度基准（自动取长边）
 NS_INLINE CGFloat JobsHeight(CGFloat designHeight) {
-    CGSize screenSize = jobsScreenBoundsForView(nil).size;
+    CGSize screenSize = JobsMainScreen();
     CGFloat screenLongSide = MAX(screenSize.width, screenSize.height);
     static const CGFloat baseHeight = 812.0;
     return (screenLongSide / baseHeight) * designHeight;
@@ -365,44 +369,18 @@ NS_INLINE CGFloat JobsHeight(CGFloat designHeight) {
 /// 按照设计稿宽度做等比例缩放（支持横屏）
 /// 需要等视图加载后调用（不能在 App 启动太早的阶段）
 NS_INLINE CGFloat JobsSafeWidth(CGFloat designWidth) {
-    UIWindow *targetWindow = jobsGetMainWindow();
-    // iOS 13+ 使用 Scene 获取当前激活窗口
-    if (@available(iOS 13.0, *)) {
-        for (UIWindowScene *scene in UIApplication.sharedApplication.connectedScenes) {
-            if (scene.activationState == UISceneActivationStateForegroundActive) {
-                targetWindow = scene.windows.firstObject;
-                break;
-            }
-        }
-    }
+    UIWindow *targetWindow = jobsGetMainWindowWithSize();
     CGFloat safeWidth = targetWindow.safeAreaLayoutGuide.layoutFrame.size.width;
-    // fallback 防止获取失败时宽度为0
-    if (safeWidth <= 0) {
-        CGSize screenSize = jobsScreenBoundsForView(nil).size;
-        safeWidth = MIN(screenSize.width, screenSize.height); // 自动适配横竖屏
-    }
+    if (safeWidth <= 0) safeWidth = JobsMainScreen_WIDTH();
     static const CGFloat baseWidth = 430.0; // 以 iPhone 16 Pro Max 为设计基准
     return (safeWidth / baseWidth) * designWidth;
 }
 /// 按照设计稿宽度做等比例缩放（支持横屏）
 /// 需要等视图加载后调用（不能在 App 启动太早的阶段）
 NS_INLINE CGFloat JobsSafeHeight(CGFloat designHeight) {
-    UIWindow *targetWindow = jobsGetMainWindow();
-    // iOS 13+ 取当前活跃 Scene 的主窗口
-    if (@available(iOS 13.0, *)) {
-        for (UIWindowScene *scene in UIApplication.sharedApplication.connectedScenes) {
-            if (scene.activationState == UISceneActivationStateForegroundActive) {
-                targetWindow = scene.windows.firstObject;
-                break;
-            }
-        }
-    }
+    UIWindow *targetWindow = jobsGetMainWindowWithSize();
     CGFloat safeHeight = targetWindow.safeAreaLayoutGuide.layoutFrame.size.height;
-    // fallback 防止获取失败
-    if (safeHeight <= 0) {
-        CGSize screenSize = jobsScreenBoundsForView(nil).size;
-        safeHeight = MAX(screenSize.width, screenSize.height); // 横屏/竖屏都自动适配
-    }
+    if (safeHeight <= 0) safeHeight = JobsMainScreen_HEIGHT();
     static const CGFloat baseHeight = 932.0; // iPhone 16 Pro Max 高度为设计基准
     return (safeHeight / baseHeight) * designHeight;
 }

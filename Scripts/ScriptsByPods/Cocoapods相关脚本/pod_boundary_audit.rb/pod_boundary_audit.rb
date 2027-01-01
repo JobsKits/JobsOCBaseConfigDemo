@@ -248,7 +248,7 @@ require 'fileutils'
 require 'optparse'
 
 OPTIONS = {
-  root: File.expand_path('../../../../JobsByPods', __dir__),
+  root: File.expand_path('../../../../JobsModules', __dir__),
   report: File.expand_path('../../../../.项目相关报告/PodBoundaryAudit.md', __dir__),
   fix_safe_core_support_imports: false,
   dry_run: false
@@ -263,11 +263,11 @@ opts = OPTIONS.dup
 OptionParser.new do |parser|
   parser.banner = <<~TEXT
     用法：
-      ruby pod_boundary_audit.rb [--root JobsByPods] [--report .项目相关报告/PodBoundaryAudit.md]
+      ruby pod_boundary_audit.rb [--root JobsModules] [--report .项目相关报告/PodBoundaryAudit.md]
                                  [--fix-safe-core-support-imports] [--dry-run]
   TEXT
 
-  parser.on('--root PATH', '指定扫描根目录，默认 JobsByPods') do |value|
+  parser.on('--root PATH', '指定扫描根目录，默认 JobsModules') do |value|
     opts[:root] = value
   end
 
@@ -487,7 +487,7 @@ report_lines << '---'
 report_lines << ''
 report_lines << '## 🔥 <font id=前言>前言</font> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>'
 report_lines << ''
-report_lines << '这份报告用于审计 `JobsByPods` 下本地 Pod 的 `Core / Support` 边界是否符合当前约定：'
+report_lines << '这份报告用于审计 `JobsModules` 下本地 Pod 的 `Core / Support` 边界是否符合当前约定：'
 report_lines << ''
 report_lines << '- `Core` 是准备对外暴露的公开能力。'
 report_lines << '- `Support` 是只服务 `Core` 的内部辅助实现。'

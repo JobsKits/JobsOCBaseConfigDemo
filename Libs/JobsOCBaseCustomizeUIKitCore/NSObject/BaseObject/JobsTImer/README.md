@@ -57,7 +57,7 @@ JobsTimer *timer = jobsMakeTimer(^(JobsTimer * _Nullable timer) {
 
 ## <span id="jobs-toc-heading-5" data-jobs-toc="v2">四、同步边界 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-功能升级需要与 OC 新工程 `JobsByPods/JobsOCTimer@Pods/Core/JobsTimer/` 对照；只平移源码语义，不把本地 Pod 结构或依赖带回老工程。
+功能升级需要与 OC 新工程 `JobsModules/JobsOCTimer@Pods/Core/JobsTimer/` 对照；只平移源码语义，不把本地 Pod 结构或依赖带回老工程。
 
 ## <span id="jobs-toc-heading-6" data-jobs-toc="v2">五、验证 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

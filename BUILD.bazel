@@ -1,9 +1,11 @@
 load("//Bazel/OCR:defs.bzl", "jobs_ocr_ios")
 load("//Bazel/OCR:inputs.bzl", "jobs_ocr_inputs")
 load("//Bazel:commands.bzl", "workspace_tool")
-load("//Bazel:modules.bzl", "jobs_modules")
-load("//Bazel:native.bzl", "jobs_native_modules")
+load("//Bazel:modules.bzl", "jobs_assemble", "jobs_modules")
+load("//Bazel:native.bzl", "jobs_native_app", "jobs_native_libraries")
 load("//Bazel:registry.bzl", "MODULES")
+
+package(default_visibility = ["//JobsModules:__pkg__"])
 
 SDK = "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR"
 
@@ -20,4 +22,6 @@ workspace_tool(name = "tests")
 workspace_tool(name = "stability")
 
 jobs_modules(MODULES)
-jobs_native_modules(MODULES)
+jobs_assemble()
+jobs_native_libraries(MODULES)
+jobs_native_app()

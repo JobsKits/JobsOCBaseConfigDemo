@@ -10,6 +10,13 @@ window.JobsPhoneData = {
       "source": "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据、网络与文本/Demo@JobsRemoteKits/JobsRemoteDemoVC.m"
     },
     {
+      "id": "JobsBridgeDemoVC",
+      "title": "Unity · Web · Flutter",
+      "subtitle": "WKWebView · WebGL · Flutter Web",
+      "group": "数据、网络与文本",
+      "source": "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Section@数据、网络与文本/Demo@跨端交互/JobsBridgeDemoVC/JobsBridgeDemoVC.m"
+    },
+    {
       "id": "JobsRustOCRDemoVC",
       "title": "Rust 离线 OCR",
       "subtitle": "OCR：所有识别均在本机完成",

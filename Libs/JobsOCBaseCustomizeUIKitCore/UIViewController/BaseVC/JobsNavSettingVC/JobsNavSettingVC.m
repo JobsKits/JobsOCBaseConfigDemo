@@ -149,17 +149,21 @@
         @jobs_strongify(self)
         if (!self) return;
         [super viewWillLayoutSubviews];
-        /// 侧置状态栏下，GK 的竖屏计算可能把较大的侧边安全区叠到顶部。
-        if (!self.gk_NavBarInit || self.traitCollection.userInterfaceIdiom != UIUserInterfaceIdiomPhone) {
-            return;
-        }
+        if (!self.gk_NavBarInit) return;
+        GKCustomNavigationBar *bar = self.gk_navigationBar;
+        if (bar.superview != self.view || bar.gk_nonFullScreen) return;
         UIEdgeInsets safe = self.view.safeAreaInsets;
+        /// iPad 窗口的状态栏与窗口控制区高度由当前视图决定。
+        if (self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiomPad) {
+            CGFloat height = safe.top + UIDevice.navBarHeight;
+            if (fabs(CGRectGetHeight(bar.bounds) - height) > 0.5) {
+                bar.byHeight(height);
+            };return;
+        }
+        if (self.traitCollection.userInterfaceIdiom != UIUserInterfaceIdiomPhone) return;
+        /// 侧置状态栏下，GK 的竖屏计算可能把较大的侧边安全区叠到顶部。
         CGFloat side = MAX(safe.left, safe.right);
         if (side <= safe.top || safe.left == safe.right) {
-            return;
-        }
-        GKCustomNavigationBar *bar = self.gk_navigationBar;
-        if (bar.superview != self.view || bar.gk_nonFullScreen) {
             return;
         }
         CGFloat contentHeight = [self gk_isLandscape] ? UIDevice.navBarHeight : UIDevice.navBarHeightForPortrait;

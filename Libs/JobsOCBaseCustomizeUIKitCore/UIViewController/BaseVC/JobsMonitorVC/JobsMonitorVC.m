@@ -169,8 +169,7 @@
 }
 #pragma clang diagnostic pop
 /// 当前控制器支持的屏幕旋转方向（在具体的控制器子类进行覆写）
-/// iPad设备上，默认返回值UIInterfaceOrientationMaskAllButUpSideDwon
-/// iPhone设备上，默认返回值是UIInterfaceOrientationMaskAll
+/// iPad 与宿主的四方向声明保持一致。
 - (UIInterfaceOrientationMask)supportedInterfaceOrientations {
     JobsRetUIInterfaceOrientationMaskByVoidBlock action = ((JobsRetUIInterfaceOrientationMaskByVoidBlock (*)(__typeof__(self), SEL))JobsBlockInstanceMethodIMP(JobsMonitorVC.class, @selector(jobsSupportedInterfaceOrientations)))(self, @selector(jobsSupportedInterfaceOrientations));
     return action ? action() : (UIInterfaceOrientationMask){0};
@@ -181,7 +180,9 @@
     return ^UIInterfaceOrientationMask{
         @jobs_strongify(self)
         if (!self) return (UIInterfaceOrientationMask){0};
-        return UIInterfaceOrientationMaskAllButUpsideDown;
+        return self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiomPad
+            ? UIInterfaceOrientationMaskAll
+            : UIInterfaceOrientationMaskAllButUpsideDown;
     };
 }
 /// 设置进入界面默认支持的方向

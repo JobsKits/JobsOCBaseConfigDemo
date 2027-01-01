@@ -21,7 +21,7 @@
 
 > 当前总行数：28（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-本目录是当前工程的确定性测试计划。正常使用只需启动[上级巡检脚本](../【MacOS】🧪iOS自动巡检.command)，选择平台、设备和“完整清单”，无需手填页面名、类名、坐标或测试文字。iPhone 真机和 iOS 模拟器共用场景协议，按各自实际可用的编译模块和硬件条件形成计划。
+本目录是当前工程的确定性测试计划。正常使用只需启动[上级巡检脚本](../【MacOS】🧪iOS自动巡检.command)，选择平台、设备和“完整清单”，无需手填页面名、类名、坐标或测试文字。iPhone、iPad 真机和 iOS 模拟器共用场景协议，按各自实际可用的编译模块和硬件条件形成计划。
 
 ## 一、<span id="files">文件与覆盖口径</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
@@ -41,7 +41,7 @@
 ## 二、<span id="run">运行与结果</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 - 先在 [**Xcode**](https://developer.apple.com/xcode/) 用 Debug 配置重新运行当前主工程，安装包含测试接入的 App。Release 和普通启动不激活测试路由；旧 App 缺少就绪标记时测试会失败并提示重跑主工程。
-- 双击上级 `.command`，选择“模拟器”或“iPhone 真机”，再选已安装该 App 的设备，使用“完整清单”。真机仍按主教程处理 Runner 签名，流程不要求抄填 Team ID。
+- 双击上级 `.command`，选择“模拟器”或“iPhone 或 iPad 真机”，再选已安装该 App 的设备，使用“完整清单”。真机仍按主教程处理 Runner 签名，流程不要求抄填 Team ID。
 - 页面分别生成独立 XCTest 方法。一个场景失败不会被随后成功覆盖；批次中断后只尝试从未开始的场景。若新批次没有推进，停止启动 Runner，并把剩余场景保留为未测试。
 - 预算按单场景约束，不会因为前几个页面耗尽随机探索总步数便丢掉后续页面。系统 API 内部等待仍可能超过代码检查点，另有 XCTest 执行超时。
 - 到本包 `Reports/本轮目录/` 先看 `CoverageReport.txt` 与 `总览.txt`，再查看 `CoverageReport.json`、`CoverageManifest.json`、`CoverageEvents.jsonl` 以及各批的 `events.jsonl`、退出状态和 `.xcresult`。没有最终报告或全量通过标记时，不能算完成。

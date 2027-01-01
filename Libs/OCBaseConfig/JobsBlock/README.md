@@ -55,7 +55,7 @@
 | 首页 | [https://example.local/JobsBlock](https://example.local/JobsBlock) |
 | 许可证 | `MIT / LICENSE` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
-| podspec | `JobsByPods/JobsBlock@Pods/JobsBlock.podspec` |
+| podspec | `JobsModules/JobsBlock@Pods/JobsBlock.podspec` |
 | source | `{ :path => '.' }` |
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

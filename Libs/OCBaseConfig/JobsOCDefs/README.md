@@ -43,7 +43,7 @@
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、Pod 定位 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-补充描述：JobsOCDefs provides shared macros, constants and base definitions.
+[布局尺寸](./Core/MacroDef_Others/MacroDef_Size.h)提供常量和尺寸换算。iPad 分屏或缩放窗口后，JobsMainScreen 和比例换算按前台窗口计算。JobsSafeWidth 与 JobsSafeHeight 读取该窗口的安全区，JobsDeviceRealWidth 与 JobsDeviceRealHeight 仍返回物理屏幕的短边和长边。
 
 
 全局语言由 App 设置统一选择：跟随系统、简体中文、繁体中文、藏文、英文、日文、法文、西班牙文、德文、俄罗斯文、韩文，保留既有菲律宾语。`AppLanguage` 旧枚举值保持不变，新语种追加，避免已有语言偏好被错读。页面通过 `LanMgr.languageCodeByAppLanguage(...)` 与 `LanMgr.localStringByKey(...)` 消费当前语言，切换后沿用现有全局语言通知刷新。
@@ -58,7 +58,7 @@
 | 首页 | [https://example.local/JobsOCDefs](https://example.local/JobsOCDefs) |
 | 许可证 | `MIT / LICENSE` |
 | 作者 | `Jobs / lg295060456@gmail.com` |
-| podspec | `JobsByPods/JobsOCDefs@Pods/JobsOCDefs.podspec` |
+| podspec | `JobsModules/JobsOCDefs@Pods/JobsOCDefs.podspec` |
 | source | `{ :path => '.' }` |
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

@@ -359,8 +359,8 @@ module JobsProjectMembership
     if File.file?(pods_path)
       pods = JSON.parse(capture!('/usr/bin/plutil', '-convert', 'json', '-o', '-', pods_path))
       results << validate(root, pods, tracked, source_root: 'Pods', include_automatic: true,
-                          include_build_phases: true, only_roots: ['JobsByPods/', 'Libs/'],
-                          exclude_roots: ['JobsByPods/ManualByOCPods@Pods/'])
+                          include_build_phases: true, only_roots: ['JobsModules/', 'Libs/'],
+                          exclude_roots: ['JobsModules/ManualByOCPods@Pods/'])
     end
     checked = results.sum { |result| result.fetch('checked') }
     explicit = results.sum { |result| result.fetch('checked_explicit') }

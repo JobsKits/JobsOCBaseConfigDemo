@@ -13,7 +13,7 @@ _NATIVE = [
     "JobsStringUtils",
 ]
 
-def jobs_native_modules(registry):
+def jobs_native_libraries(registry):
     """Use each checkout's verified registry, excluding test fixtures and SwiftPM shim headers."""
     targets = []
     for name in _NATIVE:
@@ -48,6 +48,11 @@ def jobs_native_modules(registry):
         srcs = targets,
         tags = ["manual"],
     )
+
+def jobs_native_app(package = ""):
+    """Keep the sample and test labels at the workspace root for both layouts."""
+    targets = [package + ":native_" + name for name in _NATIVE]
+    avatar = package + ":native_JobsAvatarInitials"
     objc_library(
         name = "JobsOCNativeTestCases",
         srcs = ["//Bazel:JobsOCNativeTests.m"],
@@ -66,7 +71,7 @@ def jobs_native_modules(registry):
         name = "AvatarDemo",
         sdk_frameworks = ["CoreGraphics"],
         srcs = ["//Bazel:App/AvatarDemo.m"],
-        deps = [":native_JobsAvatarInitials"],
+        deps = [avatar],
         tags = ["manual"],
     )
     ios_application(
@@ -81,7 +86,7 @@ def jobs_native_modules(registry):
     )
     # Keep the standalone app independent of test-only code in both views.
     for name, roots, focus in [
-        ("xcodeproj", [":JobsOCBazel"], [":JobsOCBazel", ":AvatarDemo", ":native_JobsAvatarInitials"]),
+        ("xcodeproj", [":JobsOCBazel"], [":JobsOCBazel", ":AvatarDemo", avatar]),
         ("xcodeproj_all", [":JobsOCBazel", ":JobsOCNativeTests"], []),
     ]:
         xcodeproj(
@@ -92,4 +97,13 @@ def jobs_native_modules(registry):
             focused_targets = focus,
             tags = ["manual"],
             top_level_targets = roots,
+        )
+
+def jobs_module_aliases(registry, package):
+    """Expose identical module labels in // and //JobsModules without duplicate actions."""
+    for name in registry.keys() + ["all_modules", "native_modules"] + ["native_" + name for name in _NATIVE]:
+        native.alias(
+            name = name,
+            actual = package + ":" + name,
+            tags = ["manual"],
         )
