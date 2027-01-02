@@ -25,6 +25,7 @@
 		15134125EF0ACDFA54A449CD /* Pods-TelegramOCKitDemo.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TelegramOCKitDemo.debug.xcconfig"; path = "Target Support Files/Pods-TelegramOCKitDemo/Pods-TelegramOCKitDemo.debug.xcconfig"; sourceTree = "<group>"; };
 		1D7A36FBEA3873A01125DC69 /* LabCatalog.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = LabCatalog.h; path = App/LabCatalog/LabCatalog.h; sourceTree = "<group>"; };
 		276894E56F4D5807D10141A6 /* libPods-TelegramOCKitDemo.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-TelegramOCKitDemo.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		2F96B7CE262B48C57C6189D1 /* TelegramOCPods.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Pods/TelegramOCPods.xcodeproj; sourceTree = "<group>"; };
 		34888600D942EFBC7AA61B99 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		3C90BEAA952E8DE8F132C909 /* LabScene.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = LabScene.m; path = App/LabScene/LabScene.m; sourceTree = "<group>"; };
 		49CD5FA045636A3B209678E7 /* Registry.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = Registry.m; path = App/LabDraw/Registry.m; sourceTree = "<group>"; };
@@ -179,6 +180,7 @@
 				E6A66ED21037DABA8E124533 /* Podfile */,
 				911716CF6DA1F4B729915D9F /* Podfile.deps */,
 				AEF40F93BFCBA572D1EC0C87 /* Resources */,
+				2F96B7CE262B48C57C6189D1 /* TelegramOCPods.xcodeproj */,
 				75E66AC0AF3BC3DBAAEDDA06 /* Pods */,
 			);
 			sourceTree = "<group>";

@@ -53,6 +53,7 @@
 | 入口与代码位置 | 默认行为与生命周期 | 持久化、差异与验证 |
 | --- | --- | --- |
 | [JobsOCWithTelegram.xcworkspace](../JobsOCWithTelegram.xcworkspace/contents.xcworkspacedata) | 在 Xcode 选择 JobsOCBaseConfigDemo 或 TelegramOCKitDemo，分别启动和退出 | Xcode 记住最近选择。应用沙盒独立，稳定应用使用 [JobsOCModules](../JobsOCModules/README.md)。 |
+| [项目入口](../项目入口/) | 聚合工作区默认列在菜单首位。两个独立入口各含工作区和工程，Finder 和 Sourcetree 用 fzf 单选，取消不打开。 | 相对链接不保存偏好。Xcode 维护窗口状态。[索引校验](../TelegramBazel/verify.rb)核对两个顶层应用及各自 Pods 子工程。菜单另由 Jobs 本机工具部署，需安装 fzf。自动验收覆盖路径与 Scheme，首次终端授权需在实际 Mac 核实。 |
 | [TelegramOCKit](../TelegramOCKit/README.md) | 默认列出 57 个可运行示例，其余为研究索引。切换示例只改变演示内容 | 独立 Podfile.lock 固定组件。空缓存禁网安装和模拟器 171 组输入已验。未验证真机。 |
 | [//TelegramBazel:assemble](../TelegramBazel/BUILD.bazel) | 在临时目录安装和构建，结束后清理副本 | Bazel 保留模拟器 App。工作区检查见 [verify.rb](../TelegramBazel/verify.rb)，持续构建见 [工作流](../.github/workflows/build_simulator_app.yml)。 |
 | [安装和更新选择器](../Scripts/ScriptsByPods/jobs_pod_targets.rb/README.md) | 交互默认全部，先演示、再原工程。单应用保持原路径。Esc 取消 | 不保存选择。自动构建用 JOBS_POD_SCOPE 固定范围，fzf 异常停止。 |

@@ -85,6 +85,7 @@
 		2878F02F869EC256676A8370 /* Pods-JobsOCBaseConfigDemo.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JobsOCBaseConfigDemo.debug.xcconfig"; path = "Target Support Files/Pods-JobsOCBaseConfigDemo/Pods-JobsOCBaseConfigDemo.debug.xcconfig"; sourceTree = "<group>"; };
 		29B35FCECA5CB9D93EC9A419 /* JobsUIKitRegistrationTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JobsUIKitRegistrationTests.m; sourceTree = "<group>"; };
 		29ECB606BF5007B2DD499B66 /* JobsMarqueeViewStabilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JobsMarqueeViewStabilityTests.m; sourceTree = "<group>"; };
+		2AAB30F85085EF7171C6C28B /* Pods.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Pods/Pods.xcodeproj; sourceTree = "<group>"; };
 		334CF99DDFCA3454B0232D2C /* JobsSplashCacheFixture.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsSplashCacheFixture.h; sourceTree = "<group>"; };
 		39E4F12DEB9E15E064236DFE /* JobsBitsMonitorStabilityTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsBitsMonitorStabilityTests.h; sourceTree = "<group>"; };
 		3DA0276AA08762B091F13358 /* JobsWebSocketTransportFixture.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JobsWebSocketTransportFixture.m; sourceTree = "<group>"; };
@@ -1443,6 +1444,7 @@
 				0F8ABA7105684BB9AE67D7FA /* JobsOCWidgetShared */,
 				339D118F3B6C9408C88A7CA7 /* Scripts */,
 				C50913B42F85D89000F261DA /* Products */,
+				2AAB30F85085EF7171C6C28B /* Pods.xcodeproj */,
 				EA4E9321151D073227FB210E /* Pods */,
 				93091DF3A4BAECE6B7AEAD38 /* Frameworks */,
 				90CC8887322BCF0A0015632F /* 自动化测试 */,
