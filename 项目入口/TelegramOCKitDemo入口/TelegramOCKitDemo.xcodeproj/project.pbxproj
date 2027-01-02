@@ -227,7 +227,7 @@
 			minimizedProjectReferenceProxies = 0;
 			preferredProjectObjectVersion = 100;
 			productRefGroup = 6AD9C8B486C216CD6448246C /* Products */;
-			projectDirPath = "";
+			projectDirPath = "../../TelegramOCKitDemo";
 			projectRoot = "";
 			targets = (
 				0CEA8BB2EC840473EB4AE918 /* TelegramOCKitDemo */,

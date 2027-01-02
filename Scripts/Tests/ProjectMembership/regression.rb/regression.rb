@@ -325,7 +325,7 @@ Dir.mktmpdir('jobs-project-membership-') do |root|
   altered['objects']['target']['fileSystemSynchronizedGroups'] = ['app']
   assert.call(validate.call(altered).fetch('checked').zero?, '自动包含组的排除清单被误当启用源码')
 
-  project_dir = File.join(root, 'JobsOCBaseConfigDemo.xcodeproj')
+  project_dir = File.join(root, '项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj')
   FileUtils.mkdir_p(project_dir)
   File.write(File.join(project_dir, 'project.pbxproj'), JSON.generate(project))
   validator = File.expand_path('../validate_membership.rb/validate_membership.rb', __dir__)

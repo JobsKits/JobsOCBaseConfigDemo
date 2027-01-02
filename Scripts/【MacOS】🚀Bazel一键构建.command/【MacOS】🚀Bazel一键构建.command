@@ -543,7 +543,7 @@ show_script_intro_and_wait() {
     case "$mode" in
         quick) message 32 '快速构建只编译宿主，复用当前 OCR 和 Pods。' ;;
         native) message 32 '编译原生 Objective-C 组件和独立模拟器示例 App，复用本地磁盘缓存。' ;;
-        xcode|xcode-all) message 32 '生成独立的 JobsOCBazel.xcodeproj，会覆盖对该工程的手动修改，保留原工作区。' ;;
+        xcode|xcode-all) message 32 '生成独立的 项目入口/JobsOCBaseConfigDemo入口/JobsOCBazel.xcodeproj，会覆盖对该工程的手动修改，保留原工作区。' ;;
         full) message 32 '安装 iOS OCR（旧产物会备份），运行 pod install 及原钩子，从同一次构建导出 App 和组件。' ;;
     esac
     message 32 'Ctrl+C 取消。阶段日志写入系统临时目录，终端显示构建结果和日志路径。'
@@ -611,7 +611,7 @@ main() {
                 print -r -- '默认依次安装 OCR、准备 Pods、从一次工作区构建导出模拟器 App 与组件。'
                 print -r -- '--quick      仅编译宿主 App，适合依赖未变时使用。'
                 print -r -- '--native     编译原生 Objective-C 组件和独立模拟器示例 App。'
-                print -r -- '--xcode      生成聚焦头像示例的 JobsOCBazel.xcodeproj。'
+                print -r -- '--xcode      生成聚焦头像示例的 项目入口/JobsOCBaseConfigDemo入口/JobsOCBazel.xcodeproj。'
                 print -r -- '--xcode-all  在同一工程中展示全部原生组件和测试。'
                 print -r -- '--yes        跳过本入口的回车确认，保留 Podfile 自身的交互策略。'
                 return 0 ;;

@@ -54,7 +54,7 @@ module JobsStabilitySources
     files = folders.flat_map do |folder|
       Dir.glob(File.join(folder, '**', "*.{#{SOURCE_EXTENSIONS}}"))
     end
-    files += %w[Podfile Podfile.deps Podfile.lock JobsAppIconRibbon.config JobsOCBaseConfigDemo.xcodeproj/project.pbxproj Pods/Pods.xcodeproj/project.pbxproj Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_audit.rb/baseline.json].map do |path|
+    files += %w[Podfile Podfile.deps Podfile.lock JobsAppIconRibbon.config 项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj/project.pbxproj Pods/Pods.xcodeproj/project.pbxproj Scripts/ScriptsByPods/自动化测试相关脚本/jobs_pods_stability_audit.rb/baseline.json].map do |path|
       File.join(root, path)
     end
     files += Dir.glob(File.join(root, 'Scripts/ScriptsByPods', '自动化测试相关脚本', 'jobs_pods_stability_{verify,audit}.rb', '**', '*.rb'))

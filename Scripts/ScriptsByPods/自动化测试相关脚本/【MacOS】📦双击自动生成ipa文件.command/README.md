@@ -100,7 +100,7 @@ flowchart TD
 ## <span id="jobs-toc-heading-7" data-jobs-toc="v2">六、核心动作 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 1. 解析命令行参数。
-2. 定位脚本目录和主工程 `.xcodeproj` / `.xcworkspace`。
+2. 从脚本目录向上定位仓库，优先使用 `项目入口/JobsOCBaseConfigDemo入口/` 下主应用的工作区，其次是同名工程。
 3. 读取 `xcodebuild -list` 输出并筛选 Scheme。
 4. 优先自动选择与工程同名的主 Scheme，必要时用 `fzf` 选择。
 5. 通过 `xcodebuild -showBuildSettings` 定位 `.app` 输出路径。

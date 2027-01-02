@@ -108,7 +108,7 @@ Understand Anything 会把源码关系整理为持久化知识图谱，适合查
 | --- | --- |
 | macOS + zsh | `.command` 使用 zsh 语法 |
 | Codex CLI | 脚本通过 `codex` 命令启动会话 |
-| Xcode 工程 | 根目录第一层包含 `.xcworkspace` 或 `.xcodeproj` |
+| Xcode 工程 | 优先读取 `项目入口/` 及其 `*入口` 子目录，兼容根目录直接放置的 Xcode 包 |
 | 网络 | 首次安装或升级 Understand Anything 时需要 |
 | 授权 | 只分析 Jobs 自有、开源许可或明确授权源码 |
 
@@ -150,7 +150,7 @@ curl --version
 
 2、从脚本当前目录开始，最多向上检查八层。
 
-3、每层只查看直属的 `.xcworkspace` 和 `.xcodeproj`，不递归进入 Pods 或子工程。
+3、有 `项目入口/` 时仅检查其中的聚合与独立入口，否则每层只查看直属的 `.xcworkspace` 和 `.xcodeproj`，不递归进入 Pods 或子工程。
 
 4、命中后列出工程包，由用户确认。
 
@@ -306,7 +306,7 @@ Codex 在会话启动时发现 Skills。安装或升级发生在当前会话之�
 
 ### <span id="jobs-toc-heading-34" data-jobs-toc="v2">11.1、为什么找不到工程 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-- 根目录第一层没有 `.xcworkspace` 或 `.xcodeproj`。
+- 项目入口或根目录中没有 `.xcworkspace` 或 `.xcodeproj`。
 - 传入的是源码子目录，不是工程根目录。
 - 工程包尚未生成或被移动。
 - 目标是纯 Package / 非 Xcode 工程，本脚本的定位策略不适用。

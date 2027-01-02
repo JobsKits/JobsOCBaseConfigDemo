@@ -7,4 +7,5 @@ node_modules
 ios/Pods
 macos/Pods
 .jobs-bazel-cache
-JobsOCBazel.xcodeproj
+项目入口/JobsOCBaseConfigDemo入口
+TelegramOCKitDemo/Pods

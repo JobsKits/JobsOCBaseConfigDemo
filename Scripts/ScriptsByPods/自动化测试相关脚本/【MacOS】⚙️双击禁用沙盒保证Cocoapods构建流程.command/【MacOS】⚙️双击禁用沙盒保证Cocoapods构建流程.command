@@ -500,7 +500,20 @@ resolve_project_path() {
 
 # ✅ 识别 xcodeproj
 find_or_prompt_xcodeproj() {
-  XCODEPROJ=$(find "$PROJECT_DIR" -maxdepth 1 -name "*.xcodeproj" | head -n 1)
+  local candidate="$PROJECT_DIR"
+  while [[ "$candidate" != / ]]; do
+    local host="$candidate/项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj"
+    if [[ -f "$host/project.pbxproj" ]]; then
+      PROJECT_DIR="$candidate"
+      XCODEPROJ="$host"
+      break
+    fi
+    [[ ! -e "$candidate/.git" ]] || break
+    candidate="${candidate:h}"
+  done
+  if [[ -z "${XCODEPROJ:-}" ]]; then
+    XCODEPROJ=$(find "$PROJECT_DIR" -maxdepth 1 -name "*.xcodeproj" | head -n 1)
+  fi
 
   if [[ -z "$XCODEPROJ" ]]; then
     error_echo "❌ 未找到 .xcodeproj 文件，请手动拖入"

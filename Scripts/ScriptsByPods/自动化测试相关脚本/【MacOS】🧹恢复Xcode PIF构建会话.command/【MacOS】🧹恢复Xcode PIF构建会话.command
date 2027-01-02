@@ -851,9 +851,19 @@ recover_build_services_when_idle() {
     recover_idle_build_services 0
   done
 }
-# 解析工程根目录下唯一或排序最靠前的工作区。
+# 优先验证宿主工作区，非分层工程保留原来的查找方式。
 resolve_workspace_path() {
   local workspace_count
+  local host="${PROJECT_ROOT}/项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcworkspace"
+  if [[ -d "${PROJECT_ROOT}/项目入口" ]]; then
+    WORKSPACE_PATH="$host"
+    [[ -f "$host/contents.xcworkspacedata" ]] || {
+      warn_message "未找到宿主工作区：$host"
+      return 1
+    }
+    log_message "待验证工作区：$host"
+    return 0
+  fi
   WORKSPACE_PATH="$(/usr/bin/find "${PROJECT_ROOT}" -maxdepth 1 -type d -name '*.xcworkspace' -print | /usr/bin/sort | /usr/bin/head -n 1)"
   workspace_count="$(/usr/bin/find "${PROJECT_ROOT}" -maxdepth 1 -type d -name '*.xcworkspace' -print | /usr/bin/wc -l | /usr/bin/tr -d ' ')"
 

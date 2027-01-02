@@ -22,10 +22,10 @@
 
 ```sh
 (cd TelegramOCKitDemo && pod install --deployment)
-open JobsOCWithTelegram.xcworkspace
+open 项目入口/JobsOCWithTelegram.xcworkspace
 ```
 
-选择 `TelegramOCKitDemo` Scheme 与 iOS 15 或更新的运行目标。只看演示时，也可单独打开 `TelegramOCKitDemo/TelegramOCKitDemo.xcworkspace`。在列表中搜索 `ComponentFlow`，依次选择横排、竖排、叠放，比较 184 × 40、72 × 103 和 72 × 40 点的内容尺寸。然后用 `MosaicLayout` 比较 2 至 4 张图的拼图排布。
+选择 `TelegramOCKitDemo` Scheme 与 iOS 15 或更新的运行目标。只看演示时，也可单独打开 `项目入口/TelegramOCKitDemo入口/TelegramOCKitDemo.xcworkspace`。在列表中搜索 `ComponentFlow`，依次选择横排、竖排、叠放，比较 184 × 40、72 × 103 和 72 × 40 点的内容尺寸。然后用 `MosaicLayout` 比较 2 至 4 张图的拼图排布。
 
 在启动参数中加入 `-LabChecks YES` 遍历 57 个入口的三个选项。iPad 可加 `-LabModule MosaicLayout` 直接定位，或以 `-LabFlow YES` 检查典型导航流程。 自动扫描不覆盖手势触摸、系统权限与真机传感器行为。
 

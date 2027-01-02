@@ -26,7 +26,7 @@ build/
 # Xcode shared schemes
 *.xcscheme
 # 保留主工程共享方案，确保协作者能按相同方案构建。
-!JobsOCBaseConfigDemo.xcodeproj/xcshareddata/xcschemes/JobsOCBaseConfigDemo.xcscheme
+!/项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj/xcshareddata/xcschemes/JobsOCBaseConfigDemo.xcscheme
 
 # Build products
 *.a
@@ -101,8 +101,8 @@ graphify-out/
 
 # Generated native simulator project and local Bazel action cache.
 /.jobs-bazel-cache/
-/JobsOCBazel.xcodeproj/
+/项目入口/JobsOCBaseConfigDemo入口/JobsOCBazel.xcodeproj/
 
 # 独立演示的锁文件与共享 Scheme。
 !/TelegramOCKitDemo/Podfile.lock
-!/TelegramOCKitDemo/TelegramOCKitDemo.xcodeproj/xcshareddata/xcschemes/TelegramOCKitDemo.xcscheme
+!/项目入口/TelegramOCKitDemo入口/TelegramOCKitDemo.xcodeproj/xcshareddata/xcschemes/TelegramOCKitDemo.xcscheme

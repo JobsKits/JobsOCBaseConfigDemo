@@ -707,7 +707,7 @@ end
 
 if %w[all app].include?(options[:phase]) && passed
   options[:configurations].each do |configuration|
-    ok = execute.call('app', 'JobsOCBaseConfigDemo', configuration, ['-workspace', 'JobsOCBaseConfigDemo.xcworkspace', '-scheme', 'JobsOCBaseConfigDemo', '-destination', 'generic/platform=iOS Simulator'] + build_base.call(configuration) + ['build'])
+    ok = execute.call('app', 'JobsOCBaseConfigDemo', configuration, ['-workspace', '项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcworkspace', '-scheme', 'JobsOCBaseConfigDemo', '-destination', 'generic/platform=iOS Simulator'] + build_base.call(configuration) + ['build'])
     passed = false unless ok
   end
 end

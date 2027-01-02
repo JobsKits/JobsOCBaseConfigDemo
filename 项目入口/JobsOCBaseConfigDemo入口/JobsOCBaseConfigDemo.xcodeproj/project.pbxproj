@@ -2467,7 +2467,7 @@
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C55C795E2E16748E00B56985 /* Products */;
-			projectDirPath = "";
+			projectDirPath = "../..";
 			projectReferences = (
 				{
 					ProductGroup = C5FA6B1930D169B200BF59F4 /* Products */;

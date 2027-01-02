@@ -526,6 +526,16 @@ is_inside_xcodeproj_bundle_workspace() {
 
 pick_project_in_dir() {
   local base_dir="$1"
+  setopt local_options null_glob
+  local host="$base_dir/项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo"
+  if [[ -d "$base_dir/项目入口" ]]; then
+    if [[ -d "$host.xcworkspace" ]]; then
+      print -r -- "$host.xcworkspace"
+    elif [[ -d "$host.xcodeproj" ]]; then
+      print -r -- "$host.xcodeproj"
+    fi
+    return 0
+  fi
 
   local candidates=()
   local p

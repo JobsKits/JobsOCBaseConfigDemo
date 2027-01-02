@@ -98,7 +98,7 @@ end
 # 直接检查工程声明，避免递归展开到数千个目录后才在 PCH 超时。
 def verify_integrated_headers(root)
   app = 'JobsOCBaseConfigDemo'
-  project = File.join(root, "#{app}.xcodeproj/project.pbxproj")
+  project = File.join(root, "项目入口", "#{app}入口", "#{app}.xcodeproj/project.pbxproj")
   data, error, status = Open3.capture3('/usr/bin/plutil', '-convert', 'json', '-o', '-', project)
   check(status.success?, "Cannot read header settings: #{error}")
   objects = JSON.parse(data).fetch('objects')

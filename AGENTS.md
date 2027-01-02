@@ -27,7 +27,7 @@
 1. 每次改动项目代码，都在同一任务内检查 `git status --short`、`git diff --name-status`、`git diff --cached --name-status` 及未跟踪文件。跨版本使用明确的基线与目标提交，必要时通过 `git log -p -- 路径` 查清原因。保留用户已有改动。
 2. 从变更定位消费方及[官网](./.官网/index.html)中对应的入口、示例、数据、评分、图表或说明，仅同步受影响部分并逐项复验。内部调整没有改变公开事实时记录核对依据，无须全站重审或改日期。
 3. 页面、入口、默认项、资源或行为改变时同步[资产盘点](./.项目相关报告/App骨架功能盘点.md)。按需求对齐原地交互和返回路径，保持项目全名及分支可识别，核对窄屏、桌面、浅色与深色。区分网页模拟、源码可见、模拟器及真机实测。
-4. 脚本、安装模式和构建阶段改变时，对照 [Podfile](./Podfile)、[依赖声明](./Podfile.deps)、[工程配置](./JobsOCBaseConfigDemo.xcodeproj/project.pbxproj)、[脚本入口](./Scripts/ScriptsByPods/README.md) 和根说明的「特色一览」。分开核对安装、更新和各自完整与精简分支。
+4. 脚本、安装模式和构建阶段改变时，对照 [Podfile](./Podfile)、[依赖声明](./Podfile.deps)、[工程配置](./项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj/project.pbxproj)、[脚本入口](./Scripts/ScriptsByPods/README.md) 和根说明的「特色一览」。分开核对安装、更新和各自完整与精简分支。
 
 ## 二、<span id="structure">目录与双仓边界</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 

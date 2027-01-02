@@ -53,7 +53,7 @@
 | `Name` | 本工程的巡检显示名称 | 核对终端最终计划中的测试对象 |
 | `Project` | 本工程标识 | 随 `参数.txt` 保存，区分不同工程的报告 |
 | `BundleID` | 设备中待测 App 的身份 | 与本工程主 App 的 Bundle Identifier 保持一致 |
-| `HostProject` | 当前主 App 的 `.xcodeproj` 文件夹名 | 相对本工程根目录定位，用于精确读取主 App 的 Debug 签名；工程改名时同步更新 |
+| `HostProject` | 当前主 App 的 `.xcodeproj` 文件夹名 | 在 `项目入口/应用名入口/` 定位，用于精确读取主 App 的 Debug 签名；工程改名时同步更新 |
 | `HostTarget` | 当前主 App 的 Target 名称 | 限定签名来源，排除扩展和测试 Target；Target 改名时同步更新 |
 | `DevelopmentTeam` | 真机 Runner 团队的高级覆盖值，可留空 | `--team` 优先，其次本字段；未指定时自动识别当前工程主 App 的 Debug 签名配置，唯一项直接复用，多项用菜单选择 |
 | `RunnerBundleID` | 真机 Runner 签名身份的高级覆盖值，可留空 | `--runner-id` 优先，其次本字段，再次已有 Runner 工程的自定义身份；均未指定时为待测 App 的 `BundleID` 加 `.JobsCrashCrawler` 后缀，在最终计划中显示 |
@@ -90,7 +90,7 @@ OC 新旧工程的默认 Bundle ID 不同，可以安装在同一台设备中；
 
 ### 2.1、<span id="install-apps">先安装当前工程 App</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-- 返回本脚本包上两层的当前工程根目录，用 Xcode 打开对应 `.xcworkspace`，选择 Debug 配置重新运行，确保安装包含巡检测试路由的当前代码。OC 新旧工程均为 `JobsOCBaseConfigDemo.xcworkspace`，Swift UIKit 为 `JobsSwiftBaseConfigDemo.xcworkspace`，SwiftUI 为 `JobsSwiftUIBaseConfigDemo.xcworkspace`；核对打开位置和 [Target.plist](./Target.plist) 中的当前工程身份，不要混开同名 OC 工程。
+- 从当前工程根目录的 `项目入口/应用名入口/` 打开对应 `.xcworkspace`，选择 Debug 配置重新运行，确保安装包含巡检测试路由的当前代码。本工程使用 `项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcworkspace`；核对打开位置和 [Target.plist](./Target.plist) 中的当前工程身份，不要混开同名 OC 工程。
 
 - 在 Xcode 顶部选择当前工程主 App 的 Scheme，再选待测模拟器，或已连接的 iPhone、iPad。真机先完成下节的配对、开发者模式和业务 App 签名。点击左上角 ▶，等待 App 出现在设备中，手动进入 Demo 主列表并处理必要权限。确认能打开后，建议点击 Xcode 的 ■ 停止调试，避免断点干扰；停止调试不会卸载 App。这不是手动操作的硬性前提，脚本启动巡检时也会结束主 App 并重新启动，原来的调试连接可能随之结束。[Apple 进程终止说明](https://developer.apple.com/documentation/xcuiautomation/xcuiapplication/terminate%28%29)
 

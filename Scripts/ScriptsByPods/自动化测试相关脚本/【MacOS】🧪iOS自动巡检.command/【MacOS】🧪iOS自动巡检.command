@@ -684,8 +684,8 @@ load_target_config() {
   HOST_PROJECT="$(/usr/libexec/PlistBuddy -c 'Print :HostProject' "${SCRIPT_DIR}/Target.plist" 2>/dev/null)"
   HOST_TARGET="$(/usr/libexec/PlistBuddy -c 'Print :HostTarget' "${SCRIPT_DIR}/Target.plist" 2>/dev/null)"
   if [[ -n "$HOST_PROJECT" ]]; then
-    [[ "$HOST_PROJECT" == *.xcodeproj && "$HOST_PROJECT" != */* ]] || die 'HostProject 必须是本工程根目录内的 xcodeproj 名称。'
-    HOST_PROJECT="${HOST_ROOT}/${HOST_PROJECT}"
+    [[ "$HOST_PROJECT" == *.xcodeproj && "$HOST_PROJECT" != */* ]] || die 'HostProject 必须是主应用的 xcodeproj 文件名。'
+    HOST_PROJECT="${HOST_ROOT}/项目入口/${HOST_PROJECT:r}入口/${HOST_PROJECT}"
   fi
   log "➤ 当前工程：${TARGET_NAME}（${PROJECT_ID}）；App：${BUNDLE_ID}"
 }
@@ -872,7 +872,7 @@ host_signing_candidates() {
   if [[ -n "$HOST_PROJECT" ]]; then
     projects=("$HOST_PROJECT")
   else
-    projects=("${HOST_ROOT}"/*.xcodeproj(N))
+    projects=("${HOST_ROOT}"/项目入口/Jobs*BaseConfigDemo入口/Jobs*BaseConfigDemo.xcodeproj(N/))
   fi
   for project in "${projects[@]}"; do
     project_file="${project}/project.pbxproj"

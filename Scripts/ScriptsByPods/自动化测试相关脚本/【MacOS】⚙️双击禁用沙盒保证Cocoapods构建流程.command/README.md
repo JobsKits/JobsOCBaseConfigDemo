@@ -88,7 +88,7 @@ flowchart TD
 1. 显示脚本说明并等待回车。
 2. 如果当前目录有 `ios` 和 `lib`，按 Flutter 工程处理并进入 `ios`。
 3. 否则按原生 iOS 工程处理。
-4. 查找 `.xcodeproj`，找不到则要求手动拖入。
+4. 优先查找 `项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj`，兼容旧工程目录，找不到则要求手动拖入。
 5. 定位 `project.pbxproj`。
 6. 将已有 `ENABLE_USER_SCRIPT_SANDBOXING` 替换为 `NO`，或在所有 `buildSettings` 中追加该设置。
 
@@ -101,7 +101,7 @@ flowchart TD
 - 会直接修改 `.xcodeproj/project.pbxproj`，这是工程配置文件。
 - 脚本没有自动备份，执行前建议先提交 Git 或手动备份。
 - 使用 macOS `sed -i ""` 语法，非 macOS 环境不要执行。
-- 如果工程有多个 `.xcodeproj`，自动取第一个，可能不是你想改的那个。
+- 先核对显示的工程路径。只有未配置项目入口的旧工程才按目录顺序选择。
 
 ## <span id="jobs-toc-heading-10" data-jobs-toc="v2">九、常见问题 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

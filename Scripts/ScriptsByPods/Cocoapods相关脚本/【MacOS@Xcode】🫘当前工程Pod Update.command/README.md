@@ -40,7 +40,7 @@
 | 基础更新（空回车） | 复用已有 [**CocoaPods**](https://cocoapods.org/)，仅执行 `pod update`，不先运行 `pod --version`，跳过本工程的附加探测及可选辅助脚本，仍同步官网依赖数据。 |
 | 完整流程（大写 `YES`） | 先检查 `pod --version`，再执行 `pod update`；保留目标 Podfile 对 update 的现有处理、环境开关及各子脚本确认。 |
 
-- 在当前工程的祖先目录寻找最近的 `Podfile`，不越过最近仓库边界或用户主目录，不递归其它子工程。内置 `.xcodeproj/project.xcworkspace` 会归一到所属 `.xcodeproj`；拒绝 Pods / Swift Package 生成工程及明确非 iOS 声明。
+- 独立 Telegram 工程使用对应演示目录的 `Podfile`，其余入口在当前工程的祖先目录寻找最近的 `Podfile`，不越过最近仓库边界或用户主目录，不递归其它子工程。内置 `.xcodeproj/project.xcworkspace` 会归一到所属 `.xcodeproj`；拒绝 Pods / Swift Package 生成工程及明确非 iOS 声明。
 - 确认前不调用 `pod` 或写更新日志；平台判断只读 Podfile 文本，不执行 [**Ruby**](https://www.ruby-lang.org) 来猜测动态配置。无可交互输入时，用私有一次性启动器把精确目标交给 [**Terminal**](https://support.apple.com/guide/terminal/welcome/mac)，启动器使用后删除，选择从 `/dev/tty` 读取。
 - 基础模式仅为本次 `pod update` 子进程设置 `JOBS_POD_INSTALL_PURE=1`、`JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS=1`、`JOBS_POD_NETWORK_ADAPT=0`、`JOBS_POD_GITHUB_ARCHIVE_FALLBACK=0`；开关沿用工程已有名称，不修改父终端、全局环境或持久设置。公共源适配器仍保留本地锁源与声明，跳过附加测速。
 - 两种模式均保留正常依赖声明、必要的 Ruby helper、Podfile 内联工程配置与集成。基础模式不等于关闭全部钩子或保证离线；完整模式不注入上述四项，用户已有的禁用开关仍生效，`YES` 不代替子脚本自身的危险操作确认。
@@ -50,7 +50,7 @@
 
 本机已在 `Xcode → Behaviors → 🫘当前工程 · Pod Update` 接入更新入口，与现有 Pod Install 行为并列。脚本包与工程导航引用随工程提供；**工程文件不会部署用户级 Behaviors**，换电脑首次仍需登记对应行为。
 
-1、本机上述更新行为已启用 `Run`，对应[同目录主脚本](<./【MacOS@Xcode】🫘当前工程Pod Update.command>)；日常使用无需重复登记。用户设置中的 `Run` 路径为以下工程相对值：
+1、本机上述更新行为已启用 `Run`，对应[同目录主脚本](<./【MacOS@Xcode】🫘当前工程Pod Update.command>)；日常使用无需重复登记。仓库内脚本位于以下位置。
 
 ```text
 Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【MacOS@Xcode】🫘当前工程Pod Update.command
@@ -58,7 +58,7 @@ Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【Mac
 
 2、激活需要更新依赖的 iOS 工程窗口，再选择该更新行为；核对目标后空回车执行基础更新，或精确输入大写 `YES` 执行完整流程。小写 `yes`、带空格的 `YES`、其它文本、EOF 或 `Ctrl+C` 均取消。
 
-3、四工程工作区均在工程根目录；OC 通过相对符号链接兼容上述登记路径，另外两侧直接保留同名入口包。相对登记后，移动或改名工程仍可定位包内入口。Behaviors 属于 Xcode 用户设置，不随工程自动分发，换电脑首次需在 `Xcode → Behaviors → Edit Behaviors… → Custom` 新增同名行为并启用 `Run`；`Choose Script…` 可能将相对值改为绝对路径，需核对保留上述相对值。无 Xcode 上下文的双击会停止，可在终端显式传入目标。
+3、Behaviors 属于 Xcode 用户设置，换机需重新登记。工程和工作区均在 `项目入口/` 下。独立演示入口使用同名演示目录的 `Podfile`，聚合入口和原应用使用仓库根目录的 `Podfile`。
 
 本工程的真实脚本包位于 `Scripts/ScriptsByPods/Cocoapods相关脚本/`，两个同名入口在 `Scripts/ScriptsByPods/` 内转到对应分类目录。复制或移动工程时保留整个 `ScriptsByPods` 及符号链接；复制工程时一并携带 `Scripts/`。
 

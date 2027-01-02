@@ -20,7 +20,8 @@ language = 'OC'
 kit = base + "Telegram#{language}Kit"
 demo = "#{kit.basename}Demo"
 original = "Jobs#{language}BaseConfigDemo"
-workspace = base + "Jobs#{language}WithTelegram.xcworkspace"
+entries = base + '项目入口'
+workspace = entries + "Jobs#{language}WithTelegram.xcworkspace"
 stable = lock(base)
 sample = lock(base + demo)
 names = sample.fetch('SPEC CHECKSUMS').keys
@@ -36,7 +37,7 @@ end
 assert(paths.sort == Dir.glob(kit.join('*/*.podspec').to_s).map { |f| File.basename(File.dirname(f)) }.sort,
        '组件目录与锁文件不匹配')
 # 聚合工作区只列两个应用。每个应用的主分组各自引用一个 Pods 子工程。
-def verify_child(project, child)
+def verify_child(project, child, source)
   data, status = Open3.capture2('/usr/bin/plutil', '-convert', 'json', '-o', '-', (project + 'project.pbxproj').to_s)
   assert(status.success?, "无法解析工程索引 #{project.basename}")
   index = JSON.parse(data)
@@ -47,26 +48,29 @@ def verify_child(project, child)
   pods = children.select { |ref| ref['path'].to_s.start_with?('Pods/') }
   assert(pods.size == 1 && pods.first['path'] == child && pods.first['sourceTree'] == '<group>',
          "#{project.basename} 必须直接引用自己的 #{child}")
-  assert((project.parent + child + 'project.pbxproj').file?, "未安装 #{child}")
+  relative = objects.fetch(index.fetch('rootObject')).fetch('projectDirPath')
+  assert((project.parent + relative).realpath == source, "源码根目录不匹配 #{project}")
+  assert((source + child + 'project.pbxproj').file?, "未安装 #{child}")
 end
 
-projects = ["#{original}.xcodeproj", "#{demo}/#{demo}.xcodeproj"]
+projects = [original, demo].map { |name| "#{name}入口/#{name}.xcodeproj" }
 references = (workspace + 'contents.xcworkspacedata').read.scan(/location\s*=\s*"group:([^"]+)"/).flatten
 assert(references == projects, '聚合工作区顶层只保留原应用和 Telegram Demo')
-verify_child(base + projects.first, 'Pods/Pods.xcodeproj')
-verify_child(base + projects.last, "Pods/Telegram#{language}Pods.xcodeproj")
+verify_child(entries + projects.first, 'Pods/Pods.xcodeproj', base)
+verify_child(entries + projects.last, "Pods/Telegram#{language}Pods.xcodeproj", base + demo)
 
-# 拒绝指回其他 checkout 的链接，避免 Finder 和命令行使用不同的工程。
-entries = base + '项目入口'
-links = { entries + workspace.basename => workspace }
-[[original, base], [demo, base + demo]].each do |name, directory|
-  %w[xcworkspace xcodeproj].each do |suffix|
-    file = "#{name}.#{suffix}"
-    links[entries + "#{name}入口" + file] = directory + file
-  end
+# 入口必须是仓库内的实体包。Pods 工程由各自的 Podfile 生成。
+[base, base + demo].each do |source|
+  assert(source.children.none? { |item| %w[.xcodeproj .xcworkspace].include?(item.extname) }, "旧入口残留在 #{source}")
 end
-links.each do |link, expected|
-  assert(link.symlink? && link.readlink.relative? && link.realpath == expected.realpath, "入口失效 #{link}")
+packages = [workspace]
+[original, demo].each do |name|
+  directory = entries + "#{name}入口"
+  %w[xcworkspace xcodeproj].each { |suffix| packages << directory + "#{name}.#{suffix}" }
+end
+packages.each do |package|
+  file = package + (package.extname == '.xcworkspace' ? 'contents.xcworkspacedata' : 'project.pbxproj')
+  assert(file.file? && file.realpath == file, "缺少实体入口 #{package}")
 end
 out, status = Open3.capture2('xcodebuild', '-workspace', workspace.to_s, '-list', '-json')
 assert(status.success?, '无法加载工作区')

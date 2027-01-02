@@ -8,8 +8,9 @@ default_platform(:ios)
 scheme = "JobsOCBaseConfigDemo"
 folder = File.realpath(__dir__)
 root = File.expand_path("../..", folder)
-workspace = File.join(root, "#{scheme}.xcworkspace")
-project = File.join(root, "#{scheme}.xcodeproj")
+entry = File.join(root, "项目入口", "#{scheme}入口")
+workspace = File.join(entry, "#{scheme}.xcworkspace")
+project = File.join(entry, "#{scheme}.xcodeproj")
 artifacts = File.join(folder, "artifacts")
 
 # 体检可独立运行。真正调用宿主之前严格校验沙盒，避免在错误的依赖上构建。

@@ -43,7 +43,7 @@
 
 右上角的日月图标切换白天、黑夜或跟随系统。地球图标显示当前语言，可选简体中文、繁体中文、藏文、英文、日文、法文、西班牙文、德文、俄文、韩文或跟随系统。两项默认跟随系统，浏览器允许时在本地保存。语言按浏览器偏好顺序匹配，无匹配时显示简体中文。切换时保留图谱、搜索和筛选，包名、路径和命令保持原文。
 
-[构建流程](./index.html#bazel)分别展示原工作区、一键构建和原生组件工程。本分支只通过 SwiftPM 引入 ObjectBox。一键入口默认执行 `install_ocr`、`prepare`、`assemble`，使用 `--quick` 时只构建宿主。运行 `./build-ios.command --native` 编译 6 个原生库和头像示例，无须 Pods 或 OCR。运行 `./build-ios.command --xcode` 聚焦头像示例，运行 `./build-ios.command --xcode-all` 展示全部原生组件和测试。两个命令都写入 `JobsOCBazel.xcodeproj`，后一次生成会切换视图。完整 App 继续使用原工作区。[模拟器工作流](../.github/workflows/build_simulator_app.yml)编译原生库和示例，生成聚焦工程并核对 `JobsOCBazel` Scheme。只跨次复用原生构建的磁盘缓存，工作区产物留在本机。
+[构建流程](./index.html#bazel)分别展示原工作区、一键构建和原生组件工程。本分支只通过 SwiftPM 引入 ObjectBox。一键入口默认执行 `install_ocr`、`prepare`、`assemble`，使用 `--quick` 时只构建宿主。运行 `./build-ios.command --native` 编译 6 个原生库和头像示例，无须 Pods 或 OCR。运行 `./build-ios.command --xcode` 聚焦头像示例，运行 `./build-ios.command --xcode-all` 展示全部原生组件和测试。两个命令都写入 `项目入口/JobsOCBaseConfigDemo入口/JobsOCBazel.xcodeproj`，后一次生成会切换视图。完整 App 继续使用原工作区。[模拟器工作流](../.github/workflows/build_simulator_app.yml)编译原生库和示例，生成聚焦工程并核对 `JobsOCBazel` Scheme。只跨次复用原生构建的磁盘缓存，工作区产物留在本机。
 
 图表由工程自带的 [**Mermaid**](https://mermaid.js.org/) 预渲染成内嵌 SVG，离线查看无须安装额外工具。修改流程时编辑 [页面](./index.html)内的 `language-mermaid` 源码，再用装有 [**Google Chrome**](https://www.google.com/chrome/) 和 [**Playwright**](https://playwright.dev/) 的开发环境执行 `node .官网/Tools/render-build.mjs`。脚本从 `playwright-core` 启动 Chrome，可用 `CHROME_PATH` 指定浏览器可执行文件。检查重渲染结果及各语言下的说明，再运行下方只读核对。
 

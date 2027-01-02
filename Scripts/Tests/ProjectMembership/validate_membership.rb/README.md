@@ -36,7 +36,7 @@ ruby ./validate_membership.rb
 ruby ./validate_membership.rb ../../../..
 ```
 
-目标工程文件固定为该根目录中的 `JobsOCBaseConfigDemo.xcodeproj/project.pbxproj`。校验器只读取项目、Git 索引和当前源码；不修改文件或 Git 配置。
+目标工程文件固定为该根目录中的 `项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj/project.pbxproj`。校验器只读取项目、Git 索引和当前源码；不修改文件或 Git 配置。
 
 ## 二、<span id="results">结果与边界</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 

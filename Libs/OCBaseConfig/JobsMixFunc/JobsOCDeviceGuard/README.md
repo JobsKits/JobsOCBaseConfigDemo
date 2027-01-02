@@ -111,6 +111,6 @@ JobsOCDeviceGuard/
 
 主 App 已通过 arm64 模拟器完整编译与链接，6 个实现文件进入目标，检测器、配置、证据、报告与 Demo 类符号均在最终 App 中，`JobsDeviceGuardShield` 已进入 `Assets.car`。验证采用临时工程，跳过源目录图标生成与 IPA 清理阶段，保留真实源码和依赖；这不代表签名打包、越狱真机运行或全部 Demo 交互均已验收。
 
-工程引用可通过 `plutil -lint JobsOCBaseConfigDemo.xcodeproj/project.pbxproj` 与 `xcodeproj` 解析检查。实际越狱检出率、权限返回行为及反检测工具影响，仍需在获准的真实设备组合上验证；模拟器结果仅用于确认 `Unsupported` 分支。本地检测可被篡改或绕过，高价值服务应结合服务端风险控制；[**Apple App Attest**](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity) 是独立服务端完整性流程，本组件未集成该能力。
+工程引用可通过 `plutil -lint 项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj/project.pbxproj` 与 `xcodeproj` 解析检查。实际越狱检出率、权限返回行为及反检测工具影响，仍需在获准的真实设备组合上验证；模拟器结果仅用于确认 `Unsupported` 分支。本地检测可被篡改或绕过，高价值服务应结合服务端风险控制；[**Apple App Attest**](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity) 是独立服务端完整性流程，本组件未集成该能力。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

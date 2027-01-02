@@ -14,17 +14,20 @@ module JobsPodTargets
 
   def targets(root)
     # 仅认同一聚合工作区的两份应用清单。测试、扩展及 Pods 自身都不单独安装。
+    entries = File.join(root, '项目入口')
     %w[OC Swift].each do |language|
-      workspace = File.join(root, "Jobs#{language}WithTelegram.xcworkspace", 'contents.xcworkspacedata')
+      workspace = File.join(entries, "Jobs#{language}WithTelegram.xcworkspace", 'contents.xcworkspacedata')
       next unless File.file?(workspace)
 
       app = "Jobs#{language}BaseConfigDemo"
       demo = "Telegram#{language}KitDemo"
+      projects = [app, demo].map { |name| "#{name}入口/#{name}.xcodeproj" }
       refs = File.read(workspace).scan(/location\s*=\s*"group:([^"]+)"/).flatten
-      next unless refs.include?("#{app}.xcodeproj") && refs.include?("#{demo}/#{demo}.xcodeproj")
+      raise '聚合工作区的应用入口不完整。' unless refs.sort == projects.sort
 
-      [app + '.xcodeproj/project.pbxproj', "#{demo}/Podfile", "#{demo}/#{demo}.xcodeproj/project.pbxproj"].each do |path|
-        raise "工作区缺少 #{path}，请先恢复完整工程。" unless File.file?(File.join(root, path))
+      projects.each do |project|
+        path = File.join(entries, project, 'project.pbxproj')
+        raise "工作区缺少实体工程 #{project}" unless File.file?(path) && File.realpath(path) == path
       end
       raise '独立 Podfile 不应指向外部目录' unless File.realpath(File.join(root, demo, 'Podfile')) == File.join(root, demo, 'Podfile')
 

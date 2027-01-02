@@ -15,7 +15,7 @@ Dir.mktmpdir('TelegramKit-') do |root|
   Dir.chdir(File.join(root, scheme)) do
     ENV['COCOAPODS_DISABLE_STATS'] = 'true'
     abort 'Telegram Pod 安装失败' unless system('pod', 'install', '--deployment', '--no-repo-update')
-    args = ['xcodebuild', '-quiet', '-workspace', "#{scheme}.xcworkspace", '-scheme', scheme,
+    args = ['xcodebuild', '-quiet', '-workspace', "../项目入口/#{scheme}入口/#{scheme}.xcworkspace", '-scheme', scheme,
             '-configuration', 'Debug', '-destination', 'generic/platform=iOS Simulator',
             '-derivedDataPath', File.join(root, 'Build'), '-jobs', '4',
             "ARCHS=#{`uname -m`.strip}", 'ONLY_ACTIVE_ARCH=YES', 'CODE_SIGNING_ALLOWED=NO', 'build']

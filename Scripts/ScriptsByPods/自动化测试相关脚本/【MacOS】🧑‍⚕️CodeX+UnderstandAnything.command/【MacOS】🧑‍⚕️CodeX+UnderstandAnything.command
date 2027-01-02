@@ -548,12 +548,17 @@ is_xcode_item_path() {
   [[ -d "$path" && ( "$lower" == *.xcworkspace || "$lower" == *.xcodeproj ) ]]
 }
 
-# 只扫描候选目录第一层，避免误选 Pods、示例子工程或其它仓库。
+# 优先识别项目入口，其他仓库只查第一层。
 scan_xcode_items_in_dir() {
   local dir="$1"
   local item=""
   XCODE_ITEMS=()
   [[ -d "$dir" ]] || return 1
+  if [[ -d "$dir/项目入口" ]]; then
+    XCODE_ITEMS=("$dir"/项目入口/*.xcworkspace(N/) "$dir"/项目入口/*入口/*.xcworkspace(N/) "$dir"/项目入口/*入口/*.xcodeproj(N/))
+    (( ${#XCODE_ITEMS[@]} > 0 ))
+    return
+  fi
   while IFS= read -r item; do
     [[ -n "$item" ]] && XCODE_ITEMS+=("$item")
   done < <(find "$dir" -maxdepth 1 -type d -iname "*.xcworkspace" -print 2>/dev/null | sort)
@@ -588,6 +593,11 @@ confirm_project_root() {
 try_set_project_root_from_dir() {
   local dir="$1"
   dir="${dir:A}"
+  if [[ "${dir:h:t}" == 项目入口 && "${dir:t}" == *入口 ]]; then
+    dir="${dir:h:h}"
+  elif [[ "${dir:t}" == 项目入口 ]]; then
+    dir="${dir:h}"
+  fi
   if scan_xcode_items_in_dir "$dir" && confirm_project_root "$dir"; then
     PROJECT_ROOT="$dir"
     return 0

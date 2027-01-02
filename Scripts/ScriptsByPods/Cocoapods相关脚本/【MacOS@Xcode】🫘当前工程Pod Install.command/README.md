@@ -40,7 +40,7 @@
 | 基础安装（空回车） | 复用现有 [**CocoaPods**](https://cocoapods.org/)，运行 `pod install`，集成完成后自动恢复 Xcode PIF 会话。跳过版本检查、附加探测和其他可选辅助任务，仍同步官网依赖数据。 |
 | 完整流程（大写 `YES`） | 按原流程检查 `pod --version` 后执行 `pod install`；保留目标 Podfile 的辅助任务、既有环境开关和子脚本确认。 |
 
-- 从工程所在目录逐级向上寻找最近的 `Podfile`，不越过最近的 `.git` 边界或用户主目录，不递归其它子工程。`.xcodeproj/project.xcworkspace` 会归一到所属 `.xcodeproj`。
+- 独立 Telegram 工程使用对应演示目录的 `Podfile`，其余入口从工程所在目录逐级向上寻找最近的 `Podfile`，不越过最近的 `.git` 边界或用户主目录，不递归其它子工程。`.xcodeproj/project.xcworkspace` 会归一到所属 `.xcodeproj`。
 - 拒绝 `Pods.xcodeproj`、`Pods` / `.swiftpm` 生成工程和明确只声明非 iOS 平台的 Podfile。平台检查只读文本，不运行 [**Ruby**](https://www.ruby-lang.org)；动态 DSL 或未明确声明的平台不会被猜测判定，需核对终端显示的工程。
 - 确认前不调用 `pod`。无可交互输入时，通过私有一次性启动器把精确目标传给 Terminal，启动器使用后删除；不能取得真实终端输入时停止。
 - 入口只复用已有 CocoaPods，不安装或升级 CocoaPods、Ruby、[**Homebrew**](https://brew.sh/)，不额外运行 `pod update` 或全局 Specs 更新命令；完整模式中的辅助脚本仍按各自提示确认工具安装、升级或验证。
@@ -49,13 +49,13 @@
 
 ## <span id="jobs-toc-heading-3" data-jobs-toc="v2">二、Xcode 配置与日常使用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-1、在 `Xcode → Behaviors → Edit Behaviors… → Custom` 保留一个名为 `🫘当前工程 · Pod Install` 的行为，启用 `Run`，其用户设置中的脚本路径为 `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/【MacOS@Xcode】🫘当前工程Pod Install.command`，对应[同目录主脚本](<./【MacOS@Xcode】🫘当前工程Pod Install.command>)。本机已按相对路径登记；快捷键按个人习惯设置。
+1、在 `Xcode → Behaviors → Edit Behaviors… → Custom` 保留一个名为 `🫘当前工程 · Pod Install` 的行为，启用 `Run`，对应脚本在仓库中的路径为 `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/【MacOS@Xcode】🫘当前工程Pod Install.command`，对应[同目录主脚本](<./【MacOS@Xcode】🫘当前工程Pod Install.command>)。本机已按相对路径登记；快捷键按个人习惯设置。
 
 2、激活需要安装依赖的 iOS 工程窗口，选择 `Xcode → Behaviors → 🫘当前工程 · Pod Install`。
 
 3、在终端核对 Xcode 工程和 `Podfile` 目录，空回车进入基础安装，精确输入大写 `YES` 后回车进入完整流程。其它输入（包括小写 `yes` 或带空格的 `YES`）、`Ctrl+C`、输入结束（EOF）或关闭未确认的终端均取消；切换到其它工程后继续使用同一 Behavior。模式选择直接从 `/dev/tty` 读取，确认前不运行 `pod` 或写安装日志。
 
-Behaviors 属于 Xcode 用户设置，设置不会随工程自动携带。Xcode 先进入当前工作区所在目录，再运行上述相对路径；OC 新旧、Swift、SwiftUI 工程均在根目录放工作区，并保留相同的本地入口包，因此移动或改名工程后无须重选绝对路径。换电脑首次仍需登记这项唯一行为；手工使用 `Choose Script…` 可能把相对值改写成绝对路径，需核对并保留上述相对值。复制工程时保留整个 `ScriptsByPods`（含兼容符号链接）及目标 Podfile，目标 Podfile 所需辅助脚本仍按工程既有迁移规则携带。无 Xcode 上下文的双击会停止，需从 Behavior 调用或在终端明确传参。
+Behaviors 属于 Xcode 用户设置，换机需重新登记。工程和工作区均在 `项目入口/` 下。独立演示入口使用同名演示目录的 `Podfile`，聚合入口和原应用使用仓库根目录的 `Podfile`。无 Xcode 上下文时可在终端用 `--xcode-path` 指定完整路径。
 
 本工程的真实脚本包位于 `Scripts/ScriptsByPods/Cocoapods相关脚本/`，两个同名入口在 `Scripts/ScriptsByPods/` 内转到对应分类目录。复制或移动工程时保留整个 `ScriptsByPods` 及符号链接；复制工程时一并携带 `Scripts/`。
 
