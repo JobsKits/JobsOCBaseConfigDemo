@@ -119,6 +119,7 @@
 		0F3D202612030000A5157001 /* CoreText.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreText.framework; path = System/Library/Frameworks/CoreText.framework; sourceTree = SDKROOT; };
 		12070D0F60209ADF3460BBC5 /* JobsOCBaseConfigDemoUITestsLaunchTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsOCBaseConfigDemoUITestsLaunchTests.h; sourceTree = "<group>"; };
 		1DBC2BC566003E5DEDAA0AAC /* JobsPodsStabilitySceneDelegate.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = JobsPodsStabilitySceneDelegate.h; sourceTree = "<group>"; };
+		24D2E05598ADFAE21945A124 /* Pods.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = Pods/Pods.xcodeproj; sourceTree = "<group>"; };
 		298E71FA2AF841B1C0B9694F /* JobsOCBaseConfigDemoUITests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobsOCBaseConfigDemoUITests.h; sourceTree = "<group>"; };
 		51FDB8010ACF201501F904C0 /* JobsMobileDB.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = JobsMobileDB.xcframework; path = Frameworks/JobsMobileDB.xcframework; sourceTree = SOURCE_ROOT; };
 		5319E2476F99663282257159 /* JobsRustOCR.mm */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.objcpp; name = JobsRustOCR.mm; path = "JobsOCBaseConfigDemo/业务逻辑/Demo@功能列表/Demo@RustOCR/SDK/JobsRustOCR/Core/JobsRustOCR/JobsRustOCR.mm"; sourceTree = SOURCE_ROOT; };
@@ -2167,6 +2168,7 @@
 				C51D9D1E30124DF400ACBEEE /* JobsOCWidgetExtension */,
 				C2EEF147B80217A054CE6DBF /* Scripts/ScriptsByPods */,
 				C55C795E2E16748E00B56985 /* Products */,
+				24D2E05598ADFAE21945A124 /* Pods.xcodeproj */,
 				ACDEB1DDA32F2109D29FC8B6 /* Pods */,
 				832FDACB9A3ADEA1B748F175 /* Frameworks */,
 				EC99C98DC1739E7CF6A86BD7 /* 自动化测试 */,

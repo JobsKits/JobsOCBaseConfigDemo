@@ -289,7 +289,17 @@
 
 ### <span id="telegram-workspace">两个 App 共用一个 Xcode 工作区</span>
 
-从 [JobsOCWithTelegram.xcworkspace](./JobsOCWithTelegram.xcworkspace/contents.xcworkspacedata) 打开两个应用工程，在 Xcode 顶部选择 Scheme，再选模拟器运行。各自的 Pods 工程只负责编译依赖。只运行原应用时仍可使用 [JobsOCBaseConfigDemo.xcworkspace](./JobsOCBaseConfigDemo.xcworkspace/contents.xcworkspacedata)。
+从仓库根目录的 [**项目入口**](./项目入口/) 选择要打开的工程。双击第一层的 [JobsOCWithTelegram.xcworkspace](./JobsOCWithTelegram.xcworkspace/contents.xcworkspacedata)，在顶部选择 `JobsOCBaseConfigDemo` 或 `TelegramOCKitDemo` Scheme。导航器顶层只有两个蓝色应用工程。展开原应用可见 `Pods` 子工程，展开演示可见 `TelegramOCPods` 子工程。灰色的 `Pods` 分组存放构建配置。Xcode 单列的 Package Dependencies 仍由 SwiftPM 管理。
+
+| 用途 | 相对于 `项目入口/` 的路径 | 说明 |
+| --- | --- | --- |
+| 两个应用一起打开 | `JobsOCWithTelegram.xcworkspace` | 同一窗口切换 Scheme，各自只引用自己的 Pods。 |
+| 单独调试原应用 | `JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcworkspace` | 保留[原工作区](./JobsOCBaseConfigDemo.xcworkspace/contents.xcworkspacedata)。 |
+| 单独调试演示 | `TelegramOCKitDemo入口/TelegramOCKitDemo.xcworkspace` | 只需准备演示的本地依赖。 |
+
+各自的入口目录还提供同名 `.xcodeproj`，安装依赖后可直接检查项目设置和调试单个应用。入口是仓库内的相对链接，所有入口共用原工程文件。请勿把链接复制成另一套工程。Bazel 仍用独立构建图，模块改名或移动后请在根目录执行 `./bazelw run //:xcodeproj`，再打开重新生成的 `JobsOCBazel.xcodeproj`。
+
+装有 Jobs 菜单的 Mac 上，在 Finder 右键选择「用 Xcode 打开项目」，或在 Sourcetree 使用「用Xcode打开（递归）」或「用Xcode打开（当下目录）」。菜单会先检查 fzf 路径、版本、选项和中文回显。首项是聚合工作区，随后可选各自的工作区和工程，已生成的 Bazel 工程排在末尾。用 ↑/↓ 选择、回车打开，Esc 或 Ctrl+C 取消。首次使用可能需要允许调用终端。打开工程不会安装或更新依赖。
 
 | 运行目标 | 组件入口 | 安装位置与用途 |
 | --- | --- | --- |
@@ -302,7 +312,7 @@ flowchart TD
   W --> D["TelegramOCKitDemo"]
   A --> P["根 Podfile 与 Pods"]
   P --> M["JobsOCModules"]
-  D --> T["TelegramOCKitDemo/Podfile 与 Pods"]
+  D --> T["TelegramOCKitDemo/Podfile 与 TelegramOCPods"]
   T --> K["TelegramOCKit"]
   B["//TelegramBazel:assemble"] --> I["临时副本"]
   I --> K
@@ -313,7 +323,7 @@ flowchart TD
 ```shell
 (cd TelegramOCKitDemo && pod install --deployment --no-repo-update)
 ruby TelegramBazel/verify.rb
-open JobsOCWithTelegram.xcworkspace
+open 项目入口/JobsOCWithTelegram.xcworkspace
 ```
 
 **安装与更新如何选目标**　在项目根执行 `pod install` 或 `pod update` 时，Finder 菜单、Xcode Behaviors、Sourcetree 和终端共用[目标选择器](./Scripts/ScriptsByPods/jobs_pod_targets.rb/README.md)。`fzf` 首行是全部，向下依次是 `JobsOCBaseConfigDemo` 和 `TelegramOCKitDemo`。上下键选择，回车执行，Esc 或 Ctrl+C 取消。只有独立的 Podfile 才列为选项。共享锁文件的测试与扩展随应用处理。

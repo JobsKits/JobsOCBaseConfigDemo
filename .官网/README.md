@@ -50,7 +50,7 @@
 
 ### <span id="jobs-toc-heading-2" data-jobs-toc="v2">TelegramOCKit 与演示站</span><!-- jobs-toc:heading-end -->
 
-[工作区说明](../README.md#telegram-workspace)对应[组件目录](../TelegramOCKit/.官网/index.html)和[演示站](../TelegramOCKitDemo/.官网/index.html)。在仓库根执行 `node TelegramOCKit/export.mjs <主站输出目录>`，公开路径为 [TelegramOCKit/site/](https://jobskits.github.io/JobsOCBaseConfigDemo/main/TelegramOCKit/site/)。发布器只复制文档及页面资源，源文件和 Pods 留在工程里。
+[项目入口](../项目入口/)保留聚合工作区和两套独立入口。站点同时介绍蓝色 Pods 子工程与本机 fzf 选择菜单。[工作区说明](../README.md#telegram-workspace)对应[组件目录](../TelegramOCKit/.官网/index.html)和[演示站](../TelegramOCKitDemo/.官网/index.html)。在仓库根执行 `node TelegramOCKit/export.mjs <主站输出目录>`，公开路径为 [TelegramOCKit/site/](https://jobskits.github.io/JobsOCBaseConfigDemo/main/TelegramOCKit/site/)。发布器只复制文档及页面资源，源文件和 Pods 留在工程里。
 
 ## 一、<span id="sync">数据同步</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 

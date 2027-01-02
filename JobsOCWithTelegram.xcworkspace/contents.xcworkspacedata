@@ -5,12 +5,6 @@
       location = "group:JobsOCBaseConfigDemo.xcodeproj">
    </FileRef>
    <FileRef
-      location = "group:Pods/Pods.xcodeproj">
-   </FileRef>
-   <FileRef
       location = "group:TelegramOCKitDemo/TelegramOCKitDemo.xcodeproj">
-   </FileRef>
-   <FileRef
-      location = "group:TelegramOCKitDemo/Pods/TelegramOCPods.xcodeproj">
    </FileRef>
 </Workspace>
