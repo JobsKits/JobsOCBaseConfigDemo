@@ -129,7 +129,7 @@ flowchart LR
 
 ```shell
 pod install
-xcodebuild -workspace JobsOCBaseConfigDemo.xcworkspace -scheme JobsOCBaseConfigDemo -configuration Debug -destination 'generic/platform=iOS Simulator' build
+xcodebuild -workspace 项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcworkspace -scheme JobsOCBaseConfigDemo -configuration Debug -destination 'generic/platform=iOS Simulator' build
 ```
 
 <a id="jobs-architecture"></a>

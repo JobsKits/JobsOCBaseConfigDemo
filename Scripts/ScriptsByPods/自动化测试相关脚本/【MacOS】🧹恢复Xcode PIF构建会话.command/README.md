@@ -82,7 +82,7 @@ MsgHandlingError(message: "unable to initiate PIF transfer session (operation in
 
 可选参数：
 
-- `--project-root 路径`：指定包含 `.xcworkspace` 的工程根目录。
+- `--project-root 路径`：指定仓库根目录。按 `项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcworkspace` 验证宿主，旧工程仍查根目录。
 - `--skip-verify`：完成安全回收后不运行 `xcodebuild -list`。
 - `--help`：显示参数说明。
 

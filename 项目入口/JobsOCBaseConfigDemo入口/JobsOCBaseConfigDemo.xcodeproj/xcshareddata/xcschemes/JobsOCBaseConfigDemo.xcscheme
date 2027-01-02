@@ -18,7 +18,7 @@
                      BlueprintIdentifier = "C50913B22F85D89000F261DA"
                      BuildableName = "JobsOCBaseConfigDemo.app"
                      BlueprintName = "JobsOCBaseConfigDemo"
-                     ReferencedContainer = "container:JobsOCBaseConfigDemo.xcodeproj">
+                     ReferencedContainer = "container:项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj">
                   </BuildableReference>
                </EnvironmentBuildable>
             </ActionContent>
@@ -36,7 +36,7 @@
                      BlueprintIdentifier = "C50913B22F85D89000F261DA"
                      BuildableName = "JobsOCBaseConfigDemo.app"
                      BlueprintName = "JobsOCBaseConfigDemo"
-                     ReferencedContainer = "container:JobsOCBaseConfigDemo.xcodeproj">
+                     ReferencedContainer = "container:项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj">
                   </BuildableReference>
                </EnvironmentBuildable>
             </ActionContent>
@@ -54,7 +54,7 @@
                BlueprintIdentifier = "C50913B22F85D89000F261DA"
                BuildableName = "JobsOCBaseConfigDemo.app"
                BlueprintName = "JobsOCBaseConfigDemo"
-               ReferencedContainer = "container:JobsOCBaseConfigDemo.xcodeproj">
+               ReferencedContainer = "container:项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -73,7 +73,7 @@
                BlueprintIdentifier = "69D04D0E6864327E0DEB658B"
                BuildableName = "JobsOCBaseConfigDemoTests.xctest"
                BlueprintName = "JobsOCBaseConfigDemoTests"
-               ReferencedContainer = "container:JobsOCBaseConfigDemo.xcodeproj">
+               ReferencedContainer = "container:项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj">
             </BuildableReference>
          </TestableReference>
          <TestableReference
@@ -83,7 +83,7 @@
                BlueprintIdentifier = "96FDD6C9F32A06334CFDC851"
                BuildableName = "JobsOCBaseConfigDemoUITests.xctest"
                BlueprintName = "JobsOCBaseConfigDemoUITests"
-               ReferencedContainer = "container:JobsOCBaseConfigDemo.xcodeproj">
+               ReferencedContainer = "container:项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -105,7 +105,7 @@
             BlueprintIdentifier = "C50913B22F85D89000F261DA"
             BuildableName = "JobsOCBaseConfigDemo.app"
             BlueprintName = "JobsOCBaseConfigDemo"
-            ReferencedContainer = "container:JobsOCBaseConfigDemo.xcodeproj">
+            ReferencedContainer = "container:项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -122,7 +122,7 @@
             BlueprintIdentifier = "C50913B22F85D89000F261DA"
             BuildableName = "JobsOCBaseConfigDemo.app"
             BlueprintName = "JobsOCBaseConfigDemo"
-            ReferencedContainer = "container:JobsOCBaseConfigDemo.xcodeproj">
+            ReferencedContainer = "container:项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

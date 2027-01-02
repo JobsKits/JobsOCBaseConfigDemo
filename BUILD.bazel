@@ -26,7 +26,13 @@ jobs_native_app("//JobsOCModules")
 filegroup(
     name = "telegram_sources",
     srcs = glob(
-        ["TelegramOCKit/**", "TelegramOCKitDemo/**"],
+        [
+            "TelegramOCKit/**",
+            "TelegramOCKitDemo/**",
+            "项目入口/TelegramOCKitDemo入口/TelegramOCKitDemo.xcodeproj/project.pbxproj",
+            "项目入口/TelegramOCKitDemo入口/TelegramOCKitDemo.xcodeproj/xcshareddata/xcschemes/TelegramOCKitDemo.xcscheme",
+            "项目入口/TelegramOCKitDemo入口/TelegramOCKitDemo.xcworkspace/contents.xcworkspacedata",
+        ],
         exclude = [
             "**/.DS_Store",
             "**/.官网/**",

@@ -563,9 +563,16 @@ prepare_display_context() {
     INTRO_COLOR=1
   fi
 }
-# 只在当前工程的祖先目录寻找最近的 Podfile，不跨仓或递归其它工程。
+# 先识别演示的独立依赖，其余入口在仓库内向上定位最近的 Podfile。
 resolve_project_directory() {
   local candidate="${XCODE_PATH:h}"
+  # 独立演示的工程已集中存放，依赖仍归各自的 Podfile。
+  local name="${XCODE_PATH:t:r}"
+  if [[ "$name" == Telegram(OC|Swift)KitDemo && "${candidate:t}" == "${name}入口" && "${candidate:h:t}" == 项目入口 ]]; then
+    PROJECT_ROOT="${candidate:h:h}/$name"
+    [[ -f "$PROJECT_ROOT/Podfile" ]] || fail "独立演示缺少 Podfile：$PROJECT_ROOT" 66
+    return 0
+  fi
   while [[ "$candidate" != / && "$candidate" != "${HOME:-/}" ]]; do
     if [[ -f "$candidate/Podfile" ]]; then
       PROJECT_ROOT="$candidate"

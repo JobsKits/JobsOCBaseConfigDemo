@@ -70,8 +70,23 @@ module JobsStabilityIntegrated
     source.gsub(%r{"(?:\\.|[^"\\])*"|//[^\n]*|/\*.*?\*/}m) { |token| token.gsub(/[^\n]/, ' ') }
   end
 
+  # xcodeproj 对 SOURCE_ROOT 直接使用工程包的父目录，需补上 Xcode 的 projectDirPath。
+  def source_reference_path(project, reference)
+    case reference.source_tree
+    when 'SOURCE_ROOT'
+      root = File.expand_path(project.root_object.project_dir_path.to_s, project.path.dirname)
+      File.expand_path(reference.path.to_s, root)
+    when '<group>'
+      parent = reference.parent
+      return reference.real_path.to_s unless parent.respond_to?(:source_tree)
+      File.expand_path(reference.path.to_s, source_reference_path(project, parent))
+    else
+      reference.real_path.to_s
+    end
+  end
+
   def target_sources(project, target)
-    files = target.source_build_phase.files_references.compact.map { |ref| ref.real_path.to_s }
+    files = target.source_build_phase.files_references.compact.map { |ref| source_reference_path(project, ref) }
     project.objects.grep(Xcodeproj::Project::Object::PBXFileSystemSynchronizedRootGroup).each do |group|
       directory = synchronized_path(project, group)
       enabled = target.file_system_synchronized_groups.include?(group)
@@ -95,12 +110,12 @@ module JobsStabilityIntegrated
     root = File.expand_path(project.root_object.project_dir_path.to_s, project.path.dirname)
     return File.expand_path(group.path) if group.source_tree == '<absolute>'
     parent = group.referrers.find { |object| object.respond_to?(:children) && object.children.include?(group) }
-    base = group.source_tree == '<group>' && parent && parent.respond_to?(:real_path) ? parent.real_path.to_s : root
+    base = group.source_tree == '<group>' && parent && parent.respond_to?(:source_tree) ? source_reference_path(project, parent) : root
     File.expand_path(group.path, base)
   end
 
   def application_tests(root, manifest)
-    project = Xcodeproj::Project.open(File.join(root, APP + '.xcodeproj'))
+    project = Xcodeproj::Project.open(File.join(root, '项目入口', APP + '入口', APP + '.xcodeproj'))
     target = project.targets.find { |item| item.name == TESTS }
     known = manifest.fetch('components').flat_map { |row| Array(row['test_classes']) } + manifest.fetch('host').fetch('test_classes')
     classes = []
@@ -158,10 +173,10 @@ module JobsStabilityIntegrated
 
   def pod_application_tests(root)
     root = File.realpath(root)
-    project = Xcodeproj::Project.open(File.join(root, APP + '.xcodeproj'))
+    project = Xcodeproj::Project.open(File.join(root, '项目入口', APP + '入口', APP + '.xcodeproj'))
     target = project.targets.find { |item| item.name == TESTS }
     raise '主工程 ApplicationTests Target 缺失' unless target
-    entries = target.source_build_phase.files_references.compact.map { |ref| ref.real_path.to_s }
+    entries = target.source_build_phase.files_references.compact.map { |ref| source_reference_path(project, ref) }
     raise '主工程 ApplicationTests 源文件重复编入 Target' unless entries.uniq == entries
     paths = target_sources(project, target).grep(/\.(?:m|mm)\z/).sort
     relative = paths.map { |path| Pathname.new(path).relative_path_from(Pathname.new(root)).to_s }
@@ -189,7 +204,7 @@ module JobsStabilityIntegrated
   end
 
   def installed_pod_application_configuration(root, configurations, require_installed: true)
-    project = Xcodeproj::Project.open(File.join(root, APP + '.xcodeproj'))
+    project = Xcodeproj::Project.open(File.join(root, '项目入口', APP + '入口', APP + '.xcodeproj'))
     target = project.targets.find { |item| item.name == TESTS }
     raise "缺少测试 Target：#{TESTS}" unless target
     label = "Pods-#{TESTS}"
@@ -225,7 +240,7 @@ module JobsStabilityIntegrated
   def audit(root)
     root = File.realpath(root)
     manifest = read_manifest(root)
-    project = Xcodeproj::Project.open(File.join(root, APP + '.xcodeproj'))
+    project = Xcodeproj::Project.open(File.join(root, '项目入口', APP + '入口', APP + '.xcodeproj'))
     app = project.targets.find { |target| target.name == APP }
     tests = project.targets.find { |target| target.name == TESTS }
     raise '主工程或 XCTest target 缺失' unless app && tests
@@ -305,7 +320,7 @@ module JobsStabilityIntegrated
   def prepare_plan(root, output)
     folder = File.join(output, 'IntegratedHost')
     FileUtils.mkdir_p(folder)
-    project = Xcodeproj::Project.open(File.join(root, APP + '.xcodeproj'))
+    project = Xcodeproj::Project.open(File.join(root, '项目入口', APP + '入口', APP + '.xcodeproj'))
     app = project.targets.find { |target| target.name == APP }
     tests = project.targets.find { |target| target.name == TESTS }
     project.root_object.project_dir_path = root
@@ -365,7 +380,7 @@ module JobsStabilityIntegrated
     mains = source_members.select { |path| File.basename(path) == 'main.m' }
     raise '正常 App main.m 不唯一，拒绝猜测替换' unless mains.size == 1
     app.source_build_phase.files.dup.each do |build_file|
-      build_file.remove_from_project if build_file.file_ref && File.expand_path(build_file.file_ref.real_path) == mains.first
+      build_file.remove_from_project if build_file.file_ref && source_reference_path(project, build_file.file_ref) == mains.first
     end
     project.objects.grep(Xcodeproj::Project::Object::PBXFileSystemSynchronizedRootGroup).each do |sync|
       directory = synchronized_path(project, sync)
@@ -629,7 +644,7 @@ module JobsStabilityIntegrated
     end
     if %w[all app].include?(options[:phase])
       options[:configurations].each do |configuration|
-        args = ['xcodebuild', '-quiet', '-workspace', File.join(root, APP + '.xcworkspace'), '-scheme', APP, '-configuration', configuration, '-sdk', 'iphonesimulator', '-destination', 'generic/platform=iOS Simulator', '-derivedDataPath', File.join(options[:output], 'AppDerivedData'), 'CODE_SIGNING_ALLOWED=NO']
+        args = ['xcodebuild', '-quiet', '-workspace', File.join(root, '项目入口', APP + '入口', APP + '.xcworkspace'), '-scheme', APP, '-configuration', configuration, '-sdk', 'iphonesimulator', '-destination', 'generic/platform=iOS Simulator', '-derivedDataPath', File.join(options[:output], 'AppDerivedData'), 'CODE_SIGNING_ALLOWED=NO']
         args += ["ARCHS=#{options[:architecture]}", 'ONLY_ACTIVE_ARCH=YES'] if options[:architecture]
         execute.call('app', APP, configuration, args + ['build'])
       end

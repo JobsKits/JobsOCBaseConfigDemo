@@ -51,8 +51,9 @@ end
 
 # ⚠️ 与 post_install 保持一致
 platform :ios, '16.6'
-# 根目录还会生成 JobsOCBazel.xcodeproj，Pods 始终挂在原宿主。
-project 'JobsOCBaseConfigDemo.xcodeproj'
+# 显式指定原应用入口，避免 CocoaPods 误选同目录的 Bazel 工程。
+project '项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj'
+workspace '项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo'
 
 # 同步准备当前安装进程的网络链路，让选源和后续源码下载继承同一配置。
 jobs_pod_network_dir = File.join(__dir__, 'Scripts/ScriptsByPods', 'Cocoapods相关脚本', '【MacOS】🌐CocoaPods网络适配.command')

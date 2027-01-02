@@ -92,7 +92,7 @@ def jobs_native_app(package = ""):
         xcodeproj(
             name = name,
             bazel_path = "./bazelw",
-            install_directory = "",
+            install_directory = "项目入口/JobsOCBaseConfigDemo入口",
             project_name = "JobsOCBazel",
             focused_targets = focus,
             tags = ["manual"],

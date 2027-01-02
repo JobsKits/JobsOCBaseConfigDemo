@@ -43,7 +43,7 @@ module JobsHost
     # Simulator Keychain tests need an app identity. Ad hoc signing uses no developer certificate.
     signing = tests ? %w[CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES CODE_SIGN_IDENTITY=-] : ['CODE_SIGNING_ALLOWED=NO']
     action = tests ? ["-only-testing:#{SCHEME}Tests", 'test'] : ['build']
-    ['xcodebuild', '-workspace', "#{SCHEME}.xcworkspace", '-scheme', SCHEME,
+    ['xcodebuild', '-workspace', "项目入口/#{SCHEME}入口/#{SCHEME}.xcworkspace", '-scheme', SCHEME,
      '-configuration', 'Debug', '-sdk', 'iphonesimulator', '-destination', destination,
      '-derivedDataPath', derived, '-jobs', '4', *signing, 'JOBS_SKIP_BUILD_IPA=YES',
      'ONLY_ACTIVE_ARCH=YES', "ARCHS=#{ARCH}", *action]

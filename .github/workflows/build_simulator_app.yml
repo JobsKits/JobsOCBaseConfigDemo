@@ -25,7 +25,7 @@ jobs:
 
     env:
       JOBS_POD_SCOPE: app
-      WORKSPACE: JobsOCBaseConfigDemo.xcworkspace
+      WORKSPACE: 项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcworkspace
       SCHEME: JobsOCBaseConfigDemo
       CONFIGURATION: Debug
       SDK: iphonesimulator
@@ -130,8 +130,8 @@ jobs:
           diagnostics="${RUNNER_TEMP}/BuildDiagnostics"
           ./bazelw run --disk_cache="${RUNNER_TEMP}/JobsOCNativeCache" //:xcodeproj \
             2>&1 | tee "${diagnostics}/bazel-xcodeproj.log"
-          test -s JobsOCBazel.xcodeproj/project.pbxproj
-          xcodebuild -list -json -project JobsOCBazel.xcodeproj | tee "${diagnostics}/bazel-schemes.json"
+          test -s 项目入口/JobsOCBaseConfigDemo入口/JobsOCBazel.xcodeproj/project.pbxproj
+          xcodebuild -list -json -project 项目入口/JobsOCBaseConfigDemo入口/JobsOCBazel.xcodeproj | tee "${diagnostics}/bazel-schemes.json"
           ruby -rjson -e 'schemes = JSON.parse(File.read(ARGV.fetch(0))).fetch("project").fetch("schemes")
             abort "Missing JobsOCBazel app scheme" unless schemes.include?("JobsOCBazel")' \
             "${diagnostics}/bazel-schemes.json"
@@ -223,7 +223,7 @@ jobs:
           set -euo pipefail
           (cd TelegramOCKitDemo && pod install --deployment --no-repo-update)
           ruby TelegramBazel/verify.rb
-          xcodebuild -quiet -workspace JobsOCWithTelegram.xcworkspace -scheme TelegramOCKitDemo \
+          xcodebuild -quiet -workspace 项目入口/JobsOCWithTelegram.xcworkspace -scheme TelegramOCKitDemo \
             -configuration Debug -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath "$RUNNER_TEMP/TelegramOCKitDemo" \
             ARCHS="$(uname -m)" ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO build

@@ -20,7 +20,7 @@
 
 > 当前总行数：36（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-在 Finder 双击工程根目录的 [build-ios.command](../../build-ios.command)，阅读提示后按回车。也可以直接运行[脚本本体](./【MacOS】🚀Bazel一键构建.command)。入口编译可在 iPhone 和 iPad 模拟器运行的 App，运行与断点调试仍从 [Xcode 工作区](../../JobsOCBaseConfigDemo.xcworkspace/)进入。
+在 Finder 双击工程根目录的 [build-ios.command](../../build-ios.command)，阅读提示后按回车。也可以直接运行[脚本本体](./【MacOS】🚀Bazel一键构建.command)。入口编译可在 iPhone 和 iPad 模拟器运行的 App，运行与断点调试仍从 [Xcode 工作区](../../项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcworkspace/)进入。
 
 ## 一、<span id="commands">常用操作</span> <a href="#前言">🔼</a> <a href="#🔚">🔽</a>
 
@@ -50,7 +50,7 @@
 
 使用 [**MacOS**](https://www.apple.com/macos/) 系统 `/bin/zsh`，由工程的 Ruby 启动器下载并校验 [**Bazel**](https://bazel.build/)。按[工程准备说明](../../README.md#bazel)配置 Xcode、CocoaPods 和 rustup。
 
-原生编译与工程生成模式需要 Apple Silicon、完整的 [**Xcode**](https://developer.apple.com/xcode/) 和模拟器 SDK，首次运行需联网获取工具链依赖，无需准备 Pods 和 OCR。`--native` 复用 `.jobs-bazel-cache/`，不自动安装或启动 App。`--xcode` 与 `--xcode-all` 都会覆盖工程根目录下的 `JobsOCBazel.xcodeproj`，保留原工作区。打开生成的工程，选择 `JobsOCBazel` 和 iPhone 或 iPad 模拟器即可调试头像示例。
+原生编译与工程生成模式需要 Apple Silicon、完整的 [**Xcode**](https://developer.apple.com/xcode/) 和模拟器 SDK，首次运行需联网获取工具链依赖，无需准备 Pods 和 OCR。`--native` 复用 `.jobs-bazel-cache/`，不自动安装或启动 App。`--xcode` 与 `--xcode-all` 都会覆盖 `项目入口/JobsOCBaseConfigDemo入口/JobsOCBazel.xcodeproj`，保留原工作区。打开生成的工程，选择 `JobsOCBazel` 和 iPhone 或 iPad 模拟器即可调试头像示例。
 
 完整构建会安装 iOS OCR 库，旧产物有差异时备份到该 SDK 的 `.build-rust-ocr`。随后运行 `pod install` 及安装钩子，用原工作区一次构建宿主并导出全部组件。完整和快速模式都保留原有 Xcode 构建阶段，默认跳过 IPA 快照。
 

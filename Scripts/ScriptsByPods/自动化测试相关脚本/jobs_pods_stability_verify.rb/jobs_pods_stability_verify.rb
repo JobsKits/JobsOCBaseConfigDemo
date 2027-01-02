@@ -527,7 +527,7 @@ end
 # 库存错误须在逐 Pod 构建前失败；后续真实 XCTest 与报告复用同一份精确清单。
 application = nil
 save.call
-if File.directory?(File.join(root, 'JobsOCBaseConfigDemoTests')) || File.directory?(File.join(root, 'JobsOCBaseConfigDemo.xcodeproj'))
+if File.directory?(File.join(root, 'JobsOCBaseConfigDemoTests')) || File.directory?(File.join(root, '项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj'))
   require_relative 'jobs_stability_integrated.rb/jobs_stability_integrated'
   application = JobsStabilityIntegrated.pod_application_tests(root)
   record['application_tests'] = application
@@ -770,7 +770,7 @@ end
 
 if %w[all app].include?(options[:phase]) && passed
   options[:configurations].each do |configuration|
-    ok = execute.call('app', 'JobsOCBaseConfigDemo', configuration, ['-workspace', 'JobsOCBaseConfigDemo.xcworkspace', '-scheme', 'JobsOCBaseConfigDemo', '-destination', 'generic/platform=iOS Simulator'] + build_base.call(configuration) + ['build'])
+    ok = execute.call('app', 'JobsOCBaseConfigDemo', configuration, ['-workspace', '项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcworkspace', '-scheme', 'JobsOCBaseConfigDemo', '-destination', 'generic/platform=iOS Simulator'] + build_base.call(configuration) + ['build'])
     passed = false unless ok
   end
 end

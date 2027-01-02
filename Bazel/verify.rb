@@ -18,11 +18,12 @@ end
 JobsRegistry.check_install
 entries = JobsRegistry.check
 scheme = JobsHost::SCHEME
-workspace = File.read("#{scheme}.xcworkspace/contents.xcworkspacedata")
-%W[#{scheme}.xcodeproj Pods/Pods.xcodeproj].each do |project|
-  check(workspace.include?(project), "Missing workspace member #{project}")
+entry = "项目入口/#{scheme}入口"
+workspace = File.read("#{entry}/#{scheme}.xcworkspace/contents.xcworkspacedata")
+%W[#{scheme}.xcodeproj ../../Pods/Pods.xcodeproj].each do |project|
+  check(workspace.include?("group:#{project}"), "Missing workspace member #{project}")
 end
-project = "#{scheme}.xcodeproj/project.pbxproj"
+project = "#{entry}/#{scheme}.xcodeproj/project.pbxproj"
 json, status = Open3.capture2('plutil', '-convert', 'json', '-o', '-', project)
 check(status.success?, "Cannot read #{project}")
 objects = JSON.parse(json).fetch('objects')
@@ -65,8 +66,8 @@ end
 missing = required - names
 check(missing.empty?, "Missing Xcode phases: #{missing.join(', ')}")
 podfile = File.read('Podfile')
-check(podfile.lines.map(&:strip).include?("project '#{scheme}.xcodeproj'"),
-      'Podfile must select the original Xcode project when JobsOCBazel.xcodeproj is present.')
+check(podfile.lines.map(&:strip).include?("project '#{entry}/#{scheme}.xcodeproj'"),
+      'Podfile must select the application project in its own entry directory.')
 hooks.each { |hook| check(podfile.include?(hook), "Missing integration hook: #{hook}") }
 check(File.file?(JobsHost::STABILITY), 'Missing stability runner')
 puts "Verified #{entries.size} components, #{names.size} host phases, Podfile hooks and workspace targets."

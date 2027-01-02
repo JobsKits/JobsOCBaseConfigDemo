@@ -303,15 +303,15 @@
 
 ### <span id="telegram-workspace">两个 App 共用一个 Xcode 工作区</span>
 
-从仓库根目录的 [**项目入口**](./项目入口/) 选择要打开的工程。双击第一层的 [JobsOCWithTelegram.xcworkspace](./JobsOCWithTelegram.xcworkspace/contents.xcworkspacedata)，在顶部选择 `JobsOCBaseConfigDemo` 或 `TelegramOCKitDemo` Scheme。导航器顶层只有两个蓝色应用工程。展开原应用可见 `Pods` 子工程，展开演示可见 `TelegramOCPods` 子工程。灰色的 `Pods` 分组存放构建配置。Xcode 单列的 Package Dependencies 仍由 SwiftPM 管理。
+从仓库根目录的 [**项目入口**](./项目入口/) 选择要打开的工程。双击第一层的 [JobsOCWithTelegram.xcworkspace](./项目入口/JobsOCWithTelegram.xcworkspace/contents.xcworkspacedata)，在顶部选择 `JobsOCBaseConfigDemo` 或 `TelegramOCKitDemo` Scheme。导航器顶层只有两个蓝色应用工程。展开原应用可见 `Pods` 子工程，展开演示可见 `TelegramOCPods` 子工程。灰色的 `Pods` 分组存放构建配置。Xcode 单列的 Package Dependencies 仍由 SwiftPM 管理。
 
 | 用途 | 相对于 `项目入口/` 的路径 | 说明 |
 | --- | --- | --- |
 | 两个应用一起打开 | `JobsOCWithTelegram.xcworkspace` | 同一窗口切换 Scheme，各自只引用自己的 Pods。 |
-| 单独调试原应用 | `JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcworkspace` | 保留[原工作区](./JobsOCBaseConfigDemo.xcworkspace/contents.xcworkspacedata)。 |
+| 单独调试原应用 | `JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcworkspace` | 保留[原工作区](./项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcworkspace/contents.xcworkspacedata)。 |
 | 单独调试演示 | `TelegramOCKitDemo入口/TelegramOCKitDemo.xcworkspace` | 只需准备演示的本地依赖。 |
 
-各自的入口目录还提供同名 `.xcodeproj`，安装依赖后可直接检查项目设置和调试单个应用。入口是仓库内的相对链接，所有入口共用原工程文件。请勿把链接复制成另一套工程。Bazel 仍用独立构建图，模块改名或移动后请在根目录执行 `./bazelw run //:xcodeproj`，再打开重新生成的 `JobsOCBazel.xcodeproj`。
+各自的入口目录还提供同名 `.xcodeproj`，安装依赖后可直接检查项目设置和调试单个应用。工作区和工程都直接存放在 [项目入口](./项目入口/) 下，仓库根目录不再保留副本或快捷方式。请从仓库根目录运行安装和构建命令。Bazel 仍用独立构建图，模块改名或移动后请在根目录执行 `./bazelw run //:xcodeproj`，再打开重新生成的 `项目入口/JobsOCBaseConfigDemo入口/JobsOCBazel.xcodeproj`。
 
 装有 Jobs 菜单的 Mac 上，在 Finder 右键选择「用 Xcode 打开项目」，或在 Sourcetree 使用「用Xcode打开（递归）」或「用Xcode打开（当下目录）」。菜单会先检查 fzf 路径、版本、选项和中文回显。首项是聚合工作区，随后可选各自的工作区和工程，已生成的 Bazel 工程排在末尾。用 ↑/↓ 选择、回车打开，Esc 或 Ctrl+C 取消。首次使用可能需要允许调用终端。打开工程不会安装或更新依赖。
 
@@ -344,7 +344,7 @@ open 项目入口/JobsOCWithTelegram.xcworkspace
 
 批处理可指定 `JOBS_POD_SCOPE=app`、`telegram` 或 `all`。全部模式先处理独立演示，再处理原工程，任一步失败即停止，已完成的一步不会回滚。更新指定 Pod 时请选它所属的应用。
 
-只研究 Telegram 时可以直接打开 [独立工作区](./TelegramOCKitDemo/TelegramOCKitDemo.xcworkspace/contents.xcworkspacedata)，只需完成子目录安装。另一条入口 `./bazelw build //TelegramBazel:assemble` 使用独立临时副本执行锁定安装和模拟器编译，产物在 `$(./bazelw info bazel-bin)/TelegramBazel/TelegramOCKitDemo.app`。它复用 CocoaPods 和 Xcode，需要 macOS、Xcode 和 CocoaPods。原应用的 Bazel 目标保持独立。
+只研究 Telegram 时可以直接打开 [独立工作区](./项目入口/TelegramOCKitDemo入口/TelegramOCKitDemo.xcworkspace/contents.xcworkspacedata)，只需完成子目录安装。另一条入口 `./bazelw build //TelegramBazel:assemble` 使用独立临时副本执行锁定安装和模拟器编译，产物在 `$(./bazelw info bazel-bin)/TelegramBazel/TelegramOCKitDemo.app`。它复用 CocoaPods 和 Xcode，需要 macOS、Xcode 和 CocoaPods。原应用的 Bazel 目标保持独立。
 
 [演示操作说明](./TelegramOCKitDemo/README.md) · [演示官网](https://jobskits.github.io/JobsOCBaseConfigDemo/byPods/TelegramOCKitDemo/site/) · [隔离校验](./TelegramBazel/verify.rb) · [构建规则](./TelegramBazel/BUILD.bazel)
 
@@ -372,14 +372,14 @@ open 项目入口/JobsOCWithTelegram.xcworkspace
 
 ```shell
 pod install
-open ./JobsOCBaseConfigDemo.xcworkspace
+open ./项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcworkspace
 ```
 
 也可在依赖就绪后直接编译 Debug 模拟器 App。以下命令跳过 IPA 快照，产物在 `DerivedData/README-Debug/Build/Products/Debug-iphonesimulator/`。
 
 ```shell
 xcodebuild \
-  -workspace ./JobsOCBaseConfigDemo.xcworkspace \
+  -workspace ./项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcworkspace \
   -scheme JobsOCBaseConfigDemo \
   -configuration Debug \
   -sdk iphonesimulator \
@@ -426,7 +426,7 @@ flowchart TD
     L --> T["JobsOCNativeTests"]
     L -->|头像库| I["独立头像示例 App"]
     F["--xcode 或 --xcode-all"] --> G["rules_xcodeproj"]
-    G --> J["JobsOCBazel.xcodeproj"]
+    G --> J["项目入口/JobsOCBaseConfigDemo入口/JobsOCBazel.xcodeproj"]
     J -->|聚焦| I
     J -->|完整视图也含测试| T
 ```
@@ -439,7 +439,7 @@ flowchart TD
 | `./build-ios.command --xcode` | 生成聚焦工程，便于调试头像示例和头像库 |
 | `./build-ios.command --xcode-all` | 生成完整视图，包含示例、全部原生库和单元测试 |
 
-生成后打开 `JobsOCBazel.xcodeproj`，选择 `JobsOCBazel` Scheme 和 iPhone 或 iPad 模拟器。单库编译、运行测试或排查工程生成问题时，可分别执行以下命令。
+生成后打开 `项目入口/JobsOCBaseConfigDemo入口/JobsOCBazel.xcodeproj`，选择 `JobsOCBazel` Scheme 和 iPhone 或 iPad 模拟器。单库编译、运行测试或排查工程生成问题时，可分别执行以下命令。
 
 ```shell
 ./bazelw build --config=ios //JobsOCModules:native_JobsAvatarInitials
@@ -452,7 +452,7 @@ flowchart TD
 
 [原生规则](./Bazel/native.bzl)从本分支注册表选取 `JobsAsyncUIKit`、`JobsAvatarInitials`、`JobsOCListCellContextMenu`、`JobsOCStabilitySupport`、`JobsRandomUtils` 和 `JobsStringUtils`。[XCTest](./Bazel/JobsOCNativeTests.m)链接这 6 个库。[头像示例](./Bazel/App/AvatarDemo.m)只使用头像库和系统框架。完整业务 App 仍由原工作区编译。
 
-`xcodeproj` 聚焦头像示例，`xcodeproj_all` 还显示原生组件与测试。两条命令会重新生成同一个 `JobsOCBazel.xcodeproj`，切换后重新打开即可。[Podfile](./Podfile)明确选用原宿主 `JobsOCBaseConfigDemo.xcodeproj`，两份工程并存时仍可安装依赖。生成工程无需提交。
+`xcodeproj` 聚焦头像示例，`xcodeproj_all` 还显示原生组件与测试。两条命令会重新生成同一个 `项目入口/JobsOCBaseConfigDemo入口/JobsOCBazel.xcodeproj`，切换后重新打开即可。[Podfile](./Podfile)明确选用原宿主 `项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj`，两份工程并存时仍可安装依赖。生成工程无需提交。
 
 [模拟器配置](./.bazelrc)使用 arm64、iOS 16.6 和本地 `.jobs-bazel-cache/`。测试默认使用 iPhone 16 Pro，可加 `--ios_simulator_device="iPhone 17"` 指定已支持的机型。[模拟器工作流](./.github/workflows/build_simulator_app.yml)按工具链与分支恢复原生缓存，编译原生库和头像示例，生成聚焦工程，再用 `xcodebuild -list -json` 核对 `JobsOCBazel` Scheme。宿主构建沿用 Xcode 的派生目录。
 
@@ -834,11 +834,11 @@ CodeGraph 状态 JSON 在终端按字段分行并以两个空格缩进，原始 
 
 新工程 `post_install` 的 `configure_apple_public_ipv6_header` 仅为锁版 `ZFPlayer`、`AFNetworking` 两个 target 前置 [宿主公开 IPv6 兼容头](./Scripts/ScriptsByPods/Compatibility/AppleSDK/netinet6/in6.h)，保留 modules、诊断与其它 target 配置；同一原字节头由中性构建支持目录维护，两个扩展 Pod 互不依赖，新增／内容变更均参与源码冻结。此兼容点的旧 ZF 源码改写方法及安装调用已移除，不回滚本机历史 Pods 状态；其它既有 vendor patch 未在本轮执行或扩审。配置及验证边界见 [ZFPlayerExtra](./JobsOCModules/ZFPlayerExtra@Pods/README.md) 和 [AFSecurityPolicyExtra](./JobsOCModules/AFSecurityPolicyExtra@Pods/README.md)。重新安装依赖后生效，旧工程现有编译合同未因此改变。
 
-挂载位置可直接查看[主工程 Build Phases](./JobsOCBaseConfigDemo.xcodeproj/project.pbxproj)和[共享 Scheme](./JobsOCBaseConfigDemo.xcodeproj/xcshareddata/xcschemes/JobsOCBaseConfigDemo.xcscheme)。
+挂载位置可直接查看[主工程 Build Phases](./项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj/project.pbxproj)和[共享 Scheme](./项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj/xcshareddata/xcschemes/JobsOCBaseConfigDemo.xcscheme)。
 
 | 时机 / 阶段 | 脚本 / 配置入口 | 实际行为与产物 |
 | --- | --- | --- |
-| 构建中：`Package Markdown Documents` | 对应工程的 `JobsMarkdownPackager.rb` | 扫描时提前跳过依赖、生成目录、`.jobs-bazel-cache` 与 `JobsOCBazel.xcodeproj`。内容一致时复用已有文档包。将项目文档与相对资源打入 App 内的 `JobsMarkdownDocuments.bundle`，供 Markdown Demo 离线阅读；图片仅允许主工程 `其他/libs/` 或自建本地 Pod 内资源，第三方排除优先，正文和非图片附件保留；本地 Pod 形态由 Pod 脚本挂载，直接集成形态由主工程 Build Phase 挂载 |
+| 构建中：`Package Markdown Documents` | 对应工程的 `JobsMarkdownPackager.rb` | 扫描时提前跳过依赖、生成目录、`.jobs-bazel-cache` 与 `项目入口/JobsOCBaseConfigDemo入口/JobsOCBazel.xcodeproj`。内容一致时复用已有文档包。将项目文档与相对资源打入 App 内的 `JobsMarkdownDocuments.bundle`，供 Markdown Demo 离线阅读；图片仅允许主工程 `其他/libs/` 或自建本地 Pod 内资源，第三方排除优先，正文和非图片附件保留；本地 Pod 形态由 Pod 脚本挂载，直接集成形态由主工程 Build Phase 挂载 |
 | 环境绶带生成 | 新工程 `JobsOCModules/JobsAppIconRibbon@Pods/JobsAppIconRibbon.config`。老工程 `Libs/构建工具/JobsAppIconRibbon/JobsAppIconRibbon.config` | 两侧都在 `JobsOCBaseConfigDemo/其他/Resources/图片资源文件/xcassets/Assets.xcassets` 内的原始 `AppIcon.appiconset` 旁生成当前配置的绶带图标，主 App 编译同一个资源目录。新工程由 Pod 构建阶段同步执行，老工程由主 App Build Phase 同步执行。原图与其它资源保持原样，生成文件纳入 Git 忽略。失败会阻断构建，日志为系统临时目录的 `JobsAppIconRibbon.log`。 |
 | 主 App 最后一个 Build Phase：`Save Build IPA` | [save_device_ipa_after_build.command](./Scripts/ScriptsByPods/自动化测试相关脚本/save_device_ipa_after_build.command/save_device_ipa_after_build.command) / [使用说明](./Scripts/ScriptsByPods/自动化测试相关脚本/save_device_ipa_after_build.command/README.md) | 真机生成 `./build/真机.ipa`，模拟器生成 `./build/模拟器.ipa`；打包成功后先清空 build 全部内容，只保留本次包 |
 | Scheme Build 开始 / 结束 | `XBT Build Timer Start / End` → 外部 `xbt-build-hook.sh start / end` | 记录开始、结束时间和耗时；写入用户目录下的 `.xcode-build-timer/state/` 状态及历史日志 |
@@ -904,7 +904,7 @@ Xcode 导航中的 `ScriptsByPods` 使用蓝色文件系统同步文件夹，下
 
 两种模式均可能下载依赖、更新 `Pods/`、`Podfile.lock` 和工作空间，保留完整输出与真实退出码。基础模式只为本次 `pod install` 子进程设置 `JOBS_POD_INSTALL_PURE=1`、`JOBS_POD_INSTALL_SKIP_EXTERNAL_SCRIPTS=1`、`JOBS_POD_NETWORK_ADAPT=0` 和 `JOBS_POD_GITHUB_ARCHIVE_FALLBACK=0`；完整模式不注入这四项，不强制覆盖用户已有的禁用设置。入口不修改全局或父终端环境；确认后在系统临时目录建立独立 `jobs-xcode-pod-install.log.*`，多个工程互不覆盖。Xcode 成功打开终端仅代表入口已启动。
 
-Behaviors 属于 Xcode 用户设置，本机安装行为的 `Run` 路径登记为工程相对路径 `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/【MacOS@Xcode】🫘当前工程Pod Install.command`。Xcode 从当前工作区所在目录定位本地入口；本组四工程的工作区均在工程根目录，切换工程、移动或改名工程后继续使用同一菜单，无需重选绝对路径。换电脑首次仍需登记这项用户级 Behavior，设置不会随工程自动携带；手工使用 `Choose Script…` 可能改写为绝对路径，需保留上述相对值。终端可显式传入 `--xcode-path`，加 `--check` 只读核对定位，不运行 `pod`、不写日志或工程文件；完整配置与参数见包内说明。
+Xcode 的 Behaviors 由用户配置。安装脚本位于仓库根目录下的 `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Install.command/【MacOS@Xcode】🫘当前工程Pod Install.command`。独立演示入口使用同名演示目录的 `Podfile`，聚合入口和原应用使用仓库根目录的 `Podfile`。换机时需重新登记行为。终端可用 `--xcode-path` 指定入口，加 `--check` 只读核对定位，不安装依赖或写入工程。
 
 本工程的实现位于 `Scripts/ScriptsByPods/Cocoapods相关脚本/`。共用 Xcode Behaviors 通过 `Scripts/ScriptsByPods/` 中的两个入口运行本工程实现。复制或移动工程时一并携带这两个目录。
 
@@ -920,7 +920,7 @@ Behaviors 属于 Xcode 用户设置，本机安装行为的 `Run` 路径登记�
 
 安装和更新入口仅临时调整当前终端会话配色，结束时按保存值精确恢复；颜色响应分段或短时延迟不影响正常恢复。检测到后续改色时保留这些项；恢复失败另报具体阶段或颜色项及原因，并保留手工恢复入口。`pod` 的退出码与配色保护分别提示：`pod` 成功但配色恢复失败时，整个入口仍返回非零，此时无需因配色警告重复安装。
 
-本机已在 `Xcode → Behaviors → 🫘当前工程 · Pod Update` 接入更新入口，与现有 Pod Install 行为并列；`Run` 使用工程相对路径 `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【MacOS@Xcode】🫘当前工程Pod Update.command`。更新脚本与工程展示引用随工程提供，用户级 Behaviors 不会由工程自动部署，换电脑首次仍需登记；完整登记和终端用法见包内 README。
+更新时选择 `Xcode → Behaviors → 🫘当前工程 · Pod Update`。更新脚本位于仓库根目录下的 `Scripts/ScriptsByPods/【MacOS@Xcode】🫘当前工程Pod Update.command/【MacOS@Xcode】🫘当前工程Pod Update.command`，定位规则与安装一致。完整参数见脚本包说明。
 
 ### <span id="jobs-toc-heading-21" data-jobs-toc="v2">3.9、GitHub Actions 模拟器构建 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -12994,7 +12994,7 @@ cell.contentView.layerBy(jobsMakeLocationModel(^(__kindof JobsLocationModel * _N
 | 演示与业务源码 | `JobsOCBaseConfigDemo/业务逻辑/` | `JobsOCBaseConfigDemo/业务逻辑/` |
 | 自研基座 | 主工程内 `OCBaseConfig/`、`JobsMakes/`、`JobsOCDSL/`、系统与第三方扩展等 | `JobsOCModules/*@Pods/` 中的非 `ManualBy` 模块 |
 | 外部依赖 | `Pods/`、`PodsManual/`、手工第三方及 `JobsOCModules/ManualByOCPods@Pods/` | `Pods/`、`JobsOCModules/ManualByOCPods@Pods/` 及供应商源码 |
-| 工程与脚本 | `JobsOCBaseConfigDemo.xcworkspace`、`JobsOCBaseConfigDemo.xcodeproj/`、`Scripts/ScriptsByPods/`、`Scripts/ScriptsByPods/自动化测试相关脚本/` | 同名工程与脚本目录；本地组件测试由独立门禁管理 |
+| 工程与脚本 | `项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcworkspace`、`项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj/`、`Scripts/ScriptsByPods/`、`Scripts/ScriptsByPods/自动化测试相关脚本/` | 同名工程与脚本目录；本地组件测试由独立门禁管理 |
 
 本项目的两种形态共用 [GitHub 仓库](https://github.com/JobsKits/JobsOCBaseConfigDemo)，分别使用 `main`、`byPods` 分支；[Gitee 仓库](https://gitee.com/JobsGo/JobsOCBaseConfigDemo) 使用同名远端分支。`byPods` 的 Gitee 发布源为既有 `Gitee@snapshot` 链，文件树对齐不要求提交号或历史相同，不能把快照提交数作为开发活跃度。当前 OC 根目录均无 `.gitmodules`，不为本地 Pod 虚构私有 Git 子库；外层 `JobsBaseConfig` 才将 `main` 工作树登记为子模块，登记路径与仓名是不同概念。
 
@@ -13004,7 +13004,7 @@ cell.contentView.layerBy(jobsMakeLocationModel(^(__kindof JobsLocationModel * _N
 
 | 类别 | 名称 / 配置 | 版本或边界 | 锁定与依据 |
 | --- | --- | --- | --- |
-| 语言 | Objective-C / 混编 <u>[**Swift**](https://www.swift.org/)</u> | Objective-C 无独立包版本；主 target `SWIFT_VERSION = 6.0` | [工程配置](./JobsOCBaseConfigDemo.xcodeproj/project.pbxproj)；这是语言模式，不等于本机编译器版本 |
+| 语言 | Objective-C / 混编 <u>[**Swift**](https://www.swift.org/)</u> | Objective-C 无独立包版本；主 target `SWIFT_VERSION = 6.0` | [工程配置](./项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj/project.pbxproj)；这是语言模式，不等于本机编译器版本 |
 | 构建工具 | [**Xcode**](https://developer.apple.com/xcode/) / iOS SDK | 2026-10-19 记录为 Xcode **26**。2026-12-31 核对 CI 已选择 Xcode **27**，SDK 跟随所选安装 | [模拟器工作流](./.github/workflows/build_simulator_app.yml)；主工程 `SDKROOT = iphoneos` |
 | 最低系统 | 主 App / Podfile | 两边主 App target 均为 iOS **16.6**；工程级默认 `main` **17.2**、`byPods` **26.4**，其它 target 需独立核对覆盖值 | [Podfile](./Podfile) 与工程 target，不再以旧徽章 17.5 作为最低要求；最终以实际 target 展开值为准 |
 | 包管理 | [**CocoaPods**](https://cocoapods.org/) | 两边本地锁文件记录 **1.17.0** | `Podfile.lock` 在磁盘存在，但 `git ls-files Podfile.lock` 两边均为空，**未纳入当前索引** |
@@ -13409,14 +13409,14 @@ pie showData
 
 ```shell
 pod install
-open ./JobsOCBaseConfigDemo.xcworkspace
+open ./项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcworkspace
 ```
 
 在 Xcode 选择 `JobsOCBaseConfigDemo` Scheme 和可用 iPhone Simulator，运行主 App。`main` 集成源码与 `byPods` 的本地组件目录应保留各自形态，不能把另一分支的 Pods 生成物直接覆盖当前工程。手动构建示例：
 
 ```shell
 xcodebuild \
-  -workspace ./JobsOCBaseConfigDemo.xcworkspace \
+  -workspace ./项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcworkspace \
   -scheme JobsOCBaseConfigDemo \
   -configuration Debug \
   -sdk iphonesimulator \
@@ -13426,11 +13426,11 @@ xcodebuild \
   build
 ```
 
-真实测试需要已安装的模拟器目的地；用 `xcodebuild -showdestinations -workspace ./JobsOCBaseConfigDemo.xcworkspace -scheme JobsOCBaseConfigDemo` 查可用设备后，在下面命令把 `SIMULATOR_UDID` 替换为真实 UUID。`byPods` 组件门禁须在该形态运行，不把 main 主 App 测试代替组件测试：
+真实测试需要已安装的模拟器目的地；用 `xcodebuild -showdestinations -workspace ./项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcworkspace -scheme JobsOCBaseConfigDemo` 查可用设备后，在下面命令把 `SIMULATOR_UDID` 替换为真实 UUID。`byPods` 组件门禁须在该形态运行，不把 main 主 App 测试代替组件测试：
 
 ```shell
 xcodebuild \
-  -workspace ./JobsOCBaseConfigDemo.xcworkspace \
+  -workspace ./项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcworkspace \
   -scheme JobsOCBaseConfigDemo \
   -configuration Debug \
   -destination 'platform=iOS Simulator,id=SIMULATOR_UDID' \

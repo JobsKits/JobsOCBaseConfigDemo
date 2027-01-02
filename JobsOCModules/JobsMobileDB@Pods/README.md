@@ -95,7 +95,7 @@ flowchart LR
 
 ## 一、<span id="integration">本地接入</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-[**CocoaPods**](https://cocoapods.org/) 从 [工程依赖声明](../../Podfile.deps) 加载[模块配置](./JobsMobileDB.podspec)与 `Stability` 测试。组件的最低编译目标为 [**iOS**](https://developer.apple.com/ios/) 13，宿主仍按自身部署目标构建。安装依赖后用 [**Xcode**](https://developer.apple.com/xcode) 打开[工作空间](../../JobsOCBaseConfigDemo.xcworkspace)。
+[**CocoaPods**](https://cocoapods.org/) 从 [工程依赖声明](../../Podfile.deps) 加载[模块配置](./JobsMobileDB.podspec)与 `Stability` 测试。组件的最低编译目标为 [**iOS**](https://developer.apple.com/ios/) 13，宿主仍按自身部署目标构建。安装依赖后用 [**Xcode**](https://developer.apple.com/xcode) 打开[工作空间](../../项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcworkspace)。
 
 | 文件 | 用途 |
 | --- | --- |

@@ -2211,7 +2211,7 @@
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C50913B42F85D89000F261DA /* Products */;
-			projectDirPath = "";
+			projectDirPath = "../..";
 			projectReferences = (
 				{
 					ProductGroup = C54A82BA30B3F9FB003171E5 /* Products */;

@@ -249,7 +249,7 @@ require 'set'
 # 运行：ruby 执行本文件，可传工程根目录；只读项目、Git 索引和文件，不调用安装或构建。
 module JobsProjectMembership
   SOURCE_EXTENSIONS = %w[.m .mm .c .cc .cpp .cxx .swift].freeze
-  PROJECT_PATH = 'JobsOCBaseConfigDemo.xcodeproj/project.pbxproj'.freeze
+  PROJECT_PATH = '项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcodeproj/project.pbxproj'.freeze
 
   def self.capture!(*command)
     output, error, status = Open3.capture3(*command)

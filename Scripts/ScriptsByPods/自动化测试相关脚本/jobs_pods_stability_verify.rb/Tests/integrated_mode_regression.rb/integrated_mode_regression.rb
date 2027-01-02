@@ -77,7 +77,8 @@ class IntegratedModeRegression < Minitest::Test
       }
     }
     save_manifest
-    @project = Xcodeproj::Project.new(File.join(@root, APP + '.xcodeproj'))
+    @project = Xcodeproj::Project.new(File.join(@root, '项目入口', APP + '入口', APP + '.xcodeproj'))
+    @project.root_object.project_dir_path = '../..'
     @app = @project.new_target(:application, APP, :ios, '16.6')
     @tests = @project.new_target(:unit_test_bundle, TESTS, :ios, '16.6')
     @tests.add_dependency(@app)
@@ -224,6 +225,21 @@ class IntegratedModeRegression < Minitest::Test
     assert_equal 2, JobsStabilityIntegrated.read_manifest(@root)['components'].first['expected_test_count']
     @manifest['components'].first['expected_test_count'] = 3
     assert_manifest_rejected(/用例数变化/)
+  end
+
+  def test_nested_project_resolves_source_root_and_its_child_groups
+    build_fixture
+    group = @project.main_group.new_group('Library', 'Libs')
+    group.source_tree = 'SOURCE_ROOT'
+    nested = group.new_file('Explicit.m')
+    direct = @project.main_group.new_file('App/Explicit.m')
+    direct.source_tree = 'SOURCE_ROOT'
+    @app.source_build_phase.add_file_reference(nested)
+    @app.source_build_phase.add_file_reference(direct)
+    sources = JobsStabilityIntegrated.target_sources(@project, @app)
+    assert_includes sources, File.join(@root, 'Libs/Explicit.m')
+    assert_includes sources, File.join(@root, 'App/Explicit.m')
+    refute sources.any? { |path| path.start_with?(@project.path.dirname.to_s + '/') }
   end
 
   def test_default_off_whitelist_does_not_compile_sibling_sources

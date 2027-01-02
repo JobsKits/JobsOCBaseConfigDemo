@@ -17,7 +17,7 @@
                BlueprintIdentifier = "0CEA8BB2EC840473EB4AE918"
                BuildableName = "TelegramOCKitDemo.app"
                BlueprintName = "TelegramOCKitDemo"
-               ReferencedContainer = "container:TelegramOCKitDemo.xcodeproj">
+               ReferencedContainer = "container:../项目入口/TelegramOCKitDemo入口/TelegramOCKitDemo.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,7 +33,7 @@
             BlueprintIdentifier = "0CEA8BB2EC840473EB4AE918"
             BuildableName = "TelegramOCKitDemo.app"
             BlueprintName = "TelegramOCKitDemo"
-            ReferencedContainer = "container:TelegramOCKitDemo.xcodeproj">
+            ReferencedContainer = "container:../项目入口/TelegramOCKitDemo入口/TelegramOCKitDemo.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -56,7 +56,7 @@
             BlueprintIdentifier = "0CEA8BB2EC840473EB4AE918"
             BuildableName = "TelegramOCKitDemo.app"
             BlueprintName = "TelegramOCKitDemo"
-            ReferencedContainer = "container:TelegramOCKitDemo.xcodeproj">
+            ReferencedContainer = "container:../项目入口/TelegramOCKitDemo入口/TelegramOCKitDemo.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -73,7 +73,7 @@
             BlueprintIdentifier = "0CEA8BB2EC840473EB4AE918"
             BuildableName = "TelegramOCKitDemo.app"
             BlueprintName = "TelegramOCKitDemo"
-            ReferencedContainer = "container:TelegramOCKitDemo.xcodeproj">
+            ReferencedContainer = "container:../项目入口/TelegramOCKitDemo入口/TelegramOCKitDemo.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

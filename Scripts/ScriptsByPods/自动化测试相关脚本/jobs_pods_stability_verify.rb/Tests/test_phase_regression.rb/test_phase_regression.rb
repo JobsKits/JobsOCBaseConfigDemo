@@ -675,8 +675,10 @@ end
 Object.send(:remove_const, :JobsStabilityIntegrated) if defined?(JobsStabilityIntegrated)
 require_relative '../../jobs_stability_integrated.rb/jobs_stability_integrated'
 Dir.mktmpdir('jobs-application-inventory-') do |root|
-  project_path = File.join(root, JobsStabilityIntegrated::APP + '.xcodeproj')
+  app_name = JobsStabilityIntegrated::APP
+  project_path = File.join(root, '项目入口', app_name + '入口', app_name + '.xcodeproj')
   project = Xcodeproj::Project.new(project_path)
+  project.root_object.project_dir_path = '../..'
   target = project.new_target(:unit_test_bundle, JobsStabilityIntegrated::TESTS, :ios, '16.6')
   originals = {}
   JobsStabilityIntegrated::POD_APPLICATION_TESTS.each do |relative, entry|

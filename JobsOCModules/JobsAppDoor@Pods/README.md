@@ -254,7 +254,7 @@ JobsAppDoor@Pods/
 ```shell
 ruby -c JobsAppDoor.podspec
 pod install --no-repo-update
-xcodebuild -workspace JobsOCBaseConfigDemo.xcworkspace -scheme JobsAppDoor -sdk iphonesimulator build
+xcodebuild -workspace 项目入口/JobsOCBaseConfigDemo入口/JobsOCBaseConfigDemo.xcworkspace -scheme JobsAppDoor -sdk iphonesimulator build
 ```
 
 ## <span id="jobs-toc-heading-12" data-jobs-toc="v2">十一、明暗主题契约 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
